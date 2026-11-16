@@ -124,7 +124,7 @@ Supervisor 独占预算（`search_calls` / `sources_discovered`）与事件；pr
 |-------|----|------|------|------|
 | P0 Foundation | W1 | 脚手架·模型·SQLite·repository·LLMProvider·事件·health | pytest 全绿 + /health 200 | ✅ DONE |
 | P1 Vertical Slice | W1 | 本地论文→证据→主张→memo | 6 主张（4 SUPPORTED/2 UNSUPPORTED）·链可查 | ✅ DONE |
-| P2 Source Discovery | W2 | 搜索抽象·规范化·版本合并·canonical work·核验 | 真实跑 26 候选/23 works；arXiv+会议版合并；verified 可分 | ✅ DONE |
+| P2 Source Discovery | W2 | 搜索抽象·规范化·版本合并·canonical work·核验 | 真实跑 26 候选/23 works；arXiv+会议版合并；verified 可分 | ✅ 元数据面 DONE / **全文与单命令收口中**（仓库仍无取回代码，见 HD-018 与计划 `docs/superpowers/plans/2026-11-16-p2-fulltext-closeout.md`；ADR-038 待落地） |
 | P3 Evidence Quality | W2 | 多格式加载·分块落库·精确偏移·定量证据 | 分块带溯源；证据偏移逐字可验证；定量成表 | ✅ DONE |
 | P4 Claim Synthesis | W3 | 块级 scope·identity 键·按身份合并·支撑性标记 | Rain100H/SIDD 不合并；跨源同值合并；4 SUPPORTED/2 UNSUPPORTED | ✅ DONE |
 | P5 Contradiction | W3 | 四值方向·四类条件与继承·候选配对·级联判定·run 作用域落库 | 26 fixtures 全通过（回归锁，非独立验证）；留出集 1049 候选对 → 30 判定，真矛盾 0（预期） | ✅ DONE |
@@ -200,6 +200,8 @@ CLI（主接口）：`research-os run/status/claims/report/inspect-claim` · **`
 | 2026-11-15 | S4 方法获取收官（7 任务）：`conditions` 六类（`scale=`/`protocol=`）、按 kind 的 provenance 与继承、`condition_tier=` 落库、矛盾门按共有 kind 确认、两个离线脚本跟随、三份 before/after 报告；测试 408→418（收集 410→420）。实测：主张 1173→1173、门槛 73→73、`TRUE_CONTRADICTION` 0→0、方法四层与 `gaps` 48 逐格不变；455 条 claim 第 6 段带新 kind 但主张数不变。新增 ADR-036 |
 | 2026-11-15 | L3 第一次真实测量：录制 40 篇（`deepseek-flash`，42 次调用，173 KB 夹具入库），收紧 prompt 让 `chunk_id` 必填，L3 从 `0/20`+`0/20` 到 **`19/20`+`20/20`**，`gaps` 48→**9**；新增原因 `LLM 空答复`（D32）与录制侧「无法解析的 chunk_id 记 -1」；测试 428→430（收集 430→432） |
 | 2026-11-16 | L3 两次改口径 + 全文链接（会话增量）：① 整句引文**重新落地**（`66f11a9`，设计 §7.4 D33；此前 `2dc4c6b`→回滚 `0da3e5b`），5 条夹具改整句、prompt 加整句要求、40 篇重录，完整句率 98.1%，覆盖 `19/20`+`20/20` → `16/20`+`17/20`；② 三条陈述禁令初版压到 `11/20`+`15/20`，判为不值，回调为「某块不支持就跳过该要点」，得 **`14/20`+`14/20`（现役）**、模型间支持率 85%（17/3）；③ `MethodPoint.char_start/char_end` + `source_url` 落库（两列 + 迁移 + 往返用例）、memo 渲染 `_[4.2 · chars 8120-8206]_([source](url))`；测试 428→**450**（收集 430→452）。审计链接率仍读内存对象，恒 `159/159`（已知限制 22）；人工锚点 8/10（已知限制 23） |
+
+| 2026-11-16 | P2 收口计划入库（只写计划，未落代码）：`docs/superpowers/plans/2026-11-16-p2-fulltext-closeout.md`，6 任务 = `sources/fetch.py`（arXiv PDF 定位/下载/缓存/摘要 + 三类失败）/ `SqlSourceVersionRepository.update`（只写 `local_path`）/ `run_deep_read` + `_synthesize` 逐字抽出（不建第二个 work）/ `run --live`（与 `--source` 互斥）/ memo Scope+Gaps 据实 / 实跑收尾。阶段表 P2 行改「元数据面 DONE、全文与单命令收口中」；取回计数复用**既有** `sources_deep_read`（此前零写入点），不加字段不加迁移。HD-018。ADR-038 与已知限制 24 的关闭留给计划 Task 6。测试基线未动（450 passed / 452 collected） |
 
 `ADR-031` 只覆盖 §2.5 的 `contradiction judgment` 一项，其余语义判断场景的确定性实现未逐项登记 deviation ADR，单独立项处理。
 

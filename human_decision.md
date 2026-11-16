@@ -158,4 +158,14 @@
 
 ---
 
+### HD-018 P2 收口范围：先补「取回全文 + 一条命令」，不顺手做 P7/P8
+- **日期**：2026-11-16
+- **背景**：计划 §14 / §31-Week-2 的交付物 `Question → live search → verified works → **deep read selected sources**` 只完成了前半段：`sources/` 能发现并核验元数据，但全仓库**没有任何取回全文的代码**（`grep download|fetch|pdf_url|fulltext` 零命中），最后一段仍靠人工把本地路径传给 `run_vertical_slice`；§36 的单命令、≥5 基准任务、Baseline A/B、5 项指标报告、反证搜索均未开始。用户以「ok」批准把下一阶段定为 P2 收口。
+- **决策**：① 范围 = 取回全文 + 一条命令端到端 + memo 的 Scope/Gaps 两段据实；**不含** P7 反证搜索、P8 基准与 §23 Reviewer。② 实现约束写死（计划 D1–D8，实现中不得变通）：复用 discovery 已落库的 `SourceVersion`、**不建第二个 work**；不改 `run_vertical_slice`，另开 `run_deep_read` 并把切片后半段抽成 `_synthesize`；只取可标识定位的 PDF（arXiv id / `.pdf` URL），其余记 `SOURCE_UNAVAILABLE` 而不是跳过；缓存键 `source_version_id`，命中即不发请求；CLI `--live` 与 `--source` 互斥、冲突非零退出。③ 取回计数写进**既有** `ResearchBudget.sources_deep_read`（`models.py:285`，此前全仓库零写入点而 `exceeded():293` 在读它），**不加字段、不加迁移**。④ 计划文件 `docs/superpowers/plans/2026-11-16-p2-fulltext-closeout.md`（6 任务）。
+- **理由**：P2 的「元数据已核验」与「能读到全文」是两件事，前者已完成、后者为零。不补全文，P8 的 5 项指标没有输入、P7 的反证也没有可针对的原文；先做 P8 等于在同一份人工传参上把基准做两遍。排序据此定为 P2 收口 → P8-a（5 任务 + 4 项确定性指标）→ P7（反证搜索）→ P8-b（Baseline A/B）。
+- **状态**：ACTIVE
+- **影响**：`sources/fetch.py`（新）、`SqlSourceVersionRepository.update`（只写 `local_path`）、`supervisor.run_deep_read` + `_synthesize`（逐字抽出）、`EventType.SOURCE_FETCHED`（普通事件，不新增 `FailureType`）、memo `RunGraph.discovery_stats`/`fetch_stats`、CLI `run --live`/`--max-sources`；`architect.md` 阶段状态 P2 行改为「元数据面 DONE、全文与单命令收口中」，ADR-038 与已知限制 24 的关闭在实现落地后由计划 Task 6 登记。`pyproject.toml` **不需要改**：httpx 与 PyMuPDF 已在依赖内，基准任务用 JSON 不用 YAML（§35 依赖纪律）。
+
+---
+
 _后续人类决策按上述格式追加。_
