@@ -50,6 +50,10 @@ class RunGraph:
     assessment_stats: dict = field(default_factory=dict)
     methods: list[MethodProfile] = field(default_factory=list)
     attribution: Attribution = field(default_factory=Attribution)
+    # Facts about *this* run's search and fetch phases, read from its events, so
+    # the Scope/Gaps prose can be derived rather than hard-coded for Week 1.
+    discovery_stats: dict = field(default_factory=dict)
+    fetch_stats: dict = field(default_factory=dict)
     # source_version_id -> the section the name was found in. Resolved while the
     # session is open, because the memo only keeps domain objects.
     method_name_sections: dict[str, str] = field(default_factory=dict)
@@ -64,6 +68,37 @@ def _assessment_stats(session: Session, run_id: str) -> dict:
         if event.event_type == EventType.CONTRADICTION_ASSESSED
     ]
     return dict(events[-1].payload) if events else {}
+
+
+def _discovery_stats(session: Session, run_id: str) -> dict:
+    """What this run's discovery actually did, from its last SOURCE_DISCOVERED.
+
+    `providers` lives only in the event payload (the supervisor returns counts,
+    not names), so the memo reads it here rather than inventing a default.
+    """
+    events = [
+        event
+        for event in SqlEventRepository(session).list_by_run(run_id)
+        if event.event_type == EventType.SOURCE_DISCOVERED
+    ]
+    return dict(events[-1].payload) if events else {}
+
+
+def _fetch_stats(session: Session, run_id: str) -> dict:
+    """How many sources were read and how many were not, counted from events.
+
+    The per-source SOURCE_FETCHED events are written before the parsed text, and
+    the last one is a `summary=True` tally; counting non-summary events keeps the
+    number equal to "we could read this file".
+    """
+    fetched = failed = 0
+    for event in SqlEventRepository(session).list_by_run(run_id):
+        payload = event.payload or {}
+        if event.event_type == EventType.SOURCE_FETCHED and not payload.get("summary"):
+            fetched += 1
+        if event.event_type == EventType.FAILURE and payload.get("stage") == "fetch":
+            failed += 1
+    return {"fetched": fetched, "failed": failed}
 
 
 def collect_run_graph(session: Session, run_id: str) -> RunGraph | None:
@@ -127,6 +162,8 @@ def collect_run_graph(session: Session, run_id: str) -> RunGraph | None:
         assessment_stats=_assessment_stats(session, run_id),
         methods=methods,
         attribution=attribution,
+        discovery_stats=_discovery_stats(session, run_id),
+        fetch_stats=_fetch_stats(session, run_id),
         method_name_sections=name_sections,
     )
 
@@ -469,6 +506,48 @@ def _render_contradictions(graph: RunGraph) -> list[str]:
     return lines
 
 
+def _render_scope(graph: RunGraph) -> list[str]:
+    """The scope paragraph, derived from what this run did (D7).
+
+    A local run keeps the Week-1 sentence because for a local run it is true.
+    Branching on the presence of a discovery event — rather than deleting the
+    line — is what keeps both entries honest.
+    """
+    if not graph.discovery_stats:
+        return [
+            "Week-1 vertical slice: fixed local sources only. No live search was performed; "
+            "search snippets were never used as evidence. Sources are treated as verified local files."
+        ]
+    stats = graph.discovery_stats
+    providers = ", ".join(stats.get("providers") or []) or "unspecified"
+    queries = stats.get("queries") or []
+    return [
+        f"Live discovery ran through {providers} with {len(queries)} query(ies): "
+        f"{stats.get('candidates', 0)} candidates -> {stats.get('works', 0)} works "
+        f"({stats.get('verified', 0)} verified, {stats.get('unverified', 0)} unverified). "
+        f"{graph.fetch_stats.get('fetched', 0)} full text(s) were fetched and read; "
+        f"{graph.fetch_stats.get('failed', 0)} could not be read. "
+        "Search snippets were never used as evidence."
+    ]
+
+
+def _render_gaps(graph: RunGraph) -> list[str]:
+    """Three facts this run can count.
+
+    Not research advice: the old text promised 'Weeks 2–4' work, which was true
+    when it was written and is noise now.
+    """
+    unsupported_scope = sum(1 for c in graph.claims if not c.scope)
+    return [
+        f"- Sources that could not be read: {graph.fetch_stats.get('failed', 0)}",
+        f"- Claims with no scope recorded: {unsupported_scope}",
+        f"- TRUE_CONTRADICTION pairs: "
+        f"{sum(1 for a in graph.assessments if a.relationship == ContradictionType.TRUE_CONTRADICTION)}",
+        "",
+        "These three are counted from this run's records; they are not research recommendations.",
+    ]
+
+
 def render_memo(graph: RunGraph) -> str:
     lines: list[str] = []
     lines.append("# Research Question")
@@ -487,10 +566,7 @@ def render_memo(graph: RunGraph) -> str:
     lines.append("")
     lines.append("# Scope and Search Strategy")
     lines.append("")
-    lines.append(
-        "Week-1 vertical slice: fixed local sources only. No live search was performed; search snippets "
-        "were never used as evidence. Sources are treated as verified local files."
-    )
+    lines.extend(_render_scope(graph))
     lines.append("")
     lines.append("# Key Findings")
     lines.append("")
@@ -537,7 +613,7 @@ def render_memo(graph: RunGraph) -> str:
     lines.append("")
     lines.append("# Candidate Research Gaps")
     lines.append("")
-    lines.append("- Live source discovery, verification, and counter-search are planned for Weeks 2–4.")
+    lines.extend(_render_gaps(graph))
     lines.append("")
     lines.append("# Sources")
     lines.append("")
