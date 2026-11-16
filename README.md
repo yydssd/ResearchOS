@@ -38,6 +38,20 @@ python -m research_os.cli sources RUN_ID
 默认并发使用 arXiv / Crossref / OpenAlex；`RESEARCHOS_SEARCH_PROVIDERS` 可改顺序或只开部分。
 `--fixture tests/fixtures/source_candidates` 用录制候选离线复现。
 
+### 一条命令：问题 → 检索 → 读全文 → memo（P2 收口）
+
+```powershell
+python -m research_os.cli run --question "你的研究问题" --live --max-sources 3
+```
+
+`--live` 不新建 work，只读 discovery 刚核验过的那些版本；它与 `--source` 互斥
+（本地文件会为同一篇论文再建一个 work，把刚核验的身份作废）。需要联网与搜索 provider。
+`--max-sources` 缺省取 `RESEARCHOS_MAX_SOURCES_DEEP_READ`（默认 20），实际上限是本次 run 的剩余额度。
+
+取全文只支持可标识定位的 PDF：arXiv id 或显式 `.pdf` URL。所以排序把**可读的版本排在前面**
+（有 arXiv 的先于只有 DOI 落地页的），否则上限一开就全落在读不到的官方版本上。
+一篇都读不到时仍会写出 memo（说明每篇失败的原因），但退出码非零。
+
 ### 垂直切片（P1/P3，本地文档）
 
 ```powershell

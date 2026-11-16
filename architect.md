@@ -117,6 +117,7 @@ Supervisor 独占预算（`search_calls` / `sources_discovered`）与事件；pr
 | ADR-035 | L3 走 LLM，但**只产要点、不产名字/设置**；模型输出先落 `MethodPointDraft`（宽松）、再过 `validate_description` 四道防线成 `MethodPoint`（严格）。理由：一是名字/设置已由确定性路径负责（ADR-034），让模型写名字等于把未经验证的字符串放进归因字段；二是把「宽松解析」与「严格校验」分开，才可能用 fake 输出把四条失败路径各测一遍。预算改为「先查后加」——`llm_calls` 此前全仓库无写入点，上限是装饰 | ACTIVE |
 | ADR-036 | `conditions` 的内部表示改为 `dict[kind] -> value` + `dict[kind] -> tier`，`identity_key` 仍是 7 段、第 6 段仍排序拼接；矛盾判定只对**两侧共有**的 kind 要求 tier 确认。理由：S4 新增的 `scale=` / `protocol=` 是高频模式，整条覆盖会让一句 `5-shot` 抹掉继承来的 `training=`（覆盖率直接下降），并把 tier 升到 `sentence`，从而允许一个没有依据的 `TRUE_CONTRADICTION`。代价：旧库里的 `conditions_from=<tier>` 不再被读（按未确认处理），登记为已知限制 | ACTIVE |
 | ADR-037 | L3 的 provider 走**一个** OpenAI 兼容客户端（`llm/openai_compat.py`），base_url/model/key 全走配置；JSON 模式、单次尝试、错误上抛 | 多 vendor 支持不该变成多客户端：同一份 JSON 契约下，换 vendor 只是换 base_url。不做重试，因为重试会花掉 supervisor 没计数的调用（设计 §7.3）；**不内置价格表**——价格是配置不是常量，`price_per_million` 未设时 `last_cost_usd` 保持 None，supervisor 就不回填成本，而不是按一个猜出来的单价收费 | ACTIVE |
+| ADR-038 | live 流程**复用 discovery 已落库的 `SourceVersion`**，新增 `run_deep_read` 而不改 `run_vertical_slice`；取全文只支持可标识定位的 PDF（arXiv id / `.pdf` URL），缓存文件名取 **PDF URL 的 sha256 前 16 位**（初版用 `source_version_id`，每次 run 新建行导致同一篇 30 MB 重复下载，实跑实测），失败落 `NETWORK_ERROR` / `SOURCE_UNAVAILABLE` / `PDF_PARSE_ERROR` 并记 `stage=fetch` 的 FAILURE 事件；版本排序**可读性优先**（有 `arxiv_id` 的先于无 PDF 路由的），其次 tier / year / id；读到 0 篇时仍写 memo 并以非零退出码返回 | `run_vertical_slice` 对每条本地路径新建 work；若把取回的 PDF 当普通路径喂进去，同一篇论文会得到第二个 work，把 `run_source_discovery` 刚建立的「已核验身份」当场作废，memo 的 Sources 段也会重复列同一篇。把切片后半段抽成 `_synthesize` 让两个入口共用，是唯一不需要改既有 3 条垂直切片用例的做法。只支持 arXiv 是**诚实的范围**：Crossref/OpenAlex 的开放获取链接形态不一，宁可少读不可假读（ADR-017 同一原则）。排序以可读性为首键是实测倒逼的：2026-11-16 首次实跑按 tier 排序，选中的 3 篇全是 DOI 落地页，3/3 读不到 | ACTIVE |
 
 ## 阶段状态
 
@@ -124,7 +125,7 @@ Supervisor 独占预算（`search_calls` / `sources_discovered`）与事件；pr
 |-------|----|------|------|------|
 | P0 Foundation | W1 | 脚手架·模型·SQLite·repository·LLMProvider·事件·health | pytest 全绿 + /health 200 | ✅ DONE |
 | P1 Vertical Slice | W1 | 本地论文→证据→主张→memo | 6 主张（4 SUPPORTED/2 UNSUPPORTED）·链可查 | ✅ DONE |
-| P2 Source Discovery | W2 | 搜索抽象·规范化·版本合并·canonical work·核验 | 真实跑 26 候选/23 works；arXiv+会议版合并；verified 可分 | ✅ 元数据面 DONE / **全文与单命令收口中**（仓库仍无取回代码，见 HD-018 与计划 `docs/superpowers/plans/2026-11-16-p2-fulltext-closeout.md`；ADR-038 待落地） |
+| P2 Source Discovery | W2 | 搜索抽象·规范化·版本合并·canonical work·核验 | 真实跑 26 候选/23 works；arXiv+会议版合并；verified 可分 | ✅ **DONE**（元数据面 2026-11-12 落地；全文取回与「一条命令」2026-11-16 收口，ADR-038，实跑 `run_e6c4b65ce27d` 见 `docs/evaluation/2026-11-16-p2-live-run.md`） |
 | P3 Evidence Quality | W2 | 多格式加载·分块落库·精确偏移·定量证据 | 分块带溯源；证据偏移逐字可验证；定量成表 | ✅ DONE |
 | P4 Claim Synthesis | W3 | 块级 scope·identity 键·按身份合并·支撑性标记 | Rain100H/SIDD 不合并；跨源同值合并；4 SUPPORTED/2 UNSUPPORTED | ✅ DONE |
 | P5 Contradiction | W3 | 四值方向·四类条件与继承·候选配对·级联判定·run 作用域落库 | 26 fixtures 全通过（回归锁，非独立验证）；留出集 1049 候选对 → 30 判定，真矛盾 0（预期） | ✅ DONE |
@@ -164,7 +165,8 @@ CLI（主接口）：`research-os run/status/claims/report/inspect-claim` · **`
 21. S4 报告里 `identity_key` 唯一数 / 合并组数**没有 before**：既有报告没有这两个指标，本轮未新增采集脚本，因此只以「主张数 / 合并门槛 / 候选对」三格并列代替，不虚构 before。
 22. **审计的「存下来的字符区间」是假 100%**：`method_acquisition_audit.py` 的 `L3_linked` 数的是 `system_side` 返回的**内存对象**（`point.char_start is not None`），从不经过 `SqlMethodProfileRepository` 读回，所以库里存没存都恒为 `159/159`。要测「存下来的链接率」必须新增一条从仓库读回的统计——这是已知的度量缺口，不是缺陷修复。
 23. **L3 人工锚点未完成**（8/10）：`docs/evaluation/2026-11-16-l3-annotation2.json` 的 e09/e10 为空，`score_l3_annotation.py` 硬拒（`unfilled or invalid verdict`）；e02/e03/e06/e07 有 verdict 但缺 note。锚点补齐前，85% 支持率只有模型间一致性，没有人工对照。
-24. **memo 有两段是 Week-1 硬编码文案**：`# Scope and Search Strategy` 恒写「No live search was performed」，`# Candidate Research Gaps` 恒写「planned for Weeks 2–4」。P2 的 `discover` 已经落地，这两段会对**已发生的检索说谎**；修它需要把 run 的 discovery 事实接进 `RunGraph`，属 P6 收口项。
+24. **live 模式能读的面比能核验的面窄**：取全文只支持 arXiv id 或显式 `.pdf` URL。2026-11-16 实跑（`run_e6c4b65ce27d`）的 33 个 verified 版本里只有 **18** 个可读，其余是 DOI 落地页/`WEB` tier（Crossref 给的出版社页）。上限一开就会把额度花在读不到的源上——版本排序因此改成「可读性优先」（ADR-038）。扩到出版社/开放获取链接是独立立项，不是本轮的 bug。
+25. **`SourceVersion.local_path` 记录的是相对 CWD 的路径**（实跑落库为 `data\pdfs\sv_…​.pdf`）。从仓库根运行可解析，换目录或换机器就读不到；memo 的 Sources 段会原样打印这个相对路径。
 
 ## 维护约定（代码注释规则）
 
@@ -202,6 +204,7 @@ CLI（主接口）：`research-os run/status/claims/report/inspect-claim` · **`
 | 2026-11-16 | L3 两次改口径 + 全文链接（会话增量）：① 整句引文**重新落地**（`66f11a9`，设计 §7.4 D33；此前 `2dc4c6b`→回滚 `0da3e5b`），5 条夹具改整句、prompt 加整句要求、40 篇重录，完整句率 98.1%，覆盖 `19/20`+`20/20` → `16/20`+`17/20`；② 三条陈述禁令初版压到 `11/20`+`15/20`，判为不值，回调为「某块不支持就跳过该要点」，得 **`14/20`+`14/20`（现役）**、模型间支持率 85%（17/3）；③ `MethodPoint.char_start/char_end` + `source_url` 落库（两列 + 迁移 + 往返用例）、memo 渲染 `_[4.2 · chars 8120-8206]_([source](url))`；测试 428→**450**（收集 430→452）。审计链接率仍读内存对象，恒 `159/159`（已知限制 22）；人工锚点 8/10（已知限制 23） |
 
 | 2026-11-16 | P2 收口计划入库（只写计划，未落代码）：`docs/superpowers/plans/2026-11-16-p2-fulltext-closeout.md`，6 任务 = `sources/fetch.py`（arXiv PDF 定位/下载/缓存/摘要 + 三类失败）/ `SqlSourceVersionRepository.update`（只写 `local_path`）/ `run_deep_read` + `_synthesize` 逐字抽出（不建第二个 work）/ `run --live`（与 `--source` 互斥）/ memo Scope+Gaps 据实 / 实跑收尾。阶段表 P2 行改「元数据面 DONE、全文与单命令收口中」；取回计数复用**既有** `sources_deep_read`（此前零写入点），不加字段不加迁移。HD-018。ADR-038 与已知限制 24 的关闭留给计划 Task 6。测试基线未动（450 passed / 452 collected） |
+| 2026-11-16 | P2 收口落地（6 任务，`35a6847`…）：`sources/fetch.py`（arXiv PDF 定位/下载/校验/缓存 + 三类失败）、`SqlSourceVersionRepository.update`（只写 `local_path`）、`run_deep_read`（复用已发现版本、不建第二个 work、`_synthesize` 从垂直切片逐字抽出、`sources_deep_read` 首个写入点）、`run --live`/`--max-sources`（与 `--source` 互斥、拒绝分支前置到 `init_db()` 之前）、memo Scope/Gaps/Executive 三段据实；测试 450→**471**（收集 452→**473**），既有 `test_vertical_slice.py` 3 条零改动。**实跑三轮**：① 3/3 读不到且 CLI `KeyError: 'report_path'` → 修两处（失败分支也写 memo 并返回路径；版本排序改「可读性优先」，实测官方 DOI 版本无 PDF 路由）；③ `run_e6c4b65ce27d` **fetched 1 / failed 0 / COMPLETED / exit 0**，memo 74 主张 / 425 证据 / 33 verified 中 1 篇读完。④ 3 篇跑 16 分钟卡在下载 → 查出缓存键用 `source_version_id` 导致同篇 30 MB 重复下载，改为 PDF URL 摘要（新增跨行命中用例）。新增 ADR-038；关闭旧已知限制 24（memo 硬编码文案），改记两条新限制（可读面 18/33、`local_path` 相对 CWD）。实跑记录 `docs/evaluation/2026-11-16-p2-live-run.md` |
 
 `ADR-031` 只覆盖 §2.5 的 `contradiction judgment` 一项，其余语义判断场景的确定性实现未逐项登记 deviation ADR，单独立项处理。
 
