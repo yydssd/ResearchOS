@@ -221,8 +221,11 @@
   1. **给下载加总时长或最低速率闸门**（如 max 120 s / 或 < 5 KB/s 持续 10 s 即 abort，记 `NETWORK_ERROR` 并落 `stage=fetch` 失败事件）。理由是 `timeout=30.0` 只是单次 socket 操作超时，16 KB/s 的滴流可以合法地跑 10 分钟；现状是「能读完的就是慢，读不完的无法区分」。
   2. **把 live 流程拆事务**（至少 discovery 先 commit 一次，取全文各自 commit）。现状单 `session_scope()` 包住整条流程，进程被杀即整轮回滚——不只是「崩溃丢结果」，而是**连诊断数据都没有**（选中了哪几篇、下载到哪一步，全部查不到）。
 - **理由**：两条都不是性能优化，而是**可观测性**：本轮两次都因为「查不到库里有什么」而只能靠猜。1 让失败有明确类别与时长上界；2 让中断也留下可审计的中间态。
-- **状态**：**PROPOSED（待拍板，未实施）**
-- **影响**：1 改 `sources/fetch.py`（`fetch_pdf` 的读写循环 + 两条用例：慢速时 abort、正常速度不 abort）；2 改 `cli.py` 的 live 分支（事务边界 + 一条用例断言「中断后 discovery 结果仍在」）与「已知缺陷 C」的关闭记录。两条可以分开做，1 独立，2 影响所有 live 路径。
+- **状态**：**部分 ACTIVE**——第 2 项（拆事务/落盘点）**已落地并实测**；第 1 项（下载闸门）仍 PROPOSED（计划已按审验写死规则，等拍板）。
+- **落地结果（第 2 项）**：4 个提交点（CLI discovery 之后 1 个 + `run_deep_read` 循环内 3 个），2 条新用例，**两条都做过变异探针**：删掉 CLI 的 commit → 独立连接读到 `0` 行、用例变红；删掉循环里的 commit → 另一条「第一篇已可见」变红。人工 kill 实测 `run_4432973a9340`（54 候选，discovery 完成后 `Stop-Process -Force`）：`versions=54`、`with_local_path=0`、`sources_deep_read=0`、57 条 discovery 事件、status=`RESEARCHING`；对照第 ⑪ 轮 `run_92493101ac1d` 的 `versions=0`，「中断即零记录」修掉了。测试 487→**489 passed / 491 collected**。
+- **审验纠正的前提**：本仓库 `session_factory` 是 `expire_on_commit=False`，且 `run`/`version` 是 Pydantic 模型——`Session.refresh(run)` 会抛错，commit 后不需要刷新（原计划写反了，已改）。
+- **如实记档的残留**：下载成功→解析成功之间的**未捕获**异常仍整轮回滚（只留磁盘 PDF）；半完成轮的 `SOURCE_FETCHED`/`local_path` 会被事后 memo 计入「read」；memo 文件先于提交落盘，存在短暂文件/DB 不一致。
+- **影响**：第 2 项改动 `src/research_os/cli.py`（discovery 后 commit）、`src/research_os/orchestration/supervisor.py`（循环内 3 处 commit）、新增 `tests/unit/test_live_commits.py`（2 条）；无 schema 变更、无新字段、回退即删 4 处 `commit()`。第 1 项（待拍板）将改 `src/research_os/sources/fetch.py`（改流式 + 总时长/速率闸门 + 4 条用例），计划 §3 已写死规则与「会把 >1.9 MiB 的论文判失败」的代价。
 
 ---
 

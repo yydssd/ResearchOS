@@ -44,6 +44,10 @@ def _cmd_run(args: argparse.Namespace) -> int:
         run = supervisor.create_run(question_text=args.question, domain=args.domain)
         if args.live:
             discovered = supervisor.run_source_discovery(run.id, max_queries=2)
+            # Commit before the network gets a vote. Fetching takes minutes on a
+            # slow link and a killed process used to roll the whole run back,
+            # leaving no record of what was discovered (measured: zero versions).
+            session.commit()
             print(f"run_id:     {run.id}")
             print(f"queries:    {' | '.join(discovered['queries'])}")
             print(

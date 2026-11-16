@@ -750,6 +750,11 @@ class Supervisor:
                 )
                 run.warnings.append(f"FETCH_FAILED {version.id}: {exc}")
                 SqlRunRepository(self._session).update(run)
+                # Commit per source. A run killed later used to leave nothing
+                # behind at all - one transaction wrapped the whole live chain,
+                # so the answer to "which sources did it pick" was unavailable
+                # (measured: a stopped run kept zero versions).
+                self._session.commit()
                 continue
             version.local_path = str(outcome.path)
             repo.update(version)
@@ -767,6 +772,9 @@ class Supervisor:
                     {"source_version_id": version.id, "stage": "fetch"},
                     failure_type=exc.failure_type,
                 )
+                # The file is on disk, so the row saying where must survive this
+                # run. The counter below is not incremented: it means "read".
+                self._session.commit()
                 continue
             chunks.extend(chunk_pages(pages, version.id))
             fetched += 1
@@ -775,6 +783,11 @@ class Supervisor:
             # means "read", not "requested".
             run.budget.sources_deep_read += 1
             SqlRunRepository(self._session).update(run)
+            # After the counter, not before: `sources_deep_read` means "read", so
+            # a source whose text parsed and a source still downloading must not
+            # be committed at the same point. The budget is read once before this
+            # loop, so an intermediate state does not skew a later `remaining`.
+            self._session.commit()
 
         self._log(
             run.id, EventType.SOURCE_FETCHED, f"fetched {fetched} of {len(selected)}",
