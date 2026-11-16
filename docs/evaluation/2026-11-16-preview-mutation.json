@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "generated_at": "2026-11-16",
+    "purpose": "Mutation probe for the HD-022-E arXiv HTML preview layer. Every mutation was applied on a throwaway copy outside D:\\ResearchOS; the real repo src/ was never modified (verified by sha256 and git diff).",
+    "copy_root": "C:\\Users\\11453\\AppData\\Local\\Temp\\researchos_mut_20261116",
+    "python": "D:/Anaconda/envs/reOS/python.exe",
+    "pytest_command_template": "python -m pytest -o addopts= -q --basetemp=<copy>/.pytest_tmp_<MUT>",
+    "baseline": {
+      "passed": 514,
+      "skipped": 2,
+      "collected": 516,
+      "note": "502 pre-preview baseline + 12 new cases (7 in test_html_fetch_limits.py, 5 in test_preview_semantics.py). The third skip that appears in a stripped copy is test_fixture_provenance.py, which needs the gitignored .holdout_cache; it passes in the real repo."
+    },
+    "backup_hashes_sha256": {
+      "src/research_os/orchestration/supervisor.py": "3F1E9A1E0CD8E4122D53C574C456AA34517575707A0EC98FB4719C21344DE3DE",
+      "src/research_os/reporting/memo.py": "27B25F3459EBFB94713CA7F3FCAB56AB32C46E21C5E7B5F033DCDED28905EBF1",
+      "src/research_os/sources/fetch.py": "71C2EF3A8FB2AC39CC42082ABBCEE4AAEBF2A7826C610595D32DEE579D44C863"
+    },
+    "restore_policy": "After each mutation the pristine backup was copied back and its sha256 was re-verified against the hash above; all three files matched after M1-M10."
+  },
+  "mutations": [
+    {
+      "id": "M1",
+      "file": "src/research_os/orchestration/supervisor.py",
+      "location": "run_deep_read loop, preview guard",
+      "original": "            if preview:\n                self._preview(version, repo=repo, run=run, client=client)",
+      "mutated": "            if False and preview:\n                self._preview(version, repo=repo, run=run, client=client)",
+      "nodes_run": [
+        "tests/unit/test_preview.py",
+        "tests/integration/test_preview_semantics.py"
+      ],
+      "result": {"passed": 5, "failed": 2, "skipped": 0},
+      "red_tests": [
+        "tests/unit/test_preview.py::test_a_preview_is_recorded_but_never_counted_as_a_read",
+        "tests/integration/test_preview_semantics.py::test_preview_on_writes_into_the_html_cache_and_records_one_event"
+      ],
+      "evidence": "Both red on `assert stored.preview_path is not None` -> `AssertionError: assert None is not None` (test_preview.py:62, test_preview_semantics.py:170).",
+      "verdict": "killed",
+      "elapsed_s": 12.969
+    },
+    {
+      "id": "M2",
+      "file": "src/research_os/orchestration/supervisor.py",
+      "location": "_preview, persistence of preview_path",
+      "original": "        version.preview_path = str(text_path)\n        repo.update(version)",
+      "mutated": "        version.preview_path = str(text_path)",
+      "nodes_run": [
+        "tests/unit/test_preview.py",
+        "tests/integration/test_preview_semantics.py"
+      ],
+      "result": {"passed": 5, "failed": 2, "skipped": 0},
+      "red_tests": [
+        "tests/unit/test_preview.py::test_a_preview_is_recorded_but_never_counted_as_a_read",
+        "tests/integration/test_preview_semantics.py::test_preview_on_writes_into_the_html_cache_and_records_one_event"
+      ],
+      "evidence": "Both red on `assert stored.preview_path is not None` -> `AssertionError: assert None is not None` (test_preview.py:62, test_preview_semantics.py:170): the in-memory attribute was set but never persisted, so the reloaded row has preview_path=None.",
+      "verdict": "killed",
+      "elapsed_s": 3.695
+    },
+    {
+      "id": "M3",
+      "file": "src/research_os/reporting/memo.py",
+      "location": "Sources section, preview-only annotation",
+      "original": "        if getattr(sv, \"preview_path\", None) and not sv.local_path:",
+      "mutated": "        if False:",
+      "nodes_run": [
+        "tests/unit/test_preview.py",
+        "tests/integration/test_preview_semantics.py"
+      ],
+      "result": {"passed": 6, "failed": 1, "skipped": 0},
+      "red_tests": [
+        "tests/unit/test_preview.py::test_a_preview_is_recorded_but_never_counted_as_a_read"
+      ],
+      "evidence": "Red at test_preview.py:79: `assert \"preview only\" in result[\"memo\"]` -> `AssertionError: assert 'preview only' in '# Research Question\\n\\nDoes spatial conditioning help restoration?…'`; the rendered Sources line has no preview-only suffix.",
+      "verdict": "killed",
+      "elapsed_s": 3.695
+    },
+    {
+      "id": "M4",
+      "file": "src/research_os/sources/fetch.py",
+      "location": "arxiv_html_url, identity recovery",
+      "original": "    arxiv_id = (\n        version.arxiv_id\n        or _arxiv_id_from_doi(version.doi)\n        or _arxiv_id_from_url(version.pdf_url)\n        or _arxiv_id_from_url(version.url)\n    )",
+      "mutated": "    arxiv_id = (\n        version.arxiv_id\n        or _arxiv_id_from_doi(version.doi)\n        or _arxiv_id_from_url(version.url)\n    )",
+      "nodes_run": [
+        "tests/unit/test_fetch.py",
+        "tests/unit/test_html_fetch_limits.py"
+      ],
+      "result": {"passed": 29, "failed": 1, "skipped": 0},
+      "red_tests": [
+        "tests/unit/test_fetch.py::test_the_html_address_is_found_through_a_pdf_url_too"
+      ],
+      "evidence": "Red at test_fetch.py:373: `assert arxiv_html_url(version) == \"https://arxiv.org/html/2003.06792\"` -> `AssertionError: assert None == 'https://arxiv.org/html/2003.06792'` (publisher DOI + pdf_url pointing at arXiv, no arxiv_id).",
+      "verdict": "killed",
+      "elapsed_s": 3.701
+    },
+    {
+      "id": "M5",
+      "file": "src/research_os/orchestration/supervisor.py",
+      "location": "_preview, empty-extraction early-out",
+      "original": "        if not pages:\n            return",
+      "mutated": "        if False:\n            return",
+      "nodes_run": [
+        "tests/unit/test_preview.py",
+        "tests/integration/test_preview_semantics.py"
+      ],
+      "result": {"passed": 6, "failed": 1, "skipped": 0},
+      "red_tests": [
+        "tests/integration/test_preview_semantics.py::test_preview_with_no_extracted_text_is_skipped_without_file_or_event"
+      ],
+      "evidence": "Red at test_preview_semantics.py:119: `assert stored.preview_path is None` -> `AssertionError: assert '…\\html\\v1h-preview.txt' is None`; a boilerplate-only HTML shell produced an empty preview text file and a persisted preview_path.",
+      "verdict": "killed",
+      "elapsed_s": 3.761
+    },
+    {
+      "id": "M6",
+      "file": "src/research_os/sources/fetch.py",
+      "location": "_preview_name, HTML cache namespace",
+      "original": "    return _cache_name(url, tag=f\"{_CACHE_VERSION}h\").removesuffix(\".pdf\") + \".html\"",
+      "mutated": "    return _cache_name(url).removesuffix(\".pdf\") + \".html\"",
+      "nodes_run": [
+        "tests/unit/test_fetch.py",
+        "tests/unit/test_html_fetch_limits.py"
+      ],
+      "result": {"passed": 29, "failed": 1, "skipped": 0},
+      "red_tests": [
+        "tests/unit/test_fetch.py::test_html_preview_has_its_own_cache_and_skips_the_pdf_magic_check"
+      ],
+      "evidence": "Red at test_fetch.py:349: `assert out.path.name.startswith(\"v1h-\") and out.path.suffix == \".html\"` -> False; the file landed as `v1-fa1fbecf168aee52.html`, back in the PDF `v1-` namespace.",
+      "verdict": "killed",
+      "elapsed_s": 3.422
+    },
+    {
+      "id": "M7",
+      "file": "src/research_os/orchestration/supervisor.py",
+      "location": "_preview, event type",
+      "original": "            EventType.SOURCE_PREVIEWED,\n            f\"previewed: {version.title}\",",
+      "mutated": "            EventType.SOURCE_FETCHED,\n            f\"previewed: {version.title}\",",
+      "nodes_run": [
+        "tests/unit/test_preview.py",
+        "tests/integration/test_preview_semantics.py"
+      ],
+      "result": {"passed": 5, "failed": 2, "skipped": 0},
+      "red_tests": [
+        "tests/unit/test_preview.py::test_a_preview_is_recorded_but_never_counted_as_a_read",
+        "tests/integration/test_preview_semantics.py::test_preview_on_writes_into_the_html_cache_and_records_one_event"
+      ],
+      "evidence": "Red at test_preview.py:75: `assert len(events) == 1` -> `assert 0 == 1` where events are filtered to EventType.SOURCE_PREVIEWED; the preview was logged as SOURCE_FETCHED instead.",
+      "verdict": "killed",
+      "elapsed_s": 3.683
+    },
+    {
+      "id": "M8",
+      "file": "src/research_os/sources/fetch.py",
+      "location": "_download_to, total-time backstop",
+      "original": "                    if elapsed > max_seconds:",
+      "mutated": "                    if False:",
+      "nodes_run": [
+        "tests/unit/test_fetch.py",
+        "tests/unit/test_html_fetch_limits.py"
+      ],
+      "result": {"passed": 28, "failed": 2, "skipped": 0},
+      "red_tests": [
+        "tests/unit/test_html_fetch_limits.py::test_default_total_budget_stops_a_trickling_html_download",
+        "tests/unit/test_fetch.py::test_a_transfer_that_never_ends_is_stopped_by_the_total_budget"
+      ],
+      "evidence": "Both `with pytest.raises(PdfFetchError)` blocks failed with `Failed: DID NOT RAISE PdfFetchError` (limits:88, fetch:245). The second red is the collateral PDF-path case sharing the same gate; the HTML default-budget case is the one this mutation targets.",
+      "verdict": "killed",
+      "elapsed_s": 3.420
+    },
+    {
+      "id": "M9",
+      "file": "src/research_os/sources/fetch.py",
+      "location": "_download_to, byte cap",
+      "original": "                    if total > max_bytes:",
+      "mutated": "                    if False:",
+      "nodes_run": [
+        "tests/unit/test_fetch.py",
+        "tests/unit/test_html_fetch_limits.py"
+      ],
+      "result": {"passed": 28, "failed": 2, "skipped": 0},
+      "red_tests": [
+        "tests/unit/test_html_fetch_limits.py::test_html_over_the_byte_cap_is_source_unavailable_and_leaves_nothing",
+        "tests/unit/test_fetch.py::test_an_oversized_body_is_rejected_and_leaves_nothing_behind"
+      ],
+      "evidence": "Both `pytest.raises(PdfFetchError)` blocks failed with `Failed: DID NOT RAISE PdfFetchError` (limits:114, fetch:164). The second red is the collateral PDF oversized-body case sharing the same cap.",
+      "verdict": "killed",
+      "elapsed_s": 3.420
+    },
+    {
+      "id": "M10",
+      "file": "src/research_os/sources/fetch.py",
+      "location": "_download_to, rolling rate floor",
+      "original": "                        if rate < min_rate:",
+      "mutated": "                        if False:",
+      "nodes_run": [
+        "tests/unit/test_fetch.py",
+        "tests/unit/test_html_fetch_limits.py"
+      ],
+      "result": {"passed": 27, "failed": 3, "skipped": 0},
+      "red_tests": [
+        "tests/unit/test_html_fetch_limits.py::test_html_trickling_below_the_rate_floor_is_a_network_error",
+        "tests/unit/test_fetch.py::test_a_stalled_transfer_gives_up_on_the_rate_floor",
+        "tests/unit/test_fetch.py::test_a_stalled_transfer_is_not_retried_on_the_other_host"
+      ],
+      "evidence": "All three `pytest.raises(PdfFetchError)` blocks failed with `Failed: DID NOT RAISE PdfFetchError` (limits:143, fetch:185, fetch:291). The two fetch.py reds are collateral PDF-path cases: the stalled-transfer abort and the no-retry-after-bytes rule both depend on the same rate floor.",
+      "verdict": "killed",
+      "elapsed_s": 3.507
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "killed": 10,
+    "survived": 0,
+    "survived_details": []
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "generated_at": "2026-11-16 23:03:41 +0800",
+    "script": "D:\\ResearchOS\\scripts\\preview_sampling.py",
+    "db": "sqlite:///D:/ResearchOS/research_os.db",
+    "cache_dir": "data\\html",
+    "cold_cache_dir": "C:\\Users\\11453\\AppData\\Local\\Temp\\preview_cold_n2ttnwuu",
+    "total_elapsed_s": 32.781,
+    "python": "D:\\Anaconda\\envs\\reOS\\python.exe",
+    "max_seconds_per_fetch": 180.0,
+    "note": "HTML only; PDFs are never downloaded. Hot passes must show request_count=0 and ~0.0 s."
+  },
+  "samples": [
+    {
+      "label": "a_has_arxiv_id",
+      "synthetic": false,
+      "source_version_id": "sv_5a7787c3c7ea",
+      "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+      "arxiv_id": "2504.14249",
+      "doi": null,
+      "pdf_url": null,
+      "url": "https://arxiv.org/abs/2504.14249",
+      "resolved_html_url": "https://arxiv.org/html/2504.14249",
+      "passes": [
+        {
+          "pass": "cold",
+          "cache_dir": "C:\\Users\\11453\\AppData\\Local\\Temp\\preview_cold_n2ttnwuu",
+          "cache_hit": false,
+          "request_count": 1,
+          "elapsed_s": 21.531,
+          "bytes": 591904,
+          "rate_b_s": 27490.8,
+          "status": "success",
+          "failure_type": null,
+          "reason": null,
+          "message": null,
+          "chars": 71769,
+          "blocks": 1090,
+          "txt_head_200": "## Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation\nBin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT. Affiliation: University of Tren",
+          "attempts": []
+        },
+        {
+          "pass": "hot",
+          "cache_dir": "C:\\Users\\11453\\AppData\\Local\\Temp\\preview_cold_n2ttnwuu",
+          "cache_hit": true,
+          "request_count": 0,
+          "elapsed_s": 0.0,
+          "bytes": 591904,
+          "rate_b_s": null,
+          "status": "success",
+          "failure_type": null,
+          "reason": null,
+          "message": null,
+          "chars": 71769,
+          "blocks": 1090,
+          "txt_head_200": "## Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation\nBin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT. Affiliation: University of Tren",
+          "attempts": []
+        },
+        {
+          "pass": "production_cache",
+          "cache_dir": "data\\html",
+          "cache_hit": true,
+          "request_count": 0,
+          "elapsed_s": 0.0,
+          "bytes": 591904,
+          "rate_b_s": null,
+          "status": "success",
+          "failure_type": null,
+          "reason": null,
+          "message": null,
+          "chars": 71769,
+          "blocks": 1090,
+          "txt_head_200": "## Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation\nBin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT. Affiliation: University of Tren",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "label": "b_resolved_from_doi_or_url",
+      "synthetic": false,
+      "source_version_id": "sv_e2a30c63ce5f",
+      "title": "All-in-One Weather-Degraded Image Restoration Via Adaptive Degradation-Aware Self-Prompting Model",
+      "arxiv_id": null,
+      "doi": "10.1109/tmm.2025.3535316",
+      "pdf_url": "https://arxiv.org/pdf/2411.07445",
+      "url": "https://doi.org/10.1109/tmm.2025.3535316",
+      "resolved_html_url": "https://arxiv.org/html/2411.07445",
+      "passes": [
+        {
+          "pass": "cold",
+          "cache_dir": "C:\\Users\\11453\\AppData\\Local\\Temp\\preview_cold_n2ttnwuu",
+          "cache_hit": false,
+          "request_count": 1,
+          "elapsed_s": 8.797,
+          "bytes": 481276,
+          "rate_b_s": 54709.1,
+          "status": "success",
+          "failure_type": null,
+          "reason": null,
+          "message": null,
+          "chars": 47989,
+          "blocks": 1010,
+          "txt_head_200": "## All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model\nYuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January ",
+          "attempts": []
+        },
+        {
+          "pass": "hot",
+          "cache_dir": "C:\\Users\\11453\\AppData\\Local\\Temp\\preview_cold_n2ttnwuu",
+          "cache_hit": true,
+          "request_count": 0,
+          "elapsed_s": 0.0,
+          "bytes": 481276,
+          "rate_b_s": null,
+          "status": "success",
+          "failure_type": null,
+          "reason": null,
+          "message": null,
+          "chars": 47989,
+          "blocks": 1010,
+          "txt_head_200": "## All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model\nYuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January ",
+          "attempts": []
+        },
+        {
+          "pass": "production_cache",
+          "cache_dir": "data\\html",
+          "cache_hit": true,
+          "request_count": 0,
+          "elapsed_s": 0.0,
+          "bytes": 481276,
+          "rate_b_s": null,
+          "status": "success",
+          "failure_type": null,
+          "reason": null,
+          "message": null,
+          "chars": 47989,
+          "blocks": 1010,
+          "txt_head_200": "## All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model\nYuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January ",
+          "attempts": []
+        }
+      ]
+    },
+    {
+      "label": "c_arxiv_id_without_html",
+      "synthetic": true,
+      "source_version_id": "sv_8ae6ff3d0c09",
+      "title": "synthetic probe: 1801.04012",
+      "arxiv_id": "1801.04012",
+      "doi": null,
+      "pdf_url": null,
+      "url": null,
+      "resolved_html_url": "https://arxiv.org/html/1801.04012",
+      "passes": [
+        {
+          "pass": "cold",
+          "cache_dir": "C:\\Users\\11453\\AppData\\Local\\Temp\\preview_cold_n2ttnwuu",
+          "cache_hit": false,
+          "request_count": 1,
+          "elapsed_s": 0.75,
+          "bytes": 0,
+          "rate_b_s": null,
+          "status": "failure",
+          "failure_type": "SOURCE_UNAVAILABLE",
+          "reason": "HTTP_404",
+          "message": "sv_8ae6ff3d0c09: HTTP 404",
+          "chars": null,
+          "blocks": null,
+          "txt_head_200": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "elapsed_s": 0.75,
+              "failure_type": "SOURCE_UNAVAILABLE",
+              "reason": "HTTP_404",
+              "message": "sv_8ae6ff3d0c09: HTTP 404"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "d_no_arxiv_identity",
+      "synthetic": false,
+      "source_version_id": "sv_448bb99e5b4d",
+      "title": "Dairnet: Degradation-Aware All-in-One Image Restoration Network with Cross-Channel Feature Interaction",
+      "arxiv_id": null,
+      "doi": "10.2139/ssrn.5365629",
+      "pdf_url": null,
+      "url": "https://doi.org/10.2139/ssrn.5365629",
+      "resolved_html_url": null,
+      "passes": [
+        {
+          "pass": "guarded",
+          "cache_dir": "data\\html",
+          "cache_hit": false,
+          "request_count": 0,
+          "elapsed_s": 0.0,
+          "bytes": 0,
+          "rate_b_s": null,
+          "status": "failure",
+          "failure_type": "SOURCE_UNAVAILABLE",
+          "reason": "NO_ARXIV_IDENTITY",
+          "message": "sv_448bb99e5b4d: no arXiv id, so no HTML full text",
+          "chars": null,
+          "blocks": null,
+          "txt_head_200": null,
+          "attempts": [
+            {
+              "attempt": 1,
+              "elapsed_s": 0.0,
+              "failure_type": "SOURCE_UNAVAILABLE",
+              "reason": "NO_ARXIV_IDENTITY",
+              "message": "sv_448bb99e5b4d: no arXiv id, so no HTML full text"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "memo_preview_run": {
+    "db_path": "C:\\Users\\11453\\AppData\\Local\\Temp\\preview_eval_exmgscjt\\eval.db",
+    "reports_dir": "C:\\Users\\11453\\AppData\\Local\\Temp\\preview_memo_lnchkqq2",
+    "html_url": "https://arxiv.org/html/2003.06792",
+    "html_cache_hit": true,
+    "run_id": "run_eb619ab6fa42",
+    "status": "FAILED",
+    "fetched": 0,
+    "failed": 1,
+    "html_request_count": 0,
+    "html_requests": [],
+    "stored_preview_path": "data\\html\\v1h-b9e7d2259a5e2430.txt",
+    "stored_local_path": null,
+    "previewed_events": [
+      {
+        "event_type": "SOURCE_PREVIEWED",
+        "message": "previewed: Learning Enriched Features for Real Image Restoration and Enhancement",
+        "payload": {
+          "source_version_id": "sv_06eb25010595",
+          "url": "https://arxiv.org/html/2003.06792",
+          "chars": 37587,
+          "blocks": 513
+        }
+      }
+    ],
+    "fetch_failures": [
+      {
+        "event_type": "FAILURE",
+        "message": "fetch failed: Learning Enriched Features for Real Image Restoration and Enhancement: stalled",
+        "failure_type": "NETWORK_ERROR"
+      }
+    ],
+    "warnings": [
+      "FETCH_FAILED sv_06eb25010595: stalled"
+    ],
+    "report_path": "C:\\Users\\11453\\AppData\\Local\\Temp\\preview_memo_lnchkqq2\\run_eb619ab6fa42.md",
+    "sources_section_memo": "# Sources\n\n- Learning Enriched Features for Real Image Restoration and Enhancement (conference) — https://arxiv.org/abs/2003.06792 (preview only: data\\html\\v1h-b9e7d2259a5e2430.txt)\n"
+  },
+  "summary": {
+    "n_samples": 4,
+    "success_passes": 6,
+    "cold_success": 2,
+    "hot_success": 2,
+    "failures": {
+      "SOURCE_UNAVAILABLE": {
+        "HTTP_404": 1,
+        "NO_ARXIV_IDENTITY": 1
+      }
+    },
+    "cold_pass_elapsed_s": [
+      21.531,
+      8.797,
+      0.75
+    ],
+    "hot_pass_elapsed_s": [
+      0.0,
+      0.0
+    ],
+    "cold_total_s": 31.078,
+    "cold_success_elapsed_s": 30.328,
+    "hot_total_s": 0.0,
+    "cold_bytes": 1073180,
+    "average_rate_b_s": 35385.8,
+    "linearity_note": "Per-paper cold elapsed vs bytes is reported in samples[].passes; hot passes are cache reads with no network leg. Cold throughput varies per paper, so cost scales with bytes but not at a fixed rate."
+  }
+}
