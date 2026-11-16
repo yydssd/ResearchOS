@@ -188,7 +188,7 @@ def _cache_name(url: str) -> str:
 
 ## 验收（逐条可查）
 
-> 状态（2026-11-16 实施完毕）：Task 1–4 全部落地，测试 **475 → 487 passed / 477 → 489 collected**（新增 12 条：providers 7、resolver 1、fetch 2、repositories 1、memo 1）。缓存文件已无损改名并验证零请求命中。**唯一没做的是联网复测**（链路问题，见评估报告 §8）。
+> 状态（2026-11-16 实施完毕）：Task 1–4 全部落地，测试 **475 → 487 passed / 477 → 489 collected**（新增 12 条：providers 7、resolver 1、fetch 2、repositories 1、memo 1）。缓存文件已无损改名并验证零请求命中。**联网复测也做了**（第 ⑨ 轮 `run_aeaad45142e9`）：33 / 30 / 33、`fetched 1 / failed 0` / COMPLETED / exit 0 / 275 s；同批可读面 **8 → 18（+10，零损失）**。多篇吞吐仍未测。
 
 | # | 判据 | 查法 |
 |---|---|---|

@@ -193,7 +193,7 @@
   4. **memo 写明选源规则**（「读完的这几篇是按什么顺序选的」）。理由是 arXiv 2609.26977 把 tie 规则列为报告的一部分；对照本仓库，memo 只说「33 verified 中 1 篇读完」，读者无法判断这 1 篇是可读性最高的还是碰巧排前的。改动是一句文本 + 一条用例。
 - **理由**：这四项都能单独成立、单独回退，且都不触及证据口径（不改变「什么算证据」）。放在一处是为了让用户一次看到代价：1 与 3 会改动既有产物（可读面数字、缓存文件），2 会改动 live 时长，4 只改文案。**不擅自实施**的原因：1 与 3 会重写已经交付的评估数字，须由用户决定是「先修好再评」还是「先记着、等 P8 一起改」。
 - **状态**：ACTIVE（用户「都可以加上」= 四项全批，已全部落地，计划 `docs/superpowers/plans/2026-11-16-hd020-live-fidelity.md`）
-- **落地结果**：① `pdf_url` 进了数据面（`SourceCandidate`/`SourceVersion` + 两张表 + `_ADDED_COLUMNS` 迁移 + repo 往返），OpenAlex/Crossref/arXiv 三家都产出它，`pdf_url_for` 以它为第一优先；② `ArxivProvider` 3 秒间隔（实例级，`clock`/`sleep` 可注入）；③ `_cache_name` 带 `v1-`，现存两个可确定的文件已无损改名并在真实目录上零请求命中；④ memo Scope 段写明 `most-readable-first` 规则。测试 475→**487**（收集 477→**489**）。**可读面是否真的从 18/33 变宽、以及多篇吞吐，仍未联网复测**（限制 26）；ADR-038 与限制 24/27 已同步改口径。
+- **落地结果**：① `pdf_url` 进了数据面（`SourceCandidate`/`SourceVersion` + 两张表 + `_ADDED_COLUMNS` 迁移 + repo 往返），OpenAlex/Crossref/arXiv 三家都产出它，`pdf_url_for` 以它为第一优先；② `ArxivProvider` 3 秒间隔（实例级，`clock`/`sleep` 可注入）；③ `_cache_name` 带 `v1-`，现存两个可确定的文件已无损改名并在真实目录上零请求命中；④ memo Scope 段写明 `most-readable-first` 规则。测试 475→**487**（收集 477→**489**）。**第 ⑨ 轮复测（`run_aeaad45142e9`）成功**：33 verified 中两种口径对比 **可读 8 → 18（+10，零损失）**，`--max-sources 1` 读到 TransWeather（出版社 DOI、`arxiv_id` 为空，修前不可读），275 s / exit 0。**多篇吞吐仍未测得**；ADR-038 与限制 24/27 已同步改口径。
 - **影响**：四项落地时的具体选择——① 排除 `oa_url`（只用 location 级 `pdf_url`，因为 OpenAlex 明说 `oa_url` 可能是落地页）；② 节流放在 provider 实例层（覆盖同 run 内多 query；两次独立 run 是不同的进程，不共享状态，故**不声称跨 run 合规**）；③ 键格式以 `v1` 起步，现存两个 URL 可确定的缓存文件已无损改名；④ 用例 `test_the_scope_says_how_sources_were_chosen`。ADR-038 的地址优先级与缓存键、限制 24/27 均已同步改口径；评估报告 §8 记录「未联网复测」。
 
 ---
