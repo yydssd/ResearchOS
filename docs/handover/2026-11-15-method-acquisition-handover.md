@@ -15,26 +15,34 @@
 ## 0. 一句话状态
 
 `method-acquisition-audit` 已**快进合并进 `master`**（本地，未推送），分支已删。
-`master` 现在 `e248067` 之上 **72 个提交**（含本条）：S1 16 个、S2 11 个、S3 10 个、S4 8 个、L3 provider 4 个，其余是度量与文档。
+`master` 现在 `e248067` 之上 **98 个提交**（截至 `1baef11`；本节这批文档修正之后 +1，读到时请自己
+`git rev-list --count e248067..HEAD` 复跑）：S1 16 个、S2 11 个、S3 10 个、S4 8 个、
+L3 provider 与录制 4 个，其余 49 个是度量、夹具、文档与 2026-11-16 会话（见 §14）。
 
 **S1 5/5、S2 6/6、S3 8/8、S4 7/7 全部收官；方法获取四阶段到此结束**（判据见各自计划的验收表）。
 **下一步不是 S5**：剩下的都是设计 §12 的独立立项（域名词表、架构身份、来源权威层级、§19 源码检查）。
 
-本轮实测：**`428 passed, 2 skipped`**、**`430 tests collected`**、工作区干净。
+本轮实测：**`450 passed, 2 skipped`**、**`452 tests collected`**、工作区干净。
 （命令见 §6，跑法有坑见 §10。）
+
+> **时效提醒**：本节及 §1/§4/§6/§9 的数字已在 2026-11-16 按实测回改过一次。
+> §14 之后再有新会话，先跑 §6 的两条命令再引用这里的数，不要直接沿用。
 
 ---
 
 ## 1. 接手第一步
 
-```bash
-cd /d/ResearchOS
-git log --oneline master..HEAD | head -20    # 35 个提交
-git status --short                            # 应为空
-"D:/Anaconda/envs/reOS/python.exe" -m pytest -o addopts="" -q --basetemp=.pytest_tmp_h1
+```powershell
+Set-Location -LiteralPath "D:\ResearchOS"
+git rev-list --count e248067..HEAD            # 截至上一版交接为 98，复跑取当前值
+git status --short                            # 应为空；只允许 .claude/skills/ 的无害警告
+"D:/Anaconda/envs/reOS/python.exe" -m pytest -o addopts="" -q --basetemp=.pytest_tmp_h2   # 每次换新目录名
 ```
 
 仓库在 `D:\ResearchOS`（**不在**当前 workspace 目录内），解释器是 conda 环境 `reOS`。
+
+注意两点：本机 shell 是 PowerShell 7，`cd /d/ResearchOS` 这类 bash 写法直接用会失败；
+`master..HEAD` 在当前分支上恒为空（已合并进 master），要看增量用 `e248067..HEAD`。
 
 ---
 
@@ -77,10 +85,10 @@ before/after 差异无法归因到具体一项。按依赖排序拆四刀，**�
 
 | 阶段 | 范围 | 独立理由 | 状态 |
 |---|---|---|---|
-| **S1** | `protocol`→`unit` 语义修正 | 修一个**既有缺陷**，与方法获取无关；可单独回滚 | **进行中（3/5）** |
-| **S2** | 确定性 L1/L2/L4 + `MethodProfile`/`MethodSetup`/`MethodPoint` + 存储 + memo + **审计脚本扩展** | 不碰 identity，不改主张数，可独立度量 | 未开始 |
-| **S3** | L3：同步 `MethodDescriber` + async 适配器 + provider 配置 + 预算计数 + 4 个事件 + 录制回放 | 依赖 S2 的表；async / 预算 / 配置是独立风险面 | 未开始 |
-| **S4** | `conditions` 新增 `scale=`/`protocol=` + **按 kind 的 provenance** + 级联安全 + before/after 三份报告 | 只有它改变主张宇宙，必须独占一个度量周期 | 未开始 |
+| **S1** | `protocol`→`unit` 语义修正 | 修一个**既有缺陷**，与方法获取无关；可单独回滚 | **已收官（5/5）** |
+| **S2** | 确定性 L1/L2/L4 + `MethodProfile`/`MethodSetup`/`MethodPoint` + 存储 + memo + **审计脚本扩展** | 不碰 identity，不改主张数，可独立度量 | **已收官（6/6）** |
+| **S3** | L3：同步 `MethodDescriber` + async 适配器 + provider 配置 + 预算计数 + 4 个事件 + 录制回放 | 依赖 S2 的表；async / 预算 / 配置是独立风险面 | **已收官（8/8）** |
+| **S4** | `conditions` 新增 `scale=`/`protocol=` + **按 kind 的 provenance** + 级联安全 + before/after 三份报告 | 只有它改变主张宇宙，必须独占一个度量周期 | **已收官（7/7）** |
 
 两条顺序约束，违反任一条都要推倒重来：
 
@@ -147,28 +155,51 @@ L1 产出 32 个名字，三条判据（逐字子串 / 独立构式 / 非片段�
 
 ---
 
-## 6. 当前基线证据（本轮实测，非推算）
+## 6. 当前基线证据（2026-11-16 实测，非推算）
+
+```powershell
+Set-Location -LiteralPath "D:\ResearchOS"
+"D:/Anaconda/envs/reOS/python.exe" -m pytest -o addopts="" -q --basetemp=.pytest_tmp_h1x
+450 passed, 2 skipped, 1 warning in 19.10s
+
+"D:/Anaconda/envs/reOS/python.exe" -m pytest -o addopts="" -q --collect-only --basetemp=.pytest_tmp_h1y
+452 tests collected in 1.11s
+```
+
+基线演进：`326 → 327 → 330 → 331 → 332 → 333`（S1 收官）→ `374/376`（S2）→ `408/410`（S3）
+→ `418/420`（S4）→ `428/430`（L3 provider +10 条，全部是 MockTransport 离线用例：客户端 5、
+工厂 2、录制脚本 3）→ **`450/452`**（2026-11-16 会话 +22，字符偏移相关）。
+`collected = passed + skipped`，`skipped` 恒为 2 条——两个数对不上就说明有用例被静默增删。
+
+S1 内的净增 7 条用例，全部对应真实缺陷或真实可观察面，没有为凑数写的断言。T4 的 1 条是 S1 的第 7 条
+（`333 - 332`），T5 只出文档，不改计数——这一点是判据：**S1 收官那一刻收集数不是 335 就说明有用例被静默删除**。
+
+### 6.1 当前四层度量（离线回放夹具，不花模型调用）
+
+```powershell
+"D:/Anaconda/envs/reOS/python.exe" scripts/method_acquisition_audit.py `
+    --labels tests/fixtures/method_acquisition/labels.json --describer recorded
+agent_in_mc|L1               A=20/20  C=16/20
+agent_in_mc|L2               A=20/20  C=20/20
+agent_in_mc|L3               A=20/20  C=14/20
+agent_in_mc|L4               A=20/20  C=20/20
+image_restoration|L1         A=20/20  C=16/20
+image_restoration|L2         A=20/20  C=20/20
+image_restoration|L3         A=20/20  C=14/20
+image_restoration|L4         A=19/20  C=19/19
+L3 存下来的字符区间        159/159（100%，但这是内存对象的数，不是库里的，见 §14.4）
+gaps 合计                  4 + 6 + 4 + 6 = 20
+```
+
+`C` 的分母逐格不同，**不要跨层或跨域比较 `C`**；`present < 5` 的格不读作趋势。
+把 `--describer recorded` 换成 `none`，L3 会变成 `C=0/20`、`gaps 48`——这一对是「没启用」与
+「启用了但没覆盖」的分界，改 L3 时先用它确认自己处在哪一侧。
+
+### 6.2 历史证据：S1 没有扰动已有度量（2026-11-15 复核，**不是当前数字**）
+
+重跑审计脚本（只读、`summarise` 为纯函数），当时八格为：
 
 ```
-$ cd /d/ResearchOS && "D:/Anaconda/envs/reOS/python.exe" -m pytest -o addopts="" -q --basetemp=.pytest_tmp_p4_final
-428 passed, 2 skipped, 1 warning in 38.53s
-
-$ ... --collect-only -q --basetemp=.pytest_tmp_p4_collect
-430 tests collected
-```
-
-（S4 收官时为 `418 passed / 420 collected`；L3 provider 阶段 +10 条用例 → `428 / 430`，增量全部是
-MockTransport 离线用例：客户端 5、工厂 2、录制脚本 3。）
-
-基线演进：`326 → 327 → 330 → 331 → 332 → 333 passed`（收集 `328 → 334 → 335`）。S1 内的净增 7 条用例，
-全部对应真实缺陷或真实可观察面，没有为凑数写的断言。T4 的 1 条是 S1 的第 7 条（`333 - 332`），
-T5 只出文档，不改计数——这一点是判据：**T5 之后收集数不是 335 就说明有用例被静默删除**。
-
-**S1 没有扰动已有度量**，证据是重跑审计脚本（只读、`summarise` 为纯函数）：
-
-```
-$ "D:/Anaconda/envs/reOS/python.exe" scripts/method_acquisition_audit.py \
-    --labels tests/fixtures/method_acquisition/labels.json
 agent_in_mc|L1   A=20/20 C=0/20    image_restoration|L1 A=20/20 C=0/20
 agent_in_mc|L2   A=20/20 C=10/20   image_restoration|L2 A=20/20 C=19/20
 agent_in_mc|L3   A=20/20 C=0/20    image_restoration|L3 A=20/20 C=0/20
@@ -177,7 +208,8 @@ gaps 合计 105
 ```
 
 与 `docs/evaluation/2026-11-14-method-acquisition-audit.md` **逐格一致**（T4/T5 之后又重跑一次，
-仍逐格一致；`gaps` 八格合计仍为 105）。
+仍逐格一致；`gaps` 八格合计仍为 105）。这组数只用来证明 S1「零扰动」，**L1/L3 的 0 已被 S2/S3 改写**，
+引用当前值请用 §6.1。
 
 ---
 
@@ -277,22 +309,25 @@ T5 落地：`architect.md` 加 ADR-033 与已知限制第 13 条、维护记录�
 
 ### 后续待办（都不是 S5）
 
-- **L3 仍未测量**（已知限制 17）：provider 客户端、工厂 `openai` 分支与录制脚本已就绪（本阶段 4 个提交，
-  `418 → 428 passed` / `420 → 430 collected`），但仍未录任何数据。要动这一格只差一把 key + 一次
-  `scripts/record_method_descriptions.py` 运行。
+- **L3 已有数字，但还没有可信锚点**（已知限制 17 已部分解除，见 §14）：`tests/fixtures/method_descriptions/`
+  已有 **40 份录制**（`deepseek-flash` 录制、173 KB、已入库），`--describer recorded` 可离线复现
+  `14/20 + 14/20`、`gaps 20`。剩下两件小事：① 审计的链接率仍读内存对象（恒 `159/159`，见 §14.4）；
+  ② 人工锚点只填了 8/10（`2026-11-16-l3-annotation2.json` 的 e09/e10 为空，`score_l3_annotation.py`
+  会硬拒 `unfilled or invalid verdict: e09, e10`）。
 - **领域词表**（`lexicon.py` 只有图像复原）、**架构身份**（`components` 仍不进 identity）、**§8 来源权威层级**、**§19 源码检查**：各独立立项，见设计 §12。
-- 待办 #10：§21 / README 无方法抽取指标——报告已有四层度量，登记动作仍未做。
+- 待办 #10 **已完成（2026-11-15）**：`ResearchOS-Implementation-Plan.md` §21 新增 Method acquisition
+  小节（`A`/`C`/`gaps` 定义 + 三条读法 + L1 零容忍 + 行级覆盖不宣称精度），README 同步指标指引、
+  六类条件、五个新模块与两个脚本。
 - 存量库旧 `conditions_from=` 不迁移（已知限制 19）；`identity_key` 唯一数 / 合并组数没有 before（已知限制 21）。
 
 ### 仍未偿的小事
 
 - `memo.py` 的回退键 `fact.metric or fact.unit or "unspecified"` 语义正确，但**仍没有专门用例**，
   现有覆盖来自间接路径。S4 动 `conditions` 时会再碰 memo，那时一并定。
-- 待办 #10 **已完成**：`ResearchOS-Implementation-Plan.md` §21 新增 Method acquisition 小节，
-  README 同步指标指引与模块清单。
-- **L3 未测量**（已知限制 17）：客户端与录制脚本已在（`llm/openai_compat.py`、`scripts/record_method_descriptions.py`），
-  但 `tests/fixtures/method_descriptions/` 里一个录制文件都没有（目录也还不存在）。
-  这不是缺陷，是口径：审计报「LLM 未启用」，不报一个没测过的数字。
+- **L3 的 85% 支持率是模型判模型**，没有任何有效人工锚点（§14.5）。锚点表 8/10 已填，
+  e02/e03/e06/e07 有 verdict 但缺 note、e09/e10 空着；补齐前不要把这个 85% 当结论引用。
+- **`_locates` 的句界检查只看引文首尾**，不检查引文是否等于陈述的完整支撑范围——这是「补结论 /
+  放宽范围」仍能通过防线的原因，也是盲评里那 3 条不支持判定（17/3）的形态（rubric 待钉，见 §14.7 第 2 条）。
 - 设计 §13 现在有 D1–D31：D22–D31 是 S4 的（值/tier 分存、旧标记不迁移、正则不共享、
   `--ids-file`、主张数未上升、禁分隔符断言、两个脚本性质、任务顺序、代码块修正、`may_merge` 对照）。
 
