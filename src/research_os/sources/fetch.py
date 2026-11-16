@@ -28,6 +28,11 @@ DEFAULT_CACHE = Path("data") / CACHE_DIRNAME
 MAX_BYTES = 40_000_000
 TIMEOUT = 30.0
 _PDF_MAGIC = b"%PDF"
+# arXiv registers its preprints under this DOI prefix. OpenAlex returns them in
+# that form, so a run whose arXiv provider is down still holds readable ids (see
+# `docs/evaluation/2026-11-16-p2-live-run.md` §7: 6 of 36 verified rows were
+# `10.48550/arxiv.<id>` and the whole run ended unreadable without this).
+_ARXIV_DOI_PREFIX = "10.48550/arxiv."
 
 
 @dataclass(frozen=True)
@@ -49,15 +54,32 @@ class PdfFetchError(Exception):
         self.failure_type = failure_type
 
 
+def _arxiv_id_from_doi(doi: str | None) -> str | None:
+    """`10.48550/arXiv.2306.13090` -> `2306.13090`.
+
+    A provider that reports the DOI is reporting the same preprint the arXiv
+    provider would; refusing it would say "we cannot read this" about a paper
+    whose id we are holding.
+    """
+    if not doi:
+        return None
+    lowered = doi.strip().lower()
+    if not lowered.startswith(_ARXIV_DOI_PREFIX):
+        return None
+    return doi.strip()[len(_ARXIV_DOI_PREFIX) :] or None
+
+
 def pdf_url_for(version: SourceVersion) -> str | None:
     """The one address we know how to read (D3).
 
     `arxiv_id` wins over `url` because the record's `url` may point at an
-    abstract page while the id never does. A DOI landing page returns None:
-    we would rather report "cannot read" than scrape a publisher's HTML.
+    abstract page while the id never does; an arXiv DOI is accepted as the same
+    id spelled differently. A DOI landing page returns None: we would rather
+    report "cannot read" than scrape a publisher's HTML.
     """
-    if version.arxiv_id:
-        return f"https://arxiv.org/pdf/{version.arxiv_id}"
+    arxiv_id = version.arxiv_id or _arxiv_id_from_doi(version.doi)
+    if arxiv_id:
+        return f"https://arxiv.org/pdf/{arxiv_id}"
     if version.url and version.url.lower().endswith(".pdf"):
         return version.url
     return None
@@ -103,7 +125,6 @@ def fetch_pdf(
             FailureType.SOURCE_UNAVAILABLE,
             f"{version.id}: no addressable PDF (doi={version.doi}, url={version.url})",
         )
-
     destination = Path(cache_dir) / _cache_name(url)
     if destination.exists() and destination.stat().st_size > 0:
         return PdfFetched(

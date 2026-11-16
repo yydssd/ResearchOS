@@ -175,6 +175,8 @@
   1. **失败分支也写 memo 并返回 `report_path`**。原设计只让成功路径产出 memo；失败路径返回 `memo=""`、无 `report_path`，CLI 打印它时抛 `KeyError`，把「读不到」变成「崩溃」，恰好违反验收表第 4 条。
   2. **版本排序改为可读性优先**：`(有 arxiv_id ? 0 : 1, tier, year, id)`。原 D4 口径是 tier 优先；但 `OFFICIAL_PUBLICATION` 的字典序在 `PREPRINT` 之前、且官方版本多是 DOI 落地页（`pdf_url_for` 返回 `None`），于是 3 个额度全给了读不到的源——3/3 失败是可预期结果。这条**修改了 HD-018 未明写的排序口径**。
   3. **缓存文件名取 PDF URL 的 sha256 前 16 位**，取代 HD-018 写死的 `source_version_id`。每次 run 都为同一篇论文新建 `SourceVersion` 行，键必然不同：实测同一篇 arXiv 2501.12981 的 30 425 655 字节 PDF 在 `data/pdfs/` 里存在**两份**（`sv_0dc6f4b68fe5.pdf`、`sv_2bdf576982d3.pdf`）。**这一条明确取代 HD-018 的「缓存键 `source_version_id`」约束。**
+  4. **排序第 4 键改为内容键**（`arxiv_id`/`doi`/`url`），不再用行 id。行 id 每轮新铸，实测同一问题两次 run 选中两篇不同论文（2501.12981 → 2205.08839），使 ADR-038 写的「同一批输入读同样的源」跨 run 不成立。排序抽成 `_deep_read_order()` 以便单测。
+  5. **`pdf_url_for` 认 arXiv 的 DOI 形式**（`10.48550/arxiv.<id>`）。实测两轮 arXiv/Crossref 握手超时、只剩 OpenAlex 时，36 个 verified 全不可读，而其中 6 条带着这种 DOI——不认它，等于对着一篇手上有 id 的论文说「读不到」。
 - **理由**：三条都有实测数字支撑（同一输出/同一目录可复现），且都不改变「宁可少读不可假读」的原则。排序与缓存键改变的是**效率与命中率**，不是证据口径；失败写 memo 改变的是**可观测性**。
 - **状态**：ACTIVE（待用户复核）。若用户否决任一条，回退面很小：排序一处 sort key、缓存键一处 `_cache_name()`、失败分支一处写盘。
 - **影响**：`ADR-038` 已按本决策改写（含排序与缓存键）；`architect.md` 已知限制 24/25 记录可读面与 `local_path`；多篇吞吐与跨 run 联网命中**未验证**，已写进评估报告 §5。

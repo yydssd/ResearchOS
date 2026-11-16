@@ -42,6 +42,21 @@ def test_a_version_with_no_pdf_route_reports_none():
     assert pdf_url_for(SourceVersion(work_id="w", source_type=SourceType.WEB, title="t")) is None
 
 
+def test_an_arxiv_doi_is_a_readable_route():
+    """OpenAlex reports arXiv preprints as DOI 10.48550/arXiv.<id>. When the arXiv
+    provider times out, those rows are the only readable ids left (measured:
+    6 of 36 verified rows, whole run unreadable before this)."""
+    version = SourceVersion(
+        work_id="w", source_type=SourceType.WEB, title="t", doi="10.48550/arXiv.2306.13090"
+    )
+    assert pdf_url_for(version) == "https://arxiv.org/pdf/2306.13090"
+    # A publisher DOI stays unreadable — the point is not "any DOI works".
+    publisher = SourceVersion(
+        work_id="w2", source_type=SourceType.WEB, title="t", doi="10.1109/cvpr52688.2022.00239"
+    )
+    assert pdf_url_for(publisher) is None
+
+
 def test_fetch_writes_the_file_and_returns_the_digest(tmp_path):
     payload = _pdf_bytes()
     out = fetch_pdf(

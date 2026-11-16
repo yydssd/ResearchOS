@@ -1051,9 +1051,14 @@ providers ran, how many queries, and how many full texts were read."
 | ① `--max-sources 3` | `fetched 0 / failed 3` + `KeyError: 'report_path'` | 失败分支不返回 report_path；排序把无 PDF 路由的官方版本排在前 |
 | ② `--max-sources 3` | 中断（下载未完成） | 同一篇 30 MB PDF 被重复下载（缓存键按行而不是按地址） |
 | ③ `--max-sources 1` | `fetched 1 / failed 0 / COMPLETED`，退出码 0 | 验收通过；memo 见 `reports/run_e6c4b65ce27d.md` |
+| ④ `--max-sources 3` | 中断（16 分钟无进展） | 排序第 4 键是行 id → 两次 run 读出两篇不同论文；缓存按行重复下载 |
+| ⑤ `--max-sources 1` | `fetched 1 / failed 0`（另一篇，39 MB） | 同上：跨 run 选择不稳定 |
+| ⑥⑦ `--max-sources 1` | `fetched 0 / failed 1`，退出码 1，有 memo | arXiv + Crossref TLS 握手超时 → 36 verified 中 0 个可读；**失败路径本身正确** |
+| ⑧ `--max-sources 1` | 中断（54 候选后下载 20 分钟无进展） | arxiv.org 链路不稳，与代码无关 |
 
-**若 arXiv 不可达或全部 404**：如实记录失败原因（`FETCH_FAILED` 的 failure_type 与条数），把该次运行标为**未通过**，并说明离线验收（Task 1–5）已全绿。**不得**用本地文件跑一遍冒充 live 结果。
-**多篇吞吐未测得**：④ `--max-sources 3` 在本机链路上 16 分钟无进展（CPU 1.92 s）后被停止。这一点必须留在报告里，不能写成「多篇已验证」。
+四次修正（全部有用例）：失败分支写 memo + 返回 `report_path`；`_deep_read_order` 可读性优先 + 内容键；缓存文件名用 URL 摘要；`pdf_url_for` 认 `10.48550/arxiv.<id>`。
+**跨行缓存命中**在真实目录上单独验证：两个不同行 id、`MockTransport` 抛异常但零请求、`sha256=949875e6…` 与实跑一致。
+**多篇吞吐仍未测得**：④⑧ 都卡在下载；这一点必须留在报告里，不能写成「多篇已验证」。
 
 - [ ] **Step 2: 加 ADR-038**
 
@@ -1077,7 +1082,7 @@ providers ran, how many queries, and how many full texts were read."
 | 2026-11-16 | P2 收口（6 任务）：…；测试 450→471（收集 452→473），既有 test_vertical_slice.py 3 条零改动；实跑三轮（1 成功 / 2 失败，失败原因与修复见报告）。新增 ADR-038；关闭旧已知限制 24，改记 24/25 |
 ```
 
-（新增用例数为 8 + 2 + 4 + 2 + 4 = 20，实际落地 **21**：多出的一条是 Task 6 实跑倒逼的「缓存按 URL 而不是按行」用例；所以 450+21=471 passed / 452+21=473 collected。**以实测为准，对不上就停下查。**）
+（新增用例数为 8 + 2 + 4 + 2 + 4 = 20，实际落地 **25**：+1 排序跨 run 稳定性、+1 排序认 arXiv DOI、+1 `pdf_url_for` 认 arXiv DOI、+1 缓存跨行命中、+1 memo live 措辞。所以 450+25=475 passed / 452+25=477 collected。**以实测为准，对不上就停下查。**）
 
 - [ ] **Step 5: 全量 + 收集数对账**
 
@@ -1086,7 +1091,7 @@ providers ran, how many queries, and how many full texts were read."
 "D:/Anaconda/envs/reOS/python.exe" -m pytest -o addopts="" --collect-only -q --basetemp=.pytest_tmp_p2_t6c
 ```
 
-实测：`471 passed / 2 skipped`、`473 collected`。
+实测：`475 passed / 2 skipped`、`477 collected`。
 
 - [ ] **Step 6: 提交**
 
@@ -1141,3 +1146,6 @@ git diff --stat HEAD~6..HEAD -- src/ tests/
    - `cli.py` 的 `with session_scope()` 把 discovery / 取回 / 合成包在**一个事务**里：中途崩溃即整轮回滚（所以失败 run 在库里查不到，别去「找库」），运行期还持有 SQLite 写锁（并发查询报 `database is locked`）。未修，已记为待办。
    - 每篇 arXiv PDF 14–30 MB；`--max-sources 3` 在慢链路上会跑十几分钟。验收用 `--max-sources 1` 就够，别把「吞吐」当成「功能」。
    - `pdf_url_for` 对 DOI 版本返回 `None`，所以排序键必须把可读性放在 tier 之前，否则上限一开就全落在读不到的源上（首次实跑 3/3 失败就是这个）。
+   - 排序的第 4 键**不要用行 id**：id 每轮新铸，两次 run 会读出两篇不同论文（实测 2501.12981 → 2205.08839）。用 `arxiv_id`/`doi`/`url`。
+   - arXiv 搜索 provider 超时会让 `verified` 全变成 DOI 落地页（实测两轮 `with_arxiv=0`），此时**没有可读候选**，排序救不了；`pdf_url_for` 认 `10.48550/arxiv.<id>` 至少能把 OpenAlex 给的 arXiv 元数据变成可读地址。
+   - 本机到 arxiv.org 的链路间歇性不可用（同一天内既 73.9 s 下载 30 MB，也连续握手超时、也 20 分钟挂起）：**测 live 吞吐必须同时记录当次网络状况**。

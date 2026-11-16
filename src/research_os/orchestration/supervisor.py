@@ -36,6 +36,7 @@ from research_os.domain.models import (
     ResearchQuestion,
     ResearchRun,
     ResearchWork,
+    SourceVersion,
     new_id,
 )
 from research_os.orchestration.tasks import complete_task, create_task
@@ -51,7 +52,7 @@ from research_os.research.method_description import validate_description
 from research_os.research.methods import MethodExtractor, extract_methods
 from research_os.research.quantitative import HeuristicQuantitativeExtractor, QuantitativeExtractor
 from research_os.sources.discovery import collect_candidates, dedupe_candidates
-from research_os.sources.fetch import DEFAULT_CACHE, PdfFetchError, fetch_pdf
+from research_os.sources.fetch import DEFAULT_CACHE, PdfFetchError, fetch_pdf, pdf_url_for
 from research_os.sources.providers import ProviderError, SearchProvider, build_providers
 from research_os.sources.query import build_queries
 from research_os.sources.resolver import resolve_candidates
@@ -91,6 +92,30 @@ def _unlocatable_claims(assessments, relations) -> list[str]:
         if relation.relation == EvidenceRelation.SUPPORTS
     }
     return sorted(cid for cid in involved if cid not in supported)
+
+
+def _deep_read_order(versions: list[SourceVersion]) -> list[SourceVersion]:
+    """Which sources get read first (ADR-038).
+
+    Readable first: an official-publication version usually carries a DOI and no
+    PDF route, so tier order alone spends the whole cap on sources that cannot be
+    read (measured: 3 of 3 failed that way). The tie-break is the paper's own
+    identifier, not the row id: row ids are minted per run, so sorting on them
+    made two runs over the same candidates pick different papers (measured: two
+    runs, two different arXiv ids). `id` stays as the last key so a single run
+    stays deterministic when two rows describe the same paper.
+    """
+
+    def key(version: SourceVersion):
+        return (
+            0 if pdf_url_for(version) else 1,
+            version.source_tier.value if version.source_tier else "zz",
+            version.year or 0,
+            version.arxiv_id or version.doi or version.url or "",
+            version.id,
+        )
+
+    return sorted(versions, key=key)
 
 
 class Supervisor:
@@ -693,19 +718,7 @@ class Supervisor:
         repo = SqlSourceVersionRepository(self._session)
         versions = [repo.get(vid) for vid in source_version_ids]
         versions = [v for v in versions if v is not None and v.verified]
-        # Readable first: an official-publication version usually carries a DOI
-        # and no PDF route, so tier order alone would spend the whole cap on
-        # sources that cannot be read (measured: 3 of 3 failed that way). Within
-        # each class, tier then year then id, so two runs over the same input read
-        # the same sources in the same order.
-        versions.sort(
-            key=lambda v: (
-                0 if v.arxiv_id else 1,
-                v.source_tier.value if v.source_tier else "zz",
-                v.year or 0,
-                v.id,
-            )
-        )
+        versions = _deep_read_order(versions)
         # The cap is the *remaining* allowance, not the raw setting: a run that
         # already read 20 sources must not read 20 more because a caller asked for
         # 20. Zero remaining selects nothing and falls into the "no readable
