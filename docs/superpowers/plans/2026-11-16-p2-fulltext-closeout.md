@@ -116,12 +116,15 @@ def test_fetch_writes_the_file_and_returns_the_digest(tmp_path):
 def test_second_fetch_reuses_the_cache_without_touching_the_network(tmp_path):
     """If the cache is not observable from outside, it is decoration."""
     payload = _pdf_bytes()
-    first = fetch_pdf(_version(), tmp_path, client=_client(lambda r: httpx.Response(200, content=payload)))
+    # Bind one version: a second `_version()` mints a new id, which is a different
+    # cache key — a miss, and a test that would pass only by accident.
+    version = _version()
+    first = fetch_pdf(version, tmp_path, client=_client(lambda r: httpx.Response(200, content=payload)))
 
     def no_network(request):
         raise AssertionError(f"network hit for a cached file: {request.url}")
 
-    second = fetch_pdf(_version(), tmp_path, client=_client(no_network))
+    second = fetch_pdf(version, tmp_path, client=_client(no_network))
     assert second.sha256 == first.sha256
 
 

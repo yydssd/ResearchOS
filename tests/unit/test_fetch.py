@@ -1,0 +1,105 @@
+"""The fetch layer exists so a verified work can be read, and so that "we could
+not read it" stays a typed outcome instead of an empty memo section."""
+
+import hashlib
+
+import httpx
+import pytest
+
+from research_os.domain.enums import FailureType
+from research_os.domain.models import SourceType, SourceVersion
+from research_os.sources.fetch import PdfFetchError, fetch_pdf, pdf_url_for
+
+
+def _version(arxiv_id: str = "2409.19479", url: str | None = None) -> SourceVersion:
+    return SourceVersion(
+        work_id="w1", source_type=SourceType.PDF, title="A paper", arxiv_id=arxiv_id, url=url
+    )
+
+
+def _pdf_bytes(text: str = "Our method achieves 39.18 dB PSNR on SIDD.") -> bytes:
+    import fitz
+
+    doc = fitz.open()
+    page = doc.new_page()
+    page.insert_text((72, 72), text)
+    data = doc.tobytes()
+    doc.close()
+    return data
+
+
+def _client(handler) -> httpx.Client:
+    return httpx.Client(transport=httpx.MockTransport(handler))
+
+
+def test_arxiv_id_maps_to_its_pdf_url():
+    assert pdf_url_for(_version()) == "https://arxiv.org/pdf/2409.19479"
+
+
+def test_a_version_with_no_pdf_route_reports_none():
+    """A DOI landing page is not a PDF. Returning a URL here would make the
+    caller believe it can read the work."""
+    assert pdf_url_for(SourceVersion(work_id="w", source_type=SourceType.WEB, title="t")) is None
+
+
+def test_fetch_writes_the_file_and_returns_the_digest(tmp_path):
+    payload = _pdf_bytes()
+    out = fetch_pdf(
+        _version(), tmp_path, client=_client(lambda r: httpx.Response(200, content=payload))
+    )
+    assert out.path.read_bytes() == payload
+    assert out.sha256 == hashlib.sha256(payload).hexdigest()
+    assert out.size_bytes == len(payload)
+
+
+def test_second_fetch_reuses_the_cache_without_touching_the_network(tmp_path):
+    """If the cache is not observable from outside, it is decoration."""
+    payload = _pdf_bytes()
+    # Bind one version: a second `_version()` mints a new id, which is a different
+    # cache key — a miss, and a test that would pass only by accident.
+    version = _version()
+    first = fetch_pdf(version, tmp_path, client=_client(lambda r: httpx.Response(200, content=payload)))
+
+    def no_network(request):
+        raise AssertionError(f"network hit for a cached file: {request.url}")
+
+    second = fetch_pdf(version, tmp_path, client=_client(no_network))
+    assert second.sha256 == first.sha256
+
+
+def test_a_404_is_source_unavailable_not_network_error(tmp_path):
+    with pytest.raises(PdfFetchError) as info:
+        fetch_pdf(_version("0000.00000"), tmp_path, client=_client(lambda r: httpx.Response(404)))
+    assert info.value.failure_type == FailureType.SOURCE_UNAVAILABLE
+
+
+def test_html_instead_of_pdf_is_rejected(tmp_path):
+    """arXiv answers some ids with an HTML landing page. Saving it as a `.pdf`
+    makes the loader fail later with a parse error, blaming the wrong stage."""
+    body = b"<!doctype html><html><body>not a paper</body></html>"
+    with pytest.raises(PdfFetchError) as info:
+        fetch_pdf(_version(), tmp_path, client=_client(lambda r: httpx.Response(200, content=body)))
+    assert info.value.failure_type == FailureType.SOURCE_UNAVAILABLE
+
+
+def test_an_oversized_body_is_rejected_before_it_is_written(tmp_path):
+    payload = b"%PDF" + b"0" * 4_000
+    version = _version()  # bind it: every `_version()` call mints a fresh id
+    with pytest.raises(PdfFetchError) as info:
+        fetch_pdf(
+            version,
+            tmp_path,
+            client=_client(lambda r: httpx.Response(200, content=payload)),
+            max_bytes=1_000,
+        )
+    assert info.value.failure_type == FailureType.SOURCE_UNAVAILABLE
+    assert not (tmp_path / f"{version.id}.pdf").exists()
+
+
+def test_a_transport_error_is_a_network_error(tmp_path):
+    def boom(request):
+        raise httpx.ConnectError("offline", request=request)
+
+    with pytest.raises(PdfFetchError) as info:
+        fetch_pdf(_version(), tmp_path, client=_client(boom))
+    assert info.value.failure_type == FailureType.NETWORK_ERROR

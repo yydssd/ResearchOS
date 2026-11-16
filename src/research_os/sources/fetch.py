@@ -1,0 +1,140 @@
+"""Fetch the full text of a discovered work (plan §14, §31 Week 2).
+
+Only a source we can address by identifier is fetched: an arXiv id maps to one
+PDF URL, and anything else returns None. That `None` is the point — a DOI
+landing page is not a document, and pretending otherwise would put a web page
+into the evidence chain.
+
+Failures are typed, never swallowed: "we could not read this paper" and "we
+read it and found nothing" must not look the same to the caller.
+
+Plan: docs/superpowers/plans/2026-11-16-p2-fulltext-closeout.md (Task 1, D3/D4).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+import httpx
+
+from research_os.domain.enums import FailureType
+from research_os.domain.models import SourceVersion
+
+CACHE_DIRNAME = "pdfs"
+DEFAULT_CACHE = Path("data") / CACHE_DIRNAME
+MAX_BYTES = 40_000_000
+TIMEOUT = 30.0
+_PDF_MAGIC = b"%PDF"
+
+
+@dataclass(frozen=True)
+class PdfFetched:
+    """One readable PDF: where it is, what it is, and how to re-check it."""
+
+    source_version_id: str
+    url: str
+    path: Path
+    sha256: str
+    size_bytes: int
+
+
+class PdfFetchError(Exception):
+    """A fetch that failed for a nameable reason (`failure_type`)."""
+
+    def __init__(self, failure_type: FailureType, message: str) -> None:
+        super().__init__(message)
+        self.failure_type = failure_type
+
+
+def pdf_url_for(version: SourceVersion) -> str | None:
+    """The one address we know how to read (D3).
+
+    `arxiv_id` wins over `url` because the record's `url` may point at an
+    abstract page while the id never does. A DOI landing page returns None:
+    we would rather report "cannot read" than scrape a publisher's HTML.
+    """
+    if version.arxiv_id:
+        return f"https://arxiv.org/pdf/{version.arxiv_id}"
+    if version.url and version.url.lower().endswith(".pdf"):
+        return version.url
+    return None
+
+
+def _digest(path: Path) -> str:
+    sha = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            sha.update(block)
+    return sha.hexdigest()
+
+
+def fetch_pdf(
+    version: SourceVersion,
+    cache_dir: Path | str = DEFAULT_CACHE,
+    client: httpx.Client | None = None,
+    max_bytes: int = MAX_BYTES,
+    timeout: float = TIMEOUT,
+) -> PdfFetched:
+    """Fetch a version's PDF into `cache_dir`, keyed by `version.id` (D4).
+
+    A cache hit is decided by the file existing on disk, so a second call makes
+    no request at all. Every failure raises `PdfFetchError` carrying the type
+    the caller must persist; nothing here is silently skipped.
+    """
+    url = pdf_url_for(version)
+    if url is None:
+        raise PdfFetchError(
+            FailureType.SOURCE_UNAVAILABLE,
+            f"{version.id}: no addressable PDF (doi={version.doi}, url={version.url})",
+        )
+
+    destination = Path(cache_dir) / f"{version.id}.pdf"
+    if destination.exists() and destination.stat().st_size > 0:
+        return PdfFetched(
+            source_version_id=version.id,
+            url=url,
+            path=destination,
+            sha256=_digest(destination),
+            size_bytes=destination.stat().st_size,
+        )
+
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    owned = client is None
+    session = client or httpx.Client(timeout=timeout, follow_redirects=True)
+    try:
+        try:
+            response = session.get(url)
+        except httpx.HTTPError as exc:
+            raise PdfFetchError(FailureType.NETWORK_ERROR, f"{version.id}: {exc}") from exc
+        if response.status_code != 200:
+            raise PdfFetchError(
+                FailureType.SOURCE_UNAVAILABLE, f"{version.id}: HTTP {response.status_code}"
+            )
+        body = response.content
+        if len(body) > max_bytes:
+            raise PdfFetchError(
+                FailureType.SOURCE_UNAVAILABLE,
+                f"{version.id}: {len(body)} bytes over the {max_bytes} cap",
+            )
+        if not body.startswith(_PDF_MAGIC):
+            raise PdfFetchError(
+                FailureType.SOURCE_UNAVAILABLE, f"{version.id}: body is not a PDF"
+            )
+        # Write beside the target and rename, so an interrupted download never
+        # leaves a truncated `.pdf` that the cache would happily reuse.
+        partial = destination.with_suffix(".part")
+        partial.write_bytes(body)
+        os.replace(partial, destination)
+        return PdfFetched(
+            source_version_id=version.id,
+            url=url,
+            path=destination,
+            sha256=hashlib.sha256(body).hexdigest(),
+            size_bytes=len(body),
+        )
+    finally:
+        if owned:
+            session.close()

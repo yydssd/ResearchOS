@@ -17,6 +17,8 @@ venv/
 # Project runtime artifacts
 research_os.db
 reports/
+# Fetched PDFs: re-downloadable derivatives, keyed by source_version_id
+data/pdfs/
 
 # Local env
 .env
