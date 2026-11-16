@@ -16,8 +16,10 @@ from __future__ import annotations
 
 import hashlib
 import os
+import time
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Callable
 
 import httpx
 
@@ -28,6 +30,34 @@ CACHE_DIRNAME = "pdfs"
 DEFAULT_CACHE = Path("data") / CACHE_DIRNAME
 MAX_BYTES = 40_000_000
 TIMEOUT = 30.0
+# A download gets two guards, and the rate is the one that matters.
+#
+# httpx's `timeout` is per-operation (connect/read/write/pool); `read` is the
+# longest wait for the *next* block, not for the whole body. A trickle at 16 KB/s
+# never pauses long enough to trip it — measured on this machine: 983 040 bytes
+# in 60 s, with the process spending 4.2 s of CPU (`docs/evaluation/
+# 2026-11-16-p2-live-run.md` §9.3). What that measurement also showed is that
+# "slow" and "stalled" are different: 16 KB/s is a usable link, and a budget
+# tight enough to reject it would reject the only paper the ninth run managed to
+# read (5 520 551 bytes, ~353 s at that rate).
+#
+# So the floor rejects a link that has stopped making progress, and the total
+# budget is only a backstop for a download that never ends at all.
+MIN_RATE_BYTES_PER_S = 5_000
+RATE_WINDOW_SECONDS = 20.0
+MAX_SECONDS = 900.0
+# arXiv's own second hostname, as a retry address - never the default.
+#
+# Measured on this machine (2026-11-16, two 20 s reads of the same 10 MB PDF):
+# 20.0 KB/s via export.arxiv.org against 18.1 KB/s via arxiv.org, and both
+# answered `Server: Google Frontend` - the same backend, so "mirror" buys no
+# speed. What it does buy is a second way in when the first one cannot be
+# reached: the same probe spent 16.75 s on a cold handshake to arxiv.org, and two
+# earlier live runs lost their whole arXiv leg to TLS timeouts (§7 of the
+# evaluation). arXiv's public mirror network, by contrast, was shut down on
+# 2024-09-15 (https://info.arxiv.org/help/mirrors.html) - there is no other host
+# to prefer.
+ARXIV_PDF_ALT_HOSTS = ("https://export.arxiv.org",)
 _PDF_MAGIC = b"%PDF"
 # arXiv registers its preprints under this DOI prefix. OpenAlex returns them in
 # that form, so a run whose arXiv provider is down still holds readable ids (see
@@ -52,11 +82,18 @@ class PdfFetched:
 
 
 class PdfFetchError(Exception):
-    """A fetch that failed for a nameable reason (`failure_type`)."""
+    """A fetch that failed for a nameable reason (`failure_type`).
 
-    def __init__(self, failure_type: FailureType, message: str) -> None:
+    `bytes_read` says whether the body had started arriving. It is what makes a
+    retry against another hostname honest: a connection that died before the
+    first byte can be tried elsewhere, a transfer that stalled halfway cannot -
+    that would just download the same bytes twice.
+    """
+
+    def __init__(self, failure_type: FailureType, message: str, bytes_read: int = 0) -> None:
         super().__init__(message)
         self.failure_type = failure_type
+        self.bytes_read = bytes_read
 
 
 def _arxiv_id_from_doi(doi: str | None) -> str | None:
@@ -112,12 +149,29 @@ def _cache_name(url: str) -> str:
     return f"{_CACHE_VERSION}-{hashlib.sha256(url.encode('utf-8')).hexdigest()[:16]}.pdf"
 
 
+def _alternate_urls(url: str) -> list[str]:
+    """The other hostnames arXiv serves the same bytes from, tried after `url`.
+
+    Only an `arxiv.org` PDF address has an alternate: a provider-supplied
+    `pdf_url` points at one specific repository, and inventing a second address
+    for it would be guessing.
+    """
+    canonical = "https://arxiv.org/"
+    if not url.startswith(canonical):
+        return []
+    tail = url[len(canonical) :]
+    return [f"{host}/{tail}" for host in ARXIV_PDF_ALT_HOSTS]
+
+
 def fetch_pdf(
     version: SourceVersion,
     cache_dir: Path | str = DEFAULT_CACHE,
     client: httpx.Client | None = None,
     max_bytes: int = MAX_BYTES,
     timeout: float = TIMEOUT,
+    max_seconds: float = MAX_SECONDS,
+    min_rate: float = MIN_RATE_BYTES_PER_S,
+    clock: Callable[[], float] = time.monotonic,
 ) -> PdfFetched:
     """Fetch a version's PDF into `cache_dir`, keyed by its PDF URL (D4).
 
@@ -125,6 +179,18 @@ def fetch_pdf(
     this version or of another row pointing at the same PDF - makes no request
     at all. Every failure raises `PdfFetchError` carrying the type the caller
     must persist; nothing here is silently skipped.
+
+    The body is streamed, not buffered: a 40 MB ceiling in memory was the lesser
+    problem, but only a stream can be watched while it arrives. Two guards run
+    during the read - a rate floor over rolling windows (the real one) and a
+    total-time backstop. Both abort into `NETWORK_ERROR`; a body that is too
+    large or is not a PDF stays `SOURCE_UNAVAILABLE`, because that is a fact
+    about the document, not about the link.
+
+    Failover lives here rather than inside the read: when a hostname cannot be
+    reached at all (no byte arrived), the next one in `_alternate_urls(url)` is
+    tried. The cache key stays the canonical address, so a file read through the
+    alternate is still a hit for a later call that starts from the canonical one.
     """
     url = pdf_url_for(version)
     if url is None:
@@ -145,37 +211,113 @@ def fetch_pdf(
     destination.parent.mkdir(parents=True, exist_ok=True)
     owned = client is None
     session = client or httpx.Client(timeout=timeout, follow_redirects=True)
+    last: PdfFetchError | None = None
     try:
-        try:
-            response = session.get(url)
-        except httpx.HTTPError as exc:
-            raise PdfFetchError(FailureType.NETWORK_ERROR, f"{version.id}: {exc}") from exc
-        if response.status_code != 200:
-            raise PdfFetchError(
-                FailureType.SOURCE_UNAVAILABLE, f"{version.id}: HTTP {response.status_code}"
-            )
-        body = response.content
-        if len(body) > max_bytes:
-            raise PdfFetchError(
-                FailureType.SOURCE_UNAVAILABLE,
-                f"{version.id}: {len(body)} bytes over the {max_bytes} cap",
-            )
-        if not body.startswith(_PDF_MAGIC):
-            raise PdfFetchError(
-                FailureType.SOURCE_UNAVAILABLE, f"{version.id}: body is not a PDF"
-            )
-        # Write beside the target and rename, so an interrupted download never
-        # leaves a truncated `.pdf` that the cache would happily reuse.
-        partial = destination.with_suffix(".part")
-        partial.write_bytes(body)
+        for candidate in [url, *_alternate_urls(url)]:
+            try:
+                return _download_to(
+                    version,
+                    candidate,
+                    destination,
+                    session=session,
+                    max_bytes=max_bytes,
+                    max_seconds=max_seconds,
+                    min_rate=min_rate,
+                    clock=clock,
+                )
+            except PdfFetchError as exc:
+                last = exc
+                # Retry only what a different hostname could plausibly fix: a
+                # connection that never delivered a byte. A stalled or truncated
+                # transfer would just be downloaded twice.
+                if exc.failure_type is not FailureType.NETWORK_ERROR or exc.bytes_read:
+                    raise
+    finally:
+        if owned:
+            session.close()
+    assert last is not None  # the loop either returned or raised
+    raise last
+
+
+def _download_to(
+    version: SourceVersion,
+    url: str,
+    destination: Path,
+    *,
+    session: httpx.Client,
+    max_bytes: int,
+    max_seconds: float,
+    min_rate: float,
+    clock: Callable[[], float],
+) -> PdfFetched:
+    """Stream one address to `destination`. Leaves nothing behind on any failure."""
+    # Write beside the target and rename, so an interrupted download never leaves
+    # a truncated `.pdf` that the cache would happily reuse.
+    partial = destination.with_suffix(".part")
+    kept = False
+    try:
+        started = clock()
+        with session.stream("GET", url) as response:
+            if response.status_code != 200:
+                raise PdfFetchError(
+                    FailureType.SOURCE_UNAVAILABLE, f"{version.id}: HTTP {response.status_code}"
+                )
+            total = 0
+            digest = hashlib.sha256()
+            # The rate window starts at the first byte: time spent connecting
+            # belongs to the total budget, not to the throughput measurement.
+            window_start: float | None = None
+            window_bytes = 0
+            with partial.open("wb") as handle:
+                for block in response.iter_bytes():
+                    handle.write(block)
+                    digest.update(block)
+                    total += len(block)
+                    if window_start is None:
+                        window_start = clock()
+                    if total > max_bytes:
+                        raise PdfFetchError(
+                            FailureType.SOURCE_UNAVAILABLE,
+                            f"{version.id}: {total} bytes over the {max_bytes} cap",
+                            bytes_read=total,
+                        )
+                    elapsed = clock() - started
+                    if elapsed > max_seconds:
+                        raise PdfFetchError(
+                            FailureType.NETWORK_ERROR,
+                            f"{version.id}: gave up after {elapsed:.0f}s with {total} bytes",
+                            bytes_read=total,
+                        )
+                    window_elapsed = clock() - window_start
+                    # A fake clock that does not advance must not divide by zero.
+                    if window_elapsed > 0 and window_elapsed >= RATE_WINDOW_SECONDS:
+                        rate = (total - window_bytes) / window_elapsed
+                        if rate < min_rate:
+                            raise PdfFetchError(
+                                FailureType.NETWORK_ERROR,
+                                f"{version.id}: {rate:.0f} B/s over {window_elapsed:.0f}s "
+                                f"({total} bytes read)",
+                                bytes_read=total,
+                            )
+                        window_start = clock()
+                        window_bytes = total
+        # The magic check happens after the write because it needs the first
+        # bytes; a failure still leaves no `.pdf` behind (see `finally`).
+        with partial.open("rb") as handle:
+            head = handle.read(len(_PDF_MAGIC))
+        if head != _PDF_MAGIC:
+            raise PdfFetchError(FailureType.SOURCE_UNAVAILABLE, f"{version.id}: body is not a PDF")
         os.replace(partial, destination)
+        kept = True
         return PdfFetched(
             source_version_id=version.id,
             url=url,
             path=destination,
-            sha256=hashlib.sha256(body).hexdigest(),
-            size_bytes=len(body),
+            sha256=digest.hexdigest(),
+            size_bytes=total,
         )
+    except httpx.HTTPError as exc:
+        raise PdfFetchError(FailureType.NETWORK_ERROR, f"{version.id}: {exc}") from exc
     finally:
-        if owned:
-            session.close()
+        if not kept:
+            partial.unlink(missing_ok=True)

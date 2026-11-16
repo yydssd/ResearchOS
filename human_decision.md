@@ -221,11 +221,16 @@
   1. **给下载加总时长或最低速率闸门**（如 max 120 s / 或 < 5 KB/s 持续 10 s 即 abort，记 `NETWORK_ERROR` 并落 `stage=fetch` 失败事件）。理由是 `timeout=30.0` 只是单次 socket 操作超时，16 KB/s 的滴流可以合法地跑 10 分钟；现状是「能读完的就是慢，读不完的无法区分」。
   2. **把 live 流程拆事务**（至少 discovery 先 commit 一次，取全文各自 commit）。现状单 `session_scope()` 包住整条流程，进程被杀即整轮回滚——不只是「崩溃丢结果」，而是**连诊断数据都没有**（选中了哪几篇、下载到哪一步，全部查不到）。
 - **理由**：两条都不是性能优化，而是**可观测性**：本轮两次都因为「查不到库里有什么」而只能靠猜。1 让失败有明确类别与时长上界；2 让中断也留下可审计的中间态。
-- **状态**：**部分 ACTIVE**——第 2 项（拆事务/落盘点）**已落地并实测**；第 1 项（下载闸门）仍 PROPOSED（计划已按审验写死规则，等拍板）。
+- **状态**：**ACTIVE**——两项均已落地并实测。
 - **落地结果（第 2 项）**：4 个提交点（CLI discovery 之后 1 个 + `run_deep_read` 循环内 3 个），2 条新用例，**两条都做过变异探针**：删掉 CLI 的 commit → 独立连接读到 `0` 行、用例变红；删掉循环里的 commit → 另一条「第一篇已可见」变红。人工 kill 实测 `run_4432973a9340`（54 候选，discovery 完成后 `Stop-Process -Force`）：`versions=54`、`with_local_path=0`、`sources_deep_read=0`、57 条 discovery 事件、status=`RESEARCHING`；对照第 ⑪ 轮 `run_92493101ac1d` 的 `versions=0`，「中断即零记录」修掉了。测试 487→**489 passed / 491 collected**。
+- **落地结果（第 1 项，下载闸门）**：`fetch.py` 改为**流式**下载（`session.stream` + `iter_bytes`，写 `.part`、边写边算 sha256、收尾 `os.replace`、失败在 `finally` 删 `.part`），并加两道闸门：`MIN_RATE_BYTES_PER_S = 5_000` + `RATE_WINDOW_SECONDS = 20.0`（滚动窗口，从**首字节**起算；窗口内速率低于下限 → `NETWORK_ERROR`，消息带 `B/s`、窗口时长、已读字节）与 `MAX_SECONDS = 900.0`（总时长兜底 → `NETWORK_ERROR`，`gave up after`）。超 `MAX_BYTES` 或非 `%PDF` 仍是 `SOURCE_UNAVAILABLE`——那是文档的事实，不是链路的事实。
+  - **为什么总时长是 900 s 而不是 120 s**：16 KB/s × 120 s 只够 ~1.88 MiB，会把第 ⑨ 轮唯一读成功的 5.52 MiB 那篇（约 353 s）判失败。慢 ≠ 停滞：16 KB/s 是可用链路，真正要拒的是「速率趋零」。
+  - **镜像源实测与结论**：`export.arxiv.org` 与 `arxiv.org` 是同一后端——两者 20 s 各读同一 10 MB PDF 得 **20.0 KB/s vs 18.1 KB/s**，响应头都是 `Server: Google Frontend`；arXiv 的公开镜像网络已于 **2024-09-15 关闭**（`https://info.arxiv.org/help/mirrors.html`），不存在可「优先」的更快镜像。因此**不把默认地址换成镜像**（换了只会让 `v1-` 缓存键全部失效）；改为**连接阶段失败且一个字节都没收到时**用 `export.arxiv.org` 重试一次（同一次探测里 `arxiv.org` 冷握手耗了 16.75 s，历史上还连续两轮 TLS 握手超时），缓存键仍按规范地址，所以经镜像读到的文件对后续从主站发起的调用仍是命中。
+  - **用例与判别力**：`tests/unit/test_fetch.py` 12→18 条，新增「停滞判速率」「慢而稳不误杀（16 KB/s）」「永不结束判总时长」「缓存命中不触时钟」「连接失败回退另一域名」「已收到字节不再回退」。变异探针：把 `if rate < min_rate` / `if elapsed > max_seconds` 改成永不成立 → 前两条**立刻变红**；把两个常量改成 `0` / `inf` 则**不变红**（用例显式传阈值，测的是逻辑），故「停滞」一条改为不传 `min_rate`，让默认常量也被覆盖。
+  - **测试**：489 → **495 passed / 2 skipped / 497 collected**。
 - **审验纠正的前提**：本仓库 `session_factory` 是 `expire_on_commit=False`，且 `run`/`version` 是 Pydantic 模型——`Session.refresh(run)` 会抛错，commit 后不需要刷新（原计划写反了，已改）。
 - **如实记档的残留**：下载成功→解析成功之间的**未捕获**异常仍整轮回滚（只留磁盘 PDF）；半完成轮的 `SOURCE_FETCHED`/`local_path` 会被事后 memo 计入「read」；memo 文件先于提交落盘，存在短暂文件/DB 不一致。
-- **影响**：第 2 项改动 `src/research_os/cli.py`（discovery 后 commit）、`src/research_os/orchestration/supervisor.py`（循环内 3 处 commit）、新增 `tests/unit/test_live_commits.py`（2 条）；无 schema 变更、无新字段、回退即删 4 处 `commit()`。第 1 项（待拍板）将改 `src/research_os/sources/fetch.py`（改流式 + 总时长/速率闸门 + 4 条用例），计划 §3 已写死规则与「会把 >1.9 MiB 的论文判失败」的代价。
+- **影响**：第 2 项改动 `src/research_os/cli.py`（discovery 后 commit）、`src/research_os/orchestration/supervisor.py`（循环内 3 处 commit）、新增 `tests/unit/test_live_commits.py`（2 条）；无 schema 变更、无新字段、回退即删 4 处 `commit()`。第 1 项改动 `src/research_os/sources/fetch.py`（流式 + 双闸门 + 域名回退）、`tests/unit/test_fetch.py`（+6 条）；无 schema 变更，回退即恢复原 `session.get`/`response.content` 实现。**残留代价**：16 KB/s 下 10 MB 一篇约 625 s、40 MB 上限一篇约 43 min，都在 900 s 兜底之内但会让单轮很慢——这是链路事实，不是闸门失效。
 
 ---
 
