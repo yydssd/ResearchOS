@@ -76,6 +76,8 @@ class SourceVersionRepository(Protocol):
 
     def list_all(self) -> list[SourceVersion]: ...
 
+    def update(self, sv: SourceVersion) -> SourceVersion: ...
+
 
 class SourceCandidateRepository(Protocol):
     def create_many(self, candidates: list[SourceCandidate], run_id: str | None = None) -> list[SourceCandidate]: ...
@@ -263,6 +265,20 @@ class SqlSourceVersionRepository:
     def list_by_run(self, run_id: str) -> list[SourceVersion]:
         rows = self._s.scalars(select(t.SourceVersionRow).where(t.SourceVersionRow.run_id == run_id)).all()
         return [self._to_domain(r) for r in rows]
+
+    def update(self, sv: SourceVersion) -> SourceVersion:
+        """Persist `local_path` only (plan 2026-11-16-p2-fulltext-closeout, Task 2).
+
+        This method exists for the deep-read path, which attaches a downloaded
+        file to an already-verified version; writing every field back would let a
+        stale domain object overwrite the verification state discovery just
+        established.
+        """
+        row = self._s.get(t.SourceVersionRow, sv.id)
+        if row is None:
+            raise KeyError(f"source version {sv.id} not found")
+        row.local_path = sv.local_path
+        return sv
 
     def list_all(self) -> list[SourceVersion]:
         rows = self._s.scalars(select(t.SourceVersionRow)).all()

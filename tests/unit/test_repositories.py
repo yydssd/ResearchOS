@@ -156,3 +156,35 @@ def test_quantitative_evidence_keeps_unit_apart_from_protocol(db):
         assert by_seq[0].protocol == "zero-shot"
         assert by_seq[1].unit is None
         assert by_seq[1].value == 39.50
+
+
+def test_source_version_local_path_survives_a_round_trip(db):
+    """After a deep read, the memo prints `local_path or url`. If the path only
+    lives in memory, a second `report` call shows the URL of a page nobody read."""
+    with session_scope() as s:
+        work = ResearchWork(canonical_title="W")
+        SqlWorkRepository(s).create(work)
+        sv = SourceVersion(work_id=work.id, source_type=SourceType.PDF, title="W.pdf")
+        SqlSourceVersionRepository(s).create(sv, run_id="run-1")
+        sv.local_path = "data/pdfs/sv_1.pdf"
+        SqlSourceVersionRepository(s).update(sv)
+
+    with session_scope() as s:
+        rows = SqlSourceVersionRepository(s).list_by_run("run-1")
+        assert [r.local_path for r in rows] == ["data/pdfs/sv_1.pdf"]
+
+
+def test_update_leaves_the_verification_fields_alone(db):
+    """`update` exists for one caller today. Writing `verified` from a domain
+    object that was built before verification would silently un-verify a source."""
+    with session_scope() as s:
+        work = ResearchWork(canonical_title="W")
+        SqlWorkRepository(s).create(work)
+        sv = SourceVersion(work_id=work.id, source_type=SourceType.PDF, title="W.pdf", verified=True)
+        SqlSourceVersionRepository(s).create(sv, run_id="run-2")
+        sv.local_path = "x.pdf"
+        SqlSourceVersionRepository(s).update(sv)
+
+    with session_scope() as s:
+        rows = SqlSourceVersionRepository(s).list_by_run("run-2")
+        assert rows[0].verified is True
