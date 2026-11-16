@@ -71,6 +71,18 @@ def _digest(path: Path) -> str:
     return sha.hexdigest()
 
 
+def _cache_name(url: str) -> str:
+    """Cache by address, not by row.
+
+    Every run registers fresh `SourceVersion` rows for the same paper, so keying
+    the file on `version.id` re-downloaded the same 30 MB PDF on each rerun
+    (measured in Task 6: two identical 30425655-byte files for arXiv 2501.12981).
+    The address is what identifies the document; the row is only who pointed at
+    it. Hashing keeps the name path-safe for any URL.
+    """
+    return hashlib.sha256(url.encode("utf-8")).hexdigest()[:16] + ".pdf"
+
+
 def fetch_pdf(
     version: SourceVersion,
     cache_dir: Path | str = DEFAULT_CACHE,
@@ -78,11 +90,12 @@ def fetch_pdf(
     max_bytes: int = MAX_BYTES,
     timeout: float = TIMEOUT,
 ) -> PdfFetched:
-    """Fetch a version's PDF into `cache_dir`, keyed by `version.id` (D4).
+    """Fetch a version's PDF into `cache_dir`, keyed by its PDF URL (D4).
 
-    A cache hit is decided by the file existing on disk, so a second call makes
-    no request at all. Every failure raises `PdfFetchError` carrying the type
-    the caller must persist; nothing here is silently skipped.
+    A cache hit is decided by the file existing on disk, so a second call - of
+    this version or of another row pointing at the same PDF - makes no request
+    at all. Every failure raises `PdfFetchError` carrying the type the caller
+    must persist; nothing here is silently skipped.
     """
     url = pdf_url_for(version)
     if url is None:
@@ -91,7 +104,7 @@ def fetch_pdf(
             f"{version.id}: no addressable PDF (doi={version.doi}, url={version.url})",
         )
 
-    destination = Path(cache_dir) / f"{version.id}.pdf"
+    destination = Path(cache_dir) / _cache_name(url)
     if destination.exists() and destination.stat().st_size > 0:
         return PdfFetched(
             source_version_id=version.id,

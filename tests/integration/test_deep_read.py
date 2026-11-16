@@ -75,9 +75,12 @@ def test_deep_read_keeps_the_discovered_version_and_creates_no_second_work(db, t
         versions = SqlSourceVersionRepository(s).list_by_run(run.id)
         assert len(versions) == len(candidates)             # no version was added
         assert s.query(t.WorkRow).count() == works_before    # no work was added
-        assert [v.local_path for v in versions if v.id == target.id] == [
-            str(tmp_path / f"{target.id}.pdf")
-        ]
+        # The cache file is named by the PDF address (not the row), so assert it
+        # landed under the given directory rather than pinning a file name.
+        landed = [v.local_path for v in versions if v.id == target.id]
+        assert len(landed) == 1
+        assert Path(landed[0]).parent == tmp_path
+        assert Path(landed[0]).exists()
         assert all(v.local_path is None for v in versions if v.id != target.id)
         assert result["status"] == RunStatus.COMPLETED.value
         stored = SqlRunRepository(s).get(run.id)
@@ -110,6 +113,31 @@ def test_unreadable_sources_are_named_failures_not_a_silent_skip(db, tmp_path):
         assert result["status"] == RunStatus.FAILED.value   # nothing was read
         assert result["fetched"] == 0
         assert SqlRunRepository(s).get(run.id).budget.sources_deep_read == 0
+        # A failed run must still hand back a report: the CLI prints its path, and
+        # a KeyError there would turn "we read nothing" into a crash.
+        assert Path(result["report_path"]).exists()
+        assert "could not be read" in result["memo"]
+
+
+def test_readable_versions_win_against_the_tier_order(db, tmp_path):
+    """Official-publication versions come first by tier and mostly carry a DOI
+    with no PDF route. With a cap of one, tier order alone would read nothing."""
+    with session_scope() as s:
+        sup = Supervisor(s, providers=build_providers(["fixture"], fixture_dir=FIXTURES))
+        run = sup.create_run(QUESTION)
+        sup.run_source_discovery(run.id, limit=5, max_queries=1)
+        versions = [v for v in SqlSourceVersionRepository(s).list_by_run(run.id) if v.verified]
+        result = sup.run_deep_read(
+            run.id,
+            [v.id for v in versions],
+            max_sources=1,
+            cache_dir=tmp_path,
+            reports_dir=tmp_path,
+            client=httpx.Client(transport=_handler(_TEXT)),
+        )
+        assert (result["fetched"], result["failed"]) == (1, 0)
+        read = [v for v in SqlSourceVersionRepository(s).list_by_run(run.id) if v.local_path]
+        assert len(read) == 1 and read[0].arxiv_id == "2310.10123"
 
 
 def test_a_cached_second_read_makes_no_request(db, tmp_path):

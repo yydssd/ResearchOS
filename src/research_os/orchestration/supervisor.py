@@ -693,7 +693,19 @@ class Supervisor:
         repo = SqlSourceVersionRepository(self._session)
         versions = [repo.get(vid) for vid in source_version_ids]
         versions = [v for v in versions if v is not None and v.verified]
-        versions.sort(key=lambda v: (v.source_tier.value if v.source_tier else "zz", v.year or 0, v.id))
+        # Readable first: an official-publication version usually carries a DOI
+        # and no PDF route, so tier order alone would spend the whole cap on
+        # sources that cannot be read (measured: 3 of 3 failed that way). Within
+        # each class, tier then year then id, so two runs over the same input read
+        # the same sources in the same order.
+        versions.sort(
+            key=lambda v: (
+                0 if v.arxiv_id else 1,
+                v.source_tier.value if v.source_tier else "zz",
+                v.year or 0,
+                v.id,
+            )
+        )
         # The cap is the *remaining* allowance, not the raw setting: a run that
         # already read 20 sources must not read 20 more because a caller asked for
         # 20. Zero remaining selects nothing and falls into the "no readable
@@ -761,10 +773,19 @@ class Supervisor:
                 run.id, EventType.TASK_FAILED, "no fetched source could be read",
                 failure_type=FailureType.SOURCE_UNAVAILABLE,
             )
+            # A failed run still owes the caller a report: "nothing was read, and
+            # here is why" is a result, not an exception. Without this the CLI has
+            # no `report_path` to print and dies with a KeyError instead.
+            memo = build_memo_from_run(self._session, run.id) or ""
+            out_dir = reports_dir or DEFAULT_REPORTS_DIR
+            out_dir.mkdir(parents=True, exist_ok=True)
+            report_path = out_dir / f"{run.id}.md"
+            report_path.write_text(memo, encoding="utf-8")
             return {
                 "run_id": run.id,
                 "status": run.status.value,
-                "memo": "",
+                "memo": memo,
+                "report_path": str(report_path),
                 "fetched": 0,
                 "failed": failed,
             }

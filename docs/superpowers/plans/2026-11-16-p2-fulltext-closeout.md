@@ -548,6 +548,30 @@ def test_unreadable_sources_are_named_failures_not_a_silent_skip(db, tmp_path):
         assert result["status"] == RunStatus.FAILED.value   # 一篇都没读到
         assert result["fetched"] == 0
         assert SqlRunRepository(s).get(run.id).budget.sources_deep_read == 0
+        # 失败也要交出报告：CLI 会打印这个路径，缺键就是 KeyError（Task 6 实测）
+        assert Path(result["report_path"]).exists()
+        assert "could not be read" in result["memo"]
+
+
+def test_readable_versions_win_against_the_tier_order(db, tmp_path):
+    """官方版本按 tier 排在前，但多带 DOI、没有 PDF 路由。上限只给 1 时，
+    纯 tier 排序会一篇都读不到（Task 6 实测 3/3 全失败）。可读性必须排在 tier 之前。"""
+    with session_scope() as s:
+        sup = Supervisor(s, providers=build_providers(["fixture"], fixture_dir=FIXTURES))
+        run = sup.create_run(QUESTION)
+        sup.run_source_discovery(run.id, limit=5, max_queries=1)
+        versions = [v for v in SqlSourceVersionRepository(s).list_by_run(run.id) if v.verified]
+        result = sup.run_deep_read(
+            run.id,
+            [v.id for v in versions],
+            max_sources=1,
+            cache_dir=tmp_path,
+            reports_dir=tmp_path,
+            client=httpx.Client(transport=_handler(_TEXT)),
+        )
+        assert (result["fetched"], result["failed"]) == (1, 0)
+        read = [v for v in SqlSourceVersionRepository(s).list_by_run(run.id) if v.local_path]
+        assert len(read) == 1 and read[0].arxiv_id == "2310.10123"
 ```
 
 ```python
@@ -612,8 +636,8 @@ def test_a_cached_second_read_makes_no_request(db, tmp_path):
 
         Consumes the versions discovery persisted — it never registers a new
         work, because a second work for the same paper destroys the identity
-        the run just verified. Sorted by tier then year then id so two runs
-        over the same input read the same sources in the same order.
+        the run just verified. Readable first (arXiv), then tier, year, id, so
+        two runs over the same input read the same sources in the same order.
         """
         run = SqlRunRepository(self._session).get(run_id)
         if run is None:
@@ -624,7 +648,15 @@ def test_a_cached_second_read_makes_no_request(db, tmp_path):
         repo = SqlSourceVersionRepository(self._session)
         versions = [repo.get(vid) for vid in source_version_ids]
         versions = [v for v in versions if v is not None and v.verified]
-        versions.sort(key=lambda v: (v.source_tier.value if v.source_tier else "zz", v.year or 0, v.id))
+        # Readable first: an official-publication version usually carries a DOI and
+        # no PDF route, so tier order alone spent the whole cap on sources that
+        # cannot be read (measured in Task 6: 3 of 3 failed that way).
+        versions.sort(key=lambda v: (
+            0 if v.arxiv_id else 1,
+            v.source_tier.value if v.source_tier else "zz",
+            v.year or 0,
+            v.id,
+        ))
         # The cap is the *remaining* allowance, not the raw setting: a run that
         # already read 20 sources must not read 20 more because a caller asked
         # for 20. Zero remaining selects nothing and falls into the existing
@@ -686,7 +718,18 @@ def test_a_cached_second_read_makes_no_request(db, tmp_path):
             self._transition(run, RunStatus.FAILED, "no readable sources")
             self._log(run.id, EventType.TASK_FAILED, "no fetched source could be read",
                       failure_type=FailureType.SOURCE_UNAVAILABLE)
-            return {"run_id": run.id, "status": run.status.value, "memo": "", "fetched": 0, "failed": failed}
+            # A failed run still owes the caller a report: "nothing was read, and
+            # here is why" is a result, not an exception. Returning no
+            # `report_path` made the CLI die on a KeyError (measured, Task 6).
+            memo = build_memo_from_run(self._session, run.id) or ""
+            out_dir = reports_dir or DEFAULT_REPORTS_DIR
+            out_dir.mkdir(parents=True, exist_ok=True)
+            report_path = out_dir / f"{run.id}.md"
+            report_path.write_text(memo, encoding="utf-8")
+            return {
+                "run_id": run.id, "status": run.status.value, "memo": memo,
+                "report_path": str(report_path), "fetched": 0, "failed": failed,
+            }
         # `_synthesize` returns run_id/status/memo/report_path only; the caller
         # needs the fetch tallies too, so merge instead of re-deriving them.
         result = self._synthesize(run, question, chunks, reports_dir=reports_dir)
@@ -804,6 +847,9 @@ def _cmd_run(args: argparse.Namespace) -> int:
 ```
 
 `cli.py` 的 import 补 `RunStatus`（`from research_os.domain.enums import RunStatus`）；`SqlSourceVersionRepository`、`sys`、`settings` 都已在 import 里。
+
+`--live` 分支在 `run_deep_read` 之后**无条件**打印 `report_path`：`run_deep_read` 的失败分支也写 memo 并返回该键（Task 3 已修），所以这里不需要 `if 'report_path' in result` 之类的兜底。
+本地分支的 `report` 行用 `result.get('report_path', '(none)')`——`run_vertical_slice` 在「一个文件都载不进」时确实没有报告，那时打印 `(none)` 比抛 `KeyError` 把刚打印的 status 盖掉要好。
 
 **不得**在 `--live` 分支里 `try/except Exception` 包一层假装成功；失败就用非零退出码。
 
@@ -993,35 +1039,45 @@ providers ran, how many queries, and how many full texts were read."
 - [ ] **Step 1: 联网实跑，把输出原样记下来**
 
 ```powershell
+"$env:RESEARCHOS_DATABASE_URL" = "sqlite:///D:/ResearchOS/research_os.db"
 "D:/Anaconda/envs/reOS/python.exe" -m research_os.cli run `
-  --question "Does spatial degradation conditioning help all-in-one image restoration?" --live
+  --question "Does spatial degradation conditioning help all-in-one image restoration?" --live --max-sources 1
 ```
 
-把 `run_id`、`queries`、`candidates/works/verified`、`fetched/failed`、memo 路径与 Scope 段原文写进
-`docs/evaluation/2026-11-16-p2-live-run.md`。
+**实际跑了三轮**（原始输出与库内事件都在 `docs/evaluation/2026-11-16-p2-live-run.md`，不在本计划里重复）：
+
+| 次 | 结果 | 暴露的问题 |
+|---|---|---|
+| ① `--max-sources 3` | `fetched 0 / failed 3` + `KeyError: 'report_path'` | 失败分支不返回 report_path；排序把无 PDF 路由的官方版本排在前 |
+| ② `--max-sources 3` | 中断（下载未完成） | 同一篇 30 MB PDF 被重复下载（缓存键按行而不是按地址） |
+| ③ `--max-sources 1` | `fetched 1 / failed 0 / COMPLETED`，退出码 0 | 验收通过；memo 见 `reports/run_e6c4b65ce27d.md` |
 
 **若 arXiv 不可达或全部 404**：如实记录失败原因（`FETCH_FAILED` 的 failure_type 与条数），把该次运行标为**未通过**，并说明离线验收（Task 1–5）已全绿。**不得**用本地文件跑一遍冒充 live 结果。
+**多篇吞吐未测得**：④ `--max-sources 3` 在本机链路上 16 分钟无进展（CPU 1.92 s）后被停止。这一点必须留在报告里，不能写成「多篇已验证」。
 
 - [ ] **Step 2: 加 ADR-038**
 
 `architect.md` 的 ADR 表末尾（ADR-037 之后）：
 
 ```markdown
-| ADR-038 | live 流程**复用 discovery 已落库的 `SourceVersion`**，新增 `run_deep_read` 而不改 `run_vertical_slice`；取全文只支持可标识定位的 PDF（arXiv id / `.pdf` URL），缓存键为 `source_version_id`，失败落 `NETWORK_ERROR` / `SOURCE_UNAVAILABLE` / `PDF_PARSE_ERROR` 并记 `stage=fetch` 的 FAILURE 事件 | `run_vertical_slice` 对每条本地路径新建 work（`supervisor.py:367-370`）；若把取回的 PDF 当普通路径喂进去，同一篇论文会得到第二个 work，把 `run_source_discovery` 刚建立的「已核验身份」当场作废，memo 的 Sources 段也会重复列同一篇。把切片后半段抽成 `_synthesize` 让两个入口共用，是唯一不需要改既有 6 条垂直切片用例的做法。只支持 arXiv 是**诚实的范围**：Crossref/OpenAlex 的开放获取链接形态不一，宁可少读不可假读（ADR-017 同一原则） | ACTIVE |
+| ADR-038 | live 流程**复用 discovery 已落库的 `SourceVersion`**，新增 `run_deep_read` 而不改 `run_vertical_slice`；取全文只支持可标识定位的 PDF（arXiv id / `.pdf` URL），**缓存文件名取 PDF URL 的 sha256 前 16 位**（初版用 `source_version_id`，实跑发现同篇 30 MB 被重复下载两次），失败落 `NETWORK_ERROR` / `SOURCE_UNAVAILABLE` / `PDF_PARSE_ERROR` 并记 `stage=fetch` 的 FAILURE 事件；版本排序**可读性优先**（有 `arxiv_id` 的先于无 PDF 路由的），其次 tier / year / id；读到 0 篇时仍写 memo 并以非零退出码返回 | `run_vertical_slice` 对每条本地路径新建 work（`supervisor.py:367-370`）；若把取回的 PDF 当普通路径喂进去，同一篇论文会得到第二个 work，把 `run_source_discovery` 刚建立的「已核验身份」当场作废，memo 的 Sources 段也会重复列同一篇。把切片后半段抽成 `_synthesize` 让两个入口共用，是唯一不需要改既有 3 条垂直切片用例的做法。只支持 arXiv 是**诚实的范围**：Crossref/OpenAlex 的开放获取链接形态不一，宁可少读不可假读（ADR-017 同一原则）。排序以可读性为首键是实测倒逼的：首次实跑按 tier 排序，3/3 全落在 DOI 落地页 | ACTIVE |
 ```
 
-- [ ] **Step 3: 关闭已知限制 24**
+- [ ] **Step 3: 关闭已知限制 24（并补记实跑发现的两条）**
 
-删除 `architect.md` 已知限制第 24 条，并在维护记录里说明「24 由 ADR-038 关闭」。
-**不要**把它改成「部分修复」——Scope 与 Gaps 两段都已据实，这条限制不再成立。
+删除 `architect.md` 已知限制第 24 条（memo 两段硬编码文案），**不要**改成「部分修复」——Scope/Gaps/Executive 三段都已据实。
+同时把实跑暴露、且已确认成立的两个事实登记为 24/25（编号复用空出的 24）：
+
+- 24：可读面 18/33（只支持 arXiv / 显式 `.pdf` URL；其余是 DOI 落地页）。
+- 25：`SourceVersion.local_path` 落的是相对 CWD 的路径（`data\pdfs\…`）。
 
 - [ ] **Step 4: 维护记录加一行**
 
 ```markdown
-| 2026-11-16 | P2 收口（6 任务）：`sources/fetch.py`（arXiv PDF 定位/下载/缓存/摘要 + 三类失败）、`SqlSourceVersionRepository.update`（只写 local_path）、`run_deep_read`（复用已发现版本、不建第二个 work、`_synthesize` 从垂直切片逐字抽出）、`run --live`（与 `--source` 互斥、非零退出码）、memo Scope/Gaps 两段据实；测试 450→`468`（收集 452→`470`，`test_vertical_slice.py` 3 条零改动）；实跑见 `docs/evaluation/2026-11-16-p2-live-run.md`。新增 ADR-038，关闭已知限制 24 |
+| 2026-11-16 | P2 收口（6 任务）：…；测试 450→471（收集 452→473），既有 test_vertical_slice.py 3 条零改动；实跑三轮（1 成功 / 2 失败，失败原因与修复见报告）。新增 ADR-038；关闭旧已知限制 24，改记 24/25 |
 ```
 
-（新增用例数为 8 + 2 + 3 + 2 + 3 = 18，所以 450+18=468 passed / 452+18=470 collected；落地后按实测填，对不上就停下查。）
+（新增用例数为 8 + 2 + 4 + 2 + 4 = 20，实际落地 **21**：多出的一条是 Task 6 实跑倒逼的「缓存按 URL 而不是按行」用例；所以 450+21=471 passed / 452+21=473 collected。**以实测为准，对不上就停下查。**）
 
 - [ ] **Step 5: 全量 + 收集数对账**
 
@@ -1030,12 +1086,12 @@ providers ran, how many queries, and how many full texts were read."
 "D:/Anaconda/envs/reOS/python.exe" -m pytest -o addopts="" --collect-only -q --basetemp=.pytest_tmp_p2_t6c
 ```
 
-预期：`450 + 18 passed`、`452 + 18 collected`。**收集数对不上就停下查，不要「大概是删了重复用例」地放过。**
+实测：`471 passed / 2 skipped`、`473 collected`。
 
 - [ ] **Step 6: 提交**
 
 ```bash
-git add architect.md docs/evaluation/2026-11-16-p2-live-run.md README.md
+git add architect.md docs/evaluation/2026-11-16-p2-live-run.md README.md docs/superpowers/plans/2026-11-16-p2-fulltext-closeout.md
 git commit -m "docs(arch): close P2 with ADR-038 and retire known limitation 24"
 ```
 
@@ -1056,7 +1112,7 @@ git diff --stat HEAD~6..HEAD -- src/ tests/
 |---|---|---|
 | 1 | **一条命令**从问题走到 memo | Task 6 Step 1 的实跑记录；CLI `run --live` 退出码 0 |
 | 2 | 取全文**不产生第二个 work** | Task 3 的 `test_deep_read_keeps_the_discovered_version_and_creates_no_second_work`：`WorkRow` 计数与取回前相等（夹具实测 4 个 work / 5 个 version） |
-| 3 | 缓存命中**不发请求** | Task 1 `test_second_fetch_reuses_the_cache_without_touching_the_network` + Task 3 `test_a_cached_second_read_makes_no_request` |
+| 3 | 缓存命中**不发请求** | Task 1 `test_second_fetch_reuses_the_cache_without_touching_the_network` + Task 3 `test_a_cached_second_read_makes_no_request` + `test_two_rows_for_one_pdf_share_one_cache_file`（**仅单测；跨 run 的联网命中未验证**） |
 | 4 | 读不到**不静默** | Task 3 `test_unreadable_sources_are_named_failures_not_a_silent_skip`：5 条源各一条 `stage=fetch` 的 FAILURE，run 标 FAILED，`fetched == 0` |
 | 5 | Scope 段据实、且**不误伤本地运行** | Task 5 的两条对照断言（live 无硬编码句；local 仍有） |
 | 6 | 既有用例一条不少 | Task 6 Step 5 的收集数 `452 + 新增`；`test_vertical_slice.py` 零改动 |
@@ -1081,3 +1137,7 @@ git diff --stat HEAD~6..HEAD -- src/ tests/
 4. PDF 夹具在测试里用 `fitz` 现造（`test_vertical_slice.py:96-105` 已是这个做法），**不要提交二进制 PDF**。
 5. `_synthesize` 抽取时**先读函数再搬**：本仓库出现过「插到不执行的函数里」——不报错、只是不生效。
 6. 集成用例的 PDF 文本必须 **≥60 字符且是完整句**（`evidence_extractor.py:28` 的 `_MIN_EVIDENCE_CHARS`）。短一行会被当碎片丢掉，`list_by_source` 返回空——而 `_synthesize` 仍会 COMPLETED，症状看起来像「取回没生效」。另：`create_run` 的 question 至少 3 字符（pydantic `min_length`），`create_run("q")` 直接 ValidationError。
+7. **live 长跑有三个坑**（Task 6 全部踩过）：
+   - `cli.py` 的 `with session_scope()` 把 discovery / 取回 / 合成包在**一个事务**里：中途崩溃即整轮回滚（所以失败 run 在库里查不到，别去「找库」），运行期还持有 SQLite 写锁（并发查询报 `database is locked`）。未修，已记为待办。
+   - 每篇 arXiv PDF 14–30 MB；`--max-sources 3` 在慢链路上会跑十几分钟。验收用 `--max-sources 1` 就够，别把「吞吐」当成「功能」。
+   - `pdf_url_for` 对 DOI 版本返回 `None`，所以排序键必须把可读性放在 tier 之前，否则上限一开就全落在读不到的源上（首次实跑 3/3 失败就是这个）。

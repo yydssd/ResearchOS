@@ -4,6 +4,9 @@ database: build the graph, read the memo.
 Plan: docs/superpowers/plans/2026-11-16-p2-fulltext-closeout.md (Task 5).
 """
 
+from types import SimpleNamespace
+
+from research_os.domain.enums import SourceType
 from research_os.reporting.memo import RunGraph, render_memo
 
 
@@ -48,3 +51,18 @@ def test_a_local_run_still_says_no_live_search():
 
 def test_the_gaps_section_no_longer_promises_future_weeks():
     assert "planned for Weeks 2–4" not in render_memo(_graph({}, {"fetched": 0, "failed": 0}))
+
+
+def test_a_live_run_does_not_call_every_verified_source_read():
+    """Discovery verified 33 sources and one was read. Saying '33 local sources'
+    would claim work the run did not do."""
+    graph = _graph(LIVE, {"fetched": 1, "failed": 0})
+    # Real SourceVersion objects would need a session; the Sources section only
+    # reads these four attributes, so a stand-in is enough to test the count.
+    graph.sources = [
+        SimpleNamespace(id=f"sv{i}", title="t", source_type=SourceType.WEB, local_path=None, url="u")
+        for i in range(33)
+    ]
+    memo = render_memo(graph)
+    assert "33 verified source(s), of which 1 were read in full" in memo
+    assert "33 local source(s)" not in memo

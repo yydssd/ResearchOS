@@ -558,11 +558,24 @@ def render_memo(graph: RunGraph) -> str:
     supported = [c for c in graph.claims if c.status == ClaimStatus.SUPPORTED]
     unsupported = [c for c in graph.claims if c.status != ClaimStatus.SUPPORTED]
     lines.append("")
-    lines.append(
-        f"This memo reports {len(graph.claims)} claims synthesized from {len(graph.sources)} local source(s) "
-        f"and {len(graph.evidence)} evidence objects. {len(supported)} claim(s) are supported by direct "
-        f"evidence; {len(unsupported)} claim(s) are marked unsupported/uncertain."
-    )
+    # "N local source(s)" is true for the slice (every listed file was parsed) and
+    # false for a live run, where the list holds everything discovery verified but
+    # only the fetched few were read. Saying "verified ... of which M were read"
+    # keeps the count and the claim from contradicting each other.
+    if graph.discovery_stats:
+        read = graph.fetch_stats.get("fetched", 0)
+        lines.append(
+            f"This memo reports {len(graph.claims)} claims synthesized from {len(graph.sources)} verified "
+            f"source(s), of which {read} were read in full, and {len(graph.evidence)} evidence objects. "
+            f"{len(supported)} claim(s) are supported by direct evidence; {len(unsupported)} claim(s) are "
+            "marked unsupported/uncertain."
+        )
+    else:
+        lines.append(
+            f"This memo reports {len(graph.claims)} claims synthesized from {len(graph.sources)} local source(s) "
+            f"and {len(graph.evidence)} evidence objects. {len(supported)} claim(s) are supported by direct "
+            f"evidence; {len(unsupported)} claim(s) are marked unsupported/uncertain."
+        )
     lines.append("")
     lines.append("# Scope and Search Strategy")
     lines.append("")

@@ -93,7 +93,26 @@ def test_an_oversized_body_is_rejected_before_it_is_written(tmp_path):
             max_bytes=1_000,
         )
     assert info.value.failure_type == FailureType.SOURCE_UNAVAILABLE
-    assert not (tmp_path / f"{version.id}.pdf").exists()
+    # Nothing may be left behind: a `.pdf` the cache would reuse, or a `.part`
+    # that the next run would never clean up.
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_two_rows_for_one_pdf_share_one_cache_file(tmp_path):
+    """Every run registers fresh rows for the same paper. Keying the file on the
+    row downloaded the same 30 MB again on each rerun (measured in Task 6)."""
+    payload = _pdf_bytes()
+    calls: list[str] = []
+
+    def handler(request):
+        calls.append(str(request.url))
+        return httpx.Response(200, content=payload)
+
+    first = fetch_pdf(_version(), tmp_path, client=_client(handler))
+    # Same arXiv id, different row (as a second run would create).
+    second = fetch_pdf(_version(), tmp_path, client=_client(handler))
+    assert first.path == second.path
+    assert len(calls) == 1
 
 
 def test_a_transport_error_is_a_network_error(tmp_path):

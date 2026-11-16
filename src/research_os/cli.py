@@ -66,7 +66,9 @@ def _cmd_run(args: argparse.Namespace) -> int:
             result = supervisor.run_vertical_slice(run_id=run.id, sources=sources)
             print(f"run_id: {result['run_id']}")
             print(f"status: {result['status']}")
-            print(f"report: {result['report_path']}")
+            # The slice returns no report path when nothing could be loaded; printing
+            # "(none)" beats a KeyError that hides the run status it just printed.
+            print(f"report: {result.get('report_path', '(none)')}")
         else:
             print(f"run_id: {run.id} (created; pass --source to run the vertical slice)")
     return 0
