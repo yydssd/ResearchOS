@@ -83,6 +83,10 @@ class SourceVersion(BaseModel):
     verified: bool = False
     verification_notes: list[str] = []
     local_path: str | None = None
+    # A lightweight preview (arXiv HTML text) is not a read. It exists so a run can
+    # say something about a source it could not afford to download; nothing here
+    # may become chunks or evidence, which is why it is a separate field.
+    preview_path: str | None = None
     # Discovery metadata only (plan §8) — never a truth judgment.
     source_tier: SourceTier | None = None
 

@@ -636,7 +636,14 @@ def render_memo(graph: RunGraph) -> str:
     lines.append("# Sources")
     lines.append("")
     for sv in graph.sources:
-        lines.append(f"- {sv.title} ({sv.source_type.value}) — {sv.local_path or sv.url or 'no location'}")
+        location = sv.local_path or sv.url or "no location"
+        # A preview is not a read: saying so here is what keeps "1 of 54 read"
+        # from silently including papers whose text was never chunked.
+        # `getattr` because this renderer is also handed lighter graph stand-ins in
+        # tests; a missing preview field must not turn a memo into a crash.
+        if getattr(sv, "preview_path", None) and not sv.local_path:
+            location = f"{location} (preview only: {sv.preview_path})"
+        lines.append(f"- {sv.title} ({sv.source_type.value}) — {location}")
     return "\n".join(lines) + "\n"
 
 

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -28,6 +29,9 @@ from research_os.domain.models import SourceVersion
 
 CACHE_DIRNAME = "pdfs"
 DEFAULT_CACHE = Path("data") / CACHE_DIRNAME
+# Previews live apart from the PDFs on purpose: `data/pdfs` is what `local_path`
+# points at, and a preview must never be mistaken for a read (HD-022-E).
+DEFAULT_HTML_CACHE = Path("data") / "html"
 MAX_BYTES = 40_000_000
 TIMEOUT = 30.0
 # A download gets two guards, and the rate is the one that matters.
@@ -78,6 +82,16 @@ class PdfFetched:
     url: str
     path: Path
     sha256: str
+    size_bytes: int
+
+
+@dataclass(frozen=True)
+class HtmlFetched:
+    """A lightweight preview of a paper: the HTML full text, not a read."""
+
+    source_version_id: str
+    url: str
+    path: Path
     size_bytes: int
 
 
@@ -137,7 +151,7 @@ def _digest(path: Path) -> str:
     return sha.hexdigest()
 
 
-def _cache_name(url: str) -> str:
+def _cache_name(url: str, tag: str | None = None) -> str:
     """Cache by address, not by row.
 
     Every run registers fresh `SourceVersion` rows for the same paper, so keying
@@ -145,8 +159,53 @@ def _cache_name(url: str) -> str:
     (measured in Task 6: two identical 30425655-byte files for arXiv 2501.12981).
     The address is what identifies the document; the row is only who pointed at
     it. Hashing keeps the name path-safe for any URL.
+
+    `tag` separates the HTML preview cache from the PDF cache: the two have the
+    same shape of name but must never collide (`v1-` vs `v1h-`). Read at call
+    time, not bound as a default, so patching `_CACHE_VERSION` still takes effect.
     """
-    return f"{_CACHE_VERSION}-{hashlib.sha256(url.encode('utf-8')).hexdigest()[:16]}.pdf"
+    tag = tag or _CACHE_VERSION
+    return f"{tag}-{hashlib.sha256(url.encode('utf-8')).hexdigest()[:16]}.pdf"
+
+
+def _preview_name(url: str) -> str:
+    """`v1h-<hash>.html` — same key, different tag and extension than a PDF."""
+    return _cache_name(url, tag=f"{_CACHE_VERSION}h").removesuffix(".pdf") + ".html"
+
+
+_ARXIV_URL_RE = re.compile(r"arxiv\.org/(?:abs|pdf|html)/(?P<id>[^/?#]+)", re.IGNORECASE)
+
+
+def _arxiv_id_from_url(url: str | None) -> str | None:
+    """`https://arxiv.org/pdf/2003.06792v2` -> `2003.06792v2`.
+
+    A publisher DOI often arrives with a `pdf_url` that already points at arXiv
+    (LeRF 2020 has no `arxiv_id` at all, only `10.1007/...` plus a `pdf_url`).
+    Without this the HTML preview would be skipped for exactly the papers whose
+    PDF is known to be readable.
+    """
+    if not url:
+        return None
+    match = _ARXIV_URL_RE.search(url)
+    return match.group("id") if match else None
+
+
+def arxiv_html_url(version: SourceVersion) -> str | None:
+    """The HTML full text of an arXiv paper, when the paper has one.
+
+    Only arXiv serves it, and only as a preview: the conversion drops tables
+    often enough that its numbers cannot be trusted (measured 87% of the PDF's
+    distinct numbers on one paper, 12% on another - see the evaluation §9.8).
+    """
+    arxiv_id = (
+        version.arxiv_id
+        or _arxiv_id_from_doi(version.doi)
+        or _arxiv_id_from_url(version.pdf_url)
+        or _arxiv_id_from_url(version.url)
+    )
+    if not arxiv_id:
+        return None
+    return f"https://arxiv.org/html/{arxiv_id}"
 
 
 def _alternate_urls(url: str) -> list[str]:
@@ -215,7 +274,7 @@ def fetch_pdf(
     try:
         for candidate in [url, *_alternate_urls(url)]:
             try:
-                return _download_to(
+                size, sha = _download_to(
                     version,
                     candidate,
                     destination,
@@ -224,6 +283,13 @@ def fetch_pdf(
                     max_seconds=max_seconds,
                     min_rate=min_rate,
                     clock=clock,
+                )
+                return PdfFetched(
+                    source_version_id=version.id,
+                    url=candidate,
+                    path=destination,
+                    sha256=sha,
+                    size_bytes=size,
                 )
             except PdfFetchError as exc:
                 last = exc
@@ -239,6 +305,58 @@ def fetch_pdf(
     raise last
 
 
+def fetch_html(
+    version: SourceVersion,
+    cache_dir: Path | str = DEFAULT_HTML_CACHE,
+    client: httpx.Client | None = None,
+    max_bytes: int = MAX_BYTES,
+    timeout: float = TIMEOUT,
+    max_seconds: float = MAX_SECONDS,
+    min_rate: float = MIN_RATE_BYTES_PER_S,
+    clock: Callable[[], float] = time.monotonic,
+) -> HtmlFetched:
+    """Fetch a paper's HTML full text as a preview, never as evidence.
+
+    Same guards as the PDF path but a different cache tag and directory: a
+    preview that could be mistaken for a read is worse than no preview.
+    """
+    url = arxiv_html_url(version)
+    if url is None:
+        raise PdfFetchError(
+            FailureType.SOURCE_UNAVAILABLE, f"{version.id}: no arXiv id, so no HTML full text"
+        )
+    destination = Path(cache_dir) / _preview_name(url)
+    if destination.exists() and destination.stat().st_size > 0:
+        return HtmlFetched(
+            source_version_id=version.id,
+            url=url,
+            path=destination,
+            size_bytes=destination.stat().st_size,
+        )
+
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    owned = client is None
+    session = client or httpx.Client(timeout=timeout, follow_redirects=True)
+    try:
+        size, _ = _download_to(
+            version,
+            url,
+            destination,
+            session=session,
+            max_bytes=max_bytes,
+            max_seconds=max_seconds,
+            min_rate=min_rate,
+            clock=clock,
+            magic=None,
+        )
+        return HtmlFetched(
+            source_version_id=version.id, url=url, path=destination, size_bytes=size
+        )
+    finally:
+        if owned:
+            session.close()
+
+
 def _download_to(
     version: SourceVersion,
     url: str,
@@ -249,8 +367,15 @@ def _download_to(
     max_seconds: float,
     min_rate: float,
     clock: Callable[[], float],
-) -> PdfFetched:
-    """Stream one address to `destination`. Leaves nothing behind on any failure."""
+    magic: bytes | None = b"%PDF",
+) -> tuple[int, str]:
+    """Stream one address to `destination`; returns (size, sha256).
+
+    Shared by the PDF and HTML paths so both get the same guards: a rate floor,
+    a total budget, an early ETA projection, and a `.part` file that is deleted
+    on any failure. `magic` is the expected prefix, or None for a format that has
+    none (HTML).
+    """
     # Write beside the target and rename, so an interrupted download never leaves
     # a truncated `.pdf` that the cache would happily reuse.
     partial = destination.with_suffix(".part")
@@ -324,18 +449,14 @@ def _download_to(
         # The magic check happens after the write because it needs the first
         # bytes; a failure still leaves no `.pdf` behind (see `finally`).
         with partial.open("rb") as handle:
-            head = handle.read(len(_PDF_MAGIC))
-        if head != _PDF_MAGIC:
-            raise PdfFetchError(FailureType.SOURCE_UNAVAILABLE, f"{version.id}: body is not a PDF")
+            head = handle.read(4)
+        if magic is not None and head[: len(magic)] != magic:
+            raise PdfFetchError(
+                FailureType.SOURCE_UNAVAILABLE, f"{version.id}: body does not start with {magic!r}"
+            )
         os.replace(partial, destination)
         kept = True
-        return PdfFetched(
-            source_version_id=version.id,
-            url=url,
-            path=destination,
-            sha256=digest.hexdigest(),
-            size_bytes=total,
-        )
+        return total, digest.hexdigest()
     except httpx.HTTPError as exc:
         raise PdfFetchError(FailureType.NETWORK_ERROR, f"{version.id}: {exc}") from exc
     finally:

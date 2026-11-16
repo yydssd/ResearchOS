@@ -57,7 +57,7 @@ def init_db(url: str | None = None) -> None:
 # migration needs to rewrite data (plan §35: no infrastructure without a
 # measurable need).
 _ADDED_COLUMNS: dict[str, dict[str, str]] = {
-    "source_versions": {"source_tier": "VARCHAR(32)", "pdf_url": "TEXT"},
+    "source_versions": {"source_tier": "VARCHAR(32)", "pdf_url": "TEXT", "preview_path": "TEXT"},
     "source_candidates": {"pdf_url": "TEXT"},
     "quantitative_evidence": {"delta": "FLOAT", "unit": "VARCHAR(32)"},
     "claims": {"identity_key": "VARCHAR(256)"},

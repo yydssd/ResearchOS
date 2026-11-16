@@ -57,6 +57,10 @@ class SourceVersionRow(Base):
     verified: Mapped[bool] = mapped_column(Boolean, default=False)
     verification_notes: Mapped[list] = mapped_column(JSON, default=list)
     local_path: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Where a lightweight preview of this version was written, when the full text
+    # was judged too expensive to fetch (HD-022-E). Kept apart from `local_path`
+    # because a preview is not a read: it never becomes chunks or evidence.
+    preview_path: Mapped[str | None] = mapped_column(Text, nullable=True)
     source_tier: Mapped[str | None] = mapped_column(String(32), nullable=True)
 
 

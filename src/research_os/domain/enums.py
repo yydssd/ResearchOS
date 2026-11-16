@@ -122,6 +122,9 @@ class EventType(StrEnum):
     # Ordinary event: a source was read, not a thing that broke — same reasoning
     # as the METHOD_* events below.
     SOURCE_FETCHED = "SOURCE_FETCHED"
+    # A preview is not a read (HD-022-E): the lightweight text was obtained, but it
+    # never enters chunks or evidence. Separate event so "read" stays countable.
+    SOURCE_PREVIEWED = "SOURCE_PREVIEWED"
     EVIDENCE_EXTRACTED = "EVIDENCE_EXTRACTED"
     CLAIM_BUILT = "CLAIM_BUILT"
     CONTRADICTION_ASSESSED = "CONTRADICTION_ASSESSED"

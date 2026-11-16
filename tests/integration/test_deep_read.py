@@ -70,6 +70,7 @@ def test_deep_read_keeps_the_discovered_version_and_creates_no_second_work(db, t
             cache_dir=tmp_path,
             reports_dir=tmp_path,
             client=httpx.Client(transport=_handler(_TEXT)),
+            preview=False,
         )
 
         versions = SqlSourceVersionRepository(s).list_by_run(run.id)
@@ -102,6 +103,7 @@ def test_unreadable_sources_are_named_failures_not_a_silent_skip(db, tmp_path):
             [v.id for v in versions],
             cache_dir=tmp_path,
             client=httpx.Client(transport=_always_404()),
+            preview=False,
         )
         events = SqlEventRepository(s).list_by_run(run.id)
         fetch_failures = [
@@ -134,6 +136,7 @@ def test_readable_versions_win_against_the_tier_order(db, tmp_path):
             cache_dir=tmp_path,
             reports_dir=tmp_path,
             client=httpx.Client(transport=_handler(_TEXT)),
+            preview=False,
         )
         assert (result["fetched"], result["failed"]) == (1, 0)
         read = [v for v in SqlSourceVersionRepository(s).list_by_run(run.id) if v.local_path]
@@ -148,7 +151,7 @@ def test_a_cached_second_read_makes_no_request(db, tmp_path):
         sup.run_source_discovery(run.id, limit=5, max_queries=1)
         target = next(v for v in SqlSourceVersionRepository(s).list_by_run(run.id) if v.arxiv_id)
         sup.run_deep_read(run.id, [target.id], cache_dir=tmp_path, reports_dir=tmp_path,
-                          client=httpx.Client(transport=_handler(_TEXT, calls)))
+                          client=httpx.Client(transport=_handler(_TEXT, calls)), preview=False)
         sup.run_deep_read(run.id, [target.id], cache_dir=tmp_path, reports_dir=tmp_path,
-                          client=httpx.Client(transport=_handler(_TEXT, calls)))
+                          client=httpx.Client(transport=_handler(_TEXT, calls)), preview=False)
         assert len(calls) == 1

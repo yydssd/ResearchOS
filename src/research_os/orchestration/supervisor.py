@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from research_os.config import settings
 from research_os.documents.chunks import chunk_pages
+from research_os.documents.html import html_to_pages
 from research_os.documents.loader import (
     DocumentLoadError,
     full_text_link,
@@ -52,7 +53,14 @@ from research_os.research.method_description import validate_description
 from research_os.research.methods import MethodExtractor, extract_methods
 from research_os.research.quantitative import HeuristicQuantitativeExtractor, QuantitativeExtractor
 from research_os.sources.discovery import collect_candidates, dedupe_candidates
-from research_os.sources.fetch import DEFAULT_CACHE, PdfFetchError, fetch_pdf, pdf_url_for
+from research_os.sources.fetch import (
+    DEFAULT_CACHE,
+    DEFAULT_HTML_CACHE,
+    PdfFetchError,
+    fetch_html,
+    fetch_pdf,
+    pdf_url_for,
+)
 from research_os.sources.providers import ProviderError, SearchProvider, build_providers
 from research_os.sources.query import build_queries
 from research_os.sources.resolver import resolve_candidates
@@ -693,6 +701,41 @@ class Supervisor:
         self._log(run.id, EventType.RUN_STATE_CHANGED, "vertical slice completed", {"report": str(report_path)})
         return {"run_id": run.id, "status": run.status.value, "memo": memo, "report_path": str(report_path)}
 
+    def _preview(self, version: Any, *, repo: Any, run: Any, client: Any = None) -> None:
+        """Write arXiv's HTML full text as a preview — never as a read.
+
+        Failures stay silent by design: a paper without an HTML version says
+        nothing about its readability, and the PDF fetch right after this is
+        where failures are reported. A preview that counted as a read would
+        make "1 of 54 read" mean two different things.
+        """
+        try:
+            html = fetch_html(version, DEFAULT_HTML_CACHE, client=client)
+            pages = html_to_pages(html.path.read_text(encoding="utf-8", errors="replace"))
+        except (PdfFetchError, DocumentLoadError, OSError):
+            return
+        if not pages:
+            return
+        text_path = html.path.with_suffix(".txt")
+        text_path.write_text(
+            "\n\n".join(f"## {p.section}\n{p.text}" if p.section else p.text for p in pages),
+            encoding="utf-8",
+        )
+        version.preview_path = str(text_path)
+        repo.update(version)
+        self._log(
+            run.id,
+            EventType.SOURCE_PREVIEWED,
+            f"previewed: {version.title}",
+            {
+                "source_version_id": version.id,
+                "url": html.url,
+                "chars": sum(len(p.text) for p in pages),
+                "blocks": len(pages),
+            },
+        )
+        self._session.commit()
+
     def run_deep_read(
         self,
         run_id: str,
@@ -701,6 +744,7 @@ class Supervisor:
         client: httpx.Client | None = None,
         max_sources: int | None = None,
         reports_dir: Path | None = None,
+        preview: bool = True,
     ) -> dict[str, Any]:
         """Read the full text of already-discovered sources (plan §14).
 
@@ -739,6 +783,14 @@ class Supervisor:
         chunks: list[Any] = []
         fetched = failed = 0
         for version in selected:
+            # Preview first, because the point is to have something to say about a
+            # source before spending minutes on its PDF: arXiv's HTML full text is
+            # 11-70x smaller (measured 272 KB / 431 KB against 10 MB / 30 MB). It
+            # is explicitly NOT a read - `preview_path` is a separate field, the
+            # text never becomes chunks, and the event is SOURCE_PREVIEWED rather
+            # than SOURCE_FETCHED, so "read" stays countable.
+            if preview:
+                self._preview(version, repo=repo, run=run, client=client)
             try:
                 outcome = fetch_pdf(version, cache_dir or DEFAULT_CACHE, client=client)
             except PdfFetchError as exc:

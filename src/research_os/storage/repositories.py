@@ -231,6 +231,7 @@ class SqlSourceVersionRepository:
                 verified=sv.verified,
                 verification_notes=sv.verification_notes,
                 local_path=sv.local_path,
+                preview_path=sv.preview_path,
                 source_tier=sv.source_tier.value if sv.source_tier else None,
             )
         )
@@ -253,6 +254,7 @@ class SqlSourceVersionRepository:
             verified=row.verified,
             verification_notes=row.verification_notes or [],
             local_path=row.local_path,
+            preview_path=row.preview_path,
             source_tier=SourceTier(row.source_tier) if row.source_tier else None,
         )
 
@@ -269,17 +271,18 @@ class SqlSourceVersionRepository:
         return [self._to_domain(r) for r in rows]
 
     def update(self, sv: SourceVersion) -> SourceVersion:
-        """Persist `local_path` only (plan 2026-11-16-p2-fulltext-closeout, Task 2).
+        """Persist the two paths this method owns: `local_path` and `preview_path`.
 
-        This method exists for the deep-read path, which attaches a downloaded
-        file to an already-verified version; writing every field back would let a
-        stale domain object overwrite the verification state discovery just
-        established.
+        It exists for the deep-read path, which attaches a downloaded file (and
+        possibly a preview) to an already-verified version; writing every field
+        back would let a stale domain object overwrite the verification state
+        discovery just established.
         """
         row = self._s.get(t.SourceVersionRow, sv.id)
         if row is None:
             raise KeyError(f"source version {sv.id} not found")
         row.local_path = sv.local_path
+        row.preview_path = sv.preview_path
         return sv
 
     def list_all(self) -> list[SourceVersion]:

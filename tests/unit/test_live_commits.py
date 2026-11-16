@@ -135,7 +135,12 @@ def test_each_source_is_committed_before_the_next_is_fetched(tmp_path, monkeypat
         monkeypatch.setattr("research_os.orchestration.supervisor.fetch_pdf", fake_fetch)
 
         result = supervisor.run_deep_read(
-            run.id, [first.id, second.id], cache_dir=tmp_path, reports_dir=tmp_path, max_sources=2
+            run.id,
+            [first.id, second.id],
+            cache_dir=tmp_path,
+            reports_dir=tmp_path,
+            max_sources=2,
+            preview=False,
         )
 
     assert seen["first_local_path"] is not None, "the first source was not committed before the second"

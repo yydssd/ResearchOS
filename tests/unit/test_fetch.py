@@ -8,7 +8,14 @@ import pytest
 
 from research_os.domain.enums import FailureType
 from research_os.domain.models import SourceType, SourceVersion
-from research_os.sources.fetch import _cache_name, PdfFetchError, fetch_pdf, pdf_url_for
+from research_os.sources.fetch import (
+    _cache_name,
+    arxiv_html_url,
+    PdfFetchError,
+    fetch_html,
+    fetch_pdf,
+    pdf_url_for,
+)
 
 
 def _version(arxiv_id: str = "2409.19479", url: str | None = None) -> SourceVersion:
@@ -330,6 +337,59 @@ def test_a_transport_error_is_a_network_error(tmp_path):
     with pytest.raises(PdfFetchError) as info:
         fetch_pdf(_version(), tmp_path, client=_client(boom))
     assert info.value.failure_type == FailureType.NETWORK_ERROR
+
+
+def test_html_preview_has_its_own_cache_and_skips_the_pdf_magic_check(tmp_path):
+    """A preview must never collide with a PDF cache entry, and HTML has no %PDF
+    magic to check — only its own name space."""
+    html = b"<html><body><h1>Method</h1><p>Our method achieves 39.18 dB.</p></body></html>"
+    out = fetch_html(
+        _version("2409.19487"), tmp_path, client=_client(lambda r: httpx.Response(200, content=html))
+    )
+    assert out.path.name.startswith("v1h-") and out.path.suffix == ".html"
+    assert out.path.read_bytes() == html
+
+    calls: list[str] = []
+
+    def no_network(request):
+        calls.append(str(request.url))
+        raise AssertionError(f"network hit for a cached preview: {request.url}")
+
+    fetch_html(_version("2409.19487"), tmp_path, client=_client(no_network))
+    assert calls == []
+
+
+def test_the_html_address_is_found_through_a_pdf_url_too():
+    """The papers most worth previewing are the ones whose PDF we already know is
+    readable — and those often have no `arxiv_id`, only a publisher DOI plus a
+    `pdf_url` pointing at arXiv (LeRF 2020 is exactly this shape)."""
+    version = SourceVersion(
+        work_id="w",
+        source_type=SourceType.CONFERENCE,
+        title="LeRF",
+        doi="10.1007/978-3-030-58595-2_30",
+        pdf_url="https://arxiv.org/pdf/2003.06792",
+    )
+    assert arxiv_html_url(version) == "https://arxiv.org/html/2003.06792"
+
+
+def test_a_version_without_an_arxiv_id_has_no_html_preview(tmp_path):
+    version = SourceVersion(
+        work_id="w", source_type=SourceType.WEB, title="t", doi="10.1109/cvpr52688.2022.00239"
+    )
+    with pytest.raises(PdfFetchError) as info:
+        fetch_html(version, tmp_path)
+    assert info.value.failure_type == FailureType.SOURCE_UNAVAILABLE
+
+
+def test_a_missing_html_version_is_source_unavailable(tmp_path):
+    """Not every paper has an HTML version; that is a fact about the paper, not a
+    network failure, and the caller falls back to the PDF either way."""
+    with pytest.raises(PdfFetchError) as info:
+        fetch_html(
+            _version("2409.19488"), tmp_path, client=_client(lambda r: httpx.Response(404))
+        )
+    assert info.value.failure_type == FailureType.SOURCE_UNAVAILABLE
 
 
 def test_the_cache_name_carries_a_format_version():

@@ -23,6 +23,9 @@ reports/
 # Fetched PDFs: re-downloadable derivatives, keyed by the PDF URL's digest
 # (`v1-<sha256[:16]>.pdf`, see ADR-038)
 data/pdfs/
+# HTML previews (HD-022-E): same rule — re-downloadable derivatives, and they are
+# not evidence (`preview_path`, never `local_path`)
+data/html/
 
 # Local env
 .env
