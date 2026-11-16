@@ -10,6 +10,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import httpx
 from sqlalchemy.orm import Session
 
 from research_os.config import settings
@@ -18,6 +19,7 @@ from research_os.documents.loader import (
     DocumentLoadError,
     full_text_link,
     load_document,
+    load_pdf,
     make_source_version,
 )
 from research_os.domain.enums import (
@@ -49,6 +51,7 @@ from research_os.research.method_description import validate_description
 from research_os.research.methods import MethodExtractor, extract_methods
 from research_os.research.quantitative import HeuristicQuantitativeExtractor, QuantitativeExtractor
 from research_os.sources.discovery import collect_candidates, dedupe_candidates
+from research_os.sources.fetch import DEFAULT_CACHE, PdfFetchError, fetch_pdf
 from research_os.sources.providers import ProviderError, SearchProvider, build_providers
 from research_os.sources.query import build_queries
 from research_os.sources.resolver import resolve_candidates
@@ -302,6 +305,7 @@ class Supervisor:
                 "verified": verified,
                 "unverified": unverified,
                 "queries": queries,
+                "providers": [p.name for p in providers],
                 "errors": outcome.errors,
             },
         )
@@ -376,13 +380,28 @@ class Supervisor:
             self._log(run.id, EventType.TASK_FAILED, "no sources could be loaded", failure_type=FailureType.SOURCE_UNAVAILABLE)
             return {"run_id": run.id, "status": run.status.value, "memo": ""}
 
+        return self._synthesize(run, question, all_chunks, reports_dir=reports_dir)
+
+    def _synthesize(
+        self,
+        run: ResearchRun,
+        question: ResearchQuestion,
+        chunks: list[Any],
+        reports_dir: Path | None = None,
+    ) -> dict[str, Any]:
+        """Evidence -> claims -> methods -> contradictions -> memo.
+
+        Shared by the local slice and the deep-read path so the two entries cannot
+        drift apart. The body was moved verbatim from `run_vertical_slice`
+        (plan 2026-11-16-p2-fulltext-closeout, Task 3c).
+        """
         # Chunks are persisted before extraction so every Evidence.chunk_id stays
         # resolvable after the run (plan §15: provenance must survive the process).
-        SqlChunkRepository(self._session).create_many(all_chunks)
+        SqlChunkRepository(self._session).create_many(chunks)
 
         # 2) evidence extraction, gated on locatability (plan §2.2)
         extract_task = create_task(self._session, run.id, TaskType.EXTRACT_EVIDENCE, status=TaskStatus.RUNNING)
-        raw_evidence = self._extractor.extract(all_chunks)
+        raw_evidence = self._extractor.extract(chunks)
         evidence = [ev for ev in raw_evidence if has_location(ev)]
         rejected = len(raw_evidence) - len(evidence)
         if rejected:
@@ -406,9 +425,9 @@ class Supervisor:
         # `QuantitativeEvidence.method` with the resolved name (design §10.3).
         method_task = create_task(self._session, run.id, TaskType.EXTRACT_METHOD, status=TaskStatus.RUNNING)
         extraction = (
-            self._methods.extract(all_chunks, domain=question.domain)
+            self._methods.extract(chunks, domain=question.domain)
             if self._methods is not None
-            else extract_methods(all_chunks, domain=question.domain)
+            else extract_methods(chunks, domain=question.domain)
         )
         SqlMethodProfileRepository(self._session).upsert_many(extraction.profiles, run.id)
         for source_version_id, candidates in extraction.ambiguous.items():
@@ -451,7 +470,7 @@ class Supervisor:
                 for version in SqlSourceVersionRepository(self._session).list_by_run(run.id)
             }
             by_source: dict[str, list] = {}
-            for chunk in all_chunks:
+            for chunk in chunks:
                 by_source.setdefault(chunk.source_version_id, []).append(chunk)
             for profile in profiles:
                 if self._llm_budget_exhausted(run):
@@ -520,7 +539,7 @@ class Supervisor:
         # passed in because identity needs block context (task from the section
         # heading) and reported values (P4 spec §4/§6).
         build_task = create_task(self._session, run.id, TaskType.BUILD_CLAIM)
-        claims, relations = self._builder.build(evidence, quantitative=facts, chunks=all_chunks)
+        claims, relations = self._builder.build(evidence, quantitative=facts, chunks=chunks)
         claim_repo = SqlClaimRepository(self._session)
         rel_repo = SqlClaimEvidenceRelationRepository(self._session)
         for claim in claims:
@@ -648,3 +667,109 @@ class Supervisor:
         self._transition(run, RunStatus.COMPLETED, "completed")
         self._log(run.id, EventType.RUN_STATE_CHANGED, "vertical slice completed", {"report": str(report_path)})
         return {"run_id": run.id, "status": run.status.value, "memo": memo, "report_path": str(report_path)}
+
+    def run_deep_read(
+        self,
+        run_id: str,
+        source_version_ids: list[str],
+        cache_dir: Path | str | None = None,
+        client: httpx.Client | None = None,
+        max_sources: int | None = None,
+        reports_dir: Path | None = None,
+    ) -> dict[str, Any]:
+        """Read the full text of already-discovered sources (plan §14).
+
+        Consumes the versions discovery persisted — it never registers a new work,
+        because a second work for the same paper destroys the identity the run just
+        verified. Sorted by tier then year then id so two runs over the same input
+        read the same sources in the same order.
+        """
+        run = SqlRunRepository(self._session).get(run_id)
+        if run is None:
+            raise KeyError(f"run {run_id} not found")
+        question = SqlQuestionRepository(self._session).get(run.question_id)
+        assert question is not None
+
+        repo = SqlSourceVersionRepository(self._session)
+        versions = [repo.get(vid) for vid in source_version_ids]
+        versions = [v for v in versions if v is not None and v.verified]
+        versions.sort(key=lambda v: (v.source_tier.value if v.source_tier else "zz", v.year or 0, v.id))
+        # The cap is the *remaining* allowance, not the raw setting: a run that
+        # already read 20 sources must not read 20 more because a caller asked for
+        # 20. Zero remaining selects nothing and falls into the "no readable
+        # sources" failure path at the bottom of this method.
+        remaining = max(run.budget.max_sources_deep_read - run.budget.sources_deep_read, 0)
+        limit = min(max_sources or settings.max_sources_deep_read, remaining)
+        selected = versions[:limit]
+        if not selected:
+            self._log(
+                run.id, EventType.BUDGET_EXCEEDED, "no deep-read allowance left",
+                {"sources_deep_read": run.budget.sources_deep_read},
+                failure_type=FailureType.BUDGET_EXCEEDED,
+            )
+
+        self._transition(run, RunStatus.RESEARCHING, "deep-read")
+        self._check_budget(run)
+
+        chunks: list[Any] = []
+        fetched = failed = 0
+        for version in selected:
+            try:
+                outcome = fetch_pdf(version, cache_dir or DEFAULT_CACHE, client=client)
+            except PdfFetchError as exc:
+                failed += 1
+                self._log(
+                    run.id, EventType.FAILURE, f"fetch failed: {version.title}: {exc}",
+                    {"source_version_id": version.id, "stage": "fetch"},
+                    failure_type=exc.failure_type,
+                )
+                run.warnings.append(f"FETCH_FAILED {version.id}: {exc}")
+                SqlRunRepository(self._session).update(run)
+                continue
+            version.local_path = str(outcome.path)
+            repo.update(version)
+            self._log(
+                run.id, EventType.SOURCE_FETCHED, f"fetched: {version.title}",
+                {"source_version_id": version.id, "url": outcome.url,
+                 "sha256": outcome.sha256, "size_bytes": outcome.size_bytes},
+            )
+            try:
+                pages = load_pdf(outcome.path)
+            except DocumentLoadError as exc:
+                failed += 1
+                self._log(
+                    run.id, EventType.FAILURE, str(exc),
+                    {"source_version_id": version.id, "stage": "fetch"},
+                    failure_type=exc.failure_type,
+                )
+                continue
+            chunks.extend(chunk_pages(pages, version.id))
+            fetched += 1
+            # The counter `ResearchBudget.exceeded()` reads has never had a writer.
+            # This is it — incremented only after the text parsed, so "counted"
+            # means "read", not "requested".
+            run.budget.sources_deep_read += 1
+            SqlRunRepository(self._session).update(run)
+
+        self._log(
+            run.id, EventType.SOURCE_FETCHED, f"fetched {fetched} of {len(selected)}",
+            {"fetched": fetched, "failed": failed, "selected": len(selected), "summary": True},
+        )
+        if not chunks:
+            self._transition(run, RunStatus.FAILED, "no readable sources")
+            self._log(
+                run.id, EventType.TASK_FAILED, "no fetched source could be read",
+                failure_type=FailureType.SOURCE_UNAVAILABLE,
+            )
+            return {
+                "run_id": run.id,
+                "status": run.status.value,
+                "memo": "",
+                "fetched": 0,
+                "failed": failed,
+            }
+        # `_synthesize` returns run_id/status/memo/report_path only; the caller
+        # needs the fetch tallies too, so merge instead of re-deriving them.
+        result = self._synthesize(run, question, chunks, reports_dir=reports_dir)
+        result.update({"fetched": fetched, "failed": failed})
+        return result

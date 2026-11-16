@@ -478,6 +478,11 @@ def _handler(text: str, calls: list[str] | None = None):
 
 
 FIXTURES = Path(__file__).parents[1] / "fixtures" / "source_candidates"
+QUESTION = "Does spatial conditioning help restoration?"
+# 79 chars and a full stop: the extractor drops sentences under 60 chars as
+# fragments (`_MIN_EVIDENCE_CHARS`), so a shorter line would yield no evidence
+# and hide a real break.
+_TEXT = "Our method achieves 39.18 dB PSNR on SIDD and improves Rain100H by 0.42 dB."
 
 
 def _always_404() -> httpx.MockTransport:
@@ -488,7 +493,7 @@ def test_deep_read_keeps_the_discovered_version_and_creates_no_second_work(db, t
     """One paper, one work. The slice path would have made a second one here."""
     with session_scope() as s:
         sup = Supervisor(s, providers=build_providers(["fixture"], fixture_dir=FIXTURES))
-        run = sup.create_run("Does spatial conditioning help restoration?")
+        run = sup.create_run(QUESTION)
         sup.run_source_discovery(run.id, limit=5, max_queries=1)
         candidates = SqlSourceVersionRepository(s).list_by_run(run.id)
         works_before = s.query(t.WorkRow).count()
@@ -501,7 +506,7 @@ def test_deep_read_keeps_the_discovered_version_and_creates_no_second_work(db, t
             [target.id],
             cache_dir=tmp_path,
             reports_dir=tmp_path,
-            client=httpx.Client(transport=_handler("Our method achieves 39.18 dB PSNR on SIDD.")),
+            client=httpx.Client(transport=_handler(_TEXT)),
         )
 
         versions = SqlSourceVersionRepository(s).list_by_run(run.id)
@@ -523,7 +528,7 @@ def test_unreadable_sources_are_named_failures_not_a_silent_skip(db, tmp_path):
     them may become "no evidence found" — each is a failure carrying its reason."""
     with session_scope() as s:
         sup = Supervisor(s, providers=build_providers(["fixture"], fixture_dir=FIXTURES))
-        run = sup.create_run("q")
+        run = sup.create_run(QUESTION)
         sup.run_source_discovery(run.id, limit=5, max_queries=1)
         versions = [v for v in SqlSourceVersionRepository(s).list_by_run(run.id) if v.verified]
         assert len(versions) == 5, "fixture shape changed; re-measure before editing asserts"
@@ -550,13 +555,13 @@ def test_a_cached_second_read_makes_no_request(db, tmp_path):
     calls: list[str] = []
     with session_scope() as s:
         sup = Supervisor(s, providers=build_providers(["fixture"], fixture_dir=FIXTURES))
-        run = sup.create_run("q")
+        run = sup.create_run(QUESTION)
         sup.run_source_discovery(run.id, limit=5, max_queries=1)
         target = next(v for v in SqlSourceVersionRepository(s).list_by_run(run.id) if v.arxiv_id)
         sup.run_deep_read(run.id, [target.id], cache_dir=tmp_path, reports_dir=tmp_path,
-                          client=httpx.Client(transport=_handler("39.18 dB on SIDD.", calls)))
+                          client=httpx.Client(transport=_handler(_TEXT, calls)))
         sup.run_deep_read(run.id, [target.id], cache_dir=tmp_path, reports_dir=tmp_path,
-                          client=httpx.Client(transport=_handler("39.18 dB on SIDD.", calls)))
+                          client=httpx.Client(transport=_handler(_TEXT, calls)))
         assert len(calls) == 1
 ```
 
@@ -585,7 +590,9 @@ def test_a_cached_second_read_makes_no_request(db, tmp_path):
 
 同一件事也适用于 3d 返回的 dict：`run_source_discovery` 的返回值不包含 `providers`，只有事件 payload 有——memo 从事件读，CLI 从返回值读，两者各自取自己那份。
 
-3c. 把 `run_vertical_slice` 从 `# 2) evidence extraction` 到函数末尾整段抽出为 `_synthesize(self, run, question, chunks, reports_dir: Path | None = None)`，`run_vertical_slice` 末尾改为 `return self._synthesize(run, question, all_chunks, reports_dir=reports_dir)`。**抽出的代码逐字搬，不改任何逻辑**——这一步的唯一目的是让两个入口共用后半段。
+3c. 把 `run_vertical_slice` 里从 `# Chunks are persisted before extraction` 起到函数末尾整段抽出为 `_synthesize(self, run, question, chunks, reports_dir: Path | None = None)`，`run_vertical_slice` 末尾改为 `return self._synthesize(run, question, all_chunks, reports_dir=reports_dir)`。**抽出的代码逐字搬，不改任何逻辑**——这一步的唯一目的是让两个入口共用后半段。
+
+起点比「`# 2) evidence extraction`」**再往前两行**：`SqlChunkRepository.create_many(all_chunks)` 必须在抽取前落库（ADR-015：`Evidence.chunk_id` 指向未持久化的块，追溯链在进程结束即断）。把这一步留在 `run_vertical_slice` 里，`run_deep_read` 就得自己重复一遍同样的持久化——重复的那份迟早与这份不同。搬进 `_synthesize` 后两个入口都自动满足 ADR-015。方法体里 `all_chunks` 统一改名 `chunks`（对应新形参）。
 
 `reports_dir` **必须跟着搬**：`supervisor.py:643` 的 `out_dir = reports_dir or DEFAULT_REPORTS_DIR` 决定 memo 落在哪，漏掉它会把既有垂直切片用例（传 `reports_dir=tmp_path`）的报告写进仓库 `reports/`，用例的 `report_path` 断言随即失败。
 
@@ -633,6 +640,7 @@ def test_a_cached_second_read_makes_no_request(db, tmp_path):
             )
 
         self._transition(run, RunStatus.RESEARCHING, "deep-read")
+        self._check_budget(run)
         chunks: list[Any] = []
         fetched = failed = 0
         for version in selected:
@@ -1070,3 +1078,4 @@ git diff --stat HEAD~6..HEAD -- src/ tests/
 3. 取回测试**一律走 `httpx.MockTransport`**，任何用例都不许依赖真实网络；联网只在 Task 6 的实跑里出现一次。
 4. PDF 夹具在测试里用 `fitz` 现造（`test_vertical_slice.py:96-105` 已是这个做法），**不要提交二进制 PDF**。
 5. `_synthesize` 抽取时**先读函数再搬**：本仓库出现过「插到不执行的函数里」——不报错、只是不生效。
+6. 集成用例的 PDF 文本必须 **≥60 字符且是完整句**（`evidence_extractor.py:28` 的 `_MIN_EVIDENCE_CHARS`）。短一行会被当碎片丢掉，`list_by_source` 返回空——而 `_synthesize` 仍会 COMPLETED，症状看起来像「取回没生效」。另：`create_run` 的 question 至少 3 字符（pydantic `min_length`），`create_run("q")` 直接 ValidationError。

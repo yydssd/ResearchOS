@@ -119,6 +119,9 @@ class EventType(StrEnum):
     TASK_FAILED = "TASK_FAILED"
     SOURCE_DISCOVERED = "SOURCE_DISCOVERED"
     SOURCE_VERIFIED = "SOURCE_VERIFIED"
+    # Ordinary event: a source was read, not a thing that broke — same reasoning
+    # as the METHOD_* events below.
+    SOURCE_FETCHED = "SOURCE_FETCHED"
     EVIDENCE_EXTRACTED = "EVIDENCE_EXTRACTED"
     CLAIM_BUILT = "CLAIM_BUILT"
     CONTRADICTION_ASSESSED = "CONTRADICTION_ASSESSED"
