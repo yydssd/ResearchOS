@@ -181,6 +181,7 @@ def _build_version(group: list[SourceCandidate], ambiguous: bool) -> SourceVersi
         doi=_first_non_empty(group, "doi"),
         arxiv_id=_first_non_empty(group, "arxiv_id"),
         version=_max_arxiv_version(group),
+        pdf_url=_first_non_empty(group, "pdf_url"),
     )
     version.source_tier = assign_tier(
         version.source_type,

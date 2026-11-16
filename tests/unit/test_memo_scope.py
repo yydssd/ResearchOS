@@ -46,7 +46,19 @@ def test_a_live_run_states_what_it_actually_did():
 def test_a_local_run_still_says_no_live_search():
     """The same sentence is the truth for a local run. Branching on the event,
     not deleting the line, is what keeps both honest."""
-    assert "No live search was performed" in render_memo(_graph({}, {"fetched": 0, "failed": 0}))
+    memo = render_memo(_graph({}, {"fetched": 0, "failed": 0}))
+    assert "No live search was performed" in memo
+    # A local run picks nothing, so it must not describe a selection rule it did
+    # not follow.
+    assert "most-readable-first" not in memo
+
+
+def test_the_scope_says_how_sources_were_chosen():
+    """'33 verified, 1 read' is only useful if the reader can tell how that one
+    was picked."""
+    memo = render_memo(_graph(LIVE, {"fetched": 1, "failed": 0}))
+    assert "most-readable-first" in memo
+    assert "publisher tier, year, and arXiv id / DOI / URL" in memo
 
 
 def test_the_gaps_section_no_longer_promises_future_weeks():

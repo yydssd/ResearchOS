@@ -76,6 +76,10 @@ class SourceVersion(BaseModel):
     doi: str | None = None
     arxiv_id: str | None = None
     version: str | None = None
+    # Direct full-text address, when the provider knows one (OpenAlex location
+    # `pdf_url`, Crossref `link`, arXiv's /pdf route). An address, never an
+    # identity: `url` stays the landing page and `doi`/`arxiv_id` stay identity.
+    pdf_url: str | None = None
     verified: bool = False
     verification_notes: list[str] = []
     local_path: str | None = None
@@ -102,6 +106,7 @@ class SourceCandidate(BaseModel):
     arxiv_id: str | None = None
     arxiv_version: str | None = None
     url: str | None = None
+    pdf_url: str | None = None
     # discovery-only text (triage / deep-read hints); never becomes Evidence
     abstract: str | None = None
     source_type: SourceType = SourceType.WEB

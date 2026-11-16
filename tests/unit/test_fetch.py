@@ -8,7 +8,7 @@ import pytest
 
 from research_os.domain.enums import FailureType
 from research_os.domain.models import SourceType, SourceVersion
-from research_os.sources.fetch import PdfFetchError, fetch_pdf, pdf_url_for
+from research_os.sources.fetch import _cache_name, PdfFetchError, fetch_pdf, pdf_url_for
 
 
 def _version(arxiv_id: str = "2409.19479", url: str | None = None) -> SourceVersion:
@@ -40,6 +40,19 @@ def test_a_version_with_no_pdf_route_reports_none():
     """A DOI landing page is not a PDF. Returning a URL here would make the
     caller believe it can read the work."""
     assert pdf_url_for(SourceVersion(work_id="w", source_type=SourceType.WEB, title="t")) is None
+
+
+def test_the_provider_pdf_url_wins_over_doi_guessing():
+    """A publisher DOI is unreadable by us, but OpenAlex may know a repository
+    PDF for it. Preferring the given address is what turns 18/33 into more."""
+    version = SourceVersion(
+        work_id="w",
+        source_type=SourceType.WEB,
+        title="t",
+        doi="10.1109/cvpr52688.2022.00239",
+        pdf_url="https://repository.example/paper.pdf",
+    )
+    assert pdf_url_for(version) == "https://repository.example/paper.pdf"
 
 
 def test_an_arxiv_doi_is_a_readable_route():
@@ -137,3 +150,20 @@ def test_a_transport_error_is_a_network_error(tmp_path):
     with pytest.raises(PdfFetchError) as info:
         fetch_pdf(_version(), tmp_path, client=_client(boom))
     assert info.value.failure_type == FailureType.NETWORK_ERROR
+
+
+def test_the_cache_name_carries_a_format_version():
+    """Changing the key format once made every existing file unreachable with no
+    signal at all. A version prefix makes that invalidation explicit."""
+    name = _cache_name("https://arxiv.org/pdf/2501.12981")
+    assert name.startswith("v1-")
+    assert name.endswith(".pdf")
+
+    import research_os.sources.fetch as fetch_module
+
+    original = fetch_module._CACHE_VERSION
+    try:
+        fetch_module._CACHE_VERSION = "v2"
+        assert _cache_name("https://arxiv.org/pdf/2501.12981") != name
+    finally:
+        fetch_module._CACHE_VERSION = original

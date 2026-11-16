@@ -13,9 +13,10 @@ replayed offline without any HTTP at all.
 from __future__ import annotations
 
 import json
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Protocol
+from typing import Callable, Protocol
 
 import httpx
 
@@ -27,6 +28,10 @@ ATOM = "{http://www.w3.org/2005/Atom}"
 ARXIV_NS = "{http://arxiv.org/schemas/atom}"
 DEFAULT_TIMEOUT = 20.0
 USER_AGENT = "ResearchOS/0.1 (research-os@local)"
+# arXiv's API terms: "make no more than one request every three seconds, and
+# limit requests to a single connection at a time". The single connection is
+# already satisfied (requests are serial); the interval was not.
+ARXIV_MIN_INTERVAL = 3.0
 
 
 class ProviderError(Exception):
@@ -86,6 +91,9 @@ def parse_arxiv_atom(xml_text: str) -> list[SourceCandidate]:
                 arxiv_version=version,
                 # Version-free abs URL: the version is kept in arxiv_version.
                 url=f"https://arxiv.org/abs/{arxiv_id}",
+                # arXiv's own DOI resolves to /abs, never to a PDF, so the
+                # readable route is spelled out here rather than derived later.
+                pdf_url=f"https://arxiv.org/pdf/{arxiv_id}",
                 abstract=_collapse(entry.findtext(f"{ATOM}summary", default="")) or None,
                 source_type=SourceType.ARXIV,
                 raw={"id": raw_id},
@@ -131,11 +139,23 @@ class ArxivProvider:
     name = "arxiv"
     _BASE_URL = "https://export.arxiv.org/api/query"
 
-    def __init__(self, client: httpx.Client | None = None, timeout: float = DEFAULT_TIMEOUT) -> None:
+    def __init__(
+        self,
+        client: httpx.Client | None = None,
+        timeout: float = DEFAULT_TIMEOUT,
+        min_interval: float = ARXIV_MIN_INTERVAL,
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
         self._client = client
         self._timeout = timeout
+        self._min_interval = min_interval
+        self._clock = clock
+        self._sleep = sleep
+        self._last_call: float | None = None
 
     def search(self, query: str, limit: int) -> list[SourceCandidate]:
+        self._wait_for_terms()
         params = {
             "search_query": build_arxiv_query(query),
             "start": 0,
@@ -144,6 +164,19 @@ class ArxivProvider:
         }
         text = _get_text(self._client, self._timeout, self._BASE_URL, params, provider=self.name)
         return parse_arxiv_atom(text)[:limit]
+
+    def _wait_for_terms(self) -> None:
+        """Keep the gap between two requests at or above the terms' three seconds.
+
+        Scope: one provider instance, i.e. one run with several queries. Two
+        separate CLI runs are separate processes with no shared state, so this
+        does not claim cross-run compliance.
+        """
+        if self._last_call is not None:
+            elapsed = self._clock() - self._last_call
+            if elapsed < self._min_interval:
+                self._sleep(self._min_interval - elapsed)
+        self._last_call = self._clock()
 
 
 # ---------------------------------------------------------------------------
@@ -157,6 +190,37 @@ def _crossref_year(item: dict) -> int | None:
         parts = (item.get(key) or {}).get("date-parts") or []
         if parts and parts[0] and isinstance(parts[0][0], int):
             return parts[0][0]
+    return None
+
+
+def _crossref_pdf_url(item: dict) -> str | None:
+    """Crossref keeps full-text routes in `link`, not in `URL`.
+
+    `URL` is the DOI landing page - the same trap OpenAlex documents as
+    `pdf_url: null when only a landing page is known`. Only the entries that
+    declare a PDF content type are usable; others point at HTML full text.
+    """
+    for link in item.get("link") or []:
+        if (link.get("content-type") or "").lower() == "application/pdf":
+            url = link.get("URL")
+            if url:
+                return url
+    return None
+
+
+def _openalex_pdf_url(work: dict) -> str | None:
+    """Best direct PDF, or None when every location is a landing page.
+
+    `oa_url` is deliberately not used: OpenAlex documents it as "may be a PDF or
+    a landing page", so trusting it would recreate the very bug this fixes.
+    """
+    best = (work.get("best_oa_location") or {}).get("pdf_url")
+    if best:
+        return best
+    for location in work.get("locations") or []:
+        url = (location or {}).get("pdf_url")
+        if url:
+            return url
     return None
 
 
@@ -185,6 +249,7 @@ def parse_crossref_payload(payload: dict) -> list[SourceCandidate]:
                 venue=_collapse(venue) or None,
                 doi=normalize_doi(item.get("DOI")),
                 url=item.get("URL"),
+                pdf_url=_crossref_pdf_url(item),
                 abstract=_collapse(item.get("abstract")) or None,
                 source_type=SourceType.CONFERENCE if is_proceedings else SourceType.WEB,
                 raw={"type": item.get("type"), "DOI": item.get("DOI")},
@@ -196,7 +261,7 @@ def parse_crossref_payload(payload: dict) -> list[SourceCandidate]:
 class CrossrefProvider:
     name = "crossref"
     _BASE_URL = "https://api.crossref.org/works"
-    _SELECT = "DOI,title,author,issued,published-print,published-online,container-title,type,URL,abstract"
+    _SELECT = "DOI,title,author,issued,published-print,published-online,container-title,type,URL,abstract,link"
 
     def __init__(self, client: httpx.Client | None = None, timeout: float = DEFAULT_TIMEOUT) -> None:
         self._client = client
@@ -235,6 +300,7 @@ def parse_openalex_payload(payload: dict) -> list[SourceCandidate]:
                 venue=_collapse(location.get("display_name")) or None,
                 doi=doi,
                 url=f"https://doi.org/{doi}" if doi else work.get("id"),
+                pdf_url=_openalex_pdf_url(work),
                 source_type=SourceType.CONFERENCE if is_conference else SourceType.WEB,
                 raw={"type": work.get("type"), "id": work.get("id")},
             )
@@ -245,7 +311,7 @@ def parse_openalex_payload(payload: dict) -> list[SourceCandidate]:
 class OpenAlexProvider:
     name = "openalex"
     _BASE_URL = "https://api.openalex.org/works"
-    _SELECT = "id,doi,display_name,publication_year,authorships,primary_location,type"
+    _SELECT = "id,doi,display_name,publication_year,authorships,primary_location,best_oa_location,locations,type"
 
     def __init__(self, client: httpx.Client | None = None, timeout: float = DEFAULT_TIMEOUT) -> None:
         self._client = client

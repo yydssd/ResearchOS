@@ -527,6 +527,11 @@ def _render_scope(graph: RunGraph) -> list[str]:
         f"({stats.get('verified', 0)} verified, {stats.get('unverified', 0)} unverified). "
         f"{graph.fetch_stats.get('fetched', 0)} full text(s) were fetched and read; "
         f"{graph.fetch_stats.get('failed', 0)} could not be read. "
+        # The selection rule, stated because "1 of 33 read" is meaningless if the
+        # reader cannot tell whether it was the most readable source or the one
+        # that happened to sort first.
+        "Sources were read most-readable-first: a version with a resolvable PDF address "
+        "before one without, then publisher tier, year, and arXiv id / DOI / URL. "
         "Search snippets were never used as evidence."
     ]
 

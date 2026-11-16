@@ -188,3 +188,25 @@ def test_update_leaves_the_verification_fields_alone(db):
     with session_scope() as s:
         rows = SqlSourceVersionRepository(s).list_by_run("run-2")
         assert rows[0].verified is True
+
+
+def test_pdf_url_survives_a_round_trip(db):
+    """The deep read runs in a later transaction than discovery; if `pdf_url`
+    only lives in memory, the second pass has to guess the address again."""
+    with session_scope() as s:
+        work = ResearchWork(canonical_title="W")
+        SqlWorkRepository(s).create(work)
+        sv = SourceVersion(
+            work_id=work.id,
+            source_type=SourceType.WEB,
+            title="W",
+            doi="10.1234/x",
+            url="https://doi.org/10.1234/x",
+            pdf_url="https://repository.example/paper.pdf",
+        )
+        SqlSourceVersionRepository(s).create(sv, run_id="run-3")
+
+    with session_scope() as s:
+        row = SqlSourceVersionRepository(s).list_by_run("run-3")[0]
+        assert row.pdf_url == "https://repository.example/paper.pdf"
+        assert row.url == "https://doi.org/10.1234/x"

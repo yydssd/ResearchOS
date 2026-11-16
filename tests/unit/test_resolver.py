@@ -93,3 +93,18 @@ def test_candidate_without_identifier_or_authors_is_unverified():
 def test_merge_notes_record_the_providers_used():
     resolutions = resolve_candidates([AUTODIR_ARXIV, AUTODIR_ECCV])
     assert any("arxiv" in note and "openalex" in note for note in resolutions[0].notes)
+
+
+def test_a_candidate_pdf_url_reaches_the_version():
+    """An address is not an identity, but it must survive clustering: without
+    this the provider-level `pdf_url` would be dropped one step later."""
+    with_pdf = AUTODIR_ECCV.model_copy(deep=True)
+    with_pdf.pdf_url = "https://example.org/autodir.pdf"
+
+    resolution = resolve_candidates([AUTODIR_ARXIV, with_pdf])[0]
+    eccv = next(v for v in resolution.versions if v.doi == with_pdf.doi)
+
+    assert eccv.pdf_url == "https://example.org/autodir.pdf"
+    # The arXiv version keeps its own route; a merged work may hold both.
+    arxiv_version = next(v for v in resolution.versions if v.arxiv_id == "2310.10123")
+    assert arxiv_version.pdf_url is None or arxiv_version.pdf_url == "https://arxiv.org/pdf/2310.10123"

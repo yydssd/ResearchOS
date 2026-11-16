@@ -1,14 +1,15 @@
 """Fetch the full text of a discovered work (plan §14, §31 Week 2).
 
-Only a source we can address by identifier is fetched: an arXiv id maps to one
-PDF URL, and anything else returns None. That `None` is the point — a DOI
-landing page is not a document, and pretending otherwise would put a web page
-into the evidence chain.
+Only a source we can address by identifier is fetched: a provider-supplied
+`pdf_url`, an arXiv id, or an explicit `.pdf` URL. Anything else returns None.
+That `None` is the point — a DOI landing page is not a document, and pretending
+otherwise would put a web page into the evidence chain.
 
 Failures are typed, never swallowed: "we could not read this paper" and "we
 read it and found nothing" must not look the same to the caller.
 
-Plan: docs/superpowers/plans/2026-11-16-p2-fulltext-closeout.md (Task 1, D3/D4).
+Plan: docs/superpowers/plans/2026-11-16-p2-fulltext-closeout.md (Task 1, D3/D4),
+extended by docs/superpowers/plans/2026-11-16-hd020-live-fidelity.md (Task 1/3).
 """
 
 from __future__ import annotations
@@ -33,6 +34,10 @@ _PDF_MAGIC = b"%PDF"
 # `docs/evaluation/2026-11-16-p2-live-run.md` §7: 6 of 36 verified rows were
 # `10.48550/arxiv.<id>` and the whole run ended unreadable without this).
 _ARXIV_DOI_PREFIX = "10.48550/arxiv."
+# Cache key format. Changing the key silently invalidated every existing file
+# once (the old `sv_*.pdf` names were simply never looked at again); a version
+# prefix makes that invalidation explicit, the way OxyMake tags its cache keys.
+_CACHE_VERSION = "v1"
 
 
 @dataclass(frozen=True)
@@ -77,6 +82,8 @@ def pdf_url_for(version: SourceVersion) -> str | None:
     id spelled differently. A DOI landing page returns None: we would rather
     report "cannot read" than scrape a publisher's HTML.
     """
+    if version.pdf_url:
+        return version.pdf_url
     arxiv_id = version.arxiv_id or _arxiv_id_from_doi(version.doi)
     if arxiv_id:
         return f"https://arxiv.org/pdf/{arxiv_id}"
@@ -102,7 +109,7 @@ def _cache_name(url: str) -> str:
     The address is what identifies the document; the row is only who pointed at
     it. Hashing keeps the name path-safe for any URL.
     """
-    return hashlib.sha256(url.encode("utf-8")).hexdigest()[:16] + ".pdf"
+    return f"{_CACHE_VERSION}-{hashlib.sha256(url.encode('utf-8')).hexdigest()[:16]}.pdf"
 
 
 def fetch_pdf(

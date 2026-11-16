@@ -162,3 +162,148 @@ def test_build_providers_rejects_unknown_names():
     assert [p.name for p in build_providers(["arxiv", "fixture"], fixture_dir=FIX)] == ["arxiv", "fixture"]
     with pytest.raises(ValueError):
         build_providers(["nope"])
+
+
+# ---------------------------------------------------------------------------
+# Full-text address (HD-020 task 1)
+# ---------------------------------------------------------------------------
+
+def _openalex_work(**extra) -> dict:
+    work = {
+        "id": "https://openalex.org/W1",
+        "doi": "https://doi.org/10.1234/example",
+        "display_name": "A Work",
+        "publication_year": 2024,
+        "authorships": [{"author": {"display_name": "Ada Lovelace"}}],
+        "primary_location": {"source": {"display_name": "Journal"}},
+        "type": "article",
+    }
+    work.update(extra)
+    return {"results": [work], "meta": {"count": 1}}
+
+
+def test_openalex_pdf_url_is_kept_when_a_location_has_one():
+    payload = _openalex_work(
+        open_access={"oa_url": "https://example.org/landing-page"},
+        best_oa_location={"pdf_url": "https://example.org/paper.pdf"},
+    )
+    candidate = parse_openalex_payload(payload)[0]
+
+    assert candidate.pdf_url == "https://example.org/paper.pdf"
+    # `oa_url` is documented as "may be a PDF or a landing page", so it must not
+    # be trusted as an address even when it is the only URL present.
+    assert candidate.url == "https://doi.org/10.1234/example"
+
+
+def test_openalex_works_without_a_pdf_route_have_no_pdf_url():
+    payload = _openalex_work(
+        open_access={"oa_url": "https://example.org/landing-page"},
+        best_oa_location={"pdf_url": None, "landing_page_url": "https://example.org/landing-page"},
+    )
+    candidate = parse_openalex_payload(payload)[0]
+
+    assert candidate.pdf_url is None
+    assert candidate.url == "https://doi.org/10.1234/example"
+
+
+def test_openalex_falls_back_to_any_location_with_a_pdf():
+    payload = _openalex_work(
+        best_oa_location={"pdf_url": None},
+        locations=[
+            {"pdf_url": None, "landing_page_url": "https://a.example/landing"},
+            {"pdf_url": "https://b.example/paper.pdf"},
+        ],
+    )
+    assert parse_openalex_payload(payload)[0].pdf_url == "https://b.example/paper.pdf"
+
+
+def test_crossref_link_pdf_is_kept():
+    payload = {
+        "message": {
+            "items": [
+                {
+                    "DOI": "10.1109/cvpr52688.2022.00564",
+                    "title": ["Restormer"],
+                    "author": [{"given": "Syed", "family": "Zamir"}],
+                    "container-title": ["CVPR"],
+                    "type": "proceedings-article",
+                    "URL": "https://doi.org/10.1109/cvpr52688.2022.00564",
+                    "link": [
+                        {"URL": "https://publisher.example/html", "content-type": "text/html"},
+                        {"URL": "https://publisher.example/paper.pdf", "content-type": "application/pdf"},
+                    ],
+                }
+            ]
+        }
+    }
+    candidate = parse_crossref_payload(payload)[0]
+
+    assert candidate.pdf_url == "https://publisher.example/paper.pdf"
+    assert candidate.url == "https://doi.org/10.1109/cvpr52688.2022.00564"
+
+
+def test_arxiv_candidates_carry_the_pdf_route_not_only_the_abs_page():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+    <feed xmlns="http://www.w3.org/2005/Atom">
+      <entry>
+        <id>http://arxiv.org/abs/2310.10123v2</id>
+        <published>2023-10-16T00:00:00Z</published>
+        <title>A Paper</title>
+        <author><name>Ada Lovelace</name></author>
+      </entry>
+    </feed>
+    """
+    candidate = parse_arxiv_atom(xml)[0]
+
+    assert candidate.url == "https://arxiv.org/abs/2310.10123"
+    assert candidate.pdf_url == "https://arxiv.org/pdf/2310.10123"
+
+
+# ---------------------------------------------------------------------------
+# Rate terms (HD-020 task 2)
+# ---------------------------------------------------------------------------
+
+_ATOM_ONE_ENTRY = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>http://arxiv.org/abs/2310.10123v1</id>
+    <published>2023-10-16T00:00:00Z</published>
+    <title>A Paper</title>
+    <author><name>Ada Lovelace</name></author>
+  </entry>
+</feed>
+"""
+
+
+def _clocked_arxiv():
+    """Clock that only moves when a test moves it, and a recording sleep."""
+    now = [10.0]
+    sleeps: list[float] = []
+    provider = ArxivProvider(
+        client=_client(_ATOM_ONE_ENTRY),
+        min_interval=3.0,
+        clock=lambda: now[0],
+        sleep=sleeps.append,
+    )
+    return provider, now, sleeps
+
+
+def test_the_second_arxiv_request_waits_for_the_terms():
+    """arXiv asks for at most one request every three seconds per machine.
+    Two queries in one run are ~0 s apart on a fast link."""
+    provider, _now, sleeps = _clocked_arxiv()
+
+    provider.search("first", limit=1)
+    provider.search("second", limit=1)
+
+    assert sleeps == [3.0]
+
+
+def test_arxiv_does_not_wait_when_three_seconds_already_passed():
+    provider, now, sleeps = _clocked_arxiv()
+
+    provider.search("first", limit=1)
+    now[0] = 14.0
+    provider.search("second", limit=1)
+
+    assert sleeps == []
