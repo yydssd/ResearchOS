@@ -128,7 +128,7 @@ Supervisor 独占预算（`search_calls` / `sources_discovered`）与事件；pr
 | P3 Evidence Quality | W2 | 多格式加载·分块落库·精确偏移·定量证据 | 分块带溯源；证据偏移逐字可验证；定量成表 | ✅ DONE |
 | P4 Claim Synthesis | W3 | 块级 scope·identity 键·按身份合并·支撑性标记 | Rain100H/SIDD 不合并；跨源同值合并；4 SUPPORTED/2 UNSUPPORTED | ✅ DONE |
 | P5 Contradiction | W3 | 四值方向·四类条件与继承·候选配对·级联判定·run 作用域落库 | 26 fixtures 全通过（回归锁，非独立验证）；留出集 1049 候选对 → 30 判定，真矛盾 0（预期） | ✅ DONE |
-| P6 Research Memo | W3 | 结构化 Markdown memo | 主要发现带引用 | TO DO |
+| P6 Research Memo | W3 | 结构化 Markdown memo | §18 九段全部存在；主要发现带引用 | ✅ DONE（结构达标；Scope 段文案仍是 Week-1 硬编码，见已知限制 24） |
 | P7 Falsification | W4 | 反证搜索·负消融（证伪导向） | 对重要主张执行 | TO DO |
 | P8 Evaluation | W4 | Baseline A/B vs ResearchOS 基准 | 5 项指标+成本 | TO DO |
 
@@ -137,7 +137,7 @@ Supervisor 独占预算（`search_calls` / `sources_discovered`）与事件；pr
 HTTP：`POST /research` · `GET /research/{run_id}` · `/report` · `/claims` · **`/sources`**
 CLI（主接口）：`research-os run/status/claims/report/inspect-claim` · **`discover/sources`**
 
-## 已知限制（P2/P3，数字已按 P5 重测口径更新）
+## 已知限制（P2–S4；数字按 2026-11-16 实测口径，勿引旧快照）
 
 1. 发现只保证身份可核验，不保证主题相关（查询为确定性关键词；相关性/改写属 P7）。
 2. 作者元数据缺失时按标题合并，可能把同名不同作合并（当前 22 个 work 中暂无此例，但机制上可能）。
@@ -155,13 +155,16 @@ CLI（主接口）：`research-os run/status/claims/report/inspect-claim` · **`
 14. 方法 L1/L2 在 agent_in_mc 上仍有残差：`lexicon.py` 只有图像复原词表，S2 只铺了 `patterns.py` 的领域组结构（`DOMAINS` 为空）。扩 MC 词表是独立立项，不在四阶段内。
 15. 一篇多方法只收一个 `name`，其余进 `aliases` 并记 `METHOD_MULTI_NAME`；同层同 chunk 并列时 `name` 留空并记 `METHOD_NAME_AMBIGUOUS`。**归属没有解决**，只是不再假装解决了。`MineCollab` 这类「是产物但严格说是 benchmark」的边界项按同一规则收下。
 16. L1 只认命名句式：名字只写在图注/标题里的论文（留出集 `2310.18293`，真名 `UtilityIR` 只出现在 "Overview of proposed UtilityIR"）抽不到，`missing_layers` 记为 `["L1"]`。`QuantitativeEvidence.method` 的第三方名可能是片段（`Liquid-Mamba`、`CEA-IR-S`），按设计 §10.3 只报行级覆盖率，**不宣称精度**。行级实跑：170 行里 100 行有 `method`，其中 36 行等于解析名字。
-17. **L3 现已测量，但是单一模型单次录制**：40 篇录制在 `tests/fixtures/method_descriptions/`（`deepseek-flash`，42 次调用，173 KB），覆盖 `19/20` 与 `20/20`。三点限制写清：① 换模型或改 prompt 就是另一份数据——录制键是 prompt 摘要，改 prompt 会让旧录制全部 miss；② 一次录制不等于稳定（`2506.22736` 空答复、两篇首测漏 `chunk_id`）；③ 没有人工抽查，四道防线只保证可定位，不保证说得对。
-18. 四道防线是**形式判据**：`quote` 能定位、`statement` 与它有词重叠，不等于 `statement` 说得对。2026-11-15 做过 20 条盲评（15/5/0），但 2026-11-16 的 10 条人工锚点显示与人工一致率仅 **50%、kappa 0.20**，分歧集中在两条未定义的规则上（片段补主语算不算添加、上位词替换算不算失真）。**结论：L3 目前只可报覆盖率，不可报支持率**；`15/5/0` 是两个模型间的一致性，不是质量。见 `2026-11-15-l3-description-coverage.md` §10。
-18a. **引文多为半句，但设计只要求「可定位」**：290 条录制要点里仅 15 条（5.2%）是完整句，73.8% 从句子中间开始、丢了主语（`analyze failed …` 对应 `…, allowing LTLCrit to analyze …`）。三条防线（逐字 / ≥4 词 / 唯一）按设计 §7.4 判定，全部通过——它们不检查句界。后果：§7 的 20 条盲评与 §10 的人工一致率**作废**（判的是半句）。**「引文必须是整句」是范围变更，不是修 bug**：改过一次（`2dc4c6b`）撞了 5 条严格照设计写的夹具，已回滚（`0da3e5b`）。要做必须先改设计 §7.4 + 计划 §21，再改夹具、改 prompt、重录 40 篇、重测——顺序见报告 §11。
+17. **L3 现已测量，但是单一模型单次录制**：40 篇录制在 `tests/fixtures/method_descriptions/`（`deepseek-flash`，42 次调用，173 KB），**现役口径覆盖 `14/20` 与 `14/20`**（换成整句判据后的数；收紧前是 `19/20`+`20/20`，代价见 18a）。三点限制写清：① 换模型或改 prompt 就是另一份数据——录制键是 prompt 摘要，改 prompt 会让旧录制全部 miss；② 一次录制不等于稳定（`2506.22736` 空答复、两篇首测漏 `chunk_id`）；③ 没有人工抽查，四道防线只保证可定位，不保证说得对。离线复现：`scripts/method_acquisition_audit.py --describer recorded`。
+18. 四道防线是**形式判据**：`quote` 能定位、`statement` 与它有词重叠，不等于 `statement` 说得对。两批模型间盲评（`15/5/0`、`17/3`）都只是**模型判模型**；2026-11-16 那份「人工一致率 50%、kappa 0.20」**已作废**——它判的是半句引文（非整句），引文口径改了之后不再可比。人工锚点表 `docs/evaluation/2026-11-16-l3-annotation2.json` 目前 **8/10 已填**（e02/e03/e06/e07 缺 note、e09/e10 空），`score_l3_annotation.py` 会硬拒未填满的表。**结论：L3 只可报覆盖率（`14/20`+`14/20`），不可报支持率**；85% 这个数在锚点补齐前不要对外当结论引用。见 `2026-11-15-l3-description-coverage.md`。
+18a. **整句判据已生效，代价是覆盖率**：290 条旧录制要点里仅 15 条（5.2%）是完整句，73.8% 从句子中间开始、丢了主语（`analyze failed …` 对应 `…, allowing LTLCrit to analyze …`）。三条防线（逐字 / ≥4 词 / 唯一）都不检查句界，所以全部放行。**「引文必须是整句」是范围变更而非修 bug**：第一次做（`2dc4c6b`）撞了 5 条严格照设计写的夹具，回滚（`0da3e5b`）；按「先改设计 §7.4 → 改夹具 → 改 prompt → 重录 → 重测」的顺序走完后**重新落地（`66f11a9`，设计 §7.4 第 4 条 / D33）**，`_locates` 现在检查首尾句界（标题行不计入句内）。效果：完整句率 98.1%，覆盖 `19/20`+`20/20` → **`16/20`+`17/20`**（下降是规则在起作用）。接着加三条陈述禁令，初版「图注宁可少给」压到 `11/20`+`15/20`，**判为不值并回调**为「某块不支持就跳过该要点」，得 `14/20`+`14/20`、模型间支持率 85%（17/3）——**这是现役配置**。
 18b. **「陈述实词必须出现在引文里」这条自动检查试过、不采用**：20 条标定里最严一档仍误伤 33%（忠实改写会换词，而泛化是「少词」、规则只看「多词」）。要可重复地测「说得对不对」，只能把盲评放进流水线，那是一次额外的模型调用/篇——是度量，不是产品行为。记录在 `2026-11-15-l3-description-coverage.md` §8。
 19. 存量数据库里的 `conditions_from=<tier>` 标记**不迁移**：S4 起读 `condition_tier=<kind>:<tier>`，旧行按「没有已确认 kind」处理。这是安全方向（不会凭空产生矛盾），但意味着**旧 run 的评估结果不能与新 run 直接比矛盾数**。
 20. provenance 按 kind 之后，`identity_key` 第 6 段仍可能出现「同一句在不同 section 下 key 不同」的情况——继承是按 kind 补齐的，但 section 不同则继承值不同。这不是缺陷，是 ADR-027 的「继承即 section 上下文」原样延续。
 21. S4 报告里 `identity_key` 唯一数 / 合并组数**没有 before**：既有报告没有这两个指标，本轮未新增采集脚本，因此只以「主张数 / 合并门槛 / 候选对」三格并列代替，不虚构 before。
+22. **审计的「存下来的字符区间」是假 100%**：`method_acquisition_audit.py` 的 `L3_linked` 数的是 `system_side` 返回的**内存对象**（`point.char_start is not None`），从不经过 `SqlMethodProfileRepository` 读回，所以库里存没存都恒为 `159/159`。要测「存下来的链接率」必须新增一条从仓库读回的统计——这是已知的度量缺口，不是缺陷修复。
+23. **L3 人工锚点未完成**（8/10）：`docs/evaluation/2026-11-16-l3-annotation2.json` 的 e09/e10 为空，`score_l3_annotation.py` 硬拒（`unfilled or invalid verdict`）；e02/e03/e06/e07 有 verdict 但缺 note。锚点补齐前，85% 支持率只有模型间一致性，没有人工对照。
+24. **memo 有两段是 Week-1 硬编码文案**：`# Scope and Search Strategy` 恒写「No live search was performed」，`# Candidate Research Gaps` 恒写「planned for Weeks 2–4」。P2 的 `discover` 已经落地，这两段会对**已发生的检索说谎**；修它需要把 run 的 discovery 事实接进 `RunGraph`，属 P6 收口项。
 
 ## 维护约定（代码注释规则）
 
@@ -196,7 +199,7 @@ CLI（主接口）：`research-os run/status/claims/report/inspect-claim` · **`
 | 2026-11-15 | S3 L3 接线（8 任务）：`MethodDescriber` 同步协议 + `AsyncProviderDescriber`（事件循环探测）、`MethodPointDraft`/`MethodDescriptionResponse`/`DescriptionAttempt`、四道防线 `validate_description`、预算「先查后加」与 4 个 `METHOD_*` 失败类型、录制回放 provider（键 = 去 id 的 prompt 摘要）+ 拒绝伪造的录制脚本、`llm_provider`/`llm_model`/`llm_api_key`/`llm_fixture_dir`、审计 `--describer` 与 L3 原因；测试 374→408（收集 376→410）。**L3 覆盖仍为 0/20 且报「LLM 未启用」**（无 provider，见已知限制 17）。新增 ADR-035 |
 | 2026-11-15 | S4 方法获取收官（7 任务）：`conditions` 六类（`scale=`/`protocol=`）、按 kind 的 provenance 与继承、`condition_tier=` 落库、矛盾门按共有 kind 确认、两个离线脚本跟随、三份 before/after 报告；测试 408→418（收集 410→420）。实测：主张 1173→1173、门槛 73→73、`TRUE_CONTRADICTION` 0→0、方法四层与 `gaps` 48 逐格不变；455 条 claim 第 6 段带新 kind 但主张数不变。新增 ADR-036 |
 | 2026-11-15 | L3 第一次真实测量：录制 40 篇（`deepseek-flash`，42 次调用，173 KB 夹具入库），收紧 prompt 让 `chunk_id` 必填，L3 从 `0/20`+`0/20` 到 **`19/20`+`20/20`**，`gaps` 48→**9**；新增原因 `LLM 空答复`（D32）与录制侧「无法解析的 chunk_id 记 -1」；测试 428→430（收集 430→432） |
-| 2026-11-15 | L3 provider 客户端（4 任务，独立立项）：`llm/openai_compat.py`（OpenAI 兼容、JSON 模式、单次尝试、错误上抛、无内置价格表）、工厂 `openai` 分支与 `llm_base_url`、录制脚本从拒绝桩变成可用命令（键 = 去 id 的 prompt，点带 `prompt_index`；`prompt_ids` 与回放共用同一解析）；测试 418→428（收集 420→430），全部经 `httpx.MockTransport` 离线验证。**未录任何数据**，夹具目录仍不存在，审计照旧报「LLM 未启用」（已知限制 17 已改写）。新增 ADR-037 |
+| 2026-11-16 | L3 两次改口径 + 全文链接（会话增量）：① 整句引文**重新落地**（`66f11a9`，设计 §7.4 D33；此前 `2dc4c6b`→回滚 `0da3e5b`），5 条夹具改整句、prompt 加整句要求、40 篇重录，完整句率 98.1%，覆盖 `19/20`+`20/20` → `16/20`+`17/20`；② 三条陈述禁令初版压到 `11/20`+`15/20`，判为不值，回调为「某块不支持就跳过该要点」，得 **`14/20`+`14/20`（现役）**、模型间支持率 85%（17/3）；③ `MethodPoint.char_start/char_end` + `source_url` 落库（两列 + 迁移 + 往返用例）、memo 渲染 `_[4.2 · chars 8120-8206]_([source](url))`；测试 428→**450**（收集 430→452）。审计链接率仍读内存对象，恒 `159/159`（已知限制 22）；人工锚点 8/10（已知限制 23） |
 
 `ADR-031` 只覆盖 §2.5 的 `contradiction judgment` 一项，其余语义判断场景的确定性实现未逐项登记 deviation ADR，单独立项处理。
 

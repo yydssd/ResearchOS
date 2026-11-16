@@ -1094,8 +1094,9 @@ Current values and their before/after: `docs/evaluation/2026-11-14-method-acquis
 `...-2026-11-15-method-acquisition-s2.md`, `...-2026-11-15-s4-method-acquisition.md`.
 Script: `scripts/method_acquisition_audit.py` (read-only; `--describer recorded`
 replays the recordings in `tests/fixtures/method_descriptions/` without calling a
-model). Current L3: `19/20` and `20/20` (`docs/evaluation/2026-11-15-l3-description-coverage.md`);
-a paper the model answered with nothing is reported as `LLM 空答复`, never as zero
+model). Current L3: **`14/20` and `14/20`**（整句引文 + 三条陈述禁令的现役配置；收紧前是
+`19/20`+`20/20`，代价见 `docs/evaluation/2026-11-15-l3-description-coverage.md` 与 `architect.md`
+已知限制 18a）；a paper the model answered with nothing is reported as `LLM 空答复`, never as zero
 coverage.
 
 ---
