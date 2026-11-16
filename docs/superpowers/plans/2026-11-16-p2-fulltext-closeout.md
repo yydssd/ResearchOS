@@ -760,8 +760,10 @@ def test_live_without_a_provider_fails_loudly(capsys, monkeypatch):
 `run` 子命令加两个参数：
 
 ```python
-    p_run.add_argument("--live", action="store_true", help="discover, fetch, then read; needs network")
-    p_run.add_argument("--max-sources", type=int, default=None, help="cap on sources read (default: settings)")
+    p_run.add_argument("--live", action="store_true",
+                       help="discover, verify, fetch and read; needs network and search providers")
+    p_run.add_argument("--max-sources", type=int, default=None,
+                       help="cap on sources read (default: settings.max_sources_deep_read)")
 ```
 
 `_cmd_run` 改为：

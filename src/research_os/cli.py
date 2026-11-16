@@ -17,6 +17,7 @@ from research_os.storage.repositories import (
     SqlWorkRepository,
 )
 from research_os.config import settings
+from research_os.domain.enums import RunStatus
 from research_os.llm.factory import build_describer
 from research_os.orchestration.supervisor import Supervisor
 from research_os.reporting.memo import build_memo_from_run, inspect_claim
@@ -24,11 +25,42 @@ from research_os.sources.providers import build_providers
 
 
 def _cmd_run(args: argparse.Namespace) -> int:
-    """Run the Week-1 vertical slice on local sources (or create a run only)."""
+    """Run the vertical slice on local sources, or the live chain (plan §14)."""
+    # Both refusals happen before `init_db()`: a bad invocation must not create or
+    # replace a database, and the unit tests must not need one.
+    if args.live and args.source:
+        print(
+            "--live and --source are mutually exclusive: the live path reads works "
+            "discovery already registered, which a local file would duplicate.",
+            file=sys.stderr,
+        )
+        return 2
+    if args.live and not settings.provider_names:
+        print("no search provider configured; set RESEARCHOS_SEARCH_PROVIDERS", file=sys.stderr)
+        return 2
     init_db()
     with session_scope() as session:
         supervisor = Supervisor(session, method_describer=build_describer(settings))
         run = supervisor.create_run(question_text=args.question, domain=args.domain)
+        if args.live:
+            discovered = supervisor.run_source_discovery(run.id, max_queries=2)
+            print(f"run_id:     {run.id}")
+            print(f"queries:    {' | '.join(discovered['queries'])}")
+            print(
+                f"candidates: {discovered['candidates']}  "
+                f"works: {discovered['works']}  verified: {discovered['verified']}"
+            )
+            if not discovered["verified"]:
+                print("nothing verified to read; stopping", file=sys.stderr)
+                return 1
+            versions = [v for v in SqlSourceVersionRepository(session).list_by_run(run.id) if v.verified]
+            result = supervisor.run_deep_read(
+                run.id, [v.id for v in versions], max_sources=args.max_sources
+            )
+            print(f"fetched:    {result['fetched']}  failed: {result['failed']}")
+            print(f"status:     {result['status']}")
+            print(f"report:     {result['report_path']}")
+            return 0 if result["status"] == RunStatus.COMPLETED.value else 1
         sources = [(p, None, "auto") for p in args.source]
         if sources:
             result = supervisor.run_vertical_slice(run_id=run.id, sources=sources)
@@ -163,10 +195,21 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="research-os", description="ResearchOS research pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_run = sub.add_parser("run", help="run the Week-1 vertical slice on local sources")
+    p_run = sub.add_parser("run", help="run local sources, or the live discovery chain")
     p_run.add_argument("--question", required=True)
     p_run.add_argument("--domain", default=None)
     p_run.add_argument("--source", action="append", default=[], help="local source path (repeatable)")
+    p_run.add_argument(
+        "--live",
+        action="store_true",
+        help="discover, verify, fetch and read; needs network and search providers",
+    )
+    p_run.add_argument(
+        "--max-sources",
+        type=int,
+        default=None,
+        help="cap on sources read (default: settings.max_sources_deep_read)",
+    )
     p_run.set_defaults(func=_cmd_run)
 
     p_status = sub.add_parser("status", help="show run status")
