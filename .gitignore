@@ -16,8 +16,12 @@ venv/
 
 # Project runtime artifacts
 research_os.db
+research_os.db-journal
+research_os.db-wal
+research_os.db-shm
 reports/
-# Fetched PDFs: re-downloadable derivatives, keyed by source_version_id
+# Fetched PDFs: re-downloadable derivatives, keyed by the PDF URL's digest
+# (`v1-<sha256[:16]>.pdf`, see ADR-038)
 data/pdfs/
 
 # Local env
