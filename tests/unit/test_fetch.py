@@ -61,9 +61,14 @@ class _TimedStream(httpx.SyncByteStream):
             self._clock.advance(self._seconds)
 
 
-def _streaming_client(clock: _Clock, chunks: list[bytes], seconds_per_chunk: float) -> httpx.Client:
+def _streaming_client(
+    clock: _Clock, chunks: list[bytes], seconds_per_chunk: float, content_length: int | None = None
+) -> httpx.Client:
     def handler(request):
-        return httpx.Response(200, stream=_TimedStream(chunks, clock, seconds_per_chunk))
+        headers = {"content-length": str(content_length)} if content_length is not None else {}
+        return httpx.Response(
+            200, headers=headers, stream=_TimedStream(chunks, clock, seconds_per_chunk)
+        )
 
     return _client(handler)
 
@@ -193,13 +198,36 @@ def test_a_slow_but_steady_transfer_is_not_aborted(tmp_path):
     out = fetch_pdf(
         _version("2409.19481"),
         tmp_path,
-        client=_streaming_client(clock, chunks, 0.25),  # 4 KB / 0.25 s = 16 KB/s
+        # The declared length is real here: an ETA that killed an achievable
+        # download would be worse than the wait it saves.
+        client=_streaming_client(clock, chunks, 0.25, content_length=len(payload)),
         max_seconds=10_000,
         min_rate=5_000,
         clock=clock,
     )
     assert out.size_bytes == len(payload)
     assert out.path.read_bytes() == payload
+
+
+def test_a_file_that_cannot_finish_within_the_budget_fails_early(tmp_path):
+    """40 MB and 900 s cannot both hold at 16-21 KB/s: 40 MB is ~32 minutes. Waiting
+    the full budget to discover that is the waste this removes - at the first full
+    rate window the projection already says the budget cannot cover the rest."""
+    clock = _Clock()
+    chunks = [b"%PDF" + b"0" * 4_092] + [b"0" * 4_096] * 120
+    with pytest.raises(PdfFetchError) as info:
+        fetch_pdf(
+            _version("2409.19486"),
+            tmp_path,
+            # 4 KB every 0.2 s = 20 KB/s; 50 MB needs ~2500 s.
+            client=_streaming_client(clock, chunks, 0.2, content_length=50_000_000),
+            clock=clock,
+        )
+    assert info.value.failure_type == FailureType.NETWORK_ERROR
+    assert "would need" in str(info.value)
+    # It gives up on the first window (20 s of fake time), not at 900 s.
+    assert clock.now < 60
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_a_transfer_that_never_ends_is_stopped_by_the_total_budget(tmp_path):

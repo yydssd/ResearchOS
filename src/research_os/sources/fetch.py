@@ -264,6 +264,10 @@ def _download_to(
                 )
             total = 0
             digest = hashlib.sha256()
+            # `Content-Length` is advisory: it can be absent, or wrong behind a
+            # proxy. Used only to *fail early* (see the ETA check), never to
+            # decide success.
+            declared = response.headers.get("content-length")
             # The rate window starts at the first byte: time spent connecting
             # belongs to the total budget, not to the throughput measurement.
             window_start: float | None = None
@@ -299,6 +303,22 @@ def _download_to(
                                 f"({total} bytes read)",
                                 bytes_read=total,
                             )
+                        # A 40 MB cap and a 900 s budget cannot both hold at the
+                        # rates this link actually delivers: 40 MB at 21 KB/s is
+                        # 32 minutes. Rather than wait the full budget to find
+                        # that out, extrapolate from the rate just measured and
+                        # give up as soon as the arithmetic says the budget cannot
+                        # cover the rest. Measured at 20 s, not 900 s.
+                        if declared is not None and declared.isdigit():
+                            remaining = max(int(declared) - total, 0)
+                            eta = elapsed + remaining / rate
+                            if eta > max_seconds:
+                                raise PdfFetchError(
+                                    FailureType.NETWORK_ERROR,
+                                    f"{version.id}: would need ~{eta:.0f}s at {rate:.0f} B/s "
+                                    f"for {declared} bytes, budget {max_seconds:.0f}s",
+                                    bytes_read=total,
+                                )
                         window_start = clock()
                         window_bytes = total
         # The magic check happens after the write because it needs the first
