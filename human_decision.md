@@ -258,6 +258,30 @@
 - **如实记档的残留**：① `c_82f3037dd0c4` 的 subject 段是 `self@`，回退到句内第一个方法名样 token 时取到 **baseline `CBDNet`** 而非本文方法（句内回退分不清「我们」与「对比对象」）；② `leads 0` 是常态而非失败——本领域语料没有标题级反证词；③ 只做 title/abstract 级，不下载全文。
 - **影响**：新增 `src/research_os/sources/counter_query.py`、`tests/unit/test_falsification.py`、`tests/fixtures/falsification/{all_known,leads}/candidates.json`；改 `domain/enums.py`、`domain/models.py`、`storage/tables.py`、`storage/repositories.py`、`orchestration/supervisor.py`、`reporting/memo.py`、`cli.py`。回退即删 `falsify` 子命令、memo 段、`run_falsification` 与新表（无读点）。
 
+### HD-024 P8 评估：先做可复核的离线计分器，Baseline A/B 不伪造（2026-11-17）
+
+- **背景**：`ResearchOS-Implementation-Plan.md` §20 要求 Baseline A/B + ResearchOS 对比，§21 要求 citation correctness/completeness、unsupported major rate、source coverage、contradiction recall、traceability、cost、L1–L4 method acquisition。本机**没有 LLM 凭据**（`RESEARCHOS_LLM_PROVIDER=none`，无 `.env`），Baseline A/B 无法生成报告。
+- **决策**：
+  1. **先把可确定性复核的部分做实**：5 个 AIOIR 种子任务（每任务 3 篇本地语料、3 条 critical fact、`sha256` 钉住内容）+ local-mode scorecard + 两条抽取式对照（`concat` / `rag`）。**它们不是 Baseline A/B**，scorecard 的 `variant` 字段明确区分。
+  2. **Baseline A/B 只实现 prompt 与录制报告读取**，真实执行标 `NOT_MEASURED (no LLM credential)`；没有录制文件时**不生成任何基线数字**。等凭据到位后用同一套指标重算。
+  3. **local 模式的 `source_coverage` 强制 `NOT_APPLICABLE`**：语料是任务喂进去的，报 100% 等于测任务文件，不是测检索能力。`live` 才 `MEASURED`。
+  4. **`citation_locatability` 只报“可定位”**（chunk + 精确字符偏移 + verified source），note 固定写明它不证明“证据支持主张”；后者单列 `citation_support: NOT_MEASURED`。改名是审验 P0-04 的要求：§21 的 citation correctness 是语义判定，不能拿偏移检查冒充。
+  5. **`contradiction_recall` 五个任务为空 → `NOT_MEASURED`**：P5 已在真实语料实测 0 条真矛盾；不构造“已知矛盾”来刷分母，但缺的是冻结标注集，不是结构上不该有分母（审验 P0-05）。
+  6. **`method_acquisition` L1–L4 `NOT_MEASURED`**：5 任务 6 篇论文没有 present/absent/ambiguous 标注；40 篇 holdout 审计是另一个分母，不搬用。
+  7. **benchmark 包放 `src/research_os/benchmark/`**（ADR-039）：ADR-032 只约束一次性脚本；benchmark 有 CLI、任务文件、测试与可重复 scorecard，是持续能力。ADR-039 按审验 P0-01 补了消费方清单、非公开 API 承诺、第二消费者门槛、不走 `scripts/` 的理由。
+  8. **审验 P0-03 的 major 修法拒绝采纳**：给 major 加 `status == SUPPORTED` 会让“未支持 major”分子结构性恒 0，指标彻底失效；P7 的四元合取是反证选样门槛，不是本指标分母。保留 status-agnostic 数值门槛，判别力靠合成 `1/2` 红用例。
+- **实测结果**（`reports/bench-p8/scorecard.json`，`docs/evaluation/2026-11-17-p8-benchmark.md`，语料钉一手 PDF/HTML 后重跑）：
+  - ResearchOS：**15/15 facts**、**0/110 unsupported major**、**1007/1007** 引文可定位、1,004 claims、899,872 memo 字符、8.22 s（5 任务合计）。
+  - `control_concat`：15/15 facts、0/5,632、5,632/5,632、5,632 claims、813,057 字符。
+  - `control_rag`（top-12）：**1/15 facts**、60 claims、12,270 字符。
+  - 5/5 任务 `MEASURED`；`source_coverage` 五格 `NOT_APPLICABLE`；`contradiction_recall` / `citation_support` / `method_acquisition` 五格 `NOT_MEASURED`。
+- **如实记档的残留**：
+  - **主指标不判别**：claim 全是证据句的逐字复制（`claim_builder` 只在可测量/推测标记命中时建 claim），`unsupported` 恒 0；继续拿它当质量提升证据是自欺。验收 run 的 0/110 也是恒等式。
+  - **memo 比 dump 更大**：ResearchOS 899,872 > concat 813,057（约 10.6%）；结构化没换来更短报告，换来的是 claim identity/relation/status 与逐条可追溯。
+  - **RAG 的 1/15 是检索饿死**：按问题词元取 top-12 句，命中的多是引言；真正的 Baseline B 仍需 LLM + chunk 检索，不能把这组数当 Baseline B。
+  - 第一版有 4 条 fact 误把“单编码器/门控”这类 L1–L4 方法组成当 claim 事实；已改成可测量断言（0.19 dB、24.75 dB、achievement 句），属 benchmark 设计修正。
+- **影响**：新增 `src/research_os/benchmark/{tasks,metrics,runner,controls,baselines}.py`、`benchmarks/tasks/aioir_001..005.json`、`tests/{unit,integration}/test_benchmark_*.py`；改 `cli.py`（`bench` 子命令）、`architect.md`（阶段表 + ADR-039）；无新表/列/迁移。测试 **532 → 571 passed / 2 skipped / 573 collected**（+39）。三条变异探针在仓库副本上实跑 **3/3 killed**（删 verified 检查 / local coverage 恒 100% / 缺 fact 仍算覆盖），各绑唯一红用例。回退即删 benchmark 包、`benchmarks/`、`bench` 子命令，零 schema 变更。
+
 ---
 
 _后续人类决策按上述格式追加。_

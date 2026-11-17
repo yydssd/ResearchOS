@@ -1,0 +1,76 @@
+{
+  "id": "aioir_004",
+  "question": "Is multi-scale feature aggregation effective for real image restoration?",
+  "domain": "image restoration",
+  "notes": "Seed task (2026-11-17). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "lerf",
+      "title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+      "path": "data/pdfs/v1-438c5c0e00eaed3f.pdf",
+      "sha256": "dd9f00557383c5ba3102ef4e0fa5ee5635480cc2f08c998a698b46fa25b1858e",
+      "source_type": "pdf"
+    },
+    {
+      "key": "anyir",
+      "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+      "path": "data/html/v1h-127e9934096c691c.html",
+      "sha256": "853c675b67fc03ea61331cfe90612d96d5122e5802e753bfac997ae4163ac3d4",
+      "arxiv_id": "2504.14249",
+      "source_type": "html"
+    },
+    {
+      "key": "transweather",
+      "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+      "path": "data/pdfs/v1-090e76182503c55a.pdf",
+      "sha256": "8a0e70f2baaf0521844c0f9ae125f10738ee3d82543d679f6fc4e3572ad37c68",
+      "source_type": "pdf"
+    }
+  ],
+  "required_source_keys": [
+    "lerf",
+    "anyir",
+    "transweather"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "MIRNet gains 0.44 dB on SIDD and 0.50 dB on DND over VDN.",
+      "source_key": "lerf",
+      "must_match": [
+        "0.44 dB",
+        "0.50 dB",
+        "SIDD",
+        "DND"
+      ]
+    },
+    {
+      "id": "cf2",
+      "statement": "The method achieves 8.94 dB improvement over CBDNet on SIDD.",
+      "source_key": "lerf",
+      "must_match": [
+        "8.94 dB",
+        "CBDNet",
+        "SIDD"
+      ]
+    },
+    {
+      "id": "cf3",
+      "statement": "MIRNet obtains 3.27 dB gain over KinD on LoL.",
+      "source_key": "lerf",
+      "must_match": [
+        "3.27 dB",
+        "KinD",
+        "LoL"
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "different training datasets",
+    "different backbone scales"
+  ],
+  "expected_contradictions": []
+}

@@ -1,0 +1,71 @@
+{
+  "id": "aioir_003",
+  "question": "Do all-in-one image restoration models generalize to unseen or mixed degradation types?",
+  "domain": "image restoration",
+  "notes": "Seed task (2026-11-17). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "sasformer",
+      "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+      "path": "data/pdfs/sv_f06d5bbb7e4e.pdf",
+      "sha256": "db0140c704d844692128254714728d261ed7b6d79eaf14f3a1cbb1996bd8cf5c",
+      "source_type": "pdf"
+    },
+    {
+      "key": "uniuir",
+      "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "path": "data/pdfs/sv_0dc6f4b68fe5.pdf",
+      "sha256": "949875e63fb3eb0609ef70a4a80abddad77c72bcc2ac891f9942cf88f21762e4",
+      "source_type": "pdf"
+    },
+    {
+      "key": "weatherprompt",
+      "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "path": "data/html/v1h-783e90937e71b9ac.html",
+      "sha256": "54b09d99fb40466bd22bcfcebe6c09f0bbc5b105c1ab03bd401f84c2fef42b70",
+      "arxiv_id": "2411.07445",
+      "source_type": "html"
+    }
+  ],
+  "required_source_keys": [
+    "sasformer",
+    "uniuir",
+    "weatherprompt"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "SASFormer improves average PSNR by 1.60 dB over MoCE-IR, showing cross-degradation generalization.",
+      "source_key": "sasformer",
+      "must_match": [
+        "1.60 dB",
+        "cross-degradation generalization"
+      ]
+    },
+    {
+      "id": "cf2",
+      "statement": "UniUIR achieves superior results over state-of-the-art underwater methods in quantitative evaluations.",
+      "source_key": "uniuir",
+      "must_match": [
+        "achieves superior results",
+        "quantitative evaluations"
+      ]
+    },
+    {
+      "id": "cf3",
+      "statement": "The weather-degraded model is an all-in-one approach.",
+      "source_key": "weatherprompt",
+      "must_match": [
+        "all-in-one weather-degraded image restoration"
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "different degradation mixtures",
+    "unseen degradation types"
+  ],
+  "expected_contradictions": []
+}

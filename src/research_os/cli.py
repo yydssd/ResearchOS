@@ -1,6 +1,6 @@
 """Primary command-line interface (plan §29).
 
-Commands: run · status · claims · report · inspect-claim · prune-html
+Commands: run · status · claims · report · inspect-claim · prune-html · bench
 """
 
 from __future__ import annotations
@@ -234,6 +234,38 @@ def _cmd_falsify(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_bench(args: argparse.Namespace) -> int:
+    """Run P8 benchmark tasks in local mode and write scorecards."""
+    from pathlib import Path
+
+    from research_os.benchmark.metrics import MetricStatus
+    from research_os.benchmark.runner import run_benchmark, select_tasks, write_scorecards
+
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if args.db:
+        db_url = args.db if "://" in args.db else "sqlite:///" + str(Path(args.db).resolve())
+    else:
+        db_url = "sqlite:///" + str((out_dir / "bench.db").resolve())
+    init_db(url=db_url)
+    tasks = select_tasks(args.tasks, args.task or None)
+    results = run_benchmark(
+        session_scope,
+        tasks,
+        reports_dir=out_dir / "memos",
+        controls=args.controls,
+    )
+    json_path, markdown_path = write_scorecards(results, out_dir)
+    for result in results:
+        variant = result.scorecard.variant if result.scorecard else "-"
+        print(f"task: {result.task.id}")
+        print(f"variant: {variant}")
+        print(f"status: {result.status.value}")
+    print(f"scorecard: {markdown_path}")
+    print(f"scorecard_json: {json_path}")
+    return 0 if all(result.status == MetricStatus.MEASURED for result in results) else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="research-os", description="ResearchOS research pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -294,6 +326,14 @@ def main(argv: list[str] | None = None) -> int:
     p_falsify.add_argument("--max-claims", type=int, default=3, help="claims to counter-search (default 3)")
     p_falsify.add_argument("--fixture", default=None, help="replay local candidate JSON instead of live APIs")
     p_falsify.set_defaults(func=_cmd_falsify)
+
+    p_bench = sub.add_parser("bench", help="run P8 benchmark tasks and write scorecards")
+    p_bench.add_argument("--tasks", default="benchmarks/tasks", help="task directory")
+    p_bench.add_argument("--out", default="reports/bench", help="scorecard and memo directory")
+    p_bench.add_argument("--task", action="append", default=[], help="only these task ids (repeatable)")
+    p_bench.add_argument("--controls", action="store_true", help="also score the extractive controls")
+    p_bench.add_argument("--db", default=None, help="database URL or path (default: <out>/bench.db)")
+    p_bench.set_defaults(func=_cmd_bench)
 
     args = parser.parse_args(argv)
     return args.func(args)

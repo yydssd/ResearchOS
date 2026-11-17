@@ -1,0 +1,72 @@
+{
+  "id": "aioir_001",
+  "question": "Can unified all-in-one image restoration models reduce parameters or FLOPs while keeping PSNR competitive?",
+  "domain": "image restoration",
+  "notes": "Seed task (2026-11-17). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "anyir",
+      "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+      "path": "data/html/v1h-127e9934096c691c.html",
+      "sha256": "853c675b67fc03ea61331cfe90612d96d5122e5802e753bfac997ae4163ac3d4",
+      "arxiv_id": "2504.14249",
+      "source_type": "html"
+    },
+    {
+      "key": "sasformer",
+      "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+      "path": "data/pdfs/sv_f06d5bbb7e4e.pdf",
+      "sha256": "db0140c704d844692128254714728d261ed7b6d79eaf14f3a1cbb1996bd8cf5c",
+      "source_type": "pdf"
+    },
+    {
+      "key": "transweather",
+      "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+      "path": "data/pdfs/v1-090e76182503c55a.pdf",
+      "sha256": "8a0e70f2baaf0521844c0f9ae125f10738ee3d82543d679f6fc4e3572ad37c68",
+      "source_type": "pdf"
+    }
+  ],
+  "required_source_keys": [
+    "anyir",
+    "sasformer",
+    "transweather"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "AnyIR reduces model parameters by 84% and FLOPs by 80% relative to its baseline.",
+      "source_key": "anyir",
+      "must_match": [
+        "84%",
+        "FLOPs by 80%"
+      ]
+    },
+    {
+      "id": "cf2",
+      "statement": "SASFormer gains 0.30 dB average PSNR while reducing parameters by 24.1%.",
+      "source_key": "sasformer",
+      "must_match": [
+        "0.30 dB",
+        "24.1%"
+      ]
+    },
+    {
+      "id": "cf3",
+      "statement": "TransWeather achieves significant improvements across multiple test datasets over all-in-one and task-specific methods.",
+      "source_key": "transweather",
+      "must_match": [
+        "achieves significant improvements",
+        "methods fine-tuned for specific tasks"
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "different backbones",
+    "different parameter budgets"
+  ],
+  "expected_contradictions": []
+}

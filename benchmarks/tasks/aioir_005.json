@@ -1,0 +1,71 @@
+{
+  "id": "aioir_005",
+  "question": "How do all-in-one restoration models handle domain-specific degradations such as underwater and adverse weather?",
+  "domain": "image restoration",
+  "notes": "Seed task (2026-11-17). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "uniuir",
+      "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "path": "data/pdfs/sv_0dc6f4b68fe5.pdf",
+      "sha256": "949875e63fb3eb0609ef70a4a80abddad77c72bcc2ac891f9942cf88f21762e4",
+      "source_type": "pdf"
+    },
+    {
+      "key": "weatherprompt",
+      "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "path": "data/html/v1h-783e90937e71b9ac.html",
+      "sha256": "54b09d99fb40466bd22bcfcebe6c09f0bbc5b105c1ab03bd401f84c2fef42b70",
+      "arxiv_id": "2411.07445",
+      "source_type": "html"
+    },
+    {
+      "key": "transweather",
+      "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+      "path": "data/pdfs/v1-090e76182503c55a.pdf",
+      "sha256": "8a0e70f2baaf0521844c0f9ae125f10738ee3d82543d679f6fc4e3572ad37c68",
+      "source_type": "pdf"
+    }
+  ],
+  "required_source_keys": [
+    "uniuir",
+    "weatherprompt",
+    "transweather"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "A UniUIR efficiency variant drops to 24.75 dB PSNR.",
+      "source_key": "uniuir",
+      "must_match": [
+        "PSNR dropping to 24.75 dB"
+      ]
+    },
+    {
+      "id": "cf2",
+      "statement": "The self-prompting model advances DRSformer by 0.06 dB.",
+      "source_key": "weatherprompt",
+      "must_match": [
+        "0.06 dB",
+        "DRSformer"
+      ]
+    },
+    {
+      "id": "cf3",
+      "statement": "TransWeather achieves significant improvements across multiple test datasets.",
+      "source_key": "transweather",
+      "must_match": [
+        "achieves significant improvements",
+        "All-in-One network"
+      ]
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "underwater vs adverse weather domains",
+    "different metrics"
+  ],
+  "expected_contradictions": []
+}

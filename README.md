@@ -69,6 +69,25 @@ HTML 走结构抽取（跳过 script/style/nav/footer/header/aside/form，优先
 `inspect-claim` 会打印每条证据的精确位置（`page · section · chars a-b`）与 `content_hash`，
 可以拿 `chunk.text[char_start:char_end]` 逐字核对——这是"可追溯"的验收动作。
 
+### P8 基准（离线，5 个 AIOIR 任务）
+
+```powershell
+python -m research_os.cli bench --tasks benchmarks/tasks --out reports/bench --controls
+```
+
+默认 `local` 模式：任务文件直接指定语料（`sha256` 钉住），每个任务跑一次
+`run_vertical_slice`，输出 `scorecard.json` / `scorecard.md` 与各任务 memo。
+`--controls` 追加两条**确定性抽取式对照**（`concat` / `rag`），它们不是 Baseline A/B：
+没有 LLM 改写，`unsupported_claim_rate` 与 `citation_locatability` 由构造恒为 0 / 100%
+（对照的 locatability 是“句子就是它自己”的假设，没有做偏移检查）。
+scorecard 顶部固定声明“三向对比未成立”，因为 Baseline A/B 没有凭据执行。
+`citation_support` 单列 `NOT_MEASURED`（引文可定位不等于证据支持主张）。
+`--db` 可指定独立数据库（默认 `reports/bench/bench.db`）。
+
+Baseline A/B 需要 LLM 生成报告；本机无凭据时 scorecard 标
+`NOT_MEASURED (no LLM credential)`，不生成任何基线数字。指标定义与未测清单见
+`docs/evaluation/2026-11-17-p8-benchmark.md`。
+
 API：`uvicorn research_os.main:app` → `GET /health` · `POST /research` ·
 `GET /research/{run_id}(/report|/claims|/sources)`
 

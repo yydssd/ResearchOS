@@ -6,13 +6,17 @@
 
 ---
 
-## 当前状态（2026-11-17 · P7 完成）
+## 当前状态（2026-11-17 · P8 离线计分器完成）
 
-- **阶段**：P0–P4 ✅ · P5 ✅ · P6 ✅ · **P7 Falsification ✅**；下一步 P8 Evaluation
-- **验收结果**：`pytest` 531 passed / 2 skipped（+2 opt-in 真实网络）；P7 在真实 run 上 3 attempts / 18 provider 调用 / 0 leads
+- **阶段**：P0–P7 ✅ · **P8 Evaluation PARTIAL**（离线 scorecard 完成；Baseline A/B 待 LLM 凭据）
+- **验收结果**：`pytest` 571 passed / 2 skipped（+2 opt-in 真实网络）；P8 五任务 `local`：15/15 facts、0/110 unsupported major、1007/1007 引文可定位；两类对照 concat 15/15（5,632 claims）、rag 1/15
 - **格式覆盖**：PDF · Markdown · README · HTML（含 ar5iv 全文；公式回声已净化）
 - **实测口径**：留出集 20 篇 / 13871 块 / 4814 证据 / 1173 主张（1075 支撑）；P5 候选对 1049 → 判定 30（真矛盾 0，预期）；夹具 26 对全通过
-- **下一步**：P8 Evaluation（Baseline A/B 与五项指标）
+- **下一步**：Baseline A/B（需 LLM 凭据）· citation-support 抽样标注 · 6 篇 L1–L4 冻结标注
+- **P8 的诚实边界**：主指标 `unsupported_claim_rate` 因 claim 全为逐字抽取而恒 0，本轮不判别；
+  source coverage 在 local 模式 `NOT_APPLICABLE`；memo 总量 899k 字符 > concat 812k；
+  Baseline A/B、citation support、method acquisition 均 `NOT_MEASURED`
+  （`docs/evaluation/2026-11-17-p8-benchmark.md`）
 - **P5 的诚实边界**：真矛盾在真实语料上不可观测；夹具标注与规则同源，100% 只能当回归锁；
   代码审查发现并修了白名单门控、run 作用域泄漏、可复现 harness 等 6 项，剩余 5 项待办见
   `docs/evaluation/2026-11-13-p5-review.md`
@@ -119,6 +123,8 @@ Supervisor 独占预算（`search_calls` / `sources_discovered`）与事件；pr
 | ADR-037 | L3 的 provider 走**一个** OpenAI 兼容客户端（`llm/openai_compat.py`），base_url/model/key 全走配置；JSON 模式、单次尝试、错误上抛 | 多 vendor 支持不该变成多客户端：同一份 JSON 契约下，换 vendor 只是换 base_url。不做重试，因为重试会花掉 supervisor 没计数的调用（设计 §7.3）；**不内置价格表**——价格是配置不是常量，`price_per_million` 未设时 `last_cost_usd` 保持 None，supervisor 就不回填成本，而不是按一个猜出来的单价收费 | ACTIVE |
 | ADR-038 | live 流程**复用 discovery 已落库的 `SourceVersion`**，新增 `run_deep_read` 而不改 `run_vertical_slice`；取全文的地址优先级：**provider 给的 `pdf_url`**（OpenAlex location `pdf_url` / Crossref `link` / arXiv `/pdf`）→ `arxiv_id` → arXiv DOI `10.48550/arxiv.<id>` → 显式 `.pdf` URL；缓存文件名取 **PDF URL 的 sha256 前 16 位并带 `v1-` 格式版本**（初版用 `source_version_id`，每次 run 新建行导致同一篇 30 MB 重复下载，实跑实测；格式版本是补课，见 HD-020），失败落 `NETWORK_ERROR` / `SOURCE_UNAVAILABLE` / `PDF_PARSE_ERROR` 并记 `stage=fetch` 的 FAILURE 事件；版本排序**可读性优先**（`pdf_url_for` 能给出地址的先于不能的），其次 tier / year / **内容键**（`arxiv_id`/`doi`/`url`，不是行 id）/ id（**`year` 目前是升序 = 最老优先，方向未拍板，见 HD-021**）；读到 0 篇时仍写 memo 并以非零退出码返回 | `run_vertical_slice` 对每条本地路径新建 work；若把取回的 PDF 当普通路径喂进去，同一篇论文会得到第二个 work，把 `run_source_discovery` 刚建立的「已核验身份」当场作废，memo 的 Sources 段也会重复列同一篇。把切片后半段抽成 `_synthesize` 让两个入口共用，是唯一不需要改既有 3 条垂直切片用例的做法。**只支持 arXiv 系与 provider 直链是诚实的范围**：Crossref/OpenAlex 里没有 `pdf_url` 的位置就是落地页，宁可少读不可假读（ADR-017 同一原则）；反过来，provider 已经给了直链却不用，是把「世界让能读的」写成「我们读不到」。四处细节都是实跑或文献倒逼：① tier 排序使 3/3 落在 DOI 落地页（OpenAlex 自己的 best-OA tie-breaker 也是「有 pdf_url 的胜」）；② 行 id 作排序键使两次 run 读出两篇不同论文（2501.12981 → 2205.08839），对应 arXiv 2609.26977 的 row-order invariance；③ 只认 `arxiv_id` 时，arXiv provider 超时那一轮 36 verified 里 0 个可读，而其中 6 条带 OpenAlex 给的 arXiv DOI；④ 缓存键改格式必须显式失效，否则旧文件像 OxyMake 说的那样静默变成不再命中的垃圾 | ACTIVE |
 
+| ADR-039 | P8 benchmark 放 `src/research_os/benchmark/`，不沿用 ADR-032 的「评估工具只放 `scripts/`」规则。**偏离登记四点**：① **消费方清单**：只有 `cli.py` 的 `bench` 子命令与 `tests/` 引用本包；`supervisor.py` / `main.py` / `reporting/` / `sources/` 均不 import（`rg "research_os\.benchmark" src` 只命中 `cli.py` 与包内自身），与 ADR-032「不被 runtime 引用」的判据一致；② **非公开 API 承诺**：`benchmark/__init__.py` 只做内部导出，不进入 `research_os` 顶层 API，不承诺版本与稳定性，允许随评估需求改签名；③ **第二消费者门槛**：出现非 CLI 的 runtime 消费者（或第二个独立调用方）之前不开放公共接口；一旦出现，重新评估是否迁到 `scripts/` 或抽独立分发；④ **不走 `scripts/` 的理由**：benchmark 不是一次性分析，它有任务 schema、指标状态机、CLI 子命令、独立 DB 与 39 条测试，属于 §20 的持续能力；放 `scripts/` 会迫使 `cli.py` 反向 import 脚本目录，仓库内无此先例。理由与 P0 审验处置见计划 §1 第 0 条 / §8 | ACTIVE |
+
 ## 阶段状态
 
 | Phase | 周 | 内容 | 验收 | 状态 |
@@ -131,7 +137,7 @@ Supervisor 独占预算（`search_calls` / `sources_discovered`）与事件；pr
 | P5 Contradiction | W3 | 四值方向·四类条件与继承·候选配对·级联判定·run 作用域落库 | 26 fixtures 全通过（回归锁，非独立验证）；留出集 1049 候选对 → 30 判定，真矛盾 0（预期） | ✅ DONE |
 | P6 Research Memo | W3 | 结构化 Markdown memo | §18 九段全部存在；主要发现带引用 | ✅ DONE（结构达标；Scope 段文案仍是 Week-1 硬编码，见已知限制 24） |
 | P7 Falsification | W4 | 反证搜索（证伪导向；只出线索，不出判定） | 对重要主张执行 | ✅ DONE（2026-11-17；真实 `run_4b2bd0da29b4`：3 attempts / 18 provider 调用 / 0 leads，memo 走 `report`；HD-023） |
-| P8 Evaluation | W4 | Baseline A/B vs ResearchOS 基准 | 5 项指标+成本 | TO DO |
+| P8 Evaluation | W4 | Baseline A/B vs ResearchOS 基准 | 5 项指标+成本 | ⏳ **PARTIAL**（离线 scorecard DONE：5 任务 15/15 facts / 0-110 unsupported / 1007 引文可定位；Baseline A/B 与 citation-support 待凭据/标注；见 `docs/evaluation/2026-11-17-p8-benchmark.md`） |
 
 ## 接口
 
@@ -218,6 +224,7 @@ CLI（主接口）：`research-os run/status/claims/report/inspect-claim` · **`
 | 2026-11-16 | P2 收口落地（6 任务，`35a6847`…，`6bcf595`/`c608be4`/`1e7b8c0`）：`sources/fetch.py`（arXiv PDF 定位/下载/校验/缓存 + 三类失败）、`SqlSourceVersionRepository.update`（只写 `local_path`）、`run_deep_read`（复用已发现版本、不建第二个 work、`_synthesize` 从垂直切片逐字抽出、`sources_deep_read` 首个写入点）、`run --live`/`--max-sources`（与 `--source` 互斥、拒绝分支前置到 `init_db()` 之前）、memo Scope/Gaps/Executive 三段据实；测试 450→**475**（收集 452→**477**），既有 `test_vertical_slice.py` 3 条零改动。**实跑 8 轮**（1 成功、4 失败、3 中断，全部记录在评估报告）：① 3/3 读不到且 CLI `KeyError: 'report_path'`；③ `run_e6c4b65ce27d` **fetched 1 / failed 0 / COMPLETED / exit 0**（74 主张 / 425 证据 / 33 verified 中 1 篇读完）；④ 3 篇跑 16 分钟卡住 → 查出缓存键按行导致同篇 30 MB 重复下载；⑥⑦ arXiv 与 Crossref TLS 握手超时 → 36 verified 中 0 个可读，但失败路径正确出 memo + 退出码 1；⑧ 54 候选后下载 20 分钟无进展被停。四处修正：失败分支写 memo 并返回 `report_path`；排序可读性优先且内容键（`_deep_read_order` 抽成纯函数，两条用例锁「同一批候选两次 run 读同一篇」）；缓存文件名改 PDF URL 摘要（真实目录上验证两个不同行 id 零请求命中同一文件）；`pdf_url_for` 认 `10.48550/arxiv.<id>`。新增 ADR-038；已知限制改记 24/25/26/27（可读面 18/33 且机制在 provider 丢 `pdf_url`、`local_path` 相对 CWD、arxiv.org 链路不稳、arXiv 速率条款未遵守） |
 | 2026-11-16 | **HD-022-E 大规模测试收口**（`docs/evaluation/2026-11-16-preview-large-scale.md`、`2026-11-16-preview-mutation.json`）：新增 12 条用例（`test_html_fetch_limits.py` 7 条 + `test_preview_semantics.py` 5 条），测试 502→**514 passed / 2 skipped / 516 collected**。真实抽样 4 篇：2 篇冷启成功合计 1 073 180 B / 30.328 s（`2504.14249` 591 904 B / 21.531 s / 71 769 chars / 1 090 blocks；`2411.07445` 从 `pdf_url` 认 id，481 276 B / 8.797 s / 47 989 chars / 1 010 blocks），热命中 0 请求；失败 `HTTP_404`、`NO_ARXIV_IDENTITY` 各 1。变异探针 10 条 **killed 10 / survived 0**；真库只读复核 528 行 / 1 行 `preview_path` 非空；未发现新实现缺陷。无新依赖，`pyproject.toml` 未改 |
 | 2026-11-17 | **P7 Falsification 落地**（计划 `docs/superpowers/plans/2026-11-17-p7-falsification.md`，审验 `…-review.md` 打回后重写）：① 数据面 `FalsificationVerdict`（`ALL_KNOWN` / `NEW_SOURCES`，**无 `SUSPECT`**）、`EventType.FALSIFICATION_SEARCHED`、`FalsificationAttempt`、`falsification_attempts` 表（新表由 `create_all` 建，未登记 `_ADDED_COLUMNS`）、`SqlFalsificationAttemptRepository`；② `sources/counter_query.py` 按 **7 段身份键**取 `subject` / `dataset`（段 0 不可用时 `"" == "None" == startswith("self@")` 三谓词，回退 `method_profiles.name` → 句内方法名样 token → 论文标题前 5 词）；③ `Supervisor.run_falsification`（后置只读：不改 `run.status`/`current_phase`、不记预算、不改 `Claim.status`；已知源按 `_version_key` 同规则剔除；每 claim 一个提交点）；④ memo `# Falsification`（Uncertainty 之后、Gaps 之前）+ CLI `falsify <run_id> [--max-claims] [--fixture]`。**依据是实测而非估计**：582 条真实标题上 `negative`/`fail to`/`does not`/`worse`/`limitation` 各 **0** 命中、`degrad` 57% 但全是主题词（故删），214 条摘要上 `degradation` 100%、`limitation` 28%（多为 "limitations of existing methods"，故不收）；选样门槛（含 `dB`/`%` 且不含 `Rows =`/行首 `Method`）把验收 run 的 48 条压到 5 条取前 3。测试 518→**531 passed / 2 skipped**（+14 条），三条变异探针（删已知源剔除 / 去 SUPPORTED 过滤 / leads 恒空）在副本上 **3/3 killed** 且各绑唯一用例。真实 `run_4b2bd0da29b4`：claims 3 / attempts 3 / searches **18**（3×2×3 providers，旧稿按单 provider 写成 6）/ leads 0；`report` 渲染出段。**残留**：`self@` 回退只能取句内第一个方法名样 token，`c_82f3037dd0c4` 因此取到 baseline `CBDNet`（记档）。另修正一处**测试污染**：新用例最初未挂 `db` fixture，14 个测试 run/18 attempts 落进真实库，已备份并清理（TEMP 备份 `research_os.db.bak-20261117-p7test`），全部用例补 `db` |
+| 2026-11-17 | **P8 离线计分器落地**（计划 `docs/superpowers/plans/2026-11-17-p8-evaluation.md`，审验 `…-review.md`）：① `src/research_os/benchmark/{tasks,metrics,runner,controls,baselines}.py`（任务 JSON + `sha256` 语料钉、7 项指标 + `forbidden`/`method` 状态机、local runner、concat/rag 抽取式对照、Baseline A/B prompt 与录制报告读取）；② `benchmarks/tasks/aioir_001..005.json`（5 任务 × 3 facts，15 条全部逐字语料校验）；③ CLI `bench --tasks --out [--task] [--controls] [--db]`，默认独立 `reports/bench/bench.db`；④ 零新表/零迁移。**实跑 5 任务 + 2 对照**（语料钉一手 PDF/HTML 后重跑）：ResearchOS 15/15 facts、0/110 unsupported major、1007/1007 引文可定位、1,004 claims、899,872 memo chars、8.22 s；concat 15/15（5,632 claims / 813,057 chars）；rag top-12 1/15（60 claims / 12,270 chars）。**主指标不判别**（claim 全为逐字抽取，unsupported 恒 0）；Baseline A/B / citation-support / L1–L4 / contradiction recall 未测。测试 532→**571 passed / 2 skipped / 573 collected**（+39）。**审验打回后的 P0 处置**：ADR-039 补四点；计划补 `create_run` 前置；拒绝「major 加 SUPPORTED」（分子会恒 0），保留 status-agnostic 并用合成 `1/2` 用例提供判别力；`citation_integrity` 改名 `citation_locatability` 并单列 `citation_support: NOT_MEASURED`；空 contradiction probes 改 `NOT_MEASURED`；AnyIR/WeatherPrompt 语料钉从派生 `.txt` 改一手 `.html`；`documents_read` 加 `Path.exists()`。三条变异探针在仓库副本上实跑 **3/3 killed**，各绑唯一红用例。报告 `docs/evaluation/2026-11-17-p8-benchmark.md`；HD-024 |
 
 
 本批次标注于 2026-11-14 深夜冻结，最终修订与文档同步发生在 2026-11-15 上午；维护记录取提交日，报告/spec 文件名沿用决策日 11-14。
