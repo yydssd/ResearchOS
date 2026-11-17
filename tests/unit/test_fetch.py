@@ -392,6 +392,31 @@ def test_a_missing_html_version_is_source_unavailable(tmp_path):
     assert info.value.failure_type == FailureType.SOURCE_UNAVAILABLE
 
 
+def test_html_falls_back_to_the_alternate_host_only_when_no_byte_arrived(tmp_path):
+    """`export.arxiv.org/html/<id>` serves byte-identical HTML (measured on a real
+    paper), so a hostname that delivered nothing can be swapped. The cache key
+    stays canonical, so the file fetched through the alternate is a hit later."""
+    calls: list[str] = []
+
+    def handler(request):
+        calls.append(str(request.url))
+        if "export.arxiv.org" in str(request.url):
+            return httpx.Response(
+                200, content=b"<html><body><h2>Method</h2><p>x</p></body></html>"
+            )
+        raise httpx.ConnectError("no route to host")
+
+    out = fetch_html(_version("2409.19487"), tmp_path, client=_client(handler))
+    assert any("export.arxiv.org" in c for c in calls), "never tried the alternate host"
+    assert out.url == "https://export.arxiv.org/html/2409.19487"
+
+    def only_if_missing(request):
+        raise AssertionError(f"cache miss for a preview already on disk: {request.url}")
+
+    same = fetch_html(_version("2409.19487"), tmp_path, client=_client(only_if_missing))
+    assert same.path == out.path and same.size_bytes == out.size_bytes
+
+
 def test_the_cache_name_carries_a_format_version():
     """Changing the key format once made every existing file unreachable with no
     signal at all. A version prefix makes that invalidation explicit."""

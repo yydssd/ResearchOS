@@ -77,6 +77,8 @@ def test_a_preview_is_recorded_but_never_counted_as_a_read(db, tmp_path, monkeyp
         # The memo has to say the paper was only previewed: otherwise the Sources
         # list would read as if the paper had been read.
         assert "preview only" in result["memo"]
+        # And the Scope paragraph has to carry the count, not just the per-row list.
+        assert "1 source(s) were previewed as text but not read" in result["memo"]
 
 
 def test_turning_previews_off_makes_no_preview_request(db, tmp_path, monkeypatch):

@@ -1,6 +1,6 @@
 """Primary command-line interface (plan §29).
 
-Commands: run · status · claims · report · inspect-claim
+Commands: run · status · claims · report · inspect-claim · prune-html
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ from research_os.domain.enums import RunStatus
 from research_os.llm.factory import build_describer
 from research_os.orchestration.supervisor import Supervisor
 from research_os.reporting.memo import build_memo_from_run, inspect_claim
+from research_os.sources.fetch import DEFAULT_HTML_CACHE, prune_html_cache
 from research_os.sources.providers import build_providers
 
 
@@ -197,6 +198,17 @@ def _cmd_inspect_claim(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_prune_html(args: argparse.Namespace) -> int:
+    """Delete old HTML previews, newest `--keep` retained.
+
+    Explicit by design: previews are re-downloadable, but deleting them is not
+    reversible, so nothing prunes automatically during a run.
+    """
+    removed = prune_html_cache(args.cache_dir or DEFAULT_HTML_CACHE, keep=args.keep)
+    print(f"prune-html: removed {len(removed)} file(s)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="research-os", description="ResearchOS research pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -246,6 +258,11 @@ def main(argv: list[str] | None = None) -> int:
     p_inspect.add_argument("run_id")
     p_inspect.add_argument("claim_id")
     p_inspect.set_defaults(func=_cmd_inspect_claim)
+
+    p_prune = sub.add_parser("prune-html", help="delete old HTML previews, keeping the newest")
+    p_prune.add_argument("--keep", type=int, default=50, help="how many previews to keep (default 50)")
+    p_prune.add_argument("--cache-dir", default=None, help="preview directory (default data/html)")
+    p_prune.set_defaults(func=_cmd_prune_html)
 
     args = parser.parse_args(argv)
     return args.func(args)

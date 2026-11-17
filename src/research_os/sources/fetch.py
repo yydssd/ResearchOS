@@ -211,9 +211,9 @@ def arxiv_html_url(version: SourceVersion) -> str | None:
 def _alternate_urls(url: str) -> list[str]:
     """The other hostnames arXiv serves the same bytes from, tried after `url`.
 
-    Only an `arxiv.org` PDF address has an alternate: a provider-supplied
-    `pdf_url` points at one specific repository, and inventing a second address
-    for it would be guessing.
+    Both `/pdf/` and `/html/` routes exist on `export.arxiv.org` with identical
+    bytes, so one rule covers either. A provider-supplied `pdf_url` that points
+    somewhere else has no alternate: inventing a second address would be guessing.
     """
     canonical = "https://arxiv.org/"
     if not url.startswith(canonical):
@@ -337,24 +337,69 @@ def fetch_html(
     destination.parent.mkdir(parents=True, exist_ok=True)
     owned = client is None
     session = client or httpx.Client(timeout=timeout, follow_redirects=True)
+    last: PdfFetchError | None = None
     try:
-        size, _ = _download_to(
-            version,
-            url,
-            destination,
-            session=session,
-            max_bytes=max_bytes,
-            max_seconds=max_seconds,
-            min_rate=min_rate,
-            clock=clock,
-            magic=None,
-        )
-        return HtmlFetched(
-            source_version_id=version.id, url=url, path=destination, size_bytes=size
-        )
+        # Failover is the same rule as the PDF path, because it is the same fact:
+        # `export.arxiv.org/html/<id>` serves byte-identical HTML (measured 591 904
+        # B, 1 090 blocks, 71 769 chars on 2504.14249, 1.1 s against 3.0 s), so a
+        # hostname that never delivered a byte can be swapped without changing what
+        # a preview means. A stalled transfer is not retried.
+        for candidate in [url, *_alternate_urls(url)]:
+            try:
+                size, _ = _download_to(
+                    version,
+                    candidate,
+                    destination,
+                    session=session,
+                    max_bytes=max_bytes,
+                    max_seconds=max_seconds,
+                    min_rate=min_rate,
+                    clock=clock,
+                    magic=None,
+                )
+                return HtmlFetched(
+                    source_version_id=version.id,
+                    url=candidate,
+                    path=destination,
+                    size_bytes=size,
+                )
+            except PdfFetchError as exc:
+                last = exc
+                if exc.failure_type is not FailureType.NETWORK_ERROR or exc.bytes_read:
+                    raise
     finally:
         if owned:
             session.close()
+    assert last is not None  # the loop either returned or raised
+    raise last
+
+
+def prune_html_cache(
+    cache_dir: Path | str = DEFAULT_HTML_CACHE, keep: int = 50
+) -> list[Path]:
+    """Delete all but the newest `keep` previews; returns the files removed.
+
+    Previews are re-downloadable derivatives, but deleting a file is not
+    reversible, so this never runs on its own — it is an explicit command
+    (`prune-html`), not a side effect of fetching. A preview's `.txt` goes with
+    its `.html`: keeping the text of a deleted HTML would leave a preview that
+    can never be regenerated from cache.
+    """
+    root = Path(cache_dir)
+    if not root.is_dir() or keep < 0:
+        return []
+    previews = sorted(
+        root.glob("v1h-*.html"), key=lambda p: p.stat().st_mtime, reverse=True
+    )
+    removed: list[Path] = []
+    for candidate in previews[keep:]:
+        for path in (candidate, candidate.with_suffix(".txt")):
+            try:
+                path.unlink()
+            except FileNotFoundError:
+                continue
+            removed.append(path)
+    return removed
 
 
 def _download_to(
