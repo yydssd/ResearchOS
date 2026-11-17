@@ -155,11 +155,11 @@
 ## 6. 遗留缺口
 
 1. **HTML 与 PDF 的完整度方差是设计边界，不是缺陷**。同批对照（§9.8 的旧测）：一篇 HTML 覆盖 PDF 不同数字的 **87%**（`Table` 18/18），另一篇只有 **12%**（`Table` 18→1，表格被 LaTeXML 丢）。因此预览文本**永不进 chunks/claims**，`quantitative_evidence` 抽的正是表格数字；预览只承担「先看全篇」。
-2. **HTML 域名回退既未实现、也无真实触发**。`_alternate_urls` 只对 `arxiv.org/` 的 PDF 地址生成 `export.arxiv.org` 重试；`fetch_html` 不走 alternate hosts。本轮两篇冷启 `arxiv.org` 一次成功，回退路径没有真实证据（PDF 侧有单测）。
+2. **HTML 域名回退既未实现、也无真实触发**。`_alternate_urls` 只对 `arxiv.org/` 的 PDF 地址生成 `export.arxiv.org` 重试；`fetch_html` 不走 alternate hosts。本轮两篇冷启 `arxiv.org` 一次成功，回退路径没有真实证据（PDF 侧有单测）。**已修（2026-11-17）**：`fetch_html` 现在走同一条 `_alternate_urls`，回退条件与 PDF 完全一致（仅 `NETWORK_ERROR` 且 `bytes_read == 0`，已收到字节的停滞不重试），缓存键仍按 canonical 地址。可用性依据：`export.arxiv.org/html/<id>` 实测与主站**同字节**（`2504.14249`：591 904 B / 1 090 blocks / 71 769 chars，1.1 s vs 3.0 s）。用例 `test_html_falls_back_to_the_alternate_host_only_when_no_byte_arrived`（含「回退下载的文件对主站调用仍命中」）。**真实主站失败仍未触发**——要制造它得让 `arxiv.org` 不可达，属人为，只留单测证据。
 3. **2023 年前论文普遍无 HTML 转换**。arXiv HTML 覆盖有限，老论文落到 404 / 无身份分支是数据源事实，不是取回缺陷。
-4. **memo 没有「N 篇已预览」的汇总口径**。目前只有逐篇 `(preview only: …)` 行；一轮预览了几篇、其中几篇没读到全文，Scope/Gaps 段没有对应计数。
-5. **`data/html` 无淘汰策略**。预览缓存按地址哈希长期堆积，没有容量上限、TTL 或清理任务。
-6. **预览事件不进 budget / memo 计数**。`sources_deep_read` 只在 PDF 文本解析后加一；`SOURCE_PREVIEWED` 不计入 `sources_discovered/deep_read`，memo 的 fetched/failed 也只统计 PDF 腿。这是刻意设计（预览不是读），但意味着「本轮预览过几篇」只能从事件表事后查。
+4. **memo 没有「N 篇已预览」的汇总口径**。目前只有逐篇 `(preview only: …)` 行；一轮预览了几篇、其中几篇没读到全文，Scope/Gaps 段没有对应计数。**已修（2026-11-17）**：Scope 段增加 `N source(s) were previewed as text but not read.`，仅 N>0 时出现。**口径按最终状态统计**（`preview_path and not local_path`），不按 `SOURCE_PREVIEWED` 事件数——否则「预览后又成功读回 PDF」的那篇会被误报为没读（真实库 `run_fef9995a59a9` 验证：该篇 preview+read 双有，memo 不出现该句）。
+5. **`data/html` 无淘汰策略**。预览缓存按地址哈希长期堆积，没有容量上限、TTL 或清理任务。**已修（2026-11-17）**：新增 `prune_html_cache(cache_dir, keep=50)` 与 CLI `prune-html --keep N --cache-dir …`，按 mtime 保留最新 N 个，`.html` 与其 `.txt` **同删**（留一个孤立的 txt 等于留一个无法从缓存再生的预览）。**显式执行、不在抓取时自动删**：预览可重下，删除不可逆。当前 `data/html` 只有 2 个文件，实跑 `prune-html --keep 50` 得 `removed 0 file(s)`。
+6. **预览事件不进 budget / memo 计数**。`sources_deep_read` 只在 PDF 文本解析后加一；`SOURCE_PREVIEWED` 不计入 `sources_discovered/deep_read`，memo 的 fetched/failed 也只统计 PDF 腿。这是刻意设计（预览不是读）。原状态是「本轮预览过几篇只能从事件表事后查」；**2026-11-17 起由 Scope 段的 `N source(s) were previewed as text but not read` 承担**（见第 4 条），而 budget 计数仍只算读。
 7. **多篇 preview 的真实吞吐未测**。抽样 4 篇是脚本逐篇探测，不是 `--max-sources ≥2` 的 live run；并发 / 串行下的总时长、失败混合分布仍未知（受 §9.3 记录的本机 arXiv 链路速率制约）。
 8. **本轮无存活变异**：10 条全部被杀，没有需要补强断言的存活缺口。
 
