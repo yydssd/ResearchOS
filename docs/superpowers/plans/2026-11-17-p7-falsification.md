@@ -1,27 +1,27 @@
-# P7 Falsification：反证搜索（计划）
+# P7 Falsification：反证搜索（计划，按审验重写）
 
 - **日期**：2026-11-17
 - **分支**：`master`
-- **前置**：`ResearchOS-Implementation-Plan.md` §19（Phase 7）；`architect.md` 阶段表（P0–P6 DONE、P7/P8 TO DO）；`docs/evaluation/2026-11-16-p2-live-run.md` §9；`sources/query.py` 的 docstring 已把 query rewriting 显式留给本阶段
-- **状态**：**PLANNED**（未开工）
-- **基线**：`02f3592`；全量 **518 passed / 2 skipped**
+- **前置**：`ResearchOS-Implementation-Plan.md` §19；`docs/superpowers/plans/2026-11-17-p7-falsification-review.md`（结论 **打回，改完再开工**，4 条 P0 / 7 条 P1）
+- **状态**：**REVISED**（本文件已按审验 §7 的 6 条前提重写；旧版 `997b79c` 作废）
+- **基线**：`518 passed / 2 skipped / 520 collected`
 
 ---
 
 ## 0. 这份计划要解决什么
 
-计划把 P7 写成一句话：**「目标是尝试推翻，而不是再找支持文献」**。当前系统能产出 claims，但没有任何机制去问「它可能是错的吗」：
+P7 的目标是「尝试推翻，而不是再找支持文献」。但**本领域语料里没有可用的标题级反证词**——这是本轮实测，不是猜测：
 
-| 现状 | 缺口 |
-|---|---|
-| claims 落库，带 `identity_key` / `scope` / `status` | 没有「针对某条主张的反证尝试」记录 |
-| `build_queries` 只从 question 抽关键词，且 docstring 明说改写留给 P7 | 没有从 **claim** 出发的 counter-query |
-| memo 有 `# Uncertainty` 段但只列 unsupported | 没有「我们试过推翻哪些主张、找到了什么」 |
-| 已有 providers + `_alternate_urls` + 失败分类 | 没有反证专用路径 |
+| 层 | 语料量 | 结果 |
+|---|---|---|
+| `source_versions.title` | 582 条 | `negative`/`fail`/`worse`/`limitation`/`not improve`/`without`/`revisited` **各 0 命中**；`degrad` 332 条（57%）且全是「degradation-aware」主题词 |
+| `source_candidates.abstract` | 214 条有摘要 | `degradation` 214/214；`however` 96；`limitation` 60（多为 "limitations of existing methods"）；`does not` 13；`fail to` 8；`cannot`？未测（保守不纳入） |
 
-**为什么现在做**：P0–P6 全 DONE，P7/P8 是计划里仅剩的两个阶段；P7 不依赖 P8，且它是 P8 评估里「unsupported claim rate」的前提——没有反证尝试，「未被推翻」与「没试过」无法区分。
+结论：**P7 只能产出「线索（lead）」，不能产出判定**。verdict 退到两态 + 一组带命中词的线索，memo 明写「关键词命中不等于反证，需读原文」。
 
-**这一版要守住的边界**：本机到 arXiv 只有 16–21 KB/s（§9.3），所以 P7 **不下载全文**，只做标题/摘要级的搜索与线索标记；**不自动把任何 claim 判成 REJECTED**——那需要读全文与人工核对。
+与 P8 的关系也要修正（审验 P2-01）：P8 的 primary metric（`unsupported claim rate`）只读 `Claim.status`，`contradiction recall` 读 P5 产物——**两者都不读本阶段的新表**；P7 对 P8 的意义是 §20 的流水线对比里需要这一阶段存在，不是指标依赖。
+
+链路预算：本机到 `arxiv.org` **16–20 KB/s**（§9.3；21.7 KB/s 见 §9.6），所以**不下载全文**，只做候选元数据（title/abstract）级搜索。
 
 ---
 
@@ -29,20 +29,20 @@
 
 **做**：
 
-1. 数据面：`FalsificationAttempt`（run_id / claim_id / query / 候选数 / suspect 标题与 URL / verdict）+ 表 + repo + 事件 `FALSIFICATION_SEARCHED`。
-2. `sources/counter_query.py`：从 claim 的 `identity_key` 的 method 段生成确定性 counter-queries（≤2 条/claim），无 method 时退回 claim 文本的关键词，**不做 LLM 改写**。
-3. `supervisor.run_falsification(run_id, ...)`：取「重要主张」（`status == SUPPORTED` 且 `identity_key` 非空），上限 `max_claims=3`；逐条搜索、剔除已在 `source_versions` 里的同一身份、按关键词标 `SUSPECT`，落 attempt + 事件。
-4. memo：新增 `# Falsification` 段（有 attempt 时渲染；无则明确写 not run），并在 `# Uncertainty` 段加一句指向它。
-5. CLI：新子命令 `falsify <run_id>`（**不**挂到 `run` 上，避免每次 live 多花 6+ 次请求）。
-6. 测试：`test_counter_query.py`、`test_falsification.py`、memo 断言、CLI 一条。
+1. 数据面：`FalsificationAttempt`（run_id / claim_id / query / verdict / candidates_seen / leads）+ 新表 + repo + 事件 `FALSIFICATION_SEARCHED`。
+   - **新表由 `create_all` 建，不登记 `_ADDED_COLUMNS`**（后者只服务既有表的 `ALTER TABLE ADD COLUMN`，`database.py:54-69`）。
+2. `sources/counter_query.py`：从 `identity_key` 的 **7 段索引**取 subject/dataset，生成 ≤2 条 counter-query；subject 为自指/空时走回退链。纯函数、无网络。
+3. `supervisor.run_falsification(run_id, ...)`：选样（SUPPORTED + identity_key 非空 + 文本门槛）→ 搜索 → 身份去重 → 剔除已知 sources（`_version_key`）→ 落 attempt + 事件；每条 claim 一个提交点。
+4. memo：`# Falsification` 段（Uncertainty 之后、Gaps 之前），措辞降级为「线索」。
+5. CLI：`falsify <run_id> [--max-claims 3] [--fixture DIR]`；**后置只读分析**，不改 `run.status`/`current_phase`。
+6. 测试：12 条（见 §4），含三条唯一红用例绑三条变异探针。
 
-**不做**（明确排除）：
+**不做**：
 
-- **不下载 PDF、不抽 chunks、不产生 claims**：P7 只查标题/摘要，动机是链路预算（§9.3）与「反证也要可追溯」。
-- **不改任何 `Claim.status`**：`SUSPECT` 只是「有一篇候选需要人看」，不是「被推翻」。判定词写作 `suspect`，不写 `refuted`。
-- **不做 LLM 判定**：关键词命中只做**线索筛选**（`negative` / `fail` / `worse` / `degrad` / `limitation` / `not improve`），命中的原始标题与 URL 原样落库，供人核对。
-- 不扩 provider、不动 arXiv 3 s 间隔、不碰 P8 的 baseline/指标。
-- 不改 `build_queries`（discovery 用的那条路径）与 `_deep_read_order`。
+- 不下载 PDF、不抽 chunks、不产生 claims。
+- **不改任何 `Claim.status`**；`LEAD` 只是「有一篇候选命中否定短语」。
+- 不做 LLM 判定；不做标题级 `degrad` 判定（实测 57% 误报）。
+- 不动 `build_queries`、`_deep_read_order`、P5 的 `ContradictionAssessment`。
 
 ---
 
@@ -56,46 +56,80 @@ class FalsificationAttempt(BaseModel):
     run_id: str
     claim_id: str
     query: str
-    verdict: FalsificationVerdict      # NO_EVIDENCE | SUSPECT | ALL_KNOWN
-    candidates_seen: int
-    suspect_sources: list[dict]        # [{"title": ..., "url": ..., "matched": ["fail", ...]}]
+    verdict: FalsificationVerdict      # ALL_KNOWN | NEW_SOURCES
+    candidates_seen: int               # 身份去重、剔除已知后的新候选数
+    leads: list[dict]                  # [{"title", "url", "matched": ["fail to"], "basis": "abstract"}]
 ```
 
-- `ALL_KNOWN`：搜回来的候选全部已在 `source_versions` 里（说明这次搜索没有带来新信息）。
-- `SUSPECT`：至少一个候选命中反证词且不在已知 sources。
-- `NO_EVIDENCE`：搜到了新候选但无一命中。
-- 表 + `_ADDED_COLUMNS` + repo `create`/`list_by_run`；事件 payload 只放 `claim_id` / `query` / `verdict` / `candidates_seen`（不复制 suspect 列表，避免事件表膨胀）。
+- `ALL_KNOWN`：搜回来的候选全部已在 `source_versions` 里。
+- `NEW_SOURCES`：至少一个候选不在已知 sources（`candidates_seen > 0`）；`leads` 只收其中命中否定短语的。
+- **为什么没有 `SUSPECT`**：审验 P1-07 + 本轮实测（标题 0 命中、摘要强否定 4–6%）——`SUSPECT` 会读作「该主张可疑」，而系统并不具备这个判断力。
 
-### 2.2 `counter_queries(claim, limit=2)`
+### 2.2 `counter_queries(claim, *, subject_override=None, limit=2)`
 
-`identity_key` 的形态由 P4 定义（`<method>|<dataset>|<metric>|<value>|<direction>|…`）。取第一段 method：
+**段序以 `ClaimIdentity.key()` 为准**（`research/claims.py:107-126`，7 段）：
+`0=subject`｜`1=task`｜`2=dataset`（逗号 join）｜`3=metric`（逗号 join）｜`4=direction`｜`5=conditions`｜`6=value_bucket`。
 
-- method 可用（非 `unknown`/空）：
-  1. `"<method> negative ablation"`
-  2. `"<method> fails on <dataset>"`（dataset 段可用时），否则 `"<method> limitations"`
-- method 不可用：从 `claim.text` 抽关键词（复用 `extract_keyterms`）+ `"negative result"`，只出 1 条。
-- 去重、按 `limit` 截断；**纯函数**，无网络。
+- subject 不可用谓词：`== "" or == "None" or startswith("self@")`（真实库 334 条 SUPPORTED 里 144 条命中：129 `self@` / 13 空 / 2 `"None"`；`"unknown"` 从未出现）。
+- 回退链（由 supervisor 解析后传入 `subject_override`，纯函数不碰 DB）：
+  `method_profiles.name` → `claim.text` 的方法名样 token（大写/连字符/数字，跳过动词与停用词）→ `source_versions.title` 的前 5 词。
+  **为什么标题排最后**：真跑一次后，`self@sv_c37f54b95bc2` 的标题是
+  `Learning Enriched Features for Real Image Restoration…`，清洗后成了
+  `"Learning Enriched Features for Real negative ablation"`——搜的是标题碎片，不是方法。
+  **注意**：验收 run 的 `method_profile.name` 为 NULL，所以第一级落空，实际由第二级供货。
+- dataset 取 `parts[2].split(",")[0]`（搜 `dnd,sidd` 无意义，只取第一个）。
+- 输出（≤2 条，去重）：
+  1. `"<subject> negative ablation"`
+  2. `"<subject> fails on <dataset>"`，无 dataset 时 `"<subject> limitations"`
 
-### 2.3 `run_falsification`
+**该 run 的期望值**（验收 4 逐字对照）：
 
-- 选择：`status == SUPPORTED` 且 `identity_key` 非空的 claims，按 `id` 排序取前 `max_claims`（默认 3）。**为什么不是全部**：每条约 2 次请求，arXiv 3 s 间隔下 3 条 ≈ 20 s；上限让它可控且可测。
-- 每条 claim：`counter_queries` → 逐条 `provider.search(query, limit=5)` → 身份去重（`doi`/`arxiv_id`/标题小写）→ 剔除已知 sources → 关键词标记 → 落 attempt。
-- `ProviderError` 记为一条 `FAILURE(stage=falsification)` 事件，继续下一条 claim（与 discovery 的失败语义一致：一次失败不吞整轮）。
-- 不 commit 到循环外：每条 claim 一个提交点（沿用 HD-022-B 的「中断仍可查」）。
+| claim | identity_key 段 0 / 2 | 期望 query |
+|---|---|---|
+| `c_f65208b81314` | `vdn` / `dnd,sidd` | `vdn negative ablation`、`vdn fails on dnd` |
+| `c_82f3037dd0c4` | `self@sv_c37f54b95bc2` / `dnd` | 回退到 `claim.text` → `CBDNet`（**该 token 是 baseline，不是本文方法**：句内回退只能取第一个方法名样 token，记档为已知局限） |
+| `c_7408b1a59d15` | `lp-kpn` / `dnd,sidd` | `lp-kpn negative ablation`、`lp-kpn fails on dnd` |
 
-### 2.4 memo 段
+### 2.3 选样与判定
+
+**选样门槛**（审验 P0-03，实测该 run 48 → 5 条）：
+
+1. `status == SUPPORTED`
+2. `identity_key` 非空
+3. `claim.text` 命中 `\d+(\.\d+)?\s*(?:dB|%)`（有真实数值）
+4. `claim.text` 不命中表格残片 `(?:Rows|Cols)\s*=|^\s*Method\b`
+
+排序：`claim.id` 升序，取前 `max_claims`（默认 3）。在该 run 上应选中：`c_f65208b81314`、`c_82f3037dd0c4`、`c_7408b1a59d15`（**这 3 个 id 写进验收期望**）。
+
+**已知源剔除**：复用 `resolver._version_key`（`doi:` > `arxiv:` > `title:{normalize_title}|{year}`），对每条候选与 run 内所有 `source_versions` 比对。**不**用 `dedupe_candidates`（它按 provider 分桶，只用于同次 discovery 内）。
+
+**否定短语表**（只扫候选的 title + abstract，命中即 `leads`）：
+
+```python
+NEGATIVE_PHRASES = ("fail to", "fails to", "does not", "cannot", "limited by")
+```
+
+- **删 `degrad`**：582 条标题里 57% 命中，且它是本仓库 `claims.py:68` 的「方向=下降」判定词，一词两用。
+- `limitation` 不收：摘要 28% 命中，多为 "limitations of existing methods"。
+- `basis` 标注实际命中字段：`"title"` / `"abstract"` / `"title+abstract"`。
+
+**搜索参数**：每 claim 至多 2 条 query，每条 `limit=5`；`ProviderError` → 落 `FAILURE(stage=falsification)` 并继续下一条 claim。
+
+**run 作用域**：`falsify` 是**后置只读分析**——不新建 run、不改 `run.status`/`current_phase`，只写 `falsification_attempts` 与新事件。
+
+### 2.4 memo
+
+插在 `# Uncertainty` 之后、`# Candidate Research Gaps` 之前（`memo.py:638-647`）。无 attempt 时写 `Falsification was not run for this run.`，不留空段。
 
 ```markdown
 # Falsification
 
-Attempted to disprove 3 of 12 supported claim(s), 6 search(es).
-- <claim text> — 2 search(es), 1 suspect source(s)
-  - [<title>](<url>) — matched: fail, limitation
+Searched for counter-evidence to 3 of 5 supported claim(s) (title/abstract level, 6 searches).
+- <claim text> — 2 search(es), 3 new candidate(s), 1 lead(s)
+  - [<title>](<url>) — matched: fail to (abstract)
 - <claim text> — 2 search(es), no new source
+Leads are keyword matches, not verdicts: read the paper before calling a claim refuted.
 ```
-
-- 无 attempt：`Falsification was not run for this run.`（**不**留空段）
-- `# Uncertainty` 末尾加 `See # Falsification for what was attempted.`
 
 ### 2.5 CLI
 
@@ -103,41 +137,69 @@ Attempted to disprove 3 of 12 supported claim(s), 6 search(es).
 research-os falsify <run_id> [--max-claims 3] [--fixture DIR]
 ```
 
-`--fixture` 复用 `FixtureProvider`，让验收不依赖网络。
+与 `_cmd_discover` 同模式（`build_providers(["fixture"], fixture_dir=...)`）；输出稳定子串 `attempts: N`（仓库 CLI 用例惯例是子串断言，条数走 repo）。
 
 ---
 
 ## 3. 任务分解
 
-| # | 任务 | 文件 | 测试 |
-|---|---|---|---|
-| 1 | 数据面 | `domain/models.py`、`domain/enums.py`（`FalsificationVerdict`、`EventType.FALSIFICATION_SEARCHED`）、`storage/tables.py`、`storage/database.py`、`storage/repositories.py` | `test_repositories`（往返 + `_ADDED_COLUMNS`） |
-| 2 | counter-query | `sources/counter_query.py` | `test_counter_query.py`（4 条：identity_key 解析、无 method 退回、dataset 缺失、limit/去重） |
-| 3 | 编排 | `orchestration/supervisor.py`（`run_falsification`） | `test_falsification.py`（3 条：attempt 落库 + 事件、已知源剔除、provider 失败不影响下一条） |
-| 4 | memo | `reporting/memo.py`（`_render_falsification`） | `test_memo_falsification.py`（2 条：有/无 attempt 两种文本） |
-| 5 | CLI | `cli.py`（`falsify` 子命令） | `test_falsification.py` 末条（capsys 断言行数） |
+| # | 任务 | 文件 |
+|---|---|---|
+| 1 | 数据面（模型/枚举/表/仓库） | `domain/models.py`、`domain/enums.py`、`storage/tables.py`、`storage/repositories.py` |
+| 2 | counter-query（7 段解析 + 回退 + 词表） | `sources/counter_query.py` |
+| 3 | 编排（选样/搜索/去重/剔除/落库） | `orchestration/supervisor.py` |
+| 4 | memo 段 | `reporting/memo.py` |
+| 5 | CLI 子命令 | `cli.py` |
+| 6 | 测试（12 条）+ 两个 fixture 种子 | `tests/unit/*`、`tests/fixtures/falsification/candidates.json` |
 
 ---
 
 ## 4. 验收
 
-1. 全量套件（基线 518 passed / 2 skipped）**零失败**，新增 ≥10 条用例。
-2. fixture 上跑 `falsify`：3 条 claim → attempt 行数 = 3、事件 3 条、memo `# Falsification` 段出现且带链接。
-3. **变异探针**至少 3 条：删「已知源剔除」→ 用例红；把 `SUPPORTED` 过滤去掉 → 用例红；把 verdict 恒设 `NO_EVIDENCE` → 用例红。
-4. 真实 run 一次（复用 `run_4b2bd0da29b4` 的 claims，只搜索不下载）：记录候选数、suspect 数、耗时；若 arXiv 握手失败，按既有 `FAILURE` 语义记录并如实写进报告。
-5. `human_decision.md` 新增 **HD-023（P7 反证搜索）**，`architect.md` 阶段表 P7 行改状态、维护记录加一行。
+1. 全量套件零失败，新增 **14 条**用例（下表）。
+2. fixture 上：3 条 claim → 6 次搜索、attempt 3 条、`# Falsification` 段出现且带链接（**需要先补两个种子**：一条标题含 `fail to` 的新候选 → 触发 `leads`；一条与候选同 `doi` 的 `source_version` → 触发 `ALL_KNOWN`）。
+3. **三条变异探针各绑一条唯一红用例**：
+   - 删「已知源剔除」→ `test_falsification_all_known`
+   - 去掉 `SUPPORTED` 过滤 → `test_falsification_skips_non_supported`
+   - `leads` 恒空 → `test_falsification_lead_distinction`
+4. 真实 run：`run_4b2bd0da29b4`（48 条 SUPPORTED，门槛后 5 条取前 3），`falsify` 后
+   attempt 3 条、**18 次 provider 调用**（3 claims × 2 queries × 3 providers；旧稿写 6 是按单 provider 算的）、
+   `leads 0`（本领域实测无标题级反证词）。实测 query：`lp-kpn …` / `CBDNet …`（回退产物）/ `mirnet …`。
+   memo 用 `research-os report <run_id>` 验证（**不指望磁盘 memo 刷新**）。
+5. `human_decision.md` 新增 **HD-023**；`architect.md` 阶段表 P7 行 + 维护记录。
+
+### 测试清单（审验 §6 的 12 条）
+
+| # | 用例 | 锁住什么 |
+|---|---|---|
+| 1 | `test_counter_query_uses_seven_segments` | 段序 0/2 取值（不是第 2 段当 dataset） |
+| 2 | `test_counter_query_self_prefix_falls_back` | `self@sv_x` / `"None"` 不得产出 `"self@sv_x negative ablation"` |
+| 3 | `test_counter_query_takes_first_dataset` | `dnd,sidd` → `dnd` |
+| 4 | `test_falsification_skips_non_supported` | 变异 2 的红点 |
+| 5 | `test_falsification_skips_table_fragments` | 真实 `c_00a5b78822eb` 文本不被选中 |
+| 6 | `test_falsification_respects_max_claims` | 截断 |
+| 7 | `test_falsification_all_known` | 变异 1 的红点 |
+| 8 | `test_falsification_lead_distinction` | 变异 3 的红点；`leads[0]["matched"]` 含实际词 |
+| 9 | `test_falsification_skips_blank_identity` | SUPPORTED 但 `identity_key` 空 → 无 attempt |
+| 10 | `test_falsification_provider_failure_logs_event` | `FAILURE(stage="falsification")` + 下一条仍落 attempt |
+| 11 | `test_falsification_commits_per_claim` | 独立连接可查（沿用 `test_live_commits.py` 手法） |
+| 12 | `test_memo_falsification_section` | 有 attempt 渲染段 + 无 attempt 写 not run |
+| 13 | `test_counter_query_prefers_claim_text_over_title` | 标题碎片不得当方法名（真跑发现） |
+| 14 | `test_falsify_cli_reports_attempts` | CLI 子串 `attempts: 1` + repo 计数 |
+
+---
 
 ## 5. 风险与回退
 
 | 风险 | 处理 |
 |---|---|
-| 关键词误报「疑似反证」 | 措辞固定为 suspect + 原始标题/URL；不改 claim.status；memo 明确「needs human check」 |
-| 搜索配额/时间 | 每条 claim ≤2 query、≤3 claims；arXiv 3 s 间隔沿用；不新增 provider |
-| 候选身份去重误判（同名不同作） | 与 P4 同规则（标题小写 + DOI/arXiv id 优先），不新增启发式 |
-| 表迁移 | 新表 `falsification_attempts` + 新列走 `_ADDED_COLUMNS`；不动既有表结构 |
-| 回退 | 删 `falsify` 子命令 + memo 段 + supervisor 方法即可；数据面保留不读不影响既有流程 |
+| `leads` 误报 | 只叫 lead + 落 `matched`/`basis` 原文；memo 固定一句「需读原文」；不改 claim.status |
+| 摘要覆盖不全（OpenAlex 无 abstract） | `basis` 标注；只有 title 命中时也收，但 memo 显示 `basis: title` |
+| 搜索配额 | 3 claims × 2 queries × limit 5；arXiv 3 s 间隔 ≈ 18–30 s；不新增 provider |
+| 身份去重误判 | 复用 `_version_key` 与 `normalize_title`，不新增启发式 |
+| 回退 | 删 `falsify` 子命令 + memo 段 + supervisor 方法；新表保留不影响既有流程（无读点） |
 
 ## 6. 预算
 
-- fixture 验收：0 网络请求。
-- 真实验收：3 claims × 2 queries = 6 次 provider 调用（arXiv 侧受 3 s 间隔约束，约 18–30 s），不下载全文。
+- 离线验收：0 网络请求。
+- 真实验收：6 次 provider 调用（arXiv 侧约 18–30 s），不下载全文。
