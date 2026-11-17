@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "title": "Known paper",
+      "doi": "10.1000/known",
+      "url": "https://example.org/known",
+      "source_type": "arxiv",
+      "year": 2019
+    }
+  ]
+}

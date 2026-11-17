@@ -238,6 +238,26 @@
 - **如实记档的残留**：下载成功→解析成功之间的**未捕获**异常仍整轮回滚（只留磁盘 PDF）；半完成轮的 `SOURCE_FETCHED`/`local_path` 会被事后 memo 计入「read」；memo 文件先于提交落盘，存在短暂文件/DB 不一致。
 - **影响**：第 2 项改动 `src/research_os/cli.py`（discovery 后 commit）、`src/research_os/orchestration/supervisor.py`（循环内 3 处 commit）、新增 `tests/unit/test_live_commits.py`（2 条）；无 schema 变更、无新字段、回退即删 4 处 `commit()`。第 1 项改动 `src/research_os/sources/fetch.py`（流式 + 双闸门 + 域名回退）、`tests/unit/test_fetch.py`（+6 条）；无 schema 变更，回退即恢复原 `session.get`/`response.content` 实现。**残留代价**：16 KB/s 下 10 MB 一篇约 625 s、40 MB 上限一篇约 43 min，都在 900 s 兜底之内但会让单轮很慢——这是链路事实，不是闸门失效。
 
+### HD-023 P7 反证搜索：只出线索，不出判定（2026-11-17）
+
+- **背景**：`ResearchOS-Implementation-Plan.md` §19 的 P7 要求「尝试推翻」。第一版计划被审验打回（`docs/superpowers/plans/2026-11-17-p7-falsification-review.md`：4 条 P0 全落在 counter-query 生成与选样/判定），用户指示「按审验结果来」。
+- **决策**：
+  1. **verdict 只有两态**：`ALL_KNOWN`（搜回来的候选全在 run 的 sources 里）与 `NEW_SOURCES`（有新候选）。**没有 `SUSPECT`**——关键词命中不是判定，`leads` 只记录命中词与字段（title/abstract），memo 固定一句「read the paper before calling a claim refuted」。
+  2. **选样门槛**：`status==SUPPORTED` + `identity_key` 非空 + `claim.text` 含 `dB`/`%` + 不含表格残片（`Rows =` / 行首 `Method`）。在验收 run 上把 48 条压到 5 条，取前 3；旧写法 `order by id limit 3` 实际选中的是三条 LaTeX 表格行。
+  3. **counter-query 按 7 段身份键取段**（`subject|task|dataset|metric|direction|conditions|value_bucket`），subject 不可用谓词 `== "" or == "None" or startswith("self@")`（真实库 334 条 SUPPORTED 里 144 条命中）。回退顺序：`method_profiles.name` → `claim.text` 里的方法名样 token → 论文标题前 5 词。
+  4. **后置只读**：`falsify` 不改 `run.status` / `current_phase`，不记预算，不改任何 `Claim.status`；memo 验证走 `research-os report <run_id>`。
+  5. **已知源剔除**复用 `resolver._version_key` 顺序（doi > arxiv > `normalize_title|year`），不用按 provider 分桶的 `dedupe_candidates`。
+- **依据（真实库实测，不是估计）**：
+  - 582 条 `source_versions.title` 上 `negative`/`fail to`/`does not`/`worse`/`limitation`/`revisited` **各 0 命中**；`degrad` 332 条（57%）且全是「degradation-aware」主题词，同时它还是 `claims.py` 的方向词——一词两用，故从词表删除。
+  - 214 条 `source_candidates.abstract` 上 `degradation` 214/214、`limitation` 60（多为 "limitations of existing methods"）也在删除之列；真正可用的只有 `fail to`(8)/`does not`(13)/`limited`(10)。最终词表：`fail to, fails to, does not, cannot, limited by`。
+- **落地结果**：
+  - 数据面：`FalsificationVerdict`、`EventType.FALSIFICATION_SEARCHED`、`FalsificationAttempt`、`falsification_attempts` 表（新表由 `create_all` 建，**未**登记 `_ADDED_COLUMNS`）；`SqlFalsificationAttemptRepository`。
+  - `sources/counter_query.py`（纯函数）+ `Supervisor.run_falsification` + memo `# Falsification` 段（Uncertainty 之后、Gaps 之前）+ CLI `falsify <run_id> [--max-claims] [--fixture]`。
+  - 测试 **14 条**；三条变异探针各绑唯一红用例（删已知源剔除 → `test_falsification_all_known`；去 SUPPORTED 过滤 → `test_falsification_skips_non_supported`；leads 恒空 → `test_falsification_lead_distinction`），在仓库副本上 **3/3 killed**。全量 **518 → 531 passed / 2 skipped**。
+  - 真实 run `run_4b2bd0da29b4`：`claims 3 / attempts 3 / searches 18 / leads 0`；query 实为 `lp-kpn negative ablation`、`lp-kpn fails on dnd`、`CBDNet negative ablation`、`CBDNet fails on dnd`、`mirnet negative ablation`、`mirnet fails on lol`。
+- **如实记档的残留**：① `c_82f3037dd0c4` 的 subject 段是 `self@`，回退到句内第一个方法名样 token 时取到 **baseline `CBDNet`** 而非本文方法（句内回退分不清「我们」与「对比对象」）；② `leads 0` 是常态而非失败——本领域语料没有标题级反证词；③ 只做 title/abstract 级，不下载全文。
+- **影响**：新增 `src/research_os/sources/counter_query.py`、`tests/unit/test_falsification.py`、`tests/fixtures/falsification/{all_known,leads}/candidates.json`；改 `domain/enums.py`、`domain/models.py`、`storage/tables.py`、`storage/repositories.py`、`orchestration/supervisor.py`、`reporting/memo.py`、`cli.py`。回退即删 `falsify` 子命令、memo 段、`run_falsification` 与新表（无读点）。
+
 ---
 
 _后续人类决策按上述格式追加。_

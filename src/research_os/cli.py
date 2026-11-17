@@ -209,6 +209,31 @@ def _cmd_prune_html(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_falsify(args: argparse.Namespace) -> int:
+    """Phase 7: search for counter-evidence to supported claims.
+
+    Read-only with respect to run state: the run's status and phase are not
+    changed, and no claim is re-labelled. The printed `leads` count is a count of
+    keyword matches, not of refutations.
+    """
+    init_db()
+    providers = build_providers(["fixture"], fixture_dir=args.fixture) if args.fixture else None
+    with session_scope() as session:
+        try:
+            result = Supervisor(session, providers=providers).run_falsification(
+                args.run_id, max_claims=args.max_claims, fixture_dir=args.fixture
+            )
+        except KeyError:
+            print(f"run {args.run_id} not found", file=sys.stderr)
+            return 1
+    print(f"run_id:   {result['run_id']}")
+    print(f"claims:   {result['claims_considered']}")
+    print(f"attempts: {result['attempts']}")
+    print(f"searches: {result['searches']}")
+    print(f"leads:    {result['leads']}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="research-os", description="ResearchOS research pipeline")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -263,6 +288,12 @@ def main(argv: list[str] | None = None) -> int:
     p_prune.add_argument("--keep", type=int, default=50, help="how many previews to keep (default 50)")
     p_prune.add_argument("--cache-dir", default=None, help="preview directory (default data/html)")
     p_prune.set_defaults(func=_cmd_prune_html)
+
+    p_falsify = sub.add_parser("falsify", help="search for counter-evidence (Phase 7)")
+    p_falsify.add_argument("run_id")
+    p_falsify.add_argument("--max-claims", type=int, default=3, help="claims to counter-search (default 3)")
+    p_falsify.add_argument("--fixture", default=None, help="replay local candidate JSON instead of live APIs")
+    p_falsify.set_defaults(func=_cmd_falsify)
 
     args = parser.parse_args(argv)
     return args.func(args)

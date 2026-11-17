@@ -7,6 +7,7 @@ not override global limits. Failures are surfaced and persisted as events
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -24,14 +25,17 @@ from research_os.documents.loader import (
     make_source_version,
 )
 from research_os.domain.enums import (
+    ClaimStatus,
     EventType,
     EvidenceRelation,
     FailureType,
+    FalsificationVerdict,
     RunStatus,
     TaskStatus,
     TaskType,
 )
 from research_os.domain.models import (
+    FalsificationAttempt,
     ResearchBudget,
     ResearchEvent,
     ResearchQuestion,
@@ -52,6 +56,12 @@ from research_os.research.evidence_extractor import (
 from research_os.research.method_description import validate_description
 from research_os.research.methods import MethodExtractor, extract_methods
 from research_os.research.quantitative import HeuristicQuantitativeExtractor, QuantitativeExtractor
+from research_os.sources.counter_query import (
+    NEGATIVE_PHRASES,
+    clean_subject,
+    counter_queries,
+    identity_parts,
+)
 from research_os.sources.discovery import collect_candidates, dedupe_candidates
 from research_os.sources.fetch import (
     DEFAULT_CACHE,
@@ -61,6 +71,7 @@ from research_os.sources.fetch import (
     fetch_pdf,
     pdf_url_for,
 )
+from research_os.sources.normalize import normalize_title
 from research_os.sources.providers import ProviderError, SearchProvider, build_providers
 from research_os.sources.query import build_queries
 from research_os.sources.resolver import resolve_candidates
@@ -72,6 +83,7 @@ from research_os.storage.repositories import (
     SqlContradictionRepository,
     SqlEventRepository,
     SqlEvidenceRepository,
+    SqlFalsificationAttemptRepository,
     SqlMethodProfileRepository,
     SqlQuestionRepository,
     SqlQuantitativeEvidenceRepository,
@@ -124,6 +136,83 @@ def _deep_read_order(versions: list[SourceVersion]) -> list[SourceVersion]:
         )
 
     return sorted(versions, key=key)
+
+
+_NUMERIC_VALUE = re.compile(r"\d+(?:\.\d+)?\s*(?:dB|%)", re.IGNORECASE)
+_TABLE_FRAGMENT = re.compile(r"(?:Rows|Cols)\s*=|^\s*Method\b", re.IGNORECASE)
+
+
+def _source_identity(item: Any) -> str:
+    """Same rule as `resolver._version_key`: doi > arxiv > normalized title|year."""
+    doi = (getattr(item, "doi", None) or "").strip().lower()
+    if doi:
+        return f"doi:{doi}"
+    arxiv_id = (getattr(item, "arxiv_id", None) or "").strip().lower()
+    if arxiv_id:
+        return f"arxiv:{arxiv_id}"
+    return f"title:{normalize_title(getattr(item, 'title', '') or '')}|{getattr(item, 'year', None) or ''}"
+
+
+def _falsification_targets(claims: list[Any], max_claims: int) -> list[Any]:
+    """Claims worth a counter-search (plan §2.3).
+
+    `SUPPORTED` only: a claim already marked unsupported needs no refutation.
+    The numeric threshold drops prose claims that cannot be checked against a
+    paper's table; the table-fragment guard drops the LaTeX rows that
+    `order by id limit 3` actually selected in run_4b2bd0da29b4
+    (`Method EPLL TNRD …`, `Rows = 1 Rows = 2 …`) — `claim_type` has no
+    dimension that separates them.
+    """
+    picked = [
+        claim
+        for claim in claims
+        if claim.status == ClaimStatus.SUPPORTED
+        and (claim.identity_key or "").strip()
+        and _NUMERIC_VALUE.search(claim.text)
+        and not _TABLE_FRAGMENT.search(claim.text)
+    ]
+    return sorted(picked, key=lambda claim: claim.id)[:max_claims]
+
+
+def _subject_override(
+    claim: Any, versions_by_id: dict[str, Any], profiles_by_version: dict[str, str | None]
+) -> tuple[str | None, Any]:
+    """Level 1 of the fallback (plan §2.2), plus the source version it points at.
+
+    `self@<source_version_id>` carries the id in the subject slot. On the
+    acceptance run `method_profiles.name` is NULL, so this returns no override
+    and `counter_queries` falls through to the claim's own wording; the version
+    is returned so the title can still serve as the last resort.
+    """
+    parts = identity_parts(claim.identity_key)
+    subject = (parts[0] if parts else "").strip()
+    if not subject.startswith("self@"):
+        return None, None
+    source_version_id = subject.split("@", 1)[1]
+    return clean_subject(profiles_by_version.get(source_version_id)), versions_by_id.get(source_version_id)
+
+
+def _lead_of(candidate: Any) -> dict[str, Any] | None:
+    """A keyword match, recorded verbatim so a person can check it."""
+    title = (candidate.title or "").lower()
+    abstract = (candidate.abstract or "").lower()
+    matched: list[str] = []
+    basis: list[str] = []
+    for phrase in NEGATIVE_PHRASES:
+        if phrase in title:
+            matched.append(phrase)
+            basis.append("title")
+        if phrase in abstract:
+            matched.append(phrase)
+            basis.append("abstract")
+    if not matched:
+        return None
+    return {
+        "title": candidate.title,
+        "url": candidate.url,
+        "matched": matched,
+        "basis": "+".join(sorted(set(basis))),
+    }
 
 
 class Supervisor:
@@ -872,3 +961,119 @@ class Supervisor:
         result = self._synthesize(run, question, chunks, reports_dir=reports_dir)
         result.update({"fetched": fetched, "failed": failed})
         return result
+
+    # -- P7 falsification ----------------------------------------------------
+
+    def run_falsification(
+        self,
+        run_id: str,
+        *,
+        max_claims: int = 3,
+        fixture_dir: str | None = None,
+    ) -> dict[str, Any]:
+        """Phase 7 (plan §19): search for counter-evidence, never for a verdict.
+
+        Post-hoc and read-only with respect to run state: `run.status` and
+        `current_phase` are not touched, the budget is not charged, and no
+        `Claim.status` changes. Each claim commits on its own, so an interrupted
+        phase keeps the attempts it already paid for.
+        """
+        run = SqlRunRepository(self._session).get(run_id)
+        if run is None:
+            raise KeyError(f"run {run_id} not found")
+
+        claims = SqlClaimRepository(self._session).list_by_run(run_id)
+        versions = SqlSourceVersionRepository(self._session).list_by_run(run_id)
+        known = {_source_identity(version) for version in versions}
+        versions_by_id = {version.id: version for version in versions}
+        profiles_by_version = {
+            profile.source_version_id: profile.name
+            for profile in SqlMethodProfileRepository(self._session).list_by_run(run_id)
+            if profile.name
+        }
+
+        targets = _falsification_targets(claims, max_claims)
+        providers = self._providers or build_providers(settings.provider_names, fixture_dir=fixture_dir)
+        attempts = searches = lead_count = 0
+        for claim in targets:
+            override, version = _subject_override(claim, versions_by_id, profiles_by_version)
+            queries = counter_queries(
+                claim.identity_key,
+                claim_text=claim.text,
+                subject_override=override,
+                title_fallback=version.title if version is not None else None,
+            )
+            fresh: dict[str, Any] = {}
+            for query in queries:
+                for provider in providers:
+                    try:
+                        found = provider.search(query, limit=5)
+                    except ProviderError as exc:
+                        self._log(
+                            run.id,
+                            EventType.FAILURE,
+                            f"{provider.name} falsification search failed: {exc}",
+                            {
+                                "provider": provider.name,
+                                "claim_id": claim.id,
+                                "query": query,
+                                "stage": "falsification",
+                            },
+                            failure_type=exc.failure_type,
+                        )
+                        continue
+                    searches += 1
+                    for candidate in found:
+                        identity = _source_identity(candidate)
+                        # Known sources are refusals, not evidence: returning the
+                        # paper the claim came from would make every counter-
+                        # search look like it found something.
+                        if identity in known or identity in fresh:
+                            continue
+                        fresh[identity] = candidate
+            leads = [lead for candidate in fresh.values() if (lead := _lead_of(candidate)) is not None]
+            verdict = FalsificationVerdict.NEW_SOURCES if fresh else FalsificationVerdict.ALL_KNOWN
+            SqlFalsificationAttemptRepository(self._session).create(
+                FalsificationAttempt(
+                    run_id=run.id,
+                    claim_id=claim.id,
+                    query=" | ".join(queries),
+                    verdict=verdict,
+                    candidates_seen=len(fresh),
+                    leads=leads,
+                )
+            )
+            attempts += 1
+            lead_count += len(leads)
+            self._log(
+                run.id,
+                EventType.FALSIFICATION_SEARCHED,
+                f"{len(queries)} counter-search(es), {len(fresh)} new candidate(s), {len(leads)} lead(s)",
+                {
+                    "claim_id": claim.id,
+                    "queries": queries,
+                    "verdict": verdict.value,
+                    "candidates_seen": len(fresh),
+                    "leads": len(leads),
+                },
+            )
+            # Per claim, like the deep-read loop: a phase that dies midway must
+            # not lose the attempts it already made.
+            self._session.commit()
+
+        if not targets:
+            self._log(
+                run.id,
+                EventType.FALSIFICATION_SEARCHED,
+                "no claim was eligible for a counter-search",
+                {"claims_considered": 0},
+            )
+            self._session.commit()
+
+        return {
+            "run_id": run.id,
+            "claims_considered": len(targets),
+            "attempts": attempts,
+            "searches": searches,
+            "leads": lead_count,
+        }

@@ -16,6 +16,7 @@ from research_os.domain.models import (
     Claim,
     ContradictionAssessment,
     Evidence,
+    FalsificationAttempt,
     MethodProfile,
     QuantitativeEvidence,
     SourceVersion,
@@ -28,6 +29,7 @@ from research_os.storage.repositories import (
     SqlContradictionRepository,
     SqlEventRepository,
     SqlEvidenceRepository,
+    SqlFalsificationAttemptRepository,
     SqlMethodProfileRepository,
     SqlQuestionRepository,
     SqlQuantitativeEvidenceRepository,
@@ -57,6 +59,9 @@ class RunGraph:
     # source_version_id -> the section the name was found in. Resolved while the
     # session is open, because the memo only keeps domain objects.
     method_name_sections: dict[str, str] = field(default_factory=dict)
+    # P7 counter-searches. Empty means the phase was not run — the memo says so
+    # rather than printing an empty heading.
+    falsification: list[FalsificationAttempt] = field(default_factory=list)
 
 
 def _assessment_stats(session: Session, run_id: str) -> dict:
@@ -165,6 +170,7 @@ def collect_run_graph(session: Session, run_id: str) -> RunGraph | None:
         discovery_stats=_discovery_stats(session, run_id),
         fetch_stats=_fetch_stats(session, run_id),
         method_name_sections=name_sections,
+        falsification=SqlFalsificationAttemptRepository(session).list_by_run(run_id),
     )
 
 
@@ -568,6 +574,35 @@ def _render_gaps(graph: RunGraph) -> list[str]:
     ]
 
 
+def _render_falsification(graph: RunGraph) -> list[str]:
+    """Counter-searches, labelled as leads rather than verdicts (P7 review P1-07).
+
+    The wording is deliberately weaker than the data: a keyword match in a title
+    or abstract is not a refutation, and the memo must not read as if the system
+    had decided one.
+    """
+    if not graph.falsification:
+        return ["Falsification was not run for this run."]
+    claims_by_id = {claim.id: claim for claim in graph.claims}
+    queries = sum(len(attempt.query.split(" | ")) if attempt.query else 0 for attempt in graph.falsification)
+    lines = [
+        f"Searched for counter-evidence to {len(graph.falsification)} supported claim(s) "
+        f"(title/abstract level, {queries} queries)."
+    ]
+    for attempt in graph.falsification:
+        claim = claims_by_id.get(attempt.claim_id)
+        label = _render_text(claim.text) if claim is not None else attempt.claim_id
+        lines.append(
+            f"- {label} — {len(attempt.query.split(' | ')) if attempt.query else 0} quer(ies), "
+            f"{attempt.candidates_seen} new candidate(s), {len(attempt.leads)} lead(s)"
+        )
+        for lead in attempt.leads:
+            matched = ", ".join(lead.get("matched") or []) or "keyword"
+            lines.append(f"  - [{lead.get('title')}]({lead.get('url')}) — matched: {matched} ({lead.get('basis')})")
+    lines.append("Leads are keyword matches, not verdicts: read the paper before calling a claim refuted.")
+    return lines
+
+
 def render_memo(graph: RunGraph) -> str:
     lines: list[str] = []
     lines.append("# Research Question")
@@ -643,6 +678,12 @@ def render_memo(graph: RunGraph) -> str:
             lines.append(f"- Unsupported/uncertain: {t}")
     else:
         lines.append("- No unsupported claims detected.")
+    lines.append("")
+    # Between Uncertainty and Gaps: it belongs with what the system does *not*
+    # know, not with what it recommends reading next.
+    lines.append("# Falsification")
+    lines.append("")
+    lines.extend(_render_falsification(graph))
     lines.append("")
     lines.append("# Candidate Research Gaps")
     lines.append("")

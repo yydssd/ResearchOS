@@ -6,13 +6,13 @@
 
 ---
 
-## 当前状态（2026-11-13 · W3 / P5 完成）
+## 当前状态（2026-11-17 · P7 完成）
 
-- **阶段**：P0 ✅ · P1 ✅ · P2 ✅ · P3 ✅ · P4 ✅ · **P5 Contradiction ✅**
-- **验收结果**：`pytest` 326 passed（+2 opt-in 真实网络）；主张带七维 `identity_key`，矛盾评估带 run 作用域、唯一约束与可定位证据
+- **阶段**：P0–P4 ✅ · P5 ✅ · P6 ✅ · **P7 Falsification ✅**；下一步 P8 Evaluation
+- **验收结果**：`pytest` 531 passed / 2 skipped（+2 opt-in 真实网络）；P7 在真实 run 上 3 attempts / 18 provider 调用 / 0 leads
 - **格式覆盖**：PDF · Markdown · README · HTML（含 ar5iv 全文；公式回声已净化）
 - **实测口径**：留出集 20 篇 / 13871 块 / 4814 证据 / 1173 主张（1075 支撑）；P5 候选对 1049 → 判定 30（真矛盾 0，预期）；夹具 26 对全通过
-- **下一步**：P6 Research Memo（结构化 memo 收口），再 P7 Falsification
+- **下一步**：P8 Evaluation（Baseline A/B 与五项指标）
 - **P5 的诚实边界**：真矛盾在真实语料上不可观测；夹具标注与规则同源，100% 只能当回归锁；
   代码审查发现并修了白名单门控、run 作用域泄漏、可复现 harness 等 6 项，剩余 5 项待办见
   `docs/evaluation/2026-11-13-p5-review.md`
@@ -130,13 +130,13 @@ Supervisor 独占预算（`search_calls` / `sources_discovered`）与事件；pr
 | P4 Claim Synthesis | W3 | 块级 scope·identity 键·按身份合并·支撑性标记 | Rain100H/SIDD 不合并；跨源同值合并；4 SUPPORTED/2 UNSUPPORTED | ✅ DONE |
 | P5 Contradiction | W3 | 四值方向·四类条件与继承·候选配对·级联判定·run 作用域落库 | 26 fixtures 全通过（回归锁，非独立验证）；留出集 1049 候选对 → 30 判定，真矛盾 0（预期） | ✅ DONE |
 | P6 Research Memo | W3 | 结构化 Markdown memo | §18 九段全部存在；主要发现带引用 | ✅ DONE（结构达标；Scope 段文案仍是 Week-1 硬编码，见已知限制 24） |
-| P7 Falsification | W4 | 反证搜索·负消融（证伪导向） | 对重要主张执行 | TO DO |
+| P7 Falsification | W4 | 反证搜索（证伪导向；只出线索，不出判定） | 对重要主张执行 | ✅ DONE（2026-11-17；真实 `run_4b2bd0da29b4`：3 attempts / 18 provider 调用 / 0 leads，memo 走 `report`；HD-023） |
 | P8 Evaluation | W4 | Baseline A/B vs ResearchOS 基准 | 5 项指标+成本 | TO DO |
 
 ## 接口
 
 HTTP：`POST /research` · `GET /research/{run_id}` · `/report` · `/claims` · **`/sources`**
-CLI（主接口）：`research-os run/status/claims/report/inspect-claim` · **`discover/sources`**
+CLI（主接口）：`research-os run/status/claims/report/inspect-claim` · **`discover/sources`** · **`falsify`**
 
 ## 已知限制（P2–S4；数字按 2026-11-16 实测口径，勿引旧快照）
 
@@ -217,7 +217,7 @@ CLI（主接口）：`research-os run/status/claims/report/inspect-claim` · **`
 | 2026-11-16 | **HD-022-A 落地**（下载闸门，`docs/superpowers/plans/2026-11-16-hd021-hd022-read-order-and-download-budget.md` §3）：`fetch.py` 的 `fetch_pdf` 改**流式**（`session.stream` + `iter_bytes` 逐块写 `.part`、边写边算 `sha256`、收尾 `read(4)` 校验 `%PDF` 后 `os.replace`、任何失败在 `finally` 删 `.part`），签名新增 `max_seconds` / `min_rate` / `clock`。**主闸门是速率**：`MIN_RATE_BYTES_PER_S=5_000`、`RATE_WINDOW_SECONDS=20.0`，窗口以**首字节到达**为起点，窗口内速率不足即 `NETWORK_ERROR`（带 `B/s`、窗口时长、已读字节）；`MAX_SECONDS=900.0` 只兜底「永不结束」。**为何不用 120 s**：16 KB/s × 120 s 仅 ~1.88 MiB，会把第 ⑨ 轮唯一读成功的 5.52 MiB（约 353 s）判失败；慢（可用链路）与停滞（趋零）必须分开。**镜像结论**：`export.arxiv.org` 与 `arxiv.org` 同后端（`Server: Google Frontend`），同一 10 MB PDF 各 20 s 实测 **20.0 vs 18.1 KB/s**，官方镜像网络 2024-09-15 已关闭 → **不做默认镜像**（换地址会让 `v1-` 缓存键全 miss），只在连接失败且**零字节**时用 export 重试一次（缓存键仍按规范地址，经镜像读到的文件对主站调用仍是命中）；已收到字节的停滞不重试。用例 12→18 条，变异探针（`if rate < min_rate` / `if elapsed > max_seconds` 改成永不成立 → 两条红；改常量不变红 → 说明测试测的是逻辑，故「停滞」条改为不传 `min_rate` 以覆盖默认常量）。测试 **489→495 passed / 2 skipped / 497 collected**。**真实复测 `run_9ae1b5a26b0e`**（`--max-sources 1`）：54/50/54、`fetched 1 / failed 0`、COMPLETED / exit 0 / **745 s**，读 LeRF 2020（10 069 708 字节，与 `HEAD` 的 Content-Length 一致），闸门未中途掐断（16–20 KB/s 下这篇本就需 500–625 s）；`arxiv.org` 一次成功，域名回退暂无真实触发记录 |
 | 2026-11-16 | P2 收口落地（6 任务，`35a6847`…，`6bcf595`/`c608be4`/`1e7b8c0`）：`sources/fetch.py`（arXiv PDF 定位/下载/校验/缓存 + 三类失败）、`SqlSourceVersionRepository.update`（只写 `local_path`）、`run_deep_read`（复用已发现版本、不建第二个 work、`_synthesize` 从垂直切片逐字抽出、`sources_deep_read` 首个写入点）、`run --live`/`--max-sources`（与 `--source` 互斥、拒绝分支前置到 `init_db()` 之前）、memo Scope/Gaps/Executive 三段据实；测试 450→**475**（收集 452→**477**），既有 `test_vertical_slice.py` 3 条零改动。**实跑 8 轮**（1 成功、4 失败、3 中断，全部记录在评估报告）：① 3/3 读不到且 CLI `KeyError: 'report_path'`；③ `run_e6c4b65ce27d` **fetched 1 / failed 0 / COMPLETED / exit 0**（74 主张 / 425 证据 / 33 verified 中 1 篇读完）；④ 3 篇跑 16 分钟卡住 → 查出缓存键按行导致同篇 30 MB 重复下载；⑥⑦ arXiv 与 Crossref TLS 握手超时 → 36 verified 中 0 个可读，但失败路径正确出 memo + 退出码 1；⑧ 54 候选后下载 20 分钟无进展被停。四处修正：失败分支写 memo 并返回 `report_path`；排序可读性优先且内容键（`_deep_read_order` 抽成纯函数，两条用例锁「同一批候选两次 run 读同一篇」）；缓存文件名改 PDF URL 摘要（真实目录上验证两个不同行 id 零请求命中同一文件）；`pdf_url_for` 认 `10.48550/arxiv.<id>`。新增 ADR-038；已知限制改记 24/25/26/27（可读面 18/33 且机制在 provider 丢 `pdf_url`、`local_path` 相对 CWD、arxiv.org 链路不稳、arXiv 速率条款未遵守） |
 | 2026-11-16 | **HD-022-E 大规模测试收口**（`docs/evaluation/2026-11-16-preview-large-scale.md`、`2026-11-16-preview-mutation.json`）：新增 12 条用例（`test_html_fetch_limits.py` 7 条 + `test_preview_semantics.py` 5 条），测试 502→**514 passed / 2 skipped / 516 collected**。真实抽样 4 篇：2 篇冷启成功合计 1 073 180 B / 30.328 s（`2504.14249` 591 904 B / 21.531 s / 71 769 chars / 1 090 blocks；`2411.07445` 从 `pdf_url` 认 id，481 276 B / 8.797 s / 47 989 chars / 1 010 blocks），热命中 0 请求；失败 `HTTP_404`、`NO_ARXIV_IDENTITY` 各 1。变异探针 10 条 **killed 10 / survived 0**；真库只读复核 528 行 / 1 行 `preview_path` 非空；未发现新实现缺陷。无新依赖，`pyproject.toml` 未改 |
+| 2026-11-17 | **P7 Falsification 落地**（计划 `docs/superpowers/plans/2026-11-17-p7-falsification.md`，审验 `…-review.md` 打回后重写）：① 数据面 `FalsificationVerdict`（`ALL_KNOWN` / `NEW_SOURCES`，**无 `SUSPECT`**）、`EventType.FALSIFICATION_SEARCHED`、`FalsificationAttempt`、`falsification_attempts` 表（新表由 `create_all` 建，未登记 `_ADDED_COLUMNS`）、`SqlFalsificationAttemptRepository`；② `sources/counter_query.py` 按 **7 段身份键**取 `subject` / `dataset`（段 0 不可用时 `"" == "None" == startswith("self@")` 三谓词，回退 `method_profiles.name` → 句内方法名样 token → 论文标题前 5 词）；③ `Supervisor.run_falsification`（后置只读：不改 `run.status`/`current_phase`、不记预算、不改 `Claim.status`；已知源按 `_version_key` 同规则剔除；每 claim 一个提交点）；④ memo `# Falsification`（Uncertainty 之后、Gaps 之前）+ CLI `falsify <run_id> [--max-claims] [--fixture]`。**依据是实测而非估计**：582 条真实标题上 `negative`/`fail to`/`does not`/`worse`/`limitation` 各 **0** 命中、`degrad` 57% 但全是主题词（故删），214 条摘要上 `degradation` 100%、`limitation` 28%（多为 "limitations of existing methods"，故不收）；选样门槛（含 `dB`/`%` 且不含 `Rows =`/行首 `Method`）把验收 run 的 48 条压到 5 条取前 3。测试 518→**531 passed / 2 skipped**（+14 条），三条变异探针（删已知源剔除 / 去 SUPPORTED 过滤 / leads 恒空）在副本上 **3/3 killed** 且各绑唯一用例。真实 `run_4b2bd0da29b4`：claims 3 / attempts 3 / searches **18**（3×2×3 providers，旧稿按单 provider 写成 6）/ leads 0；`report` 渲染出段。**残留**：`self@` 回退只能取句内第一个方法名样 token，`c_82f3037dd0c4` 因此取到 baseline `CBDNet`（记档）。另修正一处**测试污染**：新用例最初未挂 `db` fixture，14 个测试 run/18 attempts 落进真实库，已备份并清理（TEMP 备份 `research_os.db.bak-20261117-p7test`），全部用例补 `db` |
 
-`ADR-031` 只覆盖 §2.5 的 `contradiction judgment` 一项，其余语义判断场景的确定性实现未逐项登记 deviation ADR，单独立项处理。
 
 本批次标注于 2026-11-14 深夜冻结，最终修订与文档同步发生在 2026-11-15 上午；维护记录取提交日，报告/spec 文件名沿用决策日 11-14。

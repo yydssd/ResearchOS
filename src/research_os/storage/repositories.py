@@ -21,6 +21,7 @@ from research_os.domain.enums import (
     EvidenceType,
     EventType,
     FailureType,
+    FalsificationVerdict,
     RunStatus,
     SourceTier,
     SourceType,
@@ -33,6 +34,7 @@ from research_os.domain.models import (
     ContradictionAssessment,
     DocumentChunk,
     Evidence,
+    FalsificationAttempt,
     MethodPoint,
     MethodProfile,
     MethodSetup,
@@ -712,6 +714,50 @@ class SqlContradictionRepository:
         for item in items:
             self.create(item)
         return deleted
+
+
+class SqlFalsificationAttemptRepository:
+    """Counter-search records (P7). Append-only: attempts are evidence of "we tried"."""
+
+    def __init__(self, session: Session) -> None:
+        self._s = session
+
+    def create(self, attempt: FalsificationAttempt) -> FalsificationAttempt:
+        self._s.add(
+            t.FalsificationAttemptRow(
+                id=attempt.id,
+                run_id=attempt.run_id,
+                claim_id=attempt.claim_id,
+                query=attempt.query,
+                verdict=attempt.verdict.value,
+                candidates_seen=attempt.candidates_seen,
+                leads_json=attempt.leads,
+            )
+        )
+        return attempt
+
+    def list_by_run(self, run_id: str) -> list[FalsificationAttempt]:
+        rows = (
+            self._s.execute(
+                select(t.FalsificationAttemptRow)
+                .where(t.FalsificationAttemptRow.run_id == run_id)
+                .order_by(t.FalsificationAttemptRow.id)
+            )
+            .scalars()
+            .all()
+        )
+        return [self._to_domain(row) for row in rows]
+
+    def _to_domain(self, row: t.FalsificationAttemptRow) -> FalsificationAttempt:
+        return FalsificationAttempt(
+            id=row.id,
+            run_id=row.run_id,
+            claim_id=row.claim_id,
+            query=row.query,
+            verdict=FalsificationVerdict(row.verdict),
+            candidates_seen=row.candidates_seen,
+            leads=row.leads_json or [],
+        )
 
 
 class SqlRunRepository:

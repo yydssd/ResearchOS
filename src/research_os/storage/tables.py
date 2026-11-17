@@ -237,6 +237,25 @@ class MethodProfileRow(Base):
     missing_layers_json: Mapped[list] = mapped_column(JSON, default=list)
 
 
+class FalsificationAttemptRow(Base):
+    """One counter-search against one claim (P7).
+
+    A new table, so `create_all` builds it: `_ADDED_COLUMNS` exists only for
+    columns added to tables that already existed (see `database.py`).
+    """
+
+    __tablename__ = "falsification_attempts"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    run_id: Mapped[str] = mapped_column(String(64), ForeignKey("runs.id"), index=True)
+    claim_id: Mapped[str] = mapped_column(String(64), ForeignKey("claims.id"), index=True)
+    query: Mapped[str] = mapped_column(Text)
+    verdict: Mapped[str] = mapped_column(String(32))
+    candidates_seen: Mapped[int] = mapped_column(Integer, default=0)
+    # Kept as JSON on purpose: a lead is a pointer to something a person must
+    # read, not a normalized fact worth querying.
+    leads_json: Mapped[list] = mapped_column(JSON, default=list)
+
+
 class MethodPointRow(Base):
     __tablename__ = "method_points"
     id: Mapped[str] = mapped_column(String(64), primary_key=True)

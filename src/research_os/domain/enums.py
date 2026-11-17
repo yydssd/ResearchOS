@@ -111,6 +111,19 @@ class RunStatus(StrEnum):
     PAUSED = "PAUSED"
 
 
+class FalsificationVerdict(StrEnum):
+    """Two states, not three (P7 review P1-07).
+
+    A title/abstract keyword match is a lead, not a verdict. Calling it
+    `SUSPECT` would read as "this claim is suspect", which the system cannot
+    support: measured on 582 real titles, every negative phrase scored 0, and
+    `degrad` scored 57% by matching the field's own topic words.
+    """
+
+    ALL_KNOWN = "ALL_KNOWN"
+    NEW_SOURCES = "NEW_SOURCES"
+
+
 class EventType(StrEnum):
     RUN_CREATED = "RUN_CREATED"
     RUN_STATE_CHANGED = "RUN_STATE_CHANGED"
@@ -128,6 +141,9 @@ class EventType(StrEnum):
     EVIDENCE_EXTRACTED = "EVIDENCE_EXTRACTED"
     CLAIM_BUILT = "CLAIM_BUILT"
     CONTRADICTION_ASSESSED = "CONTRADICTION_ASSESSED"
+    # P7: a counter-search was attempted; whether anything came of it is in the
+    # payload. Ordinary event — "we searched" is not a thing that broke.
+    FALSIFICATION_SEARCHED = "FALSIFICATION_SEARCHED"
     # Ordinary events, not failures: design §7.5 keeps them out of `FailureType`
     # so the failure count stays a count of things that broke.
     METHOD_NAME_AMBIGUOUS = "METHOD_NAME_AMBIGUOUS"

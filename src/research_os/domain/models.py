@@ -24,6 +24,7 @@ from research_os.domain.enums import (
     EvidenceType,
     EventType,
     FailureType,
+    FalsificationVerdict,
     RunStatus,
     SourceTier,
     SourceType,
@@ -264,6 +265,26 @@ class Claim(BaseModel):
         if not v.strip():
             raise ValueError("claim text must not be blank")
         return v.strip()
+
+
+class FalsificationAttempt(BaseModel):
+    """One counter-search performed against one claim (P7).
+
+    `leads` are keyword matches in a candidate's metadata — never a judgment
+    about the claim. The field exists so a person can read the leads; nothing
+    here may change `Claim.status`, and nothing here becomes Evidence.
+    """
+
+    id: str = Field(default_factory=lambda: new_id("fa"))
+    run_id: str
+    claim_id: str
+    query: str
+    verdict: FalsificationVerdict
+    # New candidates only: identity-deduped and with known sources removed. A
+    # count of raw provider hits would make `ALL_KNOWN` indistinguishable from
+    # "the search returned nothing".
+    candidates_seen: int = 0
+    leads: list[dict] = []
 
 
 class ClaimEvidenceRelation(BaseModel):
