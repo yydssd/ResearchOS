@@ -215,6 +215,7 @@
 - 标注表：`docs/evaluation/report-support-full/p3c/annotation_{pack_clean.json,sheet_clean.csv,sheet_clean.md,review.md}`
 - κ：`docs/evaluation/report-support-full/p3c/annotation_score.{json,md}`
 - 用户真人标签与评分：`docs/evaluation/report-support-full/p3c/labels_user.json`、`p3c/user_score/{annotation_score.json,annotation_score.md,README.md}`
+- Embedding/PCA/cos 探针：`docs/evaluation/report-support-full/p3c/embedding_probe/{README.md,embedding_probe.json,embedding_probe.md,embedding_probe.csv}`；结论 `cos_ex` 的 κ=0.6535 只标 1 条 partial（AUC 0.5303），是 prevalence 假象，不替代 A 的 κ
 - 负例：`docs/evaluation/report-support-full/p3c/hard_negatives.json`、`hard_negative_sample_review.json`
 - 可读性观察：`docs/evaluation/report-support-full/p3c/readability_observation.md`
 - 红态：`docs/evaluation/report-support-full/p3c/red_state.md`
