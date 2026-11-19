@@ -160,12 +160,32 @@ STRICT_A_V2_PROMPT = (
 )
 STRICT_A_V2_HOLDOUT_PROMPT = STRICT_A_V2_BODY + _STRICT_EXAMPLES_HEADER + _STRICT_EX3
 
+_B_FOOTNOTE_AMENDMENT = """## Footnote and correction check (read this before labelling)
+
+After reading the cited sentence, also read the sentences immediately after it inside `source_excerpt`, including any printed footnote, reference note or editorial caveat.
+
+- If that passage says a cited result or score is incorrect, erroneous, retracted, superseded or otherwise invalid (for example a note stating that the numbers reported in a reference are wrong), the quantitative comparison that depends on it does not hold: return `partial`, even when the numbers in the cited sentence match the claim.
+- A note that only explains a definition, a dataset, or a table layout is not a correction; do not change the label for it.
+- If no footnote, correction or caveat follows the cited sentence, label exactly as before.
+
+Only claims whose cited numbers or comparisons are invalidated by such a note are affected; every other labelling behaviour stays unchanged.
+"""
+
+_B_FOOTNOTE_HEAD, _B_FOOTNOTE_TAIL = SYSTEM_PROMPT.split("Return JSON only, with this shape:", 1)
+B_STRICT_FOOTNOTE_PROMPT = (
+    _B_FOOTNOTE_HEAD
+    + _B_FOOTNOTE_AMENDMENT
+    + "Return JSON only, with this shape:"
+    + _B_FOOTNOTE_TAIL
+)
+
 PROMPT_PROFILES = {
     "baseline": SYSTEM_PROMPT,
     "strict-a": STRICT_A_PROMPT,
     "strict-a-holdout": STRICT_A_HOLDOUT_PROMPT,
     "strict-a-v2": STRICT_A_V2_PROMPT,
     "strict-a-v2-holdout": STRICT_A_V2_HOLDOUT_PROMPT,
+    "b-strict-footnote": B_STRICT_FOOTNOTE_PROMPT,
 }
 PROFILE_SUFFIXES = {
     "baseline": "",
@@ -173,6 +193,7 @@ PROFILE_SUFFIXES = {
     "strict-a-holdout": ".strict-holdout",
     "strict-a-v2": ".strict-v2",
     "strict-a-v2-holdout": ".strict-v2-holdout",
+    "b-strict-footnote": ".strict-footnote",
 }
 
 

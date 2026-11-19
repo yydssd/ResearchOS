@@ -556,3 +556,47 @@ $env:PYTHONPATH="D:\ResearchOS\src"
 
 - `docs/evaluation/report-support-full/` 下存在并行线冒烟运行生成的未跟踪产物：`judge_A_labels.strict-v2.json`、`judge_A_strict_v2_raw.jsonl`、`p3c/strict_v2_score/`、`strict_v2_holdout/`、`strict_v2_smoke/`（mtime 20:25:36–20:26:53，早于本轮 pytest 运行）。单元测试 fixture 全部落在 `tmp_path`，未读写这些文件；冻结 JSON/CSV 无修改。
 
+---
+
+## 15. 第七轮补测：`b-strict-footnote` 档位（T7 续）
+
+- 时间戳：2026-11-19T21:30:38+08:00
+- 定向命令：
+
+```powershell
+Set-Location D:\ResearchOS
+$env:PYTHONPATH="D:\ResearchOS\src"
+& "D:\Anaconda\envs\reOS\python.exe" -m pytest tests/unit/test_citation_judge_api_profile.py tests/unit/test_annotator_labels.py --tb=long --disable-warnings --junitxml="$env:TEMP\researchos-junit\target4.xml"
+```
+
+- 文件范围：本轮仅改 `tests/unit/test_citation_judge_api_profile.py`（五档路径/choices 用例扩为六档；新增 baseline 冻结哈希、B footnote 结构组合与长度哈希、B 规则串、B 不克隆 V2、B 保留 lenient 主体、004:03 无泄漏、B 档目录自动创建共 7 条）。`tests/unit/test_annotator_labels.py` 本轮未改。未改 `src/`、`scripts/`、`benchmarks/`、其它 `docs/`、`reports/`；未 `git add` / commit。
+
+### 15.1 源码重算基准（离线导入脚本，未发起网络调用）
+
+| 档位 / 常量 | 长度 | sha256 |
+|---|---:|---|
+| `SYSTEM_PROMPT`（baseline 冻结） | 1,329 | `665d5a9e3823b48f87eaf7f72b16bf972f8ef3bcb42707b0b08f6dac44066047` |
+| `STRICT_A_PROMPT`（冻结） | 5,698 | `ef61880c42ce3a69ea954701bbf8b85ef962aaed934bca65c2d73ee6db2b4dc2` |
+| `B_STRICT_FOOTNOTE_PROMPT` | 2,260 | `afa9e49df01668d2d2f2be8f25b1ca08cad4002a8be98999df27f2e27d474581` |
+
+- `_B_FOOTNOTE_AMENDMENT` 931 字符；`_B_FOOTNOTE_HEAD` 1,091、`_B_FOOTNOTE_TAIL` 204；`B_STRICT_FOOTNOTE_PROMPT.count("Return JSON only, with this shape:") == 1`。
+- 六档 `PROMPT_PROFILES` / `PROFILE_SUFFIXES`：`baseline`→``、`strict-a`→`.strict`、`strict-a-holdout`→`.strict-holdout`、`strict-a-v2`→`.strict-v2`、`strict-a-v2-holdout`→`.strict-v2-holdout`、`b-strict-footnote`→`.strict-footnote`。
+
+### 15.2 首次定向捕获：already green at capture
+
+- 首跑即 **41 passed in 1.67s**（profile 31 用例 + annotator 10 用例，非跳过）；无红态需要修复。junit 计数：tests=41，failures=0，errors=0，skipped=0。
+- 全量 `tests/unit`：**677 passed, 1 warning in 241.49s**；junit 计数：tests=677，failures=0，errors=0，skipped=0。
+
+### 15.3 B footnote 契约核对结果
+
+1. **结构**：`B_STRICT_FOOTNOTE_PROMPT == HEAD + AMENDMENT + "Return JSON only, with this shape:" + TAIL`；`startswith(HEAD)`；长度 2,260；输出块仅 1 处；sha256 与锁定值一致。
+2. **规则串在位**：`footnote`、`incorrect, erroneous, retracted, superseded or otherwise invalid`、``return `partial` ``、`If no footnote, correction or caveat follows the cited sentence, label exactly as before`、`A note that only explains a definition` 均逐串出现。
+3. **004:03 答案无泄漏**：prompt 不含 `MIRNet` / `KinD` / `Kind` / `DeepUPE5` / `3.27` / `0.69` / `Adobe-Fivek` / `LoL` / `[100]` / `[124]`；冻结 `judge_B.json` 中 004:03 的 `claim_text` 与 `evidence_text` 全文均不在 prompt 中。
+4. **未克隆 V2**：不含 `Neighbouring sentences belong to the evidence`、`Background: `、`Load-bearing: `、`Separate background setting from a load-bearing operating point`、`## Four elements to compare`。
+5. **保留 B lenient 主体**：`supported: the evidence directly entails`、`partial:`、`unsupported:`、`unclear:`、`not automatically "supported"` 均在位。
+6. **路径与目录**：judge 侧 `judge_B_labels.strict-footnote.json`、contrast 侧 `contrast_B_labels.strict-footnote.json`；新档 `--labels-out` / `--raw-out` 父目录缺失仍自动创建，raw 记录 `profile == "b-strict-footnote"`，必需键齐全。
+
+### 15.4 工作树观察（非本轮测试产物，未触碰）
+
+- `docs/evaluation/report-support-full/b_strict_footnote_smoke/`（mtime 21:23:22–21:23:35）为并行线真实模型冒烟运行产物；单元测试 fixture 全部落在 `tmp_path`，未读写该目录；冻结 JSON/CSV 无修改。
+

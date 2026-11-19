@@ -1,0 +1,27 @@
+{
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "calls": [
+    {
+      "completion_tokens": 736,
+      "group": 1,
+      "model_returned": "deepseek-flash",
+      "n": 5,
+      "prompt_tokens": 1834
+    }
+  ],
+  "labels": {
+    "report:aioir_002:02": "supported",
+    "report:aioir_002:04": "supported",
+    "report:aioir_004:03": "partial",
+    "report:aioir_004:08": "supported",
+    "report:aioir_005:01": "supported"
+  },
+  "model": "deepseek-flash",
+  "reasons": {
+    "report:aioir_002:02": "Evidence directly reports a 1.13 dB improvement over WeatherDiff on Raindrop-A.",
+    "report:aioir_002:04": "Evidence directly states inference time is for a 256 x 256 image during inference.",
+    "report:aioir_004:03": "Footnote says results in [100] (DeepUPE5) are incorrect, invalidating the 0.69 dB comparison; KinD part stands.",
+    "report:aioir_004:08": "Evidence directly states reduction from 41-42 seconds to 30 seconds and over 25% improvement.",
+    "report:aioir_005:01": "Evidence directly states slightly degraded performance with PSNR dropping to 24.75 dB."
+  }
+}

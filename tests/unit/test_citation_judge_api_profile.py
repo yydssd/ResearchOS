@@ -88,6 +88,61 @@ FULL_PARTIAL_EXAMPLE_TEXTS = (
     "[100] are incorrect",
 )
 
+# Frozen baseline lock: the legacy judge prompt must not drift.
+BASELINE_LEN = 1329
+BASELINE_SHA256 = (
+    "665d5a9e3823b48f87eaf7f72b16bf972f8ef3bcb42707b0b08f6dac44066047"
+)
+
+# B strict-footnote profile: baseline body + footnote amendment before the
+# JSON output block. 2,260 chars; pinned sha256 (verbatim).
+B_FOOTNOTE_LEN = 2260
+B_FOOTNOTE_SHA256 = (
+    "afa9e49df01668d2d2f2be8f25b1ca08cad4002a8be98999df27f2e27d474581"
+)
+B_OUTPUT_MARKER = "Return JSON only, with this shape:"
+
+# Footnote amendment rules that must survive verbatim in the B profile.
+B_RULE_TEXTS = (
+    "footnote",
+    "incorrect, erroneous, retracted, superseded or otherwise invalid",
+    "return `partial`",
+    "If no footnote, correction or caveat follows the cited sentence, label exactly as before",
+    "A note that only explains a definition",
+)
+
+# The 004:03 partial answer must not be pre-loaded into the B prompt.
+B_LEAK_TEXTS = (
+    "MIRNet",
+    "KinD",
+    "Kind",
+    "DeepUPE5",
+    "3.27",
+    "0.69",
+    "Adobe-Fivek",
+    "LoL",
+    "[100]",
+    "[124]",
+)
+
+# V2-specific strings must not be cloned into the B footnote profile.
+B_V2_CLONE_TEXTS = (
+    "Neighbouring sentences belong to the evidence",
+    "Background: ",
+    "Load-bearing: ",
+    "Separate background setting from a load-bearing operating point",
+    "## Four elements to compare",
+)
+
+# Baseline B lenient body that the amendment must preserve.
+B_KEEP_TEXTS = (
+    "supported: the evidence directly entails",
+    "partial:",
+    "unsupported:",
+    "unclear:",
+    'not automatically "supported"',
+)
+
 RAW_REQUIRED_KEYS = {
     "judge",
     "profile",
@@ -308,6 +363,15 @@ def test_strict_a_prompt_is_verbatim_frozen() -> None:
     assert hashlib.sha256(strict.encode("utf-8")).hexdigest() == STRICT_A_SHA256
 
 
+def test_baseline_prompt_is_verbatim_frozen() -> None:
+    """The legacy baseline prompt is byte-locked: length and sha256 must not
+    drift when new profiles are added."""
+    script = _load_script()
+    baseline = script.SYSTEM_PROMPT
+    assert len(baseline) == BASELINE_LEN
+    assert hashlib.sha256(baseline.encode("utf-8")).hexdigest() == BASELINE_SHA256
+
+
 def test_strict_a_holdout_drops_partial_few_shots_keeps_ex3() -> None:
     """Holdout removes Example 1 (24.75 dB / UniUIR) and Example 2 (DeepUPE5
     footnote) few-shots, but keeps Example 3 and every general rule."""
@@ -440,6 +504,72 @@ def test_strict_a_v2_holdout_drops_examples_keeps_amendment() -> None:
 
 
 # --------------------------------------------------------------------------- #
+# 2c. B strict-footnote profile: structure, rules, leak guards, retained body
+# --------------------------------------------------------------------------- #
+
+
+def test_b_strict_footnote_structure_length_and_hash() -> None:
+    """B footnote = baseline head + amendment + JSON output marker + baseline
+    tail; the output block appears exactly once."""
+    script = _load_script()
+    head = script._B_FOOTNOTE_HEAD
+    tail = script._B_FOOTNOTE_TAIL
+    amendment = script._B_FOOTNOTE_AMENDMENT
+    prompt = script.B_STRICT_FOOTNOTE_PROMPT
+
+    assert prompt == head + amendment + B_OUTPUT_MARKER + tail
+    # The baseline prefix (everything before the output block) is preserved.
+    assert prompt.startswith(head)
+    assert len(prompt) == B_FOOTNOTE_LEN
+    assert prompt.count(B_OUTPUT_MARKER) == 1
+    assert hashlib.sha256(prompt.encode("utf-8")).hexdigest() == B_FOOTNOTE_SHA256
+
+
+def test_b_strict_footnote_rule_texts_present() -> None:
+    script = _load_script()
+    prompt = script.B_STRICT_FOOTNOTE_PROMPT
+    for text in B_RULE_TEXTS:
+        assert text in prompt, f"B footnote missing rule text: {text!r}"
+
+
+def test_b_strict_footnote_does_not_clone_v2() -> None:
+    """The B amendment must not pull in V2 qualifier-scope machinery."""
+    script = _load_script()
+    prompt = script.B_STRICT_FOOTNOTE_PROMPT
+    for text in B_V2_CLONE_TEXTS:
+        assert text not in prompt, f"B footnote cloned V2 string: {text!r}"
+
+
+def test_b_strict_footnote_keeps_baseline_lenient_body() -> None:
+    script = _load_script()
+    prompt = script.B_STRICT_FOOTNOTE_PROMPT
+    for text in B_KEEP_TEXTS:
+        assert text in prompt, f"B footnote dropped baseline body: {text!r}"
+
+
+def test_b_strict_footnote_no_004_03_answer_leak() -> None:
+    """The 004:03 partial answer (MIRNet/KinD/DeepUPE5 footnote case) must
+    not be pre-loaded into the B prompt."""
+    script = _load_script()
+    prompt = script.B_STRICT_FOOTNOTE_PROMPT
+
+    for text in B_LEAK_TEXTS:
+        assert text not in prompt, f"B footnote leaked answer token: {text!r}"
+
+    repo = Path(script.__file__).resolve().parents[1]
+    judge_b = json.loads(
+        (repo / "docs" / "evaluation" / "report-support-full" / "judge_B.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    target = [c for c in judge_b["claims"] if c["claim_id"].endswith("004:03")]
+    assert target, "frozen judge_B.json must carry the 004:03 claim"
+    claim = target[0]
+    assert claim["claim_text"] not in prompt
+    assert claim["evidence_text"] not in prompt
+
+
+# --------------------------------------------------------------------------- #
 # 3. default output paths
 # --------------------------------------------------------------------------- #
 
@@ -482,36 +612,45 @@ def test_default_output_path_baseline_and_strict_a(tmp_path: Path, monkeypatch: 
     assert not (dir_s / "judge_A_labels.json").exists()
 
 
-FIVE_PROFILE_SUFFIXES = {
+ALL_PROFILE_SUFFIXES = {
     "baseline": "",
     "strict-a": ".strict",
     "strict-a-holdout": ".strict-holdout",
     "strict-a-v2": ".strict-v2",
     "strict-a-v2-holdout": ".strict-v2-holdout",
+    "b-strict-footnote": ".strict-footnote",
 }
 
 
-def test_five_profile_default_output_paths(tmp_path: Path) -> None:
-    """Resolver maps each of the five profiles to its default label filename,
+def test_six_profile_default_output_paths(tmp_path: Path) -> None:
+    """Resolver maps each of the six profiles to its default label filename,
     identically for the judge and contrast modes."""
     script = _load_script()
     packet_dir = _write_packet_dir(tmp_path, IDS)
-    assert set(script.PROFILE_SUFFIXES) == set(FIVE_PROFILE_SUFFIXES)
+    assert set(script.PROFILE_SUFFIXES) == set(ALL_PROFILE_SUFFIXES)
 
     for mode in ("judge", "contrast"):
-        for profile, suffix in FIVE_PROFILE_SUFFIXES.items():
+        for profile, suffix in ALL_PROFILE_SUFFIXES.items():
             resolved = script._resolve_labels_path(
                 mode=mode, judge="A", packet_dir=packet_dir, profile=profile, labels_out=None
             )
             expected = packet_dir / f"{mode}_A_labels{suffix}.json"
             assert resolved == expected, (mode, profile)
 
+    # The B footnote profile routes to the B label files in both modes.
+    for mode in ("judge", "contrast"):
+        resolved = script._resolve_labels_path(
+            mode=mode, judge="B", packet_dir=packet_dir,
+            profile="b-strict-footnote", labels_out=None,
+        )
+        assert resolved == packet_dir / f"{mode}_B_labels.strict-footnote.json", mode
 
-def test_profile_choices_include_five_and_default_is_baseline(
+
+def test_profile_choices_include_six_and_default_is_baseline(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     script = _load_script()
-    assert set(script.PROMPT_PROFILES) == set(FIVE_PROFILE_SUFFIXES)
+    assert set(script.PROMPT_PROFILES) == set(ALL_PROFILE_SUFFIXES)
 
     packet_dir = _write_packet_dir(tmp_path, IDS)
     claims = json.loads((packet_dir / "judge_A.json").read_text(encoding="utf-8"))["claims"]
@@ -833,6 +972,47 @@ def test_v2_profile_directory_creation_labels_and_raw(
     assert lines
     record = json.loads(lines[0])
     assert record["profile"] == "strict-a-v2"
+    assert RAW_REQUIRED_KEYS <= set(record.keys())
+
+
+def test_b_strict_footnote_directory_creation_labels_and_raw(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Directory auto-creation holds under the B footnote profile: both
+    --labels-out and --raw-out create their missing parent trees, and the raw
+    record tags the b-strict-footnote profile."""
+    script = _load_script()
+    monkeypatch.setenv("RESEARCHOS_LLM_API_KEY", STUB_KEY)
+
+    packet_dir = _write_packet_dir(tmp_path / "p", IDS)
+    labels_path = tmp_path / "nested" / "deep" / "b_labels.json"
+    raw_path = tmp_path / "deep" / "nested" / "b.raw.jsonl"
+    assert not labels_path.parent.exists()
+    assert not raw_path.parent.exists()
+
+    captured: list[dict[str, Any]] = []
+    _install_stub_client(monkeypatch, script, captured, _FakeResponse(_valid_content(IDS)))
+
+    code = script.main(
+        [
+            "--judge", "A",
+            "--packet-dir", str(packet_dir),
+            "--prompt-profile", "b-strict-footnote",
+            "--labels-out", str(labels_path),
+            "--raw-out", str(raw_path),
+            "--model", "deepseek-flash",
+        ]
+    )
+    assert code == 0
+    assert labels_path.parent.exists(), "b-footnote labels-out parent tree must be created"
+    assert labels_path.exists()
+    assert raw_path.parent.exists(), "b-footnote raw-out parent tree must be created"
+    assert raw_path.exists()
+
+    lines = [ln for ln in raw_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    assert lines
+    record = json.loads(lines[0])
+    assert record["profile"] == "b-strict-footnote"
     assert RAW_REQUIRED_KEYS <= set(record.keys())
 
 
