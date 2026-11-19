@@ -7,7 +7,10 @@ provenance chain.
 
 from __future__ import annotations
 
+import hashlib
+import re
 from dataclasses import dataclass, field
+from typing import Any
 
 from sqlalchemy.orm import Session
 
@@ -19,6 +22,7 @@ from research_os.domain.models import (
     FalsificationAttempt,
     MethodProfile,
     QuantitativeEvidence,
+    ResearchEvent,
     SourceVersion,
 )
 from research_os.research.methods import Attribution, attribute_claims
@@ -269,7 +273,19 @@ def _render_methods_section(graph: RunGraph) -> list[str]:
     """
     lines = ["# Methods", ""]
     titles = {source.id: source.title for source in graph.sources}
-    for profile in graph.methods:
+    # Order profiles by source title, method name and stable source identity.
+    # Storage order follows per-run source uuids, which would permute the
+    # section between runs; sorting by content leaves the wording untouched and
+    # only fixes the order the profiles appear in.
+    ordered_methods = sorted(
+        graph.methods,
+        key=lambda p: (
+            titles.get(p.source_version_id, ""),
+            p.name or "",
+            _stable_source_key(graph, p.source_version_id),
+        ),
+    )
+    for profile in ordered_methods:
         lines.append(f"## {titles.get(profile.source_version_id, profile.source_version_id)}")
         lines.append("")
         if profile.name:
@@ -401,6 +417,169 @@ _HEADINGS = {
 }
 
 
+# Matches a per-run source version id (`sv_<uuid4 hex[:12]>`) wherever it leaks
+# into an identity string.
+_SOURCE_ID_RE = re.compile(r"sv_[0-9a-f]{12}")
+# Fixed equal-width stand-in for a source whose identity cannot be resolved;
+# same shape as `sv_<hex12>` so string length does not change under normalization.
+_SOURCE_UNKNOWN = "sv_unknown00000"
+
+
+def _stable_source_key(graph: RunGraph, sv_id: str | None) -> tuple[str, ...]:
+    """Content identity of a source version, independent of its per-run uuid.
+
+    The source_version_id is minted fresh every run, so it cannot sit in a sort
+    position. Look the source up in the persisted graph and rank by its
+    bibliographic/content fields; an unknown or missing id falls back to a
+    stable empty tuple rather than leaking the raw uuid.
+    """
+    if not sv_id:
+        return ("", "", "", "", "", "")
+    source = next((s for s in graph.sources if s.id == sv_id), None)
+    if source is None:
+        return ("", "", "", "", "", "")
+    return (
+        source.title or "",
+        source.doi or "",
+        source.arxiv_id or "",
+        source.url or "",
+        source.local_path or "",
+        source.version or "",
+    )
+
+
+def _stable_source_string(graph: RunGraph, sv_id: str | None) -> str:
+    """Equal-width stable stand-in for a source version id in a sort key.
+
+    Hashes the content identity to the same 12-hex width as the original
+    `sv_<hex12>`; an unresolved source collapses to the fixed placeholder
+    instead of keeping the per-run hex.
+    """
+    key = _stable_source_key(graph, sv_id)
+    if not any(key):
+        return _SOURCE_UNKNOWN
+    digest = hashlib.sha1("|".join(key).encode("utf-8")).hexdigest()
+    return f"sv_{digest[:12]}"
+
+
+def _normalize_identity_key(graph: RunGraph, key: str | None) -> str:
+    """Replace per-run `sv_<hex>` tokens in an identity key with stable hashes.
+
+    The subject of a per-document claim is `self@sv_<uuid4 hex[:12]>`; that hex
+    is minted again every run and would otherwise lead the sort and flip the
+    source cluster order across runs. The replacement is derived from the
+    source's content identity and keeps the original 12-char width. The stored
+    identity_key string itself is never rewritten for display: the memo does
+    not render identity_key, this normalized form is sorting-only.
+    """
+    if not key:
+        return ""
+    return _SOURCE_ID_RE.sub(lambda m: _stable_source_string(graph, m.group(0)), key)
+
+
+def _claim_content_key(graph: RunGraph, claim_id: str) -> tuple[str, str]:
+    """Content-only identity for a claim, safe to use as a sort key.
+
+    The per-round claim id is a fresh uuid each run and must not sit in a
+    primary sort position: ordering keyed on it would drift between runs even
+    when the underlying text is identical. The identity_key's embedded source
+    hex is normalized to a stable source hash first. Missing claims fall back
+    to an empty pair rather than crashing the render.
+    """
+    claim = next((c for c in graph.claims if c.id == claim_id), None)
+    if claim is None:
+        return ("", "")
+    return (_normalize_identity_key(graph, claim.identity_key), claim.text)
+
+
+def _support_location_key(graph: RunGraph, ev: Evidence) -> tuple:
+    """Content tuple that ranks one evidence chunk.
+
+    Shared by the location picker and the assessment tiebreak so both agree on
+    which evidence is meant. Storage order of supports carries no semantics:
+    the chunk is chosen from its own content, not its list position. The source
+    endpoint is ranked by its stable content identity, not the per-run uuid.
+    """
+    return (
+        0,
+        ev.section or "",
+        ev.char_start if ev.char_start is not None else -1,
+        ev.char_end if ev.char_end is not None else -1,
+        ev.text,
+        _stable_source_string(graph, ev.source_version_id),
+    )
+
+
+def _claim_location_key(graph: RunGraph, claim_id: str) -> tuple:
+    """Content-only location key for one claim's selected evidence chunk.
+
+    Same ordering tuple `_claim_location` uses to pick the chunk, so the
+    assessment tiebreak and the rendered location agree on which evidence is
+    meant. The leading rank (0 located, 1 missing) puts a claim with no
+    evidence after every located one, so the located endpoint keeps the
+    canonical A slot; missing claims and claims with no supports both fall
+    back to a stable tuple rather than crashing.
+    """
+    supports = graph.supports.get(claim_id, [])
+    if not supports:
+        return (1, "", -1, -1, "", "")
+    return _support_location_key(graph, min(supports, key=lambda e: _support_location_key(graph, e)))
+
+
+def _ordered_endpoint_ids(graph: RunGraph, item: ContradictionAssessment) -> tuple[str, str]:
+    """Canonical endpoint order for the displayed A/B lines.
+
+    Persisted rows can still carry a mirrored orientation (legacy storage, or a
+    pair rebuilt the other way around); the memo prints the content-canonical
+    endpoint as A so two runs over the same claims produce the same A/B rows.
+    The stored assessment is not rewritten here, and the explanation line keeps
+    its stored wording. Ordering follows the same content-then-location ladder
+    as `_assessment_content_key`; the claim id is never used to pick a side.
+    """
+    a_key = (
+        _claim_content_key(graph, item.claim_a_id),
+        _claim_location_key(graph, item.claim_a_id),
+    )
+    b_key = (
+        _claim_content_key(graph, item.claim_b_id),
+        _claim_location_key(graph, item.claim_b_id),
+    )
+    if a_key <= b_key:
+        return item.claim_a_id, item.claim_b_id
+    return item.claim_b_id, item.claim_a_id
+
+
+def _assessment_content_key(graph: RunGraph, item: ContradictionAssessment) -> tuple:
+    """Ordering key for an assessment, content first, ids last as a tiebreak.
+
+    The A/B endpoints are normalized with min/max so the same pair stored in
+    either direction lands at the same position. The explanation line keeps
+    its stored wording; the displayed A/B rows follow the same canonical
+    endpoint order via `_ordered_endpoint_ids`.
+
+    When the pair content, explanation and confidence all tie, the next level
+    breaks the tie on the endpoints' evidence locations (content), not on the
+    per-round claim id: ids are fresh uuids each run and must only survive as
+    the final last-resort tiebreak for two genuinely identical rows.
+    """
+    a_key = _claim_content_key(graph, item.claim_a_id)
+    b_key = _claim_content_key(graph, item.claim_b_id)
+    left, right = (a_key, b_key) if a_key <= b_key else (b_key, a_key)
+    loc_a = _claim_location_key(graph, item.claim_a_id)
+    loc_b = _claim_location_key(graph, item.claim_b_id)
+    loc_left, loc_right = (loc_a, loc_b) if loc_a <= loc_b else (loc_b, loc_a)
+    return (
+        left,
+        right,
+        item.explanation,
+        item.confidence_label.value,
+        loc_left,
+        loc_right,
+        item.claim_a_id,
+        item.claim_b_id,
+    )
+
+
 def _claim_location(graph: RunGraph, claim_id: str) -> str:
     """claim -> relation -> evidence -> chunk location. Missing is a defect."""
     claim = next((c for c in graph.claims if c.id == claim_id), None)
@@ -409,7 +588,10 @@ def _claim_location(graph: RunGraph, claim_id: str) -> str:
         return "unknown claim"
     if not supports:
         return "no locatable evidence"
-    ev = supports[0]
+    # Storage order of supports carries no semantics: the reported location
+    # must be chosen from the evidence content itself, so reordering the stored
+    # list does not move the selected chunk.
+    ev = min(supports, key=lambda e: _support_location_key(graph, e))
     section = ev.section or "no section"
     location = f"{ev.source_version_id} · {section}"
     if ev.char_start is not None and ev.char_end is not None:
@@ -494,6 +676,11 @@ def _render_contradictions(graph: RunGraph) -> list[str]:
         lines.append("")
         if not items:
             continue
+        # Order by content before the display cap: otherwise the first-20
+        # slice picks a different subset depending on insertion order, and the
+        # rendered memo (and its char count) is not reproducible across runs.
+        # The cap itself stays in place below; determinism is not "drop the cap".
+        items.sort(key=lambda it: _assessment_content_key(graph, it))
         if relation is ContradictionType.COMPLEMENTARY:
             # Folding these into a count used to drop both claim ids and their
             # evidence locations. A complementary verdict is still a relation
@@ -504,8 +691,9 @@ def _render_contradictions(graph: RunGraph) -> list[str]:
                 lines.append(f"- {item.explanation}")
             else:
                 lines.append(f"  - {item.explanation}")
-            lines.append(f"  - A: `{item.claim_a_id}` — {_claim_location(graph, item.claim_a_id)}")
-            lines.append(f"  - B: `{item.claim_b_id}` — {_claim_location(graph, item.claim_b_id)}")
+            disp_a, disp_b = _ordered_endpoint_ids(graph, item)
+            lines.append(f"  - A: `{disp_a}` — {_claim_location(graph, disp_a)}")
+            lines.append(f"  - B: `{disp_b}` — {_claim_location(graph, disp_b)}")
         if len(items) > 20:
             lines.append(f"- … {len(items) - 20} more (locations omitted above the display cap)")
         lines.append("")
@@ -708,6 +896,77 @@ def build_memo_from_run(session: Session, run_id: str) -> str | None:
     if graph is None:
         return None
     return render_memo(graph)
+
+
+def _conclusion_prose(graph: RunGraph) -> str:
+    """Body between ``# Executive Conclusion`` and the next heading.
+
+    Read straight off ``render_memo`` so the sidecar cannot drift from the prose
+    the memo actually prints; ``render_memo`` itself is left byte-identical.
+    """
+    memo = render_memo(graph)
+    lines = memo.splitlines()
+    start = next(i for i, line in enumerate(lines) if line.strip() == "# Executive Conclusion")
+    end = next(
+        (i for i in range(start + 1, len(lines)) if lines[i].startswith("# ")),
+        len(lines),
+    )
+    return " ".join(" ".join(lines[start + 1 : end]).split())
+
+
+def collect_conclusion_basis(graph: RunGraph) -> dict:
+    """Conclusion prose -> SUPPORTED claim sidecar, independent of memo bytes.
+
+    The conclusion is aggregated count prose (two sentences in both branches),
+    so there is no per-sentence claim mapping to recover; each sentence carries
+    the run's SUPPORTED claim ids, ordered by the stable content key.
+    """
+    prose = _conclusion_prose(graph)
+    supported = [c for c in graph.claims if c.status == ClaimStatus.SUPPORTED]
+    supported_ids = sorted(
+        (c.id for c in supported),
+        key=lambda cid: _claim_content_key(graph, cid),
+    )
+    sentences: list[dict[str, Any]] = []
+    for raw in prose.split(". "):
+        text = raw.strip()
+        if not text:
+            continue
+        if text.endswith("."):
+            text = text[:-1]
+        text = " ".join(text.split())
+        sentences.append({"text": text, "claim_ids": list(supported_ids)})
+    return {
+        "sentences": sentences,
+        "claim_count": len(graph.claims),
+        "supported_count": len(supported),
+    }
+
+
+def record_conclusion_basis(session: Session, run_id: str, graph: RunGraph) -> dict:
+    """Persist one idempotent ``CONCLUSION_BASIS`` event for the run.
+
+    The sidecar event lives in the event log, never in the memo text; a second
+    call for the same run returns the stored payload instead of writing again.
+    """
+    repo = SqlEventRepository(session)
+    existing = [
+        event
+        for event in repo.list_by_run(run_id)
+        if event.event_type == EventType.CONCLUSION_BASIS
+    ]
+    if existing:
+        return dict(existing[-1].payload)
+    basis = collect_conclusion_basis(graph)
+    repo.create(
+        ResearchEvent(
+            run_id=run_id,
+            event_type=EventType.CONCLUSION_BASIS,
+            message="conclusion -> claim basis sidecar",
+            payload=basis,
+        )
+    )
+    return basis
 
 
 def inspect_claim(session: Session, run_id: str, claim_id: str) -> dict | None:

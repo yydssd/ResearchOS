@@ -1,0 +1,573 @@
+{
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "claims": [
+    {
+      "all_evidence": [
+        {
+          "char_end": 564,
+          "char_start": 485,
+          "evidence_id": "e_1d61dfc67d8b",
+          "evidence_text": "Quantitative Comparison on the Test1 (rain+fog) dataset based on PSNR and SSIM.",
+          "section": "",
+          "source_excerpt": "Type Method Venue PSNR (↑) SSIM (↑) Task Speciﬁc DetailsNet + Dehaze (DHF) [11] CVPR 2017 13.36 0.5830 DetailsNet + Dehaze (DRF) [11] CVPR 2017 15.68 0.6400 RESCAN + Dehaze (DHF) [25] ECCV 2018 14.72 0.5870 RESCAN + Dehaze (DHF) [25] ECCV 2018 15.91 0.6150 pix2pix [15] CVPR 2017 19.09 0.7100 HRGAN [21] CVPR 2019 21.56 0.8550 Swin-IR [27] CVPR 2021 23.23 0.8685 MPRNet [67] CVPR 2021 21.90 0.8456 Multi Task All-in-One [23] CVPR 2020 24.71 0.8980 TransWeather - 27.96 0.9509 Table 1. Quantitative Comparison on the Test1 (rain+fog) dataset based on PSNR and SSIM. DHF represents De-Hazing First and DRF represents De-Raining First. ↑means higher the better. Type Method Venue PSNR (↑) SSIM (↑) Task Speciﬁc DetailsNet [11] CVPR 2017 19.18 0.7495 DesnowNet [29] TIP 2018 27.17 0.8983 JSTASR [6] ECCV 2020 25.32 0.8076 Swin-IR [27] CVPR 2021 28.18 0.8800 DDMSNET [73] TIP 2021 28.85 0.8772 Multi Task All-in-One [23] CVPR 2020 28.33 0.8820 TransWeather - 28.48 0.9308 Table 2. Quantitative Comparison on the SnowTest100k-L test dataset based on PSNR and SSIM. . ↑means higher the better. Type Method Venue PSNR (↑) SSIM (↑) Task Speciﬁc Pix2pix [15] CVPR 2017 28.02 0.8547 Attn.",
+          "source_local_path": "D:\\ResearchOS\\data\\pdfs\\v1-090e76182503c55a.pdf",
+          "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+        }
+      ],
+      "char_end": 564,
+      "char_start": 485,
+      "claim_id": "c_e6c9b963c9b2",
+      "claim_text": "Quantitative Comparison on the Test1 (rain+fog) dataset based on PSNR and SSIM.",
+      "evidence_id": "e_1d61dfc67d8b",
+      "evidence_text": "Quantitative Comparison on the Test1 (rain+fog) dataset based on PSNR and SSIM.",
+      "run_id": "run_e41db3561b85",
+      "section": "",
+      "source_excerpt": "Type Method Venue PSNR (↑) SSIM (↑) Task Speciﬁc DetailsNet + Dehaze (DHF) [11] CVPR 2017 13.36 0.5830 DetailsNet + Dehaze (DRF) [11] CVPR 2017 15.68 0.6400 RESCAN + Dehaze (DHF) [25] ECCV 2018 14.72 0.5870 RESCAN + Dehaze (DHF) [25] ECCV 2018 15.91 0.6150 pix2pix [15] CVPR 2017 19.09 0.7100 HRGAN [21] CVPR 2019 21.56 0.8550 Swin-IR [27] CVPR 2021 23.23 0.8685 MPRNet [67] CVPR 2021 21.90 0.8456 Multi Task All-in-One [23] CVPR 2020 24.71 0.8980 TransWeather - 27.96 0.9509 Table 1. Quantitative Comparison on the Test1 (rain+fog) dataset based on PSNR and SSIM. DHF represents De-Hazing First and DRF represents De-Raining First. ↑means higher the better. Type Method Venue PSNR (↑) SSIM (↑) Task Speciﬁc DetailsNet [11] CVPR 2017 19.18 0.7495 DesnowNet [29] TIP 2018 27.17 0.8983 JSTASR [6] ECCV 2020 25.32 0.8076 Swin-IR [27] CVPR 2021 28.18 0.8800 DDMSNET [73] TIP 2021 28.85 0.8772 Multi Task All-in-One [23] CVPR 2020 28.33 0.8820 TransWeather - 28.48 0.9308 Table 2. Quantitative Comparison on the SnowTest100k-L test dataset based on PSNR and SSIM. . ↑means higher the better. Type Method Venue PSNR (↑) SSIM (↑) Task Speciﬁc Pix2pix [15] CVPR 2017 28.02 0.8547 Attn.",
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\v1-090e76182503c55a.pdf",
+      "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 613,
+          "char_start": 519,
+          "evidence_id": "e_206fd6d9a80e",
+          "evidence_text": "Furthermore, UniUIR demonstrates strong generalization capabilities across other visual tasks.",
+          "section": "",
+          "source_excerpt": "❑We leverage the large-scale pre-trained depth prediction model to incorporate scene depth information, enabling the identification of distortion inconsistencies across different im- age regions. Additionally, we introduce the spatial-frequency prior generator, which adaptively selects the most appropriate task-specific prompts to extract degradation priors. ❑Compared to state-of-the-art underwater image restora- tion methods, UniUIR achieves superior results in extensive qualitative and quantitative evaluations. Furthermore, UniUIR demonstrates strong generalization capabilities across other visual tasks. II. RELATED WORK A. Underwater Image Restoration Existing underwater image restoration (UIR) methods can be broadly divided into traditional and deep learning-based ap-.",
+          "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+          "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+        }
+      ],
+      "char_end": 613,
+      "char_start": 519,
+      "claim_id": "c_e752daf96023",
+      "claim_text": "Furthermore, UniUIR demonstrates strong generalization capabilities across other visual tasks.",
+      "evidence_id": "e_206fd6d9a80e",
+      "evidence_text": "Furthermore, UniUIR demonstrates strong generalization capabilities across other visual tasks.",
+      "run_id": "run_e41db3561b85",
+      "section": "",
+      "source_excerpt": "❑We leverage the large-scale pre-trained depth prediction model to incorporate scene depth information, enabling the identification of distortion inconsistencies across different im- age regions. Additionally, we introduce the spatial-frequency prior generator, which adaptively selects the most appropriate task-specific prompts to extract degradation priors. ❑Compared to state-of-the-art underwater image restora- tion methods, UniUIR achieves superior results in extensive qualitative and quantitative evaluations. Furthermore, UniUIR demonstrates strong generalization capabilities across other visual tasks. II. RELATED WORK A. Underwater Image Restoration Existing underwater image restoration (UIR) methods can be broadly divided into traditional and deep learning-based ap-.",
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 862,
+          "char_start": 628,
+          "evidence_id": "e_f78f750db167",
+          "evidence_text": "Diffusion Models for Image Restoration Diffusion models (DMs) [16], [17], originally developed for generative tasks, have demonstrated strong potential in image restoration by addressing inverse problems through progressive denoising.",
+          "section": "",
+          "source_excerpt": "By introducing a mixture-of- experts mechanism, our method adopts a “divide-and-conquer” strategy, dynamically allocating expert submodules to handle specific types of distortions, thereby improving restoration precision and adaptability. Additionally, our method integrates physical depth information and emphasizes spatial and fre- quency domain prior representations, enabling it to better cap- ture the unique characteristics of underwater imagery. These innovations allow our approach to achieve superior restoration results, particularly in challenging underwater environments with complex and overlapping distortions. C. Diffusion Models for Image Restoration Diffusion models (DMs) [16], [17], originally developed for generative tasks, have demonstrated strong potential in image restoration by addressing inverse problems through progressive denoising. Their capability to model complex data distributions has led to state-of-the-art results in low-level vision tasks such as super-resolution [43], [44]. Recently, the generative power of DM has attracted attention in underwater image restoration (UIR) [45], [46]. For example, Tang et al.",
+          "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+          "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+        }
+      ],
+      "char_end": 862,
+      "char_start": 628,
+      "claim_id": "c_e901d079ac98",
+      "claim_text": "Diffusion Models for Image Restoration Diffusion models (DMs) [16], [17], originally developed for generative tasks, have demonstrated strong potential in image restoration by addressing inverse problems through progressive denoising.",
+      "evidence_id": "e_f78f750db167",
+      "evidence_text": "Diffusion Models for Image Restoration Diffusion models (DMs) [16], [17], originally developed for generative tasks, have demonstrated strong potential in image restoration by addressing inverse problems through progressive denoising.",
+      "run_id": "run_e41db3561b85",
+      "section": "",
+      "source_excerpt": "By introducing a mixture-of- experts mechanism, our method adopts a “divide-and-conquer” strategy, dynamically allocating expert submodules to handle specific types of distortions, thereby improving restoration precision and adaptability. Additionally, our method integrates physical depth information and emphasizes spatial and fre- quency domain prior representations, enabling it to better cap- ture the unique characteristics of underwater imagery. These innovations allow our approach to achieve superior restoration results, particularly in challenging underwater environments with complex and overlapping distortions. C. Diffusion Models for Image Restoration Diffusion models (DMs) [16], [17], originally developed for generative tasks, have demonstrated strong potential in image restoration by addressing inverse problems through progressive denoising. Their capability to model complex data distributions has led to state-of-the-art results in low-level vision tasks such as super-resolution [43], [44]. Recently, the generative power of DM has attracted attention in underwater image restoration (UIR) [45], [46]. For example, Tang et al.",
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 292,
+          "char_start": 156,
+          "evidence_id": "e_5ba6baeed372",
+          "evidence_text": "We include the quantitative comparisons in Table III(d), where our model achieves the best performance in both PSNR and SSIM indicators.",
+          "section": "IV-D Comparisons with All-in-one Setting",
+          "source_excerpt": "Image Desnowing To evaluate the desnowing performance of our proposed ADSM, we conduct the validations of the evaluated methods on Snow100K-L dataset [45]. We include the quantitative comparisons in Table III(d), where our model achieves the best performance in both PSNR and SSIM indicators. Meanwhile, we present the visual comparisons of different methods in Figure 10. As depicted, AIRFormer [35] and WeatherDiff [34] fail to eliminate the snow particles, while PromptIR [82] removes most of the snow particles, but there are degradation residues in the generated images. In contrast, our model achieves the best performance in eliminating the snow degradation.",
+          "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+          "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+        }
+      ],
+      "char_end": 292,
+      "char_start": 156,
+      "claim_id": "c_e9c8d43bf618",
+      "claim_text": "We include the quantitative comparisons in Table III(d), where our model achieves the best performance in both PSNR and SSIM indicators.",
+      "evidence_id": "e_5ba6baeed372",
+      "evidence_text": "We include the quantitative comparisons in Table III(d), where our model achieves the best performance in both PSNR and SSIM indicators.",
+      "run_id": "run_e41db3561b85",
+      "section": "IV-D Comparisons with All-in-one Setting",
+      "source_excerpt": "Image Desnowing To evaluate the desnowing performance of our proposed ADSM, we conduct the validations of the evaluated methods on Snow100K-L dataset [45]. We include the quantitative comparisons in Table III(d), where our model achieves the best performance in both PSNR and SSIM indicators. Meanwhile, we present the visual comparisons of different methods in Figure 10. As depicted, AIRFormer [35] and WeatherDiff [34] fail to eliminate the snow particles, while PromptIR [82] removes most of the snow particles, but there are degradation residues in the generated images. In contrast, our model achieves the best performance in eliminating the snow degradation.",
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 262,
+          "char_start": 188,
+          "evidence_id": "e_1d9cdd4eb2de",
+          "evidence_text": "Meanwhile, our model also achieves the best performance in SSIM indicator.",
+          "section": "IV-D Comparisons with All-in-one Setting",
+          "source_excerpt": "Image Deraining We report the quantitative deraining performance of our proposed ADSM in Table III(a). As illustrated, our model advances the second-best PromptIR [82] by 0.45 dB in PSNR. Meanwhile, our model also achieves the best performance in SSIM indicator. For better comparisons, we include the visual comparisons of the evaluated methods in Figure 10. As depicted, the reconstructed images obtained by our approach show better textural details.",
+          "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+          "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+        }
+      ],
+      "char_end": 262,
+      "char_start": 188,
+      "claim_id": "c_eb93242f36cd",
+      "claim_text": "Meanwhile, our model also achieves the best performance in SSIM indicator.",
+      "evidence_id": "e_1d9cdd4eb2de",
+      "evidence_text": "Meanwhile, our model also achieves the best performance in SSIM indicator.",
+      "run_id": "run_e41db3561b85",
+      "section": "IV-D Comparisons with All-in-one Setting",
+      "source_excerpt": "Image Deraining We report the quantitative deraining performance of our proposed ADSM in Table III(a). As illustrated, our model advances the second-best PromptIR [82] by 0.45 dB in PSNR. Meanwhile, our model also achieves the best performance in SSIM indicator. For better comparisons, we include the visual comparisons of the evaluated methods in Figure 10. As depicted, the reconstructed images obtained by our approach show better textural details.",
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 273,
+          "char_start": 164,
+          "evidence_id": "e_904ee17e346a",
+          "evidence_text": "Our proposed approach achieves the more visual pleasing enhancement results over the other evaluated methods.",
+          "section": "IV-C Comparisons with Task-specific Setting",
+          "source_excerpt": "Fig. 10: Visual comparisons of the evaluated methods on all-in-one image enhancement, where colored boxes correspond to the zoomed-in patch for better comparisons. Our proposed approach achieves the more visual pleasing enhancement results over the other evaluated methods.",
+          "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+          "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+        }
+      ],
+      "char_end": 273,
+      "char_start": 164,
+      "claim_id": "c_ed3d6faf4ba8",
+      "claim_text": "Our proposed approach achieves the more visual pleasing enhancement results over the other evaluated methods.",
+      "evidence_id": "e_904ee17e346a",
+      "evidence_text": "Our proposed approach achieves the more visual pleasing enhancement results over the other evaluated methods.",
+      "run_id": "run_e41db3561b85",
+      "section": "IV-C Comparisons with Task-specific Setting",
+      "source_excerpt": "Fig. 10: Visual comparisons of the evaluated methods on all-in-one image enhancement, where colored boxes correspond to the zoomed-in patch for better comparisons. Our proposed approach achieves the more visual pleasing enhancement results over the other evaluated methods.",
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 205,
+          "char_start": 0,
+          "evidence_id": "e_6cbfc070b9b9",
+          "evidence_text": "Recently, there has been a growing interest in integrating the prompt learning methodologies to improve the perceptual capabilities of image restoration models for addressing specific weather degradations.",
+          "section": "I Introduction",
+          "source_excerpt": "Recently, there has been a growing interest in integrating the prompt learning methodologies to improve the perceptual capabilities of image restoration models for addressing specific weather degradations. For instance, MAE-VQGAN [15] strategically utilizes the grid-like configurations during the inference phase to perform effective inpainting within regions lacking visual content. Similarly, Painter [16] generates desired images based on specified paired instance images. Given the nature of conditional generation, solutions that rely on discrete prompt engineering [17, 18, 19] are sensitive to the quality of given fixed prompts. To address this limitation, ProRes [20] introduces the trainable degradation-aware visual prompts designed to model specific types of weather degradations. However, it also relies heavily on the high-quality learnable visual prompts and lacks the information related to specific degradation and image content, resulting in limited effectiveness for processing complex weather-degraded images. Therefore, there is a need for prompt learning approachees that integrates additional prompts to characterize both the degradation specifics and contextual details.",
+          "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+          "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+        }
+      ],
+      "char_end": 205,
+      "char_start": 0,
+      "claim_id": "c_f06f00e1b70d",
+      "claim_text": "Recently, there has been a growing interest in integrating the prompt learning methodologies to improve the perceptual capabilities of image restoration models for addressing specific weather degradations.",
+      "evidence_id": "e_6cbfc070b9b9",
+      "evidence_text": "Recently, there has been a growing interest in integrating the prompt learning methodologies to improve the perceptual capabilities of image restoration models for addressing specific weather degradations.",
+      "run_id": "run_e41db3561b85",
+      "section": "I Introduction",
+      "source_excerpt": "Recently, there has been a growing interest in integrating the prompt learning methodologies to improve the perceptual capabilities of image restoration models for addressing specific weather degradations. For instance, MAE-VQGAN [15] strategically utilizes the grid-like configurations during the inference phase to perform effective inpainting within regions lacking visual content. Similarly, Painter [16] generates desired images based on specified paired instance images. Given the nature of conditional generation, solutions that rely on discrete prompt engineering [17, 18, 19] are sensitive to the quality of given fixed prompts. To address this limitation, ProRes [20] introduces the trainable degradation-aware visual prompts designed to model specific types of weather degradations. However, it also relies heavily on the high-quality learnable visual prompts and lacks the information related to specific degradation and image content, resulting in limited effectiveness for processing complex weather-degraded images. Therefore, there is a need for prompt learning approachees that integrates additional prompts to characterize both the degradation specifics and contextual details.",
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 776,
+          "char_start": 636,
+          "evidence_id": "e_9f4aaa93c1fc",
+          "evidence_text": "Notably, UniUIRS1 outperforms UniUIRS2 due to its use of reference image information during inference, which is not available in the latter.",
+          "section": "",
+          "source_excerpt": "Discussion 1) Performance vs. Efficiency: As summarized in Tab. VIII, UniUIR achieves a favorable trade-off between restoration quality and computational efficiency. It is more efficient than WaterNet, Ucolor, and several GAN-based methods in terms of FLOPs and latency, while outperforming them in visual quality. Although NU2Net runs faster, its significantly lower capacity may limit restoration performance. Compared to recent approaches like PromptIR and AdaIR, UniUIR offers better efficiency and accuracy. As shown in Tab. IX, the full UniUIR model achieves the best restoration quality at the cost of higher computational load. Notably, UniUIRS1 outperforms UniUIRS2 due to its use of reference image information during inference, which is not available in the latter. The removal of key components, including DAM V2, SFPG, or LCDM, or their substitution with lighter alternatives such as MMoE-UIR, reduces com- plexity and latency but leads to performance degradation. This result confirms their essential role in maintaining high-quality restoration. As shown in Tab.",
+          "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+          "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+        }
+      ],
+      "char_end": 776,
+      "char_start": 636,
+      "claim_id": "c_f1775e6647b2",
+      "claim_text": "Notably, UniUIRS1 outperforms UniUIRS2 due to its use of reference image information during inference, which is not available in the latter.",
+      "evidence_id": "e_9f4aaa93c1fc",
+      "evidence_text": "Notably, UniUIRS1 outperforms UniUIRS2 due to its use of reference image information during inference, which is not available in the latter.",
+      "run_id": "run_e41db3561b85",
+      "section": "",
+      "source_excerpt": "Discussion 1) Performance vs. Efficiency: As summarized in Tab. VIII, UniUIR achieves a favorable trade-off between restoration quality and computational efficiency. It is more efficient than WaterNet, Ucolor, and several GAN-based methods in terms of FLOPs and latency, while outperforming them in visual quality. Although NU2Net runs faster, its significantly lower capacity may limit restoration performance. Compared to recent approaches like PromptIR and AdaIR, UniUIR offers better efficiency and accuracy. As shown in Tab. IX, the full UniUIR model achieves the best restoration quality at the cost of higher computational load. Notably, UniUIRS1 outperforms UniUIRS2 due to its use of reference image information during inference, which is not available in the latter. The removal of key components, including DAM V2, SFPG, or LCDM, or their substitution with lighter alternatives such as MMoE-UIR, reduces com- plexity and latency but leads to performance degradation. This result confirms their essential role in maintaining high-quality restoration. As shown in Tab.",
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 665,
+          "char_start": 576,
+          "evidence_id": "e_b5f2d6364e2b",
+          "evidence_text": "In contrast, our model achieves the best performance in eliminating the snow degradation.",
+          "section": "IV-D Comparisons with All-in-one Setting",
+          "source_excerpt": "Image Desnowing To evaluate the desnowing performance of our proposed ADSM, we conduct the validations of the evaluated methods on Snow100K-L dataset [45]. We include the quantitative comparisons in Table III(d), where our model achieves the best performance in both PSNR and SSIM indicators. Meanwhile, we present the visual comparisons of different methods in Figure 10. As depicted, AIRFormer [35] and WeatherDiff [34] fail to eliminate the snow particles, while PromptIR [82] removes most of the snow particles, but there are degradation residues in the generated images. In contrast, our model achieves the best performance in eliminating the snow degradation.",
+          "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+          "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+        }
+      ],
+      "char_end": 665,
+      "char_start": 576,
+      "claim_id": "c_f2a17f302148",
+      "claim_text": "In contrast, our model achieves the best performance in eliminating the snow degradation.",
+      "evidence_id": "e_b5f2d6364e2b",
+      "evidence_text": "In contrast, our model achieves the best performance in eliminating the snow degradation.",
+      "run_id": "run_e41db3561b85",
+      "section": "IV-D Comparisons with All-in-one Setting",
+      "source_excerpt": "Image Desnowing To evaluate the desnowing performance of our proposed ADSM, we conduct the validations of the evaluated methods on Snow100K-L dataset [45]. We include the quantitative comparisons in Table III(d), where our model achieves the best performance in both PSNR and SSIM indicators. Meanwhile, we present the visual comparisons of different methods in Figure 10. As depicted, AIRFormer [35] and WeatherDiff [34] fail to eliminate the snow particles, while PromptIR [82] removes most of the snow particles, but there are degradation residues in the generated images. In contrast, our model achieves the best performance in eliminating the snow degradation.",
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 218,
+          "char_start": 113,
+          "evidence_id": "e_c34c12c9224f",
+          "evidence_text": "As illustrated, our proposed ADSM advances the recent state-of-the-art DRSformer [56] by 0.06 dB in PSNR.",
+          "section": "IV-C Comparisons with Task-specific Setting",
+          "source_excerpt": "Image Deraining Table II(a) indicates the quantitative comparisons of the task-specific image deraining methods. As illustrated, our proposed ADSM advances the recent state-of-the-art DRSformer [56] by 0.06 dB in PSNR. Meanwhile, our approach also achieves the best SSIM score.",
+          "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+          "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+        }
+      ],
+      "char_end": 218,
+      "char_start": 113,
+      "claim_id": "c_f3df7acc3126",
+      "claim_text": "As illustrated, our proposed ADSM advances the recent state-of-the-art DRSformer [56] by 0.06 dB in PSNR.",
+      "evidence_id": "e_c34c12c9224f",
+      "evidence_text": "As illustrated, our proposed ADSM advances the recent state-of-the-art DRSformer [56] by 0.06 dB in PSNR.",
+      "run_id": "run_e41db3561b85",
+      "section": "IV-C Comparisons with Task-specific Setting",
+      "source_excerpt": "Image Deraining Table II(a) indicates the quantitative comparisons of the task-specific image deraining methods. As illustrated, our proposed ADSM advances the recent state-of-the-art DRSformer [56] by 0.06 dB in PSNR. Meanwhile, our approach also achieves the best SSIM score.",
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 669,
+          "char_start": 549,
+          "evidence_id": "e_58f2ac9f5e50",
+          "evidence_text": "Meanwhile, the inherent down-sampling feature of discrete wavelet transform (DWT) [27] reduces the computational burden.",
+          "section": "I Introduction",
+          "source_excerpt": "To improve the computational efficiency in sampling generated images and enhance the accuracy of noise estimation, we devise a wavelet-oriented noise estimating network (WNE-Net). The traditional residual block in diffusion model [24] struggles to fully capture the crucial global information needed for effective noise perception [26]. In our WNE-Net, we introduce a wavelet self-attention representation block (WSRB) designed to effectively separate out different frequency components and capture a deep understanding of long-range relationships. Meanwhile, the inherent down-sampling feature of discrete wavelet transform (DWT) [27] reduces the computational burden. In addition, we utilize the frequency partitioning in cross-stage sampling operations and introduce a wavelet feature sampling block (WFSB) that includes both down-sampling and up-sampling operators. WFSB utilizes two branches to capture the sampling features that are sensitive to frequency, refining these characteristics by identifying the specific degradation properties. Our WNE-Net brings two key advancements. Firstly, it allows our model to better distinguish the inherent frequency characteristics of input signals.",
+          "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+          "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+        }
+      ],
+      "char_end": 669,
+      "char_start": 549,
+      "claim_id": "c_f6a2ab479ec6",
+      "claim_text": "Meanwhile, the inherent down-sampling feature of discrete wavelet transform (DWT) [27] reduces the computational burden.",
+      "evidence_id": "e_58f2ac9f5e50",
+      "evidence_text": "Meanwhile, the inherent down-sampling feature of discrete wavelet transform (DWT) [27] reduces the computational burden.",
+      "run_id": "run_e41db3561b85",
+      "section": "I Introduction",
+      "source_excerpt": "To improve the computational efficiency in sampling generated images and enhance the accuracy of noise estimation, we devise a wavelet-oriented noise estimating network (WNE-Net). The traditional residual block in diffusion model [24] struggles to fully capture the crucial global information needed for effective noise perception [26]. In our WNE-Net, we introduce a wavelet self-attention representation block (WSRB) designed to effectively separate out different frequency components and capture a deep understanding of long-range relationships. Meanwhile, the inherent down-sampling feature of discrete wavelet transform (DWT) [27] reduces the computational burden. In addition, we utilize the frequency partitioning in cross-stage sampling operations and introduce a wavelet feature sampling block (WFSB) that includes both down-sampling and up-sampling operators. WFSB utilizes two branches to capture the sampling features that are sensitive to frequency, refining these characteristics by identifying the specific degradation properties. Our WNE-Net brings two key advancements. Firstly, it allows our model to better distinguish the inherent frequency characteristics of input signals.",
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 442,
+          "char_start": 347,
+          "evidence_id": "e_347ade47ecd2",
+          "evidence_text": "Con- versely, reducing the number of diffusion steps can drastically reduce the inference time.",
+          "section": "",
+          "source_excerpt": "X, the results indicate that while increas- ing the number of diffusion steps can further enhance the restoration quality across various metrics, it also significantly increases the inference time. For instance, the 4-Step→8-Step setting achieves the highest PSNR but requires 154 ms for inference, which is considerably longer than the baseline. Con- versely, reducing the number of diffusion steps can drastically reduce the inference time. However, this comes at the cost of slightly degraded performance, with PSNR dropping to 24.75 dB. Interestingly, the DAM V2→Depth-Pro [69] setting offers a balance between performance and efficiency. It not only improves all image quality metrics compared to the baseline but also reduces the inference time. This suggests that integrating more advanced and lightweight depth estimation models into the architecture can effectively improve both restoration quality and computational efficiency. 2) Expert Selection Analysis: As shown in Fig. 9, E2 and E3 are more readily activated when the primary degradation is color cast, whereas E1 and E3 are more frequently activated under haze degradation.",
+          "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+          "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+        }
+      ],
+      "char_end": 442,
+      "char_start": 347,
+      "claim_id": "c_f6b9d167b530",
+      "claim_text": "Con- versely, reducing the number of diffusion steps can drastically reduce the inference time.",
+      "evidence_id": "e_347ade47ecd2",
+      "evidence_text": "Con- versely, reducing the number of diffusion steps can drastically reduce the inference time.",
+      "run_id": "run_e41db3561b85",
+      "section": "",
+      "source_excerpt": "X, the results indicate that while increas- ing the number of diffusion steps can further enhance the restoration quality across various metrics, it also significantly increases the inference time. For instance, the 4-Step→8-Step setting achieves the highest PSNR but requires 154 ms for inference, which is considerably longer than the baseline. Con- versely, reducing the number of diffusion steps can drastically reduce the inference time. However, this comes at the cost of slightly degraded performance, with PSNR dropping to 24.75 dB. Interestingly, the DAM V2→Depth-Pro [69] setting offers a balance between performance and efficiency. It not only improves all image quality metrics compared to the baseline but also reduces the inference time. This suggests that integrating more advanced and lightweight depth estimation models into the architecture can effectively improve both restoration quality and computational efficiency. 2) Expert Selection Analysis: As shown in Fig. 9, E2 and E3 are more readily activated when the primary degradation is color cast, whereas E1 and E3 are more frequently activated under haze degradation.",
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 386,
+          "char_start": 325,
+          "evidence_id": "e_9ee6b07dd2d4",
+          "evidence_text": "No-reference metrics UCIQE and URanker also show improvement.",
+          "section": "",
+          "source_excerpt": "IV, we evaluate the effectiveness of various components through a comparison with baseline (Index A) that excludes our modules. Integrating depth information priors derived from Depth Anything V2 demonstrably improves restoration quality, increasing PSNR, SSIM, and reducing LPIPS by 0.19 dB, 0.002, and 0.004, respectively. No-reference metrics UCIQE and URanker also show improvement. The introduction of MMoEB enhances the model’s ability to handle multiple distortions simultaneously, leading to substantial gains across both full-reference and no-reference metrics. Further incor- porating SFPG and LCDM yields additional performance benefits, indicating that spatial-frequency degradation priors and latent diffusion modeling contribute to more effective un- derwater image restoration. Notably, UCIQE and UIQM trends don’t always align with other metrics (e.g., UIQM in Indexs A and B, and UCIQE in Indexs D and E), potentially echoing findings in [11] regarding limitations of UCIQE and UIQM in reflecting perceptual underwater image quality. Finally, the visual results in Fig. 8 demonstrate that our proposed approach (Index E) achieves the best visual quality.",
+          "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+          "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+        }
+      ],
+      "char_end": 386,
+      "char_start": 325,
+      "claim_id": "c_f81081dd7171",
+      "claim_text": "No-reference metrics UCIQE and URanker also show improvement.",
+      "evidence_id": "e_9ee6b07dd2d4",
+      "evidence_text": "No-reference metrics UCIQE and URanker also show improvement.",
+      "run_id": "run_e41db3561b85",
+      "section": "",
+      "source_excerpt": "IV, we evaluate the effectiveness of various components through a comparison with baseline (Index A) that excludes our modules. Integrating depth information priors derived from Depth Anything V2 demonstrably improves restoration quality, increasing PSNR, SSIM, and reducing LPIPS by 0.19 dB, 0.002, and 0.004, respectively. No-reference metrics UCIQE and URanker also show improvement. The introduction of MMoEB enhances the model’s ability to handle multiple distortions simultaneously, leading to substantial gains across both full-reference and no-reference metrics. Further incor- porating SFPG and LCDM yields additional performance benefits, indicating that spatial-frequency degradation priors and latent diffusion modeling contribute to more effective un- derwater image restoration. Notably, UCIQE and UIQM trends don’t always align with other metrics (e.g., UIQM in Indexs A and B, and UCIQE in Indexs D and E), potentially echoing findings in [11] regarding limitations of UCIQE and UIQM in reflecting perceptual underwater image quality. Finally, the visual results in Fig. 8 demonstrate that our proposed approach (Index E) achieves the best visual quality.",
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 303,
+          "char_start": 227,
+          "evidence_id": "e_793c8821011c",
+          "evidence_text": "Quantitative comparison on the RainDrop test dataset based on PSNR and SSIM.",
+          "section": "",
+          "source_excerpt": "GAN [37] CVPR 2018 30.55 0.9023 Quan et al. [40] ICCV 2019 31.44 0.9263 Swin-IR [27] CVPR 2021 30.82 0.9035 CCN [39] CVPR 2021 31.34 0.9500 Multi Task All-in-One [23] CVPR 2020 31.12 0.9268 TransWeather - 28.84 0.9460 Table 3. Quantitative comparison on the RainDrop test dataset based on PSNR and SSIM. ↑means higher the better. aggregation Net (RESCAN) [25], and Multi-Stage Progres- sive Restoration Network (MPRNet) [67]. We also com- pare with a recent transformer network Swin-IR [27] for all datasets. Note that all these methods are single-task han- dling networks which are ﬁne-tuned for speciﬁc datasets. We also compare the performance of our method with All-in-One network [23] which is trained to perform all the above tasks with a single model instance. Our method Tran- sWeather is also trained to perform all these tasks using a single model instance. 4.3.1 Referenced Quality Metrics We use PSNR and SSIM to evaluate the performance of dif- ferent models. We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+          "source_local_path": "D:\\ResearchOS\\data\\pdfs\\v1-090e76182503c55a.pdf",
+          "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+        }
+      ],
+      "char_end": 303,
+      "char_start": 227,
+      "claim_id": "c_f9ed31605f4b",
+      "claim_text": "Quantitative comparison on the RainDrop test dataset based on PSNR and SSIM.",
+      "evidence_id": "e_793c8821011c",
+      "evidence_text": "Quantitative comparison on the RainDrop test dataset based on PSNR and SSIM.",
+      "run_id": "run_e41db3561b85",
+      "section": "",
+      "source_excerpt": "GAN [37] CVPR 2018 30.55 0.9023 Quan et al. [40] ICCV 2019 31.44 0.9263 Swin-IR [27] CVPR 2021 30.82 0.9035 CCN [39] CVPR 2021 31.34 0.9500 Multi Task All-in-One [23] CVPR 2020 31.12 0.9268 TransWeather - 28.84 0.9460 Table 3. Quantitative comparison on the RainDrop test dataset based on PSNR and SSIM. ↑means higher the better. aggregation Net (RESCAN) [25], and Multi-Stage Progres- sive Restoration Network (MPRNet) [67]. We also com- pare with a recent transformer network Swin-IR [27] for all datasets. Note that all these methods are single-task han- dling networks which are ﬁne-tuned for speciﬁc datasets. We also compare the performance of our method with All-in-One network [23] which is trained to perform all the above tasks with a single model instance. Our method Tran- sWeather is also trained to perform all these tasks using a single model instance. 4.3.1 Referenced Quality Metrics We use PSNR and SSIM to evaluate the performance of dif- ferent models. We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\v1-090e76182503c55a.pdf",
+      "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 285,
+          "char_start": 167,
+          "evidence_id": "e_8e098042a427",
+          "evidence_text": "Our proposed approach achieves the more visual pleasing rain-by-haze removal results over the other evaluated methods.",
+          "section": "IV-C Comparisons with Task-specific Setting",
+          "source_excerpt": "Fig. 12: Visual comparisons of the evaluated methods on all-in-one rain-by-haze removal, where colored boxes correspond to the zoomed-in patch for better comparisons. Our proposed approach achieves the more visual pleasing rain-by-haze removal results over the other evaluated methods.",
+          "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+          "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+        }
+      ],
+      "char_end": 285,
+      "char_start": 167,
+      "claim_id": "c_fb1fa35f1205",
+      "claim_text": "Our proposed approach achieves the more visual pleasing rain-by-haze removal results over the other evaluated methods.",
+      "evidence_id": "e_8e098042a427",
+      "evidence_text": "Our proposed approach achieves the more visual pleasing rain-by-haze removal results over the other evaluated methods.",
+      "run_id": "run_e41db3561b85",
+      "section": "IV-C Comparisons with Task-specific Setting",
+      "source_excerpt": "Fig. 12: Visual comparisons of the evaluated methods on all-in-one rain-by-haze removal, where colored boxes correspond to the zoomed-in patch for better comparisons. Our proposed approach achieves the more visual pleasing rain-by-haze removal results over the other evaluated methods.",
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 354,
+          "char_start": 0,
+          "evidence_id": "e_2d35a96fe449",
+          "evidence_text": "Sample 1 Reference Sample 2 Sample 3 Sample 4 Sample 5 Sample 6 Reference Reference Reference Reference Reference (a) Blur (b) Low Contrast (c) Color Cast (d) Haze (f) Other (e) Low Light (g) Statistics on the main types of distortion in the UIEB dataset Blur 8% Low Contrast 29% Color Cast 28% Haze  29% Low Light  4% Other 2% UIEB Training Dataset Fig.",
+          "section": "",
+          "source_excerpt": "Sample 1 Reference Sample 2 Sample 3 Sample 4 Sample 5 Sample 6 Reference Reference Reference Reference Reference (a) Blur (b) Low Contrast (c) Color Cast (d) Haze (f) Other (e) Low Light (g) Statistics on the main types of distortion in the UIEB dataset Blur 8% Low Contrast 29% Color Cast 28% Haze  29% Low Light  4% Other 2% UIEB Training Dataset Fig. 1. The figures present a subjective statistical analysis of the predominant distortions in the UIEB [4] dataset. Although each image may exhibit multiple distortions, for simplified classification, each is categorized by its most visually prominent distortion. For example, while Sample 1 shows both color distortion and foreground blurring (blue box) as well as regional blurring in the background (orange box), it is primarily classified as blurred because the blurring is more pronounced than the color distortion, which is less severe compared to other samples like Sample 3. Reference images from the UIEB dataset are provided alongside each sample for comparison. [2], and in providing immersive visuals of underwater heritage and landscapes.",
+          "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+          "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+        }
+      ],
+      "char_end": 354,
+      "char_start": 0,
+      "claim_id": "c_fbfdb4525f92",
+      "claim_text": "Sample 1 Reference Sample 2 Sample 3 Sample 4 Sample 5 Sample 6 Reference Reference Reference Reference Reference (a) Blur (b) Low Contrast (c) Color Cast (d) Haze (f) Other (e) Low Light (g) Statistics on the main types of distortion in the UIEB dataset Blur 8% Low Contrast 29% Color Cast 28% Haze  29% Low Light  4% Other 2% UIEB Training Dataset Fig.",
+      "evidence_id": "e_2d35a96fe449",
+      "evidence_text": "Sample 1 Reference Sample 2 Sample 3 Sample 4 Sample 5 Sample 6 Reference Reference Reference Reference Reference (a) Blur (b) Low Contrast (c) Color Cast (d) Haze (f) Other (e) Low Light (g) Statistics on the main types of distortion in the UIEB dataset Blur 8% Low Contrast 29% Color Cast 28% Haze  29% Low Light  4% Other 2% UIEB Training Dataset Fig.",
+      "run_id": "run_e41db3561b85",
+      "section": "",
+      "source_excerpt": "Sample 1 Reference Sample 2 Sample 3 Sample 4 Sample 5 Sample 6 Reference Reference Reference Reference Reference (a) Blur (b) Low Contrast (c) Color Cast (d) Haze (f) Other (e) Low Light (g) Statistics on the main types of distortion in the UIEB dataset Blur 8% Low Contrast 29% Color Cast 28% Haze  29% Low Light  4% Other 2% UIEB Training Dataset Fig. 1. The figures present a subjective statistical analysis of the predominant distortions in the UIEB [4] dataset. Although each image may exhibit multiple distortions, for simplified classification, each is categorized by its most visually prominent distortion. For example, while Sample 1 shows both color distortion and foreground blurring (blue box) as well as regional blurring in the background (orange box), it is primarily classified as blurred because the blurring is more pronounced than the color distortion, which is less severe compared to other samples like Sample 3. Reference images from the UIEB dataset are provided alongside each sample for comparison. [2], and in providing immersive visuals of underwater heritage and landscapes.",
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 702,
+          "char_start": 594,
+          "evidence_id": "e_1c336ddd24ce",
+          "evidence_text": "Our training strategy incorporates both edge-aware depth loss and L1 loss to achieve complementary benefits.",
+          "section": "",
+          "source_excerpt": "The training loss can be describe as follows: LstageI = L1(Xgt, Xhq) + λ1Ldepth, (1) Ldepth = L1(Dpseudo, Dhq) + λ2Lgrad(Dpseudo, Dhq), (2) Lgrad = \u0012\f\f\f\f ∂(Dpseudo −Dhq) ∂x \f\f\f\f + \f\f\f\f ∂(Dpseudo −Dhq) ∂y \f\f\f\f \u0013 , (3) where Xgt and Xhq denote the ground-truth image and the restored high-quality image, respectively. Similarly, Dpseudo and Dhq represent the pseudo depth and high-quality depth maps derived from the Depth Anything V2 Model using Xgt and Xhq, respectively. The hyperparameters λ1 and λ2 are introduced to balance the contributions of individual terms in the total loss function. Our training strategy incorporates both edge-aware depth loss and L1 loss to achieve complementary benefits. The edge-aware depth loss enables the model to capture precise edge information from the pseudo ground- truth depth, while the L1 loss ensures accurate overall depth estimation. This dual-loss approach enhances depth prediction performance by effectively combining edge precision with global consistency. In the second stage, we jointly optimize using the diffu- sion loss Ldiff and pixel-level loss.",
+          "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+          "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+        }
+      ],
+      "char_end": 702,
+      "char_start": 594,
+      "claim_id": "c_fc7e9a7312f2",
+      "claim_text": "Our training strategy incorporates both edge-aware depth loss and L1 loss to achieve complementary benefits.",
+      "evidence_id": "e_1c336ddd24ce",
+      "evidence_text": "Our training strategy incorporates both edge-aware depth loss and L1 loss to achieve complementary benefits.",
+      "run_id": "run_e41db3561b85",
+      "section": "",
+      "source_excerpt": "The training loss can be describe as follows: LstageI = L1(Xgt, Xhq) + λ1Ldepth, (1) Ldepth = L1(Dpseudo, Dhq) + λ2Lgrad(Dpseudo, Dhq), (2) Lgrad = \u0012\f\f\f\f ∂(Dpseudo −Dhq) ∂x \f\f\f\f + \f\f\f\f ∂(Dpseudo −Dhq) ∂y \f\f\f\f \u0013 , (3) where Xgt and Xhq denote the ground-truth image and the restored high-quality image, respectively. Similarly, Dpseudo and Dhq represent the pseudo depth and high-quality depth maps derived from the Depth Anything V2 Model using Xgt and Xhq, respectively. The hyperparameters λ1 and λ2 are introduced to balance the contributions of individual terms in the total loss function. Our training strategy incorporates both edge-aware depth loss and L1 loss to achieve complementary benefits. The edge-aware depth loss enables the model to capture precise edge information from the pseudo ground- truth depth, while the L1 loss ensures accurate overall depth estimation. This dual-loss approach enhances depth prediction performance by effectively combining edge precision with global consistency. In the second stage, we jointly optimize using the diffu- sion loss Ldiff and pixel-level loss.",
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 114,
+          "char_start": 0,
+          "evidence_id": "e_8e8141ff52fa",
+          "evidence_text": "We utilize the latent degradation prompts of type and property to improve the understanding of weather conditions.",
+          "section": "I Introduction",
+          "source_excerpt": "We utilize the latent degradation prompts of type and property to improve the understanding of weather conditions. Meanwhile, we employ the cross-attention mechanism to integrate the caption prompt into diffusion model, enhancing the accuracy of image reconstruction.",
+          "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+          "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+        }
+      ],
+      "char_end": 114,
+      "char_start": 0,
+      "claim_id": "c_fd46fc5157e3",
+      "claim_text": "We utilize the latent degradation prompts of type and property to improve the understanding of weather conditions.",
+      "evidence_id": "e_8e8141ff52fa",
+      "evidence_text": "We utilize the latent degradation prompts of type and property to improve the understanding of weather conditions.",
+      "run_id": "run_e41db3561b85",
+      "section": "I Introduction",
+      "source_excerpt": "We utilize the latent degradation prompts of type and property to improve the understanding of weather conditions. Meanwhile, we employ the cross-attention mechanism to integrate the caption prompt into diffusion model, enhancing the accuracy of image reconstruction.",
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 1144,
+          "char_start": 1037,
+          "evidence_id": "e_15219a53b5af",
+          "evidence_text": "For the metrics PSNR, SSIM, UCIQE, UIQM, URanker, UIF, and UIQI, higher scores indicate better performance.",
+          "section": "",
+          "source_excerpt": "JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 7 TABLE I DATASETS SUMMARY FOR UNDERWATER IMAGE RESTORATION TASK. Setting Train/Test Dataset Type No. of Images Main Objects Resolution Set ❶ Training UIEB-T [4] Paired 800 Wreck, People, Fish, Reef, and Coral (259×194), · · · , (2180×1447) Testing T90 [4] Paired 90 Wreck, People, Fish, Reef, and Coral (500×333), · · · , (1200×850) U45 [47] Unpaired 45 Wreck, People, Fish, Reef, and Coral 256×256 SQUID-16 [48] Unpaired 16 Wreck and Reef 512×512 Challenge-60 [4] Unpaired 60 People, Fish, Reef, Medusa (259×194), · · · , (2000×1124) UCCS [49] Unpaired 300 Reef and Sea Urchin 400×300 EUVP-330 [50] Unpaired 330 People, Fish, Reef, and Coral (320×240), · · · , (960×540) Set ❷ Training LSUI-T [9] Paired 3879 Fish, Reef, Coral, and Sea Urchin (256×256), · · · , (1280×1024) Testing LSUI-400 [9] Paired 400 Fish, Reef, Coral, and Sea Urchin (256×256), · · · , (1280×1024) [53], URanker [11], Underwater Image Fidelity (UIF) [54], and Underwater Image Quality Index (UIQI) [55]. For the metrics PSNR, SSIM, UCIQE, UIQM, URanker, UIF, and UIQI, higher scores indicate better performance.",
+          "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+          "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+        }
+      ],
+      "char_end": 1144,
+      "char_start": 1037,
+      "claim_id": "c_fd7531dc52b5",
+      "claim_text": "For the metrics PSNR, SSIM, UCIQE, UIQM, URanker, UIF, and UIQI, higher scores indicate better performance.",
+      "evidence_id": "e_15219a53b5af",
+      "evidence_text": "For the metrics PSNR, SSIM, UCIQE, UIQM, URanker, UIF, and UIQI, higher scores indicate better performance.",
+      "run_id": "run_e41db3561b85",
+      "section": "",
+      "source_excerpt": "JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 7 TABLE I DATASETS SUMMARY FOR UNDERWATER IMAGE RESTORATION TASK. Setting Train/Test Dataset Type No. of Images Main Objects Resolution Set ❶ Training UIEB-T [4] Paired 800 Wreck, People, Fish, Reef, and Coral (259×194), · · · , (2180×1447) Testing T90 [4] Paired 90 Wreck, People, Fish, Reef, and Coral (500×333), · · · , (1200×850) U45 [47] Unpaired 45 Wreck, People, Fish, Reef, and Coral 256×256 SQUID-16 [48] Unpaired 16 Wreck and Reef 512×512 Challenge-60 [4] Unpaired 60 People, Fish, Reef, Medusa (259×194), · · · , (2000×1124) UCCS [49] Unpaired 300 Reef and Sea Urchin 400×300 EUVP-330 [50] Unpaired 330 People, Fish, Reef, and Coral (320×240), · · · , (960×540) Set ❷ Training LSUI-T [9] Paired 3879 Fish, Reef, Coral, and Sea Urchin (256×256), · · · , (1280×1024) Testing LSUI-400 [9] Paired 400 Fish, Reef, Coral, and Sea Urchin (256×256), · · · , (1280×1024) [53], URanker [11], Underwater Image Fidelity (UIF) [54], and Underwater Image Quality Index (UIQI) [55]. For the metrics PSNR, SSIM, UCIQE, UIQM, URanker, UIF, and UIQI, higher scores indicate better performance.",
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 923,
+          "char_start": 830,
+          "evidence_id": "e_19b0a541211f",
+          "evidence_text": "Tran- sWeather is observed to achieve an observed performance when compared to these methods.",
+          "section": "",
+          "source_excerpt": "As Test1 has both fog and rain, we sequentially apply deraining and dehazing methods for fair comparison on this dataset. For example, while using Details-Net and RESCAN for deraining, we apply Multi-scale boosted de- hazing network (MSBDN) [8] for dehazing. Note that from our experiments we found MSBDN to be the best perform- ing network for dehazing. We compare the performance while applying deraining ﬁrst, then dehazing and also vice- versa. We train Swin-IR and MPRNet directly on “Outdoor- Rain” (training split of Test1) and test it on Test1 for fair comparison. Similarly, Swin-IR was trained on Snow100K dataset, RainDrop and tested on SnowTest100k-L, Rain- Drop test datasets respectively. It can be noted that some recent methods like CCN and DDMSNet when ﬁne-tuned on the individual datasets outperform All-in-One. Tran- sWeather is observed to achieve an observed performance when compared to these methods. 4.3.2 Visual Quality Comparison Synthetic Images We illustrate the predictions from syn- thetic test datasets like Test1 and Snow100k-L in Figures 4 and 5. It can be seen that Transweather achieves visu- ally pleasing results compared to the previous methods.",
+          "source_local_path": "D:\\ResearchOS\\data\\pdfs\\v1-090e76182503c55a.pdf",
+          "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+        }
+      ],
+      "char_end": 923,
+      "char_start": 830,
+      "claim_id": "c_ff265aef351c",
+      "claim_text": "Tran- sWeather is observed to achieve an observed performance when compared to these methods.",
+      "evidence_id": "e_19b0a541211f",
+      "evidence_text": "Tran- sWeather is observed to achieve an observed performance when compared to these methods.",
+      "run_id": "run_e41db3561b85",
+      "section": "",
+      "source_excerpt": "As Test1 has both fog and rain, we sequentially apply deraining and dehazing methods for fair comparison on this dataset. For example, while using Details-Net and RESCAN for deraining, we apply Multi-scale boosted de- hazing network (MSBDN) [8] for dehazing. Note that from our experiments we found MSBDN to be the best perform- ing network for dehazing. We compare the performance while applying deraining ﬁrst, then dehazing and also vice- versa. We train Swin-IR and MPRNet directly on “Outdoor- Rain” (training split of Test1) and test it on Test1 for fair comparison. Similarly, Swin-IR was trained on Snow100K dataset, RainDrop and tested on SnowTest100k-L, Rain- Drop test datasets respectively. It can be noted that some recent methods like CCN and DDMSNet when ﬁne-tuned on the individual datasets outperform All-in-One. Tran- sWeather is observed to achieve an observed performance when compared to these methods. 4.3.2 Visual Quality Comparison Synthetic Images We illustrate the predictions from syn- thetic test datasets like Test1 and Snow100k-L in Figures 4 and 5. It can be seen that Transweather achieves visu- ally pleasing results compared to the previous methods.",
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\v1-090e76182503c55a.pdf",
+      "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    },
+    {
+      "all_evidence": [
+        {
+          "char_end": 213,
+          "char_start": 0,
+          "evidence_id": "e_22d17145dcec",
+          "evidence_text": "We achieve all-in-one weather-degraded image restoration via an adaptive degradation-aware self-prompting model, which is prompted by the latent prompts of degradation type, degradation property and image caption.",
+          "section": "I Introduction",
+          "source_excerpt": "We achieve all-in-one weather-degraded image restoration via an adaptive degradation-aware self-prompting model, which is prompted by the latent prompts of degradation type, degradation property and image caption.",
+          "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+          "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+        }
+      ],
+      "char_end": 213,
+      "char_start": 0,
+      "claim_id": "c_ff92efccb3de",
+      "claim_text": "We achieve all-in-one weather-degraded image restoration via an adaptive degradation-aware self-prompting model, which is prompted by the latent prompts of degradation type, degradation property and image caption.",
+      "evidence_id": "e_22d17145dcec",
+      "evidence_text": "We achieve all-in-one weather-degraded image restoration via an adaptive degradation-aware self-prompting model, which is prompted by the latent prompts of degradation type, degradation property and image caption.",
+      "run_id": "run_e41db3561b85",
+      "section": "I Introduction",
+      "source_excerpt": "We achieve all-in-one weather-degraded image restoration via an adaptive degradation-aware self-prompting model, which is prompted by the latent prompts of degradation type, degradation property and image caption.",
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "status": "SUPPORTED",
+      "task_id": "t_20810c00c44e"
+    }
+  ],
+  "judge_model": "deepseek-flash"
+}

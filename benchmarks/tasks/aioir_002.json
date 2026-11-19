@@ -40,7 +40,16 @@
       "must_match": [
         "0.37 dB",
         "RESIDE-6K"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [
+          "0.37"
+        ],
+        "any_of": [
+          "DehazeFormer",
+          "RESIDE-6K"
+        ]
+      }
     },
     {
       "id": "cf2",
@@ -49,7 +58,16 @@
       "must_match": [
         "1.13 dB",
         "Raindrop-A"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [
+          "1.13"
+        ],
+        "any_of": [
+          "WeatherDiff",
+          "Raindrop-A"
+        ]
+      }
     },
     {
       "id": "cf3",
@@ -59,7 +77,19 @@
         "increasing PSNR, SSIM, and reducing LPIPS by 0.19 dB",
         "0.002",
         "0.004"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [
+          "0.19",
+          "0.002",
+          "0.004"
+        ],
+        "any_of": [
+          "PSNR",
+          "SSIM",
+          "LPIPS"
+        ]
+      }
     }
   ],
   "forbidden_claims": [

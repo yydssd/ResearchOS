@@ -1,0 +1,977 @@
+{
+  "sample_id": "p8-citation-support-20261117",
+  "sample_seed": 20261117,
+  "sample_rule": "per task: claims with >=1 SUPPORTS evidence, sorted by claim id, random.Random(20261117).sample(6); 5 tasks -> 30 claims",
+  "source_db": "reports/bench-p8-round3/final2-a/bench.db",
+  "source_runs": {
+    "aioir_001": "run_484d45633b4a",
+    "aioir_002": "run_e41db3561b85",
+    "aioir_003": "run_ccb5d46857ae",
+    "aioir_004": "run_74465498b8b5",
+    "aioir_005": "run_d6ae771aa9d3"
+  },
+  "scope_note": "SAMPLE n=30, not the full 1007 citations",
+  "rows": [
+    {
+      "task_id": "aioir_001",
+      "run_id": "run_484d45633b4a",
+      "claim_id": "c_02e1dec12932",
+      "claim_text": "We propose AnyIR , a unified and efficient all-in-one IR model that achieves superior performance while reducing computational cost by 85.6% compared to state-of-the-art counterparts.",
+      "evidence_id": "e_90f590a0f12e",
+      "evidence_text": "We propose AnyIR , a unified and efficient all-in-one IR model that achieves superior performance while reducing computational cost by 85.6% compared to state-of-the-art counterparts.",
+      "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+      "section": "1 Introduction",
+      "char_start": 0,
+      "char_end": 183,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-127e9934096c691c.html",
+      "source_excerpt": "We propose AnyIR , a unified and efficient all-in-one IR model that achieves superior performance while reducing computational cost by 85.6% compared to state-of-the-art counterparts.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "引文与来源片段逐字一致，85.6% 计算成本降低、性能更优的数字与对象均对上。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "引文与来源片段逐字一致，85.6% 计算成本降低、性能更优的数字与对象均对上。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "引言 excerpt 逐字含同句，85.6% 计算成本下降及相对 SOTA 对比均在片段内，数字、对象一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_001",
+      "run_id": "run_484d45633b4a",
+      "claim_id": "c_1f663b9fc861",
+      "claim_text": "Different restoration tasks often require separately trained models, making it challenging to achieve unified multi-task processing without compromising single- task performance, thereby motivating the development of all- in-one restoration frameworks.",
+      "evidence_id": "e_9d3fefa07685",
+      "evidence_text": "Different restoration tasks often require separately trained models, making it challenging to achieve unified multi-task processing without compromising single- task performance, thereby motivating the development of all- in-one restoration frameworks.",
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+      "section": null,
+      "char_start": 734,
+      "char_end": 986,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_f06d5bbb7e4e.pdf",
+      "source_excerpt": "The source code will be publicly available upon acceptance at https://github.com/TxpHome/SASFormer as denoising [1]–[3], deraining [4], [5], dehazing [6]–[8], and deblurring [9], [10], significantly improving restoration quality and model performance. These methods mainly ex- plore specific image restoration tasks through various network architectures, including convolutional networks [1], [10]–[12], window-based self-attention [13], [14], channel self-attention [15], and hybrid attention mechanisms [16], achieving re- markable performance. Although these methods have achieved impressive results on specific restoration tasks, their general- ization ability remains constrained by the adaptability of the network architecture. Different restoration tasks often require separately trained models, making it challenging to achieve unified multi-task processing without compromising single- task performance, thereby motivating the development of all- in-one restoration frameworks. To address this limitation, recent studies have explored all- in-one frameworks that aim to handle diverse image degrada- tions within a unified model [17]–[20].",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段明确各任务需独立训练模型、难在不损单任务性能下统一，从而催生 all-in-one 框架，与 claim 一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段明确各任务需独立训练模型、难在不损单任务性能下统一，从而催生 all-in-one 框架，与 claim 一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "excerpt 含同句：各恢复任务需独立训练模型，统一多任务困难，由此促成 all-in-one 框架，方向一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_001",
+      "run_id": "run_484d45633b4a",
+      "claim_id": "c_374f0b8dff48",
+      "claim_text": "(2025)), while still achieving superior restoration accuracy.",
+      "evidence_id": "e_163fc9abc60c",
+      "evidence_text": "(2025)), while still achieving superior restoration accuracy.",
+      "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+      "section": "3.4 Gated Degradation Adaption",
+      "char_start": 363,
+      "char_end": 424,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-127e9934096c691c.html",
+      "source_excerpt": "Finally, because each block combines a stronger per-block representation with a more balanced global–local decomposition, the backbone can be instantiated with a smaller U-shaped hierarchy (e.g., [3, 5, 5, 7] instead of the deeper [4, 6, 6, 8] configurations used in prior All-in-One IR methods such as PromptIR Potlapalli et al. (2024) and MoCE-IR Zamfir et al. (2025)), while still achieving superior restoration accuracy.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "来源片段为同句截句，“仍取得更优修复精度”有对应；claim 以引用残留开头，断言内容本身可对上。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "来源片段为同句截句，“仍取得更优修复精度”有对应；claim 以引用残留开头，断言内容本身可对上。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "虽为句中片段，但上下文 excerpt 明确含 “while still achieving superior restoration accuracy”，断言与片段一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_001",
+      "run_id": "run_484d45633b4a",
+      "claim_id": "c_3c2ace259d1d",
+      "claim_text": "10, where our method produces visually favorable results with improved detail recovery, more effective rain streak removal, and clearer restoration under severe haze degradation compared with competing approaches.",
+      "evidence_id": "e_1edb1c24e250",
+      "evidence_text": "10, where our method produces visually favorable results with improved detail recovery, more effective rain streak removal, and clearer restoration under severe haze degradation compared with competing approaches.",
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+      "section": null,
+      "char_start": 276,
+      "char_end": 489,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_f06d5bbb7e4e.pdf",
+      "source_excerpt": "Moreover, despite employing fewer parame- ters than other leading methods, SASFormer achieves competitive restoration performance across different tasks while maintaining an excellent balance between effectiveness and efficiency. Qualitative comparisons are presented in Fig. 10, where our method produces visually favorable results with improved detail recovery, more effective rain streak removal, and clearer restoration under severe haze degradation compared with competing approaches. Five-Degradation Setting. Building upon the experimental setup in [25], [37], we extend the three-degradation setting to include deblurring and low-light enhancement, providing a more comprehensive validation of our method’s effectiveness. As shown in Tab. III, our approach demonstrates stronger representational capability for complex degradations and ef- fectively mitigates interference among multiple degradation types. Compared with MEASNet [26], our model achieves an average PSNR improvement of 0.30 dB while reducing parameters by 24.1%, highlighting its superior efficiency and performance. Composited Degradations.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "Fig.10 定性对比句与片段逐字一致，细节恢复、雨条去除、去雾清晰度等表述均对上。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "Fig.10 定性对比句与片段逐字一致，细节恢复、雨条去除、去雾清晰度等表述均对上。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "Fig.10 定性对比句逐字出现，细节恢复、雨条去除、浓雾下更清晰的描述与 excerpt 一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_001",
+      "run_id": "run_484d45633b4a",
+      "claim_id": "c_40a2ac29b6ad",
+      "claim_text": "Some studies have shown that a single architecture can handle multiple degradations, but they lack parameter unification, producing multiple checkpoints for different tasks Chen et al.",
+      "evidence_id": "e_9739e2c8fafe",
+      "evidence_text": "Some studies have shown that a single architecture can handle multiple degradations, but they lack parameter unification, producing multiple checkpoints for different tasks Chen et al.",
+      "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+      "section": "1 Introduction",
+      "char_start": 383,
+      "char_end": 567,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-127e9934096c691c.html",
+      "source_excerpt": "The complexity of restoration models Liang et al. (2021); Zamir et al. (2022); Zamir et al. (2021); Wang et al. (2022); Chen et al. (2022) arises primarily from the diversity of degradations. Consequently, most methods are tailored to specific tasks with limited generalization. A versatile system often requires integrating multiple specialized models, leading to heavy frameworks. Some studies have shown that a single architecture can handle multiple degradations, but they lack parameter unification, producing multiple checkpoints for different tasks Chen et al. (2022); Ren et al. (2024a). This reduces efficiency despite simplifying the system. Recent research has sought architectural and parameter unification Li et al. (2022); Potlapalli et al. (2024); Zhang et al. (2023); Liu et al. (2022). Diffusion-based methods demonstrate strong generative capacity Ren et al. (2023b); Jiang et al. (2023); Zhao et al. (2024), while prompt-based designs guide networks with modality-specific embeddings Wang et al. (2023a); Potlapalli et al. (2024); Li et al. (2023c). Other works leverage text as an intermediate representation Luo et al. (2024); Conde et al. (2024).",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段明确单架构可处理多种退化但缺参数统一、需多 checkpoint，并引 Chen et al.，与 claim 一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段明确单架构可处理多种退化但缺参数统一、需多 checkpoint，并引 Chen et al.，与 claim 一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "excerpt 同句：单架构可处理多退化但参数未统一、为不同任务产多份 checkpoint，引用 Chen et al. 对应一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_001",
+      "run_id": "run_484d45633b4a",
+      "claim_id": "c_633bdab319ef",
+      "claim_text": "This highlights the diminishing returns of simply reducing complexity without optimization, as smaller models lose their capacity to capture the nuances of degradation factors.",
+      "evidence_id": "e_bb280e59f28e",
+      "evidence_text": "This highlights the diminishing returns of simply reducing complexity without optimization, as smaller models lose their capacity to capture the nuances of degradation factors.",
+      "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+      "section": "4.2 Ablation Studies",
+      "char_start": 343,
+      "char_end": 519,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-127e9934096c691c.html",
+      "source_excerpt": "For example, the base PromptIR Potlapalli et al. (2024) model with blocks [4,6,6,8] achieves a PSNR of 37.04 dB through 35.6M parameters and 132G FLOP, and progressively reducing capacity through configurations such as [3,5,5,7], [2,4,4,6] and [1,3,3,5] results in smaller models with lower computational costs but marginal decreases in PSNR. This highlights the diminishing returns of simply reducing complexity without optimization, as smaller models lose their capacity to capture the nuances of degradation factors. In contrast, our AnyIR validates that a careful balance between network capacity and architectural innovation can achieve SOTA results. With a similar block configuration ([3,5,5,7]) but a significantly optimized architecture, AnyIR achieves a PSNR of 37.99 dB on the deraining task, outperforming larger models while using only 5.74M parameters and 26G FLOPs. This demonstrates the effectiveness of our task-specific improvements and highlights the potential to achieve better results with smaller, more efficient models.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段说明单纯缩容 PSNR 仅边际下降、小模型丢失退化因素捕捉能力，与递减收益论断一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段说明单纯缩容 PSNR 仅边际下降、小模型丢失退化因素捕捉能力，与递减收益论断一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "消融段同句：单纯降复杂度边际收益递减，小模型丢失对退化因素细微差别捕捉能力，与 excerpt 上下文一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_002",
+      "run_id": "run_e41db3561b85",
+      "claim_id": "c_05ee334bc605",
+      "claim_text": "Method Source T90 [4] LSUI [9] PSNR↑SSIM↑LPIPS↓UCIQE↑UIQM↑URanker↑PSNR↑SSIM↑LPIPS↓UCIQE↑UIQM↑URanker↑ WaterNet [4] TIP’19 20.87 0.911 0.157 0.595 2.823 1.371 23.07 0.853 0.221 0.584 2.807 1.398 FUnIE [56] IRAL’20 19.18 0.865 0.179 0.599 3.002 1.157 22.05 0.832 0.239 0.567 2.681 1.083 S-UWnet [57] AAAI’21 18.37 0.753 0.192 0.581 2.432 1.298 21.33 0.884 0.243 0.591 2.719 1.385 Ucolor [8] TIP’21 20.81 0.904 0.160 0.573 3.019 1.416 23.28 0.890 0.211 0.589 2.804 1.201 MLLE [19] TIP’22 18.68 0.855 0.286 0.598 2.854 1.007 22.23 0.835 0.254 0.569 3.071 1.116 PUIE-Net [58] ECCV’22 22.03 0.891 0.241 0.587 2.946 1.462 23.93 0.904 0.206 0.614 2.981 1.418 Ushape [9] TIP’23 20.97 0.864 0.203 0.579 3.067 1.358 24.46 0.901 0.190 0.599 2.994 1.411 PUGAN [10] TIP’23 22.79 0.922 0.193 0.592 3.104 1.347 25.11 0.915 0.184 0.615 3.112 1.309 NU2Net [11] AAAI’23 22.91 0.922 0.174 0.605 3.153 1.517 25.32 0.910 0.162 0.611 3.005 1.413 Semi-UIR [20] CVPR’23 24.19 0.923 0.151 0.568 2.537 1.479 27.08 0.907 0.134 0.614 3.016 1.435 GUPDM [13] ACM MM’23 24.33 0.928 0.133 0.552 3.012 1.306 27.77 0.917 0.138 0.627 3.103 1.466 PromptIR [24] NeurIPS’23 23.46 0.919 0.152 0.571 2.933 1.376 26.69 0.905 0.141 0.594 2.984 1.321 HCLR-Net [12] IJCV’24 23.72 0.917 0.158 0.575 2.537 1.454 26.98 0.904 0.130 0.597 3.272 1.483 MambaIR [40] ECCV’24 23.57 0.922 0.147 0.584 2.851 1.385 26.32 0.905 0.143 0.602 3.056 1.322 DiffUIR [60] CVPR’24 24.05 0.925 0.136 0.592 2.939 1.465 27.19 0.911 0.137 0.605 3.071 1.474 AdaIR [61] ICLR’25 24.16 0.926 0.131 0.587 3.052 1.483 27.55 0.920 0.139 0.599 3.104 1.485 UniUIR (Ours) — 25.11 0.933 0.112 0.601 3.117 1.534 28.42 0.926 0.123 0.610 3.138 1.507 Ucolor [8] suffers from a loss of fine texture details.",
+      "evidence_id": "e_00a976dd9757",
+      "evidence_text": "Method Source T90 [4] LSUI [9] PSNR↑SSIM↑LPIPS↓UCIQE↑UIQM↑URanker↑PSNR↑SSIM↑LPIPS↓UCIQE↑UIQM↑URanker↑ WaterNet [4] TIP’19 20.87 0.911 0.157 0.595 2.823 1.371 23.07 0.853 0.221 0.584 2.807 1.398 FUnIE [56] IRAL’20 19.18 0.865 0.179 0.599 3.002 1.157 22.05 0.832 0.239 0.567 2.681 1.083 S-UWnet [57] AAAI’21 18.37 0.753 0.192 0.581 2.432 1.298 21.33 0.884 0.243 0.591 2.719 1.385 Ucolor [8] TIP’21 20.81 0.904 0.160 0.573 3.019 1.416 23.28 0.890 0.211 0.589 2.804 1.201 MLLE [19] TIP’22 18.68 0.855 0.286 0.598 2.854 1.007 22.23 0.835 0.254 0.569 3.071 1.116 PUIE-Net [58] ECCV’22 22.03 0.891 0.241 0.587 2.946 1.462 23.93 0.904 0.206 0.614 2.981 1.418 Ushape [9] TIP’23 20.97 0.864 0.203 0.579 3.067 1.358 24.46 0.901 0.190 0.599 2.994 1.411 PUGAN [10] TIP’23 22.79 0.922 0.193 0.592 3.104 1.347 25.11 0.915 0.184 0.615 3.112 1.309 NU2Net [11] AAAI’23 22.91 0.922 0.174 0.605 3.153 1.517 25.32 0.910 0.162 0.611 3.005 1.413 Semi-UIR [20] CVPR’23 24.19 0.923 0.151 0.568 2.537 1.479 27.08 0.907 0.134 0.614 3.016 1.435 GUPDM [13] ACM MM’23 24.33 0.928 0.133 0.552 3.012 1.306 27.77 0.917 0.138 0.627 3.103 1.466 PromptIR [24] NeurIPS’23 23.46 0.919 0.152 0.571 2.933 1.376 26.69 0.905 0.141 0.594 2.984 1.321 HCLR-Net [12] IJCV’24 23.72 0.917 0.158 0.575 2.537 1.454 26.98 0.904 0.130 0.597 3.272 1.483 MambaIR [40] ECCV’24 23.57 0.922 0.147 0.584 2.851 1.385 26.32 0.905 0.143 0.602 3.056 1.322 DiffUIR [60] CVPR’24 24.05 0.925 0.136 0.592 2.939 1.465 27.19 0.911 0.137 0.605 3.071 1.474 AdaIR [61] ICLR’25 24.16 0.926 0.131 0.587 3.052 1.483 27.55 0.920 0.139 0.599 3.104 1.485 UniUIR (Ours) — 25.11 0.933 0.112 0.601 3.117 1.534 28.42 0.926 0.123 0.610 3.138 1.507 Ucolor [8] suffers from a loss of fine texture details.",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "section": null,
+      "char_start": 0,
+      "char_end": 1721,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_excerpt": "Method Source T90 [4] LSUI [9] PSNR↑SSIM↑LPIPS↓UCIQE↑UIQM↑URanker↑PSNR↑SSIM↑LPIPS↓UCIQE↑UIQM↑URanker↑ WaterNet [4] TIP’19 20.87 0.911 0.157 0.595 2.823 1.371 23.07 0.853 0.221 0.584 2.807 1.398 FUnIE [56] IRAL’20 19.18 0.865 0.179 0.599 3.002 1.157 22.05 0.832 0.239 0.567 2.681 1.083 S-UWnet [57] AAAI’21 18.37 0.753 0.192 0.581 2.432 1.298 21.33 0.884 0.243 0.591 2.719 1.385 Ucolor [8] TIP’21 20.81 0.904 0.160 0.573 3.019 1.416 23.28 0.890 0.211 0.589 2.804 1.201 MLLE [19] TIP’22 18.68 0.855 0.286 0.598 2.854 1.007 22.23 0.835 0.254 0.569 3.071 1.116 PUIE-Net [58] ECCV’22 22.03 0.891 0.241 0.587 2.946 1.462 23.93 0.904 0.206 0.614 2.981 1.418 Ushape [9] TIP’23 20.97 0.864 0.203 0.579 3.067 1.358 24.46 0.901 0.190 0.599 2.994 1.411 PUGAN [10] TIP’23 22.79 0.922 0.193 0.592 3.104 1.347 25.11 0.915 0.184 0.615 3.112 1.309 NU2Net [11] AAAI’23 22.91 0.922 0.174 0.605 3.153 1.517 25.32 0.910 0.162 0.611 3.005 1.413 Semi-UIR [20] CVPR’23 24.19 0.923 0.151 0.568 2.537 1.479 27.08 0.907 0.134 0.614 3.016 1.435 GUPDM [13] ACM MM’23 24.33 0.928 0.133 0.552 3.012 1.306 27.77 0.917 0.138 0.627 3.103 1.466 PromptIR [24] NeurIPS’23 23.46 0.919 0.152 0.571 2.933 1.376 26.69 0.905 0.141 0.594 2.984 1.321 HCLR-Net [12] IJCV’24 23.72 0.917 0.158 0.575 2.537 1.454 26.98 0.904 0.130 0.597 3.272 1.483 MambaIR [40] ECCV’24 23.57 0.922 0.147 0.584 2.851 1.385 26.32 0.905 0.143 0.602 3.056 1.322 DiffUIR [60] CVPR’24 24.05 0.925 0.136 0.592 2.939 1.465 27.19 0.911 0.137 0.605 3.071 1.474 AdaIR [61] ICLR’25 24.16 0.926 0.131 0.587 3.052 1.483 27.55 0.920 0.139 0.599 3.104 1.485 UniUIR (Ours) — 25.11 0.933 0.112 0.601 3.117 1.534 28.42 0.926 0.123 0.610 3.138 1.507 Ucolor [8] suffers from a loss of fine texture details.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "完整摘录中表格数值与末句“Ucolor [8] 丢失精细纹理细节”均逐字出现，对象与定性论断与 claim 对上。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "完整摘录中表格数值与末句“Ucolor [8] 丢失精细纹理细节”均逐字出现，对象与定性论断与 claim 对上。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "完整 chunk 中表格全部数值与 excerpt 逐行对应，结尾 “Ucolor 丢失纹理细节” 定性句亦在片段内，对象与结论一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_002",
+      "run_id": "run_e41db3561b85",
+      "claim_id": "c_2008af312f9c",
+      "claim_text": "In contrast, our proposed method successfully eliminates raindrops and achieves reconstructed images that closely resemble the corresponding ground truths.",
+      "evidence_id": "e_e748bae98817",
+      "evidence_text": "In contrast, our proposed method successfully eliminates raindrops and achieves reconstructed images that closely resemble the corresponding ground truths.",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "section": "IV-D Comparisons with All-in-one Setting",
+      "char_start": 648,
+      "char_end": 803,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_excerpt": "Raindrop Removal We conduct comparative experiments to evaluated the raindrop removal performance of our proposed ADSM. As Table III(c) reported, our method achieves substantial improvements in both PSNR and SSIM indicators over the other evaluated methods. Specifically, our model achieves a performance gain of 0.63 dB over PromptIR [82]. To further demonstrate the advantages of our model, we depict the visual comparisons of the evaluated methods in Figure 10. As illustrated, AIRFormer [35] does not effectively remove raindrop degradation, and the other two comparative methods result in significant color distortions in the restored images. In contrast, our proposed method successfully eliminates raindrops and achieves reconstructed images that closely resemble the corresponding ground truths.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段对比句逐字一致：本文方法成功去除雨滴、重建结果接近对应真值。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段对比句逐字一致：本文方法成功去除雨滴、重建结果接近对应真值。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "雨滴去除小节同句，excerpt 确认方法成功去除雨滴、重建图接近对应真值，对象与结论一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_002",
+      "run_id": "run_e41db3561b85",
+      "claim_id": "c_54c889e26a6d",
+      "claim_text": "8 demonstrate that our proposed approach (Index E) achieves the best visual quality.",
+      "evidence_id": "e_0be0ab8062b5",
+      "evidence_text": "8 demonstrate that our proposed approach (Index E) achieves the best visual quality.",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "section": null,
+      "char_start": 1087,
+      "char_end": 1171,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_excerpt": "IV, we evaluate the effectiveness of various components through a comparison with baseline (Index A) that excludes our modules. Integrating depth information priors derived from Depth Anything V2 demonstrably improves restoration quality, increasing PSNR, SSIM, and reducing LPIPS by 0.19 dB, 0.002, and 0.004, respectively. No-reference metrics UCIQE and URanker also show improvement. The introduction of MMoEB enhances the model’s ability to handle multiple distortions simultaneously, leading to substantial gains across both full-reference and no-reference metrics. Further incor- porating SFPG and LCDM yields additional performance benefits, indicating that spatial-frequency degradation priors and latent diffusion modeling contribute to more effective un- derwater image restoration. Notably, UCIQE and UIQM trends don’t always align with other metrics (e.g., UIQM in Indexs A and B, and UCIQE in Indexs D and E), potentially echoing findings in [11] regarding limitations of UCIQE and UIQM in reflecting perceptual underwater image quality. Finally, the visual results in Fig. 8 demonstrate that our proposed approach (Index E) achieves the best visual quality.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段末句明确 Fig.8 中 Index E 视觉质量最佳，与 claim 一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段末句明确 Fig.8 中 Index E 视觉质量最佳，与 claim 一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "excerpt 末句：Fig.8 视觉结果中 Index E 取得最佳视觉质量，编号与结论一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_002",
+      "run_id": "run_e41db3561b85",
+      "claim_id": "c_851271c4be80",
+      "claim_text": "Our proposed ADSM achieves the best metrical scores across the eight weather-degraded datasets.",
+      "evidence_id": "e_ec6855fc41dc",
+      "evidence_text": "Our proposed ADSM achieves the best metrical scores across the eight weather-degraded datasets.",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "section": "IV-B Datasets and Evaluation Metrics",
+      "char_start": 63,
+      "char_end": 158,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_excerpt": "TABLE III: Quantitative comparisons of the all-in-one methods. Our proposed ADSM achieves the best metrical scores across the eight weather-degraded datasets.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "表格标题与片段明确 ADSM 在八个天气退化数据集上取得最佳指标分数，与 claim 一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "表格标题与片段明确 ADSM 在八个天气退化数据集上取得最佳指标分数，与 claim 一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "Table III 题注同句：ADSM 在八个天气退化数据集上取得最佳指标分数，与 excerpt 一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_002",
+      "run_id": "run_e41db3561b85",
+      "claim_id": "c_8fa12446e73c",
+      "claim_text": "Additionally, the caption prompt enhances the accuracy of image reconstruction.",
+      "evidence_id": "e_e455fb51aeb7",
+      "evidence_text": "Additionally, the caption prompt enhances the accuracy of image reconstruction.",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "section": "III-B Adaptive Degradation-aware Self-prompting Model",
+      "char_start": 328,
+      "char_end": 407,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_excerpt": "where 𝒙t\\bm{x}_{t} is the noisy state at time tt, 𝒙d\\bm{x}_{d} denotes the condition of degraded images. Our self-prompting model makes two key contributions. Firstly, the degradation-aware prompt is designed to enhance the classification of weather degradations and specify the characteristics of current weather degradations. Additionally, the caption prompt enhances the accuracy of image reconstruction.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段方法部分明确 caption prompt 提升重建精度，与 claim 逐字一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段方法部分明确 caption prompt 提升重建精度，与 claim 逐字一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "自提示模型小节同句：caption prompt 提升图像重建精度，与 excerpt 一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_002",
+      "run_id": "run_e41db3561b85",
+      "claim_id": "c_c44e32a6d0f7",
+      "claim_text": "Our proposed approach achieves the more visual pleasing desnowing results over the other evaluated methods.",
+      "evidence_id": "e_d766f2978d41",
+      "evidence_text": "Our proposed approach achieves the more visual pleasing desnowing results over the other evaluated methods.",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "section": "IV-C Comparisons with Task-specific Setting",
+      "char_start": 161,
+      "char_end": 268,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_excerpt": "Fig. 9: Visual comparisons of the evaluated methods on all-in-one image desnowing, where colored boxes correspond to the zoomed-in patch for better comparisons. Our proposed approach achieves the more visual pleasing desnowing results over the other evaluated methods.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "Fig.9 说明文字逐字一致：本文方法去雪结果视觉更优。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "Fig.9 说明文字逐字一致：本文方法去雪结果视觉更优。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "Fig.9 题注同句：本方法除雪结果比其他参评方法更美观，与 excerpt 一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_003",
+      "run_id": "run_ccb5d46857ae",
+      "claim_id": "c_59678bf1317f",
+      "claim_text": "32.66 32.79 32.82 32.95 32.5 32.6 32.7 32.8 32.9 33 w=4 w=8 w=16 Fusion PSNR (dB) Fig.",
+      "evidence_id": "e_9c9e16f95e95",
+      "evidence_text": "32.66 32.79 32.82 32.95 32.5 32.6 32.7 32.8 32.9 33 w=4 w=8 w=16 Fusion PSNR (dB) Fig.",
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+      "section": null,
+      "char_start": 787,
+      "char_end": 873,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_f06d5bbb7e4e.pdf",
+      "source_excerpt": "Ablation Analysis We perform a detailed analysis of each component in our method to validate its effectiveness. We primarily conduct ablation studies under the Three Degradations and Composited Degradations evaluation settings. Key Components. As shown in Fig. 12, we present the ablation results of key components under the Composited Degradations setting to evaluate their contributions to SAS- Former’s performance. Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism. Further incorporating implicit Fig. 13: Layer-wise cross-degradation cosine similarity under different stage-wise configurations of ASCSA and ASSSA, supporting the proposed stage-aware design. 32.66 32.79 32.82 32.95 32.5 32.6 32.7 32.8 32.9 33 w=4 w=8 w=16 Fusion PSNR (dB) Fig. 14: Ablation results on spatial window size w under three degradation settings. prompts and AASM enhances the model’s degradation aware- ness and feature representation, providing additional PSNR improvements of 0.23 dB and 0.13 dB, and resulting in the best average performance.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "disagree",
+      "reason": "A: 仅为图表坐标轴数字与标签的 OCR 残片，不构成可判定命题，片段上下文也无法还原完整断言。 | B: 坐标轴刻度与标签在 excerpt Fig.14 片段中逐字对应；属图表 OCR 碎片，无可反驳命题。",
+      "labels": {
+        "A": {
+          "label": "unclear",
+          "reason": "仅为图表坐标轴数字与标签的 OCR 残片，不构成可判定命题，片段上下文也无法还原完整断言。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "坐标轴刻度与标签在 excerpt Fig.14 片段中逐字对应；属图表 OCR 碎片，无可反驳命题。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_003",
+      "run_id": "run_ccb5d46857ae",
+      "claim_id": "c_5cd797bc7f8e",
+      "claim_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "evidence_id": "e_7de03453a1e9",
+      "evidence_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+      "section": null,
+      "char_start": 563,
+      "char_end": 722,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_f06d5bbb7e4e.pdf",
+      "source_excerpt": "This indicates that the model is capable of learning robust multi- degradation feature representations even without prompts, while the prompt mechanism further enhances feature discrim- inability and separability. Effect of the number of prompts. We further study the effect of the number of prompts under the composited degra- dation setting, as reported in Tab. VIII. Introducing prompts consistently improves the restoration performance over the prompt-free baseline, indicating that prompt-based modulation is beneficial for degradation-adaptive restoration. The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains. Therefore, we adopt three prompts as a trade-off between restoration accuracy and model complexity. Analysis of adaptive channel selection. Fig. 17 visualizes the channel selection probabilities of ASCSA under three degradation types. Samples with the same degradation tend to activate similar channel groups, while some channels are selec- tively emphasized for specific degradations.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段给出 29.6924→30.0593 dB、三 prompt 后增益边际，数字与方向均对上。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段给出 29.6924→30.0593 dB、三 prompt 后增益边际，数字与方向均对上。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "Tab.VIII 段同句：PSNR 由 29.6924 dB（无 prompt）升至 30.0593 dB（三 prompt），再加收益边际，数字一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_003",
+      "run_id": "run_ccb5d46857ae",
+      "claim_id": "c_6bfbaa85f03d",
+      "claim_text": "In contrast, SASFormer presents a clearer encoder–decoder transition: the similarity decreases overall in the encoder and increases again in the later decoder stages.",
+      "evidence_id": "e_0d4fbad650f6",
+      "evidence_text": "In contrast, SASFormer presents a clearer encoder–decoder transition: the similarity decreases overall in the encoder and increases again in the later decoder stages.",
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+      "section": null,
+      "char_start": 0,
+      "char_end": 166,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_f06d5bbb7e4e.pdf",
+      "source_excerpt": "In contrast, SASFormer presents a clearer encoder–decoder transition: the similarity decreases overall in the encoder and increases again in the later decoder stages. This behavior is consistent with the proposed stage-aware design principle. Namely, the encoder retains degradation-dependent cues instead of prematurely aligning distinct degradations, whereas the later decoder stages progressively form more consistent restoration- oriented representations. The bottom part of Fig. 6 further illustrates the effect of introducing ASCSA and ASSSA. The selective modules make the encoder–decoder transition more evident, suggesting that adaptive channel and spatial selection helps preserve complementary degradation and content cues before reconstruction. Rather than employing a uniform feature modeling strategy throughout the network, SASFormer adaptively exploits these cues during decoding to suppress degradation interference and recover intrinsic image structures. Figs. 7 and 8 provide qualitative insight into the two selective modules. ASCSA assigns higher responses to channels associated with intrinsic image structures while attenuating less relevant degradation-related responses.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段逐字描述编码器相似度整体下降、解码器后期回升，编解码过渡更清晰，与 claim 一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段逐字描述编码器相似度整体下降、解码器后期回升，编解码过渡更清晰，与 claim 一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "excerpt 首句同句：SASFormer 编码器内相似度整体下降、解码器后期回升，过渡更清晰，一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_003",
+      "run_id": "run_ccb5d46857ae",
+      "claim_id": "c_8a3800d69527",
+      "claim_text": "Our SASFormer adopts a U-shaped architecture [15], as shown in Fig.",
+      "evidence_id": "e_dd4b84a48bd3",
+      "evidence_text": "Our SASFormer adopts a U-shaped architecture [15], as shown in Fig.",
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+      "section": null,
+      "char_start": 349,
+      "char_end": 416,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_f06d5bbb7e4e.pdf",
+      "source_excerpt": "These observations suggest that fixed hybrid attention alone may be insufficient to accommodate degradation-dependent reconstruction requirements, motivating a stage-aware alloca- tion in which established hybrid attention preserves encoder representations and adaptive selective attention is reserved for decoder reconstruction. Overview Pipeline. Our SASFormer adopts a U-shaped architecture [15], as shown in Fig. 3. Given a degraded input I ∈R3×H×W , a 3 × 3 convolution first extracts shallow features F0 ∈RC×H×W . These are fed into a four-level encoder–decoder network to produce deep features Fr ∈R2C×H×W . Each encoder and decoder level contains multiple Transformer blocks [16], with the number of blocks increasing from top to bottom. The encoder gradually reduces spatial resolution and expands channel capacity, yielding a compact latent representation Fe4 ∈R8C× H 8 × W 8 . The decoder reconstructs the high-resolution image with skip connections [48] fusing encoder and decoder features.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段明确 SASFormer 采用 U 形架构 [15] 并见 Fig.3，与 claim 一致（图号被截）。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段明确 SASFormer 采用 U 形架构 [15] 并见 Fig.3，与 claim 一致（图号被截）。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "Pipeline 段同句：SASFormer 采用 U 形架构 [15]，对应 Fig.3，与 excerpt 一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_003",
+      "run_id": "run_ccb5d46857ae",
+      "claim_id": "c_ca75fda9b6f7",
+      "claim_text": "Extensive experiments on 3- , 5-, and 11-degradation settings demonstrate that SASFormer achieves strong restoration accuracy with favorable parameter efficiency.",
+      "evidence_id": "e_5ecc5035a881",
+      "evidence_text": "Extensive experiments on 3- , 5-, and 11-degradation settings demonstrate that SASFormer achieves strong restoration accuracy with favorable parameter efficiency.",
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+      "section": null,
+      "char_start": 0,
+      "char_end": 162,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_f06d5bbb7e4e.pdf",
+      "source_excerpt": "Extensive experiments on 3- , 5-, and 11-degradation settings demonstrate that SASFormer achieves strong restoration accuracy with favorable parameter efficiency. Stage-wise representation analysis and ablation studies provide empirical support for the proposed stage- aware design, with decoder-side selection achieving the best restoration performance among the evaluated configurations. Nevertheless, the use of spatial attention slightly increases memory consumption, particularly for high-resolution restora- tion. In future work, we will investigate more efficient and TABLE X: Memory usage and inference time under the five degradations test sets. Peak GPU memory usage and inference time at a resolution of 256×256 (NVIDIA RTX4090) are also reported. Method Memory Runtime PSNR/SSIM PromptIR 1113.40M 92.15±0.56ms 29.15/0.904 AdaIR 1318.00M 97.12±0.82ms 30.20/0.910 MoCE-IR 336.79M 80.84±0.94ms 30.58/0.919 SASFormer (Ours) 1253.46M 90.85±0.43ms 30.94/0.918 lightweight selective attention mechanisms guided by stage- specific functions, and extend them to open-set real-world degradations and video restoration tasks. REFERENCES [1] C. Ren, X. He, C. Wang, and Z.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段逐字给出 3/5/11 退化设置下精度与参数效率结论；按引文判定内容对上，未额外核验表中内存数值。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段逐字给出 3/5/11 退化设置下精度与参数效率结论；按引文判定内容对上，未额外核验表中内存数值。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "excerpt 首句同句：3/5/11 退化设定实验表明精度强且参数效率良好，设定数与结论一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_003",
+      "run_id": "run_ccb5d46857ae",
+      "claim_id": "c_d26dad14ae41",
+      "claim_text": "Evidently, the down-sampling nature of DWT reduces the feature resolution.",
+      "evidence_id": "e_6b266efb3524",
+      "evidence_text": "Evidently, the down-sampling nature of DWT reduces the feature resolution.",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "section": "III-C Wavelet-oriented Noise Estimating Network",
+      "char_start": 104,
+      "char_end": 178,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_excerpt": "where 𝒙w​f​d​b\\bm{x}_{wfdb} is the output features of our proposed wavelet feature down-sampling block. Evidently, the down-sampling nature of DWT reduces the feature resolution. Meanwhile, the WFUB is derived from",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段明确 DWT 下采样特性降低特征分辨率，逐字一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段明确 DWT 下采样特性降低特征分辨率，逐字一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "小波网络小节同句：DWT 的下采样特性降低特征分辨率，与 excerpt 一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_004",
+      "run_id": "run_74465498b8b5",
+      "claim_id": "c_34e275d46516",
+      "claim_text": "Rows = 1 Rows = 2 Rows = 3 Cols = 1 Cols = 2 Cols = 3 Cols = 1 Cols = 2 Cols = 3 Cols = 1 Cols = 2 Cols = 3 PSNR 29.92 30.11 30.17 30.15 30.83 30.92 30.24 31.16 31.18 convolution streams via SKFF is helpful and leads to improved performance.",
+      "evidence_id": "e_c9816d44af96",
+      "evidence_text": "Rows = 1 Rows = 2 Rows = 3 Cols = 1 Cols = 2 Cols = 3 Cols = 1 Cols = 2 Cols = 3 Cols = 1 Cols = 2 Cols = 3 PSNR 29.92 30.11 30.17 30.15 30.83 30.92 30.24 31.16 31.18 convolution streams via SKFF is helpful and leads to improved performance.",
+      "source_title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+      "section": null,
+      "char_start": 544,
+      "char_end": 785,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\v1-438c5c0e00eaed3f.pdf",
+      "source_excerpt": "14 Zamir et al. Table 7: Impact of individual compo- nents of MRB. Skip connections ✓ ✓ ✓ ✓ DAU ✓ ✓ ✓ SKFF intermediate ✓ ✓ ✓ SKFF ﬁnal ✓ ✓ ✓ ✓ ✓ PSNR (in dB) 27.91 30.97 30.78 30.57 31.16 Table 8: Feature aggregation. Our SKFF uses ∼6× fewer parameters than concat, but generates better results. Method Sum Concat SKFF PSNR (in dB) 30.76 30.89 31.16 Parameters 0 12,288 2,049 Table 9: Ablation study on diﬀerent layouts of MRB. Rows denote the number of par- allel resolution streams, and Cols represent the number of columns containing DAUs. Rows = 1 Rows = 2 Rows = 3 Cols = 1 Cols = 2 Cols = 3 Cols = 1 Cols = 2 Cols = 3 Cols = 1 Cols = 2 Cols = 3 PSNR 29.92 30.11 30.17 30.15 30.83 30.92 30.24 31.16 31.18 convolution streams via SKFF is helpful and leads to improved performance. Similarly, DAU also makes a positive inﬂuence to the ﬁnal image quality. Next, we analyze the feature aggregation strategy in Table 8. It shows that the proposed SKFF generates favorable results compared to summation and con- catenation. Moreover, it can be seen that our SKFF uses ∼6× fewer parameters than concatenation.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "Table 9 的 PSNR 数值与片段一致；“经 SKFF 的卷积分流有助性能”一句在片段中出现，仅前部词被截。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "Table 9 的 PSNR 数值与片段一致；“经 SKFF 的卷积分流有助性能”一句在片段中出现，仅前部词被截。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "Table 9 九格 PSNR 数值与 excerpt 对应，“SKFF 多卷积流聚合有益并提升性能” 结论同句出现。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_004",
+      "run_id": "run_74465498b8b5",
+      "claim_id": "c_36a3355df3c1",
+      "claim_text": "• We achieve state-of-the-art performance on multiple datasets.",
+      "evidence_id": "e_666572ce6747",
+      "evidence_text": "• We achieve state-of-the-art performance on multiple datasets.",
+      "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+      "section": null,
+      "char_start": 890,
+      "char_end": 953,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\v1-090e76182503c55a.pdf",
+      "source_excerpt": "We also outper- form the methods designed speciﬁcally for these individual tasks which are ﬁnetuned on those datasets. We also show that TransWeather is fast during inference. Finally, we also test TransWeather on real-world weather degraded images, achieving excellent performance compared to the previous methods. TransWeather can act as an efﬁcient backbone in the future for generic weather removal frameworks. The key contributions of this work are as follows: • We propose TransWeather - an efﬁcient solution for all adverse weather removal problem with just a single en- coder and a single decoder using transformers. We pro- pose using weather type queries to efﬁciently handle the All-in-One problem. • We propose a novel transformer encoder using intra-patch transformer (Intra-PT) blocks to cater to ﬁne detail feature extraction for low-level vision tasks like weather removal. • We achieve state-of-the-art performance on multiple datasets. We also validate the effectiveness of the pro- posed method on real-world images. 2.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "LOW",
+      "verdict": "supported",
+      "reason": "贡献列表逐条列出“在多数据集达到 SOTA”，与 claim 逐字一致；属作者自陈，来源文本中有据。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "贡献列表逐条列出“在多数据集达到 SOTA”，与 claim 逐字一致；属作者自陈，来源文本中有据。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "TransWeather 贡献列表逐字含 “在多个数据集上取得 SOTA”，为论文自述贡献，片段可定位。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_004",
+      "run_id": "run_74465498b8b5",
+      "claim_id": "c_3f312741db3b",
+      "claim_text": "We report PSNR/SSIM values of our method and several other techniques in Table 5 and Table 6 for the LoL [107] and MIT- Adobe FiveK [12] datasets, respectively.",
+      "evidence_id": "e_2e8b8f6803f1",
+      "evidence_text": "We report PSNR/SSIM values of our method and several other techniques in Table 5 and Table 6 for the LoL [107] and MIT- Adobe FiveK [12] datasets, respectively.",
+      "source_title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+      "section": null,
+      "char_start": 0,
+      "char_end": 160,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\v1-438c5c0e00eaed3f.pdf",
+      "source_excerpt": "We report PSNR/SSIM values of our method and several other techniques in Table 5 and Table 6 for the LoL [107] and MIT- Adobe FiveK [12] datasets, respectively. It can be seen that our MIRNet achieves signiﬁcant improvements over previous approaches. Notably, when compared to the recent best methods, MIRNet obtains 3.27 dB performance gain over KinD [124] on the LoL dataset and 0.69 dB improvement over DeepUPE5 [100] on the Adobe-Fivek dataset. 5 Note that the quantitative results reported in [100] are incorrect. The correct scores are later released by the original authors [link].",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段明确 Table 5/6 分别报告 LoL 与 FiveK 数据集的 PSNR/SSIM，表号、数据集对应一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段明确 Table 5/6 分别报告 LoL 与 FiveK 数据集的 PSNR/SSIM，表号、数据集对应一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "excerpt 首句同句：Table 5/6 分别报告 LoL 与 MIT-Adobe FiveK 上 PSNR/SSIM，表号与数据集一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_004",
+      "run_id": "run_74465498b8b5",
+      "claim_id": "c_9a273933fa12",
+      "claim_text": "Here, α\\alpha undergoes depthwise convolution with τadj\\tau_{\\text{adj}} to capture spatial details, β\\beta retains the original information, and γ\\gamma is activated with GELU Hendrycks and Gimpel (2016) to enable a non-linear gated selection mechanism.",
+      "evidence_id": "e_f65d6ce26bff",
+      "evidence_text": "Here, α\\alpha undergoes depthwise convolution with τadj\\tau_{\\text{adj}} to capture spatial details, β\\beta retains the original information, and γ\\gamma is activated with GELU Hendrycks and Gimpel (2016) to enable a non-linear gated selection mechanism.",
+      "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+      "section": "3.4 Gated Degradation Adaption",
+      "char_start": 461,
+      "char_end": 715,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-127e9934096c691c.html",
+      "source_excerpt": "The expanded feature F′F^{\\prime} (𝐖exp\\mathbf{W}_{\\text{exp}} denotes the 1×\\times1 convolution weights used for channel expansion) is then split into three parts along channels: α\\alpha, β\\beta, and γ\\gamma (as shown in step 7, which correspond to the scaled, ego, and shifted features). Specifically, we take (hidden/4\\nicefrac{{hidden}}{{4}}, hidden/4\\nicefrac{{hidden}}{{4}}, hidden/2\\nicefrac{{hidden}}{{2}}) for (α\\alpha, β\\beta, γ\\gamma) in this paper. Here, α\\alpha undergoes depthwise convolution with τadj\\tau_{\\text{adj}} to capture spatial details, β\\beta retains the original information, and γ\\gamma is activated with GELU Hendrycks and Gimpel (2016) to enable a non-linear gated selection mechanism. Specifically, these components are recombined and modulated, selectively emphasizing critical features (Step 9 in Alg. 1). Finally, F′′F^{\\prime\\prime} is projected back to the original channel dimension and combined with Fi​ngateF_{in}^{\\text{gate}} through a skip connection to prevent loss of information. A final 1×\\times1 convolution fuses the degradation-adapted features with the input, resulting in the output FoutgateF_{\\text{out}}^{\\text{gate}} (Steps 10–11 in Alg. 1).",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段明确 α 深度卷积取空间细节、β 保留原信息、γ 经 GELU 门控选择，与 claim 一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段明确 α 深度卷积取空间细节、β 保留原信息、γ 经 GELU 门控选择，与 claim 一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "门控段同句：α 经 τ_adj 深度卷积抓空间细节，β 保留原信息，γ 经 GELU 激活，与 excerpt 一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_004",
+      "run_id": "run_74465498b8b5",
+      "claim_id": "c_b789fb5798af",
+      "claim_text": "AnyIR -S achieves 16.78 dB PSNR and 0.770 SSIM, outperforming the best prior method MoCE-IR by +0.87 dB while being more compact (Tab.",
+      "evidence_id": "e_2bfec4ce2b51",
+      "evidence_text": "AnyIR -S achieves 16.78 dB PSNR and 0.770 SSIM, outperforming the best prior method MoCE-IR by +0.87 dB while being more compact (Tab.",
+      "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+      "section": "4.1 State of the Art Comparisons",
+      "char_start": 437,
+      "char_end": 571,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-127e9934096c691c.html",
+      "source_excerpt": "Zero-Shot Unseen Degradation. To assess generalization beyond training degradations, we first evaluate the model trained on the 3-degradation setting directly on the unseen desnowing task (i.e., zero-shot transfer) using the CSD dataset Chen et al. (2021a). As shown in Tab. 4, AnyIR extends effectively to this novel degradation without domain-specific tuning. We further conduct a real-world zero-shot evaluation on underwater images. AnyIR -S achieves 16.78 dB PSNR and 0.770 SSIM, outperforming the best prior method MoCE-IR by +0.87 dB while being more compact (Tab. 5). Notably, our model has never seen underwater data during training, underscoring its robustness to unseen degradation scenarios.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段给出 16.78 dB/0.770 SSIM、较 MoCE-IR +0.87 dB 且更紧凑，数字与对象均对上。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段给出 16.78 dB/0.770 SSIM、较 MoCE-IR +0.87 dB 且更紧凑，数字与对象均对上。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "零样本水下段同句：AnyIR-S 16.78 dB/0.770 SSIM，较 MoCE-IR 高 +0.87 dB 且更紧凑，数字一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_004",
+      "run_id": "run_74465498b8b5",
+      "claim_id": "c_c1189561c27a",
+      "claim_text": "These phenomena are also validated in the channel activation distribution visualization shown in Fig.",
+      "evidence_id": "e_79a164c378ec",
+      "evidence_text": "These phenomena are also validated in the channel activation distribution visualization shown in Fig.",
+      "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+      "section": "5 Discussion",
+      "char_start": 586,
+      "char_end": 687,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-127e9934096c691c.html",
+      "source_excerpt": "What does the proposed Skip-Split bring? Adjacent channels often contain redundant information due to spatial correlations in the data. Directly splitting the channels into two contiguous halves can lead to uneven feature distribution, with one half potentially capturing redundant features, while the other lacks important information. By using a simple skip-split method that interleaves channels between the two processing paths, we ensure a more balanced and diverse set of features in each path, enhancing the effectiveness of both the self-attention and convolutional components. These phenomena are also validated in the channel activation distribution visualization shown in Fig. 9.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段明确这些现象由 Fig.9 通道激活分布可视化验证，与 claim 一致（图号被截）。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段明确这些现象由 Fig.9 通道激活分布可视化验证，与 claim 一致（图号被截）。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "Discussion 段同句：相关现象由 Fig.9 通道激活分布可视化验证，与 excerpt 一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_005",
+      "run_id": "run_d6ae771aa9d3",
+      "claim_id": "c_2944126ba689",
+      "claim_text": "Evidently, the down-sampling nature of DWT reduces the feature resolution.",
+      "evidence_id": "e_27fdd5e8ae9f",
+      "evidence_text": "Evidently, the down-sampling nature of DWT reduces the feature resolution.",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "section": "III-C Wavelet-oriented Noise Estimating Network",
+      "char_start": 104,
+      "char_end": 178,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_excerpt": "where 𝒙w​f​d​b\\bm{x}_{wfdb} is the output features of our proposed wavelet feature down-sampling block. Evidently, the down-sampling nature of DWT reduces the feature resolution. Meanwhile, the WFUB is derived from",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "与前述 DWT 条目同源同句，下采样降低特征分辨率，片段逐字一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "与前述 DWT 条目同源同句，下采样降低特征分辨率，片段逐字一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "与前述 DWT 行重复，excerpt 同句：DWT 下采样降低特征分辨率，一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_005",
+      "run_id": "run_d6ae771aa9d3",
+      "claim_id": "c_564888cbb25d",
+      "claim_text": "Meanwhile, we present the visual samples and error maps of the dehazed results generated by our model and other methods in Figure 10.",
+      "evidence_id": "e_c62295acda95",
+      "evidence_text": "Meanwhile, we present the visual samples and error maps of the dehazed results generated by our model and other methods in Figure 10.",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "section": "IV-D Comparisons with All-in-one Setting",
+      "char_start": 217,
+      "char_end": 350,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_excerpt": "Image Dehazing Table III(b) illustrates the quantitative dehazing comparisons of the evaluated methods. As reported in this table, our proposed method obtains a performance gain of 0.98 dB over promptIR [82] in PSNR. Meanwhile, we present the visual samples and error maps of the dehazed results generated by our model and other methods in Figure 10. As shown, our proposed approach generates the reconstructed images that are closer to the corresponding clean images.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段明确 Figure 10 给出去雾结果的视觉样本与误差图，与 claim 一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段明确 Figure 10 给出去雾结果的视觉样本与误差图，与 claim 一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "去雾小节同句：Fig.10 展示本模型与其他方法去雾结果及误差图，图号与任务一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_005",
+      "run_id": "run_d6ae771aa9d3",
+      "claim_id": "c_cee0eb63ba55",
+      "claim_text": "In contrast, our proposed UniUIR achieves the best overall visual results.",
+      "evidence_id": "e_a2fe76a97310",
+      "evidence_text": "In contrast, our proposed UniUIR achieves the best overall visual results.",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "section": null,
+      "char_start": 119,
+      "char_end": 193,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_excerpt": "Furthermore, HCLR-Net performs poorly on blurry and distorted images from the U45 dataset, often lacking fine details. In contrast, our proposed UniUIR achieves the best overall visual results.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段对比句逐字一致：UniUIR 整体视觉结果最佳。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段对比句逐字一致：UniUIR 整体视觉结果最佳。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "excerpt 同句：相比之下 UniUIR 取得整体最佳视觉结果，对象与结论一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_005",
+      "run_id": "run_d6ae771aa9d3",
+      "claim_id": "c_cf53fcdd5e62",
+      "claim_text": "Extensive experiments demonstrate that UniUIR can produce more attractive results across qualitative and quantitative comparisons, and shows strong generalization than state-of-the-art methods.",
+      "evidence_id": "e_0a2e534a5749",
+      "evidence_text": "Extensive experiments demonstrate that UniUIR can produce more attractive results across qualitative and quantitative comparisons, and shows strong generalization than state-of-the-art methods.",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "section": null,
+      "char_start": 761,
+      "char_end": 954,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_excerpt": "Building upon this foundation, to enhance degradation representation and address the task conflicts that arise when handling multiple types of degradation, we introduce the spatial-frequency prior generator. This module extracts degradation prior information in both spatial and frequency domains, and adaptively selects the most appropriate task-specific prompts based on image content, thereby improving the accuracy of image restoration. Finally, to more effectively address complex, region-dependent distortions in UIR task, we incorporate depth information derived from a large-scale pre- trained depth prediction model, thereby enabling the network to perceive and leverage depth variations across different image regions to handle localized degradation. Extensive experiments demonstrate that UniUIR can produce more attractive results across qualitative and quantitative comparisons, and shows strong generalization than state-of-the-art methods. Project page at UniUIR. Index Terms—Underwater image restoration, all-in-one man- ner, Mixture-of-Experts, degradation prior, depth information. I.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段结论句逐字一致：定性定量对比更优、泛化强于 SOTA（原文语法如此）。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段结论句逐字一致：定性定量对比更优、泛化强于 SOTA（原文语法如此）。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "摘要/引言段同句：实验表明 UniUIR 定性定量结果更优、泛化性强于 SOTA，与 excerpt 一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_005",
+      "run_id": "run_d6ae771aa9d3",
+      "claim_id": "c_e0dc6324ed8e",
+      "claim_text": "Our proposed approach achieves the more visual pleasing raindrop removal results over the other evaluated methods.",
+      "evidence_id": "e_43ddbf22356a",
+      "evidence_text": "Our proposed approach achieves the more visual pleasing raindrop removal results over the other evaluated methods.",
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+      "section": "IV-C Comparisons with Task-specific Setting",
+      "char_start": 162,
+      "char_end": 276,
+      "source_local_path": "D:\\ResearchOS\\data\\html\\v1h-783e90937e71b9ac.html",
+      "source_excerpt": "Fig. 8: Visual comparisons of the evaluated methods on all-in-one raindrop removal, where colored boxes correspond to the zoomed-in patch for better comparisons. Our proposed approach achieves the more visual pleasing raindrop removal results over the other evaluated methods.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "Fig.8 说明文字逐字一致：本文方法雨滴去除结果视觉更悦目。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "Fig.8 说明文字逐字一致：本文方法雨滴去除结果视觉更悦目。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "Fig.8 题注同句：本方法雨滴去除结果比其他参评方法更美观，与 excerpt 一致。"
+        }
+      }
+    },
+    {
+      "task_id": "aioir_005",
+      "run_id": "run_d6ae771aa9d3",
+      "claim_id": "c_fde1bb4a14d7",
+      "claim_text": "The edge-aware depth loss enables the model to capture precise edge information from the pseudo ground- truth depth, while the L1 loss ensures accurate overall depth estimation.",
+      "evidence_id": "e_88d4efd66adc",
+      "evidence_text": "The edge-aware depth loss enables the model to capture precise edge information from the pseudo ground- truth depth, while the L1 loss ensures accurate overall depth estimation.",
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+      "section": null,
+      "char_start": 703,
+      "char_end": 880,
+      "source_local_path": "D:\\ResearchOS\\data\\pdfs\\sv_0dc6f4b68fe5.pdf",
+      "source_excerpt": "The training loss can be describe as follows: LstageI = L1(Xgt, Xhq) + λ1Ldepth, (1) Ldepth = L1(Dpseudo, Dhq) + λ2Lgrad(Dpseudo, Dhq), (2) Lgrad = \u0012\f\f\f\f ∂(Dpseudo −Dhq) ∂x \f\f\f\f + \f\f\f\f ∂(Dpseudo −Dhq) ∂y \f\f\f\f \u0013 , (3) where Xgt and Xhq denote the ground-truth image and the restored high-quality image, respectively. Similarly, Dpseudo and Dhq represent the pseudo depth and high-quality depth maps derived from the Depth Anything V2 Model using Xgt and Xhq, respectively. The hyperparameters λ1 and λ2 are introduced to balance the contributions of individual terms in the total loss function. Our training strategy incorporates both edge-aware depth loss and L1 loss to achieve complementary benefits. The edge-aware depth loss enables the model to capture precise edge information from the pseudo ground- truth depth, while the L1 loss ensures accurate overall depth estimation. This dual-loss approach enhances depth prediction performance by effectively combining edge precision with global consistency. In the second stage, we jointly optimize using the diffu- sion loss Ldiff and pixel-level loss.",
+      "claim_status": "SUPPORTED",
+      "confidence_label": "MEDIUM",
+      "verdict": "supported",
+      "reason": "片段明确边缘感知深度损失捕捉边缘、L1 损失保证整体深度估计，与 claim 一致。",
+      "labels": {
+        "A": {
+          "label": "supported",
+          "reason": "片段明确边缘感知深度损失捕捉边缘、L1 损失保证整体深度估计，与 claim 一致。"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "损失段同句：边缘感知深度损失抓伪真值深度中的边缘，L1 保证整体深度估计，与公式一致。"
+        }
+      }
+    }
+  ],
+  "annotation": {
+    "labeling_mode": "model-annotated, annotator model identity unavailable",
+    "blinding": "two independent platform sub-agents; neither saw the other's labels or the merged file",
+    "label_set": [
+      "supported",
+      "partial",
+      "unsupported",
+      "unclear"
+    ],
+    "input_per_row": [
+      "claim_text",
+      "evidence_text",
+      "source_excerpt (full chunk)",
+      "source_local_path (location check only)"
+    ],
+    "packet_revisions": [
+      "v1: source_excerpt truncated to 1600 chars; row aioir_002/c_05ee334bc605 lost its final sentence",
+      "v2 (final): full chunk text (1721 chars for that row); both annotators re-judged ONLY that row"
+    ]
+  },
+  "stats": {
+    "n": 30,
+    "per_annotator": {
+      "A": {
+        "counts": {
+          "supported": 29,
+          "partial": 0,
+          "unsupported": 0,
+          "unclear": 1
+        },
+        "strict": 0.9667,
+        "strict_wilson95": [
+          0.8333,
+          0.9941
+        ],
+        "lenient": 0.9667,
+        "lenient_wilson95": [
+          0.8333,
+          0.9941
+        ]
+      },
+      "B": {
+        "counts": {
+          "supported": 30,
+          "partial": 0,
+          "unsupported": 0,
+          "unclear": 0
+        },
+        "strict": 1.0,
+        "strict_wilson95": [
+          0.8865,
+          1.0
+        ],
+        "lenient": 1.0,
+        "lenient_wilson95": [
+          0.8865,
+          1.0
+        ]
+      }
+    },
+    "pooled_60_labels": {
+      "counts": {
+        "supported": 59,
+        "partial": 0,
+        "unsupported": 0,
+        "unclear": 1
+      },
+      "strict": 0.9833,
+      "strict_wilson95": [
+        0.9114,
+        0.9971
+      ]
+    },
+    "agreement": {
+      "raw": 0.9667,
+      "agree_n": 29,
+      "n": 30
+    },
+    "cohen_kappa": 0.0,
+    "kappa_note": "kappa collapses to 0 despite 29/30 raw agreement: the single disagreement uses 'unclear', a category rater B never used, so expected agreement equals observed agreement. Prevalence effect, not evidence of unreliable annotation. Read raw agreement and the per-row labels; do not read kappa as 'no better than chance'.",
+    "per_task": {
+      "aioir_001": {
+        "n": 6,
+        "A_supported": 6,
+        "B_supported": 6,
+        "agree": 6
+      },
+      "aioir_002": {
+        "n": 6,
+        "A_supported": 6,
+        "B_supported": 6,
+        "agree": 6
+      },
+      "aioir_003": {
+        "n": 6,
+        "A_supported": 5,
+        "B_supported": 6,
+        "agree": 5
+      },
+      "aioir_004": {
+        "n": 6,
+        "A_supported": 6,
+        "B_supported": 6,
+        "agree": 6
+      },
+      "aioir_005": {
+        "n": 6,
+        "A_supported": 6,
+        "B_supported": 6,
+        "agree": 6
+      }
+    },
+    "wilson_method": "Wilson score interval, z=1.96, no continuity correction"
+  },
+  "caveats": [
+    "SAMPLE n=30, not the full 1007 citations; the CI is wide (A: 0.833-0.994).",
+    "All 30 sampled claim_text values are byte-identical to their evidence_text (claims are verbatim evidence sentences). The high rate therefore measures 'citation is the quoted sentence', i.e. support by construction, not the metric's discriminative power.",
+    "Annotators are platform sub-agents: model-annotated, annotator model identity unavailable. No human annotator, no kimi3.1pro or other named model.",
+    "Only SUPPORTS relations were sampled; claims with no support (there are none in these runs, 0 unsupported major) are outside the frame.",
+    "A table/OCR fragment (aioir_003/c_59678bf1317f) was labeled unclear by A and supported by B; low-information spans need a stated rule, not annotator discretion."
+  ]
+}

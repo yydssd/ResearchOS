@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from research_os.benchmark.metrics import (
+    CitationCheck,
     MetricStatus,
     check_citations,
     citation_completeness,
@@ -319,3 +320,191 @@ def test_method_acquisition_is_not_measured() -> None:
     metric = method_acquisition_metric()
     assert metric.status == MetricStatus.NOT_MEASURED
     assert "labelled corpus" in metric.note
+
+
+# -- citation locatability: six failure reasons (P8 plan §2.3) -------------
+
+
+def _failure_graph(
+    evidence: Evidence,
+    claim: Claim,
+    sources: list[SourceVersion] | None = None,
+) -> RunGraph:
+    return RunGraph(
+        run_id="r1",
+        question_text="q",
+        sources=[_version()] if sources is None else sources,
+        evidence=[evidence],
+        claims=[claim],
+        supports={claim.id: [evidence]},
+    )
+
+
+def test_citation_fails_without_chunk_id(db) -> None:
+    evidence = _evidence("0.44 dB improvement on SIDD", 12, 40, chunk_id=None)
+    claim = _claim(text="0.44 dB improvement on SIDD")
+    graph = _failure_graph(evidence, claim)
+    with session_scope() as session:
+        check = check_citations(session, graph)
+    assert check.passed == 0
+    assert check.total == 1
+    assert check.failures[0]["reason"] == "no chunk_id"
+
+
+def test_citation_fails_when_chunk_not_stored(db) -> None:
+    evidence = _evidence("0.44 dB improvement on SIDD", 12, 40)
+    claim = _claim(text="0.44 dB improvement on SIDD")
+    graph = _failure_graph(evidence, claim)
+    with session_scope() as session:
+        check = check_citations(session, graph)
+    assert check.passed == 0
+    assert check.total == 1
+    assert check.failures[0]["reason"] == "chunk not stored"
+
+
+def test_citation_fails_across_source_versions(db) -> None:
+    chunk_text = "We report a 0.44 dB improvement on SIDD."
+    evidence_text = "0.44 dB improvement on SIDD"
+    start = chunk_text.index(evidence_text)
+    chunk = DocumentChunk(id="ch1", source_version_id="sv2", chunk_index=0, text=chunk_text)
+    evidence = Evidence(
+        id="e1",
+        source_version_id="sv1",
+        text=evidence_text,
+        chunk_id="ch1",
+        char_start=start,
+        char_end=start + len(evidence_text),
+    )
+    claim = _claim(text=evidence_text)
+    graph = _failure_graph(evidence, claim)
+    _put_chunk(chunk)
+    with session_scope() as session:
+        check = check_citations(session, graph)
+    assert check.passed == 0
+    assert check.total == 1
+    assert check.failures[0]["reason"] == "chunk belongs to another source version"
+
+
+def test_citation_fails_without_char_offsets(db) -> None:
+    chunk_text = "We report a 0.44 dB improvement on SIDD."
+    evidence = Evidence(
+        id="e1",
+        source_version_id="sv1",
+        text="0.44 dB improvement on SIDD",
+        chunk_id="ch1",
+        char_start=None,
+        char_end=None,
+    )
+    claim = _claim(text="0.44 dB improvement on SIDD")
+    graph = _failure_graph(evidence, claim)
+    _put_chunk(_chunk(chunk_text))
+    with session_scope() as session:
+        check = check_citations(session, graph)
+    assert check.passed == 0
+    assert check.total == 1
+    assert check.failures[0]["reason"] == "no char offsets"
+
+
+def test_citation_fails_when_offsets_out_of_range(db) -> None:
+    chunk_text = "abcdef"
+    evidence = Evidence(
+        id="e1",
+        source_version_id="sv1",
+        text="cde",
+        chunk_id="ch1",
+        char_start=1,
+        char_end=99,
+    )
+    claim = _claim(text="cde")
+    graph = _failure_graph(evidence, claim)
+    _put_chunk(_chunk(chunk_text))
+    with session_scope() as session:
+        check = check_citations(session, graph)
+    assert check.passed == 0
+    assert check.total == 1
+    assert check.failures[0]["reason"] == "offsets out of range"
+
+
+def test_citation_fails_when_source_not_in_run(db) -> None:
+    chunk_text = "We report a 0.44 dB improvement on SIDD."
+    evidence_text = "0.44 dB improvement on SIDD"
+    start = chunk_text.index(evidence_text)
+    evidence = _evidence(evidence_text, start, start + len(evidence_text))
+    claim = _claim(text=evidence_text)
+    graph = _failure_graph(evidence, claim, sources=[])
+    _put_chunk(_chunk(chunk_text))
+    with session_scope() as session:
+        check = check_citations(session, graph)
+    assert check.passed == 0
+    assert check.total == 1
+    assert check.failures[0]["reason"] == "source version not in run"
+
+
+# -- NA / zero-denominator branches ----------------------------------------
+
+
+def test_forbidden_claim_rate_zero_when_no_violation() -> None:
+    task = _task()
+    task.forbidden_claims = ["No paper has ever studied this."]
+    graph = RunGraph(
+        run_id="r1",
+        question_text="q",
+        sources=[_version()],
+        evidence=[],
+        claims=[_claim(text="We report a 0.44 dB improvement on SIDD.")],
+        supports={"c1": []},
+    )
+    metric = forbidden_claim_rate(task, graph)
+    assert metric.numerator == 0
+    assert metric.denominator == len(graph.claims)
+    assert metric.status == MetricStatus.MEASURED
+
+
+def test_forbidden_claim_rate_not_applicable_without_claims() -> None:
+    task = _task()
+    task.forbidden_claims = ["No paper has ever studied this."]
+    graph = RunGraph(
+        run_id="r1",
+        question_text="q",
+        sources=[_version()],
+        evidence=[],
+        claims=[],
+        supports={},
+    )
+    metric = forbidden_claim_rate(task, graph)
+    assert metric.status == MetricStatus.NOT_APPLICABLE
+    assert metric.value is None
+    assert metric.denominator is None
+
+
+def test_unsupported_claim_rate_not_applicable_without_claims() -> None:
+    metric = unsupported_claim_rate([])
+    assert metric.status == MetricStatus.NOT_APPLICABLE
+    assert metric.value is None
+    assert metric.denominator is None
+
+
+def test_citation_completeness_not_applicable_without_facts() -> None:
+    task = _task()
+    task.critical_facts = []
+    metric = citation_completeness(task, _graph())
+    assert metric.status == MetricStatus.NOT_APPLICABLE
+    assert metric.value is None
+    assert metric.denominator is None
+
+
+def test_traceability_not_applicable_without_supported_claims() -> None:
+    claim = _claim("c1", "Unsupported sentence.", ClaimStatus.UNSUPPORTED)
+    graph = RunGraph(
+        run_id="r1",
+        question_text="q",
+        sources=[_version()],
+        evidence=[],
+        claims=[claim],
+        supports={"c1": []},
+    )
+    check = CitationCheck(passed=0, total=0, passed_evidence_ids=set(), failures=[])
+    metric = traceability(graph.claims, graph, check)
+    assert metric.status == MetricStatus.NOT_APPLICABLE
+    assert metric.value is None
+    assert metric.denominator is None

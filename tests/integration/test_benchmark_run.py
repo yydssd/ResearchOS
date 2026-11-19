@@ -3,7 +3,12 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
+
+import pytest
 
 from research_os.benchmark.baselines import (
     BaselineClaim,
@@ -13,10 +18,13 @@ from research_os.benchmark.baselines import (
     run_baseline,
     score_recorded_baseline,
 )
-from research_os.benchmark.metrics import MetricStatus
-from research_os.benchmark.runner import run_local_task, select_tasks, write_scorecards
+from research_os.benchmark.metrics import MetricStatus, score_run
+from research_os.benchmark.runner import run_benchmark, run_local_task, select_tasks, write_scorecards
+from research_os.benchmark.tasks import REPO_ROOT, BenchmarkTask, CriticalFact, SourceSpec
 from research_os.cli import main
+from research_os.orchestration.supervisor import Supervisor
 from research_os.storage.database import session_scope
+from research_os.storage.repositories import SqlQuestionRepository, SqlRunRepository
 
 
 CORPUS = (
@@ -175,3 +183,158 @@ def test_recorded_baseline_rejects_task_id_mismatch(tmp_path: Path) -> None:
     card = score_recorded_baseline(task, report)
     assert card.status == MetricStatus.RUN_FAILED
     assert "does not match" in card.notes[0]
+
+
+def _bench_task(tmp_path: Path, task_id: str, question: str) -> BenchmarkTask:
+    corpus = tmp_path / f"{task_id}.md"
+    corpus.write_text(CORPUS, encoding="utf-8")
+    return BenchmarkTask(
+        id=task_id,
+        question=question,
+        sources=[
+            SourceSpec(key="paper", title="Tiny Paper", path=str(corpus), source_type="markdown")
+        ],
+        required_source_keys=["paper"],
+        critical_facts=[
+            CriticalFact(
+                id="cf1",
+                statement="0.44 dB on SIDD",
+                source_key="paper",
+                must_match=["0.44 dB", "SIDD"],
+            )
+        ],
+        forbidden_claims=[],
+        expected_contradictions=[],
+    )
+
+
+def test_score_run_run_failed_when_run_absent(db, tmp_path: Path) -> None:
+    task = select_tasks(_task_file(tmp_path).parent)[0]
+    with session_scope() as session:
+        card = score_run(session, task, "run_absent")
+    assert card.status == MetricStatus.RUN_FAILED
+    assert card.metrics == {}
+
+
+def test_score_run_run_failed_when_not_completed(db, tmp_path: Path) -> None:
+    task = select_tasks(_task_file(tmp_path).parent)[0]
+    with session_scope() as session:
+        run = Supervisor(session).create_run(question_text=task.question, domain=task.domain)
+        session.commit()
+        card = score_run(session, task, run.id)
+    assert card.status == MetricStatus.RUN_FAILED
+    assert any("not COMPLETED" in note for note in card.notes)
+
+
+def test_one_failing_task_does_not_abort_the_batch(
+    db, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    task_fail = _bench_task(tmp_path, "fail_001", "Does this fail the vertical slice?")
+    task_ok = _bench_task(
+        tmp_path, "ok_001", "Does the method improve SIDD with fewer parameters?"
+    )
+    original_run = Supervisor.run_vertical_slice
+
+    def fake_run(self, run_id, sources, reports_dir):
+        run = SqlRunRepository(self._session).get(run_id)
+        question = SqlQuestionRepository(self._session).get(run.question_id)
+        if question is not None and "fail" in question.question.lower():
+            raise RuntimeError("boom vertical slice")
+        return original_run(self, run_id=run_id, sources=sources, reports_dir=reports_dir)
+
+    monkeypatch.setattr(Supervisor, "run_vertical_slice", fake_run)
+    results = run_benchmark(
+        session_scope, [task_fail, task_ok], reports_dir=tmp_path / "out"
+    )
+    assert results[0].status == MetricStatus.RUN_FAILED
+    assert results[0].error is not None and "RuntimeError" in results[0].error
+    assert results[1].status == MetricStatus.MEASURED
+    assert results[1].scorecard is not None
+
+
+def test_memo_lands_under_per_task_directory(db, tmp_path: Path) -> None:
+    task = select_tasks(_task_file(tmp_path).parent)[0]
+    with session_scope() as session:
+        result = run_local_task(session, task, reports_dir=tmp_path / "out")
+    assert result.status == MetricStatus.MEASURED, result.error
+    memo = Path(result.memo_path)
+    assert memo.parent.name == task.id
+    assert memo.name == f"{result.run_id}.md"
+
+
+def test_bench_cli_prints_stable_substrings(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    task_dir = _task_file(tmp_path).parent
+    out = tmp_path / "cli_out"
+    code = main(
+        [
+            "bench",
+            "--tasks",
+            str(task_dir),
+            "--out",
+            str(out),
+            "--db",
+            "sqlite:///:memory:",
+            "--task",
+            "tiny_001",
+        ]
+    )
+    assert code == 0
+    captured = capsys.readouterr()
+    assert "task: tiny_001" in captured.out
+    assert "status: MEASURED" in captured.out
+    assert "scorecard:" in captured.out
+
+
+def test_bench_cli_defaults_to_out_scoped_db_and_never_writes_repo_db(tmp_path: Path) -> None:
+    repo_db = REPO_ROOT / "research_os.db"
+
+    def _snapshot() -> tuple[bool, int | None, int | None]:
+        if repo_db.exists():
+            stat = repo_db.stat()
+            return True, stat.st_size, stat.st_mtime_ns
+        return False, None, None
+
+    before = _snapshot()
+    out = tmp_path / "iso"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "research_os.cli",
+            "bench",
+            "--tasks",
+            str(_task_file(tmp_path).parent),
+            "--out",
+            str(out),
+            "--task",
+            "tiny_001",
+        ],
+        cwd=str(REPO_ROOT),
+        env={**os.environ, "PYTHONPATH": str(REPO_ROOT / "src")},
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert (out / "bench.db").exists()
+    assert "scorecard:" in proc.stdout
+    after = _snapshot()
+    assert before == after
+
+
+def test_baseline_a_prompt_json_contract(tmp_path: Path) -> None:
+    task = select_tasks(_task_file(tmp_path).parent)[0]
+    messages = build_baseline_a_prompt(task)
+    assert len(messages) == 2
+    assert messages[0]["role"] == "system"
+    assert messages[1]["role"] == "user"
+    system = messages[0]["content"]
+    for key in ('"claims"', '"text"', '"source_key"', '"quote"'):
+        assert key in system
+    assert "JSON only" in system
+    user = messages[1]["content"]
+    assert task.question in user
+    for spec in task.sources:
+        assert f"[{spec.key}]" in user

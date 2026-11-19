@@ -151,6 +151,8 @@ class EventType(StrEnum):
     FAILURE = "FAILURE"
     BUDGET_WARNING = "BUDGET_WARNING"
     BUDGET_EXCEEDED = "BUDGET_EXCEEDED"
+    # P4 sidecar: conclusion prose -> claim basis, recorded once at run closeout.
+    CONCLUSION_BASIS = "CONCLUSION_BASIS"
 
 
 class FailureType(StrEnum):

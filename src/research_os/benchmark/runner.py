@@ -12,7 +12,7 @@ import json
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Callable, Iterable
+from typing import TYPE_CHECKING, Callable, Iterable
 
 from research_os.benchmark.metrics import MetricStatus, Scorecard, score_run
 from research_os.benchmark.tasks import (
@@ -23,6 +23,9 @@ from research_os.benchmark.tasks import (
     load_tasks,
 )
 from research_os.orchestration.supervisor import Supervisor
+
+if TYPE_CHECKING:
+    from research_os.llm.describer import MethodDescriber
 
 SessionFactory = Callable[[], object]
 
@@ -51,6 +54,7 @@ def run_local_task(
     *,
     reports_dir: str | Path,
     root: Path = REPO_ROOT,
+    method_describer: "MethodDescriber | None" = None,
 ) -> TaskRunResult:
     issues = corpus_issues(task, root=root)
     if issues:
@@ -62,26 +66,35 @@ def run_local_task(
             + "; ".join(f"{issue.source_key}:{issue.reason}" for issue in issues),
         )
     out_dir = Path(reports_dir) / task.id
-    supervisor = Supervisor(session)
-    run = supervisor.create_run(question_text=task.question, domain=task.domain)
-    sources = [
-        (str(task.source(spec.key).resolved(root)), spec.title, _source_type(spec))
-        for spec in task.sources
-    ]
+    supervisor = Supervisor(session, method_describer=method_describer)
+    run = None
+    stage = "create_run"
     try:
+        run = supervisor.create_run(question_text=task.question, domain=task.domain)
+        sources = [
+            (str(task.source(spec.key).resolved(root)), spec.title, _source_type(spec))
+            for spec in task.sources
+        ]
+        stage = "run_vertical_slice"
         result = supervisor.run_vertical_slice(
             run_id=run.id, sources=sources, reports_dir=out_dir
         )
         session.commit()
+        # score_run lives on the same boundary on purpose: a scoring exception
+        # must not abort the batch. The stage prefix keeps that diagnosable —
+        # a scorer bug ("score_run: ...") stays distinguishable from a task
+        # failure; the original exception type and message are preserved in
+        # full rather than being swallowed.
+        stage = "score_run"
+        scorecard = score_run(session, task, run.id, variant="researchos", mode="local")
     except Exception as exc:  # noqa: BLE001 - a benchmark batch must not die on one task
         session.rollback()
         return TaskRunResult(
             task=task,
             status=MetricStatus.RUN_FAILED,
-            run_id=run.id,
-            error=f"{type(exc).__name__}: {exc}",
+            run_id=run.id if run is not None else None,
+            error=f"{stage}: {type(exc).__name__}: {exc}",
         )
-    scorecard = score_run(session, task, run.id, variant="researchos", mode="local")
     return TaskRunResult(
         task=task,
         status=scorecard.status,
@@ -98,11 +111,18 @@ def run_benchmark(
     reports_dir: str | Path,
     root: Path = REPO_ROOT,
     controls: bool = False,
+    method_describer: "MethodDescriber | None" = None,
 ) -> list[TaskRunResult]:
     results: list[TaskRunResult] = []
     for task in tasks:
         with session_factory() as session:
-            result = run_local_task(session, task, reports_dir=reports_dir, root=root)
+            result = run_local_task(
+                session,
+                task,
+                reports_dir=reports_dir,
+                root=root,
+                method_describer=method_describer,
+            )
         results.append(result)
         if controls:
             results.extend(build_controls(task, root=root))

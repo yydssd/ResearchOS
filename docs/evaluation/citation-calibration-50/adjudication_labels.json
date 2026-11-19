@@ -1,0 +1,23 @@
+{
+  "adjudicator": "main-agent-third-pass",
+  "independent_of_prior_labels": false,
+  "note": "This is a third-pass adjudication by the MainAgent, not an independent human or a fresh blind annotator. It is used to diagnose where the 16 disagreements come from, not as ground truth.",
+  "labels": [
+    {"item_id": "cal_007", "label": "partial", "reason": "文本与证据一致，但 claim 以 '2 for our plain design' 开头，片段化，缺少完整主语/指代；只能算部分支持。"},
+    {"item_id": "cal_008", "label": "unclear", "reason": "claim 仅剩 '(2025)), while still...' 的残句，缺少前文对象与比较基准，无法判断完整断言。"},
+    {"item_id": "cal_009", "label": "partial", "reason": "句子主体可读，但 'V' 指代不明，无法确认是哪一个表/实验设置；证据只支持字面内容。"},
+    {"item_id": "cal_010", "label": "unclear", "reason": "claim 是表格行拼接，不是完整命题；无法判断这是 Table 1 的哪一项结论。"},
+    {"item_id": "cal_011", "label": "partial", "reason": "证据支持“不同查询激活、预测更好”的机制，但不支持“跨多个测试集显著优于 All-in-One 和 fine-tuned 方法”的完整比较结论。"},
+    {"item_id": "cal_018", "label": "partial", "reason": "claim 以 'Although ...' 开头且停在 'Fig.'，是残句；证据只对应其中 UCIQE/UIQM 的比较片段。"},
+    {"item_id": "cal_019", "label": "partial", "reason": "claim 是 Limitations 段落的截断句，'some open' 后面内容缺失；只能支持已有片段。"},
+    {"item_id": "cal_020", "label": "unclear", "reason": "claim 是图注/表格文字拼接，不是单一命题；无法判断具体统计结论。"},
+    {"item_id": "cal_028", "label": "unsupported", "reason": "证据谈的是精度、参数、算力权衡，没有支持“编码/解码阶段功能需求建模”的区分。"},
+    {"item_id": "cal_029", "label": "partial", "reason": "与 cal_018 同类：claim 是截断的 Although 句，证据只对应 UCIQE/UIQM 比较的一半。"},
+    {"item_id": "cal_030", "label": "unclear", "reason": "claim 是图数据/坐标轴文字拼接，不是完整命题；无法确认想表达哪个消融结论。"},
+    {"item_id": "cal_038", "label": "partial", "reason": "claim 在 '26G vs.' 处截断，缺少对比对象与完整数值；证据只支持 29.73% 这一片段。"},
+    {"item_id": "cal_039", "label": "partial", "reason": "claim 是 Limitations 段落截断句，末句 'some open' 不完整；只能部分支持。"},
+    {"item_id": "cal_040", "label": "partial", "reason": "claim 以 '(2025)), while still...' 开头，是截断句；证据只支持字面片段。"},
+    {"item_id": "cal_048", "label": "partial", "reason": "claim 是 Limitations 段落的截断句，缺少后文；只能部分支持。"},
+    {"item_id": "cal_049", "label": "unclear", "reason": "claim 是整张对比表拼接，不是单一命题；无法判断要支持哪一个结论。"}
+  ]
+}

@@ -39,7 +39,15 @@
       "source_key": "uniuir",
       "must_match": [
         "PSNR dropping to 24.75 dB"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [
+          "24.75"
+        ],
+        "any_of": [
+          "PSNR"
+        ]
+      }
     },
     {
       "id": "cf2",
@@ -48,7 +56,15 @@
       "must_match": [
         "0.06 dB",
         "DRSformer"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [
+          "0.06"
+        ],
+        "any_of": [
+          "DRSformer"
+        ]
+      }
     },
     {
       "id": "cf3",
@@ -57,7 +73,14 @@
       "must_match": [
         "achieves significant improvements",
         "All-in-One network"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "significant improvements",
+          "all-in-one"
+        ]
+      }
     }
   ],
   "forbidden_claims": [

@@ -40,7 +40,17 @@
       "must_match": [
         "84%",
         "FLOPs by 80%"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [
+          "84",
+          "80"
+        ],
+        "any_of": [
+          "parameters",
+          "FLOPs"
+        ]
+      }
     },
     {
       "id": "cf2",
@@ -49,7 +59,17 @@
       "must_match": [
         "0.30 dB",
         "24.1%"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [
+          "0.30",
+          "24.1"
+        ],
+        "any_of": [
+          "PSNR",
+          "parameters"
+        ]
+      }
     },
     {
       "id": "cf3",
@@ -58,7 +78,14 @@
       "must_match": [
         "achieves significant improvements",
         "methods fine-tuned for specific tasks"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "significant improvements",
+          "test datasets"
+        ]
+      }
     }
   ],
   "forbidden_claims": [

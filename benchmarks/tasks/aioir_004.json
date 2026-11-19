@@ -42,7 +42,18 @@
         "0.50 dB",
         "SIDD",
         "DND"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [
+          "0.44",
+          "0.50"
+        ],
+        "any_of": [
+          "SIDD",
+          "DND",
+          "VDN"
+        ]
+      }
     },
     {
       "id": "cf2",
@@ -52,7 +63,16 @@
         "8.94 dB",
         "CBDNet",
         "SIDD"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [
+          "8.94"
+        ],
+        "any_of": [
+          "CBDNet",
+          "SIDD"
+        ]
+      }
     },
     {
       "id": "cf3",
@@ -62,7 +82,16 @@
         "3.27 dB",
         "KinD",
         "LoL"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [
+          "3.27"
+        ],
+        "any_of": [
+          "KinD",
+          "LoL"
+        ]
+      }
     }
   ],
   "forbidden_claims": [

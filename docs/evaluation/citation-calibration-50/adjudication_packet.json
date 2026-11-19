@@ -1,0 +1,301 @@
+{
+  "packet_id": "citation-adjudication-16-v1",
+  "source": "P1 calibration disagreements",
+  "items": [
+    {
+      "item_id": "cal_007",
+      "task_id": "aioir_001",
+      "claim_text": "2 for our plain design, improves the interconnectivity between global-local features, further benefiting overall performance.",
+      "evidence_text": "2 for our plain design, improves the interconnectivity between global-local features, further benefiting overall performance.",
+      "evidence_meta": {
+        "source_version_id": "sv_8eb3277f1e87",
+        "section": "4.2 Ablation Studies",
+        "page_label": "html",
+        "char_start": 701,
+        "char_end": 826
+      },
+      "claim_scope": "image restoration · UP",
+      "claim_conditions": "[\"scale=35.6m\", \"subject_inferred\", \"condition_tier=scale:section-first-mention\"]",
+      "judge_a_label": "partial",
+      "subagent_label": "supported",
+      "subagent_reason": "证据与 claim 一致，plain 设计提升全局与局部特征互连性。"
+    },
+    {
+      "item_id": "cal_008",
+      "task_id": "aioir_001",
+      "claim_text": "(2025)), while still achieving superior restoration accuracy.",
+      "evidence_text": "(2025)), while still achieving superior restoration accuracy.",
+      "evidence_meta": {
+        "source_version_id": "sv_8eb3277f1e87",
+        "section": "3.4 Gated Degradation Adaption",
+        "page_label": "html",
+        "char_start": 363,
+        "char_end": 424
+      },
+      "claim_scope": "image restoration",
+      "claim_conditions": "[\"subject_inferred\"]",
+      "judge_a_label": "partial",
+      "subagent_label": "supported",
+      "subagent_reason": "证据与 claim 一致，仍取得更优复原精度的表述相同。"
+    },
+    {
+      "item_id": "cal_009",
+      "task_id": "aioir_001",
+      "claim_text": "V reports the results of models trained under five degradation conditions directly applied to these test sets.",
+      "evidence_text": "V reports the results of models trained under five degradation conditions directly applied to these test sets.",
+      "evidence_meta": {
+        "source_version_id": "sv_c3f3e75c9119",
+        "section": null,
+        "page_label": "p.12",
+        "char_start": 652,
+        "char_end": 762
+      },
+      "claim_scope": "image restoration · LOL",
+      "claim_conditions": "[\"backbone=transformer\", \"baseline=moce-ir\", \"degradation=light\", \"protocol=zero-shot\", \"scale=23.61m\", \"training=pretraining\", \"subject_inferred\", \"condition_tier=backbone:section-first-mention\", \"condition_tier=baseline:section-first-mention\", \"condition_tier=degradation:section-first-mention\", \"condition_tier=protocol:section-first-mention\", \"condition_tier=scale:section-first-mention\", \"condition_tier=training:section-first-mention\"]",
+      "judge_a_label": "partial",
+      "subagent_label": "supported",
+      "subagent_reason": "证据逐字包含五种退化条件训练后直接用于测试集的表述。"
+    },
+    {
+      "item_id": "cal_010",
+      "task_id": "aioir_001",
+      "claim_text": "Type Method Venue PSNR (↑) SSIM (↑) Task Speciﬁc DetailsNet + Dehaze (DHF) [11] CVPR 2017 13.36 0.5830 DetailsNet + Dehaze (DRF) [11] CVPR 2017 15.68 0.6400 RESCAN + Dehaze (DHF) [25] ECCV 2018 14.72 0.5870 RESCAN + Dehaze (DHF) [25] ECCV 2018 15.91 0.6150 pix2pix [15] CVPR 2017 19.09 0.7100 HRGAN [21] CVPR 2019 21.56 0.8550 Swin-IR [27] CVPR 2021 23.23 0.8685 MPRNet [67] CVPR 2021 21.90 0.8456 Multi Task All-in-One [23] CVPR 2020 24.71 0.8980 TransWeather - 27.96 0.9509 Table 1.",
+      "evidence_text": "Type Method Venue PSNR (↑) SSIM (↑) Task Speciﬁc DetailsNet + Dehaze (DHF) [11] CVPR 2017 13.36 0.5830 DetailsNet + Dehaze (DRF) [11] CVPR 2017 15.68 0.6400 RESCAN + Dehaze (DHF) [25] ECCV 2018 14.72 0.5870 RESCAN + Dehaze (DHF) [25] ECCV 2018 15.91 0.6150 pix2pix [15] CVPR 2017 19.09 0.7100 HRGAN [21] CVPR 2019 21.56 0.8550 Swin-IR [27] CVPR 2021 23.23 0.8685 MPRNet [67] CVPR 2021 21.90 0.8456 Multi Task All-in-One [23] CVPR 2020 24.71 0.8980 TransWeather - 27.96 0.9509 Table 1.",
+      "evidence_meta": {
+        "source_version_id": "sv_92f3ca177730",
+        "section": null,
+        "page_label": "p.6",
+        "char_start": 0,
+        "char_end": 484
+      },
+      "claim_scope": "image restoration · ImageNet · PSNR, SSIM",
+      "claim_conditions": "[\"backbone=transformer\", \"baseline=cnns\", \"degradation=light\", \"scale=31m\", \"training=pretraining\", \"condition_tier=backbone:section-first-mention\", \"condition_tier=baseline:section-first-mention\", \"condition_tier=degradation:section-first-mention\", \"condition_tier=scale:section-first-mention\", \"condition_tier=training:section-first-mention\"]",
+      "judge_a_label": "unclear",
+      "subagent_label": "supported",
+      "subagent_reason": "证据表内方法、出处、PSNR/SSIM 数值与 claim 完全对应。"
+    },
+    {
+      "item_id": "cal_011",
+      "task_id": "aioir_001",
+      "claim_text": "Tran- sWeather achieves signiﬁcant improvements across multi- ple test datasets over both All-in-One network as well as methods ﬁne-tuned for speciﬁc tasks.",
+      "evidence_text": "This shows that different queries activate for different weather degredations helping Tran- sWeather learn the underlying weather condition and give better predictions.",
+      "evidence_meta": {
+        "source_version_id": "sv_92f3ca177730",
+        "section": null,
+        "page_label": "p.7",
+        "char_start": 0,
+        "char_end": 168
+      },
+      "claim_scope": "image restoration · ImageNet · UP",
+      "claim_conditions": "[\"backbone=transformer\", \"baseline=cnns\", \"degradation=light\", \"scale=31m\", \"training=pretraining\", \"condition_tier=backbone:section-first-mention\", \"condition_tier=baseline:section-first-mention\", \"condition_tier=degradation:section-first-mention\", \"condition_tier=scale:section-first-mention\", \"condition_tier=training:section-first-mention\"]",
+      "judge_a_label": "unsupported",
+      "subagent_label": "partial",
+      "subagent_reason": "证据仅称不同查询激活带来更好预测，未支持跨多数据集对比同类方法。"
+    },
+    {
+      "item_id": "cal_018",
+      "task_id": "aioir_002",
+      "claim_text": "Although MLLE [19], NU2Net [11], and HCLR-Net [12] tend to achieve higher UCIQE and UIQM scores, Fig.",
+      "evidence_text": "Although MLLE [19], NU2Net [11], and HCLR-Net [12] tend to achieve higher UCIQE and UIQM scores, Fig.",
+      "evidence_meta": {
+        "source_version_id": "sv_73ac21878d8d",
+        "section": null,
+        "page_label": "p.7",
+        "char_start": 810,
+        "char_end": 911
+      },
+      "claim_scope": "image restoration · LOL",
+      "claim_conditions": "[\"backbone=mamba\", \"degradation=light\", \"scale=0.459b\", \"training=pre-trained\", \"condition_tier=backbone:section-first-mention\", \"condition_tier=degradation:section-first-mention\", \"condition_tier=scale:section-first-mention\", \"condition_tier=training:section-first-mention\"]",
+      "judge_a_label": "partial",
+      "subagent_label": "supported",
+      "subagent_reason": "证据与 claim 一致，三个对比方法 UCIQE/UIQM 分数更高。"
+    },
+    {
+      "item_id": "cal_019",
+      "task_id": "aioir_002",
+      "claim_text": "Limitations: Although TransWeather achieves better per- formance than previous methods, there are still some open.",
+      "evidence_text": "Limitations: Although TransWeather achieves better per- formance than previous methods, there are still some open.",
+      "evidence_meta": {
+        "source_version_id": "sv_4516546e0e5d",
+        "section": null,
+        "page_label": "p.7",
+        "char_start": 581,
+        "char_end": 695
+      },
+      "claim_scope": "image restoration · ImageNet · UP",
+      "claim_conditions": "[\"backbone=transformer\", \"baseline=cnns\", \"degradation=light\", \"scale=31m\", \"training=pretraining\", \"condition_tier=backbone:section-first-mention\", \"condition_tier=baseline:section-first-mention\", \"condition_tier=degradation:section-first-mention\", \"condition_tier=scale:section-first-mention\", \"condition_tier=training:section-first-mention\"]",
+      "judge_a_label": "unclear",
+      "subagent_label": "supported",
+      "subagent_reason": "证据与 claim 一致，TransWeather 仍存在待开放问题。"
+    },
+    {
+      "item_id": "cal_020",
+      "task_id": "aioir_002",
+      "claim_text": "Sample 1 Reference Sample 2 Sample 3 Sample 4 Sample 5 Sample 6 Reference Reference Reference Reference Reference (a) Blur (b) Low Contrast (c) Color Cast (d) Haze (f) Other (e) Low Light (g) Statistics on the main types of distortion in the UIEB dataset Blur 8% Low Contrast 29% Color Cast 28% Haze  29% Low Light  4% Other 2% UIEB Training Dataset Fig.",
+      "evidence_text": "Sample 1 Reference Sample 2 Sample 3 Sample 4 Sample 5 Sample 6 Reference Reference Reference Reference Reference (a) Blur (b) Low Contrast (c) Color Cast (d) Haze (f) Other (e) Low Light (g) Statistics on the main types of distortion in the UIEB dataset Blur 8% Low Contrast 29% Color Cast 28% Haze  29% Low Light  4% Other 2% UIEB Training Dataset Fig.",
+      "evidence_meta": {
+        "source_version_id": "sv_73ac21878d8d",
+        "section": null,
+        "page_label": "p.1",
+        "char_start": 0,
+        "char_end": 354
+      },
+      "claim_scope": "image restoration · LOL",
+      "claim_conditions": "[\"backbone=mamba\", \"degradation=light\", \"scale=0.459b\", \"training=pre-trained\", \"condition_tier=backbone:section-first-mention\", \"condition_tier=degradation:sentence\", \"condition_tier=scale:section-first-mention\", \"condition_tier=training:section-first-mention\"]",
+      "judge_a_label": "unclear",
+      "subagent_label": "supported",
+      "subagent_reason": "证据图中 UIEB 失真类型占比与 claim 文本一致。"
+    },
+    {
+      "item_id": "cal_028",
+      "task_id": "aioir_003",
+      "claim_text": "This distinction separates SASFormer from the above approaches, which primarily improve degrada- tion or task adaptivity without explicitly modeling the different functional requirements of encoding and decoding stages.",
+      "evidence_text": "Thus, SASFormer offers improved average restoration accuracy with fewer parameters, at the expense of higher computational cost, memory usage, and inference time relative to MoCE-IR.",
+      "evidence_meta": {
+        "source_version_id": "sv_2518508e9902",
+        "section": null,
+        "page_label": "p.14",
+        "char_start": 151,
+        "char_end": 333
+      },
+      "claim_scope": "image restoration · LOL · UP",
+      "claim_conditions": "[\"backbone=transformer\", \"baseline=moce-ir\", \"degradation=light\", \"protocol=zero-shot\", \"scale=23.61m\", \"training=pretraining\", \"condition_tier=backbone:section-first-mention\", \"condition_tier=baseline:section-first-mention\", \"condition_tier=degradation:section-first-mention\", \"condition_tier=protocol:section-first-mention\", \"condition_tier=scale:section-first-mention\", \"condition_tier=training:section-first-mention\"]",
+      "judge_a_label": "partial",
+      "subagent_label": "unsupported",
+      "subagent_reason": "证据讲精度、参数与算力权衡，未涉及编解码阶段功能需求建模区分。"
+    },
+    {
+      "item_id": "cal_029",
+      "task_id": "aioir_003",
+      "claim_text": "Although MLLE [19], NU2Net [11], and HCLR-Net [12] tend to achieve higher UCIQE and UIQM scores, Fig.",
+      "evidence_text": "Although MLLE [19], NU2Net [11], and HCLR-Net [12] tend to achieve higher UCIQE and UIQM scores, Fig.",
+      "evidence_meta": {
+        "source_version_id": "sv_46a6377c1bfe",
+        "section": null,
+        "page_label": "p.7",
+        "char_start": 810,
+        "char_end": 911
+      },
+      "claim_scope": "image restoration · LOL",
+      "claim_conditions": "[\"backbone=mamba\", \"degradation=light\", \"scale=0.459b\", \"training=pre-trained\", \"condition_tier=backbone:section-first-mention\", \"condition_tier=degradation:section-first-mention\", \"condition_tier=scale:section-first-mention\", \"condition_tier=training:section-first-mention\"]",
+      "judge_a_label": "partial",
+      "subagent_label": "supported",
+      "subagent_reason": "证据与 claim 一致，三个对比方法 UCIQE/UIQM 分数更高。"
+    },
+    {
+      "item_id": "cal_030",
+      "task_id": "aioir_003",
+      "claim_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 12 26.99 27.76 28.17 28.68 29.34 29.69  29.81  30.06 0.8646 0.8669 0.8723 0.876 0.8809 0.883 0.8842 0.8853 0.85 0.855 0.86 0.865 0.87 0.875 0.88 0.885 0.89 26.5 27 27.5 28 28.5 29 29.5 30 CSA SSA CSA+SSA CSA+SSA +ASSSA CSA+SSA +ASCSA SASFormer (w/o Prompt) SASFormer (w/o Mask Att.) SASFormer PSNR (dB) / SSIM Fig.",
+      "evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 12 26.99 27.76 28.17 28.68 29.34 29.69  29.81  30.06 0.8646 0.8669 0.8723 0.876 0.8809 0.883 0.8842 0.8853 0.85 0.855 0.86 0.865 0.87 0.875 0.88 0.885 0.89 26.5 27 27.5 28 28.5 29 29.5 30 CSA SSA CSA+SSA CSA+SSA +ASSSA CSA+SSA +ASCSA SASFormer (w/o Prompt) SASFormer (w/o Mask Att.) SASFormer PSNR (dB) / SSIM Fig.",
+      "evidence_meta": {
+        "source_version_id": "sv_2518508e9902",
+        "section": null,
+        "page_label": "p.12",
+        "char_start": 0,
+        "char_end": 377
+      },
+      "claim_scope": "image restoration · LOL · PSNR, SSIM",
+      "claim_conditions": "[\"backbone=transformer\", \"baseline=moce-ir\", \"degradation=light\", \"protocol=zero-shot\", \"scale=23.61m\", \"training=pretraining\", \"condition_tier=backbone:section-first-mention\", \"condition_tier=baseline:section-first-mention\", \"condition_tier=degradation:section-first-mention\", \"condition_tier=protocol:section-first-mention\", \"condition_tier=scale:section-first-mention\", \"condition_tier=training:section-first-mention\"]",
+      "judge_a_label": "unclear",
+      "subagent_label": "supported",
+      "subagent_reason": "证据消融图各变体 PSNR/SSIM 数值与 claim 对应一致。"
+    },
+    {
+      "item_id": "cal_038",
+      "task_id": "aioir_004",
+      "claim_text": "Compared with MoCE-IR-S, AnyIR lowers FLOPs by 29.73% (26G vs.",
+      "evidence_text": "Compared with MoCE-IR-S, AnyIR lowers FLOPs by 29.73% (26G vs.",
+      "evidence_meta": {
+        "source_version_id": "sv_561846c82c54",
+        "section": "4.1 State of the Art Comparisons",
+        "page_label": "html",
+        "char_start": 377,
+        "char_end": 439
+      },
+      "claim_scope": "image restoration · Rain100L · DOWN",
+      "claim_conditions": "[\"baseline=moce-ir-s\", \"degradation=15\", \"protocol=zero-shot\", \"scale=2m\", \"condition_tier=baseline:sentence\", \"condition_tier=degradation:section-first-mention\", \"condition_tier=protocol:section-first-mention\", \"condition_tier=scale:section-first-mention\"]",
+      "judge_a_label": "partial",
+      "subagent_label": "supported",
+      "subagent_reason": "证据含较 MoCE-IR-S FLOPs 降 29.73%、26G 的数值。"
+    },
+    {
+      "item_id": "cal_039",
+      "task_id": "aioir_004",
+      "claim_text": "Limitations: Although TransWeather achieves better per- formance than previous methods, there are still some open.",
+      "evidence_text": "Limitations: Although TransWeather achieves better per- formance than previous methods, there are still some open.",
+      "evidence_meta": {
+        "source_version_id": "sv_a6fc9abe20cf",
+        "section": null,
+        "page_label": "p.7",
+        "char_start": 581,
+        "char_end": 695
+      },
+      "claim_scope": "image restoration · ImageNet · UP",
+      "claim_conditions": "[\"backbone=transformer\", \"baseline=cnns\", \"degradation=light\", \"scale=31m\", \"training=pretraining\", \"condition_tier=backbone:section-first-mention\", \"condition_tier=baseline:section-first-mention\", \"condition_tier=degradation:section-first-mention\", \"condition_tier=scale:section-first-mention\", \"condition_tier=training:section-first-mention\"]",
+      "judge_a_label": "unclear",
+      "subagent_label": "supported",
+      "subagent_reason": "证据与 claim 一致，TransWeather 仍存在待开放问题。"
+    },
+    {
+      "item_id": "cal_040",
+      "task_id": "aioir_004",
+      "claim_text": "(2025)), while still achieving superior restoration accuracy.",
+      "evidence_text": "(2025)), while still achieving superior restoration accuracy.",
+      "evidence_meta": {
+        "source_version_id": "sv_561846c82c54",
+        "section": "3.4 Gated Degradation Adaption",
+        "page_label": "html",
+        "char_start": 363,
+        "char_end": 424
+      },
+      "claim_scope": "image restoration",
+      "claim_conditions": "[\"subject_inferred\"]",
+      "judge_a_label": "unclear",
+      "subagent_label": "supported",
+      "subagent_reason": "证据与 claim 一致，仍取得更优复原精度的表述相同。"
+    },
+    {
+      "item_id": "cal_048",
+      "task_id": "aioir_005",
+      "claim_text": "Limitations: Although TransWeather achieves better per- formance than previous methods, there are still some open.",
+      "evidence_text": "Limitations: Although TransWeather achieves better per- formance than previous methods, there are still some open.",
+      "evidence_meta": {
+        "source_version_id": "sv_bb94a5b70ecb",
+        "section": null,
+        "page_label": "p.7",
+        "char_start": 581,
+        "char_end": 695
+      },
+      "claim_scope": "image restoration · ImageNet · UP",
+      "claim_conditions": "[\"backbone=transformer\", \"baseline=cnns\", \"degradation=light\", \"scale=31m\", \"training=pretraining\", \"condition_tier=backbone:section-first-mention\", \"condition_tier=baseline:section-first-mention\", \"condition_tier=degradation:section-first-mention\", \"condition_tier=scale:section-first-mention\", \"condition_tier=training:section-first-mention\"]",
+      "judge_a_label": "partial",
+      "subagent_label": "supported",
+      "subagent_reason": "证据与 claim 一致，TransWeather 仍存在待开放问题。"
+    },
+    {
+      "item_id": "cal_049",
+      "task_id": "aioir_005",
+      "claim_text": "Method Source T90 [4] LSUI [9] PSNR↑SSIM↑LPIPS↓UCIQE↑UIQM↑URanker↑PSNR↑SSIM↑LPIPS↓UCIQE↑UIQM↑URanker↑ WaterNet [4] TIP’19 20.87 0.911 0.157 0.595 2.823 1.371 23.07 0.853 0.221 0.584 2.807 1.398 FUnIE [56] IRAL’20 19.18 0.865 0.179 0.599 3.002 1.157 22.05 0.832 0.239 0.567 2.681 1.083 S-UWnet [57] AAAI’21 18.37 0.753 0.192 0.581 2.432 1.298 21.33 0.884 0.243 0.591 2.719 1.385 Ucolor [8] TIP’21 20.81 0.904 0.160 0.573 3.019 1.416 23.28 0.890 0.211 0.589 2.804 1.201 MLLE [19] TIP’22 18.68 0.855 0.286 0.598 2.854 1.007 22.23 0.835 0.254 0.569 3.071 1.116 PUIE-Net [58] ECCV’22 22.03 0.891 0.241 0.587 2.946 1.462 23.93 0.904 0.206 0.614 2.981 1.418 Ushape [9] TIP’23 20.97 0.864 0.203 0.579 3.067 1.358 24.46 0.901 0.190 0.599 2.994 1.411 PUGAN [10] TIP’23 22.79 0.922 0.193 0.592 3.104 1.347 25.11 0.915 0.184 0.615 3.112 1.309 NU2Net [11] AAAI’23 22.91 0.922 0.174 0.605 3.153 1.517 25.32 0.910 0.162 0.611 3.005 1.413 Semi-UIR [20] CVPR’23 24.19 0.923 0.151 0.568 2.537 1.479 27.08 0.907 0.134 0.614 3.016 1.435 GUPDM [13] ACM MM’23 24.33 0.928 0.133 0.552 3.012 1.306 27.77 0.917 0.138 0.627 3.103 1.466 PromptIR [24] NeurIPS’23 23.46 0.919 0.152 0.571 2.933 1.376 26.69 0.905 0.141 0.594 2.984 1.321 HCLR-Net [12] IJCV’24 23.72 0.917 0.158 0.575 2.537 1.454 26.98 0.904 0.130 0.597 3.272 1.483 MambaIR [40] ECCV’24 23.57 0.922 0.147 0.584 2.851 1.385 26.32 0.905 0.143 0.602 3.056 1.322 DiffUIR [60] CVPR’24 24.05 0.925 0.136 0.592 2.939 1.465 27.19 0.911 0.137 0.605 3.071 1.474 AdaIR [61] ICLR’25 24.16 0.926 0.131 0.587 3.052 1.483 27.55 0.920 0.139 0.599 3.104 1.485 UniUIR (Ours) — 25.11 0.933 0.112 0.601 3.117 1.534 28.42 0.926 0.123 0.610 3.138 1.507 Ucolor [8] suffers from a loss of fine texture details.",
+      "evidence_text": "Method Source T90 [4] LSUI [9] PSNR↑SSIM↑LPIPS↓UCIQE↑UIQM↑URanker↑PSNR↑SSIM↑LPIPS↓UCIQE↑UIQM↑URanker↑ WaterNet [4] TIP’19 20.87 0.911 0.157 0.595 2.823 1.371 23.07 0.853 0.221 0.584 2.807 1.398 FUnIE [56] IRAL’20 19.18 0.865 0.179 0.599 3.002 1.157 22.05 0.832 0.239 0.567 2.681 1.083 S-UWnet [57] AAAI’21 18.37 0.753 0.192 0.581 2.432 1.298 21.33 0.884 0.243 0.591 2.719 1.385 Ucolor [8] TIP’21 20.81 0.904 0.160 0.573 3.019 1.416 23.28 0.890 0.211 0.589 2.804 1.201 MLLE [19] TIP’22 18.68 0.855 0.286 0.598 2.854 1.007 22.23 0.835 0.254 0.569 3.071 1.116 PUIE-Net [58] ECCV’22 22.03 0.891 0.241 0.587 2.946 1.462 23.93 0.904 0.206 0.614 2.981 1.418 Ushape [9] TIP’23 20.97 0.864 0.203 0.579 3.067 1.358 24.46 0.901 0.190 0.599 2.994 1.411 PUGAN [10] TIP’23 22.79 0.922 0.193 0.592 3.104 1.347 25.11 0.915 0.184 0.615 3.112 1.309 NU2Net [11] AAAI’23 22.91 0.922 0.174 0.605 3.153 1.517 25.32 0.910 0.162 0.611 3.005 1.413 Semi-UIR [20] CVPR’23 24.19 0.923 0.151 0.568 2.537 1.479 27.08 0.907 0.134 0.614 3.016 1.435 GUPDM [13] ACM MM’23 24.33 0.928 0.133 0.552 3.012 1.306 27.77 0.917 0.138 0.627 3.103 1.466 PromptIR [24] NeurIPS’23 23.46 0.919 0.152 0.571 2.933 1.376 26.69 0.905 0.141 0.594 2.984 1.321 HCLR-Net [12] IJCV’24 23.72 0.917 0.158 0.575 2.537 1.454 26.98 0.904 0.130 0.597 3.272 1.483 MambaIR [40] ECCV’24 23.57 0.922 0.147 0.584 2.851 1.385 26.32 0.905 0.143 0.602 3.056 1.322 DiffUIR [60] CVPR’24 24.05 0.925 0.136 0.592 2.939 1.465 27.19 0.911 0.137 0.605 3.071 1.474 AdaIR [61] ICLR’25 24.16 0.926 0.131 0.587 3.052 1.483 27.55 0.920 0.139 0.599 3.104 1.485 UniUIR (Ours) — 25.11 0.933 0.112 0.601 3.117 1.534 28.42 0.926 0.123 0.610 3.138 1.507 Ucolor [8] suffers from a loss of fine texture details.",
+      "evidence_meta": {
+        "source_version_id": "sv_5c78cb388dae",
+        "section": null,
+        "page_label": "p.8",
+        "char_start": 0,
+        "char_end": 1721
+      },
+      "claim_scope": "image restoration · LOL · LPIPS, PSNR, SSIM",
+      "claim_conditions": "[\"backbone=mamba\", \"degradation=light\", \"scale=0.459b\", \"training=pre-trained\", \"condition_tier=backbone:section-first-mention\", \"condition_tier=degradation:section-first-mention\", \"condition_tier=scale:section-first-mention\", \"condition_tier=training:section-first-mention\"]",
+      "judge_a_label": "unclear",
+      "subagent_label": "supported",
+      "subagent_reason": "证据对比表各方法六项指标数值与 claim 内容一致。"
+    }
+  ],
+  "label_definitions": {
+    "supported": "The evidence directly entails the claim as written, including its key quantitative value or condition.",
+    "partial": "The evidence supports only part of the claim, a weaker version, or a claim whose added condition is not supported.",
+    "unclear": "The evidence is ambiguous, incomplete, or insufficient for a confident support judgment.",
+    "unsupported": "The evidence contradicts the claim, is unrelated, or does not support the claim."
+  },
+  "instructions": "For each item, read the claim and evidence. Two prior labels are shown: judge A and the independent subagent. Decide which label (supported / partial / unclear / unsupported) is best under the packet label definitions. Do not average the two; adjudicate from the claim-evidence relation. Return exactly one label and a short reason per item."
+}

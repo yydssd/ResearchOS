@@ -1,0 +1,52 @@
+{
+  "adjudicated": {
+    "basis": "blind sub-agent labels + two evidence-grounded disputes",
+    "distribution": {
+      "partial": 2,
+      "supported": 33,
+      "unclear": 0,
+      "unsupported": 0
+    },
+    "lenient": 1.0,
+    "strict": 0.9428571428571428
+  },
+  "disputes": [
+    {
+      "adjudicated": "partial",
+      "claim_id": "report:aioir_005:01",
+      "judge_A": "supported",
+      "judge_B": "partial",
+      "reason": "The report drops the qualifier 'reducing diffusion steps'; the 24.75 dB drop is tied to that setting, so partial.",
+      "subagent": "supported"
+    },
+    {
+      "adjudicated": "partial",
+      "claim_id": "report:aioir_004:03",
+      "judge_A": "supported",
+      "judge_B": "supported",
+      "reason": "The same source footnote says the DeepUPE5 quantitative results in [100] are incorrect; the claimed 0.69 dB gap cannot be treated as a clean supported comparison.",
+      "subagent": "partial"
+    }
+  ],
+  "n": 35,
+  "note": "The sub-agent is an independent model annotator, not a human calibration study. The adjudicated estimate is reported separately and must not be relabeled as human-verified.",
+  "schema": "report-citation-support-calibration-v1",
+  "subagent": {
+    "agreement_with_A": {
+      "agree": 34,
+      "n": 35,
+      "rate": 0.9714285714285714
+    },
+    "agreement_with_B": {
+      "agree": 33,
+      "n": 35,
+      "rate": 0.9428571428571428
+    },
+    "distribution": {
+      "partial": 1,
+      "supported": 34,
+      "unclear": 0,
+      "unsupported": 0
+    }
+  }
+}

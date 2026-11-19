@@ -116,18 +116,45 @@ class AsyncProviderDescriber:
             Message(role="system", content=SYSTEM_PROMPT),
             Message(role="user", content=build_prompt(chunks)),
         ]
+
+        def _usage() -> tuple[float | None, int | None, int | None]:
+            return (
+                getattr(self._provider, "last_cost_usd", None),
+                getattr(self._provider, "last_prompt_tokens", None),
+                getattr(self._provider, "last_completion_tokens", None),
+            )
+
         try:
             response = asyncio.run(
                 self._provider.generate(messages, response_model=MethodDescriptionResponse)
             )
         except Exception as exc:  # noqa: BLE001 - surfaced as an event, never swallowed
-            return DescriptionAttempt(response=None, error=f"{type(exc).__name__}: {exc}")
+            cost, prompt_tokens, completion_tokens = _usage()
+            return DescriptionAttempt(
+                response=None,
+                error=f"{type(exc).__name__}: {exc}",
+                cost_usd=cost,
+                prompt_tokens=prompt_tokens,
+                completion_tokens=completion_tokens,
+            )
         if not isinstance(response, MethodDescriptionResponse):
             # A provider that ignores `response_model` must not smuggle a dict in.
             try:
                 response = MethodDescriptionResponse.model_validate(response)
             except Exception as exc:  # noqa: BLE001
-                return DescriptionAttempt(response=None, error=f"schema: {exc}")
-        cost = getattr(self._provider, "last_cost_usd", None)
-        return DescriptionAttempt(response=response, cost_usd=cost)
+                cost, prompt_tokens, completion_tokens = _usage()
+                return DescriptionAttempt(
+                    response=None,
+                    error=f"schema: {exc}",
+                    cost_usd=cost,
+                    prompt_tokens=prompt_tokens,
+                    completion_tokens=completion_tokens,
+                )
+        cost, prompt_tokens, completion_tokens = _usage()
+        return DescriptionAttempt(
+            response=response,
+            cost_usd=cost,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+        )
 

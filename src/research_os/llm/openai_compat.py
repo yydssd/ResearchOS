@@ -39,8 +39,18 @@ class OpenAICompatibleProvider:
         self._client = client
         self._timeout = timeout
         self.last_cost_usd: float | None = None
+        # None = "usage not reported": a missing usage field is kept None rather
+        # than defaulted to 0, so the budget can tell "unmeasured" from "zero".
+        self.last_prompt_tokens: int | None = None
+        self.last_completion_tokens: int | None = None
 
     async def generate(self, messages: list[Message], response_model: type | None = None) -> Any:
+        # Reset at the start of every call: an early failure (non-200, bad JSON,
+        # timeout) must not leave the previous call's usage/cost visible on this
+        # attempt. Late failures below therefore read None, not stale state.
+        self.last_cost_usd = None
+        self.last_prompt_tokens = None
+        self.last_completion_tokens = None
         payload = {
             "model": self._model,
             "messages": [{"role": m.role, "content": m.content} for m in messages],
@@ -63,13 +73,18 @@ class OpenAICompatibleProvider:
                 await client.aclose()
         if response.status_code != 200:
             raise RuntimeError(f"model returned {response.status_code}: {response.text[:200]}")
-        content = response.json()["choices"][0]["message"]["content"]
+        body = response.json()
+        content = body["choices"][0]["message"]["content"]
         try:
             data = json.loads(content)
         except json.JSONDecodeError as exc:
             raise RuntimeError(f"model answer was not json: {content[:200]}") from exc
-        self.last_cost_usd = self._cost(response.json().get("usage") or {})
-        return MethodDescriptionResponse.model_validate(data)
+        schema = response_model or MethodDescriptionResponse
+        usage = body.get("usage")
+        self.last_prompt_tokens = usage.get("prompt_tokens") if usage else None
+        self.last_completion_tokens = usage.get("completion_tokens") if usage else None
+        self.last_cost_usd = self._cost(usage or {})
+        return schema.model_validate(data)
 
     def _cost(self, usage: dict) -> float | None:
         if self.price_per_million is None:

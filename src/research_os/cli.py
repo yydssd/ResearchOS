@@ -249,11 +249,13 @@ def _cmd_bench(args: argparse.Namespace) -> int:
         db_url = "sqlite:///" + str((out_dir / "bench.db").resolve())
     init_db(url=db_url)
     tasks = select_tasks(args.tasks, args.task or None)
+    describer = build_describer(settings)
     results = run_benchmark(
         session_scope,
         tasks,
         reports_dir=out_dir / "memos",
         controls=args.controls,
+        method_describer=describer,
     )
     json_path, markdown_path = write_scorecards(results, out_dir)
     for result in results:
@@ -330,7 +332,7 @@ def main(argv: list[str] | None = None) -> int:
     p_bench = sub.add_parser("bench", help="run P8 benchmark tasks and write scorecards")
     p_bench.add_argument("--tasks", default="benchmarks/tasks", help="task directory")
     p_bench.add_argument("--out", default="reports/bench", help="scorecard and memo directory")
-    p_bench.add_argument("--task", action="append", default=[], help="only these task ids (repeatable)")
+    p_bench.add_argument("--task", "--task-id", dest="task", action="append", default=[], help="only these task ids (repeatable)")
     p_bench.add_argument("--controls", action="store_true", help="also score the extractive controls")
     p_bench.add_argument("--db", default=None, help="database URL or path (default: <out>/bench.db)")
     p_bench.set_defaults(func=_cmd_bench)

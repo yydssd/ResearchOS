@@ -1,0 +1,403 @@
+{
+  "corpus": "p8_seed_6_papers",
+  "annotation_status": "PROVISIONAL",
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "l3_status": "CONFIG_GATED (describer=none)",
+  "count": 24,
+  "locator_note": "char_start/char_end 与 abs_char_start/abs_char_end 一致，指向仓库管线提取的合并纯文本（HTML 经 load_html 解析，PDF 经 PyMuPDF 提取并清洗控制字符）；由 .pytest_tmp_p2/extract_seed.py 按 local_path 重新生成。PDF 无章节标题时 section 回退为页码标签（p.N）。",
+  "papers": [
+    {
+      "paper_key": "anyir",
+      "arxiv_id": "2504.14249",
+      "local_path": "data/html/v1h-127e9934096c691c.html"
+    },
+    {
+      "paper_key": "sasformer",
+      "arxiv_id": "sv_f06d5bbb7e4e.pdf",
+      "local_path": "data/pdfs/sv_f06d5bbb7e4e.pdf"
+    },
+    {
+      "paper_key": "transweather",
+      "arxiv_id": "v1-090e76182503c55a.pdf",
+      "local_path": "data/pdfs/v1-090e76182503c55a.pdf"
+    },
+    {
+      "paper_key": "weatherprompt",
+      "arxiv_id": "2411.07445",
+      "local_path": "data/html/v1h-783e90937e71b9ac.html"
+    },
+    {
+      "paper_key": "uniuir",
+      "arxiv_id": "sv_0dc6f4b68fe5.pdf",
+      "local_path": "data/pdfs/sv_0dc6f4b68fe5.pdf"
+    },
+    {
+      "paper_key": "lerf",
+      "arxiv_id": "v1-438c5c0e00eaed3f.pdf",
+      "local_path": "data/pdfs/v1-438c5c0e00eaed3f.pdf"
+    }
+  ],
+  "cells": [
+    {
+      "paper_key": "anyir",
+      "arxiv_id": "2504.14249",
+      "layer": "L1",
+      "state": "present",
+      "locator": {
+        "section": "Abstract",
+        "char_start": 1352,
+        "char_end": 1378,
+        "abs_char_start": 1352,
+        "abs_char_end": 1378,
+        "quote": "our approach, termed AnyIR"
+      },
+      "note": "摘要显式命名：our approach, termed AnyIR，命中命名构式，方法身份明确。"
+    },
+    {
+      "paper_key": "anyir",
+      "arxiv_id": "2504.14249",
+      "layer": "L2",
+      "state": "present",
+      "locator": {
+        "section": "Abstract",
+        "char_start": 1529,
+        "char_end": 1554,
+        "abs_char_start": 1529,
+        "abs_char_end": 1554,
+        "quote": "joint embedding mechanism"
+      },
+      "note": "摘要出现 joint embedding mechanism 等结构组件名词，L2 present。"
+    },
+    {
+      "paper_key": "anyir",
+      "arxiv_id": "2504.14249",
+      "layer": "L3",
+      "state": "absent",
+      "locator": {
+        "section": "Abstract",
+        "char_start": 1352,
+        "char_end": 1378,
+        "abs_char_start": 1352,
+        "abs_char_end": 1378,
+        "quote": "our approach, termed AnyIR"
+      },
+      "note": "配置缺口：describer=none，管线未产出 L3；非论文无 L3。此处为方法命名句，无 L3 结构化描述点。"
+    },
+    {
+      "paper_key": "anyir",
+      "arxiv_id": "2504.14249",
+      "layer": "L4",
+      "state": "present",
+      "locator": {
+        "section": "Abstract",
+        "char_start": 2377,
+        "char_end": 2412,
+        "abs_char_start": 2377,
+        "abs_char_end": 2412,
+        "quote": "https://github.com/Amazingren/AnyIR"
+      },
+      "note": "摘要给出代码仓库 URL（github.com/Amazingren/AnyIR），可复现设置齐备。"
+    },
+    {
+      "paper_key": "sasformer",
+      "arxiv_id": "sv_f06d5bbb7e4e.pdf",
+      "layer": "L1",
+      "state": "present",
+      "locator": {
+        "section": "p.1",
+        "char_start": 780,
+        "char_end": 800,
+        "abs_char_start": 780,
+        "abs_char_end": 800,
+        "quote": "we propose SASFormer"
+      },
+      "note": "摘要写明 we propose SASFormer，专有方法名可定位，L1 present。"
+    },
+    {
+      "paper_key": "sasformer",
+      "arxiv_id": "sv_f06d5bbb7e4e.pdf",
+      "layer": "L2",
+      "state": "present",
+      "locator": {
+        "section": "p.2",
+        "char_start": 7584,
+        "char_end": 7612,
+        "abs_char_start": 7584,
+        "abs_char_end": 7612,
+        "quote": "encoder–decoder architecture"
+      },
+      "note": "p.2 描述 encoder–decoder architecture 与选择性注意力组件，L2 present。"
+    },
+    {
+      "paper_key": "sasformer",
+      "arxiv_id": "sv_f06d5bbb7e4e.pdf",
+      "layer": "L3",
+      "state": "absent",
+      "locator": {
+        "section": "p.1",
+        "char_start": 780,
+        "char_end": 800,
+        "abs_char_start": 780,
+        "abs_char_end": 800,
+        "quote": "we propose SASFormer"
+      },
+      "note": "配置缺口：describer=none，管线未产出 L3；非论文无 L3。此处为方法命名句，无 L3 结构化描述点。"
+    },
+    {
+      "paper_key": "sasformer",
+      "arxiv_id": "sv_f06d5bbb7e4e.pdf",
+      "layer": "L4",
+      "state": "present",
+      "locator": {
+        "section": "p.1",
+        "char_start": 3470,
+        "char_end": 3506,
+        "abs_char_start": 3470,
+        "abs_char_end": 3506,
+        "quote": "https://github.com/TxpHome/SASFormer"
+      },
+      "note": "p.1 给出仓库 URL；实现细节含 RTX4090、lr 1e-4、Adam、batch 12。"
+    },
+    {
+      "paper_key": "transweather",
+      "arxiv_id": "v1-090e76182503c55a.pdf",
+      "layer": "L1",
+      "state": "present",
+      "locator": {
+        "section": "p.1",
+        "char_start": 891,
+        "char_end": 914,
+        "abs_char_start": 891,
+        "abs_char_end": 914,
+        "quote": "we propose TransWeather"
+      },
+      "note": "摘要写明 we propose TransWeather，方法名在命名句中显式给出。"
+    },
+    {
+      "paper_key": "transweather",
+      "arxiv_id": "v1-090e76182503c55a.pdf",
+      "layer": "L2",
+      "state": "present",
+      "locator": {
+        "section": "p.1",
+        "char_start": 2680,
+        "char_end": 2710,
+        "abs_char_start": 2680,
+        "abs_char_end": 2710,
+        "quote": "a single encoder and a decoder"
+      },
+      "note": "p.1 描述 single encoder and a decoder 与 transformer blocks，L2 present。"
+    },
+    {
+      "paper_key": "transweather",
+      "arxiv_id": "v1-090e76182503c55a.pdf",
+      "layer": "L3",
+      "state": "absent",
+      "locator": {
+        "section": "p.1",
+        "char_start": 891,
+        "char_end": 914,
+        "abs_char_start": 891,
+        "abs_char_end": 914,
+        "quote": "we propose TransWeather"
+      },
+      "note": "配置缺口：describer=none，管线未产出 L3；非论文无 L3。此处为方法命名句，无 L3 结构化描述点。"
+    },
+    {
+      "paper_key": "transweather",
+      "arxiv_id": "v1-090e76182503c55a.pdf",
+      "layer": "L4",
+      "state": "present",
+      "locator": {
+        "section": "p.5",
+        "char_start": 23741,
+        "char_end": 23793,
+        "abs_char_start": 23741,
+        "abs_char_end": 23793,
+        "quote": "an Adam optimizer [17] and a learning rate of 0.0002"
+      },
+      "note": "p.5 实现细节：Adam、lr 0.0002、200 epochs、batch 32、RTX 8000。"
+    },
+    {
+      "paper_key": "weatherprompt",
+      "arxiv_id": "2411.07445",
+      "layer": "L1",
+      "state": "present",
+      "locator": {
+        "section": "Abstract",
+        "char_start": 1035,
+        "char_end": 1089,
+        "abs_char_start": 1035,
+        "abs_char_end": 1089,
+        "quote": "adaptive degradation-aware self-prompting model (ADSM)"
+      },
+      "note": "摘要给出全称与缩写 ADSM：self-prompting model (ADSM)，身份明确。"
+    },
+    {
+      "paper_key": "weatherprompt",
+      "arxiv_id": "2411.07445",
+      "layer": "L2",
+      "state": "present",
+      "locator": {
+        "section": "Abstract",
+        "char_start": 1665,
+        "char_end": 1690,
+        "abs_char_start": 1665,
+        "abs_char_end": 1690,
+        "quote": "cross-attention mechanism"
+      },
+      "note": "摘要出现 cross-attention mechanism、LPGs 等结构组件，L2 present。"
+    },
+    {
+      "paper_key": "weatherprompt",
+      "arxiv_id": "2411.07445",
+      "layer": "L3",
+      "state": "absent",
+      "locator": {
+        "section": "Abstract",
+        "char_start": 1035,
+        "char_end": 1089,
+        "abs_char_start": 1035,
+        "abs_char_end": 1089,
+        "quote": "adaptive degradation-aware self-prompting model (ADSM)"
+      },
+      "note": "配置缺口：describer=none，管线未产出 L3；非论文无 L3。此处为方法命名句，无 L3 结构化描述点。"
+    },
+    {
+      "paper_key": "weatherprompt",
+      "arxiv_id": "2411.07445",
+      "layer": "L4",
+      "state": "present",
+      "locator": {
+        "section": "IV-A Implementation Details",
+        "char_start": 23365,
+        "char_end": 23386,
+        "abs_char_start": 23365,
+        "abs_char_end": 23386,
+        "quote": "NVIDIA Tesla A800 GPU"
+      },
+      "note": "IV-A 实现细节：A800 GPU、AdamW、迭代数与学习率，L4 present。"
+    },
+    {
+      "paper_key": "uniuir",
+      "arxiv_id": "sv_0dc6f4b68fe5.pdf",
+      "layer": "L1",
+      "state": "present",
+      "locator": {
+        "section": "p.1",
+        "char_start": 568,
+        "char_end": 584,
+        "abs_char_start": 568,
+        "abs_char_end": 584,
+        "quote": "termed as UniUIR"
+      },
+      "note": "摘要写明 termed as UniUIR，命名构式闭合，方法身份可定位。"
+    },
+    {
+      "paper_key": "uniuir",
+      "arxiv_id": "sv_0dc6f4b68fe5.pdf",
+      "layer": "L2",
+      "state": "present",
+      "locator": {
+        "section": "p.1",
+        "char_start": 891,
+        "char_end": 907,
+        "abs_char_start": 891,
+        "abs_char_end": 907,
+        "quote": "gating mechanism"
+      },
+      "note": "摘要出现 gating mechanism 与 MMoE 模块等组件，L2 present。"
+    },
+    {
+      "paper_key": "uniuir",
+      "arxiv_id": "sv_0dc6f4b68fe5.pdf",
+      "layer": "L3",
+      "state": "absent",
+      "locator": {
+        "section": "p.1",
+        "char_start": 568,
+        "char_end": 584,
+        "abs_char_start": 568,
+        "abs_char_end": 584,
+        "quote": "termed as UniUIR"
+      },
+      "note": "配置缺口：describer=none，管线未产出 L3；非论文无 L3。此处为方法命名句，无 L3 结构化描述点。"
+    },
+    {
+      "paper_key": "uniuir",
+      "arxiv_id": "sv_0dc6f4b68fe5.pdf",
+      "layer": "L4",
+      "state": "present",
+      "locator": {
+        "section": "p.7",
+        "char_start": 35107,
+        "char_end": 35129,
+        "abs_char_start": 35107,
+        "abs_char_end": 35129,
+        "quote": "8 NVIDIA RTX 3090 GPUs"
+      },
+      "note": "p.7 实现细节：8×RTX 3090、AdamW、lr 2e-4、batch 8，L4 present。"
+    },
+    {
+      "paper_key": "lerf",
+      "arxiv_id": "v1-438c5c0e00eaed3f.pdf",
+      "layer": "L1",
+      "state": "present",
+      "locator": {
+        "section": "p.1",
+        "char_start": 1967,
+        "char_end": 1982,
+        "abs_char_start": 1967,
+        "abs_char_end": 1982,
+        "quote": "named as MIRNet"
+      },
+      "note": "摘要写明 method, named as MIRNet，显式命名，L1 present。"
+    },
+    {
+      "paper_key": "lerf",
+      "arxiv_id": "v1-438c5c0e00eaed3f.pdf",
+      "layer": "L2",
+      "state": "present",
+      "locator": {
+        "section": "p.1",
+        "char_start": 1337,
+        "char_end": 1363,
+        "abs_char_start": 1337,
+        "abs_char_end": 1363,
+        "quote": "multi-scale residual block"
+      },
+      "note": "p.1 出现 multi-scale residual block 等结构块，L2 present。"
+    },
+    {
+      "paper_key": "lerf",
+      "arxiv_id": "v1-438c5c0e00eaed3f.pdf",
+      "layer": "L3",
+      "state": "absent",
+      "locator": {
+        "section": "p.1",
+        "char_start": 1967,
+        "char_end": 1982,
+        "abs_char_start": 1967,
+        "abs_char_end": 1982,
+        "quote": "named as MIRNet"
+      },
+      "note": "配置缺口：describer=none，管线未产出 L3；非论文无 L3。此处为方法命名句，无 L3 结构化描述点。"
+    },
+    {
+      "paper_key": "lerf",
+      "arxiv_id": "v1-438c5c0e00eaed3f.pdf",
+      "layer": "L4",
+      "state": "present",
+      "locator": {
+        "section": "p.1",
+        "char_start": 2182,
+        "char_end": 2213,
+        "abs_char_start": 2182,
+        "abs_char_end": 2213,
+        "quote": "https://github.com/swz30/MIRNet"
+      },
+      "note": "摘要给出仓库 URL；实现细节含 Adam、7×10^5 迭代、batch 16。"
+    }
+  ],
+  "overlap_note": "与 40 篇域级 labels（tests/fixtures/method_acquisition/labels.json）唯一重叠论文为 2504.14249（anyir）；该篇在本文件分母内独立标注，未抄录 40 篇的 L1–L4 结果，40 篇 labels.json 未被读写或合并。"
+}

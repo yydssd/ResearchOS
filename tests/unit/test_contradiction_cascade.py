@@ -237,3 +237,35 @@ def test_every_shared_kind_confirmed_still_reaches_a_true_contradiction():
     result = assess_pair(a, b)
 
     assert result.relationship is ContradictionType.TRUE_CONTRADICTION
+
+
+def test_assessment_orientation_is_content_canonical():
+    """The same content pair must keep the same A/B slots however it is passed in.
+
+    The endpoint order used to follow the call argument order, so swapping the
+    two claims mirrored `claim_a_id`/`claim_b_id` and the side-bound copy
+    ("dataset differs: X vs Y"); a later run that hit the pair the other way
+    around then rendered a different memo. `relationship` is symmetric and
+    cannot expose this, so the pin is on the endpoint ids and the explanation.
+    """
+    a = Claim(
+        id="claim-rain100h",
+        text="rain100h observation",
+        status=ClaimStatus.SUPPORTED,
+        identity_key="restormer|image restoration|rain100h|psnr|UP|backbone=transformer|psnr=39.18",
+    )
+    b = Claim(
+        id="claim-sidd",
+        text="sidd observation",
+        status=ClaimStatus.SUPPORTED,
+        identity_key="restormer|image restoration|sidd|psnr|LEVEL|backbone=cnn|psnr=38.50",
+    )
+
+    forward = assess_pair(a, b)
+    reverse = assess_pair(b, a)
+
+    assert forward is not None
+    assert reverse is not None
+    assert forward.claim_a_id == reverse.claim_a_id
+    assert forward.claim_b_id == reverse.claim_b_id
+    assert forward.explanation == reverse.explanation

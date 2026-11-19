@@ -1,0 +1,86 @@
+{
+  "schema": "report-citation-support-user-adjudication-v1",
+  "actor": "user",
+  "date": "2026-11-19",
+  "scope": {
+    "kind": "claim-samples",
+    "n": 2,
+    "claim_ids": [
+      "report:aioir_005:01",
+      "report:aioir_004:03"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "report:aioir_005:01",
+      "task_id": "aioir_005",
+      "prior_labels": {
+        "judge_A": "supported",
+        "judge_B": "partial",
+        "subagent": "supported",
+        "calibration_json": "partial"
+      },
+      "user_label": "partial",
+      "user_reason": "The report drops the qualifier 'reducing diffusion steps'; the 24.75 dB PSNR drop is bound to that setting, so the sentence as printed is not fully supported by the cited passage.",
+      "source_basis": "same source passage; qualifier present in evidence, absent in claim"
+    },
+    {
+      "claim_id": "report:aioir_004:03",
+      "task_id": "aioir_004",
+      "prior_labels": {
+        "judge_A": "supported",
+        "judge_B": "supported",
+        "subagent": "partial",
+        "calibration_json": "partial"
+      },
+      "user_label": "partial",
+      "user_reason": "The footnote in the same passage states that the DeepUPE5 quantitative results in [100] are incorrect, so the claimed 0.69 dB gap is not a clean comparison and cannot be read as fully supported.",
+      "source_basis": "footnote in the cited passage invalidates the quantitative comparison"
+    }
+  ],
+  "summary": {
+    "n": 35,
+    "distribution": {
+      "supported": 33,
+      "partial": 2,
+      "unsupported": 0,
+      "unclear": 0
+    },
+    "strict": 0.9428571428571428,
+    "strict_fraction": "33/35",
+    "lenient": 1.0,
+    "label_basis": "user-adjudicated (2 claims) on top of model judge A/B and blind sub-agent labels",
+    "resolved_conflicts": 2,
+    "unresolved_conflicts": 0
+  },
+  "provenance": {
+    "derived_from": [
+      "docs/evaluation/report-support-full/judge_A_labels.json",
+      "docs/evaluation/report-support-full/judge_B_labels.json",
+      "docs/evaluation/report-support-full/labels_subagent.json",
+      "docs/evaluation/report-support-full/calibration.json",
+      "docs/evaluation/report-support-full/score.json"
+    ],
+    "upstream_sha256": {
+      "calibration.json": "25f318993a3d9a5ddd37e844b9dcb4112d1634236aa80cea12fe7312ba058bf3",
+      "score.json": "dc725bde8830e8c03be11a5db1aa2188667f0f8c33219cea8e8dac914117cb10"
+    },
+    "unchanged_by_this_file": [
+      "docs/evaluation/report-support-full/calibration.json",
+      "docs/evaluation/report-support-full/score.json"
+    ],
+    "note": "This file only records the human (user) sign-off on two disputed claims. It does not modify calibration.json or score.json, and it does not re-run any judge."
+  },
+  "effect": {
+    "report_citation_support": "SCREENING_ONLY",
+    "p8": "PARTIAL",
+    "upgraded_metrics": [],
+    "human_calibration": false,
+    "reason": "Two user-adjudicated claims do not constitute a human calibration study (n>=30 human labels with Cohen kappa>=0.60). The report-level support metric therefore stays SCREENING_ONLY and must not be used as a main metric."
+  },
+  "notes": [
+    "Both disputes were resolved on evidence contained in the cited passage, not by majority vote across A/B/sub-agent.",
+    "Lenient reading (partial counted as acceptable) is 1.0; strict reading (partial counted as not supported) is 33/35 = 0.9429.",
+    "P3 scorecard per-task values are generated-time NOT_MEASURED and are not backfilled from this file."
+  ]
+}

@@ -59,6 +59,25 @@ def _parts(claim: Claim) -> list[str]:
     return (claim.identity_key or "").split("|")
 
 
+def _claim_order_key(claim: Claim) -> tuple:
+    """Canonical A/B orientation key for a claim, content first, id last.
+
+    The endpoint slots a pair is stored in are a content property, not an
+    arrival-order property: the same two claims assessed in either call order
+    must land in the same slots, otherwise side-bound copy ("dataset differs:
+    X vs Y", "direction not stated on side A") mirrors between runs and the
+    memo is not reproducible. The per-round claim id appears only as the final
+    tiebreak, so it acts solely when two claims carry identical content.
+    """
+    return (
+        claim.identity_key or "",
+        claim.scope or "",
+        tuple(claim.conditions),
+        claim.text,
+        claim.id,
+    )
+
+
 def _subject(claim: Claim) -> str | None:
     parts = _parts(claim)
     return (parts[0] or None) if len(parts) >= 7 else None
@@ -169,6 +188,12 @@ def assess_pair(a: Claim, b: Claim) -> ContradictionAssessment | None:
     executable: dataset and conditions are facts, an opposite direction is only a
     surface clash, and a missing condition is never read as an agreeing one.
     """
+    # Canonicalize orientation before the cascade: content decides which claim
+    # occupies slot A, not the order the pair arrived in. The same pair assessed
+    # the other way around then stores the same A/B ids and the same side-bound
+    # explanation. `pair_candidates` keeps its own id-ordered enumeration; this
+    # only fixes the slot assignment inside one assessment.
+    a, b = sorted((a, b), key=_claim_order_key)
     datasets_a, datasets_b = _datasets(a), _datasets(b)
     metrics_a, metrics_b = _metrics(a), _metrics(b)
     if not datasets_a or not datasets_b or not metrics_a or not metrics_b:

@@ -1,0 +1,218 @@
+{
+  "annotator": "independent-subagent",
+  "blind_to_judge": true,
+  "labels": {
+    "report:aioir_001:01": "supported",
+    "report:aioir_001:02": "supported",
+    "report:aioir_001:03": "supported",
+    "report:aioir_001:04": "supported",
+    "report:aioir_001:05": "supported",
+    "report:aioir_002:01": "supported",
+    "report:aioir_002:02": "supported",
+    "report:aioir_002:03": "supported",
+    "report:aioir_002:04": "supported",
+    "report:aioir_002:05": "supported",
+    "report:aioir_002:06": "supported",
+    "report:aioir_002:07": "supported",
+    "report:aioir_003:01": "supported",
+    "report:aioir_003:02": "supported",
+    "report:aioir_003:03": "supported",
+    "report:aioir_003:04": "supported",
+    "report:aioir_003:05": "supported",
+    "report:aioir_003:06": "supported",
+    "report:aioir_003:07": "supported",
+    "report:aioir_004:01": "supported",
+    "report:aioir_004:02": "supported",
+    "report:aioir_004:03": "partial",
+    "report:aioir_004:04": "supported",
+    "report:aioir_004:05": "supported",
+    "report:aioir_004:06": "supported",
+    "report:aioir_004:07": "supported",
+    "report:aioir_004:08": "supported",
+    "report:aioir_005:01": "supported",
+    "report:aioir_005:02": "supported",
+    "report:aioir_005:03": "supported",
+    "report:aioir_005:04": "supported",
+    "report:aioir_005:05": "supported",
+    "report:aioir_005:06": "supported",
+    "report:aioir_005:07": "supported",
+    "report:aioir_005:08": "supported"
+  },
+  "items": [
+    {
+      "claim_id": "report:aioir_001:01",
+      "label": "supported",
+      "reason": "Verb: four benchmarks, SOTA, 84% fewer params and 80% fewer FLOPs all match source."
+    },
+    {
+      "claim_id": "report:aioir_001:02",
+      "label": "supported",
+      "reason": "0.30 dB average PSNR gain and 24.1% parameter reduction vs MEASNet stated verbatim."
+    },
+    {
+      "claim_id": "report:aioir_001:03",
+      "label": "supported",
+      "reason": "0.22/0.36/1.01 dB gains over MoCE-IR on 3/5/11-degradation sets match source values."
+    },
+    {
+      "claim_id": "report:aioir_001:04",
+      "label": "supported",
+      "reason": "1.97 vs 1.34 FPS matches; ratio ~1.47 is consistent with 'nearly 50%'."
+    },
+    {
+      "claim_id": "report:aioir_001:05",
+      "label": "supported",
+      "reason": "41-42 s to 30 s at sigma 15/25/50 with over 25% gain matches source; arithmetic holds."
+    },
+    {
+      "claim_id": "report:aioir_002:01",
+      "label": "supported",
+      "reason": "0.37 dB gain of ADSM over DehazeFormer on RESIDE-6K stated verbatim."
+    },
+    {
+      "claim_id": "report:aioir_002:02",
+      "label": "supported",
+      "reason": "1.13 dB gain over WeatherDiff on Raindrop-A stated verbatim."
+    },
+    {
+      "claim_id": "report:aioir_002:03",
+      "label": "supported",
+      "reason": "PSNR/SSIM in Tables 1-3 mapped to Test1, Snow100K-L, RainDrop exactly as source."
+    },
+    {
+      "claim_id": "report:aioir_002:04",
+      "label": "supported",
+      "reason": "256x256 feed-forward inference-time definition matches source wording."
+    },
+    {
+      "claim_id": "report:aioir_002:05",
+      "label": "supported",
+      "reason": "Five named datasets and UIF/UIQI superiority match the source sentence."
+    },
+    {
+      "claim_id": "report:aioir_002:06",
+      "label": "supported",
+      "reason": "Qualitative raindrop-removal superiority restates the Fig. 8 caption assertion."
+    },
+    {
+      "claim_id": "report:aioir_002:07",
+      "label": "supported",
+      "reason": "Latent prompts focusing on target task without extra pairs or prompts restated faithfully."
+    },
+    {
+      "claim_id": "report:aioir_003:01",
+      "label": "supported",
+      "reason": "1.60 dB over MoCE-IR tied to cross-degradation generalization, as in source."
+    },
+    {
+      "claim_id": "report:aioir_003:02",
+      "label": "supported",
+      "reason": "Superior qualitative and quantitative results vs SOTA UIR methods stated verbatim."
+    },
+    {
+      "claim_id": "report:aioir_003:03",
+      "label": "supported",
+      "reason": "Degradation type, property and caption prompt types match the source sentence."
+    },
+    {
+      "claim_id": "report:aioir_003:04",
+      "label": "supported",
+      "reason": "Same 0.22/0.36/1.01 dB values over MoCE-IR as source; restates 001:03."
+    },
+    {
+      "claim_id": "report:aioir_003:05",
+      "label": "supported",
+      "reason": "0.51 and 1.17 dB ablation gains for ASSSA/ASCSA match source."
+    },
+    {
+      "claim_id": "report:aioir_003:06",
+      "label": "supported",
+      "reason": "Five datasets plus UIF/UIQI superiority match source; restates 002:05."
+    },
+    {
+      "claim_id": "report:aioir_003:07",
+      "label": "supported",
+      "reason": "29.6924 to 30.0593 dB with three prompts and marginal further gains match source."
+    },
+    {
+      "claim_id": "report:aioir_004:01",
+      "label": "supported",
+      "reason": "0.44 dB on SIDD and 0.50 dB on DND vs VDN match source verbatim."
+    },
+    {
+      "claim_id": "report:aioir_004:02",
+      "label": "supported",
+      "reason": "8.94 dB on SIDD and 1.82 dB on DND vs CBDNet match source verbatim."
+    },
+    {
+      "claim_id": "report:aioir_004:03",
+      "label": "partial",
+      "reason": "3.27 dB vs KinD holds, but source footnote says DeepUPE5 scores are incorrect."
+    },
+    {
+      "claim_id": "report:aioir_004:04",
+      "label": "supported",
+      "reason": "0.45/0.74/0.22 dB at x2/x3/x4 vs LP-KPN match source."
+    },
+    {
+      "claim_id": "report:aioir_004:05",
+      "label": "supported",
+      "reason": "Table-to-dataset mapping matches source; restates 002:03."
+    },
+    {
+      "claim_id": "report:aioir_004:06",
+      "label": "supported",
+      "reason": "1.97 vs 1.34 FPS match source; restates 001:04."
+    },
+    {
+      "claim_id": "report:aioir_004:07",
+      "label": "supported",
+      "reason": "256x256 inference-time definition matches source; restates 002:04."
+    },
+    {
+      "claim_id": "report:aioir_004:08",
+      "label": "supported",
+      "reason": "41-42 s to 30 s at sigma 15/25/50 matches source; restates 001:05."
+    },
+    {
+      "claim_id": "report:aioir_005:01",
+      "label": "supported",
+      "reason": "24.75 dB appears verbatim as the cost of reduced diffusion steps."
+    },
+    {
+      "claim_id": "report:aioir_005:02",
+      "label": "supported",
+      "reason": "0.06 dB PSNR advance over DRSformer stated verbatim."
+    },
+    {
+      "claim_id": "report:aioir_005:03",
+      "label": "supported",
+      "reason": "PSNR/SSIM Table 1-3 mapping matches source; restates 002:03."
+    },
+    {
+      "claim_id": "report:aioir_005:04",
+      "label": "supported",
+      "reason": "256x256 inference-time measurement restated faithfully."
+    },
+    {
+      "claim_id": "report:aioir_005:05",
+      "label": "supported",
+      "reason": "Five-dataset UIF/UIQI superiority matches source; restates 002:05."
+    },
+    {
+      "claim_id": "report:aioir_005:06",
+      "label": "supported",
+      "reason": "Fig. 13 caption's rain-by-raindrop qualitative assertion restated faithfully."
+    },
+    {
+      "claim_id": "report:aioir_005:07",
+      "label": "supported",
+      "reason": "Spatial/frequency prior extraction with adaptive prompt selection matches source."
+    },
+    {
+      "claim_id": "report:aioir_005:08",
+      "label": "supported",
+      "reason": "SFPG prior Z from Xlq and Xgt into MMoE-UIR matches source sentence."
+    }
+  ]
+}

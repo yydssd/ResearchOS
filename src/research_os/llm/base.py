@@ -74,6 +74,8 @@ class DescriptionAttempt:
 
     response: MethodDescriptionResponse | None
     cost_usd: float | None = None
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
     error: str | None = None
 
 

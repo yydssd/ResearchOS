@@ -271,17 +271,69 @@
   7. **benchmark 包放 `src/research_os/benchmark/`**（ADR-039）：ADR-032 只约束一次性脚本；benchmark 有 CLI、任务文件、测试与可重复 scorecard，是持续能力。ADR-039 按审验 P0-01 补了消费方清单、非公开 API 承诺、第二消费者门槛、不走 `scripts/` 的理由。
   8. **审验 P0-03 的 major 修法拒绝采纳**：给 major 加 `status == SUPPORTED` 会让“未支持 major”分子结构性恒 0，指标彻底失效；P7 的四元合取是反证选样门槛，不是本指标分母。保留 status-agnostic 数值门槛，判别力靠合成 `1/2` 红用例。
 - **实测结果**（`reports/bench-p8/scorecard.json`，`docs/evaluation/2026-11-17-p8-benchmark.md`，语料钉一手 PDF/HTML 后重跑）：
-  - ResearchOS：**15/15 facts**、**0/110 unsupported major**、**1007/1007** 引文可定位、1,004 claims、899,872 memo 字符、8.22 s（5 任务合计）。
+  - ResearchOS：**15/15 facts**、**0/110 unsupported major**、**1007/1007** 引文可定位、1,004 claims、900,355 memo 字符、8.22 s（5 任务合计；round3 复跑 `reports/bench-p8-round3/final2-a`，两次 run `memo_chars` 逐任务一致）。
   - `control_concat`：15/15 facts、0/5,632、5,632/5,632、5,632 claims、813,057 字符。
   - `control_rag`（top-12）：**1/15 facts**、60 claims、12,270 字符。
-  - 5/5 任务 `MEASURED`；`source_coverage` 五格 `NOT_APPLICABLE`；`contradiction_recall` / `citation_support` / `method_acquisition` 五格 `NOT_MEASURED`。
+  - **Baseline A/B 完整 prompt 两轮**（2026-11-17 晚，DeepSeek `deepseek-v4-pro`）：20/20 `MEASURED`；A run1 `3/30` unsupported、`27/30` loc、`4/15` completeness，run2 `1/30`、`29/30`、`3/15`；B run1 `1/27`、`26/27`、`0/15`，run2 `1/28`、`27/28`、`1/15`。合并 A `4/60`、`56/60`、`7/30`；B `2/55`、`53/55`、`1/30`。**A 的 completeness 高于 B**，不能据此说 B 更强；两轮仍有非确定性。Baseline scorecard 的 `citation_support` 仍全 `NOT_MEASURED`，三向对比未成立；ResearchOS 侧已另做全量实测（见下条），不能回填 Baseline 格。详见 `docs/evaluation/2026-11-17-p8-baseline-ab.md` §8。
+  - **2026-11-18 收口补记**：ResearchOS 的 `citation_support` 已用 `deepseek-flash` 实测 921 条（strict 92.18%、lenient 94.25%、κ 0.7119、50 对错误证据 50/50；`claim==evidence` 908/921，仍是构造性上限）；round4 真实主流程 5/5 `COMPLETED`，15 次 LLM 调用，33,525 input / 104,925 output / 138,450 total tokens，5 条 `CONCLUSION_BASIS`（各 2/2，近退化）；P8 种子 `method_acquisition` 18/18（`PROVISIONAL`，L3 `CONFIG_GATED`）；round4 scorecard 的 citation/method 格仍 `NOT_MEASURED`，`contradiction_recall` 仍 `NOT_ESTIMABLE`；`cost_usd=0.0` 不是实价，P8 仍 **PARTIAL**。
+  - **2026-11-18 P0/P1 执行补记**：P0 审计确认 round4 memo 是 claim 账本（1,004 claims / 915,012 字符，921 条 SUPPORTED 全部为 evidence 原句）；P1 用 50 条互盲独立标注校准 judge A，**agreement 68.0%、κ=0.3025（<0.60）**，P1 门禁不通过。P1b 对 16 条分歧做第三裁决（MainAgent，非独立真人）：**judge A 10/16=62.5%，子 agent 2/16=12.5%**，16/16 为片段/表格/证据错配，**低 κ 根因在 claim 构造**，不是 judge 全面判错。`citation_support` 降级为 **SCREENING ONLY**，不再补 round4 判官；见 `docs/evaluation/2026-11-18-p8-p0-p1-execution.md`、`2026-11-18-p8-citation-calibration.md`。
 - **如实记档的残留**：
   - **主指标不判别**：claim 全是证据句的逐字复制（`claim_builder` 只在可测量/推测标记命中时建 claim），`unsupported` 恒 0；继续拿它当质量提升证据是自欺。验收 run 的 0/110 也是恒等式。
-  - **memo 比 dump 更大**：ResearchOS 899,872 > concat 813,057（约 10.6%）；结构化没换来更短报告，换来的是 claim identity/relation/status 与逐条可追溯。
+  - **memo 比 dump 更大**：ResearchOS 900,355 > concat 813,057（约 10.7%）；结构化没换来更短报告，换来的是 claim identity/relation/status 与逐条可追溯。
   - **RAG 的 1/15 是检索饿死**：按问题词元取 top-12 句，命中的多是引言；真正的 Baseline B 仍需 LLM + chunk 检索，不能把这组数当 Baseline B。
   - 第一版有 4 条 fact 误把“单编码器/门控”这类 L1–L4 方法组成当 claim 事实；已改成可测量断言（0.19 dB、24.75 dB、achievement 句），属 benchmark 设计修正。
-- **影响**：新增 `src/research_os/benchmark/{tasks,metrics,runner,controls,baselines}.py`、`benchmarks/tasks/aioir_001..005.json`、`tests/{unit,integration}/test_benchmark_*.py`；改 `cli.py`（`bench` 子命令）、`architect.md`（阶段表 + ADR-039）；无新表/列/迁移。测试 **532 → 571 passed / 2 skipped / 573 collected**（+39）。三条变异探针在仓库副本上实跑 **3/3 killed**（删 verified 检查 / local coverage 恒 100% / 缺 fact 仍算覆盖），各绑唯一红用例。回退即删 benchmark 包、`benchmarks/`、`bench` 子命令，零 schema 变更。
+- **影响**：新增 `src/research_os/benchmark/{tasks,metrics,runner,controls,baselines}.py`、`benchmarks/tasks/aioir_001..005.json`、`tests/{unit,integration}/test_benchmark_*.py`；改 `cli.py`（`bench` 子命令）、`architect.md`（阶段表 + ADR-039）；无新表/列/迁移。测试 **532 → 611 passed / 2 skipped / 613 collected**（reOS 3.12.15 / pytest 9.1.1；round3 修复后）。三条变异探针在仓库副本上实跑 **3/3 killed**（删 verified 检查 / local coverage 恒 100% / 缺 fact 仍算覆盖）；探针 2 有第二证人。回退即删 benchmark 包、`benchmarks/`、`bench` 子命令，零 schema 变更。
 
----
+### HD-025 P2 报告层：ClaimLedger 与 ResearchReport 分离，cost 未配价目不再写 0（2026-11-18）
 
-_后续人类决策按上述格式追加。_
+- **背景**：P0 审计确认 round4 1,004 条 claims 的“memo”实际是机器账本，921 条 SUPPORTED 全部与 evidence 原句相同；继续拿 ledger 条数当报告质量，会把“引文拼贴”误读成“研究报告”。
+- **决策**：
+  1. **账本与报告分 artifact、分分母**：`ClaimLedger` 保留全量 claims 作诊断；`ResearchReport` 只选 5–20 条（当前 12 条）SUPPORTED、report-eligible claim，`table_fragment` / `figure_caption` / `truncated` 不进入报告分母。
+  2. **`render_memo` 不动**：round3/round4 的 memo 字节与旧行为保持兼容；新报告由 `render_research_report` 独立渲染。
+  3. **`report_citation_support` 单列且必须重新校准**：不从 ledger 的 `citation_support` 继承；在 report-level judge + 真人校准完成前固定 `NOT_MEASURED`。
+  4. **`cost_usd` 三态**：`ResearchBudget.cost_price_configured` 未配置时返回 `None / NOT_APPLICABLE`，不再用 `0.0` 冒充零成本；真实成本大于 0 时自动置 `MEASURED`。
+- **实测**（round4 5/5，0 API）：ledger 217/182/243/180/182 → report 各 12 条；critical fact coverage 0.667/0.667/1.0/1.0/0.667；`report_verbatim_rate` 5/5=1.0；`report_citation_locatability` 5/5=1.0；`report_citation_support` 5/5 `NOT_MEASURED`；`cost_usd` 5/5 `NOT_APPLICABLE`。
+- **代价/残留**：report 仍是抽取式“引文拼贴”，不是生成式综合；`report_verbatim_rate=1.0` 是当前基线，不是质量结论；`claim_kind` 仍是启发式。
+- **影响**：新增 `src/research_os/reporting/artifacts.py`、`scripts/render_p8_reports.py`、`tests/unit/test_report_ledger_metrics.py`（13 passed）；改 `benchmark/metrics.py`、`benchmark/baselines.py`、`domain/models.py`、`orchestration/supervisor.py`；产物 `reports/p8-closeout-p2/`；实现记录 `docs/evaluation/2026-11-18-p8-p2-implementation.md`。未 commit，P8 仍 PARTIAL。
+
+### HD-026 P3 Report Synthesis：先离线基线，再用真实 `deepseek-flash` 验证（2026-11-18）
+
+- **背景**：P2 的 `report_verbatim_rate=1.0` 说明报告仍是 evidence 原句拼贴；直接做 report-level citation judge 只会测“引文等于原句”，因此需要先让报告句不再是逐字复制。
+- **决策**：
+  1. **新增 `ReportClaim` 与 `render_report_claims`**：渲染器不再假设报告句一定绑定一个 ledger claim；合成句必须带 `evidence_ids` / `claim_ids` / `mode`。
+  2. **LLM 合成采用严格 schema + 后校验**：拒绝未知 evidence/claim id、未知数字、逐字复制、过短/过长/重复句；校验器只放行可追溯句。
+  3. **无 key 时只跑确定性离线基线**：`synthesize_offline` 做归因 + 少量安全改写；`--mode llm` 无 key 直接失败，不静默回退。真实 key 通过一行临时文件传入，脚本只读不打印。
+- **实测**（round4 5/5，真实 `deepseek-flash`）：5 次调用、prompt 6,763 / completion 14,138 / total 20,901 tokens、`rejected=0`；claim 数 5/7/7/8/8；`report_verbatim_rate=0.0`；`report_citation_support` 5/5 `NOT_MEASURED`；`cost_usd=None`。离线基线独立保存在 `reports/p8-closeout-p3-offline/`。
+- **边界**：`report_verbatim_rate=0` 只证明不是原句，不证明质量；`report_critical_fact_coverage` 仍是 P2 的 exact-phrase 口径，对改写句会低估（aioir_005 语义已覆盖 cf1 却显示 0.333）；真实支持判定仍要 report-level judge + 真人校准。
+- **影响**：新增 `src/research_os/reporting/synthesis.py`、`scripts/render_p3_synthesis.py`、`tests/unit/test_report_synthesis.py`（5 passed）；改 `reporting/artifacts.py`（`ReportClaim` / `render_report_claims`）、`llm/openai_compat.py`（尊重 `response_model`）；产物 `reports/p8-closeout-p3/`、`reports/p8-closeout-p3-offline/`；文档 `docs/evaluation/2026-11-18-p8-p3-report-synthesis.md`。未 commit。
+
+### HD-027 P3b Report-level judge：双判 + 错误证据对照 + 子 agent 校准（2026-11-18）
+
+- **背景**：P3 已让 35 条报告句不再是 evidence 原句，但 `report_citation_support` 仍是 `NOT_MEASURED`；不能拿 P1 的 921 条 claim-level 结果继承，也不能拿 `0 rejected` 冒充支持率。
+- **决策**：
+  1. **从 rendered markdown 建独立 packet**：不复用 ledger claim 行；每条 report claim 只带报告实际印出的 evidence citation，避免把未展示的证据算进判定。
+  2. **A/B 全双判**：35 条全部进入 `double`，A/B 两份 packet 字节相同；另建 35 对同任务、不同来源的错误证据对照，要求判官拒绝。
+  3. **不按多数票掩盖争议**：A 全 supported、B 1 partial、子 agent 1 partial 时，保留逐条争议并用证据裁决；不用 majority 把两条 partial 洗成 supported。
+- **实测**：
+  - A 35 supported；B 34 supported + 1 partial；raw agreement **0.9714**（34/35）；Cohen κ **0.0**（A 只用 supported，prevalence-degenerate）；PABAK **0.9429**。
+  - 错误证据对照：A **35/35** unsupported，B **35/35** unsupported——不是“见句就给 supported”。
+  - 独立子 agent 盲标：34 supported / 1 partial（`aioir_004:03`，源脚注说 DeepUPE5 结果错误）。
+  - 两条证据裁决：`aioir_005:01` partial（报告丢 “reducing diffusion steps” 限定）；`aioir_004:03` partial（同段脚注说 [100] 的量化结果错误）。裁决后 **33 supported / 2 partial**，strict **0.9429**、lenient **1.0**。
+  - 8 次 judge/contrast 调用：43,402 prompt / 13,819 completion / 57,221 tokens。
+- **边界**：这是模型 judge + 独立模型标注，不是真人校准；κ=0 属退化分布，`report_citation_support` 仍是 **SCREENING_ONLY**，不能当主指标。κ≥0.60 仍需 ≥30 条真人标签。
+- **影响**：新增 `scripts/judge_report_support.py`、`scripts/score_report_support.py`、`scripts/calibrate_report_support.py`、`tests/unit/test_report_support_packet.py`（6 passed）；`run_citation_judge_api.py` 增加 `--api-key-file`；产物 `docs/evaluation/report-support-full/`；文档 `docs/evaluation/2026-11-18-p8-p3-report-synthesis.md`。未 commit。
+
+### HD-028 P3c：覆盖口径与判定有效性分开治理（2026-11-19）
+
+- **背景**：P3b 的 `report_critical_fact_coverage` 仍是 `must_match` 精确子串，`aioir_005:01` 语义已覆盖（“a PSNR drop to 24.75 dB”）却记 0.333；report-level κ=0（A 全 supported）且无真人校准。若直接把 0.333 改成 0.667，等于用改数字伪装质量提升。
+- **决策**：
+  1. **exact 与 loose 并列，不覆盖旧值**：`report_critical_fact_coverage` / `report_completeness` 保持 exact；新增 `report_critical_fact_coverage_loose`，规则是“所有数字 token 命中 + 至少一个锚词 + 来源匹配”。note 固定写明“paraphrase-robust coverage proxy; not a semantic support judgment”。
+  2. **规格进任务 JSON，不进代码硬编码**：15/15 fact 加 `loose_match`，数字必须是纯数字 token（拒绝 `%`/`dB`/单位），加载时用本地语料校验锚词；换任务可审计、可回归。
+  3. **独立标注者不等于真人**：用户选择由独立子 agent 盲标，因此结果只记 `model-annotated`，`human_calibration=false`，gate 恒 `SCREENING_ONLY`；不因“多一个模型标注者”升级 `report_citation_support`。
+  4. **两条争议由用户裁决，但不冒充 30–50 条校准**：`aioir_005:01`（丢 “reducing diffusion steps” 限定）与 `aioir_004:03`（来源脚注称 DeepUPE5 量化结果有误）均 `partial`；strict **33/35=0.9429**、lenient **1.0**，记 `user-adjudicated (2 claims)`。
+  5. **hard-negative 只做候选**：同 run、非被引 evidence、共享 ≥2 内容词；每条 `expected="insufficient"`、`needs_adjudication=true`，不得直接算 precision/recall。
+- **实测**：全量 **705 passed / 2 skipped / 707 collected**（+17 条 P3c 用例）；coverage exact **10/15=0.6667**、loose **12/15=0.8000**（差异仅 `aioir_003:cf2`、`aioir_005:cf1`）；独立标注 34 supported/1 partial，vs A κ `null`、B 1.0、既有子 agent **−0.0294**，consensus <0.60 → `SCREENING_ONLY`；hard-negative 候选 34/35（`aioir_004:02` 无候选，未充数）；P3/P3b 原件与 packet 重建字节全部不变；0 API、0 key 泄漏。
+- **实质发现**：两个模型标注者把两条争议**反向**判（既有子 agent：`aioir_004:03` partial、`aioir_005:01` supported；本次独立标注相反），raw agreement 0.9429 但 κ 为负。**该指标在当前 prevalence 下靠再加模型标注者无法收敛，真人校准仍是唯一门禁路径**。
+- **边界**：loose 是覆盖代理，不是语义支持；`report_citation_support` 仍 `SCREENING_ONLY`；`report_unsupported_rate` / USD / contradiction recall 仍未测；P8 仍 **PARTIAL**，不宣布 DONE。
+- **影响**：改 `src/research_os/benchmark/{tasks,metrics}.py`、`src/research_os/reporting/synthesis.py`、`benchmarks/tasks/aioir_001..005.json`；新增 `scripts/{recompute_report_coverage,build_report_calibration_pack,score_annotator_labels,build_report_hard_negatives}.py`；新增 `tests/unit/{test_report_coverage_recompute,test_annotator_labels,test_report_hard_negatives}.py` 并改两个既有测试；产物 `docs/evaluation/report-support-full/p3c/`、`reports/p8-closeout-p3c/coverage.{json,md}`、`docs/evaluation/report-support-full/user_adjudication.{json,md}`；验收 `docs/evaluation/2026-11-19-p8-p3c-acceptance.md`；计划 `docs/superpowers/plans/2026-11-19-p3c-metric-validity.md`。验收通过后按用户授权 commit。
+

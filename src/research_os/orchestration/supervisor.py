@@ -45,7 +45,11 @@ from research_os.domain.models import (
     new_id,
 )
 from research_os.orchestration.tasks import complete_task, create_task
-from research_os.reporting.memo import build_memo_from_run
+from research_os.reporting.memo import (
+    build_memo_from_run,
+    collect_run_graph,
+    record_conclusion_basis,
+)
 from research_os.research.claim_builder import ClaimBuilder, HeuristicClaimBuilder
 from research_os.research.contradiction import ContradictionAssessor, HeuristicContradictionAssessor
 from research_os.research.evidence_extractor import (
@@ -278,15 +282,38 @@ class Supervisor:
         budget = self._budget(run)
         return budget.llm_calls >= budget.max_llm_calls or budget.cost_usd >= budget.max_cost_usd
 
-    def _spend_llm(self, run: ResearchRun, cost_usd: float | None) -> None:
-        """Count the call, and the cost when the provider reported one.
+    def _spend_llm(
+        self,
+        run: ResearchRun,
+        cost_usd: float | None,
+        *,
+        prompt_tokens: int | None = None,
+        completion_tokens: int | None = None,
+    ) -> None:
+        """Count the call, and the cost / tokens when the provider reported them.
 
-        A missing cost stays missing: inventing a number would make the ceiling
-        depend on a guess.
+        A missing cost or token count stays missing: inventing a number would
+        make the ceiling depend on a guess. A None token count leaves the
+        existing counter untouched - it neither clears it nor writes 0.
         """
         run.budget.llm_calls += 1
         if cost_usd is not None:
             run.budget.cost_usd = round(run.budget.cost_usd + cost_usd, 6)
+            run.budget.cost_price_configured = True
+        if prompt_tokens is not None:
+            current = run.budget.llm_input_tokens
+            run.budget.llm_input_tokens = prompt_tokens if current is None else current + prompt_tokens
+        if completion_tokens is not None:
+            current = run.budget.llm_output_tokens
+            run.budget.llm_output_tokens = completion_tokens if current is None else current + completion_tokens
+        both_reported = prompt_tokens is not None and completion_tokens is not None
+        if both_reported:
+            # None -> True; True stays True. Once False, the gap is sticky: a
+            # later complete call must not erase the known missing usage.
+            if run.budget.llm_token_usage_complete is None:
+                run.budget.llm_token_usage_complete = True
+        else:
+            run.budget.llm_token_usage_complete = False
         SqlRunRepository(self._session).update(run)
 
     # -- public API ---------------------------------------------------------
@@ -607,7 +634,12 @@ class Supervisor:
                     )
                     continue
                 attempt = self._describer.describe(by_source.get(profile.source_version_id, []))
-                self._spend_llm(run, attempt.cost_usd)
+                self._spend_llm(
+                    run,
+                    attempt.cost_usd,
+                    prompt_tokens=attempt.prompt_tokens,
+                    completion_tokens=attempt.completion_tokens,
+                )
                 if attempt.response is None:
                     self._log(
                         run.id,
@@ -785,6 +817,13 @@ class Supervisor:
         out_dir.mkdir(parents=True, exist_ok=True)
         report_path = out_dir / f"{run.id}.md"
         report_path.write_text(memo, encoding="utf-8")
+
+        # P4 sidecar: conclusion -> claim basis event, recorded from the
+        # persisted graph at closeout. It reads the persisted rows, not the memo
+        # file, so the event still lands when the memo write is skipped or fails.
+        graph = collect_run_graph(self._session, run.id)
+        if graph is not None:
+            record_conclusion_basis(self._session, run.id, graph)
 
         self._transition(run, RunStatus.COMPLETED, "completed")
         self._log(run.id, EventType.RUN_STATE_CHANGED, "vertical slice completed", {"report": str(report_path)})

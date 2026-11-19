@@ -1,0 +1,340 @@
+"""ClaimLedger / ResearchReport separation for P2.
+
+The existing `render_memo` is a full claim ledger: every supported claim,
+every evidence row, and contradiction metadata.  It is useful for auditing, but
+it is not a human-readable research report and its claim count cannot be
+compared with a short baseline report.
+
+This module adds a second, explicitly separate layer:
+
+* `build_claim_ledger(graph)` -> machine-readable, all claims, no selection;
+* `select_report_claims(graph)` -> a small set of eligible, supported claims;
+* `render_research_report(graph)` -> short narrative, never the full ledger.
+
+It deliberately does not change `render_memo`, so existing memo bytes and
+round3 comparisons stay intact.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from enum import StrEnum
+
+from research_os.domain.enums import ClaimStatus
+from research_os.domain.models import Claim
+from research_os.reporting.memo import RunGraph
+
+
+class ClaimKind(StrEnum):
+    FINDING = "finding"
+    QUANTITATIVE = "quantitative"
+    METHOD = "method"
+    TABLE_FRAGMENT = "table_fragment"
+    FIGURE_CAPTION = "figure_caption"
+    TRUNCATED = "truncated"
+
+
+REPORT_ELIGIBLE_KINDS = frozenset(
+    {ClaimKind.FINDING, ClaimKind.QUANTITATIVE, ClaimKind.METHOD}
+)
+
+
+@dataclass(frozen=True)
+class ReportClaim:
+    """One rendered report statement, either selected evidence or synthesized.
+
+    `evidence_ids` are the citations the renderer prints; `claim_ids` are the
+    ledger claims the statement was derived from.  Keeping both makes a
+    synthesized sentence traceable without pretending it is a verbatim claim.
+    """
+
+    text: str
+    evidence_ids: tuple[str, ...] = ()
+    claim_ids: tuple[str, ...] = ()
+    mode: str = "extractive"
+
+_TABLE_HINT = re.compile(
+    r"(?i)(?:"
+    r"\bRows\s*=| \bCols\s*=|"
+    r"\bMethod\s+Source\b|"
+    r"\bType\s+Method\s+Venue\b|"
+    r"\bMethod\s+Venue\b|"
+    r"\bTABLE\s+(?:[IVX]+|\d+)\b|"
+    r"\bTable\s+\d+|"
+    r"\bPSNR\s*\([^)]{0,8}\)|"
+    r"\bPSNR\S*\s*(?:SSIM|LPIPS)|"
+    r"\bSample\s+\d+\s+Reference|"
+    r"\bReference\s+Sample\s+\d+"
+    r")"
+)
+_FIGURE_HINT = re.compile(
+    r"(?i)(?:\b(?:Fig\.|Figure)\s*\d*|"
+    r"^\d+\s*:\s*(?:PSNR|SSIM|comparison|visual|qualitative|quantitative))"
+)
+_LOWERCASE_START = re.compile(r"^[a-z]")
+_TRUNCATED_START = re.compile(
+    r"(?i)^(?:(?:I|II|III|IV|V|VI|VII|VIII|IX|X)(?:,|\s+)|"
+    r"\(|,|;|:|And\s|But\s|While\s|Although\s|Whereas\s|However\s|Thus\s|Therefore\s)"
+)
+_TRUNCATED_END = re.compile(r"(?i)(?:vs\.|Fig\.|Tab\.|Table\s+\d+\.|\.\.\.)\s*$")
+_NUMERIC_TOKEN = re.compile(r"\b\d+(?:\.\d+)?\b")
+_METHOD_HINT = re.compile(r"(?i)\b(?:we propose|we introduce|our method|our approach|architecture|framework)\b")
+
+
+def _compact(text: str) -> str:
+    return " ".join((text or "").split())
+
+
+def _missing_critical_facts(task, selected: list[ReportClaim]) -> list[str]:
+    """Phrase-level coverage gaps; source identity is left to report metrics."""
+    facts = getattr(task, "critical_facts", None) or []
+    selected_text = " ".join(_compact(claim.text).lower() for claim in selected)
+    missing: list[str] = []
+    for fact in facts:
+        phrases = [str(phrase).lower() for phrase in getattr(fact, "must_match", [])]
+        if not phrases or not all(phrase in selected_text for phrase in phrases):
+            missing.append(getattr(fact, "statement", None) or getattr(fact, "id", "critical fact"))
+    return missing
+
+
+def _numeric_density(text: str) -> int:
+    words = _compact(text).split()
+    if not words:
+        return 0
+    return sum(1 for token in words if _NUMERIC_TOKEN.fullmatch(token.strip("(),;:")))
+
+
+def classify_claim(text: str) -> ClaimKind:
+    """Heuristic claim kind, deliberately conservative for table/figure text.
+
+    The heuristic is not a semantic classifier; it is a guardrail so a table
+    dump cannot silently enter a report-level denominator.  A claim that cannot
+    be classified is treated as a finding, not excluded.
+    """
+    compact = _compact(text)
+    if not compact:
+        return ClaimKind.TRUNCATED
+
+    # A sentence that starts mid-thought is a fragment even when it contains
+    # "Fig." later; classify this before the figure pattern so the reason is
+    # "truncated", not "figure".
+    if _TRUNCATED_START.search(compact) or _LOWERCASE_START.search(compact) or _TRUNCATED_END.search(compact):
+        return ClaimKind.TRUNCATED
+
+    if _FIGURE_HINT.search(compact):
+        return ClaimKind.FIGURE_CAPTION
+
+    if _TABLE_HINT.search(compact):
+        return ClaimKind.TABLE_FRAGMENT
+
+    # Dense numeric rows without table labels are still table-like.  Five
+    # numeric tokens in a short span is already a row, not a sentence.
+    numbers = _numeric_density(compact)
+    if numbers >= 5 and len(compact.split()) <= 30:
+        return ClaimKind.TABLE_FRAGMENT
+
+    if numbers >= 2:
+        return ClaimKind.QUANTITATIVE
+    if _METHOD_HINT.search(compact):
+        return ClaimKind.METHOD
+    return ClaimKind.FINDING
+
+
+def is_report_eligible(claim: Claim) -> bool:
+    if claim.status != ClaimStatus.SUPPORTED:
+        return False
+    kind = classify_claim(claim.text)
+    if kind not in REPORT_ELIGIBLE_KINDS:
+        return False
+    # A single-word or two-word "claim" is too underspecified to be a report
+    # statement, even if its kind looks like a finding.
+    return len(_compact(claim.text).split()) >= 5
+
+
+def _evidence_ids(graph: RunGraph, claim_id: str) -> list[str]:
+    return sorted(ev.id for ev in graph.supports.get(claim_id, []))
+
+
+def _verbatim(graph: RunGraph, claim: Claim) -> bool:
+    claim_text = claim.text.strip()
+    return any(ev.text.strip() == claim_text for ev in graph.supports.get(claim.id, []))
+
+
+def build_claim_ledger(graph: RunGraph) -> dict:
+    """All claims, machine-readable.  No report selection happens here."""
+    rows = []
+    for claim in graph.claims:
+        evidence_ids = _evidence_ids(graph, claim.id)
+        rows.append(
+            {
+                "claim_id": claim.id,
+                "claim_text": claim.text,
+                "claim_kind": classify_claim(claim.text).value,
+                "support_status": claim.status.value,
+                "evidence_ids": evidence_ids,
+                "primary_evidence_id": evidence_ids[0] if evidence_ids else None,
+                "verbatim_evidence": _verbatim(graph, claim),
+                "scope": claim.scope,
+                "conditions": list(claim.conditions),
+            }
+        )
+    counts: dict[str, int] = {}
+    for row in rows:
+        counts[row["claim_kind"]] = counts.get(row["claim_kind"], 0) + 1
+    return {
+        "ledger_id": f"ledger_{graph.run_id}",
+        "run_id": graph.run_id,
+        "claim_count": len(rows),
+        "claim_kind_counts": counts,
+        "claims": rows,
+    }
+
+
+def _priority(claim: Claim) -> tuple[int, str]:
+    kind = classify_claim(claim.text)
+    order = {
+        ClaimKind.QUANTITATIVE: 0,
+        ClaimKind.FINDING: 1,
+        ClaimKind.METHOD: 2,
+    }
+    return order.get(kind, 3), claim.id
+
+
+def _fact_matching_claims(graph: RunGraph, task) -> list[Claim]:
+    """One eligible claim per critical fact, in task order.
+
+    The report should not miss a declared critical fact merely because a
+    higher-priority unrelated finding sorts first.  This is selection, not
+    evidence judgment: the claim still has to be SUPPORTED and report-eligible.
+    """
+    selected: list[Claim] = []
+    for fact in task.critical_facts:
+        phrases = [" ".join(str(phrase).lower().split()) for phrase in fact.must_match]
+        candidates = [
+            claim
+            for claim in graph.claims
+            if is_report_eligible(claim)
+            and all(phrase in " ".join(claim.text.lower().split()) for phrase in phrases)
+        ]
+        if candidates:
+            candidates.sort(key=_priority)
+            selected.append(candidates[0])
+    return selected
+
+
+def select_report_claims(graph: RunGraph, *, max_claims: int = 12, task=None) -> list[Claim]:
+    """Pick a small, deterministic set of eligible claims for the report.
+
+    When a task is supplied, claims covering its critical facts are selected
+    first; the remaining slots are filled by kind priority and claim id.
+    """
+    eligible = [claim for claim in graph.claims if is_report_eligible(claim)]
+    eligible.sort(key=_priority)
+    if task is None or not getattr(task, "critical_facts", None):
+        return eligible[:max_claims]
+
+    fact_claims = _fact_matching_claims(graph, task)
+    selected: list[Claim] = []
+    seen: set[str] = set()
+    for claim in fact_claims + eligible:
+        if claim.id in seen:
+            continue
+        selected.append(claim)
+        seen.add(claim.id)
+        if len(selected) >= max_claims:
+            break
+    return selected
+
+
+def _source_title(graph: RunGraph, evidence_id: str) -> str:
+    evidence = next((item for item in graph.evidence if item.id == evidence_id), None)
+    if evidence is None:
+        return "unknown source"
+    source = next((item for item in graph.sources if item.id == evidence.source_version_id), None)
+    return source.title if source is not None else evidence.source_version_id
+
+
+def render_research_report(graph: RunGraph, *, max_claims: int = 12, task=None) -> str:
+    """Short human-readable report; the full ledger is intentionally absent."""
+    selected = select_report_claims(graph, max_claims=max_claims, task=task)
+    report_claims = [
+        ReportClaim(
+            text=claim.text,
+            claim_ids=(claim.id,),
+            evidence_ids=tuple(_evidence_ids(graph, claim.id)),
+            mode="extractive",
+        )
+        for claim in selected
+    ]
+    ledger_count = build_claim_ledger(graph)["claim_count"]
+    return render_report_claims(
+        graph, report_claims, task=task, ledger_count=ledger_count, max_claims=max_claims
+    )
+
+
+def render_report_claims(
+    graph: RunGraph,
+    report_claims: list[ReportClaim],
+    *,
+    task=None,
+    ledger_count: int | None = None,
+    max_claims: int = 12,
+) -> str:
+    """Render a short report from already-selected or synthesized claims."""
+    if ledger_count is None:
+        ledger_count = build_claim_ledger(graph)["claim_count"]
+    excluded = ledger_count - len(report_claims)
+    lines = [
+        "# Research Report",
+        "",
+        "## Question",
+        "",
+        graph.question_text,
+        "",
+        "## Summary",
+        "",
+        (
+            f"This report states {len(report_claims)} eligible claim(s) selected from a "
+            f"claim ledger of {ledger_count} claim(s); {excluded} non-report "
+            "claim(s) remain in the ledger and are not treated as report statements."
+        ),
+        "",
+    ]
+    if not report_claims:
+        lines.extend(
+            [
+                "No eligible report claim was found. The ledger still contains the raw "
+                "claims, but this report does not promote table/figure/truncated text.",
+                "",
+            ]
+        )
+    else:
+        lines.extend(["## Findings", ""])
+        for index, claim in enumerate(report_claims[:max_claims], start=1):
+            cite = ""
+            if claim.evidence_ids:
+                cite = (
+                    f" _(evidence {claim.evidence_ids[0]}; "
+                    f"source {_source_title(graph, claim.evidence_ids[0])})_"
+                )
+            lines.append(f"{index}. {_compact(claim.text)}{cite}")
+            lines.append("")
+    lines.extend(
+        [
+            "## Coverage Gaps",
+            "",
+            "- Table fragments, figure captions and truncated sentences stay in the ledger; they are not report claims.",
+            "- This report is not a citation-support judgment; `report_citation_support` remains NOT_MEASURED until calibrated.",
+            "",
+        ]
+    )
+    if task is not None:
+        missing = _missing_critical_facts(task, report_claims[:max_claims])
+        if missing:
+            shown = "; ".join(_compact(item)[:120] for item in missing)
+            lines.insert(
+                -2,
+                f"- {len(missing)}/{len(task.critical_facts)} critical fact(s) are not covered by a selected report claim: {shown}",
+            )
+    return "\n".join(lines)

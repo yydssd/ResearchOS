@@ -1,0 +1,26 @@
+{
+  "by_task": {
+    "aioir_001": 5,
+    "aioir_002": 7,
+    "aioir_003": 7,
+    "aioir_004": 8,
+    "aioir_005": 8
+  },
+  "claim_count": 35,
+  "contrast_pair_count": 35,
+  "model": "deepseek-flash",
+  "notes": [
+    "Every report claim is double-judged; single list is empty.",
+    "Each report claim has a wrong-evidence contrast from a different source in the same run.",
+    "Packet is built from rendered markdown, not from ledger claim rows."
+  ],
+  "schema": "report-citation-support-v1",
+  "sha256": {
+    "calibration_subset.json": "28affb7f85e0b76f59a16898fd3529ff619fd2e17b745468bf3cde8ccd845425",
+    "contrast_pairs.json": "46883c85fd644cf45d03764090b699a564e4e1a051bcc706d7639000f284dec2",
+    "judge_A.json": "09d361a3d26fa2f5e2bf059a6a324d7590cbfab93db2d0991be82e2951d0f86a",
+    "judge_B.json": "09d361a3d26fa2f5e2bf059a6a324d7590cbfab93db2d0991be82e2951d0f86a",
+    "judge_split.json": "64b4f6b426b595c7856a8dbe18af651edb736c526a19768adc5b52e40edc30b1"
+  },
+  "task_count": 5
+}

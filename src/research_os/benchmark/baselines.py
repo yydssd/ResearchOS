@@ -1,14 +1,20 @@
 """Baseline A/B interfaces for P8 — prompts and recorded reports only.
 
 Baseline A (search -> concatenate -> one-shot report) and Baseline B (search ->
-RAG -> report) both need a language model to write the report. This machine has
-no model credential, so the harness must not invent baseline numbers. What it
-can do:
+chunk-level RAG -> report) both need a language model to write the report. This
+machine has no model credential, so the harness must not invent baseline numbers.
+What it can do:
 - build the exact prompts (reviewable, testable);
 - read a report recorded once by an external model and score it deterministically.
 
 `run_baseline` is therefore a `NOT_MEASURED` scorecard unless a recorded report
 exists, and the scorecard says which model produced it (or that none did).
+
+Baseline A feeds the whole supplied corpus into one prompt under an explicit
+character budget; the audit records per-source lengths, what was truncated and
+the corpus share. Baseline B chunks every source and retrieves the top-k chunks
+by a deterministic token-overlap score; it does NOT reuse the extractive
+`build_rag_control` sentences.
 """
 
 from __future__ import annotations
@@ -38,6 +44,18 @@ _SYSTEM = (
     "Return JSON only: {\"claims\": [{\"text\": str, \"source_key\": str, \"quote\": str}]}."
 )
 
+#: Default full-corpus budget for Baseline A. The corpus is ~180k-216k chars
+#: per task, so this does not truncate in practice; it exists so a prompt can
+#: still be audited when a caller passes a smaller explicit budget.
+BASELINE_A_BUDGET_CHARS: int = 1_000_000
+
+_STOPWORDS = {
+    "a", "an", "the", "is", "are", "do", "does", "can", "could", "of", "for", "in", "on",
+    "to", "and", "or", "with", "by", "as", "at", "from", "that", "this", "these", "those",
+    "how", "what", "which", "when", "where", "why", "it", "its", "be", "been", "while",
+    "into", "than", "then", "their", "there", "we", "our",
+}
+
 
 class BaselineClaim(BaseModel):
     text: str = Field(min_length=1)
@@ -53,48 +71,230 @@ class BaselineReport(BaseModel):
     claims: list[BaselineClaim] = Field(min_length=2)
 
 
-def _digest(task: BenchmarkTask, root: Path, max_chars: int = 1200) -> list[dict[str, str]]:
-    digest = []
+def _corpus_bodies(task: BenchmarkTask, root: Path) -> dict[str, str]:
+    """Normalized per-source bodies, keyed by task-local source key."""
+    bodies: dict[str, str] = {}
     for spec in task.sources:
-        path = spec.resolved(root)
-        pages = load_document(path, spec.source_type or "auto")
-        body = re.sub(r"\s+", " ", " ".join(page.text for page in pages))
-        digest.append({"source_key": spec.key, "title": spec.title, "text": body[:max_chars]})
-    return digest
+        pages = load_document(spec.resolved(root), spec.source_type or "auto")
+        bodies[spec.key] = normalize_match_text(" ".join(page.text for page in pages))
+    return bodies
 
 
-def build_baseline_a_prompt(
-    task: BenchmarkTask, *, root: Path = REPO_ROOT, max_chars: int = 1200
-) -> list[dict[str, str]]:
-    """All retrieved material stuffed into one prompt — the honest Baseline A."""
-    material = _digest(task, root, max_chars=max_chars)
-    body = "\n\n".join(
-        f"[{item['source_key']}] {item['title']}\n{item['text']}" for item in material
-    )
+def _source_sections(task: BenchmarkTask, root: Path) -> dict[str, str | None]:
+    sections: dict[str, str | None] = {}
+    for spec in task.sources:
+        pages = load_document(spec.resolved(root), spec.source_type or "auto")
+        labels = [page.section for page in pages if page.section]
+        sections[spec.key] = labels[0] if labels else None
+    return sections
+
+
+def _tokens(text: str) -> set[str]:
+    return {
+        token
+        for token in re.findall(r"[a-z0-9]+", text.lower())
+        if token not in _STOPWORDS and len(token) > 1
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Baseline A: full corpus under an explicit, auditable budget
+# --------------------------------------------------------------------------- #
+
+
+def build_baseline_a_bundle(
+    task: BenchmarkTask,
+    *,
+    root: Path = REPO_ROOT,
+    max_chars: int | None = None,
+) -> tuple[list[dict[str, str]], dict]:
+    """All retrieved material stuffed into one prompt — the honest Baseline A.
+
+    Returns the chat messages plus an audit describing the budget, per-source
+    lengths, truncation and the share of the corpus actually included. The
+    prompt and the audit are built from the same material list, so the audit
+    cannot claim text the prompt did not receive.
+    """
+    budget = BASELINE_A_BUDGET_CHARS if max_chars is None else max_chars
+    bodies = _corpus_bodies(task, root)
+
+    per_source: list[dict] = []
+    material: list[tuple[str, str, str]] = []
+    truncated_sources: list[str] = []
+    remaining = budget
+
+    for spec in task.sources:
+        body = bodies[spec.key]
+        truncated = False
+        if len(body) <= remaining:
+            included = body
+        else:
+            truncated = True
+            included = body[: max(remaining, 0)]
+        chars = len(included)
+        remaining -= chars
+        per_source.append(
+            {"source_key": spec.key, "title": spec.title, "chars": chars, "truncated": truncated}
+        )
+        if truncated:
+            truncated_sources.append(spec.key)
+        if included:
+            material.append((spec.key, spec.title, included))
+
+    corpus_chars = sum(len(body) for body in bodies.values())
+    total_chars = sum(entry["chars"] for entry in per_source)
+    audit = {
+        "variant": "baseline_a",
+        "budget_chars": budget,
+        "total_chars": total_chars,
+        "corpus_chars": corpus_chars,
+        "corpus_share": (total_chars / corpus_chars) if corpus_chars else 1.0,
+        "per_source": per_source,
+        "truncated_sources": truncated_sources,
+    }
+
+    body_blocks = "\n\n".join(f"[{key}] {title}\n{text}" for key, title, text in material)
     user = (
-        f"Question: {task.question}\n\nMaterial:\n{body}\n\n"
+        f"Question: {task.question}\n\nMaterial:\n{body_blocks}\n\n"
         "Write at most 6 claims. Prefer quantitative findings tied to a dataset. "
         "Every quote must be a contiguous substring of the material above."
     )
-    return [{"role": "system", "content": _SYSTEM}, {"role": "user", "content": user}]
+    messages = [{"role": "system", "content": _SYSTEM}, {"role": "user", "content": user}]
+    return messages, audit
 
 
-def build_baseline_b_prompt(
-    task: BenchmarkTask, *, root: Path = REPO_ROOT, top_k: int = 8
+def build_baseline_a_prompt(
+    task: BenchmarkTask, *, root: Path = REPO_ROOT, max_chars: int | None = None
 ) -> list[dict[str, str]]:
-    """Chunk-level retrieval before the one-shot answer — the honest Baseline B."""
-    from research_os.benchmark.controls import build_rag_control
+    """All retrieved material stuffed into one prompt — the honest Baseline A."""
+    messages, _audit = build_baseline_a_bundle(task, root=root, max_chars=max_chars)
+    return messages
 
-    artifact = build_rag_control(task, root=root, top_k=top_k)
-    material = "\n\n".join(
-        f"[{claim.source_key}] {claim.text}" for claim in artifact.claims
-    )
+
+# --------------------------------------------------------------------------- #
+# Baseline B: chunk-level retrieval, independent of the extractive control
+# --------------------------------------------------------------------------- #
+
+
+def _chunk_windows(body: str, chunk_chars: int, stride: int) -> list[tuple[int, int, int]]:
+    """Fixed-overlap windows over one normalized body; offsets slice that body."""
+    windows: list[tuple[int, int, int]] = []
+    total = len(body)
+    if total == 0:
+        return windows
+    start = 0
+    index = 0
+    while start < total:
+        end = min(start + chunk_chars, total)
+        windows.append((index, start, end))
+        if end == total:
+            break
+        start += stride
+        index += 1
+    return windows
+
+
+def build_baseline_b_bundle(
+    task: BenchmarkTask,
+    *,
+    root: Path = REPO_ROOT,
+    top_k: int = 12,
+    chunk_chars: int = 800,
+    stride: int | None = None,
+) -> tuple[list[dict[str, str]], dict]:
+    """Chunk-level retrieval before the one-shot answer — the honest Baseline B.
+
+    Every source is chunked into fixed windows over its normalized body; chunks
+    are ranked by deterministic question-token overlap. At least one chunk from
+    each source is retained so no source drops out of the retrieval pool.
+    """
+    actual_stride = chunk_chars // 2 if stride is None else stride
+    bodies = _corpus_bodies(task, root)
+    sections = _source_sections(task, root)
+    question_tokens = _tokens(task.question)
+
+    candidates: list[dict] = []
+    for spec in task.sources:
+        body = bodies[spec.key]
+        for index, start, end in _chunk_windows(body, chunk_chars, actual_stride):
+            chunk_text = body[start:end]
+            score = len(question_tokens & _tokens(chunk_text))
+            candidates.append(
+                {
+                    "chunk_id": f"chk_{spec.key}_{index}",
+                    "source_key": spec.key,
+                    "section": sections.get(spec.key),
+                    "char_start": start,
+                    "char_end": end,
+                    "score": score,
+                    "text": chunk_text,
+                }
+            )
+
+    def _rank_key(item: dict) -> tuple[int, str, int]:
+        return (-item["score"], item["source_key"], item["char_start"])
+
+    ranked = sorted(candidates, key=_rank_key)
+
+    selected: dict[str, dict] = {}
+    # Guarantee each source keeps its best chunk, then fill the remaining slots
+    # from the global ranking.
+    best_per_source: dict[str, dict] = {}
+    for item in ranked:
+        best_per_source.setdefault(item["source_key"], item)
+    for item in best_per_source.values():
+        selected[item["chunk_id"]] = item
+    for item in ranked:
+        if len(selected) >= top_k:
+            break
+        selected.setdefault(item["chunk_id"], item)
+
+    retrieved = sorted(selected.values(), key=lambda item: (item["source_key"], item["char_start"]))
+    audit = {
+        "variant": "baseline_b",
+        "top_k": top_k,
+        "chunk_chars": chunk_chars,
+        "stride": actual_stride,
+        "total_chunks": len(candidates),
+        "retrieved": [
+            {
+                "chunk_id": item["chunk_id"],
+                "source_key": item["source_key"],
+                "section": item["section"],
+                "char_start": item["char_start"],
+                "char_end": item["char_end"],
+                "score": item["score"],
+            }
+            for item in retrieved
+        ],
+        "retrieved_chars": sum(item["char_end"] - item["char_start"] for item in retrieved),
+    }
+
+    blocks: list[str] = []
+    for item in retrieved:
+        section = f" · {item['section']}" if item["section"] else ""
+        blocks.append(f"[{item['source_key']}]{section}\n{item['text']}")
+    material = "\n\n".join(blocks)
     user = (
         f"Question: {task.question}\n\nRetrieved passages:\n{material}\n\n"
         "Write at most 6 claims. Every claim needs a [source_key] citation and a quote "
         "that is a contiguous substring of one retrieved passage."
     )
-    return [{"role": "system", "content": _SYSTEM}, {"role": "user", "content": user}]
+    messages = [{"role": "system", "content": _SYSTEM}, {"role": "user", "content": user}]
+    return messages, audit
+
+
+def build_baseline_b_prompt(
+    task: BenchmarkTask, *, root: Path = REPO_ROOT, top_k: int = 12
+) -> list[dict[str, str]]:
+    """Chunk-level retrieval before the one-shot answer — the honest Baseline B."""
+    messages, _audit = build_baseline_b_bundle(task, root=root, top_k=top_k)
+    return messages
+
+
+# --------------------------------------------------------------------------- #
+# Recorded-report reading and deterministic scoring (unchanged semantics)
+# --------------------------------------------------------------------------- #
 
 
 def read_recorded_report(path: str | Path) -> BaselineReport:
@@ -160,8 +360,7 @@ def score_recorded_baseline(
             denominator=len(report.claims),
             status=MetricStatus.MEASURED,
             note="a claim is supported only if its quote appears verbatim in the named source",
-        ),
-        "citation_locatability": MetricValue(
+        ),        "citation_locatability": MetricValue(
             name="citation_locatability",
             value=len(supported) / len(report.claims),
             numerator=len(supported),
@@ -207,6 +406,44 @@ def score_recorded_baseline(
         ),
         "method_acquisition": method_acquisition_metric(),
     }
+    metrics.update(
+        {
+            "report_claim_count": MetricValue(
+                name="report_claim_count",
+                value=len(report.claims),
+                numerator=len(report.claims),
+                denominator=None,
+                status=MetricStatus.MEASURED,
+                note="recorded baseline report claim count",
+            ),
+            "report_unsupported_rate": MetricValue(
+                name="report_unsupported_rate",
+                value=unsupported / len(report.claims),
+                numerator=unsupported,
+                denominator=len(report.claims),
+                status=MetricStatus.MEASURED,
+                note="recorded baseline: quote not found in named source",
+            ),
+            "report_citation_locatability": MetricValue(
+                name="report_citation_locatability",
+                value=len(supported) / len(report.claims),
+                numerator=len(supported),
+                denominator=len(report.claims),
+                status=MetricStatus.MEASURED,
+                note="recorded baseline: quote substring check only",
+            ),
+            "report_citation_support": citation_support_metric(),
+            "report_critical_fact_coverage": MetricValue(
+                name="report_critical_fact_coverage",
+                value=fact_covered / len(task.critical_facts) if task.critical_facts else None,
+                numerator=fact_covered,
+                denominator=len(task.critical_facts) or None,
+                status=MetricStatus.MEASURED if task.critical_facts else MetricStatus.NOT_APPLICABLE,
+                note="critical fact stated by a supported baseline claim from the named source",
+                details={"facts": fact_details},
+            ),
+        }
+    )
     return Scorecard(
         task_id=task.id,
         run_id=None,

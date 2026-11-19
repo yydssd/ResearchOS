@@ -7,6 +7,7 @@ import json
 
 import httpx
 import pytest
+from pydantic import BaseModel
 
 from research_os.llm.base import Message, MethodDescriptionResponse
 from research_os.llm.openai_compat import OpenAICompatibleProvider
@@ -41,6 +42,22 @@ def test_a_json_answer_is_parsed_into_the_response_model():
 
     assert isinstance(response, MethodDescriptionResponse)
     assert response.points[0].chunk_id == "c"
+
+
+def test_b_an_explicit_response_model_overrides_the_method_schema():
+    class Other(BaseModel):
+        x: int
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={"choices": [{"message": {"content": json.dumps({"x": 1})}}]},
+        )
+
+    response = asyncio.run(_provider(handler).generate(MESSAGES, response_model=Other))
+
+    assert isinstance(response, Other)
+    assert response.x == 1
 
 
 def test_usage_becomes_a_cost_estimate():

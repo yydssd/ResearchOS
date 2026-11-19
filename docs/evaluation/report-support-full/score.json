@@ -1,0 +1,100 @@
+{
+  "agreement": 0.9714285714285714,
+  "contrast": {
+    "A_n": 35,
+    "A_unsupported": 35,
+    "B_n": 35,
+    "B_unsupported": 35
+  },
+  "disagreement_ids": [
+    "report:aioir_005:01"
+  ],
+  "judge_model": "deepseek-flash",
+  "kappa": 0.0,
+  "label_distribution": {
+    "A": {
+      "partial": 0,
+      "supported": 35,
+      "unclear": 0,
+      "unsupported": 0
+    },
+    "B": {
+      "partial": 1,
+      "supported": 34,
+      "unclear": 0,
+      "unsupported": 0
+    }
+  },
+  "lenient": {
+    "A": 1.0,
+    "B": 1.0
+  },
+  "n": 35,
+  "note": "Report-level citation-support rate on synthesized report sentences; each claim is judged against only the evidence citation printed in the report. Raw A/B agreement is 0.9714 (n=35); Cohen kappa is 0.0000. Small sample (n<200): prevalence is low; kappa is unstable and must not be read as a precise population estimate. Kappa <0.60: the report-level support metric is SCREENING_ONLY, not a calibrated main metric. Judge A used only 'supported', so kappa is prevalence-degenerate; PABAK and the contrast rejection rate are reported as diagnostics.",
+  "pabak": 0.9428571428571428,
+  "per_task": {
+    "aioir_001": {
+      "A_supported": 5,
+      "B_supported": 5,
+      "n": 5
+    },
+    "aioir_002": {
+      "A_supported": 7,
+      "B_supported": 7,
+      "n": 7
+    },
+    "aioir_003": {
+      "A_supported": 7,
+      "B_supported": 7,
+      "n": 7
+    },
+    "aioir_004": {
+      "A_supported": 8,
+      "B_supported": 8,
+      "n": 8
+    },
+    "aioir_005": {
+      "A_supported": 8,
+      "B_supported": 7,
+      "n": 8
+    }
+  },
+  "schema": "report-citation-support-score-v1",
+  "strict": {
+    "A": 1.0,
+    "B": 0.9714285714285714
+  },
+  "support_status": "SCREENING_ONLY",
+  "tokens": {
+    "A": {
+      "calls": 2,
+      "completion_tokens": 4753,
+      "prompt_tokens": 9606
+    },
+    "B": {
+      "calls": 2,
+      "completion_tokens": 3283,
+      "prompt_tokens": 9606
+    },
+    "contrast_A": {
+      "calls": 2,
+      "completion_tokens": 3637,
+      "prompt_tokens": 12095
+    },
+    "contrast_B": {
+      "calls": 2,
+      "completion_tokens": 2146,
+      "prompt_tokens": 12095
+    }
+  },
+  "wilson_ci": {
+    "A": {
+      "high": 1.0,
+      "low": 0.9010957324106112
+    },
+    "B": {
+      "high": 0.9949386386341466,
+      "low": 0.8546659090672868
+    }
+  }
+}

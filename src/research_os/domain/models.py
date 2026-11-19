@@ -314,6 +314,18 @@ class ResearchBudget(BaseModel):
     sources_discovered: int = 0
     sources_deep_read: int = 0
     cost_usd: float = 0.0
+    # A zero `cost_usd` is ambiguous unless a price table was actually applied.
+    # This flag distinguishes "measured zero" from "no price configured"; the
+    # benchmark scorecard reports the latter as NOT_APPLICABLE, never 0.0.
+    cost_price_configured: bool = False
+    # Usage token counters. None means "the provider did not report usage for
+    # this run" - it must never be conflated with a measured zero (design §7.3).
+    llm_input_tokens: int | None = None
+    llm_output_tokens: int | None = None
+    # Whether every counted LLM call reported both token counts. None = legacy
+    # row / not yet decided; False is sticky once set (a later complete call must
+    # not erase a known gap); True means all calls were usage-complete.
+    llm_token_usage_complete: bool | None = None
 
     def exceeded(self) -> bool:
         return (

@@ -1,0 +1,56 @@
+{
+  "agreement": {
+    "A": 0.9714,
+    "B": 1.0,
+    "subagent": 0.9429
+  },
+  "annotator_kind": "model",
+  "degenerate": {
+    "A": true,
+    "B": false,
+    "subagent": false
+  },
+  "gate": "SCREENING_ONLY",
+  "human_calibration": false,
+  "ids_duplicate": [],
+  "ids_unknown": [],
+  "kappa": {
+    "A": null,
+    "B": 1.0,
+    "subagent": -0.0294
+  },
+  "label_dist": {
+    "partial": 1,
+    "supported": 34,
+    "unclear": 0,
+    "unsupported": 0
+  },
+  "labels_missing": [],
+  "n": 35,
+  "notes": [
+    "n=35 paired labels; denominator = canonical packet ids carrying a non-empty allowed label in the input file.",
+    "Annotator kind: model. Model annotator: human_calibration is always false; this run can evidence reproducibility between model annotators only.",
+    "A: single-category distribution on one side; kappa is prevalence-degenerate and undefined. PABAK and raw agreement are reported as diagnostics only.",
+    "Gate SCREENING_ONLY: annotator is not human; consensus kappa -0.0294 < 0.60."
+  ],
+  "pabak": {
+    "A": 0.9429,
+    "B": 1.0,
+    "subagent": 0.8857
+  },
+  "schema": "p3c-annotation-score-v1",
+  "wilson_ci": {
+    "A": [
+      0.8547,
+      0.9949
+    ],
+    "B": [
+      0.9011,
+      1.0
+    ],
+    "subagent": [
+      0.8139,
+      0.9842
+    ]
+  }
+}

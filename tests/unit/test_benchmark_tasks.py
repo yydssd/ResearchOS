@@ -4,18 +4,24 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from pydantic import ValidationError
 
 from research_os.benchmark.tasks import (
+    REPO_ROOT,
     BenchmarkTask,
     CriticalFact,
     SourceSpec,
     load_task,
+    load_tasks,
     source_matches,
 )
+
+_LOOSE_NUMBER_TOKEN = re.compile(r"^\d+(?:\.\d+)?$")
 
 
 def _write_task(tmp_path: Path, **overrides) -> tuple[Path, Path]:
@@ -120,3 +126,102 @@ def test_task_source_lookup_raises() -> None:
     )
     with pytest.raises(KeyError):
         task.source("nope")
+
+
+def test_load_tasks_rejects_duplicate_task_id_across_files(tmp_path: Path) -> None:
+    task_path, _ = _write_task(tmp_path)
+    directory = tmp_path / "tasks"
+    directory.mkdir()
+    body = task_path.read_text(encoding="utf-8")
+    (directory / "first.json").write_text(body, encoding="utf-8")
+    (directory / "second.json").write_text(body, encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate task id"):
+        load_tasks(directory)
+
+
+def test_task_question_too_short() -> None:
+    with pytest.raises(ValidationError):
+        BenchmarkTask(
+            id="t",
+            question="ab",
+            sources=[SourceSpec(key="p", title="P", path="x")],
+            critical_facts=[],
+        )
+
+
+def test_task_rejects_duplicate_fact_id() -> None:
+    with pytest.raises(ValueError, match="duplicate critical-fact id"):
+        BenchmarkTask(
+            id="t",
+            question="Does it work?",
+            sources=[SourceSpec(key="p", title="P", path="x")],
+            critical_facts=[
+                CriticalFact(id="f", statement="s", source_key="p", must_match=["x"]),
+                CriticalFact(id="f", statement="s2", source_key="p", must_match=["y"]),
+            ],
+        )
+
+
+# --------------------------------------------------------------------------- #
+# P3c T1: loose_match schema, validation and corpus anchor checks.
+# --------------------------------------------------------------------------- #
+
+
+def test_real_tasks_all_facts_declare_loose_match() -> None:
+    from research_os.benchmark.tasks import LooseMatch  # noqa: F401
+
+    tasks = load_tasks(REPO_ROOT / "benchmarks" / "tasks")
+    assert len(tasks) == 5
+    facts = [fact for task in tasks for fact in task.critical_facts]
+    assert len(facts) == 15
+    for task in tasks:
+        for fact in task.critical_facts:
+            assert fact.loose_match is not None, f"{task.id}/{fact.id} missing loose_match"
+            assert (
+                fact.loose_match.numbers or fact.loose_match.any_of
+            ), f"{task.id}/{fact.id} loose_match spec is empty"
+            for number in fact.loose_match.numbers:
+                assert _LOOSE_NUMBER_TOKEN.fullmatch(
+                    number
+                ), f"{task.id}/{fact.id}: bad number token {number!r}"
+
+
+def test_loose_match_rejects_numbers_carrying_units_or_empty_string() -> None:
+    from research_os.benchmark.tasks import LooseMatch
+
+    for bad in ("24.75 dB", "84%", "0.30 dB", ""):
+        with pytest.raises(ValidationError):
+            CriticalFact(
+                id="cf1",
+                statement="s",
+                source_key="p",
+                must_match=["x"],
+                loose_match=LooseMatch(numbers=[bad], any_of=["PSNR"]),
+            )
+
+
+def test_loose_match_rejects_spec_without_numbers_or_anchors() -> None:
+    from research_os.benchmark.tasks import LooseMatch
+
+    with pytest.raises(ValidationError):
+        CriticalFact(
+            id="cf1",
+            statement="s",
+            source_key="p",
+            must_match=["x"],
+            loose_match=LooseMatch(numbers=[], any_of=[]),
+        )
+
+
+def test_loose_match_issues_empty_for_real_tasks() -> None:
+    from research_os.benchmark.metrics import loose_match_issues
+
+    tasks = load_tasks(REPO_ROOT / "benchmarks" / "tasks")
+    for task in tasks:
+        assert loose_match_issues(task) == [], f"{task.id}: {loose_match_issues(task)}"
+
+
+def test_fact_without_loose_match_still_loads_for_backward_compat(tmp_path: Path) -> None:
+    task_path, _ = _write_task(tmp_path)
+    task = load_task(task_path)
+    assert task.critical_facts[0].loose_match is None

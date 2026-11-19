@@ -1,0 +1,183 @@
+{
+  "schema": "p3c-annotation-labels-v1",
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "annotator_kind": "model",
+  "packet": "docs/evaluation/report-support-full/p3c/annotation_pack.json",
+  "labels": [
+    {
+      "claim_id": "report:aioir_001:01",
+      "label": "supported",
+      "reason": "Four benchmarks, SOTA claim, 84% parameter and 80% FLOPs cuts vs baseline all match evidence verbatim."
+    },
+    {
+      "claim_id": "report:aioir_001:02",
+      "label": "supported",
+      "reason": "0.30 dB average PSNR gain and 24.1% parameter reduction vs MEASNet match evidence; only citation [26] omitted."
+    },
+    {
+      "claim_id": "report:aioir_001:03",
+      "label": "supported",
+      "reason": "Gains 0.22/0.36/1.01 dB over MoCE-IR on 3-/5-/11-degradation sets match in value, order, and mapping."
+    },
+    {
+      "claim_id": "report:aioir_001:04",
+      "label": "supported",
+      "reason": "1.97 FPS AnyIR, 1.34 FPS PromptIR, and nearly 50% advantage all match evidence."
+    },
+    {
+      "claim_id": "report:aioir_001:05",
+      "label": "supported",
+      "reason": "41-42 s to 30 s denoising inference and over 25% improvement match evidence; noise levels restated in 004:08."
+    },
+    {
+      "claim_id": "report:aioir_002:01",
+      "label": "supported",
+      "reason": "0.37 dB gain of ADSM over DehazeFormer on RESIDE-6K matches evidence in value and entity."
+    },
+    {
+      "claim_id": "report:aioir_002:02",
+      "label": "supported",
+      "reason": "1.13 dB improvement over WeatherDiff on Raindrop-A matches evidence."
+    },
+    {
+      "claim_id": "report:aioir_002:03",
+      "label": "supported",
+      "reason": "Tables 1/2/3 mapped to Test1, Snow100K-L, RainDrop for PSNR/SSIM match evidence."
+    },
+    {
+      "claim_id": "report:aioir_002:04",
+      "label": "supported",
+      "reason": "256x256 feed-forward image during inference stage matches evidence; no added condition."
+    },
+    {
+      "claim_id": "report:aioir_002:05",
+      "label": "supported",
+      "reason": "Superior UIF/UIQI scores vs competitors on the five listed datasets match evidence."
+    },
+    {
+      "claim_id": "report:aioir_002:06",
+      "label": "supported",
+      "reason": "More visually pleasing raindrop removal over other evaluated methods matches evidence."
+    },
+    {
+      "claim_id": "report:aioir_002:07",
+      "label": "supported",
+      "reason": "Focus on targeted task without extra image pairs or prompts, simplifying weather removal, matches evidence."
+    },
+    {
+      "claim_id": "report:aioir_003:01",
+      "label": "supported",
+      "reason": "1.60 dB average PSNR gain over MoCE-IR and cross-degradation generalization framing match evidence."
+    },
+    {
+      "claim_id": "report:aioir_003:02",
+      "label": "supported",
+      "reason": "Superior results vs SOTA underwater methods in qualitative and quantitative evaluations match evidence."
+    },
+    {
+      "claim_id": "report:aioir_003:03",
+      "label": "supported",
+      "reason": "Latent prompts of degradation type, property, and image caption for all-in-one weather restoration match."
+    },
+    {
+      "claim_id": "report:aioir_003:04",
+      "label": "supported",
+      "reason": "0.22/0.36/1.01 dB gains over MoCE-IR on 3-/5-/11-degradation sets match evidence."
+    },
+    {
+      "claim_id": "report:aioir_003:05",
+      "label": "supported",
+      "reason": "0.51 and 1.17 dB gains for ASSSA and ASCSA replacements match in order and validate the mechanism."
+    },
+    {
+      "claim_id": "report:aioir_003:06",
+      "label": "supported",
+      "reason": "Higher UIF/UIQI scores on the five listed datasets vs competitors match evidence."
+    },
+    {
+      "claim_id": "report:aioir_003:07",
+      "label": "supported",
+      "reason": "29.6924 to 30.0593 dB with three prompts and marginal further gains match evidence."
+    },
+    {
+      "claim_id": "report:aioir_004:01",
+      "label": "supported",
+      "reason": "0.44 dB on SIDD and 0.50 dB on DND vs VDN match evidence."
+    },
+    {
+      "claim_id": "report:aioir_004:02",
+      "label": "supported",
+      "reason": "8.94 dB on SIDD and 1.82 dB on DND over CBDNet match evidence."
+    },
+    {
+      "claim_id": "report:aioir_004:03",
+      "label": "supported",
+      "reason": "3.27 dB over KinD on LoL and 0.69 dB over DeepUPE5 on Adobe-Fivek match evidence."
+    },
+    {
+      "claim_id": "report:aioir_004:04",
+      "label": "supported",
+      "reason": "0.45/0.74/0.22 dB gains over LP-KPN at x2/x3/x4 match in order and value."
+    },
+    {
+      "claim_id": "report:aioir_004:05",
+      "label": "supported",
+      "reason": "Tables 1/2/3 and Test1/Snow100K-L/RainDrop PSNR/SSIM mapping match evidence."
+    },
+    {
+      "claim_id": "report:aioir_004:06",
+      "label": "supported",
+      "reason": "1.97 vs 1.34 FPS and nearly 50% AnyIR advantage match evidence."
+    },
+    {
+      "claim_id": "report:aioir_004:07",
+      "label": "supported",
+      "reason": "256x256 feed-forward inference time per model matches evidence."
+    },
+    {
+      "claim_id": "report:aioir_004:08",
+      "label": "supported",
+      "reason": "sigma=15/25/50, 41-42 s to 30 s, over 25% match; garbled evidence tokens decode to these levels."
+    },
+    {
+      "claim_id": "report:aioir_005:01",
+      "label": "partial",
+      "reason": "PSNR 24.75 dB and slight degradation match, but evidence ties the drop to reducing diffusion steps; claim drops that condition and broadens to the approach."
+    },
+    {
+      "claim_id": "report:aioir_005:02",
+      "label": "supported",
+      "reason": "0.06 dB PSNR gain over recent SOTA DRSformer matches evidence."
+    },
+    {
+      "claim_id": "report:aioir_005:03",
+      "label": "supported",
+      "reason": "Tables 1/2/3 and Test1/Snow100K-L/RainDrop mapping match evidence."
+    },
+    {
+      "claim_id": "report:aioir_005:04",
+      "label": "supported",
+      "reason": "256x256 image processing time during inference matches evidence."
+    },
+    {
+      "claim_id": "report:aioir_005:05",
+      "label": "supported",
+      "reason": "Higher UIF/UIQI scores on five listed benchmarks vs competitors match evidence."
+    },
+    {
+      "claim_id": "report:aioir_005:06",
+      "label": "supported",
+      "reason": "More visually pleasing rain-by-raindrop removal over other methods matches evidence."
+    },
+    {
+      "claim_id": "report:aioir_005:07",
+      "label": "supported",
+      "reason": "Spatial/frequency priors and content-based task-specific prompt selection improving accuracy match evidence."
+    },
+    {
+      "claim_id": "report:aioir_005:08",
+      "label": "supported",
+      "reason": "SFPG extracts prior Z from Xlq and Xgt, injects into MMoE-UIR to restore lost details, matches evidence."
+    }
+  ]
+}

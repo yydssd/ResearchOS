@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from pydantic import BaseModel, Field, model_validator
@@ -23,6 +24,20 @@ from research_os.sources.normalize import normalize_title, title_similarity
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 TASK_SUFFIX = ".json"
+
+# Identity fields a contradiction-probe fingerprint may name. These are the
+# seven slots parsed out of a claim's `identity_key` in `metrics.py`; this
+# tuple is the single source of truth so task loading and scoring cannot drift
+# onto two different whitelists.
+IDENTITY_FIELDS: tuple[str, ...] = (
+    "subject",
+    "task",
+    "dataset",
+    "metric",
+    "direction",
+    "conditions",
+    "value_bucket",
+)
 
 
 class SourceSpec(BaseModel):
@@ -46,6 +61,32 @@ class SourceSpec(BaseModel):
         return path if path.is_absolute() else root / path
 
 
+_LOOSE_NUMBER = re.compile(r"^\d+(?:\.\d+)?$")
+
+
+class LooseMatch(BaseModel):
+    """Paraphrase-robust coverage spec for one critical fact.
+
+    `numbers` must all appear as whole numeric tokens; `any_of` requires at
+    least one anchor term. This is a coverage proxy, not a support judgment.
+    """
+
+    numbers: list[str] = Field(default_factory=list)
+    any_of: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _validate(self) -> "LooseMatch":
+        if not self.numbers and not self.any_of:
+            raise ValueError("loose_match needs at least one number or one anchor term")
+        for number in self.numbers:
+            if not _LOOSE_NUMBER.match(number or ""):
+                raise ValueError(
+                    f"loose_match number {number!r} must be a plain numeric token "
+                    "(no %, dB, unit, or empty spec)"
+                )
+        return self
+
+
 class CriticalFact(BaseModel):
     """One fact a correct report must recover.
 
@@ -59,6 +100,7 @@ class CriticalFact(BaseModel):
     statement: str = Field(min_length=1)
     source_key: str = Field(min_length=1)
     must_match: list[str] = Field(min_length=1)
+    loose_match: LooseMatch | None = None
 
 
 class ContradictionProbe(BaseModel):
@@ -74,9 +116,17 @@ class ContradictionProbe(BaseModel):
     relationship: str = "TRUE_CONTRADICTION"
 
     @model_validator(mode="after")
-    def _not_empty(self) -> "ContradictionProbe":
+    def _validate(self) -> "ContradictionProbe":
         if not self.a or not self.b:
             raise ValueError("a contradiction probe needs both fingerprints")
+        unknown = sorted(
+            {key for side in (self.a, self.b) for key in side if key not in IDENTITY_FIELDS}
+        )
+        if unknown:
+            raise ValueError(
+                f"unknown fingerprint key(s) {unknown}; "
+                f"allowed identity fields: {', '.join(IDENTITY_FIELDS)}"
+            )
         return self
 
 
@@ -147,6 +197,15 @@ def load_task(
             raise ValueError(
                 f"{task.id}: corpus not usable: "
                 + "; ".join(f"{issue.source_key}:{issue.reason}" for issue in issues)
+            )
+        # Lazy import: metrics.py imports tasks.py, so a top-level import here
+        # would be circular.
+        from research_os.benchmark.metrics import loose_match_issues
+
+        loose_issues = loose_match_issues(task, root=root)
+        if loose_issues:
+            raise ValueError(
+                f"{task.id}: corpus not usable: " + "; ".join(loose_issues)
             )
     return task
 

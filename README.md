@@ -12,7 +12,7 @@
 - Week 2 ✅ P3 Evidence Quality（PDF/Markdown/README/HTML → 分块落库 → 精确偏移证据 → 定量证据）
 - Week 3 ✅ P4 Claim Synthesis（块级 scope 继承 → identity 键 → 按身份合并 → 支撑性标记）
 - Week 3 ✅ P5 Contradiction（四值方向 → 四类条件与章节继承 → 候选配对 → 级联判定 → run 作用域落库）
-- 测试：`pytest` 326 passed（另有 2 个 opt-in 真实网络测试）
+- 测试：`pytest` **705 passed / 2 skipped / 707 collected**（2 个 skip 为 opt-in 真实网络测试；reOS 3.12.15 / pytest 9.1.1；2026-11-19 P3c 验收）
 - 代码审查：`docs/evaluation/2026-11-13-p5-review.md`（6 项已修，5 类未偿项列为待办）
 - 权威计划：`ResearchOS-Implementation-Plan.md`（v1.1）
 - 架构快照：`architect.md` · 人类决策：`human_decision.md` · 设计与计划：`docs/superpowers/`
@@ -80,13 +80,21 @@ python -m research_os.cli bench --tasks benchmarks/tasks --out reports/bench --c
 `--controls` 追加两条**确定性抽取式对照**（`concat` / `rag`），它们不是 Baseline A/B：
 没有 LLM 改写，`unsupported_claim_rate` 与 `citation_locatability` 由构造恒为 0 / 100%
 （对照的 locatability 是“句子就是它自己”的假设，没有做偏移检查）。
-scorecard 顶部固定声明“三向对比未成立”，因为 Baseline A/B 没有凭据执行。
-`citation_support` 单列 `NOT_MEASURED`（引文可定位不等于证据支持主张）。
+scorecard 顶部固定声明“三向对比未成立”：Baseline A/B 已用完整 prompt 跑两轮，但 Baseline 与 ResearchOS 的 claim 分母不同，且 Baseline 是 `deepseek-v4-pro` 历史结果，后续统一 `deepseek-flash`，跨模型不可直接比较。
+`citation_support` 已用 `deepseek-flash` 实测 921 条 SUPPORTED claim：strict 92.18%（849/921）、lenient 94.25%、A/B 一致率 93.00%、κ 0.7119、50 对错误证据 50/50；`claim_text == evidence_text` 908/921（98.59%），所以这是“引文与被引句一致”的构造性上限，不是科学真值。**2026-11-18 的 50 条互盲独立校准 agreement 68.0%、κ=0.3025（<0.60），因此该判官结果只能作筛查，不能作主质量指标；P1b 16 条第三裁决显示 judge A 10/16 vs 子 agent 2/16、16/16 均为片段/表格/证据错配，低 κ 根因是 claim 构造，不是 judge 全面判错；详见 `docs/evaluation/2026-11-18-p8-citation-calibration.md`。**83 条 UNSUPPORTED 只作全 claim 边界，不混入 support 分母。
+
+2026-11-18 另用 `deepseek-flash` 跑了 round4 真实主流程：5/5 run `COMPLETED`，15 次 LLM 调用，33,525 input / 104,925 output / 138,450 total tokens，5 条 `CONCLUSION_BASIS`。round4 scorecard 的 `citation_support` / `method_acquisition` 仍 `NOT_MEASURED`；原始 `cost_usd=0.0` 是未配价目占位，P2 重算已改为 `None / NOT_APPLICABLE`。证据在 `reports/p8-closeout-p8-real/verification.md`、`reports/bench-p8-round4/` 与 `reports/p8-closeout-p2/`。
+P2 已实现 `ClaimLedger` / `ResearchReport` 分离：round4 的 217/182/243/180/182 条 ledger claims 被压到 12 条 report claims；`report_verbatim_rate` 5/5 为 1.0，说明当前 report 仍是“引文拼贴”，`report_citation_support` 5/5 `NOT_MEASURED`。见 `docs/evaluation/2026-11-18-p8-p2-implementation.md`。
+P3 已实现 report synthesis 层与严格引用/数字校验；真实 `deepseek-flash` 已在 round4 5/5 跑通（5 次调用、6,763 prompt / 14,138 completion / 20,901 total tokens、0 rejected、`report_verbatim_rate=0.0`）。35 条真实 report claim 已完成 A/B 双判 + 35 对错误证据对照：A/B 原始一致率 0.9714、κ=0.0、PABAK=0.9429、错误证据 A/B 均 35/35 unsupported；独立子 agent 盲标 34 supported/1 partial，证据裁决后 33 supported/2 partial（strict 0.9429、lenient 1.0），状态仍 **SCREENING_ONLY**，不是真人校准。下一 agent 入口见 `docs/evaluation/2026-11-19-p8-p3b-handoff.md`，完整验收见 `2026-11-19-p8-p3b-acceptance.md`。离线归因基线单独保存在 `reports/p8-closeout-p3-offline/`。见 `docs/evaluation/2026-11-18-p8-p3-report-synthesis.md`、`reports/p8-closeout-p3/` 与 `docs/evaluation/report-support-full/`。
 `--db` 可指定独立数据库（默认 `reports/bench/bench.db`）。
 
-Baseline A/B 需要 LLM 生成报告；本机无凭据时 scorecard 标
-`NOT_MEASURED (no LLM credential)`，不生成任何基线数字。指标定义与未测清单见
-`docs/evaluation/2026-11-17-p8-benchmark.md`。
+Baseline A/B 用完整 prompt：A 装全语料，B 做 chunk 级检索；真实调用入口为
+`scripts/run_baseline_api.py`（key 只读环境变量）。两轮 5 任务 × A/B 的 20 条结果在
+`reports/p8-baseline-full/scorecards.json`；A 合并 `4/60` unsupported、`56/60`
+locatability、`7/30` completeness，B 为 `2/55`、`53/55`、`1/30`。旧
+`reports/p8-baseline` 的 proxy 数字已作废。指标定义、边界与未测清单见
+`docs/evaluation/2026-11-17-p8-benchmark.md` 与
+`docs/evaluation/2026-11-17-p8-baseline-ab.md` §8。
 
 API：`uvicorn research_os.main:app` → `GET /health` · `POST /research` ·
 `GET /research/{run_id}(/report|/claims|/sources)`
@@ -300,3 +308,4 @@ P5 只用落库的 `identity_key` 判断，**不再读原文**。五种关系，
   它的验收证据来自构造夹具（`tests/fixtures/claim_merge/`），不是真实论文。
 - 句子切分按 `[.!?]` + 空白，缩写（`et al.`）会造成过切，目前不影响偏移正确性（宁可切碎不可错位）。
 - 只处理文本层，未做 OCR；扫描版 PDF 无文本则无证据。
+

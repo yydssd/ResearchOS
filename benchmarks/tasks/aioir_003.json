@@ -40,7 +40,16 @@
       "must_match": [
         "1.60 dB",
         "cross-degradation generalization"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [
+          "1.60"
+        ],
+        "any_of": [
+          "MoCE-IR",
+          "cross-degradation"
+        ]
+      }
     },
     {
       "id": "cf2",
@@ -49,7 +58,14 @@
       "must_match": [
         "achieves superior results",
         "quantitative evaluations"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "state-of-the-art",
+          "quantitative"
+        ]
+      }
     },
     {
       "id": "cf3",
@@ -57,7 +73,14 @@
       "source_key": "weatherprompt",
       "must_match": [
         "all-in-one weather-degraded image restoration"
-      ]
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "all-in-one",
+          "weather"
+        ]
+      }
     }
   ],
   "forbidden_claims": [
