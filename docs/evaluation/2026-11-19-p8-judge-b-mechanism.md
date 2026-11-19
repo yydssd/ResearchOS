@@ -1,5 +1,7 @@
 # Judge B 生成机制与决策复核报告（report-level citation support, n=35）
 
+> **⚠️ 门禁口径已被取代（2026-11-20）**：本文中出现的「当前 consensus / 当前 gate = `MEASURED_CANDIDATE` / 0.6535」是 **2026-11-19 的 n=35 口径**，已被 `docs/evaluation/2026-11-20-p8-p3c-expand-retest.md` 的 **n=83 复测**取代：consensus **0.3211**、gate **`SCREENING_ONLY`**、`human_calibration=false`。本文保留为当日 B 机制分析的历史记录，正文数字与结论（含 L16 / L264 / L268 / L382 / L403 / L461 等处的 `MEASURED_CANDIDATE` 表述）一律不改，当前状态以新文档为准。
+
 - **日期**：2026-11-19（Asia/Shanghai）
 - **范围**：`docs/evaluation/report-support-full/` 下 judge B 的标签、packet、prompt、调用记账与门禁口径；对照 A baseline / A strict / A V2 / human / subagent（独立标注）；`labels_independent.json` 经核验为 B 副本（§3.6），仅留档不作对照依据
 - **方式**：只读代码与冻结产物，**0 API**（未读 key、未设 key、未发起网络请求）；未改任何 labels / 脚本 / 冻结文件；未 `git add`、未 `commit`；本文件是本轮唯一写入产物
