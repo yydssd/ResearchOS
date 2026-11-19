@@ -51,7 +51,7 @@ python scripts/p3c_expand_build.py inventory
 完整逐条盘点见 `inventory.json`（目录、任务、run_id、claim 数、证据命中、缺失 evidence_id、重复簇、排除目录）。
 其余 `reports/*/` 子目录均为 verification / scorecard / audit 备忘，不含可解析的 Finding 行（计数见 `inventory.json` 的 `excluded_dirs`）。
 
-## 评分计划（标注完成后，本阶段不执行）
+## 评分计划（已执行，结果见上节“评分结果”）
 
 1. **判官 A V2**：profile `strict-a-v2`；**判官 B**：`baseline` 检索基线。两者对同一批标注条目独立判定。
 2. **汇总指标**：原始一致率 agreement、Cohen κ、PABAK、strict/lenient 占比的 Wilson 95% CI、四分类混淆矩阵；
@@ -60,6 +60,31 @@ python scripts/p3c_expand_build.py inventory
    **不能**当作独立标注证据。
 4. 对照子集：`contrast_subset.json` 为跨源错误证据对，只用于检验“见 fluent 句子就判 supported”的失效模式，
    **不计入标注主样本**，其中不写 `expected`/标签字段。
+
+## 评分结果（2026-11-19，n=83）
+
+人标 83 条：**79 supported / 3 partial / 1 unsupported**（partial：`x2:report:aioir_005:01`、
+`x2:report:aioir_003:04`、`exp:offline:aioir_001:03`；unsupported：`exp:ledger:aioir_003:10`）。
+
+| 判官 | profile | 分布 (S/P/U/Unc) | agreement | p_o | p_e | κ | PABAK | Wilson 95% |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| A V2 | strict-a-v2 | 78/4/1/0 | 78/83 (0.9398) | 0.9398 | 0.8964 | **0.4188** | 0.8795 | [0.8666, 0.9740] |
+| B baseline | baseline | 81/0/1/1 | 79/83 (0.9518) | 0.9518 | 0.9290 | **0.3211** | 0.9036 | [0.8825, 0.9811] |
+
+- **consensus κ** = min(κA, κB) = **0.3211**；门禁 **SCREENING_ONLY**（human，n=83，但 min κ < 0.60），
+  `human_calibration = false`。
+- 分片 κ：旧 35（x2:）A 0.4697 / B 0.0000；新 48（exp:）A 0.3766 / B 0.4866；
+  ledger(44) A 0.4884 / B 0.6589；offline(4) 两者 κ=0.0（n 过小，不具解释力）；llm(35) 即旧 35。
+- 人标 3 条 partial 中 A 抓对 1 条（005:01）、B 抓对 0 条；1 条 unsupported 两位判官均抓对。
+- **泛化结论**：冻结 35 条上 A V2 κ=1.0 是 33/2 偏斜分布且两条 partial 与判官重合时的结果；
+  扩样到 83 条后 κA 0.4188、κB 0.3211，属于泛化边界在更杂样本上的暴露，**不是标签错误**。
+  本阶段未回改人标、未改 prompt、未重跑 API 抬分；不能再把 35 条 κ=1.0 当作泛化证据。
+- 成本：A 7 calls / 32,417 prompt + 17,609 completion = **50,026 tokens** / 79.667 s；
+  B 7 calls / 22,883 + 16,582 = **39,465 tokens** / 106.0 s；
+  合计 **14 calls / 89,491 tokens**，0 重试、0 错误。
+- 产物：`score/annotation_score.json`（总体指标 + 混淆矩阵 + 分歧清单 + 预检 + 成本）、
+  `score/slices.json`（分片 + 旧 35 三种人标口径对照）、`score/annotation_score.md`（可读报告）；
+  评分脚本 `scripts/score_p3c_expand.py`，定向单测 `tests/unit/test_p3c_expand_score.py`。
 
 ## API 成本预估
 
@@ -99,3 +124,10 @@ python scripts/p3c_expand_build.py inventory
 | `selection_manifest.json` | 逐条来源与启发式边界标记（非标签） |
 | `contrast_subset.json` | 跨源错误证据对，诊断用，不计入主样本 |
 | `leak_scan.json` | 防泄漏自检扫描结果 |
+| `labels_user.json` | 人标 83 条（79 supported / 3 partial / 1 unsupported，annotator_kind=human） |
+| `judge_A_labels.expand.json` / `judge_B_labels.expand.json` | A V2 / B baseline 判官标签 + reasons（83 条） |
+| `judge_A_expand_raw.jsonl` / `judge_B_expand_raw.jsonl` | 原始调用记录（profile 哈希、usage、response；不含 key） |
+| `cost_A.json` / `cost_B.json` | 分判官 token 用量、耗时、重试与错误记录 |
+| `score/annotation_score.json` | 总体评分：agreement / κ / PABAK / Wilson / 混淆矩阵 / 分歧清单 / 预检 / 成本 |
+| `score/slices.json` | 分片指标（旧 35 / 新 48 / report_mode / 少数类子集 / 判官非 supported 预测 / 旧 35 三口径对照） |
+| `score/annotation_score.md` | 可读评分报告：头条表、混淆矩阵、分片表、失败 case、35 条对比、成本与局限 |

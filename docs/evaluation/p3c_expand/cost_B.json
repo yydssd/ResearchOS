@@ -1,0 +1,69 @@
+{
+  "calls": [
+    {
+      "completion_tokens": 1335,
+      "index": 1,
+      "n": 12,
+      "prompt_tokens": 3501,
+      "total_tokens": 4836
+    },
+    {
+      "completion_tokens": 1019,
+      "index": 2,
+      "n": 12,
+      "prompt_tokens": 3025,
+      "total_tokens": 4044
+    },
+    {
+      "completion_tokens": 5891,
+      "index": 3,
+      "n": 12,
+      "prompt_tokens": 3394,
+      "total_tokens": 9285
+    },
+    {
+      "completion_tokens": 2307,
+      "index": 4,
+      "n": 12,
+      "prompt_tokens": 2903,
+      "total_tokens": 5210
+    },
+    {
+      "completion_tokens": 1662,
+      "index": 5,
+      "n": 12,
+      "prompt_tokens": 3299,
+      "total_tokens": 4961
+    },
+    {
+      "completion_tokens": 2635,
+      "index": 6,
+      "n": 12,
+      "prompt_tokens": 3556,
+      "total_tokens": 6191
+    },
+    {
+      "completion_tokens": 1733,
+      "index": 7,
+      "n": 11,
+      "prompt_tokens": 3205,
+      "total_tokens": 4938
+    }
+  ],
+  "errors": [],
+  "finished_at": "2026-11-19T23:45:06+08:00",
+  "judge": "B",
+  "model": "deepseek-flash",
+  "profile": "baseline",
+  "requests": 7,
+  "retries": 0,
+  "started_at": "2026-11-19T23:43:20+08:00",
+  "totals": {
+    "calls": 7,
+    "claims": 83,
+    "completion_tokens": 16582,
+    "prompt_tokens": 22883,
+    "total_tokens": 39465
+  },
+  "wall_seconds": 106.0
+}

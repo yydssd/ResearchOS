@@ -1,0 +1,68 @@
+{
+  "calls": [
+    {
+      "completion_tokens": 6316,
+      "index": 1,
+      "n": 12,
+      "prompt_tokens": 4863,
+      "total_tokens": 11179
+    },
+    {
+      "completion_tokens": 2356,
+      "index": 2,
+      "n": 12,
+      "prompt_tokens": 4387,
+      "total_tokens": 6743
+    },
+    {
+      "completion_tokens": 1817,
+      "index": 3,
+      "n": 12,
+      "prompt_tokens": 4756,
+      "total_tokens": 6573
+    },
+    {
+      "completion_tokens": 1881,
+      "index": 4,
+      "n": 12,
+      "prompt_tokens": 4265,
+      "total_tokens": 6146
+    },
+    {
+      "completion_tokens": 1399,
+      "index": 5,
+      "n": 12,
+      "prompt_tokens": 4661,
+      "total_tokens": 6060
+    },
+    {
+      "completion_tokens": 2378,
+      "index": 6,
+      "n": 12,
+      "prompt_tokens": 4918,
+      "total_tokens": 7296
+    },
+    {
+      "completion_tokens": 1462,
+      "index": 7,
+      "n": 11,
+      "prompt_tokens": 4567,
+      "total_tokens": 6029
+    }
+  ],
+  "errors": [],
+  "finished_at": "2026-11-19T15:44:42.832980+00:00",
+  "judge": "A",
+  "model": "deepseek-flash",
+  "note": "usage parsed from raw records usage field; runner internal retry count not externally observable; exit=0, stderr empty, 7/7 groups returned valid labels.",
+  "profile": "strict-a-v2",
+  "requests": 7,
+  "retries": 0,
+  "started_at": "2026-11-19T23:43:23.165576+08:00",
+  "totals": {
+    "completion_tokens": 17609,
+    "prompt_tokens": 32417,
+    "total_tokens": 50026
+  },
+  "wall_seconds": 79.667
+}

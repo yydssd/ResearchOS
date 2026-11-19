@@ -1,0 +1,9 @@
+judge=B selected=83 already=0 total=83
+judge=B calling group 1 n=12
+judge=B calling group 2 n=12
+judge=B calling group 3 n=12
+judge=B calling group 4 n=12
+judge=B calling group 5 n=12
+judge=B calling group 6 n=12
+judge=B calling group 7 n=11
+judge=B wrote docs\evaluation\p3c_expand\judge_B_labels.expand.json labels=83
