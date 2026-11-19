@@ -45,6 +45,49 @@ HOLDOUT_REMOVED_CHARS = 1719
 BODY_PREFIX_LEN = 3014
 EXAMPLES_HEADER = "## Examples\n\n"
 
+# V2: body = strict-a body + qualifier-scope amendment; the same three worked
+# examples attach to the full V2, and the holdout again drops Ex1 + Ex2.
+V2_LEN = 7509
+V2_HOLDOUT_LEN = 5790
+V2_REMOVED_CHARS = 1719
+V2_BODY_EXTRA_CHARS = 1811
+
+# Amendment rule strings that must survive verbatim in the V2 prompts.
+V2_RULE_TEXTS = (
+    "Neighbouring sentences belong to the evidence",
+    "Normalise typography before any absence check",
+    "Background: ",
+    "Load-bearing: ",
+    "would a reader who saw only the claim draw a stronger or different conclusion",
+    "qualifier = dropped by the claim",
+)
+
+# Pre-V2 rules that must not regress in V2.
+V2_GUARD_TEXTS = (
+    "footnote invalidating the cited numbers",
+    "NOT automatically supported",
+    "## Three labels",
+    "## Four elements to compare",
+)
+
+# Few-shot leaks that must be absent from every holdout profile.
+HOLDOUT_LEAK_TEXTS = (
+    "24.75",
+    "DeepUPE5",
+    "Slightly degraded performance accompanies the approach",
+    "MIRNet outperforms KinD by 3.27 dB",
+    "However, this comes at the cost",
+    "Notably, when compared",
+)
+
+# Ex1 / Ex2 strings that the full V2 (and strict-a) must still carry.
+FULL_PARTIAL_EXAMPLE_TEXTS = (
+    "24.75",
+    "reducing the number of diffusion steps",
+    "DeepUPE5",
+    "[100] are incorrect",
+)
+
 RAW_REQUIRED_KEYS = {
     "judge",
     "profile",
@@ -330,6 +373,73 @@ def test_strict_a_holdout_is_body_header_ex3_composition() -> None:
 
 
 # --------------------------------------------------------------------------- #
+# 2b. V2 profiles: qualifier-scope amendment, structure and leak guards
+# --------------------------------------------------------------------------- #
+
+
+def test_strict_a_v2_body_composition_and_lengths() -> None:
+    """V2 body = strict-a body + amendment; V2 full = v2 body + header +
+    Ex1 + Ex2 + Ex3; V2 holdout = v2 body + header + Ex3."""
+    script = _load_script()
+    body = script.STRICT_A_BODY
+    v2_body = script.STRICT_A_V2_BODY
+    amendment = script._STRICT_V2_AMENDMENT
+    header = script._STRICT_EXAMPLES_HEADER
+    ex1, ex2, ex3 = script._STRICT_EX1, script._STRICT_EX2, script._STRICT_EX3
+    v2 = script.STRICT_A_V2_PROMPT
+    v2_holdout = script.STRICT_A_V2_HOLDOUT_PROMPT
+
+    # The amendment is the only delta between the strict-a and V2 bodies.
+    assert len(v2_body) == len(body) + len(amendment)
+    assert len(amendment) == V2_BODY_EXTRA_CHARS
+
+    assert v2 == v2_body + header + ex1 + ex2 + ex3
+    assert v2_holdout == v2_body + header + ex3
+    # The amended body keeps a single Output block.
+    assert v2.count("## Output") == 1
+
+    assert len(v2) == V2_LEN
+    assert len(v2_holdout) == V2_HOLDOUT_LEN
+    assert len(v2) - len(v2_holdout) == V2_REMOVED_CHARS
+
+
+def test_strict_a_v2_rules_text_present_and_guards_kept() -> None:
+    """The six V2 amendment rules survive verbatim; the pre-V2 guards must
+    not regress, and the amendment also ships in the V2 holdout."""
+    script = _load_script()
+    v2 = script.STRICT_A_V2_PROMPT
+    v2_holdout = script.STRICT_A_V2_HOLDOUT_PROMPT
+
+    for text in V2_RULE_TEXTS:
+        assert text in v2, f"V2 amendment missing rule text: {text!r}"
+        assert text in v2_holdout, f"V2 holdout dropped amendment text: {text!r}"
+    for text in V2_GUARD_TEXTS:
+        assert text in v2, f"V2 regressed on guard text: {text!r}"
+
+
+def test_strict_a_v2_full_keeps_partial_examples() -> None:
+    """Only the holdout strips Ex1/Ex2; the full V2 keeps both partial
+    few-shots (plus their distinctive strings)."""
+    script = _load_script()
+    v2 = script.STRICT_A_V2_PROMPT
+    for text in FULL_PARTIAL_EXAMPLE_TEXTS:
+        assert text in v2, f"full V2 dropped few-shot string: {text!r}"
+
+
+def test_strict_a_v2_holdout_drops_examples_keeps_amendment() -> None:
+    """V2 holdout removes Ex1/Ex2 content but keeps the amendment and Ex3."""
+    script = _load_script()
+    v2_holdout = script.STRICT_A_V2_HOLDOUT_PROMPT
+
+    for leak in HOLDOUT_LEAK_TEXTS:
+        assert leak not in v2_holdout, f"V2 holdout leaked few-shot: {leak!r}"
+
+    assert "## Qualifier scope" in v2_holdout
+    assert "### Example 3" in v2_holdout, "Example 3 keeps its original heading"
+    assert "SASFormer" in v2_holdout
+
+
+# --------------------------------------------------------------------------- #
 # 3. default output paths
 # --------------------------------------------------------------------------- #
 
@@ -372,27 +482,36 @@ def test_default_output_path_baseline_and_strict_a(tmp_path: Path, monkeypatch: 
     assert not (dir_s / "judge_A_labels.json").exists()
 
 
-def test_three_profile_default_output_paths(tmp_path: Path) -> None:
-    """Resolver maps each profile to its default label filename."""
+FIVE_PROFILE_SUFFIXES = {
+    "baseline": "",
+    "strict-a": ".strict",
+    "strict-a-holdout": ".strict-holdout",
+    "strict-a-v2": ".strict-v2",
+    "strict-a-v2-holdout": ".strict-v2-holdout",
+}
+
+
+def test_five_profile_default_output_paths(tmp_path: Path) -> None:
+    """Resolver maps each of the five profiles to its default label filename,
+    identically for the judge and contrast modes."""
     script = _load_script()
     packet_dir = _write_packet_dir(tmp_path, IDS)
-    expected = {
-        "baseline": "judge_A_labels.json",
-        "strict-a": "judge_A_labels.strict.json",
-        "strict-a-holdout": "judge_A_labels.strict-holdout.json",
-    }
-    for profile, name in expected.items():
-        resolved = script._resolve_labels_path(
-            mode="judge", judge="A", packet_dir=packet_dir, profile=profile, labels_out=None
-        )
-        assert resolved == packet_dir / name, profile
+    assert set(script.PROFILE_SUFFIXES) == set(FIVE_PROFILE_SUFFIXES)
+
+    for mode in ("judge", "contrast"):
+        for profile, suffix in FIVE_PROFILE_SUFFIXES.items():
+            resolved = script._resolve_labels_path(
+                mode=mode, judge="A", packet_dir=packet_dir, profile=profile, labels_out=None
+            )
+            expected = packet_dir / f"{mode}_A_labels{suffix}.json"
+            assert resolved == expected, (mode, profile)
 
 
-def test_profile_choices_include_three_and_default_is_baseline(
+def test_profile_choices_include_five_and_default_is_baseline(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     script = _load_script()
-    assert set(script.PROMPT_PROFILES) == {"baseline", "strict-a", "strict-a-holdout"}
+    assert set(script.PROMPT_PROFILES) == set(FIVE_PROFILE_SUFFIXES)
 
     packet_dir = _write_packet_dir(tmp_path, IDS)
     claims = json.loads((packet_dir / "judge_A.json").read_text(encoding="utf-8"))["claims"]
@@ -409,6 +528,23 @@ def test_profile_choices_include_three_and_default_is_baseline(
         timeout=1.0,
     )
     assert captured[0]["payload"]["messages"][0]["content"] == script.SYSTEM_PROMPT
+
+
+def test_unknown_profile_is_rejected_by_argparse(tmp_path: Path) -> None:
+    """An illegal profile choice fails argument parsing with exit code 2,
+    before any model call or credential lookup."""
+    script = _load_script()
+    packet_dir = _write_packet_dir(tmp_path, IDS)
+
+    with pytest.raises(SystemExit) as exc:
+        script.main(
+            [
+                "--judge", "A",
+                "--packet-dir", str(packet_dir),
+                "--prompt-profile", "not-a-profile",
+            ]
+        )
+    assert exc.value.code == 2
 
 
 # --------------------------------------------------------------------------- #
@@ -656,6 +792,47 @@ def test_raw_out_missing_parent_is_created(
     lines = [ln for ln in raw_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
     assert lines
     record = json.loads(lines[0])
+    assert RAW_REQUIRED_KEYS <= set(record.keys())
+
+
+def test_v2_profile_directory_creation_labels_and_raw(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Directory auto-creation holds under a V2 profile: both --labels-out and
+    --raw-out create their missing parent trees, and the raw record tags the
+    v2 profile."""
+    script = _load_script()
+    monkeypatch.setenv("RESEARCHOS_LLM_API_KEY", STUB_KEY)
+
+    packet_dir = _write_packet_dir(tmp_path / "p", IDS)
+    labels_path = tmp_path / "nested" / "deep" / "v2_labels.json"
+    raw_path = tmp_path / "deep" / "nested" / "v2.raw.jsonl"
+    assert not labels_path.parent.exists()
+    assert not raw_path.parent.exists()
+
+    captured: list[dict[str, Any]] = []
+    _install_stub_client(monkeypatch, script, captured, _FakeResponse(_valid_content(IDS)))
+
+    code = script.main(
+        [
+            "--judge", "A",
+            "--packet-dir", str(packet_dir),
+            "--prompt-profile", "strict-a-v2",
+            "--labels-out", str(labels_path),
+            "--raw-out", str(raw_path),
+            "--model", "deepseek-flash",
+        ]
+    )
+    assert code == 0
+    assert labels_path.parent.exists(), "v2 labels-out parent tree must be created"
+    assert labels_path.exists()
+    assert raw_path.parent.exists(), "v2 raw-out parent tree must be created"
+    assert raw_path.exists()
+
+    lines = [ln for ln in raw_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    assert lines
+    record = json.loads(lines[0])
+    assert record["profile"] == "strict-a-v2"
     assert RAW_REQUIRED_KEYS <= set(record.keys())
 
 

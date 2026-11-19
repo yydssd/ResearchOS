@@ -1,0 +1,31 @@
+{
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "calls": [
+    {
+      "completion_tokens": 1270,
+      "group": 1,
+      "model_returned": "deepseek-flash",
+      "n": 7,
+      "prompt_tokens": 3443
+    }
+  ],
+  "labels": {
+    "report:aioir_001:02": "supported",
+    "report:aioir_002:02": "supported",
+    "report:aioir_003:01": "supported",
+    "report:aioir_003:05": "supported",
+    "report:aioir_003:07": "supported",
+    "report:aioir_004:03": "partial",
+    "report:aioir_005:01": "partial"
+  },
+  "model": "deepseek-flash",
+  "reasons": {
+    "report:aioir_001:02": "entity=match; quantity=match(0.30 dB, 24.1% params); qualifier=background(Tab. III); comparison=match(MEASNet) -> suppor",
+    "report:aioir_002:02": "entity=match; quantity=match(1.13 dB); qualifier=match(Raindrop-A); comparison=match(WeatherDiff) -> supported",
+    "report:aioir_003:01": "entity=match; quantity=match(1.60 dB avg PSNR); qualifier=match(cross-degradation); comparison=match(MoCE-IR) -> support",
+    "report:aioir_003:05": "entity=match(decoder CSA+SSA→ASSSA/ASCSA); quantity=match(0.51/1.17 dB); qualifier=background(Composited); comparison=n/",
+    "report:aioir_003:07": "entity=match; quantity=match(29.6924→30.0593 dB, three prompts); qualifier=background(Tab. VIII); comparison=prompt-free",
+    "report:aioir_004:03": "entity=match; quantity=match; qualifier=mismatch([100] results incorrect per footnote); comparison=match -> partial",
+    "report:aioir_005:01": "entity=match; quantity=match(24.75 dB); qualifier=missing(reducing diffusion steps); comparison=n/a -> partial"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "calls": [
+    {
+      "completion_tokens": 515,
+      "group": 1,
+      "model_returned": "deepseek-flash",
+      "n": 2,
+      "prompt_tokens": 1797
+    }
+  ],
+  "labels": {
+    "report:aioir_004:03": "partial",
+    "report:aioir_005:01": "partial"
+  },
+  "model": "deepseek-flash",
+  "reasons": {
+    "report:aioir_004:03": "entity=match; quantity=3.27 match, 0.69 invalidated by footnote5([100] incorrect); qualifier=n/a; comparison=match(DeepU",
+    "report:aioir_005:01": "entity=match; quantity=match(24.75 dB); qualifier=missing(reduced-diffusion-step setting dropped); comparison=n/a; -> pa"
+  }
+}

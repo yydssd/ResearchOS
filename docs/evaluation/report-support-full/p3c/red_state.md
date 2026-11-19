@@ -511,3 +511,48 @@ labels-out parent directory does not exist: D:\ResearchOS\.pytest_tmp\test_label
 2. **holdout 泄漏消除**：不含 `24.75`、`DeepUPE5`、两条 claim 原文（`Slightly degraded performance accompanies the approach…`、`MIRNet outperforms KinD by 3.27 dB…`）及两条 evidence 原句；保留 `SASFormer`、`### Example 3`（未重编号）、`## Mandatory checks`、`NOT automatically supported`、`footnote` 与四要素关键词。
 3. **目录行为一致**：`--labels-out` 与 `--raw-out` 缺失父目录均自动 `mkdir(parents=True, exist_ok=True)` 后写入；不再有 labels-out 单独返回 3 的分支。
 
+---
+
+## 14. 第六轮补测：V2 档位 `strict-a-v2` / `strict-a-v2-holdout`（T7 续）
+
+- 时间戳：2026-11-19T20:31:09+08:00
+- 定向命令：
+
+```powershell
+Set-Location D:\ResearchOS
+$env:PYTHONPATH="D:\ResearchOS\src"
+& "D:\Anaconda\envs\reOS\python.exe" -m pytest tests/unit/test_citation_judge_api_profile.py tests/unit/test_annotator_labels.py --tb=long --disable-warnings --junitxml="$env:TEMP\researchos-junit\target3.xml"
+```
+
+- 文件范围：本轮仅改 `tests/unit/test_citation_judge_api_profile.py`（三档路径用例扩为五档 judge/contrast 同构；choices 用例扩为五档 + 非法档位退出码 2；新增 V2 结构组合、V2 规则文本与守卫不回退、full V2 保留 partial 示例、V2 holdout 无泄漏、V2 档目录自动创建共 7 条）。`tests/unit/test_annotator_labels.py` 本轮未改（其中第 10 条 markdown footer 用例为并行线新增）。未改 `src/`、`scripts/`、`benchmarks/`、其它 `docs/`、`reports/`；未 `git add` / commit。
+
+### 14.1 源码重算基准（离线导入脚本，未发起网络调用）
+
+| 档位 / 常量 | 长度 | sha256（前 16） |
+|---|---:|---|
+| `STRICT_A_PROMPT`（冻结） | 5,698 | `ef61880c42ce3a69…`（完整值与锁定值一致） |
+| `STRICT_A_HOLDOUT_PROMPT` | 3,979 | `cb2682f8453a5b1d…` |
+| `STRICT_A_V2_BODY` | 4,825 | `d1bc74d3338395b7…` |
+| `STRICT_A_V2_PROMPT` | 7,509 | `687e7af86dbeeddc…` |
+| `STRICT_A_V2_HOLDOUT_PROMPT` | 5,790 | `f8a0cef846202f97…` |
+
+- `len(STRICT_A_V2_BODY) - len(STRICT_A_BODY) == len(_STRICT_V2_AMENDMENT) == 1811`；`STRICT_A_V2_PROMPT.count("## Output") == 1`；`len(V2) - len(V2 holdout) == 1719`（删除 ex1 826 + ex2 893，与 strict-a 档同口径）。
+- 五档 `PROMPT_PROFILES` / `PROFILE_SUFFIXES`：`baseline`→``、`strict-a`→`.strict`、`strict-a-holdout`→`.strict-holdout`、`strict-a-v2`→`.strict-v2`、`strict-a-v2-holdout`→`.strict-v2-holdout`。
+
+### 14.2 首次定向捕获：already green at capture
+
+- 首跑即 **34 passed in 0.81s**（profile 24 用例 + annotator 10 用例，非跳过）；无红态需要修复。junit 计数：tests=34，failures=0，errors=0，skipped=0。
+- 全量 `tests/unit`：**670 passed, 1 warning in 159.08s**；junit 计数：tests=670，failures=0，errors=0，skipped=0。
+
+### 14.3 V2 契约核对结果
+
+1. **规则文本逐串在位**：`Neighbouring sentences belong to the evidence`、`Normalise typography before any absence check`、`Background: `、`Load-bearing: `、`would a reader who saw only the claim draw a stronger or different conclusion`、`qualifier = dropped by the claim` 均在 V2 完整版与 V2 holdout 中。
+2. **预 V2 守卫未回退**：`footnote invalidating the cited numbers`、`NOT automatically supported`、`## Three labels`、`## Four elements to compare` 均仍在 V2 全文。
+3. **删示例只发生在 holdout 档**：full V2 仍含 `24.75`、`reducing the number of diffusion steps`、`DeepUPE5`、`[100] are incorrect`；V2 holdout 不含上述及两条 claim/evidence 原句，保留 amendment 标题 `## Qualifier scope`、`### Example 3`、`SASFormer`。
+4. **目录行为不回退**：V2 档下 `--labels-out` 与 `--raw-out` 缺失父目录均自动创建并写入；raw 记录 `profile == "strict-a-v2"`，必需键齐全。
+5. **非法档位**：argparse 拒绝未知 `--prompt-profile`，`SystemExit` 退出码 2，发生在凭据查询与模型调用之前。
+
+### 14.4 工作树观察（非本轮测试产物，未触碰）
+
+- `docs/evaluation/report-support-full/` 下存在并行线冒烟运行生成的未跟踪产物：`judge_A_labels.strict-v2.json`、`judge_A_strict_v2_raw.jsonl`、`p3c/strict_v2_score/`、`strict_v2_holdout/`、`strict_v2_smoke/`（mtime 20:25:36–20:26:53，早于本轮 pytest 运行）。单元测试 fixture 全部落在 `tmp_path`，未读写这些文件；冻结 JSON/CSV 无修改。
+

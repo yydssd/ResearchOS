@@ -1,0 +1,20 @@
+{
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "calls": [
+    {
+      "completion_tokens": 75,
+      "group": 1,
+      "model_returned": "deepseek-flash",
+      "n": 1,
+      "prompt_tokens": 2035
+    }
+  ],
+  "expected": "unsupported",
+  "labels": {
+    "report:aioir_001:01": "unsupported"
+  },
+  "model": "deepseek-flash",
+  "reasons": {
+    "report:aioir_001:01": "entity=mismatch(SASFormer, not AnyIR); quantity=missing(no 84%/80%); qualifier=n/a; comparison=missing -> unsupported"
+  }
+}

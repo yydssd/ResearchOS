@@ -139,15 +139,40 @@ Reason: "entity=mismatch(SASFormer); quantity=missing; qualifier=n/a; comparison
 STRICT_A_PROMPT = STRICT_A_BODY + _STRICT_EXAMPLES_HEADER + _STRICT_EX1 + _STRICT_EX2 + _STRICT_EX3
 STRICT_A_HOLDOUT_PROMPT = STRICT_A_BODY + _STRICT_EXAMPLES_HEADER + _STRICT_EX3
 
+_STRICT_V2_AMENDMENT = """## Qualifier scope (apply before writing qualifier=missing)
+
+The four-element check runs on the normalised excerpt, not on the single quoted sentence alone.
+
+- Neighbouring sentences belong to the evidence. The sentence immediately before or after the quoted sentence can carry the setting, dataset, stage or scope. If the qualifier appears there and governs the quoted number, record it as present — never as missing.
+- Normalise typography before any absence check. Words split or hyphenated by the PDF layout ("Com-posited", "Com posited", "gradi-ent", a word broken across lines) are one word. A qualifier must never be scored missing because the layout broke the word.
+- Separate background setting from a load-bearing operating point.
+  - Background: the setting names the table, section or benchmark that every quoted number in that passage shares ("under the X setting"). If the claim restates the same scoped comparison without generalising it, it need not repeat the setting; do not return partial for this.
+  - Load-bearing: the qualifier fixes the operating point the number was measured at (a configuration, precision, step count, data split or scope). If the claim states the number without that limit, the claim now reads as a broader or different result than the evidence supports; qualifier = dropped by the claim -> partial.
+- Decide with this test: would a reader who saw only the claim draw a stronger or different conclusion than the evidence supports? If yes, the qualifier is load-bearing -> partial. If no, it is background -> supported when entity, quantity and comparison also match.
+
+The footnote rule, the near-verbatim rule and the label boundaries above are unchanged: a footnote invalidating the cited numbers, or a claim that only rephrases the evidence, is still not supported.
+"""
+
+_V2_HEAD, _V2_OUTPUT = STRICT_A_BODY.split("## Output", 1)
+STRICT_A_V2_BODY = _V2_HEAD + _STRICT_V2_AMENDMENT + "## Output" + _V2_OUTPUT
+STRICT_A_V2_PROMPT = (
+    STRICT_A_V2_BODY + _STRICT_EXAMPLES_HEADER + _STRICT_EX1 + _STRICT_EX2 + _STRICT_EX3
+)
+STRICT_A_V2_HOLDOUT_PROMPT = STRICT_A_V2_BODY + _STRICT_EXAMPLES_HEADER + _STRICT_EX3
+
 PROMPT_PROFILES = {
     "baseline": SYSTEM_PROMPT,
     "strict-a": STRICT_A_PROMPT,
     "strict-a-holdout": STRICT_A_HOLDOUT_PROMPT,
+    "strict-a-v2": STRICT_A_V2_PROMPT,
+    "strict-a-v2-holdout": STRICT_A_V2_HOLDOUT_PROMPT,
 }
 PROFILE_SUFFIXES = {
     "baseline": "",
     "strict-a": ".strict",
     "strict-a-holdout": ".strict-holdout",
+    "strict-a-v2": ".strict-v2",
+    "strict-a-v2-holdout": ".strict-v2-holdout",
 }
 
 
