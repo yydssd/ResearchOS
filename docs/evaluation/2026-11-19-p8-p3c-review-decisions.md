@@ -214,6 +214,7 @@
 - 覆盖率：`reports/p8-closeout-p3c/coverage.{json,md}`
 - 标注表：`docs/evaluation/report-support-full/p3c/annotation_{pack_clean.json,sheet_clean.csv,sheet_clean.md,review.md}`
 - κ：`docs/evaluation/report-support-full/p3c/annotation_score.{json,md}`
+- 用户真人标签与评分：`docs/evaluation/report-support-full/p3c/labels_user.json`、`p3c/user_score/{annotation_score.json,annotation_score.md,README.md}`
 - 负例：`docs/evaluation/report-support-full/p3c/hard_negatives.json`、`hard_negative_sample_review.json`
 - 可读性观察：`docs/evaluation/report-support-full/p3c/readability_observation.md`
 - 红态：`docs/evaluation/report-support-full/p3c/red_state.md`

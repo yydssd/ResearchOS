@@ -1,0 +1,61 @@
+{
+  "agreement": {
+    "A": 0.9429,
+    "B": 0.9714,
+    "subagent": 0.9714
+  },
+  "annotator_kind": "human",
+  "consensus_basis": "min(kappa.A,kappa.B)",
+  "consensus_kappa": 0.0,
+  "degenerate": {
+    "A": true,
+    "B": false,
+    "subagent": false
+  },
+  "gate": "SCREENING_ONLY",
+  "human_calibration": false,
+  "ids_duplicate": [],
+  "ids_unknown": [],
+  "kappa": {
+    "A": 0.0,
+    "B": 0.6535,
+    "subagent": 0.6535
+  },
+  "label_dist": {
+    "partial": 2,
+    "supported": 33,
+    "unclear": 0,
+    "unsupported": 0
+  },
+  "labels_missing": [],
+  "n": 35,
+  "notes": [
+    "n=35 paired labels; denominator = canonical packet ids carrying a non-empty allowed label in the input file.",
+    "Annotator kind: human. Human calibration candidate only when n>=30, kappa.A and kappa.B are both defined, and their minimum >= 0.60.",
+    "A computable kappa of 0.0 means no agreement beyond chance; it is not a missing-data or undefined result.",
+    "`degenerate` marks a single-category prevalence on one side and is a diagnostic only; it does not mean kappa is incalculable.",
+    "The gate uses the minimum of kappa.A and kappa.B; the subagent kappa is diagnostic only and does not enter the gate.",
+    "A: single-category distribution on one side; degenerate is a prevalence diagnostic only and does not mean kappa is incalculable. PABAK and raw agreement are reported alongside.",
+    "Gate SCREENING_ONLY: min(kappa.A,kappa.B) 0.0000 < 0.60."
+  ],
+  "pabak": {
+    "A": 0.8857,
+    "B": 0.9429,
+    "subagent": 0.9429
+  },
+  "schema": "p3c-annotation-score-v1",
+  "wilson_ci": {
+    "A": [
+      0.8139,
+      0.9842
+    ],
+    "B": [
+      0.8547,
+      0.9949
+    ],
+    "subagent": [
+      0.8547,
+      0.9949
+    ]
+  }
+}
