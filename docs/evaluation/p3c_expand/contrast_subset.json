@@ -1,0 +1,835 @@
+{
+  "pairs": [
+    {
+      "claim_id": "exp:ledger:aioir_001:01",
+      "claim_text": "Comprehensive evaluations across four all-in-one restoration benchmarks demonstrate that AnyIR attains state-of-the-art performance while reducing model parameters by 84% and FLOPs by 80% relative to the baseline.",
+      "claimed_evidence_id": "e_96d22d64af62",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_459a8b90311c",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:02",
+      "claim_text": "Compared with MEASNet [26], our model achieves an average PSNR improvement of 0.30 dB while reducing parameters by 24.1%, highlighting its superior efficiency and performance.",
+      "claimed_evidence_id": "e_a648b73c36a2",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_1b5549059cc7",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:03",
+      "claim_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "claimed_evidence_id": "e_7d520269d2e4",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_1b5549059cc7",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:04",
+      "claim_text": "The encoder gradually reduces spatial resolution and expands channel capacity, yielding a compact latent representation Fe4 ∈R8C× H 8 × W 8 .",
+      "claimed_evidence_id": "e_6965d6f7c6f1",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_1b5549059cc7",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:05",
+      "claim_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "claimed_evidence_id": "e_54bbcccebad6",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_1b5549059cc7",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:06",
+      "claim_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "claimed_evidence_id": "e_84f488ded291",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_459a8b90311c",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:07",
+      "claim_text": "For denoising tasks with varying noise levels (σ=15\\sigma=15, 2525, 5050), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "claimed_evidence_id": "e_2a7ade8a7ea5",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_459a8b90311c",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:08",
+      "claim_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "claimed_evidence_id": "e_c4bfcd71c243",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_1b5549059cc7",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:09",
+      "claim_text": "Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism.",
+      "claimed_evidence_id": "e_39a63872233d",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_1b5549059cc7",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:10",
+      "claim_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "claimed_evidence_id": "e_68102c641bb1",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_1b5549059cc7",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:11",
+      "claim_text": "By achieving an effective balance between accuracy and speed, AnyIR provides a compelling solution for efficient, high-performance image restoration.",
+      "claimed_evidence_id": "e_6cc48a9fb9b2",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_459a8b90311c",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:12",
+      "claim_text": "Despite promising results, these approaches significantly increase model size, inference time, or rely on degradation-specific supervision.",
+      "claimed_evidence_id": "e_1e03c636a87b",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_459a8b90311c",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:01",
+      "claim_text": "Specifically, our proposed ADSM shows a performance gain of 0.37 dB over DehazeFormer [7] on RESIDE-6K dataset.",
+      "claimed_evidence_id": "e_323ad0f410c2",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_501729c34408",
+      "wrong_evidence_text": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions Jeya Maria Jose Valanarasu, Rajeev Yasarla, and Vishal M.",
+      "wrong_source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:02",
+      "claim_text": "Our approach obtains a performance improvement by 1.13 dB over WeatherDiff [34] on Raindrop-A dataset.",
+      "claimed_evidence_id": "e_bd404081efbd",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_501729c34408",
+      "wrong_evidence_text": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions Jeya Maria Jose Valanarasu, Rajeev Yasarla, and Vishal M.",
+      "wrong_source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:05",
+      "claim_text": "7 demonstrates that our method achieves superior UIF and UIQI scores compared to competing approaches across five benchmark datasets (U45, EUVP-330, SQUID-16, Challenge- 60, and UCCS).",
+      "claimed_evidence_id": "e_53860a2f100f",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_95f5b15c3e18",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:06",
+      "claim_text": "Our proposed approach achieves the more visual pleasing raindrop removal results over the other evaluated methods.",
+      "claimed_evidence_id": "e_37f2c1177ff8",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_501729c34408",
+      "wrong_evidence_text": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions Jeya Maria Jose Valanarasu, Rajeev Yasarla, and Vishal M.",
+      "wrong_source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:07",
+      "claim_text": "Quantitative comparison on the RainDrop test dataset based on PSNR and SSIM.",
+      "claimed_evidence_id": "e_8021ecaf3e25",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_95f5b15c3e18",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:08",
+      "claim_text": "Our proposed latent prompt generators enables our model to focus on the targeted restoration task without relying on extra image pairs [16] or prompts [20], thereby simplifying comprehensive weather degradation removal.",
+      "claimed_evidence_id": "e_251e542e859e",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_501729c34408",
+      "wrong_evidence_text": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions Jeya Maria Jose Valanarasu, Rajeev Yasarla, and Vishal M.",
+      "wrong_source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:09",
+      "claim_text": "The scarcity of such samples not only limits the model’s exposure to severe degradation patterns but also biases the training objective toward average-case performance, reducing its robustness in rare yet critical situ- ations.",
+      "claimed_evidence_id": "e_c6cd2264d30d",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_95f5b15c3e18",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:10",
+      "claim_text": "4.3.1 Referenced Quality Metrics We use PSNR and SSIM to evaluate the performance of dif- ferent models.",
+      "claimed_evidence_id": "e_b0fc3f2d4655",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_95f5b15c3e18",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:11",
+      "claim_text": "However, this comes at the cost of slightly degraded performance, with PSNR dropping to 24.75 dB.",
+      "claimed_evidence_id": "e_7d03a26fdc2d",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_95f5b15c3e18",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:12",
+      "claim_text": "Our proposed approach achieves the more visual pleasing desnowing results over the other evaluated methods.",
+      "claimed_evidence_id": "e_f7478d998ebe",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_501729c34408",
+      "wrong_evidence_text": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions Jeya Maria Jose Valanarasu, Rajeev Yasarla, and Vishal M.",
+      "wrong_source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:01",
+      "claim_text": "Compared with MoCE-IR, our method improves the average PSNR by 1.60 dB, highlighting its superior cross-degradation generalization capability.",
+      "claimed_evidence_id": "e_6f6c49aa56bc",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_fbab1e03e2b7",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:02",
+      "claim_text": "❑Compared to state-of-the-art underwater image restora- tion methods, UniUIR achieves superior results in extensive qualitative and quantitative evaluations.",
+      "claimed_evidence_id": "e_6468912fb1fc",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_000fca8b0a46",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:03",
+      "claim_text": "We achieve all-in-one weather-degraded image restoration via an adaptive degradation-aware self-prompting model, which is prompted by the latent prompts of degradation type, degradation property and image caption.",
+      "claimed_evidence_id": "e_3af2534a7145",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_000fca8b0a46",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:09",
+      "claim_text": "The removal of key components, including DAM V2, SFPG, or LCDM, or their substitution with lighter alternatives such as MMoE-UIR, reduces com- plexity and latency but leads to performance degradation.",
+      "claimed_evidence_id": "e_779f9f005221",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_000fca8b0a46",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:10",
+      "claim_text": "The encoder learns robust representations with implicit degradation awareness, while the decoder adaptively selects informative features to suppress degradation interference and improve restoration quality.",
+      "claimed_evidence_id": "e_154a0eb046b4",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_fbab1e03e2b7",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:11",
+      "claim_text": "Therefore, we adopt three prompts as a trade-off between restoration accuracy and model complexity.",
+      "claimed_evidence_id": "e_726ecf6f4cda",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_fbab1e03e2b7",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:12",
+      "claim_text": "These prompts enable our restoration model to understand prevalent weather distortions and effectively aid in reconstructing image contents.",
+      "claimed_evidence_id": "e_1fc362889236",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_000fca8b0a46",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:01",
+      "claim_text": "Speciﬁcally, when compared to the recent best method VDN [118], our algorithm demonstrates a performance gain of 0.44 dB on SIDD and 0.50 dB on DND.",
+      "claimed_evidence_id": "e_1f17bc10356e",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_a827821d062f",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:02",
+      "claim_text": "For instance, our method achieves 8.94 dB improvement over CBDNet [39] on the SIDD dataset and 1.82 dB on DND.",
+      "claimed_evidence_id": "e_1f40034235ed",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_a827821d062f",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:03",
+      "claim_text": "Notably, when compared to the recent best methods, MIRNet obtains 3.27 dB performance gain over KinD [124] on the LoL dataset and 0.69 dB improvement over DeepUPE5 [100] on the Adobe-Fivek dataset.",
+      "claimed_evidence_id": "e_a83967b96003",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_a827821d062f",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:04",
+      "claim_text": "Partic- ularly, compared to LP-KPN [14], our method provides performance gains of 0.45 dB, 0.74 dB, and 0.22 dB for scaling factors ×2, ×3 and ×4, respectively.",
+      "claimed_evidence_id": "e_070cdb2cdbbe",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_a827821d062f",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:09",
+      "claim_text": "Method HDRNet [36] W-Box [45] DR [75] DPE [19] DeepUPE [100] MIRNet (Ours) PSNR 21.96 18.57 20.97 22.15 23.04 23.73 SSIM 0.866 0.701 0.841 0.850 0.893 0.925 Net successfully reconstructs structural patterns and edges (col.",
+      "claimed_evidence_id": "e_c68a4870a6f8",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_a827821d062f",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:10",
+      "claim_text": "• We achieve state-of-the-art performance on multiple datasets.",
+      "claimed_evidence_id": "e_3e349ec57aea",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_55b3885268da",
+      "wrong_evidence_text": "Learning Enriched Features for Real Image Restoration and Enhancement Syed Waqas Zamir1, Aditya Arora1, Salman Khan1,2, Munawar Hayat1,2, Fahad Shahbaz Khan1,2, Ming-Hsuan Yang3,4, and Ling Shao1,2 1 Inception Institute of Artiﬁcial Intelligence, UAE 2 Mohamed bin Zayed University of Artiﬁcial Intelligence, UAE 3 University of California, Merced, USA 4 Google Research Abstract.",
+      "wrong_source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:11",
+      "claim_text": "11, which demonstrate the complementary nature of the two modules.",
+      "claimed_evidence_id": "e_c9d8d71e35df",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_55b3885268da",
+      "wrong_evidence_text": "Learning Enriched Features for Real Image Restoration and Enhancement Syed Waqas Zamir1, Aditya Arora1, Salman Khan1,2, Munawar Hayat1,2, Fahad Shahbaz Khan1,2, Ming-Hsuan Yang3,4, and Ling Shao1,2 1 Inception Institute of Artiﬁcial Intelligence, UAE 2 Mohamed bin Zayed University of Artiﬁcial Intelligence, UAE 3 University of California, Merced, USA 4 Google Research Abstract.",
+      "wrong_source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:12",
+      "claim_text": "It shows that the proposed AnyIR can effectively restore the clean image from its degraded counterparts compared to other comparison methods.",
+      "claimed_evidence_id": "e_90750a02edb2",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_55b3885268da",
+      "wrong_evidence_text": "Learning Enriched Features for Real Image Restoration and Enhancement Syed Waqas Zamir1, Aditya Arora1, Salman Khan1,2, Munawar Hayat1,2, Fahad Shahbaz Khan1,2, Ming-Hsuan Yang3,4, and Ling Shao1,2 1 Inception Institute of Artiﬁcial Intelligence, UAE 2 Mohamed bin Zayed University of Artiﬁcial Intelligence, UAE 3 University of California, Merced, USA 4 Google Research Abstract.",
+      "wrong_source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:02",
+      "claim_text": "As illustrated, our proposed ADSM advances the recent state-of-the-art DRSformer [56] by 0.06 dB in PSNR.",
+      "claimed_evidence_id": "e_eb90c1430a53",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_d582eef58e3e",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:06",
+      "claim_text": "Our proposed approach achieves the more visual pleasing rain-by-raindrop removal results over the other evaluated methods.",
+      "claimed_evidence_id": "e_e2807a16ad5c",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_d582eef58e3e",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:07",
+      "claim_text": "This module extracts degradation prior information in both spatial and frequency domains, and adaptively selects the most appropriate task-specific prompts based on image content, thereby improving the accuracy of image restoration.",
+      "claimed_evidence_id": "e_fbbc103d6791",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_b14e0eda9858",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:08",
+      "claim_text": "To achieve this, we use a Spatial- Frequency Prior Generator (SFPG) to extract a compact prior Z from Xlq and Xgt, injecting it into MMoE-UIR to provide correct information for restoring the lost details.",
+      "claimed_evidence_id": "e_49859ef9847c",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_b14e0eda9858",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:09",
+      "claim_text": "This design enables collaborative prior extraction and preserves global context, all within linear computational complexity.",
+      "claimed_evidence_id": "e_8d589714879e",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_b14e0eda9858",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:10",
+      "claim_text": "Our proposed approach achieves the more visual pleasing deraining results over the other evaluated methods.",
+      "claimed_evidence_id": "e_4c02f56c0e5d",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_d582eef58e3e",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:12",
+      "claim_text": "For instance, the 4-Step→8-Step setting achieves the highest PSNR but requires 154 ms for inference, which is considerably longer than the baseline.",
+      "claimed_evidence_id": "e_d3ff42672bda",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_b14e0eda9858",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "exp:offline:aioir_001:02",
+      "claim_text": "The cited evidence indicates that compared with MEASNet [26], the proposed model achieves an average PSNR improvement of 0.30 dB while reducing parameters by 24.1%, highlighting its superior efficiency and performance.",
+      "claimed_evidence_id": "e_a648b73c36a2",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_1b5549059cc7",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:offline:aioir_001:03",
+      "claim_text": "The cited evidence indicates that this comes with average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "claimed_evidence_id": "e_7d520269d2e4",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_1b5549059cc7",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "exp:offline:aioir_002:02",
+      "claim_text": "The cited evidence indicates that the proposed approach obtains a performance improvement by 1.13 dB over WeatherDiff [34] on Raindrop-A dataset.",
+      "claimed_evidence_id": "e_bd404081efbd",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_501729c34408",
+      "wrong_evidence_text": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions Jeya Maria Jose Valanarasu, Rajeev Yasarla, and Vishal M.",
+      "wrong_source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "claim_id": "exp:offline:aioir_002:08",
+      "claim_text": "The cited evidence indicates that our proposed latent prompt generators enables the proposed model to focus on the targeted restoration task without relying on extra image pairs [16] or prompts [20], thereby simplifying comprehensive weather degradation removal.",
+      "claimed_evidence_id": "e_251e542e859e",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_501729c34408",
+      "wrong_evidence_text": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions Jeya Maria Jose Valanarasu, Rajeev Yasarla, and Vishal M.",
+      "wrong_source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "claim_id": "x2:report:aioir_001:01",
+      "claim_text": "Comprehensive evaluations over four all-in-one restoration benchmarks show that AnyIR reaches state-of-the-art performance while cutting model parameters by 84% and FLOPs by 80% relative to its baseline.",
+      "claimed_evidence_id": "e_96d22d64af62",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_459a8b90311c",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "x2:report:aioir_001:02",
+      "claim_text": "Compared with MEASNet, the model improves average PSNR by 0.30 dB while reducing parameters by 24.1%, highlighting superior efficiency and performance.",
+      "claimed_evidence_id": "e_a648b73c36a2",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_1b5549059cc7",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "x2:report:aioir_001:03",
+      "claim_text": "The reported trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "claimed_evidence_id": "e_7d520269d2e4",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_1b5549059cc7",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "x2:report:aioir_001:04",
+      "claim_text": "For frames per second, AnyIR records 1.97 FPS and PromptIR 1.34 FPS, a nearly 50% advantage for AnyIR.",
+      "claimed_evidence_id": "e_84f488ded291",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_459a8b90311c",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "x2:report:aioir_001:05",
+      "claim_text": "For denoising at varying noise levels, AnyIR reduces inference time from 41-42 seconds to 30 seconds, which represents over a 25% improvement.",
+      "claimed_evidence_id": "e_2a7ade8a7ea5",
+      "run_id": "run_c73e173328ae",
+      "task_id": "aioir_001",
+      "wrong_evidence_id": "e_459a8b90311c",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:01",
+      "claim_text": "The proposed ADSM reports a 0.37 dB gain relative to DehazeFormer on the RESIDE-6K dataset.",
+      "claimed_evidence_id": "e_323ad0f410c2",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_501729c34408",
+      "wrong_evidence_text": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions Jeya Maria Jose Valanarasu, Rajeev Yasarla, and Vishal M.",
+      "wrong_source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:02",
+      "claim_text": "The proposed approach obtains a 1.13 dB improvement over WeatherDiff when tested on the Raindrop-A dataset.",
+      "claimed_evidence_id": "e_bd404081efbd",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_501729c34408",
+      "wrong_evidence_text": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions Jeya Maria Jose Valanarasu, Rajeev Yasarla, and Vishal M.",
+      "wrong_source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:03",
+      "claim_text": "The authors evaluate quantitative PSNR and SSIM results in Tables 1, 2, and 3 on Test1 for fog plus rain removal, Snow100K-L for snow removal, and RainDrop for raindrop removal.",
+      "claimed_evidence_id": "e_f9cd7379ab5d",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_95f5b15c3e18",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:04",
+      "claim_text": "Inference time in the table is measured by feeding a 256 × 256 image through each model during the inference stage.",
+      "claimed_evidence_id": "e_9b43976574d8",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_95f5b15c3e18",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:05",
+      "claim_text": "The method outperforms competing approaches on UIF and UIQI scores across five benchmark datasets: U45, EUVP-330, SQUID-16, Challenge-60, and UCCS.",
+      "claimed_evidence_id": "e_53860a2f100f",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_95f5b15c3e18",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:06",
+      "claim_text": "The proposed method produces more visually pleasing raindrop removal results than the other evaluated methods.",
+      "claimed_evidence_id": "e_37f2c1177ff8",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_501729c34408",
+      "wrong_evidence_text": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions Jeya Maria Jose Valanarasu, Rajeev Yasarla, and Vishal M.",
+      "wrong_source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:07",
+      "claim_text": "Latent prompt generators allow the model to focus on the targeted restoration task without extra image pairs or prompts, simplifying comprehensive weather degradation removal.",
+      "claimed_evidence_id": "e_251e542e859e",
+      "run_id": "run_ee66b753d8b7",
+      "task_id": "aioir_002",
+      "wrong_evidence_id": "e_501729c34408",
+      "wrong_evidence_text": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions Jeya Maria Jose Valanarasu, Rajeev Yasarla, and Vishal M.",
+      "wrong_source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:01",
+      "claim_text": "The comparison with MoCE-IR shows a 1.60 dB average PSNR improvement, which is presented as superior cross-degradation generalization.",
+      "claimed_evidence_id": "e_6f6c49aa56bc",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_fbab1e03e2b7",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:02",
+      "claim_text": "In extensive qualitative and quantitative evaluations, UniUIR outperforms state-of-the-art underwater image restoration methods.",
+      "claimed_evidence_id": "e_6468912fb1fc",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_000fca8b0a46",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:03",
+      "claim_text": "An adaptive degradation-aware self-prompting model achieves all-in-one weather-degraded image restoration by using latent prompts for degradation type, degradation property, and image caption.",
+      "claimed_evidence_id": "e_3af2534a7145",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_000fca8b0a46",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:04",
+      "claim_text": "Relative to MoCE-IR, average PSNR gains are 0.22, 0.36, and 1.01 dB on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "claimed_evidence_id": "e_a5f9d2cf5045",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_fbab1e03e2b7",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:05",
+      "claim_text": "When the decoder’s CSA+SSA is replaced by ASSSA and ASCSA, PSNR rises by 0.51 dB and 1.17 dB, respectively, supporting the adaptive selection mechanism’s effectiveness.",
+      "claimed_evidence_id": "e_08d08321d6f8",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_fbab1e03e2b7",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:06",
+      "claim_text": "The method reports higher UIF and UIQI scores than competing approaches on five benchmark datasets: U45, EUVP-330, SQUID-16, Challenge-60, and UCCS.",
+      "claimed_evidence_id": "e_f595a5b0a10e",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_000fca8b0a46",
+      "wrong_evidence_text": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration Xiangpeng Tian, Mingyang Li, Fajing Liu, Xiaofeng Wang, Xiaohai He, Chao Ren, Member, IEEE Abstract—All-in-one image restoration aims to recover high- quality images from multiple degradation types using a sin- gle unified model.",
+      "wrong_source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:07",
+      "claim_text": "PSNR rises from 29.6924 dB without prompts to 30.0593 dB with three prompts, and adding more prompts produces only marginal gains.",
+      "claimed_evidence_id": "e_24415f3970c8",
+      "run_id": "run_88805275c16f",
+      "task_id": "aioir_003",
+      "wrong_evidence_id": "e_fbab1e03e2b7",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:01",
+      "claim_text": "Compared with VDN, the algorithm attains a 0.44 dB gain on SIDD and a 0.50 dB gain on DND.",
+      "claimed_evidence_id": "e_1f17bc10356e",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_a827821d062f",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:02",
+      "claim_text": "Against CBDNet, the approach improves by 8.94 dB on SIDD and 1.82 dB on DND.",
+      "claimed_evidence_id": "e_1f40034235ed",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_a827821d062f",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:03",
+      "claim_text": "MIRNet outperforms KinD by 3.27 dB on LoL and DeepUPE5 by 0.69 dB on Adobe-Fivek.",
+      "claimed_evidence_id": "e_a83967b96003",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_a827821d062f",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:04",
+      "claim_text": "Compared with LP-KPN, the method yields performance gains of 0.45 dB, 0.74 dB, and 0.22 dB at scaling factors ×2, ×3, and ×4.",
+      "claimed_evidence_id": "e_070cdb2cdbbe",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_a827821d062f",
+      "wrong_evidence_text": "Bin Ren ††thanks: ˜This work was partially conducted during the visiting stay at INSAIT.",
+      "wrong_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:05",
+      "claim_text": "PSNR and SSIM results are tabulated in Tables 1, 2, and 3 for Test1 (fog+rain removal), Snow100K-L (snow removal), and RainDrop (rain drop removal), respectively.",
+      "claimed_evidence_id": "e_22cd09fe6c7d",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_55b3885268da",
+      "wrong_evidence_text": "Learning Enriched Features for Real Image Restoration and Enhancement Syed Waqas Zamir1, Aditya Arora1, Salman Khan1,2, Munawar Hayat1,2, Fahad Shahbaz Khan1,2, Ming-Hsuan Yang3,4, and Ling Shao1,2 1 Inception Institute of Artiﬁcial Intelligence, UAE 2 Mohamed bin Zayed University of Artiﬁcial Intelligence, UAE 3 University of California, Merced, USA 4 Google Research Abstract.",
+      "wrong_source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:06",
+      "claim_text": "AnyIR reaches 1.97 FPS, while PromptIR reaches 1.34 FPS, a nearly 50% advantage for AnyIR.",
+      "claimed_evidence_id": "e_8ed632215d24",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_55b3885268da",
+      "wrong_evidence_text": "Learning Enriched Features for Real Image Restoration and Enhancement Syed Waqas Zamir1, Aditya Arora1, Salman Khan1,2, Munawar Hayat1,2, Fahad Shahbaz Khan1,2, Ming-Hsuan Yang3,4, and Ling Shao1,2 1 Inception Institute of Artiﬁcial Intelligence, UAE 2 Mohamed bin Zayed University of Artiﬁcial Intelligence, UAE 3 University of California, Merced, USA 4 Google Research Abstract.",
+      "wrong_source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:07",
+      "claim_text": "For inference on 256 × 256 images, the table reports the feed-forward time for each model.",
+      "claimed_evidence_id": "e_71307b62e8c2",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_55b3885268da",
+      "wrong_evidence_text": "Learning Enriched Features for Real Image Restoration and Enhancement Syed Waqas Zamir1, Aditya Arora1, Salman Khan1,2, Munawar Hayat1,2, Fahad Shahbaz Khan1,2, Ming-Hsuan Yang3,4, and Ling Shao1,2 1 Inception Institute of Artiﬁcial Intelligence, UAE 2 Mohamed bin Zayed University of Artiﬁcial Intelligence, UAE 3 University of California, Merced, USA 4 Google Research Abstract.",
+      "wrong_source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:08",
+      "claim_text": "For denoising at noise levels σ=15, 25, and 50, AnyIR reduces inference time from 41-42 seconds to 30 seconds, exceeding a 25% improvement.",
+      "claimed_evidence_id": "e_98234f9ea7cf",
+      "run_id": "run_751a7f63e3ae",
+      "task_id": "aioir_004",
+      "wrong_evidence_id": "e_55b3885268da",
+      "wrong_evidence_text": "Learning Enriched Features for Real Image Restoration and Enhancement Syed Waqas Zamir1, Aditya Arora1, Salman Khan1,2, Munawar Hayat1,2, Fahad Shahbaz Khan1,2, Ming-Hsuan Yang3,4, and Ling Shao1,2 1 Inception Institute of Artiﬁcial Intelligence, UAE 2 Mohamed bin Zayed University of Artiﬁcial Intelligence, UAE 3 University of California, Merced, USA 4 Google Research Abstract.",
+      "wrong_source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:01",
+      "claim_text": "Slightly degraded performance accompanies the approach, as indicated by a PSNR drop to 24.75 dB.",
+      "claimed_evidence_id": "e_8d83b392a5c1",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_b14e0eda9858",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:02",
+      "claim_text": "Compared with the recent state-of-the-art DRSformer, the proposed ADSM reports a 0.06 dB PSNR gain.",
+      "claimed_evidence_id": "e_eb90c1430a53",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_d582eef58e3e",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:03",
+      "claim_text": "Quantitative PSNR and SSIM results appear in Tables 1, 2, and 3 for Test1 (fog+rain removal), Snow100K-L (snow removal), and RainDrop (rain drop removal), respectively.",
+      "claimed_evidence_id": "e_db7f1711a6e4",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_d582eef58e3e",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:04",
+      "claim_text": "Inference time in the table measures how long each model takes to process a 256 × 256 image during the inference stage.",
+      "claimed_evidence_id": "e_cb1158621040",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_d582eef58e3e",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:05",
+      "claim_text": "Across five benchmarks (U45, EUVP-330, SQUID-16, Challenge-60, and UCCS), the method records higher UIF and UIQI scores than competing approaches.",
+      "claimed_evidence_id": "e_f4f13b98de48",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_b14e0eda9858",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:06",
+      "claim_text": "For rain-by-raindrop removal, the proposed approach produces visually more pleasing results than the other evaluated methods.",
+      "claimed_evidence_id": "e_e2807a16ad5c",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_d582eef58e3e",
+      "wrong_evidence_text": "8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration as An All-in-One Learner Xu Zhang, Huan Zhang, Guoli Wang, Qian Zhang, Lefei Zhang, Senior Member, IEEE, and Bo Du, Senior Member, IEEE Abstract—Existing underwater image restoration (UIR) meth- ods generally only handle color distortion or jointly address color and haze issues, but they often overlook the more complex degradations that can occur in underwater scenes.",
+      "wrong_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:07",
+      "claim_text": "A module gathers degradation prior information in spatial and frequency domains and adaptively chooses task-specific prompts according to image content to improve restoration accuracy.",
+      "claimed_evidence_id": "e_fbbc103d6791",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_b14e0eda9858",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:08",
+      "claim_text": "The Spatial-Frequency Prior Generator (SFPG) extracts a compact prior Z from Xlq and Xgt, then injects it into MMoE-UIR to help restore lost details.",
+      "claimed_evidence_id": "e_49859ef9847c",
+      "run_id": "run_827b7e8e326b",
+      "task_id": "aioir_005",
+      "wrong_evidence_id": "e_b14e0eda9858",
+      "wrong_evidence_text": "Yuanbo Wen Tao Gao Ziqi Li Jing Zhang Kaihao Zhang Ting Chen ††thanks: Manuscript received January 25, 2024; revised July 12, 2024; accepted October 4, 2024.††thanks: Yuanbo˜Wen, Ziqi˜Li and Ting˜Chen are with the School of Information Engineering, Chang’an University, Xi’an, China.",
+      "wrong_source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    }
+  ],
+  "schema": "p3c-expand-contrast-diagnostic-v1"
+}

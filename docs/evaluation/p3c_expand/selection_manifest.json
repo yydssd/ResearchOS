@@ -1,0 +1,837 @@
+{
+  "items": [
+    {
+      "claim_id": "exp:ledger:aioir_001:01",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:02",
+      "flags": [
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:03",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:04",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:05",
+      "flags": [
+        "table_or_figure_reference",
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:06",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:07",
+      "flags": [
+        "near_verbatim",
+        "ledger_fragment"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:08",
+      "flags": [
+        "table_or_figure_reference",
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:09",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:10",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:11",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_001:12",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:01",
+      "flags": [
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:02",
+      "flags": [
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:05",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:06",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:07",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:08",
+      "flags": [
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:09",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:10",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:11",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_002:12",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:01",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:02",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:03",
+      "flags": [
+        "table_or_figure_reference",
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:09",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:10",
+      "flags": [],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:11",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_003:12",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:01",
+      "flags": [
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:02",
+      "flags": [
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:03",
+      "flags": [
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:04",
+      "flags": [
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:09",
+      "flags": [
+        "footnote_ref",
+        "near_verbatim",
+        "ledger_fragment"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:10",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:11",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_004:12",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:02",
+      "flags": [
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:06",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:07",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:08",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:09",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:10",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "exp:ledger:aioir_005:12",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "ledger",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p2",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "exp:offline:aioir_001:02",
+      "flags": [
+        "hedge_prefix",
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "offline",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p3-offline",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:offline:aioir_001:03",
+      "flags": [
+        "hedge_prefix",
+        "near_verbatim"
+      ],
+      "report_mode": "offline",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p3-offline",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "exp:offline:aioir_002:02",
+      "flags": [
+        "hedge_prefix",
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "offline",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p3-offline",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "exp:offline:aioir_002:08",
+      "flags": [
+        "hedge_prefix",
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "offline",
+      "reused_from_frozen35": false,
+      "source_dir": "p8-closeout-p3-offline",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "x2:report:aioir_001:01",
+      "flags": [],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "x2:report:aioir_001:02",
+      "flags": [
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "x2:report:aioir_001:03",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "x2:report:aioir_001:04",
+      "flags": [],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "x2:report:aioir_001:05",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:01",
+      "flags": [
+        "footnote_ref"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:02",
+      "flags": [
+        "footnote_ref"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:03",
+      "flags": [
+        "table_or_figure_reference"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:04",
+      "flags": [
+        "table_or_figure_reference"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:05",
+      "flags": [],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:06",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "x2:report:aioir_002:07",
+      "flags": [
+        "footnote_ref"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:01",
+      "flags": [],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:02",
+      "flags": [],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:03",
+      "flags": [
+        "table_or_figure_reference"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:04",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:05",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:06",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "x2:report:aioir_003:07",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:01",
+      "flags": [
+        "footnote_ref"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:02",
+      "flags": [
+        "footnote_ref"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:03",
+      "flags": [
+        "footnote_ref"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:04",
+      "flags": [
+        "footnote_ref",
+        "near_verbatim"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:05",
+      "flags": [
+        "table_or_figure_reference"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:06",
+      "flags": [],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:07",
+      "flags": [
+        "table_or_figure_reference"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "x2:report:aioir_004:08",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:01",
+      "flags": [],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:02",
+      "flags": [
+        "footnote_ref"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:03",
+      "flags": [
+        "table_or_figure_reference"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:04",
+      "flags": [
+        "table_or_figure_reference"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:05",
+      "flags": [],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:06",
+      "flags": [],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:07",
+      "flags": [],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_005"
+    },
+    {
+      "claim_id": "x2:report:aioir_005:08",
+      "flags": [
+        "near_verbatim"
+      ],
+      "report_mode": "llm",
+      "reused_from_frozen35": true,
+      "source_dir": "p8-closeout-p3",
+      "task_id": "aioir_005"
+    }
+  ],
+  "schema": "p3c-expand-selection-manifest-v1"
+}

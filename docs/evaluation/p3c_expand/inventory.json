@@ -1,0 +1,945 @@
+{
+  "by_dir": {
+    "p8-closeout-p2": {
+      "claims": 60,
+      "evidence_hit": 60,
+      "has_summary": true,
+      "missing": [],
+      "path": "D:\\ResearchOS\\reports\\p8-closeout-p2",
+      "report_mode": "ledger",
+      "tasks": [
+        {
+          "claim_count": 12,
+          "evidence_hit": 12,
+          "missing_evidence_ids": [],
+          "run_id": "run_c73e173328ae",
+          "task_id": "aioir_001"
+        },
+        {
+          "claim_count": 12,
+          "evidence_hit": 12,
+          "missing_evidence_ids": [],
+          "run_id": "run_ee66b753d8b7",
+          "task_id": "aioir_002"
+        },
+        {
+          "claim_count": 12,
+          "evidence_hit": 12,
+          "missing_evidence_ids": [],
+          "run_id": "run_88805275c16f",
+          "task_id": "aioir_003"
+        },
+        {
+          "claim_count": 12,
+          "evidence_hit": 12,
+          "missing_evidence_ids": [],
+          "run_id": "run_751a7f63e3ae",
+          "task_id": "aioir_004"
+        },
+        {
+          "claim_count": 12,
+          "evidence_hit": 12,
+          "missing_evidence_ids": [],
+          "run_id": "run_827b7e8e326b",
+          "task_id": "aioir_005"
+        }
+      ]
+    },
+    "p8-closeout-p3": {
+      "claims": 35,
+      "evidence_hit": 35,
+      "has_summary": true,
+      "missing": [],
+      "path": "D:\\ResearchOS\\reports\\p8-closeout-p3",
+      "report_mode": "llm",
+      "tasks": [
+        {
+          "claim_count": 5,
+          "evidence_hit": 5,
+          "missing_evidence_ids": [],
+          "run_id": "run_c73e173328ae",
+          "task_id": "aioir_001"
+        },
+        {
+          "claim_count": 7,
+          "evidence_hit": 7,
+          "missing_evidence_ids": [],
+          "run_id": "run_ee66b753d8b7",
+          "task_id": "aioir_002"
+        },
+        {
+          "claim_count": 7,
+          "evidence_hit": 7,
+          "missing_evidence_ids": [],
+          "run_id": "run_88805275c16f",
+          "task_id": "aioir_003"
+        },
+        {
+          "claim_count": 8,
+          "evidence_hit": 8,
+          "missing_evidence_ids": [],
+          "run_id": "run_751a7f63e3ae",
+          "task_id": "aioir_004"
+        },
+        {
+          "claim_count": 8,
+          "evidence_hit": 8,
+          "missing_evidence_ids": [],
+          "run_id": "run_827b7e8e326b",
+          "task_id": "aioir_005"
+        }
+      ]
+    },
+    "p8-closeout-p3-offline": {
+      "claims": 60,
+      "evidence_hit": 60,
+      "has_summary": true,
+      "missing": [],
+      "path": "D:\\ResearchOS\\reports\\p8-closeout-p3-offline",
+      "report_mode": "offline",
+      "tasks": [
+        {
+          "claim_count": 12,
+          "evidence_hit": 12,
+          "missing_evidence_ids": [],
+          "run_id": "run_c73e173328ae",
+          "task_id": "aioir_001"
+        },
+        {
+          "claim_count": 12,
+          "evidence_hit": 12,
+          "missing_evidence_ids": [],
+          "run_id": "run_ee66b753d8b7",
+          "task_id": "aioir_002"
+        },
+        {
+          "claim_count": 12,
+          "evidence_hit": 12,
+          "missing_evidence_ids": [],
+          "run_id": "run_88805275c16f",
+          "task_id": "aioir_003"
+        },
+        {
+          "claim_count": 12,
+          "evidence_hit": 12,
+          "missing_evidence_ids": [],
+          "run_id": "run_751a7f63e3ae",
+          "task_id": "aioir_004"
+        },
+        {
+          "claim_count": 12,
+          "evidence_hit": 12,
+          "missing_evidence_ids": [],
+          "run_id": "run_827b7e8e326b",
+          "task_id": "aioir_005"
+        }
+      ]
+    }
+  },
+  "db": "D:\\ResearchOS\\reports\\bench-p8-round4\\bench.db",
+  "duplicate_clusters": {
+    "11 which demonstrate the complementary nature of the two modules": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 11,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 11,
+        "task_id": "aioir_004"
+      }
+    ],
+    "4 3 1 referenced quality metrics we use psnr and ssim to evaluate the performance of dif ferent models": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 10,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 10,
+        "task_id": "aioir_002"
+      }
+    ],
+    "7 demonstrates that our method achieves superior uif and uiqi scores compared to competing approaches across five benchmark datasets u45 euvp 330 squid 16 challenge 60 and uccs": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 5,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 7,
+        "task_id": "aioir_003"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 5,
+        "task_id": "aioir_005"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 5,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 7,
+        "task_id": "aioir_003"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 5,
+        "task_id": "aioir_005"
+      }
+    ],
+    "as illustrated our proposed adsm advances the recent state of the art drsformer 56 by 0 06 db in psnr": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 2,
+        "task_id": "aioir_005"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 2,
+        "task_id": "aioir_005"
+      }
+    ],
+    "by achieving an effective balance between accuracy and speed anyir provides a compelling solution for efficient high performance image restoration": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 11,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 11,
+        "task_id": "aioir_001"
+      }
+    ],
+    "compared to state of the art underwater image restora tion methods uniuir achieves superior results in extensive qualitative and quantitative evaluations": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 2,
+        "task_id": "aioir_003"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 2,
+        "task_id": "aioir_003"
+      }
+    ],
+    "compared with moce ir our method improves the average psnr by 1 60 db highlighting its superior cross degradation generalization capability": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 1,
+        "task_id": "aioir_003"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 1,
+        "task_id": "aioir_003"
+      }
+    ],
+    "comprehensive evaluations across four all in one restoration benchmarks demonstrate that anyir attains state of the art performance while reducing model parameters by 84 and flops by 80 relative to the baseline": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 1,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 1,
+        "task_id": "aioir_001"
+      }
+    ],
+    "despite promising results these approaches significantly increase model size inference time or rely on degradation specific supervision": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 12,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 12,
+        "task_id": "aioir_001"
+      }
+    ],
+    "for denoising tasks with varying noise levels 15 sigma 15 2525 5050 anyir reduces the inference time from 41 42 seconds to just 30 seconds achieving over a 25 improvement": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 7,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 8,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 7,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 8,
+        "task_id": "aioir_004"
+      }
+    ],
+    "for instance our method achieves 8 94 db improvement over cbdnet 39 on the sidd dataset and 1 82 db on dnd": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 2,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 2,
+        "task_id": "aioir_004"
+      }
+    ],
+    "for instance the 4 step 8 step setting achieves the highest psnr but requires 154 ms for inference which is considerably longer than the baseline": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 12,
+        "task_id": "aioir_005"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 12,
+        "task_id": "aioir_005"
+      }
+    ],
+    "however this comes at the cost of slightly degraded performance with psnr dropping to 24 75 db": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 11,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 1,
+        "task_id": "aioir_005"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 11,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 1,
+        "task_id": "aioir_005"
+      }
+    ],
+    "in terms of frames per second fps anyir achieves 1 97 fps outperforming promptir s 1 34 fps by nearly 50": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 6,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 6,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 6,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 6,
+        "task_id": "aioir_004"
+      }
+    ],
+    "it shows that the proposed anyir can effectively restore the clean image from its degraded counterparts compared to other comparison methods": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 12,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 12,
+        "task_id": "aioir_004"
+      }
+    ],
+    "method hdrnet 36 w box 45 dr 75 dpe 19 deepupe 100 mirnet ours psnr 21 96 18 57 20 97 22 15 23 04 23 73 ssim 0 866 0 701 0 841 0 850 0 893 0 925 net successfully reconstructs structural patterns and edges col": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 9,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 9,
+        "task_id": "aioir_004"
+      }
+    ],
+    "notably when compared to the recent best methods mirnet obtains 3 27 db performance gain over kind 124 on the lol dataset and 0 69 db improvement over deepupe5 100 on the adobe fivek dataset": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 3,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 3,
+        "task_id": "aioir_004"
+      }
+    ],
+    "our proposed approach achieves the more visual pleasing deraining results over the other evaluated methods": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 10,
+        "task_id": "aioir_005"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 10,
+        "task_id": "aioir_005"
+      }
+    ],
+    "our proposed approach achieves the more visual pleasing desnowing results over the other evaluated methods": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 12,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 12,
+        "task_id": "aioir_002"
+      }
+    ],
+    "our proposed approach achieves the more visual pleasing rain by raindrop removal results over the other evaluated methods": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 6,
+        "task_id": "aioir_005"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 6,
+        "task_id": "aioir_005"
+      }
+    ],
+    "our proposed approach achieves the more visual pleasing raindrop removal results over the other evaluated methods": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 6,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 6,
+        "task_id": "aioir_002"
+      }
+    ],
+    "partic ularly compared to lp kpn 14 our method provides performance gains of 0 45 db 0 74 db and 0 22 db for scaling factors 2 3 and 4 respectively": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 4,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 4,
+        "task_id": "aioir_004"
+      }
+    ],
+    "quantitative comparison on the raindrop test dataset based on psnr and ssim": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 7,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 7,
+        "task_id": "aioir_002"
+      }
+    ],
+    "replacing the decoder s csa ssa with asssa and ascsa yields psnr gains of 0 51 db and 1 17 db respectively validating the effectiveness of the adaptive selection mechanism": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 9,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 6,
+        "task_id": "aioir_003"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 9,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 6,
+        "task_id": "aioir_003"
+      }
+    ],
+    "speci cally when compared to the recent best method vdn 118 our algorithm demonstrates a performance gain of 0 44 db on sidd and 0 50 db on dnd": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 1,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 1,
+        "task_id": "aioir_004"
+      }
+    ],
+    "specifically our proposed adsm shows a performance gain of 0 37 db over dehazeformer 7 on reside 6k dataset": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 1,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 1,
+        "task_id": "aioir_002"
+      }
+    ],
+    "the encoder gradually reduces spatial resolution and expands channel capacity yielding a compact latent representation fe4 r8c h 8 w 8": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 4,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 4,
+        "task_id": "aioir_003"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 4,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 4,
+        "task_id": "aioir_003"
+      }
+    ],
+    "the encoder learns robust representations with implicit degradation awareness while the decoder adaptively selects informative features to suppress degradation interference and improve restoration quality": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 10,
+        "task_id": "aioir_003"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 10,
+        "task_id": "aioir_003"
+      }
+    ],
+    "the psnr increases from 29 6924 db without prompts to 30 0593 db with three prompts while further increasing the number of prompts brings only marginal gains": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 10,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 8,
+        "task_id": "aioir_003"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 10,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 8,
+        "task_id": "aioir_003"
+      }
+    ],
+    "the removal of key components including dam v2 sfpg or lcdm or their substitution with lighter alternatives such as mmoe uir reduces com plexity and latency but leads to performance degradation": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 9,
+        "task_id": "aioir_003"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 9,
+        "task_id": "aioir_003"
+      }
+    ],
+    "the scarcity of such samples not only limits the model s exposure to severe degradation patterns but also biases the training objective toward average case performance reducing its robustness in rare yet critical situ ations": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 9,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 9,
+        "task_id": "aioir_002"
+      }
+    ],
+    "the time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 256 during the inference stage": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 5,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 4,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 7,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 4,
+        "task_id": "aioir_005"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 5,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 4,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 7,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 4,
+        "task_id": "aioir_005"
+      }
+    ],
+    "therefore we adopt three prompts as a trade off between restoration accuracy and model complexity": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 11,
+        "task_id": "aioir_003"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 11,
+        "task_id": "aioir_003"
+      }
+    ],
+    "these prompts enable our restoration model to understand prevalent weather distortions and effectively aid in reconstructing image contents": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 12,
+        "task_id": "aioir_003"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 12,
+        "task_id": "aioir_003"
+      }
+    ],
+    "this comes with average psnr gains of 0 22 0 36 and 1 01 db over moce ir on the 3 5 and 11 degradation test sets respectively": [
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 3,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 5,
+        "task_id": "aioir_003"
+      }
+    ],
+    "this design enables collaborative prior extraction and preserves global context all within linear computational complexity": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 9,
+        "task_id": "aioir_005"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 9,
+        "task_id": "aioir_005"
+      }
+    ],
+    "this module extracts degradation prior information in both spatial and frequency domains and adaptively selects the most appropriate task specific prompts based on image content thereby improving the accuracy of image restoration": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 7,
+        "task_id": "aioir_005"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 7,
+        "task_id": "aioir_005"
+      }
+    ],
+    "this trade off is accompanied by average psnr gains of 0 22 0 36 and 1 01 db over moce ir on the 3 5 and 11 degradation test sets respectively": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 3,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 5,
+        "task_id": "aioir_003"
+      }
+    ],
+    "to achieve this we use a spatial frequency prior generator sfpg to extract a compact prior z from xlq and xgt injecting it into mmoe uir to provide correct information for restoring the lost details": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 8,
+        "task_id": "aioir_005"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 8,
+        "task_id": "aioir_005"
+      }
+    ],
+    "we achieve all in one weather degraded image restoration via an adaptive degradation aware self prompting model which is prompted by the latent prompts of degradation type degradation property and image caption": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 3,
+        "task_id": "aioir_003"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 3,
+        "task_id": "aioir_003"
+      }
+    ],
+    "we achieve state of the art performance on multiple datasets": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 10,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 11,
+        "task_id": "aioir_005"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 10,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 11,
+        "task_id": "aioir_005"
+      }
+    ],
+    "we tabulate the quantitative results in terms of psnr and ssim in tables 1 2 and 3 while evaluating on the test1 fog rain removal snow100k l snow re moval and raindrop rain drop removal test datasets re spectively": [
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 8,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 3,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 5,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p2",
+        "report_index": 3,
+        "task_id": "aioir_005"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 8,
+        "task_id": "aioir_001"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 3,
+        "task_id": "aioir_002"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 5,
+        "task_id": "aioir_004"
+      },
+      {
+        "dir": "p8-closeout-p3-offline",
+        "report_index": 3,
+        "task_id": "aioir_005"
+      }
+    ]
+  },
+  "eligible_records": 155,
+  "excluded_dirs": [
+    {
+      "dir": "api-smoke",
+      "finding_lines": 0,
+      "md_files": [],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "bench-p8",
+      "finding_lines": 0,
+      "md_files": [
+        "scorecard.md"
+      ],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "bench-p8-dryrun",
+      "finding_lines": 0,
+      "md_files": [
+        "scorecard.md"
+      ],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "bench-p8-round2",
+      "finding_lines": 0,
+      "md_files": [
+        "scorecard.md"
+      ],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "bench-p8-round3",
+      "finding_lines": 0,
+      "md_files": [
+        "verification-round3.md"
+      ],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "bench-p8-round4",
+      "finding_lines": 0,
+      "md_files": [
+        "scorecard.md"
+      ],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "p8-baseline",
+      "finding_lines": 0,
+      "md_files": [],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "p8-baseline-full",
+      "finding_lines": 0,
+      "md_files": [],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "p8-baseline-full-mock",
+      "finding_lines": 0,
+      "md_files": [
+        "verification.md"
+      ],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "p8-baseline-full-smoke",
+      "finding_lines": 0,
+      "md_files": [],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "p8-baseline-run1",
+      "finding_lines": 0,
+      "md_files": [],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "p8-closeout-p1",
+      "finding_lines": 0,
+      "md_files": [
+        "verification.md"
+      ],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "p8-closeout-p1-real",
+      "finding_lines": 0,
+      "md_files": [
+        "verification.md"
+      ],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "p8-closeout-p3c",
+      "finding_lines": 0,
+      "md_files": [
+        "coverage.md"
+      ],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "p8-closeout-p4",
+      "finding_lines": 0,
+      "md_files": [
+        "verification.md"
+      ],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "p8-closeout-p6",
+      "finding_lines": 0,
+      "md_files": [
+        "verification.md"
+      ],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    },
+    {
+      "dir": "p8-closeout-p8-real",
+      "finding_lines": 0,
+      "md_files": [
+        "artifact_audit.md",
+        "p1b_adjudication.md",
+        "verification.md"
+      ],
+      "reason": "verification/scorecard/audit memo, not a rendered task report"
+    }
+  ],
+  "raw_records": 155,
+  "schema": "p3c-expand-inventory-v1",
+  "selected_by_mode": {
+    "ledger": 44,
+    "llm": 35,
+    "offline": 4
+  },
+  "selected_flag_counts": {
+    "footnote_ref": 22,
+    "hedge_prefix": 4,
+    "ledger_fragment": 2,
+    "near_verbatim": 58,
+    "table_or_figure_reference": 10
+  },
+  "selected_n": 83,
+  "shared_evidence_ids": 59,
+  "text_duplicate_clusters": 42,
+  "unique_normalized_claims": 83
+}
