@@ -172,3 +172,16 @@
 - **测试**：全量 **718 passed / 2 skipped / 720 collected，0 failed / 0 error**（318.5s，junitxml 权威计数）。
 - **状态不变**：P8 仍 **PARTIAL**，`report_citation_support` 仍 `SCREENING_ONLY`；本轮 0 API、未改冻结 packet。
 - **决策记录**：`docs/evaluation/2026-11-19-p8-p3c-review-decisions.md`。
+
+---
+
+## 9. 最终补记（2026-11-19，第三轮收口）
+
+> 本节为收口补记，**不修改 §1–§8 的首轮 / 第二轮历史结论**；历史快照数字与冻结 packet 保持原样。完整收口见 `docs/evaluation/2026-11-19-p8-p3c-final.md`。
+
+- **A V2 结果（`strict-a-v2`，35 条全量）**：33 supported / 2 partial，与真人标签 35/35 一致；agreement 1.0000、κA=1.0000、PABAK 1.0000、Wilson 95% CI [0.9011, 1.0000]。出处 `docs/evaluation/report-support-full/p3c/strict_v2_score/annotation_score.json`；标签 `judge_A_labels.strict-v2.json`；prompt 7,509 字符，sha256 `687e7af86dbeeddc417ffad9e1c248ae317848856ea84d4065595be40584b64b`（3 组调用 `prompt_sha256` 一致）。V2 holdout（`strict-a-v2-holdout`，5,790 字符）2/2 label check 通过，n=2 **不算 κ**、不并入全量指标。
+- **B baseline 结果**：34 supported / 1 partial，唯一漏判 `004:03`；`p_o=34/35=0.971429`，`p_e=1124/1225=0.917551`，κB=0.653465≈**0.6535**，PABAK 0.9429，Wilson [0.8547, 0.9949]。
+- **共识与门禁**：`consensus=min(κA,κB)=0.6535` ≥ 0.60，gate=**`MEASURED_CANDIDATE`**、`human_calibration=true`（同出 `strict_v2_score/annotation_score.json`）；subagent κ 仅诊断，不进 gate。0.6535 是被较弱判官 B 卡住的保守下界，余量仅 0.0535。
+- **`b-strict-footnote` 失败记录（未推广）**：6 条 smoke（5 report + 1 跨源对照），`004:03` 抓到 partial ✓，`002:02`/`002:04`/`004:08` 三条 supported 零误杀 ✓，对照 `001:01` 仍 unsupported ✓；但 `005:01` 从 partial **回退为 supported** ✗。2 次调用、prompt 2,687 / completion 839 / 合计 3,526 tokens；按判据停止，**未跑全量 35 条**，未生成 `judge_B_labels.strict-footnote.json`，**保持 B lenient**。三条理由：① `005:01` 属单次采样偶然，加脚注段后未复现；② footnote-only 与稳定守住 `005:01` 结构上不可同时满足；③ 按 2 条 partial 继续调 B 属过拟合（33 条 supported 未逐条真人复核）。
+- **独立性更正**：`p3c/labels_independent.json` 经逐条核验为 **B 标签副本**（35/35 相同、partial 集合同为 `{005:01}`、`annotator` 字段相同），不构成独立证据；真正独立的是 `labels_subagent.json`（`annotator="independent-subagent"`、`blind_to_judge=true`），与 B 差 2/35（`004:03`、`005:01` 方向对调、互补）。首轮 §2.4 把 independent 当独立来源的表述以本补记为准。
+- **边界（不变）**：`MEASURED_CANDIDATE` **不等于** P8 DONE；P8 仍 **PARTIAL**。citation-level n=921 的 `citation_support` 仍是 SCREENING ONLY（50 条互盲校准 κ=0.3025 < 0.60）；`contradiction_recall` 仍 NOT_ESTIMABLE；n=35、少数类仅 2 条，κ 对单条翻转极敏感，report-level 候选口径不得脱离 SCREENING 约束升为主指标。
