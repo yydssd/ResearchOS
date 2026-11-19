@@ -20,13 +20,20 @@ Usage (one judge per process, so A and B never see each other's output)::
 
 The script refuses to write a partial result: a group whose response misses or
 duplicates a claim id raises and leaves the existing label file untouched.
+
+Output parents are created if missing: the labels file and the raw JSONL log
+behave the same. Directory creation only affects folders; a failed group still
+writes no partial labels (atomic ``.tmp`` + ``replace``).
 """
 
 from __future__ import annotations
 
 import argparse
+import datetime
+import hashlib
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -71,9 +78,87 @@ Return one entry for every input item, in the same order. No prose outside the
 JSON object.
 """
 
+STRICT_A_BODY = """You are a strict citation-support judge for synthesized research reports.
+
+You judge one report claim against ONLY the single cited evidence supplied for that claim. Never use outside knowledge, never look up the source elsewhere, never reward a citation because it exists, and never assume a claim is true because it sounds plausible.
+
+## Three labels (boundaries)
+- supported: ALL four claim elements match the cited evidence as written. The evidence entails the claim including every number, unit, direction, condition, setting, and comparison baseline that the claim states.
+- partial: the evidence supports the core statement, but at least one element is weakened, dropped, generalized, or invalidated: a key qualifier/setting is missing from the claim; a quoted quantitative comparison is contradicted or invalidated by a footnote/caveat printed in the excerpt; or the claim extends the scope beyond what the evidence states (e.g. "all datasets" when the evidence covers one setting).
+- unsupported: the entity does not match (different method/model/dataset/object), the numbers or direction contradict the evidence, the comparison baseline is different, or the evidence provides none of the asserted facts.
+- unclear: the supplied evidence is truncated, garbled, or ambiguous and cannot be read. Never use unclear to avoid a hard call.
+
+## Four elements to compare (do this BEFORE labelling)
+1. entity — the method, model, dataset, object or population.
+2. quantity — every number, metric, unit and direction (gain/drop, dB, %, FPS, parameters, FLOPs).
+3. qualifier — every condition, setting, scope, restriction, stage, ablation or caveat that bounds the claim (e.g. a specific diffusion-step setting, a noise level, an appendix table).
+4. comparison — the baseline or competing method the claim compares against.
+
+For each element record one of: match / mismatch / missing (asserted in the claim but absent from the evidence) / n/a (not asserted in the claim).
+
+## Mandatory checks
+- A claim that is near-verbatim, or fully contained in the evidence sentence, is NOT automatically supported. Compare the four elements anyway.
+- Read the whole source_excerpt, not just the evidence sentence. The sentence immediately before or after the evidence can carry the qualifier that the claim dropped; any footnote, correction or caveat printed inside the excerpt is part of the evidence and can invalidate a quoted number.
+- If the claim asserts a condition that the evidence does not state, qualifier = missing -> partial (not supported).
+- If the excerpt itself says a cited result is wrong or invalid, that comparison is invalidated -> partial.
+
+## Output
+Return JSON only:
+{"labels":[{"claim_id":"<exact id>","label":"supported|partial|unsupported|unclear","reason":"<=120 chars"}]}
+The reason MUST state the element verdicts that decided the label, in the form
+"entity=..; quantity=..; qualifier=..; comparison=..; -> <label>". One entry per input item, in the same order. No prose outside the JSON object.
+
+"""
+_STRICT_EXAMPLES_HEADER = "## Examples\n\n"
+_STRICT_EX1 = """### Example 1 — partial (qualifier dropped)
+Claim: "Slightly degraded performance accompanies the approach, as indicated by a PSNR drop to 24.75 dB."
+Cited evidence: "However, this comes at the cost of slightly degraded performance, with PSNR dropping to 24.75 dB."
+Excerpt context: "...Conversely, reducing the number of diffusion steps can drastically reduce the inference time. However, this comes at the cost of slightly degraded performance, with PSNR dropping to 24.75 dB. ..."
+Element check: entity=match (the approach); quantity=match (24.75 dB drop); qualifier=MISSING — the 24.75 dB drop is tied to reducing the number of diffusion steps, a setting the claim never states; comparison=n/a.
+Label: partial
+Reason: "entity=match; quantity=match; qualifier=missing(reducing diffusion steps); comparison=n/a -> partial"
+
+"""
+_STRICT_EX2 = """### Example 2 — partial (footnote invalidates a comparison)
+Claim: "MIRNet outperforms KinD by 3.27 dB on LoL and DeepUPE5 by 0.69 dB on Adobe-Fivek."
+Cited evidence: "Notably, when compared to the recent best methods, MIRNet obtains 3.27 dB performance gain over KinD [124] on the LoL dataset and 0.69 dB improvement over DeepUPE5 [100] on the Adobe-Fivek dataset."
+Excerpt context: "... 5 Note that the quantitative results reported in [100] are incorrect. The correct scores are later released by the original authors ..."
+Element check: entity=match; quantity=match (3.27 dB, 0.69 dB); qualifier=MISMATCH — the excerpt footnote says the [100] results are incorrect, so the 0.69 dB gap is not a clean comparison; comparison=match (KinD, DeepUPE5).
+Label: partial
+Reason: "entity=match; quantity=match; qualifier=mismatch([100] results incorrect per footnote); comparison=match -> partial"
+
+"""
+_STRICT_EX3 = """### Example 3 — unsupported (different source)
+Claim: "Comprehensive evaluations over four all-in-one restoration benchmarks show that AnyIR reaches state-of-the-art performance while cutting model parameters by 84% and FLOPs by 80% relative to its baseline."
+Cited evidence: "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration ... Abstract—All-in-one image restoration aims to recover high-quality images from multiple degradation types using a single unified model."
+Excerpt context: "...Recent methods improve unified restoration with hybrid attention, prompt learning, or routing mechanisms..."
+Element check: entity=mismatch (SASFormer, not AnyIR); quantity=missing (no 84%/80%); qualifier=n/a; comparison=missing.
+Label: unsupported
+Reason: "entity=mismatch(SASFormer); quantity=missing; qualifier=n/a; comparison=missing -> unsupported"
+"""
+STRICT_A_PROMPT = STRICT_A_BODY + _STRICT_EXAMPLES_HEADER + _STRICT_EX1 + _STRICT_EX2 + _STRICT_EX3
+STRICT_A_HOLDOUT_PROMPT = STRICT_A_BODY + _STRICT_EXAMPLES_HEADER + _STRICT_EX3
+
+PROMPT_PROFILES = {
+    "baseline": SYSTEM_PROMPT,
+    "strict-a": STRICT_A_PROMPT,
+    "strict-a-holdout": STRICT_A_HOLDOUT_PROMPT,
+}
+PROFILE_SUFFIXES = {
+    "baseline": "",
+    "strict-a": ".strict",
+    "strict-a-holdout": ".strict-holdout",
+}
+
 
 def _read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _read_api_key_file(path: Path) -> str:
+    """Return the first non-empty line; trailing lines never enter the key."""
+    raw = path.read_text(encoding="utf-8")
+    return next((line.strip() for line in raw.splitlines() if line.strip()), "")
 
 
 def _write_json(path: Path, payload: Any) -> None:
@@ -119,6 +204,32 @@ def _contrast_items(pairs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return items
 
 
+def _sanitize_content(content: str, *, key: str, base_url: str) -> str:
+    """Strip any credential that leaked into the model response before raw logging."""
+    out = content
+    if key:
+        out = out.replace(key, "<redacted-key>")
+    if base_url:
+        out = out.replace(base_url, "<redacted-base-url>")
+    out = re.sub(r"Bearer\s+\S+", "<redacted-bearer>", out)
+    return out
+
+
+def _prompt_sha256(prompt: str) -> str:
+    return hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+
+
+def _ensure_parent(path: Path) -> None:
+    """Create the output parent if missing; labels and raw logs behave the same."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+
+def _append_raw(raw_out: Path, record: dict[str, Any]) -> None:
+    _ensure_parent(raw_out)
+    with raw_out.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
 def _call_model(
     items: list[dict[str, Any]],
     *,
@@ -126,13 +237,18 @@ def _call_model(
     base_url: str,
     model: str,
     timeout: float,
-) -> tuple[dict[str, str], dict[str, str], dict[str, Any]]:
+    profile: str = "baseline",
+) -> tuple[dict[str, str], dict[str, str], dict[str, Any], dict[str, Any]]:
+    system_prompt = PROMPT_PROFILES[profile]
     if not items:
-        return {}, {}, {"prompt_tokens": 0, "completion_tokens": 0}
+        return {}, {}, {"prompt_tokens": 0, "completion_tokens": 0}, {
+            "response_content": "",
+            "usage_raw": {},
+        }
     payload = {
         "model": model,
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": json.dumps({"items": items}, ensure_ascii=False)},
         ],
         "response_format": {"type": "json_object"},
@@ -184,11 +300,15 @@ def _call_model(
                     f"order_ok={seen == expected}"
                 )
             usage = body.get("usage") or {}
+            meta = {
+                "response_content": _sanitize_content(content, key=key, base_url=base_url),
+                "usage_raw": dict(usage),
+            }
             return labels, reasons, {
                 "prompt_tokens": usage.get("prompt_tokens"),
                 "completion_tokens": usage.get("completion_tokens"),
                 "model_returned": body.get("model"),
-            }
+            }, meta
         except Exception as exc:  # noqa: BLE001
             last_error = exc
             if attempt < 2:
@@ -226,6 +346,21 @@ def _load_existing(path: Path) -> dict[str, str]:
     return {str(k): str(v) for k, v in labels.items()}
 
 
+def _resolve_labels_path(
+    *,
+    mode: str,
+    judge: str,
+    packet_dir: Path,
+    profile: str,
+    labels_out: Path | None,
+) -> Path:
+    if labels_out is not None:
+        return labels_out
+    suffix = PROFILE_SUFFIXES[profile]
+    name = f"{mode}_{judge}_labels{suffix}.json"
+    return packet_dir / name
+
+
 def _run_claims(
     *,
     judge: str,
@@ -235,9 +370,15 @@ def _run_claims(
     key: str,
     group_size: int,
     limit: int | None,
-) -> None:
+    profile: str,
+    labels_out: Path | None,
+    raw_out: Path | None,
+) -> int | None:
     claims, judging, _labels_for_score, _pairs = _load_items(packet_dir)
-    out_path = packet_dir / f"judge_{judge}_labels.json"
+    out_path = _resolve_labels_path(
+        mode="judge", judge=judge, packet_dir=packet_dir, profile=profile, labels_out=labels_out
+    )
+    _ensure_parent(out_path)
     existing = _load_existing(out_path)
     if judge == "B":
         selected = [claim for claim in claims if judging[str(claim["claim_id"])] == "double"]
@@ -248,21 +389,50 @@ def _run_claims(
     selected = [claim for claim in selected if str(claim["claim_id"]) not in existing]
     print(f"judge={judge} selected={len(selected)} already={len(existing)} total={len(claims)}")
     if not selected:
-        return
+        return None
 
     labels = dict(existing)
     reasons: dict[str, str] = {}
     calls: list[dict[str, Any]] = []
+    system_prompt = PROMPT_PROFILES[profile]
     for start in range(0, len(selected), group_size):
         group = selected[start : start + group_size]
         items = _claim_items(group)
-        print(f"judge={judge} calling group {start // group_size + 1} n={len(items)}", flush=True)
-        got, got_reasons, usage = _call_model(
-            items, key=key, base_url=base_url, model=model, timeout=900.0
+        group_no = start // group_size + 1
+        print(f"judge={judge} calling group {group_no} n={len(items)}", flush=True)
+        call_result = _call_model(
+            items,
+            key=key,
+            base_url=base_url,
+            model=model,
+            timeout=900.0,
+            profile=profile,
         )
+        got, got_reasons, usage = call_result[:3]
+        meta = call_result[3] if len(call_result) > 3 else {
+            "response_content": "",
+            "usage_raw": {},
+        }
         labels.update(got)
         reasons.update(got_reasons)
-        calls.append({"group": start // group_size + 1, "n": len(items), **usage})
+        calls.append({"group": group_no, "n": len(items), **usage})
+        if raw_out is not None:
+            _append_raw(
+                raw_out,
+                {
+                    "ts_iso": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                    "judge": judge,
+                    "profile": profile,
+                    "group": group_no,
+                    "n": len(items),
+                    "claim_ids": [item["claim_id"] for item in items],
+                    "model": model,
+                    "temperature": 0,
+                    "prompt_sha256": _prompt_sha256(system_prompt),
+                    "response_content": meta["response_content"],
+                    "usage": meta["usage_raw"],
+                },
+            )
         _write_json(
             out_path,
             {
@@ -274,6 +444,7 @@ def _run_claims(
             },
         )
     print(f"judge={judge} wrote {out_path} labels={len(labels)}")
+    return None
 
 
 def _run_contrast(
@@ -285,29 +456,64 @@ def _run_contrast(
     key: str,
     group_size: int,
     limit: int | None,
-) -> None:
+    profile: str,
+    labels_out: Path | None,
+    raw_out: Path | None,
+) -> int | None:
     _claims, _judging, _labels_for_score, pairs = _load_items(packet_dir)
     if limit is not None:
         pairs = pairs[:limit]
-    out_path = packet_dir / f"contrast_{judge}_labels.json"
+    out_path = _resolve_labels_path(
+        mode="contrast", judge=judge, packet_dir=packet_dir, profile=profile, labels_out=labels_out
+    )
+    _ensure_parent(out_path)
     existing = _load_existing(out_path)
     selected = [pair for pair in pairs if str(pair["claim_id"]) not in existing]
     print(f"contrast={judge} selected={len(selected)} already={len(existing)} total={len(pairs)}")
     if not selected:
-        return
+        return None
     labels = dict(existing)
     reasons: dict[str, str] = {}
     calls: list[dict[str, Any]] = []
+    system_prompt = PROMPT_PROFILES[profile]
     for start in range(0, len(selected), group_size):
         group = selected[start : start + group_size]
         items = _contrast_items(group)
-        print(f"contrast={judge} calling group {start // group_size + 1} n={len(items)}", flush=True)
-        got, got_reasons, usage = _call_model(
-            items, key=key, base_url=base_url, model=model, timeout=900.0
+        group_no = start // group_size + 1
+        print(f"contrast={judge} calling group {group_no} n={len(items)}", flush=True)
+        call_result = _call_model(
+            items,
+            key=key,
+            base_url=base_url,
+            model=model,
+            timeout=900.0,
+            profile=profile,
         )
+        got, got_reasons, usage = call_result[:3]
+        meta = call_result[3] if len(call_result) > 3 else {
+            "response_content": "",
+            "usage_raw": {},
+        }
         labels.update(got)
         reasons.update(got_reasons)
-        calls.append({"group": start // group_size + 1, "n": len(items), **usage})
+        calls.append({"group": group_no, "n": len(items), **usage})
+        if raw_out is not None:
+            _append_raw(
+                raw_out,
+                {
+                    "ts_iso": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                    "judge": judge,
+                    "profile": profile,
+                    "group": group_no,
+                    "n": len(items),
+                    "claim_ids": [item["claim_id"] for item in items],
+                    "model": model,
+                    "temperature": 0,
+                    "prompt_sha256": _prompt_sha256(system_prompt),
+                    "response_content": meta["response_content"],
+                    "usage": meta["usage_raw"],
+                },
+            )
         _write_json(
             out_path,
             {
@@ -320,6 +526,7 @@ def _run_contrast(
             },
         )
     print(f"contrast={judge} wrote {out_path} labels={len(labels)}")
+    return None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -333,6 +540,26 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--group-size", type=int, default=40)
     parser.add_argument("--limit", type=int, default=None, help="cap selected claims for a smoke test")
     parser.add_argument(
+        "--prompt-profile",
+        choices=tuple(PROMPT_PROFILES),
+        default="baseline",
+        help="system prompt profile; baseline keeps the frozen judge prompt",
+    )
+    parser.add_argument(
+        "--labels-out",
+        type=Path,
+        default=None,
+        help="explicit label output path; default follows the prompt profile; "
+        "output parents are created if missing (labels and raw logs behave the same)",
+    )
+    parser.add_argument(
+        "--raw-out",
+        type=Path,
+        default=None,
+        help="optional JSONL append of one record per successful model response; "
+        "output parents are created if missing (labels and raw logs behave the same)",
+    )
+    parser.add_argument(
         "--api-key-file",
         type=Path,
         default=None,
@@ -343,7 +570,7 @@ def main(argv: list[str] | None = None) -> int:
     key = os.environ.get("RESEARCHOS_LLM_API_KEY") or os.environ.get("DEEPSEEK_API_KEY")
     if args.api_key_file is not None:
         try:
-            key = args.api_key_file.read_text(encoding="utf-8").strip()
+            key = _read_api_key_file(args.api_key_file)
         except OSError as exc:
             print(f"cannot read api key file {args.api_key_file}: {exc}")
             return 3
@@ -360,12 +587,15 @@ def main(argv: list[str] | None = None) -> int:
         "key": key,
         "group_size": args.group_size,
         "limit": args.limit,
+        "profile": args.prompt_profile,
+        "labels_out": args.labels_out,
+        "raw_out": args.raw_out,
     }
     if args.judge:
-        _run_claims(judge=args.judge, **common)
+        result = _run_claims(judge=args.judge, **common)
     else:
-        _run_contrast(judge=args.contrast, **common)
-    return 0
+        result = _run_contrast(judge=args.contrast, **common)
+    return result or 0
 
 
 if __name__ == "__main__":

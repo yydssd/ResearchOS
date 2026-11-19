@@ -1,0 +1,21 @@
+{
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "calls": [
+    {
+      "completion_tokens": 401,
+      "group": 1,
+      "model_returned": "deepseek-flash",
+      "n": 2,
+      "prompt_tokens": 1425
+    }
+  ],
+  "labels": {
+    "report:aioir_004:03": "partial",
+    "report:aioir_005:01": "partial"
+  },
+  "model": "deepseek-flash",
+  "reasons": {
+    "report:aioir_004:03": "entity=match; quantity=match(3.27/0.69 dB) but footnote5 says [100] DeepUPE5 numbers incorrect; qualifier=caveat ignored",
+    "report:aioir_005:01": "entity=match; quantity=match(24.75 dB); qualifier=missing(reduced diffusion-step setting dropped); comparison=n/a -> par"
+  }
+}

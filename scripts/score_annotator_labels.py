@@ -167,6 +167,7 @@ def compute_score(
     labels_path: Path,
     packet_dir: Path,
     annotator_kind: str,
+    judge_a_path: Path | None = None,
 ) -> dict[str, Any]:
     canonical = _canonical_ids(packet_dir)
     raw = parse_label_file(labels_path)
@@ -199,10 +200,14 @@ def compute_score(
     dist = Counter(input_labels[cid] for cid in paired)
     label_dist = {label: dist.get(label, 0) for label in LABELS}
 
-    references = {
-        name: _load_reference(packet_dir / filename)
-        for name, filename in REFERENCE_FILES.items()
+    ref_paths = {
+        "A": judge_a_path
+        if judge_a_path is not None
+        else packet_dir / REFERENCE_FILES["A"],
+        "B": packet_dir / REFERENCE_FILES["B"],
+        "subagent": packet_dir / REFERENCE_FILES["subagent"],
     }
+    references = {name: _load_reference(path) for name, path in ref_paths.items()}
     comparisons = {
         name: compare(
             {cid: input_labels[cid] for cid in paired}, references[name], paired
@@ -346,8 +351,19 @@ def render_markdown(score: dict[str, Any]) -> str:
     lines.extend(f"- {note}" for note in score["notes"])
     lines += [
         "",
-        "κ 仅在无配对或期望一致率为 1 时记为 null（不伪造 0.0）；单侧常数的 degenerate 只是诊断。本评分只作筛查性证据，不构成人类校准结论。",
+        "κ 仅在无配对或期望一致率为 1 时记为 null（不伪造 0.0）；单侧常数的 degenerate 只是诊断。",
     ]
+    if score["annotator_kind"] == "human":
+        if score["human_calibration"]:
+            footer = (
+                "本评分按 human 标签计算；gate=MEASURED_CANDIDATE，"
+                "仍需独立复核/扩样后才能称为最终校准结论。"
+            )
+        else:
+            footer = "本评分按 human 标签计算；gate 未通过，仍不是校准结论。"
+    else:
+        footer = "本评分只作筛查性证据，不构成人类校准结论。"
+    lines += ["", footer]
     return "\n".join(lines) + "\n"
 
 
@@ -359,10 +375,25 @@ def main(argv: list[str] | None = None) -> int:
         "--annotator-kind", choices=("human", "model"), default="model"
     )
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument(
+        "--judge-a",
+        type=Path,
+        default=None,
+        help="override the A reference label file (default: judge_A_labels.json)",
+    )
     args = parser.parse_args(argv)
 
+    if args.judge_a is not None and not args.judge_a.exists():
+        print(f"judge-a reference file not found: {args.judge_a}")
+        return 3
+
     out_dir = args.out or (args.packet_dir / "p3c")
-    score = compute_score(args.labels, args.packet_dir, args.annotator_kind)
+    score = compute_score(
+        args.labels,
+        args.packet_dir,
+        args.annotator_kind,
+        judge_a_path=args.judge_a,
+    )
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "annotation_score.json").write_text(
         json.dumps(score, ensure_ascii=False, indent=2, sort_keys=True) + "\n",

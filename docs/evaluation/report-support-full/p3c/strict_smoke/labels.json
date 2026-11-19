@@ -1,0 +1,35 @@
+{
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "calls": [
+    {
+      "completion_tokens": 2148,
+      "group": 1,
+      "model_returned": "deepseek-flash",
+      "n": 9,
+      "prompt_tokens": 3515
+    }
+  ],
+  "labels": {
+    "report:aioir_001:02": "supported",
+    "report:aioir_001:03": "supported",
+    "report:aioir_002:02": "supported",
+    "report:aioir_002:03": "supported",
+    "report:aioir_003:01": "supported",
+    "report:aioir_003:04": "supported",
+    "report:aioir_004:02": "supported",
+    "report:aioir_004:03": "partial",
+    "report:aioir_005:01": "partial"
+  },
+  "model": "deepseek-flash",
+  "reasons": {
+    "report:aioir_001:02": "entity=match(our model); quantity=match(0.30 dB, 24.1%); qualifier=n/a; comparison=match(MEASNet) -> supported",
+    "report:aioir_001:03": "entity=match(our method); quantity=match(0.22/0.36/1.01 dB); qualifier=match(3/5/11-deg sets); comparison=match(MoCE-IR)",
+    "report:aioir_002:02": "entity=match(our approach); quantity=match(1.13 dB); qualifier=match(Raindrop-A); comparison=match(WeatherDiff) -> suppo",
+    "report:aioir_002:03": "entity=match(authors/we); quantity=match(Tables 1-3, PSNR/SSIM); qualifier=match(Test1/Snow100K-L/RainDrop); comparison=",
+    "report:aioir_003:01": "entity=match(our method); quantity=match(1.60 dB); qualifier=match(cross-degradation); comparison=match(MoCE-IR) -> supp",
+    "report:aioir_003:04": "entity=match(our method); quantity=match(0.22/0.36/1.01 dB); qualifier=match(3/5/11-deg sets); comparison=match(MoCE-IR)",
+    "report:aioir_004:02": "entity=match(our method); quantity=match(8.94/1.82 dB); qualifier=match(SIDD/DND); comparison=match(CBDNet) -> supported",
+    "report:aioir_004:03": "entity=match; quantity=match(3.27/0.69 dB); qualifier=mismatch([100] results incorrect per footnote); comparison=match -",
+    "report:aioir_005:01": "entity=match; quantity=match(24.75 dB); qualifier=missing(reducing diffusion steps); comparison=n/a -> partial"
+  }
+}

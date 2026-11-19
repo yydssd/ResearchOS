@@ -374,3 +374,140 @@ E   assert -0.0294 == 0.0
 2. **§8 clean pack 的 `task_id` 派生来源未写死**：源 `annotation_pack.json` 的 item 无 `task_id` 字段；测试只锁 clean pack 的 9 键集合与 claim_id 序列对齐，未锁 `task_id` 由 claim_id 前缀解析还是回查 judge_A。
 3. **§9 `consensus_kappa` 在 A/B 均 null 时取值**：契约写 null；subagent κ 不进 gate、不进 consensus（测试按此断言）。
 4. 本轮未发现需要改 `src/` 迁就测试的接口；唯一一次失败为测试侧断言过度锁定，已在测试内修正。
+
+---
+
+## 11. 第四轮补测：judge-A strict-a 档位 / raw 落盘 / scorer `--judge-a`（T7）
+
+- 时间戳区间：2026-11-19T18:37:25+08:00 ~ 2026-11-19T18:39:17+08:00
+- 定向命令：
+
+```powershell
+Set-Location D:\ResearchOS
+$env:PYTHONPATH="D:\ResearchOS\src"
+& "D:\Anaconda\envs\reOS\python.exe" -m pytest tests/unit/test_citation_judge_api_profile.py tests/unit/test_annotator_labels.py --tb=long --disable-warnings --junitxml="$env:TEMP\researchos-junit-target.xml"
+```
+
+- 文件范围：新建 `tests/unit/test_citation_judge_api_profile.py`（11 条）；`tests/unit/test_annotator_labels.py` 追加 3 条 `--judge-a` 用例。未改 `src/`、`scripts/`、`benchmarks/`、其它 `docs/`、`reports/`；未 `git add` / commit。
+- 初始读码时点：`scripts/run_citation_judge_api.py` 与 `scripts/score_annotator_labels.py` 均无新接口（无 `PROMPT_PROFILES` / `STRICT_A_PROMPT` / `--prompt-profile` / `--labels-out` / `--raw-out` / `--judge-a`）；首次 pytest 运行前，并行编码侧已落地 judge 脚本的 `PROMPT_PROFILES = {"baseline": SYSTEM_PROMPT, "strict-a": STRICT_A_PROMPT}`、4 元组 `_call_model(..., profile=...)`、`_resolve_labels_path`、`_append_raw` 与 scorer 的 `--judge-a`（`compute_score(..., judge_a_path=...)`，显式路径不存在返回 3）。
+
+### 11.1 首次定向捕获：7 failed / 12 passed（真实红态）
+
+- 汇总行（逐字）：
+
+```text
+..FF.FFFFF.........                                                      [100%]
+7 failed, 12 passed in 6.77s
+```
+
+- 失败清单与异常原文（逐字）：
+
+```text
+FAILED tests/unit/test_citation_judge_api_profile.py::test_default_output_path_baseline_and_strict_a
+FAILED tests/unit/test_citation_judge_api_profile.py::test_labels_out_overrides_default_path
+FAILED tests/unit/test_citation_judge_api_profile.py::test_parser_rejects_missing_duplicate_invalid[missing_id-payload0]
+FAILED tests/unit/test_citation_judge_api_profile.py::test_parser_rejects_missing_duplicate_invalid[duplicate_id-payload1]
+FAILED tests/unit/test_citation_judge_api_profile.py::test_parser_rejects_missing_duplicate_invalid[invalid_label-payload2]
+FAILED tests/unit/test_citation_judge_api_profile.py::test_parser_rejects_non_json_body
+FAILED tests/unit/test_citation_judge_api_profile.py::test_raw_out_writes_json_records_without_credentials
+```
+
+1. 路径 / labels-out 两条（stub 三元组 vs 落地的四元组解包）：
+
+```text
+scripts\run_citation_judge_api.py:379: in _run_claims
+    got, got_reasons, usage, meta = _call_model(
+E   ValueError: not enough values to unpack (expected 4, got 3)
+```
+
+2. 解析器四条（`profile` 变为必填 keyword-only 参数）：
+
+```text
+tests\unit\test_citation_judge_api_profile.py:373: in test_parser_rejects_missing_duplicate_invalid
+    script._call_model(
+E   TypeError: _call_model() missing 1 required keyword-only argument: 'profile'
+```
+
+3. raw-out 一条（父目录未预创建，`_append_raw` 直接 append 打开）：
+
+```text
+scripts\run_citation_judge_api.py:200: in _append_raw
+    with raw_out.open("a", encoding="utf-8") as handle:
+E   FileNotFoundError: [Errno 2] No such file or directory: 'D:\\ResearchOS\\.pytest_tmp\\test_raw_out_writes_json_recor0\\raw\\judge_A.raw.jsonl'
+```
+
+- 归因：7 条均为测试侧 stub / 调用签名与落地实现的接口漂移（stub 返回 3 元组、未传 `profile`），外加 raw-out 父目录实现侧未做 `labels-out` 那样的预检；非脚本解析口径放宽。测试侧按落地实现对齐 stub（4 元组 + `meta={"response_content", "usage_raw"}`）、补传 `profile="baseline"`、raw-out 选用已存在的父目录。
+
+### 11.2 对齐后复跑：already green at capture（对齐后）
+
+- 2026-11-19T18:38+08:00 复跑两文件：**19 passed in 0.69s**。
+- 补端到端“失败组不写标签文件”守卫后，2026-11-19T18:39+08:00 复跑：**20 passed in 0.66s**（11 条 profile + 9 条 annotator，非跳过）。
+
+### 11.3 实现侧观察 / 待冻结点
+
+1. **raw-out 父目录**：`--labels-out` 在父目录不存在时打印消息并返回 3；`--raw-out` 无同款预检，父目录缺失时 `_append_raw` 抛 `FileNotFoundError`。本轮测试按契约只断言“成功后追加一行合法 JSON”，raw-out 路径选用已存在父目录；是否要求 raw-out 自动建父目录或预检返回非 0，建议契约冻结。
+2. **凭证不落地**：`_sanitize_content` 在落盘前从 `response_content` 中替换 key、base_url 与 `Bearer\s+\S+`；Authorization 头只进请求、不进 raw 记录。测试断言 raw 行不含 `"Bearer"` / `"sk-"` / `"Authorization"` / 占位 key 字面量，通过。
+3. **解析器口径未放宽**：缺 id / 重复 id / 非法标签 / 非 JSON 四类坏响应仍 `raise RuntimeError`；失败组不写标签文件（tmp packet_dir glob 为空）。
+
+---
+
+## 12. 第五轮补测：`strict-a-holdout` 档位 + 目录行为统一（T7 续）
+
+- 时间戳区间：2026-11-19T18:55+08:00 ~ 2026-11-19T18:59:19+08:00
+- 定向命令：
+
+```powershell
+Set-Location D:\ResearchOS
+$env:PYTHONPATH="D:\ResearchOS\src"
+& "D:\Anaconda\envs\reOS\python.exe" -m pytest tests/unit/test_citation_judge_api_profile.py tests/unit/test_annotator_labels.py --tb=long --disable-warnings --junitxml="$env:TEMP\researchos-junit\target2.xml"
+```
+
+- 文件范围：仅改 `tests/unit/test_citation_judge_api_profile.py`（改写 1 条 labels-out 目录用例，新增 6 条：strict-a 哈希锁定、holdout 泄漏消除、holdout 分段组合、三档路径解析、choices/缺省 baseline、raw-out 父目录自动创建）；`tests/unit/test_annotator_labels.py` 本轮未再改。未改 `src/`、`scripts/`、`benchmarks/`、其它 `docs/`、`reports/`；未 `git add` / commit。
+- 分段实测（以落地源码为准）：`STRICT_A_BODY` 3014 字符、`_STRICT_EXAMPLES_HEADER` = `"## Examples\n\n"` 13 字符、`_STRICT_EX1` 826、`_STRICT_EX2` 893、`_STRICT_EX3` 952；strict-a 合计 5698，holdout = body+header+ex3 = **3979**，删除 ex1+ex2 = **1719**。任务书一度写“3,969 / 1,732”，与分段长度算术不一致；测试按分段组合与差值 1719 锁定，绝对长度取分段推导值 3979。
+
+### 12.1 首次定向捕获：2 failed / 24 passed（真实红态，实现线部分落地）
+
+- 汇总行（逐字）：
+
+```text
+......F..F................                                               [100%]
+2 failed, 24 passed in 1.93s
+```
+
+- 失败清单与异常原文（逐字）：
+
+```text
+FAILED tests/unit/test_citation_judge_api_profile.py::test_three_profile_default_output_paths
+FAILED tests/unit/test_citation_judge_api_profile.py::test_labels_out_missing_parent_is_created_and_written
+```
+
+1. 三档路径解析：holdout 后缀尚未接入 resolver（落到 baseline 空后缀）：
+
+```text
+tests\unit\test_citation_judge_api_profile.py:387: in test_three_profile_default_output_paths
+    assert resolved == packet_dir / name, profile
+E   AssertionError: strict-a-holdout
+E   assert WindowsPath('.../packets/judge_A_labels.json') == (... / 'judge_A_labels.strict-holdout.json')
+```
+
+2. labels-out 父目录仍走旧的“返回 3”分支，未统一为自动创建：
+
+```text
+tests\unit\test_citation_judge_api_profile.py:465: in test_labels_out_missing_parent_is_created_and_written
+    assert code == 0
+E   assert 3 == 0
+---------------------------- Captured stdout call -----------------------------
+labels-out parent directory does not exist: D:\ResearchOS\.pytest_tmp\test_labels_out_missing_parent0\nested\deep
+```
+
+### 12.2 实现补齐后复跑：already green at capture（补齐后）
+
+- 并行编码侧随后落地 `PROFILE_SUFFIXES = {"baseline": "", "strict-a": ".strict", "strict-a-holdout": ".strict-holdout"}` 与共享 `_ensure_parent(path)`（`mkdir(parents=True, exist_ok=True)`）；labels-out（judge/contrast 两路）与 raw-out（`_append_raw`）行为一致。
+- 复跑：**26 passed in 0.80s**（15 个 profile 测试函数，其中解析器 3 条参数化展开为 17 个用例；annotator 9 条；非跳过）。
+
+### 12.3 冻结口径核对结果
+
+1. **strict-a 逐字未变**：5698 字符，sha256 `ef61880c42ce3a69ea954701bbf8b85ef962aaed934bca65c2d73ee6db2b4dc2`，与锁定值一致。
+2. **holdout 泄漏消除**：不含 `24.75`、`DeepUPE5`、两条 claim 原文（`Slightly degraded performance accompanies the approach…`、`MIRNet outperforms KinD by 3.27 dB…`）及两条 evidence 原句；保留 `SASFormer`、`### Example 3`（未重编号）、`## Mandatory checks`、`NOT automatically supported`、`footnote` 与四要素关键词。
+3. **目录行为一致**：`--labels-out` 与 `--raw-out` 缺失父目录均自动 `mkdir(parents=True, exist_ok=True)` 后写入；不再有 labels-out 单独返回 3 的分支。
+
