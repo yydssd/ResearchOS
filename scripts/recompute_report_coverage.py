@@ -174,6 +174,7 @@ def render_markdown(coverage: dict[str, Any]) -> str:
         "",
         "## 口径限制",
         "",
+        "- **exact 为主指标；loose 为副指标（诊断）**：loose 不替代 exact，不称为语义支持，也不用于升级 `report_citation_support`。",
         "- 本 packet 只含报告实际印出的那一条引文；每条 claim 的来源判定只能用所印引文的标题（doi / arxiv_id 为空，走 title 归一比对）。",
         "- exact：`must_match` 全部短语在 claim 归一化文本中全子串命中，且来源匹配。",
         f"- loose：{LOOSE_COVERAGE_NOTE}。",

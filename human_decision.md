@@ -337,3 +337,16 @@
 - **边界**：loose 是覆盖代理，不是语义支持；`report_citation_support` 仍 `SCREENING_ONLY`；`report_unsupported_rate` / USD / contradiction recall 仍未测；P8 仍 **PARTIAL**，不宣布 DONE。
 - **影响**：改 `src/research_os/benchmark/{tasks,metrics}.py`、`src/research_os/reporting/synthesis.py`、`benchmarks/tasks/aioir_001..005.json`；新增 `scripts/{recompute_report_coverage,build_report_calibration_pack,score_annotator_labels,build_report_hard_negatives}.py`；新增 `tests/unit/{test_report_coverage_recompute,test_annotator_labels,test_report_hard_negatives}.py` 并改两个既有测试；产物 `docs/evaluation/report-support-full/p3c/`、`reports/p8-closeout-p3c/coverage.{json,md}`、`docs/evaluation/report-support-full/user_adjudication.{json,md}`；验收 `docs/evaluation/2026-11-19-p8-p3c-acceptance.md`；计划 `docs/superpowers/plans/2026-11-19-p3c-metric-validity.md`。验收通过后按用户授权 commit。
 
+### HD-029 P3c 复核：4 条 claim、loose 副指标与 κ 门禁（2026-11-19 第二轮）
+
+- **背景**：首轮 P3c 交付后，用户逐条复核 claim 证据、hard-negative 缺口、κ 门禁与标注表可读性，要求先落地裁决再谈后续。
+- **决策**：
+  1. **4 条 claim 裁决**：`aioir_004:08` supported（σ/数值串是 PDF 抽取重复伪影；展示层清洗为 `σ=15, 25, 50`，原始串只留 JSON 审计）；`aioir_003:02` supported（论文表格与所引基线指标对照可直接确认；属作者自报比较、非独立复现）；`aioir_005:01`、`aioir_004:03` 维持 partial。scope n=4，总量仍 **33 supported / 2 partial**，strict **33/35=0.9429**、lenient **1.0**。
+  2. **loose 口径**：合理，作为**副指标/诊断**；exact 仍是主指标；loose 不替代 exact、不称“语义支持”、不用于升级 `report_citation_support`。
+  3. **hard-negative 缺口**：`aioir_004:02` 的 `no_candidate` 不应存在；根因是 `MIN_TERM_LEN=4` 排除 3 字母全大写缩写（DND/SIDD/VDN）。修复后 n=**35**、`no_candidate=0`，`004:02` 命中 VDN 句 `e_1f17bc10356e`；仍是候选、非真值。
+  4. **κ 门禁**：按“A + A/B 各至少一个定义 κ”落地；单侧常数但 chance<1 时按公式计算（judge A=**0.0**，不是 null）；human gate 要求 A/B 均非 null 且 `min(κA,κB)>=0.60`，subagent 只作诊断；当前 consensus=0.0 → `SCREENING_ONLY`。
+  5. **标注与抽样**：标注表整理为 `p3c/annotation_sheet_clean.csv`（35 行、单行、无 excerpt/乱码）；hard-negative 抽样复核交独立子 agent（`model-annotated`，5 plausible / 1 not / 0 unclear）。
+- **实测**：全量 **718 passed / 2 skipped / 720 collected**；coverage exact **10/15=0.6667**、loose **12/15=0.8000**；κ A=0.0 / B=1.0 / subagent −0.0294；hard-negative 35/35；clean CSV 35 行。
+- **边界**：P8 仍 **PARTIAL**，`report_citation_support` 仍 `SCREENING_ONLY`；A=0.0 会挡住 human gate，需先修 judge A 的 prompt；30–50 条真人标签仍未做；hard-negative 不是真值。
+- **影响**：新增 `src/research_os/reporting/display_clean.py`、`scripts/build_annotation_views.py`、`p3c/annotation_{pack_clean.json,sheet_clean.csv,review.md}`、`p3c/hard_negative_sample_review.json`、`docs/evaluation/2026-11-19-p8-p3c-review-decisions.md`；改 `score_annotator_labels.py`、`build_report_hard_negatives.py`、`recompute_report_coverage.py` 及对应测试；未改冻结 packet / P3 原件。
+

@@ -26,8 +26,14 @@ SCORE_KEYS = {
     "ids_duplicate",
     "gate",
     "human_calibration",
+    "consensus_kappa",
+    "consensus_basis",
     "notes",
 }
+
+INDEPENDENT_LABELS = (
+    PACKET_DIR / "p3c" / "labels_independent.json"
+)
 
 FORBIDDEN_ITEM_FIELDS = {"label", "label_a", "label_b", "annotator", "score"}
 
@@ -103,8 +109,8 @@ def test_scorer_degenerate_all_supported_stays_screening_only_model(tmp_path: Pa
     assert score["annotator_kind"] == "model"
     assert score["gate"] == "SCREENING_ONLY"
     assert score["human_calibration"] is False
-    # Single-side / zero-expected-frequency comparison must degrade to null,
-    # never a fabricated 0.0 kappa.
+    assert score["consensus_basis"] == "min(kappa.A,kappa.B)"
+    # p_e == 1.0 (identical single-category distributions) keeps kappa null.
     assert score["kappa"]["A"] is None
     assert score["degenerate"]["A"] is True
 
@@ -189,3 +195,72 @@ def test_scorer_accepts_envelope_labels_json_shape(tmp_path: Path) -> None:
     assert score["human_calibration"] is False
     assert score["ids_unknown"] == []
     assert score["labels_missing"] == []
+    # v3: a 34/1 split vs the all-supported reference computes kappa = 0.0
+    # (no agreement beyond chance), it must NOT be reported as null.
+    assert score["kappa"]["A"] == 0.0
+    assert score["degenerate"]["A"] is True
+    assert score["consensus_basis"] == "min(kappa.A,kappa.B)"
+    ab_kappa = [score["kappa"]["A"], score["kappa"]["B"]]
+    expected_consensus = (
+        min(ab_kappa) if all(value is not None for value in ab_kappa) else None
+    )
+    assert score["consensus_kappa"] == expected_consensus
+
+
+def test_human_low_consensus_stays_screening_only(tmp_path: Path) -> None:
+    """v3 §9: human identity, n=35, but min(A,B)=0.0 < 0.60."""
+    from scripts import score_annotator_labels as score_script
+
+    out_dir = tmp_path / "score"
+    code = score_script.main(
+        [
+            "--labels",
+            str(INDEPENDENT_LABELS),
+            "--packet-dir",
+            str(PACKET_DIR),
+            "--annotator-kind",
+            "human",
+            "--out",
+            str(out_dir),
+        ]
+    )
+    assert code == 0
+
+    score = json.loads((out_dir / "annotation_score.json").read_text(encoding="utf-8"))
+    assert score["n"] == 35
+    assert score["kappa"]["A"] == 0.0
+    assert score["kappa"]["B"] == 1.0
+    assert score["consensus_kappa"] == 0.0
+    assert score["consensus_basis"] == "min(kappa.A,kappa.B)"
+    assert score["gate"] == "SCREENING_ONLY"
+    assert score["human_calibration"] is False
+
+
+def test_human_below_30_stays_screening_only(tmp_path: Path) -> None:
+    """v3 §9: human identity alone does not grant MEASURED_CANDIDATE below n=30."""
+    from scripts import score_annotator_labels as score_script
+
+    subset = json.loads(SUBSET.read_text(encoding="utf-8"))
+    claim_ids = [item["claim_id"] for item in subset["items"]][:20]
+    labels_csv = tmp_path / "labels.csv"
+    _write_labels_csv(labels_csv, claim_ids, "supported")
+
+    out_dir = tmp_path / "score"
+    code = score_script.main(
+        [
+            "--labels",
+            str(labels_csv),
+            "--packet-dir",
+            str(PACKET_DIR),
+            "--annotator-kind",
+            "human",
+            "--out",
+            str(out_dir),
+        ]
+    )
+    assert code == 0
+
+    score = json.loads((out_dir / "annotation_score.json").read_text(encoding="utf-8"))
+    assert score["n"] == 20
+    assert score["gate"] == "SCREENING_ONLY"
+    assert score["human_calibration"] is False

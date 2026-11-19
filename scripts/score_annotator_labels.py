@@ -135,25 +135,22 @@ def compare(
     else:
         left = Counter(a for a, _ in pairs)
         right = Counter(b for _, b in pairs)
-        if len(left) <= 1 or len(right) <= 1:
-            degenerate = True
-            note = (
-                "single-category distribution on one side; kappa is prevalence-"
-                "degenerate and undefined. PABAK and raw agreement are reported "
-                "as diagnostics only."
-            )
+        degenerate = len(left) <= 1 or len(right) <= 1
+        chance = sum(left[label] * right[label] for label in LABELS) / (
+            n_pair * n_pair
+        )
+        if chance >= 1.0:
+            kappa = None
+            note = "chance agreement is 1.0; kappa undefined."
         else:
-            chance = sum(left[label] * right[label] for label in LABELS) / (n_pair * n_pair)
-            if chance >= 1.0:
-                degenerate = True
-                note = "chance agreement is 1.0; kappa undefined."
-            else:
-                observed = agreement
-                kappa = (observed - chance) / (1 - chance)
-                if kappa < -1.0 or kappa > 1.0:
-                    degenerate = True
-                    note = "kappa outside [-1, 1]; contingency is unstable for this sample."
-                    kappa = None
+            observed = agreement
+            kappa = (observed - chance) / (1 - chance)
+            if degenerate:
+                note = (
+                    "single-category distribution on one side; degenerate is a "
+                    "prevalence diagnostic only and does not mean kappa is "
+                    "incalculable. PABAK and raw agreement are reported alongside."
+                )
 
     return {
         "n": n_pair,
@@ -219,14 +216,22 @@ def compute_score(
     wilson = {name: comparisons[name]["wilson_ci"] for name in REFERENCE_FILES}
     degenerate = {name: comparisons[name]["degenerate"] for name in REFERENCE_FILES}
 
-    non_null_kappas = [value for value in kappa.values() if value is not None]
-    consensus = min(non_null_kappas) if non_null_kappas else None
+    a_kappa = kappa["A"]
+    b_kappa = kappa["B"]
+    consensus_kappa = (
+        min(a_kappa, b_kappa)
+        if a_kappa is not None and b_kappa is not None
+        else None
+    )
+    consensus_basis = "min(kappa.A,kappa.B)"
     gate = (
         "MEASURED_CANDIDATE"
         if annotator_kind == "human"
         and len(paired) >= 30
-        and consensus is not None
-        and consensus >= 0.60
+        and a_kappa is not None
+        and b_kappa is not None
+        and consensus_kappa is not None
+        and consensus_kappa >= 0.60
         else "SCREENING_ONLY"
     )
     human_calibration = gate == "MEASURED_CANDIDATE"
@@ -236,12 +241,18 @@ def compute_score(
         "carrying a non-empty allowed label in the input file.",
         f"Annotator kind: {annotator_kind}. "
         + (
-            "Human calibration candidate only when n>=30, every comparator kappa "
-            "is defined, and consensus kappa >= 0.60."
+            "Human calibration candidate only when n>=30, kappa.A and kappa.B "
+            "are both defined, and their minimum >= 0.60."
             if annotator_kind == "human"
-            else "Model annotator: human_calibration is always false; this run can "
-            "evidence reproducibility between model annotators only."
+            else "Model annotator: human_calibration is always false; this run "
+            "can evidence reproducibility between model annotators only."
         ),
+        "A computable kappa of 0.0 means no agreement beyond chance; it is "
+        "not a missing-data or undefined result.",
+        "`degenerate` marks a single-category prevalence on one side and is a "
+        "diagnostic only; it does not mean kappa is incalculable.",
+        "The gate uses the minimum of kappa.A and kappa.B; the subagent kappa "
+        "is diagnostic only and does not enter the gate.",
     ]
     if labels_missing:
         notes.append(f"{len(labels_missing)} canonical ids missing a label: {labels_missing}")
@@ -260,10 +271,10 @@ def compute_score(
             reasons.append("annotator is not human")
         if len(paired) < 30:
             reasons.append("n<30")
-        if consensus is None:
-            reasons.append("no defined kappa (degenerate comparator)")
-        elif consensus < 0.60:
-            reasons.append(f"consensus kappa {consensus:.4f} < 0.60")
+        if a_kappa is None or b_kappa is None:
+            reasons.append("kappa.A or kappa.B is not defined")
+        elif consensus_kappa is not None and consensus_kappa < 0.60:
+            reasons.append(f"min(kappa.A,kappa.B) {consensus_kappa:.4f} < 0.60")
         notes.append("Gate SCREENING_ONLY: " + "; ".join(reasons) + ".")
 
     return {
@@ -276,6 +287,8 @@ def compute_score(
         "pabak": pabak,
         "wilson_ci": wilson,
         "degenerate": degenerate,
+        "consensus_kappa": consensus_kappa,
+        "consensus_basis": consensus_basis,
         "labels_missing": labels_missing,
         "ids_unknown": ids_unknown,
         "ids_duplicate": sorted(set(duplicates)),
@@ -286,12 +299,15 @@ def compute_score(
 
 
 def render_markdown(score: dict[str, Any]) -> str:
+    consensus = score.get("consensus_kappa")
+    consensus_text = "null" if consensus is None else f"{consensus:.4f}"
     lines = [
         "# P3c 标注者标签评分",
         "",
         f"- **样本 n**：{score['n']}",
         f"- **标注者类型**：{score['annotator_kind']}",
         f"- **门禁**：**{score['gate']}**；**human_calibration**：{score['human_calibration']}",
+        f"- **consensus κ**（{score.get('consensus_basis', 'min(kappa.A,kappa.B)')}）：{consensus_text}",
         "",
         "## 标签分布",
         "",
@@ -330,7 +346,7 @@ def render_markdown(score: dict[str, Any]) -> str:
     lines.extend(f"- {note}" for note in score["notes"])
     lines += [
         "",
-        "κ 在退化分布下记为 null，不伪造 0.0；本评分只作筛查性证据，不构成人类校准结论。",
+        "κ 仅在无配对或期望一致率为 1 时记为 null（不伪造 0.0）；单侧常数的 degenerate 只是诊断。本评分只作筛查性证据，不构成人类校准结论。",
     ]
     return "\n".join(lines) + "\n"
 

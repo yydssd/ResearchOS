@@ -1,0 +1,426 @@
+{
+  "schema": "p3c-annotation-blind-clean-v1",
+  "source_pack": "D:\\ResearchOS\\docs\\evaluation\\report-support-full\\p3c\\annotation_pack.json",
+  "generated_at": "2026-11-19T06:44:50.622856+00:00",
+  "clean_rules": [
+    "ligature",
+    "sigma_dup",
+    "digit_pair_dup",
+    "hyphen_join",
+    "hyphen_compound",
+    "whitespace"
+  ],
+  "items": [
+    {
+      "task_id": "aioir_001",
+      "claim_id": "report:aioir_001:01",
+      "claim_text": "Comprehensive evaluations over four all-in-one restoration benchmarks show that AnyIR reaches state-of-the-art performance while cutting model parameters by 84% and FLOPs by 80% relative to its baseline.",
+      "claim_text_original": "Comprehensive evaluations over four all-in-one restoration benchmarks show that AnyIR reaches state-of-the-art performance while cutting model parameters by 84% and FLOPs by 80% relative to its baseline.",
+      "claim_display_note": [],
+      "evidence_text": "Comprehensive evaluations across four all-in-one restoration benchmarks demonstrate that AnyIR attains state-of-the-art performance while reducing model parameters by 84% and FLOPs by 80% relative to the baseline.",
+      "original_evidence_text": "Comprehensive evaluations across four all-in-one restoration benchmarks demonstrate that AnyIR attains state-of-the-art performance while reducing model parameters by 84% and FLOPs by 80% relative to the baseline.",
+      "evidence_display_note": [],
+      "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "task_id": "aioir_001",
+      "claim_id": "report:aioir_001:02",
+      "claim_text": "Compared with MEASNet, the model improves average PSNR by 0.30 dB while reducing parameters by 24.1%, highlighting superior efficiency and performance.",
+      "claim_text_original": "Compared with MEASNet, the model improves average PSNR by 0.30 dB while reducing parameters by 24.1%, highlighting superior efficiency and performance.",
+      "claim_display_note": [],
+      "evidence_text": "Compared with MEASNet [26], our model achieves an average PSNR improvement of 0.30 dB while reducing parameters by 24.1%, highlighting its superior efficiency and performance.",
+      "original_evidence_text": "Compared with MEASNet [26], our model achieves an average PSNR improvement of 0.30 dB while reducing parameters by 24.1%, highlighting its superior efficiency and performance.",
+      "evidence_display_note": [],
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "task_id": "aioir_001",
+      "claim_id": "report:aioir_001:03",
+      "claim_text": "The reported trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "claim_text_original": "The reported trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "claim_display_note": [],
+      "evidence_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "original_evidence_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "evidence_display_note": [],
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "task_id": "aioir_001",
+      "claim_id": "report:aioir_001:04",
+      "claim_text": "For frames per second, AnyIR records 1.97 FPS and PromptIR 1.34 FPS, a nearly 50% advantage for AnyIR.",
+      "claim_text_original": "For frames per second, AnyIR records 1.97 FPS and PromptIR 1.34 FPS, a nearly 50% advantage for AnyIR.",
+      "claim_display_note": [],
+      "evidence_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "original_evidence_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "evidence_display_note": [],
+      "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "task_id": "aioir_001",
+      "claim_id": "report:aioir_001:05",
+      "claim_text": "For denoising at varying noise levels, AnyIR reduces inference time from 41-42 seconds to 30 seconds, which represents over a 25% improvement.",
+      "claim_text_original": "For denoising at varying noise levels, AnyIR reduces inference time from 41-42 seconds to 30 seconds, which represents over a 25% improvement.",
+      "claim_display_note": [],
+      "evidence_text": "For denoising tasks with varying noise levels (σ=15, 25, 50), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "original_evidence_text": "For denoising tasks with varying noise levels (σ=15\\sigma=15, 2525, 5050), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "evidence_display_note": [
+        "sigma_dup",
+        "digit_pair_dup"
+      ],
+      "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "task_id": "aioir_002",
+      "claim_id": "report:aioir_002:01",
+      "claim_text": "The proposed ADSM reports a 0.37 dB gain relative to DehazeFormer on the RESIDE-6K dataset.",
+      "claim_text_original": "The proposed ADSM reports a 0.37 dB gain relative to DehazeFormer on the RESIDE-6K dataset.",
+      "claim_display_note": [],
+      "evidence_text": "Specifically, our proposed ADSM shows a performance gain of 0.37 dB over DehazeFormer [7] on RESIDE-6K dataset.",
+      "original_evidence_text": "Specifically, our proposed ADSM shows a performance gain of 0.37 dB over DehazeFormer [7] on RESIDE-6K dataset.",
+      "evidence_display_note": [],
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "task_id": "aioir_002",
+      "claim_id": "report:aioir_002:02",
+      "claim_text": "The proposed approach obtains a 1.13 dB improvement over WeatherDiff when tested on the Raindrop-A dataset.",
+      "claim_text_original": "The proposed approach obtains a 1.13 dB improvement over WeatherDiff when tested on the Raindrop-A dataset.",
+      "claim_display_note": [],
+      "evidence_text": "Our approach obtains a performance improvement by 1.13 dB over WeatherDiff [34] on Raindrop-A dataset.",
+      "original_evidence_text": "Our approach obtains a performance improvement by 1.13 dB over WeatherDiff [34] on Raindrop-A dataset.",
+      "evidence_display_note": [],
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "task_id": "aioir_002",
+      "claim_id": "report:aioir_002:03",
+      "claim_text": "The authors evaluate quantitative PSNR and SSIM results in Tables 1, 2, and 3 on Test1 for fog plus rain removal, Snow100K-L for snow removal, and RainDrop for raindrop removal.",
+      "claim_text_original": "The authors evaluate quantitative PSNR and SSIM results in Tables 1, 2, and 3 on Test1 for fog plus rain removal, Snow100K-L for snow removal, and RainDrop for raindrop removal.",
+      "claim_display_note": [],
+      "evidence_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow removal) and RainDrop (rain drop removal) test datasets, respectively.",
+      "original_evidence_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_display_note": [
+        "hyphen_join"
+      ],
+      "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "task_id": "aioir_002",
+      "claim_id": "report:aioir_002:04",
+      "claim_text": "Inference time in the table is measured by feeding a 256 × 256 image through each model during the inference stage.",
+      "claim_text_original": "Inference time in the table is measured by feeding a 256 × 256 image through each model during the inference stage.",
+      "claim_display_note": [],
+      "evidence_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "original_evidence_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_display_note": [],
+      "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "task_id": "aioir_002",
+      "claim_id": "report:aioir_002:05",
+      "claim_text": "The method outperforms competing approaches on UIF and UIQI scores across five benchmark datasets: U45, EUVP-330, SQUID-16, Challenge-60, and UCCS.",
+      "claim_text_original": "The method outperforms competing approaches on UIF and UIQI scores across five benchmark datasets: U45, EUVP-330, SQUID-16, Challenge-60, and UCCS.",
+      "claim_display_note": [],
+      "evidence_text": "7 demonstrates that our method achieves superior UIF and UIQI scores compared to competing approaches across five benchmark datasets (U45, EUVP-330, SQUID-16, Challenge-60, and UCCS).",
+      "original_evidence_text": "7 demonstrates that our method achieves superior UIF and UIQI scores compared to competing approaches across five benchmark datasets (U45, EUVP-330, SQUID-16, Challenge- 60, and UCCS).",
+      "evidence_display_note": [
+        "hyphen_compound"
+      ],
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "task_id": "aioir_002",
+      "claim_id": "report:aioir_002:06",
+      "claim_text": "The proposed method produces more visually pleasing raindrop removal results than the other evaluated methods.",
+      "claim_text_original": "The proposed method produces more visually pleasing raindrop removal results than the other evaluated methods.",
+      "claim_display_note": [],
+      "evidence_text": "Our proposed approach achieves the more visual pleasing raindrop removal results over the other evaluated methods.",
+      "original_evidence_text": "Our proposed approach achieves the more visual pleasing raindrop removal results over the other evaluated methods.",
+      "evidence_display_note": [],
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "task_id": "aioir_002",
+      "claim_id": "report:aioir_002:07",
+      "claim_text": "Latent prompt generators allow the model to focus on the targeted restoration task without extra image pairs or prompts, simplifying comprehensive weather degradation removal.",
+      "claim_text_original": "Latent prompt generators allow the model to focus on the targeted restoration task without extra image pairs or prompts, simplifying comprehensive weather degradation removal.",
+      "claim_display_note": [],
+      "evidence_text": "Our proposed latent prompt generators enables our model to focus on the targeted restoration task without relying on extra image pairs [16] or prompts [20], thereby simplifying comprehensive weather degradation removal.",
+      "original_evidence_text": "Our proposed latent prompt generators enables our model to focus on the targeted restoration task without relying on extra image pairs [16] or prompts [20], thereby simplifying comprehensive weather degradation removal.",
+      "evidence_display_note": [],
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "task_id": "aioir_003",
+      "claim_id": "report:aioir_003:01",
+      "claim_text": "The comparison with MoCE-IR shows a 1.60 dB average PSNR improvement, which is presented as superior cross-degradation generalization.",
+      "claim_text_original": "The comparison with MoCE-IR shows a 1.60 dB average PSNR improvement, which is presented as superior cross-degradation generalization.",
+      "claim_display_note": [],
+      "evidence_text": "Compared with MoCE-IR, our method improves the average PSNR by 1.60 dB, highlighting its superior cross-degradation generalization capability.",
+      "original_evidence_text": "Compared with MoCE-IR, our method improves the average PSNR by 1.60 dB, highlighting its superior cross-degradation generalization capability.",
+      "evidence_display_note": [],
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "task_id": "aioir_003",
+      "claim_id": "report:aioir_003:02",
+      "claim_text": "In extensive qualitative and quantitative evaluations, UniUIR outperforms state-of-the-art underwater image restoration methods.",
+      "claim_text_original": "In extensive qualitative and quantitative evaluations, UniUIR outperforms state-of-the-art underwater image restoration methods.",
+      "claim_display_note": [],
+      "evidence_text": "❑Compared to state-of-the-art underwater image restoration methods, UniUIR achieves superior results in extensive qualitative and quantitative evaluations.",
+      "original_evidence_text": "❑Compared to state-of-the-art underwater image restora- tion methods, UniUIR achieves superior results in extensive qualitative and quantitative evaluations.",
+      "evidence_display_note": [
+        "hyphen_join"
+      ],
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "task_id": "aioir_003",
+      "claim_id": "report:aioir_003:03",
+      "claim_text": "An adaptive degradation-aware self-prompting model achieves all-in-one weather-degraded image restoration by using latent prompts for degradation type, degradation property, and image caption.",
+      "claim_text_original": "An adaptive degradation-aware self-prompting model achieves all-in-one weather-degraded image restoration by using latent prompts for degradation type, degradation property, and image caption.",
+      "claim_display_note": [],
+      "evidence_text": "We achieve all-in-one weather-degraded image restoration via an adaptive degradation-aware self-prompting model, which is prompted by the latent prompts of degradation type, degradation property and image caption.",
+      "original_evidence_text": "We achieve all-in-one weather-degraded image restoration via an adaptive degradation-aware self-prompting model, which is prompted by the latent prompts of degradation type, degradation property and image caption.",
+      "evidence_display_note": [],
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "task_id": "aioir_003",
+      "claim_id": "report:aioir_003:04",
+      "claim_text": "Relative to MoCE-IR, average PSNR gains are 0.22, 0.36, and 1.01 dB on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "claim_text_original": "Relative to MoCE-IR, average PSNR gains are 0.22, 0.36, and 1.01 dB on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "claim_display_note": [],
+      "evidence_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "original_evidence_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "evidence_display_note": [],
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "task_id": "aioir_003",
+      "claim_id": "report:aioir_003:05",
+      "claim_text": "When the decoder’s CSA+SSA is replaced by ASSSA and ASCSA, PSNR rises by 0.51 dB and 1.17 dB, respectively, supporting the adaptive selection mechanism’s effectiveness.",
+      "claim_text_original": "When the decoder’s CSA+SSA is replaced by ASSSA and ASCSA, PSNR rises by 0.51 dB and 1.17 dB, respectively, supporting the adaptive selection mechanism’s effectiveness.",
+      "claim_display_note": [],
+      "evidence_text": "Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism.",
+      "original_evidence_text": "Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism.",
+      "evidence_display_note": [],
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "task_id": "aioir_003",
+      "claim_id": "report:aioir_003:06",
+      "claim_text": "The method reports higher UIF and UIQI scores than competing approaches on five benchmark datasets: U45, EUVP-330, SQUID-16, Challenge-60, and UCCS.",
+      "claim_text_original": "The method reports higher UIF and UIQI scores than competing approaches on five benchmark datasets: U45, EUVP-330, SQUID-16, Challenge-60, and UCCS.",
+      "claim_display_note": [],
+      "evidence_text": "7 demonstrates that our method achieves superior UIF and UIQI scores compared to competing approaches across five benchmark datasets (U45, EUVP-330, SQUID-16, Challenge-60, and UCCS).",
+      "original_evidence_text": "7 demonstrates that our method achieves superior UIF and UIQI scores compared to competing approaches across five benchmark datasets (U45, EUVP-330, SQUID-16, Challenge- 60, and UCCS).",
+      "evidence_display_note": [
+        "hyphen_compound"
+      ],
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "task_id": "aioir_003",
+      "claim_id": "report:aioir_003:07",
+      "claim_text": "PSNR rises from 29.6924 dB without prompts to 30.0593 dB with three prompts, and adding more prompts produces only marginal gains.",
+      "claim_text_original": "PSNR rises from 29.6924 dB without prompts to 30.0593 dB with three prompts, and adding more prompts produces only marginal gains.",
+      "claim_display_note": [],
+      "evidence_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "original_evidence_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "evidence_display_note": [],
+      "source_title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration"
+    },
+    {
+      "task_id": "aioir_004",
+      "claim_id": "report:aioir_004:01",
+      "claim_text": "Compared with VDN, the algorithm attains a 0.44 dB gain on SIDD and a 0.50 dB gain on DND.",
+      "claim_text_original": "Compared with VDN, the algorithm attains a 0.44 dB gain on SIDD and a 0.50 dB gain on DND.",
+      "claim_display_note": [],
+      "evidence_text": "Specifically, when compared to the recent best method VDN [118], our algorithm demonstrates a performance gain of 0.44 dB on SIDD and 0.50 dB on DND.",
+      "original_evidence_text": "Speciﬁcally, when compared to the recent best method VDN [118], our algorithm demonstrates a performance gain of 0.44 dB on SIDD and 0.50 dB on DND.",
+      "evidence_display_note": [
+        "ligature"
+      ],
+      "source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
+    },
+    {
+      "task_id": "aioir_004",
+      "claim_id": "report:aioir_004:02",
+      "claim_text": "Against CBDNet, the approach improves by 8.94 dB on SIDD and 1.82 dB on DND.",
+      "claim_text_original": "Against CBDNet, the approach improves by 8.94 dB on SIDD and 1.82 dB on DND.",
+      "claim_display_note": [],
+      "evidence_text": "For instance, our method achieves 8.94 dB improvement over CBDNet [39] on the SIDD dataset and 1.82 dB on DND.",
+      "original_evidence_text": "For instance, our method achieves 8.94 dB improvement over CBDNet [39] on the SIDD dataset and 1.82 dB on DND.",
+      "evidence_display_note": [],
+      "source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
+    },
+    {
+      "task_id": "aioir_004",
+      "claim_id": "report:aioir_004:03",
+      "claim_text": "MIRNet outperforms KinD by 3.27 dB on LoL and DeepUPE5 by 0.69 dB on Adobe-Fivek.",
+      "claim_text_original": "MIRNet outperforms KinD by 3.27 dB on LoL and DeepUPE5 by 0.69 dB on Adobe-Fivek.",
+      "claim_display_note": [],
+      "evidence_text": "Notably, when compared to the recent best methods, MIRNet obtains 3.27 dB performance gain over KinD [124] on the LoL dataset and 0.69 dB improvement over DeepUPE5 [100] on the Adobe-Fivek dataset.",
+      "original_evidence_text": "Notably, when compared to the recent best methods, MIRNet obtains 3.27 dB performance gain over KinD [124] on the LoL dataset and 0.69 dB improvement over DeepUPE5 [100] on the Adobe-Fivek dataset.",
+      "evidence_display_note": [],
+      "source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
+    },
+    {
+      "task_id": "aioir_004",
+      "claim_id": "report:aioir_004:04",
+      "claim_text": "Compared with LP-KPN, the method yields performance gains of 0.45 dB, 0.74 dB, and 0.22 dB at scaling factors ×2, ×3, and ×4.",
+      "claim_text_original": "Compared with LP-KPN, the method yields performance gains of 0.45 dB, 0.74 dB, and 0.22 dB at scaling factors ×2, ×3, and ×4.",
+      "claim_display_note": [],
+      "evidence_text": "Particularly, compared to LP-KPN [14], our method provides performance gains of 0.45 dB, 0.74 dB, and 0.22 dB for scaling factors ×2, ×3 and ×4, respectively.",
+      "original_evidence_text": "Partic- ularly, compared to LP-KPN [14], our method provides performance gains of 0.45 dB, 0.74 dB, and 0.22 dB for scaling factors ×2, ×3 and ×4, respectively.",
+      "evidence_display_note": [
+        "hyphen_join"
+      ],
+      "source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
+    },
+    {
+      "task_id": "aioir_004",
+      "claim_id": "report:aioir_004:05",
+      "claim_text": "PSNR and SSIM results are tabulated in Tables 1, 2, and 3 for Test1 (fog+rain removal), Snow100K-L (snow removal), and RainDrop (rain drop removal), respectively.",
+      "claim_text_original": "PSNR and SSIM results are tabulated in Tables 1, 2, and 3 for Test1 (fog+rain removal), Snow100K-L (snow removal), and RainDrop (rain drop removal), respectively.",
+      "claim_display_note": [],
+      "evidence_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow removal) and RainDrop (rain drop removal) test datasets, respectively.",
+      "original_evidence_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_display_note": [
+        "hyphen_join"
+      ],
+      "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "task_id": "aioir_004",
+      "claim_id": "report:aioir_004:06",
+      "claim_text": "AnyIR reaches 1.97 FPS, while PromptIR reaches 1.34 FPS, a nearly 50% advantage for AnyIR.",
+      "claim_text_original": "AnyIR reaches 1.97 FPS, while PromptIR reaches 1.34 FPS, a nearly 50% advantage for AnyIR.",
+      "claim_display_note": [],
+      "evidence_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "original_evidence_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "evidence_display_note": [],
+      "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "task_id": "aioir_004",
+      "claim_id": "report:aioir_004:07",
+      "claim_text": "For inference on 256 × 256 images, the table reports the feed-forward time for each model.",
+      "claim_text_original": "For inference on 256 × 256 images, the table reports the feed-forward time for each model.",
+      "claim_display_note": [],
+      "evidence_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "original_evidence_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_display_note": [],
+      "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "task_id": "aioir_004",
+      "claim_id": "report:aioir_004:08",
+      "claim_text": "For denoising at noise levels σ=15, 25, and 50, AnyIR reduces inference time from 41-42 seconds to 30 seconds, exceeding a 25% improvement.",
+      "claim_text_original": "For denoising at noise levels σ=15, 25, and 50, AnyIR reduces inference time from 41-42 seconds to 30 seconds, exceeding a 25% improvement.",
+      "claim_display_note": [],
+      "evidence_text": "For denoising tasks with varying noise levels (σ=15, 25, 50), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "original_evidence_text": "For denoising tasks with varying noise levels (σ=15\\sigma=15, 2525, 5050), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "evidence_display_note": [
+        "sigma_dup",
+        "digit_pair_dup"
+      ],
+      "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
+    },
+    {
+      "task_id": "aioir_005",
+      "claim_id": "report:aioir_005:01",
+      "claim_text": "Slightly degraded performance accompanies the approach, as indicated by a PSNR drop to 24.75 dB.",
+      "claim_text_original": "Slightly degraded performance accompanies the approach, as indicated by a PSNR drop to 24.75 dB.",
+      "claim_display_note": [],
+      "evidence_text": "However, this comes at the cost of slightly degraded performance, with PSNR dropping to 24.75 dB.",
+      "original_evidence_text": "However, this comes at the cost of slightly degraded performance, with PSNR dropping to 24.75 dB.",
+      "evidence_display_note": [],
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "task_id": "aioir_005",
+      "claim_id": "report:aioir_005:02",
+      "claim_text": "Compared with the recent state-of-the-art DRSformer, the proposed ADSM reports a 0.06 dB PSNR gain.",
+      "claim_text_original": "Compared with the recent state-of-the-art DRSformer, the proposed ADSM reports a 0.06 dB PSNR gain.",
+      "claim_display_note": [],
+      "evidence_text": "As illustrated, our proposed ADSM advances the recent state-of-the-art DRSformer [56] by 0.06 dB in PSNR.",
+      "original_evidence_text": "As illustrated, our proposed ADSM advances the recent state-of-the-art DRSformer [56] by 0.06 dB in PSNR.",
+      "evidence_display_note": [],
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "task_id": "aioir_005",
+      "claim_id": "report:aioir_005:03",
+      "claim_text": "Quantitative PSNR and SSIM results appear in Tables 1, 2, and 3 for Test1 (fog+rain removal), Snow100K-L (snow removal), and RainDrop (rain drop removal), respectively.",
+      "claim_text_original": "Quantitative PSNR and SSIM results appear in Tables 1, 2, and 3 for Test1 (fog+rain removal), Snow100K-L (snow removal), and RainDrop (rain drop removal), respectively.",
+      "claim_display_note": [],
+      "evidence_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow removal) and RainDrop (rain drop removal) test datasets, respectively.",
+      "original_evidence_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_display_note": [
+        "hyphen_join"
+      ],
+      "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "task_id": "aioir_005",
+      "claim_id": "report:aioir_005:04",
+      "claim_text": "Inference time in the table measures how long each model takes to process a 256 × 256 image during the inference stage.",
+      "claim_text_original": "Inference time in the table measures how long each model takes to process a 256 × 256 image during the inference stage.",
+      "claim_display_note": [],
+      "evidence_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "original_evidence_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_display_note": [],
+      "source_title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions"
+    },
+    {
+      "task_id": "aioir_005",
+      "claim_id": "report:aioir_005:05",
+      "claim_text": "Across five benchmarks (U45, EUVP-330, SQUID-16, Challenge-60, and UCCS), the method records higher UIF and UIQI scores than competing approaches.",
+      "claim_text_original": "Across five benchmarks (U45, EUVP-330, SQUID-16, Challenge-60, and UCCS), the method records higher UIF and UIQI scores than competing approaches.",
+      "claim_display_note": [],
+      "evidence_text": "7 demonstrates that our method achieves superior UIF and UIQI scores compared to competing approaches across five benchmark datasets (U45, EUVP-330, SQUID-16, Challenge-60, and UCCS).",
+      "original_evidence_text": "7 demonstrates that our method achieves superior UIF and UIQI scores compared to competing approaches across five benchmark datasets (U45, EUVP-330, SQUID-16, Challenge- 60, and UCCS).",
+      "evidence_display_note": [
+        "hyphen_compound"
+      ],
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "task_id": "aioir_005",
+      "claim_id": "report:aioir_005:06",
+      "claim_text": "For rain-by-raindrop removal, the proposed approach produces visually more pleasing results than the other evaluated methods.",
+      "claim_text_original": "For rain-by-raindrop removal, the proposed approach produces visually more pleasing results than the other evaluated methods.",
+      "claim_display_note": [],
+      "evidence_text": "Our proposed approach achieves the more visual pleasing rain-by-raindrop removal results over the other evaluated methods.",
+      "original_evidence_text": "Our proposed approach achieves the more visual pleasing rain-by-raindrop removal results over the other evaluated methods.",
+      "evidence_display_note": [],
+      "source_title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model"
+    },
+    {
+      "task_id": "aioir_005",
+      "claim_id": "report:aioir_005:07",
+      "claim_text": "A module gathers degradation prior information in spatial and frequency domains and adaptively chooses task-specific prompts according to image content to improve restoration accuracy.",
+      "claim_text_original": "A module gathers degradation prior information in spatial and frequency domains and adaptively chooses task-specific prompts according to image content to improve restoration accuracy.",
+      "claim_display_note": [],
+      "evidence_text": "This module extracts degradation prior information in both spatial and frequency domains, and adaptively selects the most appropriate task-specific prompts based on image content, thereby improving the accuracy of image restoration.",
+      "original_evidence_text": "This module extracts degradation prior information in both spatial and frequency domains, and adaptively selects the most appropriate task-specific prompts based on image content, thereby improving the accuracy of image restoration.",
+      "evidence_display_note": [],
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    },
+    {
+      "task_id": "aioir_005",
+      "claim_id": "report:aioir_005:08",
+      "claim_text": "The Spatial-Frequency Prior Generator (SFPG) extracts a compact prior Z from Xlq and Xgt, then injects it into MMoE-UIR to help restore lost details.",
+      "claim_text_original": "The Spatial-Frequency Prior Generator (SFPG) extracts a compact prior Z from Xlq and Xgt, then injects it into MMoE-UIR to help restore lost details.",
+      "claim_display_note": [],
+      "evidence_text": "To achieve this, we use a Spatial-Frequency Prior Generator (SFPG) to extract a compact prior Z from Xlq and Xgt, injecting it into MMoE-UIR to provide correct information for restoring the lost details.",
+      "original_evidence_text": "To achieve this, we use a Spatial- Frequency Prior Generator (SFPG) to extract a compact prior Z from Xlq and Xgt, injecting it into MMoE-UIR to provide correct information for restoring the lost details.",
+      "evidence_display_note": [
+        "hyphen_compound"
+      ],
+      "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
+    }
+  ]
+}

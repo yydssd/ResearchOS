@@ -319,3 +319,58 @@ tests\unit\test_annotator_labels.py ....                                 [100%]
 - 较 §6 的变化：并行编码侧在此期间落地了 `recompute_report_coverage.py` 与 `build_report_hard_negatives.py`，原两条 ImportError 红态用例转绿（单独复跑 `test_report_coverage_recompute.py` 2 passed、`test_report_hard_negatives.py` 1 passed，非跳过）。
 - 本轮测试侧累计新增用例 **17 条**：T1 5、T2 5、T3 2、T4 4（含信封形状补测 1）、T6 1。
 
+
+---
+
+## 10. 第三轮补测（契约卡 v3 §7–§11，含连字符规则细化）
+
+- 时间戳区间：2026-11-19T14:41:44+08:00 ~ 2026-11-19T14:52:47+08:00
+- 定向命令：
+
+```powershell
+Set-Location D:\ResearchOS
+$env:PYTHONPATH="D:\ResearchOS\src"
+& "D:\Anaconda\envs\reOS\python.exe" -m pytest tests/unit/<file> --tb=short --disable-warnings
+```
+
+- 文件范围：仅 `tests/unit/test_display_clean.py`（新建 9 条）、`tests/unit/test_annotator_labels.py`（6 条：改写 2 条 + 新增 2 条）、`tests/unit/test_report_hard_negatives.py`（3 条：改写 1 条 + 新增 2 条）；未改 `src/`、`scripts/`、`benchmarks/`、其它 `docs/`、`reports/`。
+
+### 10.1 §7 display_clean / §8 clean views — already green at capture
+
+- 2026-11-19T14:41:44+08:00 首次运行 `test_display_clean.py`：**6 passed in 0.15s**。
+- 捕获时 `src/research_os/reporting/display_clean.py` 与 `scripts/build_annotation_views.py` 已由并行编码侧落地（clean 产物 mtime 13:39:45）：模块导入、CSV 7 列表头 / 35 数据行 / label-reason 空 / 无 `\sigma` / `2525` / `5050` / 无嵌入换行、clean pack 35 个 claim_id 与源 pack 对齐，均通过，记 **already green at capture**。
+- 2026-11-19T14:45:29+08:00 连字符规则细化后复跑：**9 passed in 0.18s**；2026-11-19T14:52:47+08:00 补充 clean pack 冻结键集合断言后复跑：**9 passed in 2.11s**，均记 already green at capture（细化后）。
+
+### 10.2 §9 κ v3 语义 — 1 条测试侧过度锁定失败（非 src 红态），修正后全绿
+
+- 2026-11-19T14:43:30+08:00 运行 `test_annotator_labels.py`：**1 failed, 5 passed in 5.03s**。
+- 失败断言原文（逐字）：
+
+```text
+_______________ test_scorer_accepts_envelope_labels_json_shape ________________
+tests\unit\test_annotator_labels.py:203: in test_scorer_accepts_envelope_labels_json_shape
+    assert score["consensus_kappa"] == 0.0
+E   assert -0.0294 == 0.0
+```
+
+- 归因：该用例自造的 partial 落在最后一条 claim（`report:aioir_005:08`），与 judge_B 的 partial（`report:aioir_005:01`）不是同一条，故 B 对照 κ=-0.0294；按 §9 `consensus_kappa = min(kappa.A, kappa.B)`，脚本输出 -0.0294 符合契约。失败来自测试侧把 consensus 误锁为 0.0，**非 src 缺陷**。断言已改为按 `min(A,B)` 关系校验（A/B 任一为 null 时 consensus 为 null）。
+- 2026-11-19T14:43:46+08:00 复跑：**6 passed in 0.26s**。
+- v3 已锁断言：34 supported/1 partial 对全 supported 的 A 对照 `kappa.A == 0.0`（非 null）、`degenerate.A is True`；human + n=35 + A=0.0 / B=1.0 → `gate=SCREENING_ONLY`、`consensus_kappa=0.0`、`consensus_basis="min(kappa.A,kappa.B)"`；human + n=20 → `SCREENING_ONLY`；model → `SCREENING_ONLY`、`human_calibration is False`。
+
+### 10.3 §10 hard-negative 缩写与真实文件锁 — already green at capture
+
+- 2026-11-19T14:44:13+08:00 运行 `test_report_hard_negatives.py`：**3 passed in 1.23s**。
+- 重建产物（脚本 `--out` 写 tmp_path，DB 只读 mode=ro）：`n=35`、`no_candidate=[]`；`report:aioir_004:02` 在 `items` 内，`hard_negative_evidence_id=e_1f17bc10356e`，候选 ≠ 被引 evidence（`e_1f40034235ed`）；共享词 `["dnd","sidd"]`，3 字母全大写缩写计入。记 **already green at capture**。
+
+### 10.4 最终全量定向统计
+
+- 时间戳：2026-11-19T14:50:58+08:00
+- 命令：`& "D:\Anaconda\envs\reOS\python.exe" -m pytest tests/unit --tb=short --disable-warnings`
+- 结果：**642 passed, 1 warning in 312.46s，0 failed / 0 error**。
+
+### 10.5 契约歧义 / 需 Organizer 确认点
+
+1. **hyphen_join 与 hyphen_compound 的判定启发式未写死**：`Spatial- Frequency`（两侧均字母）与 `Partic- ularly`（两侧均字母）词形同构；当前 src 以“右侧片段为小写字母才 join，否则保留连字符”区分。若后续出现两侧全大写的断词或复合词，归类可能不稳，建议契约补一条判定规则。
+2. **§8 clean pack 的 `task_id` 派生来源未写死**：源 `annotation_pack.json` 的 item 无 `task_id` 字段；测试只锁 clean pack 的 9 键集合与 claim_id 序列对齐，未锁 `task_id` 由 claim_id 前缀解析还是回查 judge_A。
+3. **§9 `consensus_kappa` 在 A/B 均 null 时取值**：契约写 null；subagent κ 不进 gate、不进 consensus（测试按此断言）。
+4. 本轮未发现需要改 `src/` 迁就测试的接口；唯一一次失败为测试侧断言过度锁定，已在测试内修正。

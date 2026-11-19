@@ -35,10 +35,11 @@ _STOPWORDS = {
     "between", "where", "when", "also", "such", "both", "each", "more",
 }
 
-_WORD = re.compile(r"[a-z0-9]+")
+_WORD = re.compile(r"[A-Za-z0-9]+")
 _SENTENCE = re.compile(r"(?<=[.!?])\s+|\n+")
 MIN_SHARED_TERMS = 2
 MIN_TERM_LEN = 4
+UPPER_ABBREV_LEN = 3
 
 
 def _connect(db_path: Path) -> sqlite3.Connection:
@@ -47,11 +48,18 @@ def _connect(db_path: Path) -> sqlite3.Connection:
 
 
 def _tokens(text: str) -> set[str]:
-    return {
-        token
-        for token in _WORD.findall((text or "").lower())
-        if token not in _STOPWORDS and len(token) >= MIN_TERM_LEN
-    }
+    """Content terms: len>=4, or len==3 uppercase abbreviation (checked on
+    the original cased text); stopwords removed; len<=2 dropped."""
+    tokens: set[str] = set()
+    for raw in _WORD.findall(text or ""):
+        lowered = raw.lower()
+        if lowered in _STOPWORDS:
+            continue
+        if len(lowered) >= MIN_TERM_LEN:
+            tokens.add(lowered)
+        elif len(lowered) == UPPER_ABBREV_LEN and raw.isupper():
+            tokens.add(lowered)
+    return tokens
 
 
 def _sentences(text: str) -> list[str]:

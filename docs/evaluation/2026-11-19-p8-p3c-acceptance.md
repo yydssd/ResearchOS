@@ -95,15 +95,15 @@
 2. `loose_fact_details` 的 10 键 details 同时被 `metrics.py`、`synthesis.py` 与复算脚本复用，口径没有三套实现。
 3. `report_critical_fact_coverage` / `report_completeness` 的 exact 值未变；新指标 `report_critical_fact_coverage_loose` 的 `MEASURED / NOT_MEASURED / NOT_APPLICABLE` 三态完整。
 4. 复算脚本只读 packet、不读 DB、不联网；`coverage.md` 明写“不是语义支持判定”。
-5. 标注包盲化干净；κ 计算器对单侧分布返回 `null` 而非伪 0；n<30 不升级；非 human 一律不升级。
+5. 标注包盲化干净；κ 计算器首轮对单侧分布返回 `null` 而非伪 0（第二轮已改为“单侧常数但 chance<1 时按公式计算”，judge A=0.0；见 §8）；n<30 不升级；非 human 一律不升级。
 6. hard-negative 构造排除了被引 evidence，候选不足时不充数。
 
 **非阻塞残留（记录，不在本轮回修）**
 
-1. `score_annotator_labels.py` 的 `notes` 写“every comparator kappa is defined”，但实际 gate 用的是“非 null κ 的最小值”；当前 `--annotator-kind model` 恒 `SCREENING_ONLY`，不影响本轮结论。若未来用 `human` 模式，应把文案改成“每个有定义的 comparator”或要求 A/B/subagent 全定义，二者取一。
+1. `score_annotator_labels.py` 的 `notes` 写“every comparator kappa is defined”，但实际 gate 用的是“非 null κ 的最小值”；当前 `--annotator-kind model` 恒 `SCREENING_ONLY`，不影响本轮结论。若未来用 `human` 模式，应把文案改成“每个有定义的 comparator”或要求 A/B/subagent 全定义，二者取一。（第二轮已改为 A/B 各需定义、consensus=min(κA,κB)，note 同步；见 §8）
 2. `hard_negatives.json` 的 `by_task` 是嵌套计数，条目只在 `items`；与计划示例的扁平计数略有差异，属格式差异，不影响数据。
 3. `coverage.json` 的 fact 条目比契约 10 键多 `exact_claim_ids` / `exact_reason` 两个诊断键；属增量信息，不是口径变更。
-4. `consensus_kappa` 未持久化到 JSON 顶层，只出现在 gate/note；可从 `kappa` 复算，属可读性缺口。
+4. `consensus_kappa` 未持久化到 JSON 顶层，只出现在 gate/note；可从 `kappa` 复算，属可读性缺口。（第二轮已持久化 `consensus_kappa` 与 `consensus_basis`；见 §8）
 
 **建议人工复核（不阻塞验收）**
 
@@ -125,7 +125,7 @@
 | `cost_usd` | **NOT_APPLICABLE** | 未配价目，未变 |
 | **P8** | **PARTIAL** | 不宣布 DONE |
 
-**用户裁决落档**：`report:aioir_005:01` 与 `report:aioir_004:03` 均 `partial`；report-level strict **33/35 = 0.9429**、lenient **1.0**；标注为 `user-adjudicated (2 claims)`，**不是** 30–50 条真人校准。
+**用户裁决落档**：`report:aioir_005:01` 与 `report:aioir_004:03` 均 `partial`；report-level strict **33/35 = 0.9429**、lenient **1.0**；标注为 `user-adjudicated (2 claims)`，**不是** 30–50 条真人校准。（第二轮复核后扩展为 4 claims，见 §8）
 
 ---
 
@@ -157,3 +157,18 @@
 - 用户裁决：`docs/evaluation/report-support-full/user_adjudication.{json,md}`
 - 全量测试：`707 tests / 2 skipped / 0 failures / 0 errors`（2026-11-19，junitxml 在临时目录，未入仓库）
 - 基线：`docs/evaluation/2026-11-19-p8-p3b-handoff.md`、`2026-11-19-p8-p3b-acceptance.md`
+
+---
+
+## 8. 复核后更新（2026-11-19 第二轮）
+
+> 本节不修改 §1–§7 的首轮验收原文，只记录用户复核后的 4 条 claim 裁决、1 条口径裁决与第二轮修复。
+
+- **4 条 claim 裁决落档**：`aioir_005:01` partial、`aioir_004:03` partial、`aioir_004:08` supported（σ 串为 PDF 抽取伪影，展示层清洗为 `σ=15, 25, 50`，原始串保留审计）、`aioir_003:02` supported（论文表格与基线指标对照；作者自报、非独立复现）。`user_adjudication` scope n=4；总量仍 **33 supported / 2 partial**，strict **33/35=0.9429**、lenient **1.0**。
+- **展示层清洗**：新增 `src/research_os/reporting/display_clean.py`，只作用于 clean 标注视图；`annotation_pack.json` / judge packet / P3 原件未改。clean CSV：`p3c/annotation_sheet_clean.csv`（35 行、单行、无 `source_excerpt`、无 `\sigma`/`2525`/`5050`）。
+- **hard-negative**：根因是 `MIN_TERM_LEN=4` 排除 3 字母全大写缩写（DND/SIDD/VDN）；修复后 n=**35**、`no_candidate=0`，`004:02` 命中 VDN 句 `e_1f17bc10356e`。仍是候选、非真值。
+- **κ 语义**：单侧常数但 chance<1 时按公式算 κ，judge A=**0.0**（不是 null）；human gate 要求 A/B 均定义且 `min(κA,κB)>=0.60`，subagent 只作诊断。当前 consensus=0.0 → `SCREENING_ONLY`。
+- **coverage 口径**：exact 主指标 10/15=0.6667；loose 副指标/诊断 12/15=0.8000，不替代 exact、不称语义支持、不升级 `report_citation_support`。
+- **测试**：全量 **718 passed / 2 skipped / 720 collected，0 failed / 0 error**（318.5s，junitxml 权威计数）。
+- **状态不变**：P8 仍 **PARTIAL**，`report_citation_support` 仍 `SCREENING_ONLY`；本轮 0 API、未改冻结 packet。
+- **决策记录**：`docs/evaluation/2026-11-19-p8-p3c-review-decisions.md`。

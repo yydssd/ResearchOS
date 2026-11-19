@@ -2,12 +2,15 @@
   "schema": "report-citation-support-user-adjudication-v1",
   "actor": "user",
   "date": "2026-11-19",
+  "revision": "second review round (2026-11-19)",
   "scope": {
     "kind": "claim-samples",
-    "n": 2,
+    "n": 4,
     "claim_ids": [
       "report:aioir_005:01",
-      "report:aioir_004:03"
+      "report:aioir_004:03",
+      "report:aioir_004:08",
+      "report:aioir_003:02"
     ]
   },
   "claims": [
@@ -22,7 +25,7 @@
       },
       "user_label": "partial",
       "user_reason": "The report drops the qualifier 'reducing diffusion steps'; the 24.75 dB PSNR drop is bound to that setting, so the sentence as printed is not fully supported by the cited passage.",
-      "source_basis": "same source passage; qualifier present in evidence, absent in claim"
+      "source_basis": "qualifier present in evidence, absent in claim"
     },
     {
       "claim_id": "report:aioir_004:03",
@@ -36,6 +39,40 @@
       "user_label": "partial",
       "user_reason": "The footnote in the same passage states that the DeepUPE5 quantitative results in [100] are incorrect, so the claimed 0.69 dB gap is not a clean comparison and cannot be read as fully supported.",
       "source_basis": "footnote in the cited passage invalidates the quantitative comparison"
+    },
+    {
+      "claim_id": "report:aioir_004:08",
+      "task_id": "aioir_004",
+      "prior_labels": {
+        "judge_A": "supported",
+        "judge_B": "supported",
+        "subagent": "supported",
+        "independent_annotator": "supported"
+      },
+      "user_label": "supported",
+      "user_reason": "The claim matches the paper sentence; the apparent token salad 'sigma=15\\sigma=15, 2525, 5050' is a PDF extraction artifact, not a numeric mismatch. Displayed as (sigma=15, 25, 50) after rendering cleanup.",
+      "source_basis": "claim equals the source sentence; garbled noise levels are an extraction artifact",
+      "display_cleaning": {
+        "applied": true,
+        "raw_fragment": "\\sigma=15\\sigma=15, 2525, 5050",
+        "displayed_fragment": "\u03c3=15, 25, 50",
+        "layer": "display only; annotation_pack.json and the judge packet keep the raw text",
+        "audit": "annotation_pack_clean.json keeps original_evidence_text plus evidence_display_note"
+      }
+    },
+    {
+      "claim_id": "report:aioir_003:02",
+      "task_id": "aioir_003",
+      "prior_labels": {
+        "judge_A": "supported",
+        "judge_B": "supported",
+        "subagent": "supported",
+        "independent_annotator": "supported (flagged as author self-report)"
+      },
+      "user_label": "supported",
+      "user_reason": "The paper's own table vs the cited baseline papers supports the comparison directly. It is an author-reported comparison, not an independent replication; this qualification must be carried in the reason field.",
+      "source_basis": "table-vs-baseline comparison in the paper; author-reported, not independently replicated",
+      "qualification": "author-reported comparison, not independent replication"
     }
   ],
   "summary": {
@@ -49,9 +86,29 @@
     "strict": 0.9428571428571428,
     "strict_fraction": "33/35",
     "lenient": 1.0,
-    "label_basis": "user-adjudicated (2 claims) on top of model judge A/B and blind sub-agent labels",
+    "label_basis": "user-adjudicated (4 claims) on top of model judge A/B and blind sub-agent labels",
+    "user_reviewed": 4,
     "resolved_conflicts": 2,
-    "unresolved_conflicts": 0
+    "confirmed_supported": 2,
+    "unresolved_conflicts": 0,
+    "note": "Two claims were flipped from dispute to supported by the user; they were already supported by A/B, so the aggregate distribution is unchanged at 33 supported / 2 partial."
+  },
+  "loose_coverage_policy": {
+    "report_critical_fact_coverage": "PRIMARY",
+    "report_critical_fact_coverage_loose": "SECONDARY_DIAGNOSTIC",
+    "statement": "exact remains the primary coverage metric. loose is a paraphrase-robust diagnostic only: it does not replace exact, is not a semantic support judgment, and is never used to upgrade report_citation_support.",
+    "measured_values": {
+      "exact": {
+        "covered": 10,
+        "total": 15,
+        "value": 0.6667
+      },
+      "loose": {
+        "covered": 12,
+        "total": 15,
+        "value": 0.8000
+      }
+    }
   },
   "provenance": {
     "derived_from": [
@@ -67,20 +124,24 @@
     },
     "unchanged_by_this_file": [
       "docs/evaluation/report-support-full/calibration.json",
-      "docs/evaluation/report-support-full/score.json"
+      "docs/evaluation/report-support-full/score.json",
+      "docs/evaluation/report-support-full/p3c/annotation_pack.json",
+      "docs/evaluation/report-support-full/judge_A.json",
+      "docs/evaluation/report-support-full/judge_B.json"
     ],
-    "note": "This file only records the human (user) sign-off on two disputed claims. It does not modify calibration.json or score.json, and it does not re-run any judge."
+    "note": "This file records human (user) sign-off only. It modifies nothing upstream and re-runs no judge."
   },
   "effect": {
     "report_citation_support": "SCREENING_ONLY",
     "p8": "PARTIAL",
     "upgraded_metrics": [],
     "human_calibration": false,
-    "reason": "Two user-adjudicated claims do not constitute a human calibration study (n>=30 human labels with Cohen kappa>=0.60). The report-level support metric therefore stays SCREENING_ONLY and must not be used as a main metric."
+    "reason": "Four user-adjudicated claims do not constitute a human calibration study (n>=30 human labels with Cohen kappa>=0.60). The report-level support metric therefore stays SCREENING_ONLY."
   },
   "notes": [
-    "Both disputes were resolved on evidence contained in the cited passage, not by majority vote across A/B/sub-agent.",
-    "Lenient reading (partial counted as acceptable) is 1.0; strict reading (partial counted as not supported) is 33/35 = 0.9429.",
-    "P3 scorecard per-task values are generated-time NOT_MEASURED and are not backfilled from this file."
+    "Both disputes were resolved on evidence inside the cited passage, not by majority vote across A/B/sub-agent.",
+    "Strict reading (partial counted as not supported) is 33/35 = 0.9429; lenient reading is 1.0.",
+    "P3 scorecard per-task values remain generated-time NOT_MEASURED and are not backfilled from this file.",
+    "Display cleanup is a rendering concern only: no frozen packet, no annotation_pack.json, and no judge input was rewritten."
   ]
 }

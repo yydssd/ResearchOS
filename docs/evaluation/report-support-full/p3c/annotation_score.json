@@ -5,6 +5,8 @@
     "subagent": 0.9429
   },
   "annotator_kind": "model",
+  "consensus_basis": "min(kappa.A,kappa.B)",
+  "consensus_kappa": 0.0,
   "degenerate": {
     "A": true,
     "B": false,
@@ -15,7 +17,7 @@
   "ids_duplicate": [],
   "ids_unknown": [],
   "kappa": {
-    "A": null,
+    "A": 0.0,
     "B": 1.0,
     "subagent": -0.0294
   },
@@ -30,8 +32,11 @@
   "notes": [
     "n=35 paired labels; denominator = canonical packet ids carrying a non-empty allowed label in the input file.",
     "Annotator kind: model. Model annotator: human_calibration is always false; this run can evidence reproducibility between model annotators only.",
-    "A: single-category distribution on one side; kappa is prevalence-degenerate and undefined. PABAK and raw agreement are reported as diagnostics only.",
-    "Gate SCREENING_ONLY: annotator is not human; consensus kappa -0.0294 < 0.60."
+    "A computable kappa of 0.0 means no agreement beyond chance; it is not a missing-data or undefined result.",
+    "`degenerate` marks a single-category prevalence on one side and is a diagnostic only; it does not mean kappa is incalculable.",
+    "The gate uses the minimum of kappa.A and kappa.B; the subagent kappa is diagnostic only and does not enter the gate.",
+    "A: single-category distribution on one side; degenerate is a prevalence diagnostic only and does not mean kappa is incalculable. PABAK and raw agreement are reported alongside.",
+    "Gate SCREENING_ONLY: annotator is not human; min(kappa.A,kappa.B) 0.0000 < 0.60."
   ],
   "pabak": {
     "A": 0.9429,

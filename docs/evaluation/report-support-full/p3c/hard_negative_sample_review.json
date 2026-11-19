@@ -1,0 +1,113 @@
+{
+  "schema": "p3c-hard-negative-sample-review-v1",
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "annotator_kind": "model",
+  "source": "docs/evaluation/report-support-full/p3c/hard_negatives.json",
+  "selected_n": 6,
+  "selection_rule": "one per task plus the aioir_004:02 case",
+  "sample": [
+    {
+      "claim_id": "report:aioir_001:02",
+      "task_id": "aioir_001",
+      "hard_negative_evidence_id": "e_cdbf2954b081",
+      "claim_text": "Compared with MEASNet, the model improves average PSNR by 0.30 dB while reducing parameters by 24.1%, highlighting superior efficiency and performance.",
+      "hard_negative_evidence": "Compared with MoCE-IR, our method improves the average PSNR by 1.60 dB, highlighting its superior cross-degradation generalization capability.",
+      "shared_terms": [
+        "average",
+        "compared",
+        "highlighting",
+        "improves",
+        "psnr",
+        "superior"
+      ],
+      "label": "plausible_hard_negative",
+      "reason": "Baseline mismatch: evidence compares MoCE-IR at 1.60 dB, while the claim names MEASNet at 0.30 dB, and it gives no 24.1% parameter reduction. Entity and number gaps leave the claim unsupported."
+    },
+    {
+      "claim_id": "report:aioir_002:04",
+      "task_id": "aioir_002",
+      "hard_negative_evidence_id": "e_b79488e4b1eb",
+      "claim_text": "Inference time in the table is measured by feeding a 256 × 256 image through each model during the inference stage.",
+      "hard_negative_evidence": "We note that our method is faster (with just 0.14 seconds per image) during inference when compared to the previous weather removal methods.",
+      "shared_terms": [
+        "during",
+        "image",
+        "inference"
+      ],
+      "label": "plausible_hard_negative",
+      "reason": "Evidence only notes a generic 0.14 s/image inference speedup; it never states the 256×256 image resolution that the claim requires as its measurement condition. The protocol condition is absent."
+    },
+    {
+      "claim_id": "report:aioir_003:02",
+      "task_id": "aioir_003",
+      "hard_negative_evidence_id": "e_e9c43799818f",
+      "claim_text": "In extensive qualitative and quantitative evaluations, UniUIR outperforms state-of-the-art underwater image restoration methods.",
+      "hard_negative_evidence": "Compared to state-of-the- art underwater image restoration methods, UniUIR delivers superior results, as evidenced by extensive qualitative and quantitative evaluations.",
+      "shared_terms": [
+        "evaluations",
+        "extensive",
+        "image",
+        "methods",
+        "qualitative",
+        "quantitative",
+        "restoration",
+        "state",
+        "underwater",
+        "uniuir"
+      ],
+      "label": "not_hard_negative",
+      "reason": "Evidence names the same method UniUIR, the same state-of-the-art underwater restoration comparator, and the same extensive qualitative and quantitative evaluation scope. Subject, target and scope all align, so it does support the claim."
+    },
+    {
+      "claim_id": "report:aioir_004:04",
+      "task_id": "aioir_004",
+      "hard_negative_evidence_id": "e_0179c3fc4888",
+      "claim_text": "Compared with LP-KPN, the method yields performance gains of 0.45 dB, 0.74 dB, and 0.22 dB at scaling factors ×2, ×3, and ×4.",
+      "hard_negative_evidence": "Compared to the state-of-the-art, our method consistently yields signiﬁcantly better image quality scores for all three scaling factors.",
+      "shared_terms": [
+        "compared",
+        "factors",
+        "scaling",
+        "yields"
+      ],
+      "label": "plausible_hard_negative",
+      "reason": "Evidence only claims generic better quality across three scaling factors, naming no comparator such as LP-KPN and giving none of the 0.45/0.74/0.22 dB gains. Baseline entity and numeric figures are missing."
+    },
+    {
+      "claim_id": "report:aioir_005:02",
+      "task_id": "aioir_005",
+      "hard_negative_evidence_id": "e_f9ce9be786ac",
+      "claim_text": "Compared with the recent state-of-the-art DRSformer, the proposed ADSM reports a 0.06 dB PSNR gain.",
+      "hard_negative_evidence": "Specifically, our model achieves a performance gain of 1.88 dB over the recent WeatherDiff [34] in PSNR indicator.",
+      "shared_terms": [
+        "gain",
+        "psnr",
+        "recent"
+      ],
+      "label": "plausible_hard_negative",
+      "reason": "Baseline and figure mismatch: evidence reports 1.88 dB over WeatherDiff, while the claim reports 0.06 dB over DRSformer. Neither the comparator entity nor the PSNR gain matches."
+    },
+    {
+      "claim_id": "report:aioir_004:02",
+      "task_id": "aioir_004",
+      "hard_negative_evidence_id": "e_1f17bc10356e",
+      "claim_text": "Against CBDNet, the approach improves by 8.94 dB on SIDD and 1.82 dB on DND.",
+      "hard_negative_evidence": "Speciﬁcally, when compared to the recent best method VDN [118], our algorithm demonstrates a performance gain of 0.44 dB on SIDD and 0.50 dB on DND.",
+      "shared_terms": [
+        "dnd",
+        "sidd"
+      ],
+      "label": "plausible_hard_negative",
+      "reason": "Comparator mismatch: evidence compares VDN at 0.44 dB SIDD and 0.50 dB DND, not CBDNet, and its figures differ from 8.94 dB and 1.82 dB. Datasets match, but baseline entity and numbers do not, so it cannot support the claim."
+    }
+  ],
+  "distribution": {
+    "plausible_hard_negative": 5,
+    "not_hard_negative": 1,
+    "unclear": 0
+  },
+  "notes": [
+    "These are candidate negatives only; nothing here is a proven negative.",
+    "Not usable for precision/recall; every item still needs adjudication."
+  ]
+}

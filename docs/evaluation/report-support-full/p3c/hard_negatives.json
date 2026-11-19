@@ -17,8 +17,8 @@
     },
     "aioir_004": {
       "claims": 8,
-      "no_candidate": 1,
-      "with_candidate": 7
+      "no_candidate": 0,
+      "with_candidate": 8
     },
     "aioir_005": {
       "claims": 8,
@@ -108,14 +108,15 @@
         "source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation"
       },
       "expected": "insufficient",
-      "hard_negative_evidence": "Similarly, for deraining, AnyIR processes 100 samples in 43 seconds, compared to 60 seconds for PromptIR, and for dehazing, it processes 500 samples in 274 seconds, substantially faster than PromptIR’s 416 seconds.",
-      "hard_negative_evidence_id": "e_4903bf43c41b",
+      "hard_negative_evidence": "Additionally, the improvement in frames per second (FPS) demonstrates its practicality for large-scale datasets and streaming applications.",
+      "hard_negative_evidence_id": "e_86bed9407e7e",
       "hard_negative_source_title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
       "needs_adjudication": true,
       "selection_rule": "same-source-version: same run, cited evidence excluded, shared >= 2 content terms (preferred tier)",
       "shared_terms": [
-        "anyir",
-        "promptir"
+        "fps",
+        "frames",
+        "second"
       ],
       "task_id": "aioir_001"
     },
@@ -233,17 +234,19 @@
         "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
       },
       "expected": "insufficient",
-      "hard_negative_evidence": "Unpaired test datasets include U45 [47], SQUID-16 [48], Challenge-60 [4], UCCS [49], and EUVP-330 [50].",
-      "hard_negative_evidence_id": "e_28640da46d50",
+      "hard_negative_evidence": "Index DAM V2 MMoEB SFPG LCDM PSNR↑ SSIM↑ LPIPS↓ UCIQE↑ UIQM↑ URanker↑ UIF↑ UIQI↑ A (Baseline) ✗ ✗ ✗ ✗ 24.37 0.928 0.131 0.581 3.059 1.894 0.453 0.459 B ✓ ✗ ✗ ✗ 24.56 0.930 0.124 0.589 2.985 1.911 0.467 0.475 C ✓ ✓ ✗ ✗ 24.81 0.932 0.120 0.597 3.034 1.986 0.466 0.478 D ✓ ✓ ✓ ✗ 24.97 0.932 0.118 0.609 3.057 2.071 0.472 0.483 E ✓ ✓ ✓ ✓ 25.11 0.933 0.112 0.601 3.117 2.104 0.481 0.496 Input MLLE WaterNet NU2Net Ucolor UniUIR HCLR-Net Semi-UIR Image16 U45 SQUID-16 Challenge-60 UCCS EUVP-330 Image15 Image14 Image13 Image12 Image11 Image10 Image9 Image8 Image7 Fig.",
+      "hard_negative_evidence_id": "e_b94fec45deff",
       "hard_negative_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
       "needs_adjudication": true,
       "selection_rule": "same-source-version: same run, cited evidence excluded, shared >= 2 content terms (preferred tier)",
       "shared_terms": [
         "challenge",
-        "datasets",
         "euvp",
         "squid",
-        "uccs"
+        "u45",
+        "uccs",
+        "uif",
+        "uiqi"
       ],
       "task_id": "aioir_002"
     },
@@ -415,8 +418,10 @@
         "adaptive",
         "ascsa",
         "asssa",
+        "csa",
         "decoder",
-        "selection"
+        "selection",
+        "ssa"
       ],
       "task_id": "aioir_003"
     },
@@ -429,17 +434,19 @@
         "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
       },
       "expected": "insufficient",
-      "hard_negative_evidence": "Visual comparison of restoration results on the non-reference under- water image datasets: U45 [47], SQUID-16 [48], Challenge-60 [4], UCCS [49], and EUVP-330 [50].",
-      "hard_negative_evidence_id": "e_045a212320b9",
+      "hard_negative_evidence": "Index DAM V2 MMoEB SFPG LCDM PSNR↑ SSIM↑ LPIPS↓ UCIQE↑ UIQM↑ URanker↑ UIF↑ UIQI↑ A (Baseline) ✗ ✗ ✗ ✗ 24.37 0.928 0.131 0.581 3.059 1.894 0.453 0.459 B ✓ ✗ ✗ ✗ 24.56 0.930 0.124 0.589 2.985 1.911 0.467 0.475 C ✓ ✓ ✗ ✗ 24.81 0.932 0.120 0.597 3.034 1.986 0.466 0.478 D ✓ ✓ ✓ ✗ 24.97 0.932 0.118 0.609 3.057 2.071 0.472 0.483 E ✓ ✓ ✓ ✓ 25.11 0.933 0.112 0.601 3.117 2.104 0.481 0.496 Input MLLE WaterNet NU2Net Ucolor UniUIR HCLR-Net Semi-UIR Image16 U45 SQUID-16 Challenge-60 UCCS EUVP-330 Image15 Image14 Image13 Image12 Image11 Image10 Image9 Image8 Image7 Fig.",
+      "hard_negative_evidence_id": "e_6e4c8bd5f876",
       "hard_negative_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
       "needs_adjudication": true,
       "selection_rule": "same-source-version: same run, cited evidence excluded, shared >= 2 content terms (preferred tier)",
       "shared_terms": [
         "challenge",
-        "datasets",
         "euvp",
         "squid",
-        "uccs"
+        "u45",
+        "uccs",
+        "uif",
+        "uiqi"
       ],
       "task_id": "aioir_003"
     },
@@ -474,14 +481,34 @@
         "source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
       },
       "expected": "insufficient",
-      "hard_negative_evidence": "Notably, when compared to the recent best methods, MIRNet obtains 3.27 dB performance gain over KinD [124] on the LoL dataset and 0.69 dB improvement over DeepUPE5 [100] on the Adobe-Fivek dataset.",
-      "hard_negative_evidence_id": "e_a83967b96003",
+      "hard_negative_evidence": "For instance, our method achieves 8.94 dB improvement over CBDNet [39] on the SIDD dataset and 1.82 dB on DND.",
+      "hard_negative_evidence_id": "e_1f40034235ed",
       "hard_negative_source_title": "Learning Enriched Features for Real Image Restoration and Enhancement",
       "needs_adjudication": true,
       "selection_rule": "same-source-version: same run, cited evidence excluded, shared >= 2 content terms (preferred tier)",
       "shared_terms": [
-        "compared",
-        "gain"
+        "dnd",
+        "sidd"
+      ],
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_id": "report:aioir_004:02",
+      "claim_text": "Against CBDNet, the approach improves by 8.94 dB on SIDD and 1.82 dB on DND.",
+      "claimed_evidence": {
+        "evidence_id": "e_1f40034235ed",
+        "evidence_text": "For instance, our method achieves 8.94 dB improvement over CBDNet [39] on the SIDD dataset and 1.82 dB on DND.",
+        "source_title": "Learning Enriched Features for Real Image Restoration and Enhancement"
+      },
+      "expected": "insufficient",
+      "hard_negative_evidence": "Speciﬁcally, when compared to the recent best method VDN [118], our algorithm demonstrates a performance gain of 0.44 dB on SIDD and 0.50 dB on DND.",
+      "hard_negative_evidence_id": "e_1f17bc10356e",
+      "hard_negative_source_title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+      "needs_adjudication": true,
+      "selection_rule": "same-source-version: same run, cited evidence excluded, shared >= 2 content terms (preferred tier)",
+      "shared_terms": [
+        "dnd",
+        "sidd"
       ],
       "task_id": "aioir_004"
     },
@@ -716,7 +743,9 @@
         "challenge",
         "euvp",
         "squid",
+        "u45",
         "uccs",
+        "uif",
         "uiqi"
       ],
       "task_id": "aioir_005"
@@ -783,40 +812,35 @@
         "source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner"
       },
       "expected": "insufficient",
-      "hard_negative_evidence": "Meanwhile, the reference image Xgt is concatenated with Xlq and passed through the spatial-frequency prior generator (SFPG) to obtain a degradation prior Z ∈R ˆ C.",
-      "hard_negative_evidence_id": "e_2298fd313217",
+      "hard_negative_evidence": "8, AUGUST 2021 4 (a) Training Stage I MMoE-UIR Pixel Loss Depth Anything V2 Depth Loss (c) Inference (b) Training Stage II MMoE-UIR (Finetuning) Spatial-Frequency Prior Generator C Denoising Network Reverse Process Depth Anything V2 MMoE-UIR Depth Anything V2 Spatial-Frequency Prior Generator* T × C Pixel Loss Diff Loss T × Depth Anything V2 Spatial-Frequency Prior Generator Pixel Unshuffle Conv & LReLU FFT Amplitude Phase Residual Block Residual Block GAP & Softmax IFFT Trainable Part Frozen Part Mamba-MoE Module Multi-scale Insertion C Concatenation Conv & LReLU Spatial-Frequency Prior Generator(*) Forward Process Spatial-Frequency Prior Generator* Denoising Network Reverse Process Prompt 1 … Prompt N Prompt 2 Task-Related Prompt Matrix Multiplication H×W×6(3) Latent Conditional Diffusion Model Sample Noise Fig.",
+      "hard_negative_evidence_id": "e_30d35e744cb0",
       "hard_negative_source_title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
       "needs_adjudication": true,
       "selection_rule": "same-source-version: same run, cited evidence excluded, shared >= 2 content terms (preferred tier)",
       "shared_terms": [
         "frequency",
         "generator",
+        "mmoe",
         "prior",
-        "sfpg",
-        "spatial"
+        "spatial",
+        "uir"
       ],
       "task_id": "aioir_005"
     }
   ],
-  "n": 34,
-  "no_candidate": [
-    {
-      "claim_id": "report:aioir_004:02",
-      "reason": "no same-run evidence sentence outside the cited evidence shares >= 2 content terms with the claim",
-      "task_id": "aioir_004"
-    }
-  ],
+  "n": 35,
+  "no_candidate": [],
   "notes": [
     "Candidates are same-run sentences that share topic vocabulary with the claim; shared terms indicate topical overlap only, not that the sentence is insufficient or contradictory.",
     "Every item needs human adjudication (needs_adjudication=true); do not treat these as proven negatives and do not compute precision or recall from this file.",
     "The cited evidence sentence itself is excluded; same source-version candidates are preferred, cross-source-version sentences used as a fallback within the same run.",
     "No API call and no support judgment were made while building this file; the database was opened read-only.",
-    "1 claim(s) had no qualifying candidate and are listed under no_candidate; weak candidates were not substituted."
+    "0 claim(s) had no qualifying candidate and are listed under no_candidate; weak candidates were not substituted."
   ],
   "schema": "p3c-hard-negatives-v1",
   "stats": {
     "shared_terms_max": 11,
-    "shared_terms_mean": 4.65,
+    "shared_terms_mean": 4.86,
     "shared_terms_min": 2
   }
 }
