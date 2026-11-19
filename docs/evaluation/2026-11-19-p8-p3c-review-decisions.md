@@ -185,7 +185,7 @@
 
 1. `hard_negatives.json` 的 `by_task` 是嵌套计数 `{claims, with_candidate, no_candidate}`，条目只挂 `items`。
 2. `coverage.json` 的 fact 条目在 10 个契约键之外，另带 `exact`、`exact_claim_ids`、`exact_reason` 三个诊断键。
-3. `hard_negatives` 的 `report:aioir_004:01` 候选复用了 `004:02` 的被引 evidence —— 具体是**双向互换**：`004:01` 候选 `e_1f40034235ed` 是 `004:02` 的被引句；`004:02` 候选 `e_1f17bc10356e` 是 `004:01` 的被引句。按“只排除自身被引 evidence”的规则允许；若改为**全局排除任何 claim 的被引 evidence**，`004:02` 会重新落入 `no_candidate`，等于撤回本次缺口修复。**建议接受，不收紧**。
+3. `hard_negatives` 的 `report:aioir_004:01` 候选复用了 `004:02` 的被引 evidence —— 具体是**双向互换**：`004:01` 候选 `e_1f40034235ed` 是 `004:02` 的被引句；`004:02` 候选 `e_1f17bc10356e` 是 `004:01` 的被引句。按“只排除自身被引 evidence”的规则允许；若改为**全局排除任何 claim 的被引 evidence**，`004:02` 不会回到 `no_candidate`，但会改用表格行候选（`e_e09522d77486` / `e_f4d31ff53453`），失去当前这条干净的 VDN 句，hard-negative 质量下降。**建议接受，不收紧**。
 4. `hyphen_join` / `hyphen_compound` 的判定启发式是“右段小写字母才整词合并”，未写进契约；两侧全大写的断词形态可能归类不稳。
 5. `digit_pair_dup` 的 ≥4 位门槛是为保护真实两位数重复（`11`）所设；若将来出现三位/六位真实重复数字，需重新评估。
 
@@ -195,7 +195,7 @@
 |---|---|---|---|
 | `by_task` 嵌套计数 | `{task: {claims, with_candidate, no_candidate}}`，条目只挂 `items` | 纯展示结构；无下游消费者依赖扁平计数；数据完整 | 保留；若外部脚本要扁平，再加 `by_task_flat` 别名，不改现有结构 |
 | `coverage.json` 多 3 个诊断键 | fact 条目含 `exact`、`exact_claim_ids`、`exact_reason` | JSON 增量键，现有消费者按名取 10 键不受影响；三个键正好解释 exact/loose 两处差异 | 保留；如要严格 schema，可迁到 `diagnostics` 子对象，但会破坏现有读取路径，不建议本轮做 |
-| `004:01` 跨 claim 复用 | 与 `004:02` 双向互换被引句 | 每 claim 独立看，候选确实不支撑本 claim；全局看是“同源异 claim”复用；收紧会重新打开 `004:02` 缺口 | 接受；在 `selection_rule` / `notes` 中注明“per-claim exclusion”，不要改成全局排除 |
+| `004:01` 跨 claim 复用 | 与 `004:02` 双向互换被引句 | 每 claim 独立看，候选确实不支撑本 claim；全局看是“同源异 claim”复用；收紧会迫使 `004:02` 改用表格行候选，失去干净 VDN 句（不是 `no_candidate`，但质量下降） | 接受；在 `selection_rule` / `notes` 中注明“per-claim exclusion”，不要改成全局排除 |
 
 ---
 
