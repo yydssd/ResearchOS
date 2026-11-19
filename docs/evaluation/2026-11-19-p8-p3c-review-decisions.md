@@ -212,7 +212,7 @@
 
 - 裁决：`docs/evaluation/report-support-full/user_adjudication.{json,md}`
 - 覆盖率：`reports/p8-closeout-p3c/coverage.{json,md}`
-- 标注表：`docs/evaluation/report-support-full/p3c/annotation_{pack_clean.json,sheet_clean.csv,review.md}`
+- 标注表：`docs/evaluation/report-support-full/p3c/annotation_{pack_clean.json,sheet_clean.csv,sheet_clean.md,review.md}`
 - κ：`docs/evaluation/report-support-full/p3c/annotation_score.{json,md}`
 - 负例：`docs/evaluation/report-support-full/p3c/hard_negatives.json`、`hard_negative_sample_review.json`
 - 可读性观察：`docs/evaluation/report-support-full/p3c/readability_observation.md`
