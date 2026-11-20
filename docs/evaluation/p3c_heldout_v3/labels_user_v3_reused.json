@@ -1,0 +1,151 @@
+{
+  "labels": {
+    "w3b:n:aioir_011:01": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_011:02": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_011:04": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_011:07": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_012:02": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_012:04": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_013:02": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_013:04": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_013:05": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_014:02": {
+      "label": "supported",
+      "notes": "'more elaborate neural network architecture designs' is compressed,but is not important",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_014:05": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_014:06": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_014:07": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_015:02": {
+      "label": "unsupported",
+      "notes": "obviously different",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_015:03": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_015:04": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_015:05": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_015:08": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_016:02": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_016:06": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_017:02": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_017:03": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_017:06": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_017:07": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_017:08": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_018:02": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_019:01": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_019:02": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    },
+    "w3b:n:aioir_020:04": {
+      "label": "supported",
+      "notes": "",
+      "slice": "natural"
+    }
+  },
+  "schema": "p3c-heldout-v3-reused-labels",
+  "source": "labels_user_v3.json"
+}

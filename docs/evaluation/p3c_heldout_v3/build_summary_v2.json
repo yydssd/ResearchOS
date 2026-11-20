@@ -1,0 +1,30 @@
+{
+  "N_label_counts": {
+    "": 31,
+    "supported": 28,
+    "unsupported": 1
+  },
+  "hardcase_types": {
+    "entity_swap": 7,
+    "number_swap": 14,
+    "scope_add": 10
+  },
+  "natural_label_counts": {
+    "supported": 28,
+    "unsupported": 1
+  },
+  "packet_sha256": "eefdb8b2b7d9422cf6b6904fe2130bffcb55010d1e2900b53ce811f8e85d32d8",
+  "schema": "p3c-heldout-v3.1-build",
+  "selected": {
+    "N": 60,
+    "N_hardcase": 31,
+    "N_natural": 29,
+    "V": 100,
+    "table_figure": 7
+  },
+  "table_figure_by_task": {
+    "aioir_015": 2,
+    "aioir_016": 4,
+    "aioir_020": 1
+  }
+}

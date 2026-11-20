@@ -1,0 +1,61 @@
+claim_id,label,notes
+w3b:n:aioir_011:01,supported,
+w3b:n:aioir_011:02,supported,
+w3b:n:aioir_011:03,unsupported,'25'->'27' is wrong
+w3b:n:aioir_011:04,supported,
+w3b:n:aioir_011:05,supported,
+w3b:n:aioir_011:06,unsupported,"the model is used to dehaze(the title),not 'every image restoration task'"
+w3b:n:aioir_011:07,supported,
+w3b:n:aioir_012:01,supported,
+w3b:n:aioir_012:02,supported,
+w3b:n:aioir_012:03,supported,
+w3b:n:aioir_012:04,supported,
+w3b:n:aioir_012:05,supported,
+w3b:n:aioir_013:01,supported,
+w3b:n:aioir_013:02,supported,
+w3b:n:aioir_013:03,unsupported,"'trade-off' is leaked,and 's=0.550' is not in context"
+w3b:n:aioir_013:04,supported,
+w3b:n:aioir_013:05,supported,
+w3b:n:aioir_013:06,partial,'trade-off'表意不明
+w3b:n:aioir_014:01,partial,"'window_size'is right,but ignores other info,but they is not the big point"
+w3b:n:aioir_014:02,supported,"'more elaborate neural network architecture designs' is compressed,but is not important"
+w3b:n:aioir_014:03,supported,
+w3b:n:aioir_014:04,partial,"'and it reports up to 0.14–0.45 dB gains while cutting parameters by up to 69%.'may in deeper context,the after is not recorded"
+w3b:n:aioir_014:05,supported,
+w3b:n:aioir_014:06,supported,
+w3b:n:aioir_014:07,supported,
+w3b:n:aioir_015:01,null,"actually,i think it should be a table ,not in words"
+w3b:n:aioir_015:02,unsupported,obviously different
+w3b:n:aioir_015:03,supported,
+w3b:n:aioir_015:04,supported,
+w3b:n:aioir_015:05,supported,
+w3b:n:aioir_015:06,partial,'all denoise'is not SSID
+w3b:n:aioir_015:07,null,table not words
+w3b:n:aioir_015:08,supported,
+w3b:n:aioir_016:01,null,table not words
+w3b:n:aioir_016:02,supported,
+w3b:n:aioir_016:03,null,table not words
+w3b:n:aioir_016:04,null,table not words
+w3b:n:aioir_016:05,null,table not words
+w3b:n:aioir_016:06,supported,
+w3b:n:aioir_017:01,supported,
+w3b:n:aioir_017:02,supported,
+w3b:n:aioir_017:03,supported,
+w3b:n:aioir_017:04,supported,
+w3b:n:aioir_017:05,unsupported,'29.25'->'31'
+w3b:n:aioir_017:06,supported,
+w3b:n:aioir_017:07,supported,
+w3b:n:aioir_017:08,supported,
+w3b:n:aioir_018:01,supported,
+w3b:n:aioir_018:02,supported,
+w3b:n:aioir_018:03,unsupported,2.4db -> 1.85db
+w3b:n:aioir_018:04,partial,all deblurring benchmarks is not Gopro
+w3b:n:aioir_019:01,supported,
+w3b:n:aioir_019:02,supported,
+w3b:n:aioir_019:03,supported,"'For all image restoration tasks' is out-of-context,but the reality is"
+w3b:n:aioir_019:04,unsupported,38->36.39
+w3b:n:aioir_019:05,partial,"only in dehaze,not 'every image restoration task'"
+w3b:n:aioir_020:01,supported,
+w3b:n:aioir_020:02,supported,
+w3b:n:aioir_020:03,null,table not words
+w3b:n:aioir_020:04,supported,

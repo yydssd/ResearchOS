@@ -1,0 +1,253 @@
+{
+  "schema": "p3c-heldout-v3-labels-user",
+  "source": "docs\\evaluation\\p3c_heldout_v3\\annotation_sheet_n.md",
+  "n": 60,
+  "label_counts": {
+    "null": 7,
+    "partial": 6,
+    "supported": 40,
+    "unsupported": 7
+  },
+  "labels": {
+    "w3b:n:aioir_011:01": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_011:02": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_011:03": {
+      "label": "unsupported",
+      "notes": "'25'->'27' is wrong"
+    },
+    "w3b:n:aioir_011:04": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_011:05": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_011:06": {
+      "label": "unsupported",
+      "notes": "the model is used to dehaze(the title),not 'every image restoration task'"
+    },
+    "w3b:n:aioir_011:07": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_012:01": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_012:02": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_012:03": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_012:04": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_012:05": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_013:01": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_013:02": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_013:03": {
+      "label": "unsupported",
+      "notes": "'trade-off' is leaked,and 's=0.550' is not in context"
+    },
+    "w3b:n:aioir_013:04": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_013:05": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_013:06": {
+      "label": "partial",
+      "notes": "'trade-off'表意不明"
+    },
+    "w3b:n:aioir_014:01": {
+      "label": "partial",
+      "notes": "'window_size'is right,but ignores other info,but they is not the big point"
+    },
+    "w3b:n:aioir_014:02": {
+      "label": "supported",
+      "notes": "'more elaborate neural network architecture designs' is compressed,but is not important"
+    },
+    "w3b:n:aioir_014:03": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_014:04": {
+      "label": "partial",
+      "notes": "'and it reports up to 0.14–0.45 dB gains while cutting parameters by up to 69%.'may in deeper context,the after is not recorded"
+    },
+    "w3b:n:aioir_014:05": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_014:06": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_014:07": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_015:01": {
+      "label": "null",
+      "notes": "actually,i think it should be a table ,not in words"
+    },
+    "w3b:n:aioir_015:02": {
+      "label": "unsupported",
+      "notes": "obviously different"
+    },
+    "w3b:n:aioir_015:03": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_015:04": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_015:05": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_015:06": {
+      "label": "partial",
+      "notes": "'all denoise'is not SSID"
+    },
+    "w3b:n:aioir_015:07": {
+      "label": "null",
+      "notes": "table not words"
+    },
+    "w3b:n:aioir_015:08": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_016:01": {
+      "label": "null",
+      "notes": "table not words"
+    },
+    "w3b:n:aioir_016:02": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_016:03": {
+      "label": "null",
+      "notes": "table not words"
+    },
+    "w3b:n:aioir_016:04": {
+      "label": "null",
+      "notes": "table not words"
+    },
+    "w3b:n:aioir_016:05": {
+      "label": "null",
+      "notes": "table not words"
+    },
+    "w3b:n:aioir_016:06": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_017:01": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_017:02": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_017:03": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_017:04": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_017:05": {
+      "label": "unsupported",
+      "notes": "'29.25'->'31'"
+    },
+    "w3b:n:aioir_017:06": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_017:07": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_017:08": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_018:01": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_018:02": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_018:03": {
+      "label": "unsupported",
+      "notes": "2.4db -> 1.85db"
+    },
+    "w3b:n:aioir_018:04": {
+      "label": "partial",
+      "notes": "all deblurring benchmarks is not Gopro"
+    },
+    "w3b:n:aioir_019:01": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_019:02": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_019:03": {
+      "label": "supported",
+      "notes": "'For all image restoration tasks' is out-of-context,but the reality is"
+    },
+    "w3b:n:aioir_019:04": {
+      "label": "unsupported",
+      "notes": "38->36.39"
+    },
+    "w3b:n:aioir_019:05": {
+      "label": "partial",
+      "notes": "only in dehaze,not 'every image restoration task'"
+    },
+    "w3b:n:aioir_020:01": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_020:02": {
+      "label": "supported",
+      "notes": ""
+    },
+    "w3b:n:aioir_020:03": {
+      "label": "null",
+      "notes": "table not words"
+    },
+    "w3b:n:aioir_020:04": {
+      "label": "supported",
+      "notes": ""
+    }
+  }
+}
