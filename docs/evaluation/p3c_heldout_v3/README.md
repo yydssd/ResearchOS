@@ -38,6 +38,15 @@
 - `probe_v32/gold_audit_v32.md` 列出 15 条 `supported` 与 evidence-only 规则不一致的候选（12 hard + 3 natural）；未自动改标。若按候选修正，gold 变为 26/18/16，hardcase supported 13/31 -> 1/31。
 - A v4（`strict-a-v4`）为 post-hoc 候选；当前 gold 40/60，候选修正 gold 52/60 且指标过阈值，但不得作为本批门禁证据，只能在全新 v3.3 packet 复验。
 
+## v3.2 复核（2026-11-20，待用户确认）
+
+15 条「当前 supported 但可能与 evidence-only 规则不一致」的候选已做独立双审 + 裁决，全部落在新文件里，**既有标签一个未改**：
+
+- `probe_v32/audit_15/`：盲包（只给 claim/evidence/excerpt）、输出 schema、两路互不可见的审计产物。
+- `probe_v32/AUDIT_15_V32.md` / `audit_15_v32.json` / `audit_15_disagreements.json`：两路 14/15 一致，唯一分歧 `012:04` 裁为 partial；裁决分布 0 supported / 9 partial / 6 unsupported（`PROPOSED_AWAITING_USER_CONFIRMATION`）。
+- `probe_v32/labels_proposed_v32.json`：proposed gold（26 supported / 18 partial / 16 unsupported），45 条继承用户 gold，15 条替换；`effective=false`。
+- `probe_v32/rescore_audit_v32.md` / `rescore_audit_v32.json`：两套 gold 分别机械复判，**均为 `PROBE_ONLY`**。当前 gold 仍由 hardcase 13/31、minority 19、A V2 balanced 0.7906 触发；proposed gold 下结构项转为达标（hardcase 1/31、minority 34），但 A V2 supported specificity 31/34 = 0.9118 < 0.95 仍触发。A v4 仍为 post-hoc 诊断，`gate_eligible=false`。
+
 ## 口径
 
 - V 层由确定性 verbatim 短路直接判 supported，只作 specificity sanity；若人工判出非 supported，说明短路规则有漏。

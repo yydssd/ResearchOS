@@ -1,0 +1,28 @@
+{
+  "schema": "p3c-v32-audit15-disagreements-v1",
+  "n_disagreements": 1,
+  "n_overrides": 0,
+  "disagreements": [
+    {
+      "claim_id": "w3b:n:aioir_012:04",
+      "auditor_a": {
+        "label": "partial",
+        "reason": "窗口前句可支持 computational efficiency 与 consistent improvement over SOTA；但 evidence 当前句只说 substantial improvements、opportunities remain，claim 的 \"practical applicability\" 无证据断言，且后句明写 image-level routing 存在 scalability constraints 这一局限，claim 未作限定。",
+        "clause": "§3"
+      },
+      "auditor_b": {
+        "label": "unsupported",
+        "reason": "被引证据只是让步句：MoCE-IR 有 substantial improvements，但 oppor- tunities remain；句内未断言超越 SOTA、未肯定 efficiency，更未出现 practical applicability。claim 将其升级为对 SOTA 的超越与效率、实用性的正面背书，主干肯定断言在所引证据中找不到对应物。",
+        "clause": "§1.3"
+      },
+      "claimed_difference": "A 判 partial（§3：前句支持效率与 SOTA 改进，practical applicability 未覆盖且略去 scalability constraints 局限）；B 判 unsupported（§1.3：被引句为让步句，无 SOTA 超越/效率/实用性肯定）。",
+      "resolution": "裁决 partial，采纳 A 的标签。",
+      "adjudicated_label": "partial",
+      "resolution_basis": "分歧裁决：按 §5 三句窗口，前句 “demonstrate our computational efficiency through selective expert utilization and consistent improvement over state-of-the-art methods” 可支持效率与对 SOTA 改进这一主干；当前句为让步句（substantial improvements, opportunities remain），后句明写 image-level routing 的 scalability constraints 局限而 claim 未作限定；“practical applicability” 在窗口内无断言。主干事实可辨、差距（未覆盖的实用性限定 + 略去的代价/局限）可在证据中定位，属 §1.2 部分支持与 §3 只报收益未写代价/局限，判 partial（采纳 A）。B 的 unsupported 将被引句局限为单句让步句，未采用 §5 前句窗口；效率与 SOTA 改进在前句有对应物，主干并非无对应，故不采 unsupported。",
+      "unresolved": false,
+      "needs_user_decision": false
+    }
+  ],
+  "overrides": [],
+  "note": "15 条中 14 条两路一致，裁决全部采纳一致结论；唯一分歧 w3b:n:aioir_012:04 已按规范 §5 窗口与 §1.2/§3 解决。overrides 为空：没有任何裁决结果偏离双方一致结论；本文件不覆盖标签。"
+}

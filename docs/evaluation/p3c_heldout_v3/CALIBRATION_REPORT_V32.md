@@ -113,3 +113,13 @@ A v4 在 A v3 之后追加三条 evidence-only 规则：
 - `probe_v32/audit_gold_v32.py`、`gold_audit_v32.json` / `.md`：15 条 gold 候选与 sensitivity。
 - `probe_v32/judge_A_v4_v32.json`、`score_v4_v32.json` / `.md`：A v4 后验诊断。
 - `annotation_sheet_new7.md` / `.csv`：用户填写的 7 条新 hardcase 标签。
+
+## 复核结果（追加，2026-11-20；待用户确认）
+
+上文「下一步」第 1 条所述 15 条候选已按 evidence-only 口径复核，结论如下（全部落 new files，既有标签未改）：
+
+- **双审 + 裁决**：两路独立盲审（盲包只含 claim/evidence/excerpt）14/15 一致；唯一分歧 `012:04` 裁为 `partial`（前句窗口支持效率与 SOTA 改进主干，`practical applicability` 无证据且后句 scalability 局限被略去）。裁决分布 **0 supported / 9 partial / 6 unsupported**；无裁决人 override。
+- **proposed gold**：`labels_proposed_v32.json`，26 supported / 18 partial / 16 unsupported，状态 `PROPOSED_AWAITING_USER_CONFIRMATION`，**确认前不生效**。
+- **复判结论：两套 gold 都是 `PROBE_ONLY`**。当前 gold 仍由 hardcase 13/31 = 41.9%、minority 19、A V2 balanced 0.7906 触发；proposed gold 下结构项转为达标（hardcase 1/31 = 3.2%、minority 34），但 **A V2 supported specificity 31/34 = 0.9118 < 0.95** 成为唯一触发项（过判 3 条：`012:01`、`012:03`、`017:01`）。A V2 其余指标：partial 0.7778、unsupported 0.8125、balanced 0.8506。
+- A v4 在 proposed gold 下 52/60、四项指标均过阈值，但仍为 post-hoc（规则来自本批 15 条审计），`gate_eligible=false`，不得作为门禁证据，只能在全新 v3.3 packet 复验。
+- 复现：`& D:\Anaconda\python.exe docs/evaluation/p3c_heldout_v3/probe_v32/rescore_audit_v32.py`；详见 `probe_v32/AUDIT_15_V32.md` 与 `probe_v32/rescore_audit_v32.md`。

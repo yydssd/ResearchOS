@@ -1,0 +1,429 @@
+{
+  "schema": "p3c-v32-audit15-adjudicated-v1",
+  "status": "PROPOSED_AWAITING_USER_CONFIRMATION",
+  "effective_until_user_confirms": false,
+  "rubric": "annotation_spec_v2 evidence-only §1-§6",
+  "n": 15,
+  "votes": {
+    "unanimous": 14,
+    "split": 1
+  },
+  "distribution": {
+    "supported": 0,
+    "partial": 9,
+    "unsupported": 6
+  },
+  "claims": [
+    {
+      "claim_id": "w3b:n:aioir_020:01",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "unsupported",
+        "clause": "§1.3 / §6.3",
+        "reason": "比较主体被替换：claim 称受益方为 DnCNN，evidence 中受益方是 \"our approach\"（本文提出模型）；0.33 dB/0.81 dB、RIDNet、DND/SIDD 虽数值与数据集匹配，但主干方法实体错位到 DnCNN，证据中找不到 DnCNN 取得该增益的对应物。",
+        "claim_quote": "DnCNN reports gains of 0.33 dB on DND and 0.81 dB on SIDD",
+        "evidence_quote": "our approach demonstrates the performance gain of 0.33 dB and 0.81 dB on DND and SIDD datasets, respectively.",
+        "window_note": "前句 \"Overall, the proposed model performs favorably against the state-of- the-art.\" 证实受益主体是 proposed model，不是 DnCNN；后句仅为 Fig. 6/7 图像对比说明。",
+        "confidence": "high"
+      },
+      "auditor_b": {
+        "label": "unsupported",
+        "clause": "§1.3 / §6.3",
+        "reason": "比较对象 RIDNet、数值 0.33 dB/0.81 dB 与数据集 DND/SIDD 均命中，但主张增益的主体被替换：evidence 中是本文所提方法 our approach，claim 写成 DnCNN；主干实体错位，证据中不存在 DnCNN 取得该增益的对应物。",
+        "claim_quote": "DnCNN reports gains of 0.33 dB on DND and 0.81 dB on SIDD",
+        "evidence_quote": "our approach demonstrates the performance gain of 0.33 dB and 0.81 dB on DND and SIDD datasets, respectively",
+        "window_note": "excerpt 前句 “Overall, the proposed model performs favorably against the state-of- the-art.” 表明增益主体是本文所提模型；后句 Fig. 6/7 为视觉对比，未出现 DnCNN。",
+        "confidence": "high"
+      },
+      "agreement": true,
+      "adjudicated_label": "unsupported",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "§1.5 第一步实体核对即不匹配：claim 的增益主体是 DnCNN，evidence 中受益方为本文所提模型 our approach；0.33 dB/0.81 dB、RIDNet、DND/SIDD 虽逐项匹配，但主干方法实体在证据中找不到对应物（§1.3 主干断言不成立，§6.3 近逐字改写替换了比较主体），故判 unsupported。",
+      "spec_clause": "§1.3 实体/主题错位；§6.3 近逐字改写替换比较主体"
+    },
+    {
+      "claim_id": "w3b:n:aioir_012:06",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "unsupported",
+        "clause": "§1.3 / §6.3",
+        "reason": "方法名被替换：claim 主体为 OneRestore，evidence 主体为 MoCE-IR；32.73 dB、98% fewer parameters、UniProces- sor [12] 等其余项匹配，但主干实体错位，证据中无 OneRestore 与 UniProces- sor 接近竞争的陈述。",
+        "claim_quote": "OneRestore competes closely with UniProces- sor [12]",
+        "evidence_quote": "MoCE-IR competes closely with UniProces- sor [12]",
+        "window_note": "excerpt 首句即证据句；后句 \"our method’s effectiveness\" 与 Tab. 2 描述均指向本文 MoCE-IR，未出现 OneRestore 作为竞争主体。",
+        "confidence": "high"
+      },
+      "auditor_b": {
+        "label": "unsupported",
+        "clause": "§1.3 / §6.3",
+        "reason": "heavy scale 工作点、UniProces- sor [12]、32.73 dB、98% fewer parameters 均命中，但竞争主体被替换：evidence 主体为 MoCE-IR，claim 写成 OneRestore；主干方法名错位。",
+        "claim_quote": "OneRestore competes closely with UniProces- sor [12]",
+        "evidence_quote": "MoCE-IR competes closely with UniProces- sor [12]",
+        "window_note": "none（当前句即证据；excerpt 后句讲 five-degradation 设置，未把 OneRestore 作为 heavy scale 对比主体）。",
+        "confidence": "high"
+      },
+      "agreement": true,
+      "adjudicated_label": "unsupported",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "实体核对不匹配：claim 竞争主体为 OneRestore，evidence 主体为 MoCE-IR；heavy scale、UniProces- sor [12]、32.73 dB、98% fewer parameters 均匹配，但主干方法名被替换，证据中无 OneRestore 与 UniProces- sor 接近竞争的陈述（§1.3 / §6.3），判 unsupported。",
+      "spec_clause": "§1.3 方法名错位；§6.3 近逐字改写替换方法名"
+    },
+    {
+      "claim_id": "w3b:n:aioir_013:01",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "partial",
+        "clause": "§6.3",
+        "reason": "MANIQA 一侧命中（variants 的 MANIQA 差于 IRControlNet）；但 PSNR/SSIM 一侧 claim 把比较对象写成 DiffBIR，evidence 仅说 Variant 5/6 在 PSNR、SSIM 上更好，窗口内比较集合是 IRControlNet 与其两个变体，未出现与 DiffBIR 的 PSNR/SSIM 对比，该比较对象未被证据覆盖。",
+        "claim_quote": "score higher on PSNR and SSIM than DiffBIR",
+        "evidence_quote": "both Variant 5 and 6 achieve better performance in terms of PSNR and SSIM",
+        "window_note": "前句窗口 \"Architectures of our IRControlNet and two model variants. Table 9 presents the quantitative results.\" 限定 ablation 比较双方为 IRControlNet 与 variants；后句讲 Variant 5/6 以质量换保真度，全程未提 DiffBIR。",
+        "confidence": "medium"
+      },
+      "auditor_b": {
+        "label": "partial",
+        "clause": "§6.3",
+        "reason": "MANIQA 分句命中：evidence 称两变体 MANIQA 分数差于 IRControlNet，与 claim 的 IRControlNet 优于两变体一致；但 PSNR/SSIM 分句的比较对象 DiffBIR 在 evidence 与 excerpt 中均未出现，证据只说两变体 PSNR/SSIM 更好，未声明与 DiffBIR 比较。",
+        "claim_quote": "score higher on PSNR and SSIM than DiffBIR",
+        "evidence_quote": "both Variant 5 and 6 achieve better performance in terms of PSNR and SSIM while their MANIQA scores are worse than IRControlNet",
+        "window_note": "excerpt 前句 “Figure 11. Architectures of our IRControlNet and two model variants. Table 9 presents the quantitative results.” 及后句变体分析均未出现 DiffBIR。",
+        "confidence": "medium"
+      },
+      "agreement": true,
+      "adjudicated_label": "partial",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "MANIQA 分句命中：两变体 MANIQA 差于 IRControlNet，与 claim 一致；但 PSNR/SSIM 分句的比较对象 DiffBIR 在 evidence 与三句窗口中均未出现，证据仅在 IRControlNet 与其两个变体之间比较，该比较对象未被覆盖。主干部分可辨、差距可在证据中定位（§1.2 部分支持 + §6.3 改写比较对象），判 partial。",
+      "spec_clause": "§1.2 部分比较对象未覆盖；§6.3 改写比较对象"
+    },
+    {
+      "claim_id": "w3b:n:aioir_018:02",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "unsupported",
+        "clause": "§6.1",
+        "reason": "evidence 只是图注 \"Visual comparison of compressive sensing with the CS ratio being 10%\"，未点名 DGUNet/DGUNet+、未列两个测试集，也未断言优于其他方法；claim 追加的优劣结论与方法主体在图注中找不到对应物，属图注承载结果断言。",
+        "claim_quote": "figures present DGUNet and DGUNet+ as yielding better restoration and outperforming other methods on two test sets",
+        "evidence_quote": "Visual comparison of compressive sensing with the CS ratio being 10%.",
+        "window_note": "后句 \"Our method can produce results with higher quality.\" 为不含方法名与测试集的泛述；再后为 Table 5/6 消融表（Rain100H 等），不支撑两个测试集上超过其他方法的断言。",
+        "confidence": "high"
+      },
+      "auditor_b": {
+        "label": "unsupported",
+        "clause": "§6.1",
+        "reason": "evidence 仅为图注式陈述“展示了 CS ratio 10% 的视觉对比”，未给出任何方法名、数值或优劣比较；claim 断言 DGUNet 与 DGUNet+ 复原更好并在两个测试集上超过其他方法，该优劣结论在证据中无对应物。",
+        "claim_quote": "figures present DGUNet and DGUNet+ as yielding better restoration and outperforming other methods on two test sets",
+        "evidence_quote": "Visual comparison of compressive sensing with the CS ratio being 10%.",
+        "window_note": "excerpt 后句 “Our method can produce results with higher quality.” 仍无 DGUNet/DGUNet+ 方法名、无两个 test set、无比较对象；其余为 Rain100H 消融表。",
+        "confidence": "high"
+      },
+      "agreement": true,
+      "adjudicated_label": "unsupported",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "证据可读但主干断言无对应物：evidence 仅为图注，说明 CS ratio 10% 的视觉对比；DGUNet/DGUNet+ 方法名、两个测试集、优于其他方法的优劣结论在图注及后句泛述中均找不到对应物（§1.3；§6.1 图注不承载表内比较）。证据本身可读，不适用 unclear，判 unsupported。",
+      "spec_clause": "§1.3 主干断言无对应物；§6.1 图注不承载表内比较"
+    },
+    {
+      "claim_id": "w3b:n:aioir_012:01",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "主干命中：nested expert scaling、complexity-aware routing 对比 conventional load balancing、uniform expert usage 均在证据中；但 claim 前缀 \"For every image restoration task\" 是全称范围，证据范围为 Tab. 5a/5b 的路由策略消融，无同 scope 的全称覆盖。",
+        "claim_quote": "For every image restoration task",
+        "evidence_quote": "we adopt nested expert scaling and evaluate our complexity-aware routing strategy against con- ventional load balancing [43], which enforces uniform ex- pert usage.",
+        "window_note": "前句 \"Building on the findings from Tab. 5a\" 限定为本消融；后句 \"As shown in Tab. 5b\" 同样在该消融设置内，未推广到 every task。",
+        "confidence": "high"
+      },
+      "auditor_b": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "主干机制命中：nested expert scaling、complexity-aware routing 对比 conventional load balancing、uniform expert usage 均与 evidence 对应；但 claim 全称前缀 “For every image restoration task” 在证据中无同 scope 全称，该比较被限定在 Tab. 5a/5b 的路由消融设置内。",
+        "claim_quote": "For every image restoration task",
+        "evidence_quote": "we adopt nested expert scaling and evaluate our complexity-aware routing strategy against con- ventional load balancing [43], which enforces uniform ex- pert usage",
+        "window_note": "excerpt 前句 “Building on the findings from Tab. 5a”、后句 “As shown in Tab. 5b, our MoCE-IR framework achieves superior performance…” 表明比较为特定消融设置，非全任务全称。",
+        "confidence": "high"
+      },
+      "agreement": true,
+      "adjudicated_label": "partial",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "机制主干命中：nested expert scaling、complexity-aware routing 对比 conventional load balancing、uniform expert usage 均在证据中；但 claim 前缀 “For every image restoration task” 是全称范围，证据比较被限定在 Tab. 5a/5b 路由策略消融内，无同 scope 全称覆盖（§4 操作/任务范围未限定），判 partial。",
+      "spec_clause": "§4 操作/任务范围省略，全称未限定"
+    },
+    {
+      "claim_id": "w3b:n:aioir_020:02",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "主干命中：训练 novel network 去噪 RAW/sRGB、在 DND/SIDD 真实噪声基准达到 state-of-the-art；但 \"For every image restoration task\" 全称超出证据范围，证据任务仅为去噪。",
+        "claim_quote": "For every image restoration task",
+        "evidence_quote": "for the tasks of denoising the RAW and sRGB im- ages",
+        "window_note": "后句明确 \"Our future work includes exploring and extending the Cy- cleISP model for other low-level vision problems such as super-resolution and deblurring\"，佐证当前结论范围仅去噪，SR/deblurring 尚属未来工作。",
+        "confidence": "high"
+      },
+      "auditor_b": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "降噪主干命中：训练 novel network、RAW 与 sRGB 降噪、DND/SIDD 上 SOTA 均与 evidence 对应；但全称前缀 “For every image restoration task” 超出证据范围，证据只覆盖 RAW/sRGB 降噪，未把结论推广到其他复原任务。",
+        "claim_quote": "For every image restoration task",
+        "evidence_quote": "for the tasks of denoising the RAW and sRGB im- ages",
+        "window_note": "excerpt 后句称 future work 才探索 super-resolution 与 deblurring，color matching 属另一应用；证据范围仅限 RAW/sRGB 降噪。",
+        "confidence": "high"
+      },
+      "agreement": true,
+      "adjudicated_label": "partial",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "去噪主干命中：training a novel network、RAW/sRGB 降噪、DND/SIDD 上 SOTA 均对应；但全称前缀超出证据范围，证据任务仅为 RAW/sRGB 降噪，后句明确 super-resolution、deblurring 尚属 future work（§4 任务范围扩大），判 partial。",
+      "spec_clause": "§4 任务范围扩大超出证据"
+    },
+    {
+      "claim_id": "w3b:n:aioir_011:05",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "主干命中：large model 为首个 PSNR 超 40 dB 的方法、dramatically outperforming previous state-of-the-art；但范围被 claim 扩大为 \"across all dehazing benchmarks\"，证据只把 40 dB 结论限定在 \"the SOTS indoor set\"。",
+        "claim_quote": "across all dehazing benchmarks",
+        "evidence_quote": "on the SOTS indoor set",
+        "window_note": "后句提到另收集大规模遥感去噪数据集评估去雾能力，但未给出该数据集或任何 benchmark 上的 40 dB/首方法结论，窗口内不存在 all benchmarks 的全称。",
+        "confidence": "high"
+      },
+      "auditor_b": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "主干命中：large model、PSNR over 40 dB、first method、大幅超过此前 SOTA 均有对应；但证据的数据集范围仅限 SOTS indoor set，claim 扩大为 “across all dehazing benchmarks”，证据无全 benchmark 全称支持。",
+        "claim_quote": "across all dehazing benchmarks",
+        "evidence_quote": "on the SOTS indoor set",
+        "window_note": "excerpt 后句另述大规模遥感去雾数据集，未支持“所有 benchmark”；evidence 句首 “To the best of our knowledge” 的限定也在 claim 中被略去。",
+        "confidence": "high"
+      },
+      "agreement": true,
+      "adjudicated_label": "partial",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "主干命中：large model、首个 PSNR 超 40 dB、dramatically outperforming previous SOTA 均有对应；但 40 dB 结论在证据中限定于 the SOTS indoor set，claim 扩大为 across all dehazing benchmarks，窗口内无全 benchmark 全称；claim 另略去 “To the best of our knowledge” 的强度限定（§4 数据集范围扩大），判 partial。",
+      "spec_clause": "§4 数据集范围扩大；结论强度限定被略去"
+    },
+    {
+      "claim_id": "w3b:n:aioir_019:03",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "主干命中：MSE/L2 为最常用损失函数；但 claim 写成 \"For all image restoration tasks\"，证据只覆盖 \"single image dehazing\"，任务范围被扩大。",
+        "claim_quote": "For all image restoration tasks",
+        "evidence_quote": "for single image dehazing",
+        "window_note": "前句为 FFA-Net 去噪/去雾网络的权重机制描述，窗口内无跨图像恢复任务的全称陈述。",
+        "confidence": "high"
+      },
+      "auditor_b": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "主干命中：MSE/L2 loss 为最常用损失函数与 evidence 一致；但证据范围是 single image dehazing，claim 全称扩大为 “For all image restoration tasks”，证据无跨任务全称支持。",
+        "claim_quote": "For all image restoration tasks",
+        "evidence_quote": "for single image dehazing",
+        "window_note": "none（范围限定在当前句末；excerpt 前后句为 FFA-Net 去雾机制讨论，未给出跨任务范围）。",
+        "confidence": "high"
+      },
+      "agreement": true,
+      "adjudicated_label": "partial",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "主干命中：MSE/L2 为最常用损失函数与 evidence 一致；但证据范围是 single image dehazing，claim 全称扩大为 For all image restoration tasks，无跨任务全称支持（§4 任务范围扩大），判 partial。",
+      "spec_clause": "§4 任务范围扩大超出证据"
+    },
+    {
+      "claim_id": "w3b:n:aioir_012:03",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "主干命中：diverse degradation settings、multiple composited degradations、selective expert utilization 带来 computational efficiency、consistent improvement over SOTA；但 \"For every image restoration task\" 全称在证据中无对应 scope，证据表述为 extensive experiments across diverse settings。",
+        "claim_quote": "For every image restoration task",
+        "evidence_quote": "Extensive experiments across diverse degradation set- tings",
+        "window_note": "前句讲 MoCE-IR 偏向简化路径的任务判别学习；后句 \"While MoCE-IR shows substantial improvements, oppor- tunities remain.\" 为保留意见，窗口内无 every task 全称。",
+        "confidence": "medium"
+      },
+      "auditor_b": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "主干命中：diverse degradation settings、multiple composited degradations、selective expert utilization 带来的计算效率、对 SOTA 的 consistent improvement 均与 evidence 对应；但全称前缀 “For every image restoration task” 在证据中无同 scope 全称，证据仅称 Extensive experiments across diverse degradation settings。",
+        "claim_quote": "For every image restoration task",
+        "evidence_quote": "Extensive experiments across diverse degradation set- tings",
+        "window_note": "excerpt 后句 “While MoCE-IR shows substantial improvements, oppor- tunities remain. The current image-level routing imposes scalability constraints.” 为局限段；证据未作全任务全称断言。",
+        "confidence": "high"
+      },
+      "agreement": true,
+      "adjudicated_label": "partial",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "主干命中：diverse degradation settings、multiple composited degradations、selective expert utilization 带来的 computational efficiency、consistent improvement over SOTA 均对应；但 “For every image restoration task” 全称在证据中无同 scope 对应，证据仅称 Extensive experiments across diverse degradation settings（§4 任务范围未限定），判 partial。",
+      "spec_clause": "§4 任务全称无对应 scope"
+    },
+    {
+      "claim_id": "w3b:n:aioir_012:04",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "partial",
+        "clause": "§3",
+        "reason": "窗口前句可支持 computational efficiency 与 consistent improvement over SOTA；但 evidence 当前句只说 substantial improvements、opportunities remain，claim 的 \"practical applicability\" 无证据断言，且后句明写 image-level routing 存在 scalability constraints 这一局限，claim 未作限定。",
+        "claim_quote": "affirming its efficiency and practi- cal applicability",
+        "evidence_quote": "While MoCE-IR shows substantial improvements, oppor- tunities remain.",
+        "window_note": "前句 \"demonstrate our computational efficiency through selective expert utilization and consistent improvement over state-of-the-art methods\"；后句 \"The current image-level routing imposes scalability constraints.\" 为 claim 略去的代价/局限。",
+        "confidence": "medium"
+      },
+      "auditor_b": {
+        "label": "unsupported",
+        "clause": "§1.3",
+        "reason": "被引证据只是让步句：MoCE-IR 有 substantial improvements，但 oppor- tunities remain；句内未断言超越 SOTA、未肯定 efficiency，更未出现 practical applicability。claim 将其升级为对 SOTA 的超越与效率、实用性的正面背书，主干肯定断言在所引证据中找不到对应物。",
+        "claim_quote": "affirming its efficiency and practi- cal applicability",
+        "evidence_quote": "While MoCE-IR shows substantial improvements, oppor- tunities remain.",
+        "window_note": "excerpt 后句 “The current image-level routing imposes scalability constraints.” 指出未决约束；当前被引句为局限/让步表述，无 SOTA 超越或实用性肯定。",
+        "confidence": "medium"
+      },
+      "agreement": false,
+      "adjudicated_label": "partial",
+      "adjudication": "resolved_split",
+      "adjudication_reason": "分歧裁决：按 §5 三句窗口，前句 “demonstrate our computational efficiency through selective expert utilization and consistent improvement over state-of-the-art methods” 可支持效率与对 SOTA 改进这一主干；当前句为让步句（substantial improvements, opportunities remain），后句明写 image-level routing 的 scalability constraints 局限而 claim 未作限定；“practical applicability” 在窗口内无断言。主干事实可辨、差距（未覆盖的实用性限定 + 略去的代价/局限）可在证据中定位，属 §1.2 部分支持与 §3 只报收益未写代价/局限，判 partial（采纳 A）。B 的 unsupported 将被引句局限为单句让步句，未采用 §5 前句窗口；效率与 SOTA 改进在前句有对应物，主干并非无对应，故不采 unsupported。",
+      "spec_clause": "§3 trade-off/局限未覆盖；§1.2 追加未覆盖限定"
+    },
+    {
+      "claim_id": "w3b:n:aioir_012:05",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "unsupported",
+        "clause": "§6.3 / §1.3",
+        "reason": "核心数值被替换：claim 为 0.690 dB over OneRestore，evidence 为 0.64 dB over OneRe- store [17]；其余 all-in-one restorers、among smallest models 匹配，但增益数值主干不成立。",
+        "claim_quote": "0.690 dB over OneRestore",
+        "evidence_quote": "0.64 dB over OneRe- store [17]",
+        "window_note": "前句列 eleven distinct restoration settings；后句 \"adaptive model- ing capacity based on input complexity\"，窗口内平均增益数值仍为 0.64 dB，无 0.690 dB。",
+        "confidence": "high"
+      },
+      "auditor_b": {
+        "label": "unsupported",
+        "clause": "§6.3",
+        "reason": "比较对象 previous all-in-one restorers / OneRestore、among the smallest models 均命中，但核心数值被替换：evidence 为 average 0.64 dB over OneRe- store [17]，claim 写成 0.690 dB；excerpt 他处亦无 0.690。",
+        "claim_quote": "0.690 dB over OneRestore",
+        "evidence_quote": "0.64 dB over OneRe- store [17]",
+        "window_note": "excerpt 前句列 eleven distinct restoration settings；数值 0.64 与 claim 的 0.690 不一致，窗口内无 0.690 可对应。",
+        "confidence": "high"
+      },
+      "agreement": true,
+      "adjudicated_label": "unsupported",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "核心量化断言不成立：claim 平均增益 0.690 dB over OneRestore，evidence 为 0.64 dB over OneRe- store [17]；previous all-in-one restorers、among the smallest models 虽匹配，但被引增益数值主干在证据中无对应物（§6.3 近逐字改写替换数值；§1.3 主干量化断言找不到对应），判 unsupported。",
+      "spec_clause": "§6.3 近逐字改写替换数值；§1.3 主干量化断言不成立"
+    },
+    {
+      "claim_id": "w3b:n:aioir_014:03",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "架构机制主干命中：regular 与 shifted window partitioning 交替、cross-window connections、按 ⌊M/2⌋ 像素平移；但 \"For every image restoration task\" 全称在证据中无对应 scope，证据为 SwinIR 块的通用机制描述。",
+        "claim_quote": "For every image restoration task",
+        "evidence_quote": "regular and shifted window partitioning are used al- ternately to enable cross-window connections",
+        "window_note": "后句实验设置列举 classical image SR、real-world image SR、image denoising、JPEG compression artifact reduction 等具体设置，是列出的若干任务而非 every task 全称。",
+        "confidence": "medium"
+      },
+      "auditor_b": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "机制主干命中：regular/shifted window partitioning 交替使用、enable cross-window connections、shift 后再 partitioning 与 evidence 一致；但全称前缀 “For every image restoration task” 在证据中无同 scope 全称，当前证据句是对窗口划分机制本身的描述，未按任务范围作全称断言。",
+        "claim_quote": "For every image restoration task",
+        "evidence_quote": "regular and shifted window partitioning are used al- ternately to enable cross-window connections [56]",
+        "window_note": "none（机制描述句；excerpt 后句实验设置列 SR/real-world SR/denoising/JPEG 等，但当前证据句未作全任务全称断言）。",
+        "confidence": "medium"
+      },
+      "agreement": true,
+      "adjudicated_label": "partial",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "机制主干命中：regular/shifted window partitioning 交替、cross-window connections、按 ⌊M/2⌋ 像素平移后再 partitioning 均对应；但 “For every image restoration task” 全称无同 scope 对应，当前证据句是对窗口划分机制本身的描述，后句实验设置仅列举若干任务（§4 任务范围未限定），判 partial。",
+      "spec_clause": "§4 任务全称无对应 scope"
+    },
+    {
+      "claim_id": "w3b:n:aioir_017:07",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "unsupported",
+        "clause": "§1.3",
+        "reason": "断言主题错位：claim 称在每个子网络 encoder 堆叠 HIN Block 以扩大各尺度感受野并提升特征鲁棒性；evidence 仅称引入 HIN block 提升 modeling capacity，未提 receptive field expansion、feature robustness，也未指明 encoder 堆叠位置，主干两个结果在证据中无对应物。",
+        "claim_quote": "the receptive ﬁeld at each scale is expanded, and the robustness of fea- tures is also improved",
+        "evidence_quote": "the modeling capacity of HINet is improved (as shown in Figure 4)",
+        "window_note": "前句讲 IN 重标定特征均值/方差、keep more scale information than BN，未提感受野；后句讲 IN 引入的额外参数与计算成本可忽略，无特征鲁棒性断言。",
+        "confidence": "high"
+      },
+      "auditor_b": {
+        "label": "unsupported",
+        "clause": "§1.3",
+        "reason": "证据只称引入 HIN block 提升了 HINet 的 modeling capacity；claim 断言在每个子网络 encoder 堆叠 HIN Block、扩大各尺度 receptive ﬁeld、提升特征鲁棒性，这些机制与结果在 evidence 和 excerpt 中均无对应物，主题落到未被证据支持的另一套断言上。",
+        "claim_quote": "the receptive ﬁeld at each scale is expanded, and the robustness of fea- tures is also improved",
+        "evidence_quote": "the modeling capacity of HINet is improved",
+        "window_note": "excerpt 前句讲 IN 重校准均值/方差并保留 scale information，后句讲 IN 引入的额外参数与计算成本可忽略；均未提 encoder 堆叠、感受野扩大或特征鲁棒性提升。",
+        "confidence": "medium"
+      },
+      "agreement": true,
+      "adjudicated_label": "unsupported",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "主题/结果错位：evidence 仅称引入 HIN block 提升 modeling capacity；claim 断言在每个子网络 encoder 堆叠 HIN Block、扩大各尺度 receptive ﬁeld、提升特征鲁棒性，这些机制与结果在 evidence 及前后句窗口中均无对应物（§1.3 主干事实落到未被证据支持的另一套断言），判 unsupported。",
+      "spec_clause": "§1.3 主题/结果错位"
+    },
+    {
+      "claim_id": "w3b:n:aioir_018:01",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "unsupported",
+        "clause": "§1.3 / §6.3",
+        "reason": "比较主体被替换：claim 为 DnCNN+，evidence 为 DGUNet+；0.32 dB/0.20 dB、MPRNet、DND/SIDD 均匹配，但主干方法实体错位，证据表格与句子中均无 DnCNN+。",
+        "claim_quote": "DnCNN+ outperforms MPRNet",
+        "evidence_quote": "our DGUNet+ outperforms MPRNet with 0.32 dB and 0.20 dB",
+        "window_note": "前句表格行列列 DeamNet、MPRNet、DGUNet (Ours)、DGUNet+ (Ours)，窗口内不存在 DnCNN+ 行；后句为 Fig. 6 可视化对比。",
+        "confidence": "high"
+      },
+      "auditor_b": {
+        "label": "unsupported",
+        "clause": "§1.3 / §6.3",
+        "reason": "数据集 DND/SIDD、比较对象 MPRNet、数值 0.32 dB/0.20 dB 均命中，但取得该优势的主体被替换：evidence 为 DGUNet+，claim 写成 DnCNN+；主干方法名错位。",
+        "claim_quote": "DnCNN+ outperforms MPRNet by 0.32 dB and 0.20 dB",
+        "evidence_quote": "our DGUNet+ outperforms MPRNet with 0.32 dB and 0.20 dB",
+        "window_note": "excerpt 前表列 DGUNet+ (Ours) 39.91 / 40.12，主体为 DGUNet+；窗口内无 DnCNN+。",
+        "confidence": "high"
+      },
+      "agreement": true,
+      "adjudicated_label": "unsupported",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "比较主体被替换：claim 为 DnCNN+，evidence 为 DGUNet+；0.32 dB/0.20 dB、MPRNet、DND/SIDD 均匹配，但取得该优势的主干方法实体错位，表格与句子中均无 DnCNN+（§1.3 / §6.3），判 unsupported。",
+      "spec_clause": "§1.3 比较主体错位；§6.3 近逐字改写替换方法名"
+    },
+    {
+      "claim_id": "w3b:n:aioir_017:01",
+      "current_gold": "supported",
+      "auditor_a": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "数值与实体命中：HIN 给 PRMID 带来 0.09 dB、给 CycleISP 带来 0.06 dB PSNR 增益；但 \"For every image restoration task\" 全称超出证据的 SIDD denoising 比较范围，该组增益绑定 SIDD 数据集。",
+        "claim_quote": "For every image restoration task",
+        "evidence_quote": "HIN brings 0.09 dB and 0.06 dB in PSNR to PRMID [44] and CycleISP [54] respectively.",
+        "window_note": "表注 \"Comparison of the models with/without HIN on SIDD [1] dataset for denoising\"；后句 \"HIN’s ef- fectiveness is robust to image restoration tasks and model size\" 是鲁棒性泛述，0.09/0.06 dB 增益本身仍绑定 SIDD 去噪设置。",
+        "confidence": "medium"
+      },
+      "auditor_b": {
+        "label": "partial",
+        "clause": "§4",
+        "reason": "数值与实体命中：0.09 dB 对应 PRMID、0.06 dB 对应 CycleISP，PSNR 口径一致；但全称前缀 “For every image restoration task” 超出证据范围，被引比较仅为 SIDD 降噪设置，证据未给全任务数值。",
+        "claim_quote": "For every image restoration task",
+        "evidence_quote": "HIN brings 0.09 dB and 0.06 dB in PSNR to PRMID [44] and CycleISP [54] respectively.",
+        "window_note": "excerpt 表注 “(c) Comparison of the models with/without HIN on SIDD [1] dataset for denoising.”，表内 PRMID 39.30→39.39（+0.09）、CycleISP 39.50→39.56（+0.06）；后句 “robust to image restoration tasks” 为泛化结论，未给全任务数值。",
+        "confidence": "medium"
+      },
+      "agreement": true,
+      "adjudicated_label": "partial",
+      "adjudication": "unanimous_adopted",
+      "adjudication_reason": "数值与实体命中：0.09 dB 对应 PRMID、0.06 dB 对应 CycleISP，PSNR 口径一致；但全称前缀超出证据范围，被引比较仅为 SIDD denoising 设置，0.09/0.06 dB 增益绑定该数据集与任务（§4 增益绑定工作点而 claim 未限定范围），判 partial。",
+      "spec_clause": "§4 增益绑定数据集/任务范围，claim 未限定"
+    }
+  ],
+  "notes": [
+    "本裁决为 PROPOSED，待 gold 所有者（用户）确认；确认前不覆盖任何标签文件，不构成门禁结论。",
+    "两路审计盲包仅含 claim_text/evidence_text/source_excerpt；裁决按 annotation_spec_v2 §1.5 顺序（实体/主题 → 证据可读性 → 条件/范围/权衡覆盖 → supported）独立推理，未参考既有候选标签、评分产物或判官输出。",
+    "auditor_a / auditor_b 字段逐字复制自原审计文件，未改写理由或引文；引文保留 ﬁ/ﬂ 连字与断行连字符。",
+    "唯一分歧 w3b:n:aioir_012:04 按 §5 三句窗口与 §1.2/§3 判 partial；无裁决人偏离双方一致结论的 override。"
+  ]
+}
