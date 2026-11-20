@@ -1,0 +1,578 @@
+{
+  "schema": "p3c-heldout-v2-hardcase-rescore",
+  "status": "PROBE_ONLY / NOT_A_GATE",
+  "human_labels_file": "labels_user.v2_hardcase.json",
+  "n_originals": 101,
+  "human_distribution": {
+    "supported": 98,
+    "partial": 1,
+    "unsupported": 2,
+    "unclear": 0
+  },
+  "judges": {
+    "A_v3": {
+      "n": 101,
+      "agreement": 0.9702970297029703,
+      "p_o": 0.9702970297029703,
+      "p_e": 0.9133418292324282,
+      "kappa": 0.6572398190045244,
+      "pabak": 0.9405940594059405,
+      "wilson95": [
+        0.9162811615791471,
+        0.9898477032989166
+      ],
+      "confusion": {
+        "supported": {
+          "supported": 95,
+          "partial": 2,
+          "unsupported": 0,
+          "unclear": 1
+        },
+        "partial": {
+          "supported": 0,
+          "partial": 1,
+          "unsupported": 0,
+          "unclear": 0
+        },
+        "unsupported": {
+          "supported": 0,
+          "partial": 0,
+          "unsupported": 2,
+          "unclear": 0
+        },
+        "unclear": {
+          "supported": 0,
+          "partial": 0,
+          "unsupported": 0,
+          "unclear": 0
+        }
+      },
+      "human_distribution": {
+        "supported": 98,
+        "partial": 1,
+        "unsupported": 2,
+        "unclear": 0
+      },
+      "judge_distribution": {
+        "supported": 95,
+        "partial": 3,
+        "unsupported": 2,
+        "unclear": 1
+      },
+      "errors": [
+        {
+          "claim_id": "ho2:aioir_010:08",
+          "human": "supported",
+          "judge": "partial",
+          "risk_tags": [
+            "verbatim"
+          ],
+          "claim_head": "However, our method only costs 40% (1.61 / 4.01) Parmas and 59% (15.57 / 26.35) FLOPS."
+        },
+        {
+          "claim_id": "ho2:aioir_006:08",
+          "human": "supported",
+          "judge": "unclear",
+          "risk_tags": [
+            "verbatim"
+          ],
+          "claim_head": "PSNR 19.45 dB 23.85 dB 23.56 dB 23.86 dB Reference Blurry Gao et al."
+        },
+        {
+          "claim_id": "ho2:aioir_009:04",
+          "human": "supported",
+          "judge": "partial",
+          "risk_tags": [
+            "footnote",
+            "verbatim"
+          ],
+          "claim_head": "We train mod- els with Adam[19] optimizer (β1 = 0.9, β2 = 0.9, weight decay 0) for total 200K iterations with the initia"
+        }
+      ],
+      "error_count": 3,
+      "supported_recall": {
+        "correct": 95,
+        "total": 98
+      },
+      "partial_recall": {
+        "correct": 1,
+        "total": 1
+      },
+      "unsupported_recall": {
+        "correct": 2,
+        "total": 2
+      },
+      "fp": 3
+    },
+    "A_v2": {
+      "n": 101,
+      "agreement": 0.9801980198019802,
+      "p_o": 0.9801980198019802,
+      "p_e": 0.9228507009116753,
+      "kappa": 0.7433290978398982,
+      "pabak": 0.9603960396039604,
+      "wilson95": [
+        0.930652470326113,
+        0.9945527917072783
+      ],
+      "confusion": {
+        "supported": {
+          "supported": 96,
+          "partial": 1,
+          "unsupported": 0,
+          "unclear": 1
+        },
+        "partial": {
+          "supported": 0,
+          "partial": 1,
+          "unsupported": 0,
+          "unclear": 0
+        },
+        "unsupported": {
+          "supported": 0,
+          "partial": 0,
+          "unsupported": 2,
+          "unclear": 0
+        },
+        "unclear": {
+          "supported": 0,
+          "partial": 0,
+          "unsupported": 0,
+          "unclear": 0
+        }
+      },
+      "human_distribution": {
+        "supported": 98,
+        "partial": 1,
+        "unsupported": 2,
+        "unclear": 0
+      },
+      "judge_distribution": {
+        "supported": 96,
+        "partial": 2,
+        "unsupported": 2,
+        "unclear": 1
+      },
+      "errors": [
+        {
+          "claim_id": "ho2:aioir_006:08",
+          "human": "supported",
+          "judge": "unclear",
+          "risk_tags": [
+            "verbatim"
+          ],
+          "claim_head": "PSNR 19.45 dB 23.85 dB 23.56 dB 23.86 dB Reference Blurry Gao et al."
+        },
+        {
+          "claim_id": "ho2:aioir_009:04",
+          "human": "supported",
+          "judge": "partial",
+          "risk_tags": [
+            "footnote",
+            "verbatim"
+          ],
+          "claim_head": "We train mod- els with Adam[19] optimizer (β1 = 0.9, β2 = 0.9, weight decay 0) for total 200K iterations with the initia"
+        }
+      ],
+      "error_count": 2,
+      "supported_recall": {
+        "correct": 96,
+        "total": 98
+      },
+      "partial_recall": {
+        "correct": 1,
+        "total": 1
+      },
+      "unsupported_recall": {
+        "correct": 2,
+        "total": 2
+      },
+      "fp": 2
+    },
+    "B": {
+      "n": 101,
+      "agreement": 0.9504950495049505,
+      "p_o": 0.9504950495049505,
+      "p_e": 0.903538868738359,
+      "kappa": 0.48678861788617844,
+      "pabak": 0.9009900990099009,
+      "wilson95": [
+        0.8893042659293906,
+        0.9786718046380176
+      ],
+      "confusion": {
+        "supported": {
+          "supported": 94,
+          "partial": 1,
+          "unsupported": 0,
+          "unclear": 3
+        },
+        "partial": {
+          "supported": 0,
+          "partial": 1,
+          "unsupported": 0,
+          "unclear": 0
+        },
+        "unsupported": {
+          "supported": 0,
+          "partial": 1,
+          "unsupported": 1,
+          "unclear": 0
+        },
+        "unclear": {
+          "supported": 0,
+          "partial": 0,
+          "unsupported": 0,
+          "unclear": 0
+        }
+      },
+      "human_distribution": {
+        "supported": 98,
+        "partial": 1,
+        "unsupported": 2,
+        "unclear": 0
+      },
+      "judge_distribution": {
+        "supported": 94,
+        "partial": 3,
+        "unsupported": 1,
+        "unclear": 3
+      },
+      "errors": [
+        {
+          "claim_id": "ho2:aioir_006:08",
+          "human": "supported",
+          "judge": "unclear",
+          "risk_tags": [
+            "verbatim"
+          ],
+          "claim_head": "PSNR 19.45 dB 23.85 dB 23.56 dB 23.86 dB Reference Blurry Gao et al."
+        },
+        {
+          "claim_id": "ho2:aioir_010:11",
+          "human": "unsupported",
+          "judge": "partial",
+          "risk_tags": [
+            "footnote"
+          ],
+          "claim_head": "Our Retinexformer significantly outperforms state-of- the-art Retinex-based deep learning methods including DUPE (DeepUP"
+        },
+        {
+          "claim_id": "ho2:aioir_006:02",
+          "human": "supported",
+          "judge": "partial",
+          "risk_tags": [
+            "footnote",
+            "qualifier",
+            "verbatim"
+          ],
+          "claim_head": "Speciﬁcally, for the challenging noise level 50 on high-resolution Urban100 dataset [29], Restormer achieves 0.37 dB gai"
+        },
+        {
+          "claim_id": "ho2:aioir_006:04",
+          "human": "supported",
+          "judge": "unclear",
+          "risk_tags": [
+            "verbatim"
+          ],
+          "claim_head": "To reduce the com- putational loads, these methods either apply SA on small spatial windows of size 8×8 around each pixe"
+        },
+        {
+          "claim_id": "ho2:aioir_007:24",
+          "human": "supported",
+          "judge": "unclear",
+          "risk_tags": [
+            "verbatim"
+          ],
+          "claim_head": "GoPro HIDE RealBlur-R RealBlur-J Method PSNR ↑SSIM ↑PSNR ↑SSIM ↑PSNR ↑SSIM ↑PSNR ↑SSIM ↑ Nah et al."
+        }
+      ],
+      "error_count": 5,
+      "supported_recall": {
+        "correct": 94,
+        "total": 98
+      },
+      "partial_recall": {
+        "correct": 1,
+        "total": 1
+      },
+      "unsupported_recall": {
+        "correct": 1,
+        "total": 2
+      },
+      "fp": 4
+    }
+  },
+  "duplicate_consistency": {
+    "A_v3": {
+      "matches": 11,
+      "pairs": 12,
+      "detail": [
+        {
+          "dup": "ho2:aioir_006:31",
+          "orig": "ho2:aioir_006:25",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_009:26",
+          "orig": "ho2:aioir_009:04",
+          "dup_label": "supported",
+          "orig_label": "partial",
+          "match": false
+        },
+        {
+          "dup": "ho2:aioir_009:27",
+          "orig": "ho2:aioir_009:17",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_007:27",
+          "orig": "ho2:aioir_007:24",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_007:26",
+          "orig": "ho2:aioir_007:12",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_007:28",
+          "orig": "ho2:aioir_007:25",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:28",
+          "orig": "ho2:aioir_006:11",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:27",
+          "orig": "ho2:aioir_006:10",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:29",
+          "orig": "ho2:aioir_006:22",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:26",
+          "orig": "ho2:aioir_006:01",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:30",
+          "orig": "ho2:aioir_006:24",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_008:25",
+          "orig": "ho2:aioir_008:02",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        }
+      ]
+    },
+    "A_v2": {
+      "matches": 11,
+      "pairs": 12,
+      "detail": [
+        {
+          "dup": "ho2:aioir_006:31",
+          "orig": "ho2:aioir_006:25",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_009:26",
+          "orig": "ho2:aioir_009:04",
+          "dup_label": "supported",
+          "orig_label": "partial",
+          "match": false
+        },
+        {
+          "dup": "ho2:aioir_009:27",
+          "orig": "ho2:aioir_009:17",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_007:27",
+          "orig": "ho2:aioir_007:24",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_007:26",
+          "orig": "ho2:aioir_007:12",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_007:28",
+          "orig": "ho2:aioir_007:25",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:28",
+          "orig": "ho2:aioir_006:11",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:27",
+          "orig": "ho2:aioir_006:10",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:29",
+          "orig": "ho2:aioir_006:22",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:26",
+          "orig": "ho2:aioir_006:01",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:30",
+          "orig": "ho2:aioir_006:24",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_008:25",
+          "orig": "ho2:aioir_008:02",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        }
+      ]
+    },
+    "B": {
+      "matches": 12,
+      "pairs": 12,
+      "detail": [
+        {
+          "dup": "ho2:aioir_006:31",
+          "orig": "ho2:aioir_006:25",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_009:26",
+          "orig": "ho2:aioir_009:04",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_009:27",
+          "orig": "ho2:aioir_009:17",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_007:27",
+          "orig": "ho2:aioir_007:24",
+          "dup_label": "unclear",
+          "orig_label": "unclear",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_007:26",
+          "orig": "ho2:aioir_007:12",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_007:28",
+          "orig": "ho2:aioir_007:25",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:28",
+          "orig": "ho2:aioir_006:11",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:27",
+          "orig": "ho2:aioir_006:10",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:29",
+          "orig": "ho2:aioir_006:22",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:26",
+          "orig": "ho2:aioir_006:01",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_006:30",
+          "orig": "ho2:aioir_006:24",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        },
+        {
+          "dup": "ho2:aioir_008:25",
+          "orig": "ho2:aioir_008:02",
+          "dup_label": "supported",
+          "orig_label": "supported",
+          "match": true
+        }
+      ]
+    }
+  }
+}

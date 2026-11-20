@@ -2,6 +2,8 @@
 
 本目录是第二批 held-out 标注包，由 5 个**新登记、未进入 dev 池**的图像 restoration 论文各跑 1 次 Supervisor 后离线渲染、双重去重建包。建包全程 **0 API**（建包阶段不读 key、不调模型、不联网；证据库只读打开）。
 
+> **2026-11-21 结果**：probe + 8 条 hard-case 人工裁定已完成。按 `labels_user.v2_hardcase.json`（101 条：98 supported / 1 partial / 2 unsupported）：**A V2 99/101、κ 0.7433；A v3 98/101、κ 0.6572；B 96/101、κ 0.4868**。A V2 为当前最优描述性判官，但本批仍 **`PROBE_ONLY / NOT_A_GATE`**，gate 维持 `SCREENING_ONLY`。详见 `HARDCASE_RESCORE.md` 与 `PROBE_REPORT.md`。
+
 ## 纪律
 
 - 包内**不含**判官输出、gold 答案、人工/子代理标签；`annotation_sheet.csv` 的 `label` / `notes` 列全部留空待标。
@@ -68,7 +70,8 @@
 - 工作量估算：101 条原条目，按每条 40–60 秒，约 **67–101 分钟**；12 条盲重复用于一致性复检，另约 **6 分钟**；合计约 **1.2–1.8 小时**（不含争议复核与二次抽检）。
 - 复核步骤见 `annotation_review.md` 末节。
 
-## 9. 本批未执行
+## 9. 执行状态（2026-11-21）
 
-- 未跑 Baseline A/B 与 report-level judge；未读取/打印任何 provider key；raw 记录已脱敏。
-- 未追加第 6 篇 seed；未用第一批旧语料回捞补数；未 commit。
+- 已跑 A v3 / A V2 / B 三方 probe（30 次 group 调用、215,254 tokens），见 `PROBE_REPORT.md`；**未因结果修改任何 prompt**。
+- 已完成 8 条 hard-case 人工裁定与本地重评分，见 `HARDCASE_RESCORE.md` 与 `probe/hardcase_rescore.json`。
+- 未追加第 6 篇 seed；未用第一批旧语料回捞补数；**gate 未动，仍 `SCREENING_ONLY`**。

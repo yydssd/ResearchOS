@@ -2,6 +2,8 @@
 
 > **状态：`PROBE_ONLY / NOT_A_GATE`** — 本批仅作为 specificity / probe 运行，**不恢复门禁**，
 > 不产出 `MEASURED_CANDIDATE` 结论；未因 probe 结果修改任何 prompt。
+>
+> **2026-11-21 hard-case 裁定更新**：8 条人工标签已回填（`010:11` unsupported、`010:25` partial、`010:08` supported，其余 5 条 supported）。按 `labels_user.v2_hardcase.json` 重评：**A V2 99/101、κ 0.7433；A v3 98/101、κ 0.6572；B 96/101、κ 0.4868**；A V2 为当前最优描述性判官，但仍是 `PROBE_ONLY / NOT_A_GATE`。详见 `HARDCASE_RESCORE.md`。
 
 - HEAD：`4526685`；模型：`deepseek-flash`，temperature 0；判官 profile 冻结未改。
 - 样本：113 行 = 101 条唯一原件 + 12 条盲重复副本。
@@ -25,6 +27,8 @@
 | ho2:aioir_010:25 | supported | supported | 实质 diff |
 | ho2:aioir_007:20 | supported | supported | 仅空白/换行差异，按 supported |
 | ho2:aioir_006:04 | supported | supported | 仅空白/换行差异，按 supported |
+
+> **2026-11-21 更新**：8 条 hard-case 复核后，`010:11` 改为 **unsupported**、`010:25` 改为 **partial**；`010:08` 等其余 6 条维持 supported。本报告 §1.1 是当时 diff 口径，最终标签以 `labels_user.v2_hardcase.json` 为准，见 `HARDCASE_RESCORE.md`。
 
 ### 1.2 原件风险标签计数（101 条口径）
 
