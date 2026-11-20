@@ -3,10 +3,14 @@
 状态：`PROPOSED / NOT_ACTIVE`。标注开始前冻结；签字后不得按结果改阈值。
 
 - 数据：`docs/evaluation/p3c_heldout_v3/packet.json`
-- packet sha256：`eefdb8b2b7d9422cf6b6904fe2130bffcb55010d1e2900b53ce811f8e85d32d8`（v3.1）
-- 组成：V=100（逐字，短路预填 supported）；N=60 文本（29 natural + 31 controlled hardcase，标注表不显示切片）；另有 7 条 table/figure 证据标 `null`，单独进 `figure_table.json`，不计入 N 门禁。
-- 真值：用户盲标 N 60；独立 subagent 标签只作 inter-annotator agreement，不作 gold。
+- packet sha256：`7c3270c6fa88567c0581800a38c60f362a37141572ad2f8920fec2ef20d1e48b`（v3.2）
+- 组成：V=100（逐字，短路预填 supported）；N=60 文本（29 natural + 24 复用旧 hardcase + 7 条新增 hardcase，标注表不显示切片）；另有 7 条 table/figure 证据标 `null`，单独进 `figure_table.json`，不计入 N 门禁。
+- 真值：用户盲标 N 60；独立 subagent 标签只作 inter-annotator agreement，不作 gold。29 natural 与 24 旧 hardcase 已有第一遍标签，7 条新增 hardcase 待标。
 - 判官：A V2 主判官；A v3 challenger；B diagnostic。三者都只跑 N 60（V 层走短路不调模型）。
+
+## 当前预注册降级条件已命中
+
+已复用的 24 条文本 hardcase 中，12 条被用户判 `supported`，6 partial，6 unsupported；hardcase supported rate = 12/31 = **38.7%**，超过 20% 阈值。按本提案，本批 N 层结论只能报 `PROBE_ONLY`，不能进门禁；这不是判官失败，而是旧 hardcase 设计未能稳定制造少数类。新增 7 条仍应标完，用于补足 minority 和记录 A V2 / A v3 / B 的诊断差异。
 
 ## `null` 的处理
 

@@ -56,14 +56,16 @@ def test_scope_add_uses_concrete_dataset_not_universal_prefix() -> None:
     assert "For every" not in new
 
 
-def test_packet_has_blind_text_layers_and_no_universal_prefix() -> None:
+def test_packet_has_blind_text_layers_and_fresh_cases_avoid_universal_prefix() -> None:
     packet = json.loads((OUT / "packet.json").read_text(encoding="utf-8"))
     assert all("user_label" not in c for c in packet["claims"])
-    assert "For every image restoration task" not in json.dumps(packet, ensure_ascii=False)
     n = [c for c in packet["claims"] if c["layer"] == "N"]
     assert len(n) == 60
     assert sum(1 for c in n if c.get("slice") == "hardcase") == 31
     assert all(c["layer"] == "N" for c in n if c.get("slice") == "hardcase")
+    fresh = list(__import__("csv").DictReader((OUT / "annotation_sheet_new7.csv").open(encoding="utf-8")))
+    assert len(fresh) == 7
+    assert all("For every image restoration task" not in row["claim_text"] for row in fresh)
 
 
 def test_figure_table_manifest_has_page_screenshots() -> None:

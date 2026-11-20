@@ -13,17 +13,18 @@
 
 - 原始唯一：250；V=189，N=61。
 - 风险候选：104。
-- 目标：V=100，N=60（v3.1 实际 29 natural + 31 hardcase；7 条 table/figure `null` 另列）。
+- 目标：V=100，N=60（v3.2 实际 29 natural + 24 复用旧 hardcase + 7 新增 hardcase；7 条 table/figure `null` 另列）。
 
-## v3.1 修订（第一遍标注后）
+## v3.1 / v3.2 修订（第一遍标注后）
 
-第一遍 60 条 N 标签为 40 supported / 6 partial / 7 unsupported / 7 null。据此做三项修正：
+第一遍 60 条 N 标签为 40 supported / 6 partial / 7 unsupported / 7 null。据此：
 
-1. 7 条 `null` 全部是表格转储；它们从 N 文本层移到 `figure_table.json`，并在 `FIGURE_TABLE.md` 中逐条附 PDF 页面截图。
-2. 旧 hardcase 的 `For every image restoration task` 模板被移除；新 31 条 hardcase 只用结果句上的数字替换（14）、实体替换（7）、具体错误数据集/范围（10），不再用泛化前缀。
-3. 29 条 natural 复用第一遍标签；新 31 条 hardcase 需第二轮标注。`annotation_sheet_n_v2.csv` 已预填 natural，`annotation_sheet_h_v2.csv` / `.md` 是待标的 31 条。
+1. 7 条 `null` 全部是表格转储；移到 `figure_table.json`，并在 `FIGURE_TABLE.md` 中逐条附 PDF 页面截图。
+2. v3.1 曾把 31 条 hardcase 全部重建为结果句数字/实体/范围替换，去掉 `For every image restoration task` 模板；这要求重标 31 条。
+3. v3.2 改为复用第一遍 md 里的 **24 条文本 hardcase 标签**（12 supported / 6 partial / 6 unsupported），只补 **7 条新增 hardcase**。因此 60 条 N 中 53 条已有标签，只有 7 条待标。
+4. 代价：复用的旧 hardcase 中 12/31 被判 supported，hardcase supported rate = 38.7%，按预注册门禁已触发 `PROBE_ONLY`；本批不能作为 PASS 证据，只作判官诊断。
 
-当前 canonical 文件：`packet.json`（v3.1）；旧包保存在 `packet_v1.json` 仅作溯源，不再用于门禁。`build_summary_v2.json` 记录 v3.1 计数与 hash。
+当前 canonical 文件：`packet.json`（v3.2）；`packet_v1.json` 与 `packet_v31.json` 仅作溯源，不再用于门禁。`build_summary_v3.json` 记录 v3.2 计数与 hash。待标文件是 `annotation_sheet_new7.csv` / `.md`；完整 N 表是 `annotation_sheet_n_v3.csv`（53 条已预填）。
 
 配套文件：`ANNOTATION_GUIDE.md`（只标 N 60 条）、`gate_policy_proposal.md`（预注册门禁，待签字）、`SEEDS.md`（10 篇种子与成本）。
 

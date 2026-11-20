@@ -1,0 +1,28 @@
+{
+  "fresh_hardcase_types": {
+    "entity_swap": 1,
+    "number_swap": 2,
+    "scope_add": 4
+  },
+  "n_labels": {
+    "": 7,
+    "partial": 6,
+    "supported": 40,
+    "unsupported": 7
+  },
+  "packet_sha256": "7c3270c6fa88567c0581800a38c60f362a37141572ad2f8920fec2ef20d1e48b",
+  "reused_hardcase_labels": {
+    "partial": 6,
+    "supported": 12,
+    "unsupported": 6
+  },
+  "schema": "p3c-heldout-v3.2-build",
+  "selected": {
+    "N": 60,
+    "N_fresh_hardcase": 7,
+    "N_natural": 29,
+    "N_reused_hardcase": 24,
+    "V": 100,
+    "table_figure": 7
+  }
+}
