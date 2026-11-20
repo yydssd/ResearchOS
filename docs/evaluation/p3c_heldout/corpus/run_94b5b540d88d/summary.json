@@ -1,0 +1,23 @@
+{
+  "aioir_001": {
+    "run_id": "run_94b5b540d88d",
+    "status": "RENDERED",
+    "report_claim_count": 12,
+    "report_critical_fact_coverage": 0.6666666666666666,
+    "report_verbatim_rate": 1.0,
+    "report_citation_locatability": 1.0,
+    "report_source_coverage": 1.0,
+    "report_completeness": 0.6666666666666666,
+    "report_citation_support": "NOT_MEASURED",
+    "report_concision": 364.0,
+    "ledger_claim_count": 217,
+    "ledger_claim_kind_counts": {
+      "method": 17,
+      "finding": 132,
+      "truncated": 45,
+      "table_fragment": 11,
+      "quantitative": 8,
+      "figure_caption": 4
+    }
+  }
+}

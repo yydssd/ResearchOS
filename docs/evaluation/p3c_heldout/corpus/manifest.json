@@ -1,0 +1,481 @@
+{
+  "schema": "p3c-heldout-corpus-manifest-v1",
+  "note": "Preserved extractive (superscript-number-free) P8 reports rendered offline by scripts/render_p8_reports.py. These are the 13 reports behind RESULT_1ST_BATCH.md (156 raw findings -> 114 dev duplicates -> n=39). No API calls were made to produce them.",
+  "created_utc": "2026-11-20T07:54:34.175257+00:00",
+  "move": {
+    "from": "docs/evaluation/p3c_heldout/reports/",
+    "to": "docs/evaluation/p3c_heldout/corpus/"
+  },
+  "run_count": 13,
+  "total_report_claims": 156,
+  "runs": [
+    {
+      "run_id": "run_06f37fb4ef51",
+      "db": "reports/bench-p8-round2",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_06f37fb4ef51/aioir_002.md",
+        "docs/evaluation/p3c_heldout/reports/run_06f37fb4ef51/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_002.md",
+          "size": 4348,
+          "sha256": "fa5fd4f7616a6b3c49d736ec15a3358d4ea7cc5abfa7f8aa38eea1eb0079762c",
+          "mtime_utc": "2026-11-20T06:27:16.036804+00:00",
+          "task_id": "aioir_002",
+          "md_lines": 41,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 655,
+          "sha256": "ec32a76e1c975a6a50963bc41518dbf866ed723f067d739a8c4f53ecfcf1cec0",
+          "mtime_utc": "2026-11-20T06:27:16.157897+00:00",
+          "task_id": "aioir_002",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_002"
+      ],
+      "report_claim_counts": {
+        "aioir_002": 12
+      },
+      "total_report_claims": 12
+    },
+    {
+      "run_id": "run_07a02126c1ae",
+      "db": "reports/bench-p8-round2",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_07a02126c1ae/aioir_001.md",
+        "docs/evaluation/p3c_heldout/reports/run_07a02126c1ae/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_001.md",
+          "size": 4392,
+          "sha256": "21576558bba1887b95c68938b8e66959e9ad349dc928f5ccd25381f289e0ac89",
+          "mtime_utc": "2026-11-20T06:27:12.546033+00:00",
+          "task_id": "aioir_001",
+          "md_lines": 41,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 645,
+          "sha256": "55c1fbaf1447dc12864173e545a2c2694627375e328117b4471cdc38aaabc092",
+          "mtime_utc": "2026-11-20T06:27:12.682260+00:00",
+          "task_id": "aioir_001",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_001"
+      ],
+      "report_claim_counts": {
+        "aioir_001": 12
+      },
+      "total_report_claims": 12
+    },
+    {
+      "run_id": "run_0ef4872760a6",
+      "db": "reports/bench-p8-round3/final-a",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_0ef4872760a6/aioir_003.md",
+        "docs/evaluation/p3c_heldout/reports/run_0ef4872760a6/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_003.md",
+          "size": 4083,
+          "sha256": "370ae67479eaa843dc4b11940141fb7703b28c42667487391295416703ae230d",
+          "mtime_utc": "2026-11-20T06:27:29.264807+00:00",
+          "task_id": "aioir_003",
+          "md_lines": 40,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 627,
+          "sha256": "29c038e825bd7aa978bf283ee3358e939d0d5064512a0f56d33fb3d2d9d48fdf",
+          "mtime_utc": "2026-11-20T06:27:29.423957+00:00",
+          "task_id": "aioir_003",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_003"
+      ],
+      "report_claim_counts": {
+        "aioir_003": 12
+      },
+      "total_report_claims": 12
+    },
+    {
+      "run_id": "run_3f97c8b19ced",
+      "db": "reports/bench-p8-round3/run1",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_3f97c8b19ced/aioir_001.md",
+        "docs/evaluation/p3c_heldout/reports/run_3f97c8b19ced/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_001.md",
+          "size": 4307,
+          "sha256": "66a1f07fdd310f2dc573d1544fa34046c1d39b41cd1b33716b965db72092187d",
+          "mtime_utc": "2026-11-20T06:27:39.221037+00:00",
+          "task_id": "aioir_001",
+          "md_lines": 41,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 656,
+          "sha256": "0cc33a308a7912ca65e1a969cbc69209ba13cfe116d1b59f28e0592ccadeaff9",
+          "mtime_utc": "2026-11-20T06:27:39.367932+00:00",
+          "task_id": "aioir_001",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_001"
+      ],
+      "report_claim_counts": {
+        "aioir_001": 12
+      },
+      "total_report_claims": 12
+    },
+    {
+      "run_id": "run_484d45633b4a",
+      "db": "reports/bench-p8-round3/final2-a",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_484d45633b4a/aioir_001.md",
+        "docs/evaluation/p3c_heldout/reports/run_484d45633b4a/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_001.md",
+          "size": 4443,
+          "sha256": "edaaac96ecc56629858f4716d0e077a9741e773c0ec32de7a1c237933ad6ff28",
+          "mtime_utc": "2026-11-20T06:27:32.449017+00:00",
+          "task_id": "aioir_001",
+          "md_lines": 41,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 645,
+          "sha256": "b397089f1d41e0b57f6c604de4b91e883365d31a1229c50d42414949aed6e7ca",
+          "mtime_utc": "2026-11-20T06:27:32.595427+00:00",
+          "task_id": "aioir_001",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_001"
+      ],
+      "report_claim_counts": {
+        "aioir_001": 12
+      },
+      "total_report_claims": 12
+    },
+    {
+      "run_id": "run_74465498b8b5",
+      "db": "reports/bench-p8-round3/final2-a",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_74465498b8b5/aioir_004.md",
+        "docs/evaluation/p3c_heldout/reports/run_74465498b8b5/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_004.md",
+          "size": 3811,
+          "sha256": "728a69045f6cd9b4f688903e9a8d98148f8aab72e0df14463e7b4a78aad94c38",
+          "mtime_utc": "2026-11-20T06:27:36.156025+00:00",
+          "task_id": "aioir_004",
+          "md_lines": 40,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 626,
+          "sha256": "a16283826ef9e7b07355bdd5281a5f33990a9f7110137a39ab2a05b0dd7d2865",
+          "mtime_utc": "2026-11-20T06:27:36.268512+00:00",
+          "task_id": "aioir_004",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_004"
+      ],
+      "report_claim_counts": {
+        "aioir_004": 12
+      },
+      "total_report_claims": 12
+    },
+    {
+      "run_id": "run_78d6fc421297",
+      "db": "reports/bench-p8-round3/final-a",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_78d6fc421297/aioir_001.md",
+        "docs/evaluation/p3c_heldout/reports/run_78d6fc421297/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_001.md",
+          "size": 4371,
+          "sha256": "463d87528800236d6c18512556da26be73e70e0ee8a8d2f4c71eee049f76e35d",
+          "mtime_utc": "2026-11-20T06:27:22.703543+00:00",
+          "task_id": "aioir_001",
+          "md_lines": 41,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 644,
+          "sha256": "af1dc810c3e6426bb22e7b5bc327870471c4859d84eb0c92b02d529252b8ebbf",
+          "mtime_utc": "2026-11-20T06:27:22.849652+00:00",
+          "task_id": "aioir_001",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_001"
+      ],
+      "report_claim_counts": {
+        "aioir_001": 12
+      },
+      "total_report_claims": 12
+    },
+    {
+      "run_id": "run_94b5b540d88d",
+      "db": "reports/bench-p8",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_94b5b540d88d/aioir_001.md",
+        "docs/evaluation/p3c_heldout/reports/run_94b5b540d88d/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_001.md",
+          "size": 4419,
+          "sha256": "3ae0377c699305c991e9c5577b5385314eb9ff69666b6a913981ca382a4d72f3",
+          "mtime_utc": "2026-11-20T06:27:05.978299+00:00",
+          "task_id": "aioir_001",
+          "md_lines": 41,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 644,
+          "sha256": "f08f7106a2210eb9785575c74f6cad11b35240b0a69263457ccf5b96bcbeeb55",
+          "mtime_utc": "2026-11-20T06:27:06.103978+00:00",
+          "task_id": "aioir_001",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_001"
+      ],
+      "report_claim_counts": {
+        "aioir_001": 12
+      },
+      "total_report_claims": 12
+    },
+    {
+      "run_id": "run_a946360729c8",
+      "db": "reports/bench-p8-round3/final-a",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_a946360729c8/aioir_002.md",
+        "docs/evaluation/p3c_heldout/reports/run_a946360729c8/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_002.md",
+          "size": 3933,
+          "sha256": "756f7b47d4656079f15388c9a933284cd7dae3e3c96a47b5e0a8a2ab62f8cf00",
+          "mtime_utc": "2026-11-20T06:27:25.729469+00:00",
+          "task_id": "aioir_002",
+          "md_lines": 41,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 644,
+          "sha256": "78bae7de4d6195ea3908a8df8f7dd1f260b874c09a2c730dc7aa049f1a532b58",
+          "mtime_utc": "2026-11-20T06:27:25.858136+00:00",
+          "task_id": "aioir_002",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_002"
+      ],
+      "report_claim_counts": {
+        "aioir_002": 12
+      },
+      "total_report_claims": 12
+    },
+    {
+      "run_id": "run_c55a512222df",
+      "db": "reports/bench-p8",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_c55a512222df/aioir_003.md",
+        "docs/evaluation/p3c_heldout/reports/run_c55a512222df/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_003.md",
+          "size": 4057,
+          "sha256": "6d62cb77d4b4ff67d152e1b1f4360439a362f1399978592447af3dedeedf47d0",
+          "mtime_utc": "2026-11-20T06:27:09.471501+00:00",
+          "task_id": "aioir_003",
+          "md_lines": 40,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 627,
+          "sha256": "042f50481106b7560059660d00ab652e4ef12ab1d1aeb59d1e724529efa41b4f",
+          "mtime_utc": "2026-11-20T06:27:09.623448+00:00",
+          "task_id": "aioir_003",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_003"
+      ],
+      "report_claim_counts": {
+        "aioir_003": 12
+      },
+      "total_report_claims": 12
+    },
+    {
+      "run_id": "run_ddd99514ea87",
+      "db": "reports/bench-p8-round3/final-b",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_ddd99514ea87/aioir_001.md",
+        "docs/evaluation/p3c_heldout/reports/run_ddd99514ea87/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_001.md",
+          "size": 4349,
+          "sha256": "1ef319b332628b54edd01144b59e521f3a86adfd84fd21254bf5b97cc71e5012",
+          "mtime_utc": "2026-11-20T06:27:46.092170+00:00",
+          "task_id": "aioir_001",
+          "md_lines": 41,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 656,
+          "sha256": "8598bc9cff523c7fd53ae74099dfcc4da175fb446e63e93d314d5301c8393f15",
+          "mtime_utc": "2026-11-20T06:27:46.239855+00:00",
+          "task_id": "aioir_001",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_001"
+      ],
+      "report_claim_counts": {
+        "aioir_001": 12
+      },
+      "total_report_claims": 12
+    },
+    {
+      "run_id": "run_ea9cd3c040fb",
+      "db": "reports/bench-p8-round2",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_ea9cd3c040fb/aioir_004.md",
+        "docs/evaluation/p3c_heldout/reports/run_ea9cd3c040fb/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_004.md",
+          "size": 3927,
+          "sha256": "7de2ced329cf680bd33dd042cec51bef493a96e977e977e2d53ee4089a85268d",
+          "mtime_utc": "2026-11-20T06:27:19.063447+00:00",
+          "task_id": "aioir_004",
+          "md_lines": 40,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 626,
+          "sha256": "5e7410399b6f00ad36234b368b601d8599f6bfc76691cb2f36f0352c99ef337a",
+          "mtime_utc": "2026-11-20T06:27:19.200783+00:00",
+          "task_id": "aioir_004",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_004"
+      ],
+      "report_claim_counts": {
+        "aioir_004": 12
+      },
+      "total_report_claims": 12
+    },
+    {
+      "run_id": "run_f9d6c7f9d231",
+      "db": "reports/bench-p8-round3/run1",
+      "source_paths": [
+        "docs/evaluation/p3c_heldout/reports/run_f9d6c7f9d231/aioir_003.md",
+        "docs/evaluation/p3c_heldout/reports/run_f9d6c7f9d231/summary.json"
+      ],
+      "files": [
+        {
+          "file": "aioir_003.md",
+          "size": 4118,
+          "sha256": "6fc558341eb448caab70f7c015ed890a6d96c7bb01ef856121d3045a526127e0",
+          "mtime_utc": "2026-11-20T06:27:42.909630+00:00",
+          "task_id": "aioir_003",
+          "md_lines": 40,
+          "run_id_in_doc": null
+        },
+        {
+          "file": "summary.json",
+          "size": 627,
+          "sha256": "9ee148c6b1c91f58af6fdd7d7fd026a74f4e1382f49e921cc6a6569d50c16cbe",
+          "mtime_utc": "2026-11-20T06:27:43.063463+00:00",
+          "task_id": "aioir_003",
+          "report_claim_count": 12,
+          "report_verbatim_rate": 1.0,
+          "report_citation_support": "NOT_MEASURED"
+        }
+      ],
+      "tasks": [
+        "aioir_003"
+      ],
+      "report_claim_counts": {
+        "aioir_003": 12
+      },
+      "total_report_claims": 12
+    }
+  ]
+}
