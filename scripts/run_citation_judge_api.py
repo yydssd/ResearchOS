@@ -160,6 +160,20 @@ STRICT_A_V2_PROMPT = (
 )
 STRICT_A_V2_HOLDOUT_PROMPT = STRICT_A_V2_BODY + _STRICT_EXAMPLES_HEADER + _STRICT_EX3
 
+_STRICT_V3_AMENDMENT = """## Trade-off framing and operational qualifiers (after the V2 scope check)
+
+Read the cited result with how the evidence frames it, not only its numbers.
+
+- Trade-off or cost frame. If the evidence frames the result as a trade-off or a cost (the lead-in names the trade-off, or says the gain carries a stated downside), and the claim reports only the gain or number and drops that frame, so a reader would take it as an unqualified improvement rather than a measured trade-off, qualifier = dropped by the claim -> partial. If the claim reports neutrally without strengthening the conclusion, this rule leaves the label unchanged.
+- Load-bearing operating condition. If the sentence before the evidence states the operating point the number or comparison was measured at (steps, configuration, precision, data split, sampling or noise setting), and the claim states it without that limit or scope, treat it as load-bearing only when it changes the meaning of the cited quantity or comparison -> partial. If it only names the shared table, section or benchmark, it is background -> supported when entity, quantity and comparison match.
+- Do not over-flag missing settings. A missing configuration detail alone is not enough for partial. Ask: Would a reader who saw only the claim draw a stronger or different conclusion about this quantity or comparison? Only if yes is the qualifier load-bearing -> partial; otherwise it is background and the existing boundaries decide.
+- Repeated or contained sentence. A repeated or contained claim, keeping its own cost/limitation/trade-off framing, is supported when entity, quantity and comparison match; neighbouring-sentence conditions are background, not dropped qualifiers. This overrides the V2 near-verbatim auto-downgrade. A rephrase that keeps the evidence's framing does not lower the label; dropping that framing is decided by the trade-off rule above, not by rephrasing. Footnote exception stands: invalidating cited numbers stays partial.
+
+Label boundaries, the footnote rule and the V2 scope check above are unchanged.
+"""
+
+STRICT_A_V3_PROMPT = STRICT_A_V2_PROMPT + "\n\n" + _STRICT_V3_AMENDMENT
+
 _B_FOOTNOTE_AMENDMENT = """## Footnote and correction check (read this before labelling)
 
 After reading the cited sentence, also read the sentences immediately after it inside `source_excerpt`, including any printed footnote, reference note or editorial caveat.
@@ -185,6 +199,7 @@ PROMPT_PROFILES = {
     "strict-a-holdout": STRICT_A_HOLDOUT_PROMPT,
     "strict-a-v2": STRICT_A_V2_PROMPT,
     "strict-a-v2-holdout": STRICT_A_V2_HOLDOUT_PROMPT,
+    "strict-a-v3": STRICT_A_V3_PROMPT,
     "b-strict-footnote": B_STRICT_FOOTNOTE_PROMPT,
 }
 PROFILE_SUFFIXES = {
@@ -193,6 +208,7 @@ PROFILE_SUFFIXES = {
     "strict-a-holdout": ".strict-holdout",
     "strict-a-v2": ".strict-v2",
     "strict-a-v2-holdout": ".strict-v2-holdout",
+    "strict-a-v3": ".strict-v3",
     "b-strict-footnote": ".strict-footnote",
 }
 

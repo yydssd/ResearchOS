@@ -1,0 +1,43 @@
+{
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "calls": [
+    {
+      "completion_tokens": 3813,
+      "group": 1,
+      "model_returned": "deepseek-flash",
+      "n": 13,
+      "prompt_tokens": 5308
+    }
+  ],
+  "labels": {
+    "exp:ledger:aioir_002:02": "supported",
+    "exp:ledger:aioir_002:11": "supported",
+    "exp:ledger:aioir_003:10": "unsupported",
+    "exp:ledger:aioir_004:03": "partial",
+    "exp:offline:aioir_001:03": "supported",
+    "exp:offline:aioir_002:02": "supported",
+    "x2:report:aioir_002:01": "supported",
+    "x2:report:aioir_002:02": "supported",
+    "x2:report:aioir_002:04": "supported",
+    "x2:report:aioir_003:04": "partial",
+    "x2:report:aioir_004:03": "partial",
+    "x2:report:aioir_004:08": "supported",
+    "x2:report:aioir_005:01": "partial"
+  },
+  "model": "deepseek-flash",
+  "reasons": {
+    "exp:ledger:aioir_002:02": "entity=match; quantity=match(1.13 dB); qualifier=background(task-specific comparison); comparison=match -> supported",
+    "exp:ledger:aioir_002:11": "entity=match; quantity=match(24.75 dB); qualifier=kept,contained diffusion-step sentence background; comparison=n/a -> s",
+    "exp:ledger:aioir_003:10": "entity=mismatch(window-size ablation, not encoder/decoder); quantity=missing; qualifier=n/a; comparison=n/a -> unsupport",
+    "exp:ledger:aioir_004:03": "entity=match; quantity=match; qualifier=mismatch([100] results incorrect per footnote); comparison=match -> partial",
+    "exp:offline:aioir_001:03": "entity=match; quantity=match(0.22/0.36/1.01 dB); qualifier=kept(trade-off framing); comparison=match -> supported",
+    "exp:offline:aioir_002:02": "entity=match; quantity=match(1.13 dB); qualifier=background(task-specific comparison); comparison=match -> supported",
+    "x2:report:aioir_002:01": "entity=match(ADSM); quantity=match(0.37 dB); qualifier=background(RESIDE-6K); comparison=match(DehazeFormer) -> supporte",
+    "x2:report:aioir_002:02": "entity=match; quantity=match(1.13 dB); qualifier=background(Table IIc); comparison=match(WeatherDiff) -> supported",
+    "x2:report:aioir_002:04": "entity=match; quantity=match(256x256); qualifier=match(inference stage); comparison=n/a -> supported",
+    "x2:report:aioir_003:04": "entity=match; quantity=match(0.22/0.36/1.01 dB); qualifier=dropped(trade-off frame); comparison=match -> partial",
+    "x2:report:aioir_004:03": "entity=match; quantity=match; qualifier=mismatch([100] results incorrect per footnote); comparison=match -> partial",
+    "x2:report:aioir_004:08": "entity=match(AnyIR); quantity=match(41-42s->30s,>25%); qualifier=background(3-degradation set); comparison=match -> supp",
+    "x2:report:aioir_005:01": "entity=match; quantity=match(24.75 dB); qualifier=missing(reducing diffusion steps); comparison=n/a -> partial"
+  }
+}

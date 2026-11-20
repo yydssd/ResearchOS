@@ -1,0 +1,36 @@
+{
+  "profile": "strict-a-v3",
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "n_claims": 13,
+  "calls": 1,
+  "retries": 0,
+  "errors": [],
+  "wall_ms": 26347,
+  "prompt_sha256": "ab80c2b780e2467a7819e8f304fc4ed6b49132f581271b8e1d4498a06e398392",
+  "tokens": {
+    "prompt_tokens": 5308,
+    "completion_tokens": 3813,
+    "total_tokens": 9121,
+    "cached_tokens": 1536,
+    "reasoning_tokens": 3112
+  },
+  "groups": [
+    {
+      "completion_tokens": 3813,
+      "group": 1,
+      "model_returned": "deepseek-flash",
+      "n": 13,
+      "prompt_tokens": 5308
+    }
+  ],
+  "smoke_pass": false,
+  "failures": [
+    {
+      "claim_id": "exp:offline:aioir_001:03",
+      "expected": "partial",
+      "predicted": "supported",
+      "reason": "entity=match; quantity=match(0.22/0.36/1.01 dB); qualifier=kept(trade-off framing); comparison=match -> supported"
+    }
+  ]
+}

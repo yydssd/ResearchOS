@@ -70,6 +70,71 @@ V2_GUARD_TEXTS = (
     "## Four elements to compare",
 )
 
+# V3: V2 verbatim + a trade-off / qualifier amendment appended after the full
+# V2 prompt. The V2 body and examples are untouched; the only delta is the
+# amendment string.
+V3_LEN = 9580
+V3_AMENDMENT_LEN = 2069
+V3_SHA256 = (
+    "ab80c2b780e2467a7819e8f304fc4ed6b49132f581271b8e1d4498a06e398392"
+)
+
+# V3 amendment rule strings that must survive verbatim.
+V3_RULE_TEXTS = (
+    "Trade-off or cost frame",
+    "Load-bearing operating condition",
+    "Do not over-flag missing settings",
+    "Would a reader who saw only the claim draw a stronger or different conclusion",
+    "Repeated or contained sentence",
+    "overrides the V2 near-verbatim auto-downgrade",
+    "A rephrase that keeps the evidence's framing",
+    "dropping that framing is decided by the trade-off rule above",
+    "Footnote exception stands",
+    "qualifier = dropped by the claim",
+)
+
+# Claim ids / id fragments and distinctive dev-packet tokens that must never
+# appear in the V3 amendment (and must not be newly introduced into V3 vs V2).
+V3_LEAK_ID_LITERALS = (
+    "003:04",
+    "001:03",
+    "002:11",
+    "004:03",
+    "005:01",
+    "003:10",
+    "aioir",
+)
+V3_LEAK_TOKENS = (
+    "0.22",
+    "0.36",
+    "1.01",
+    "MoCE-IR",
+    "1.13",
+    "WeatherDiff",
+    "256",
+    "41-42",
+    "AnyIR",
+    "σ",
+)
+
+# Already present in the frozen V2 Example 1; forbidden only inside the new
+# amendment portion, not in V3 as a whole.
+V3_AMENDMENT_ONLY_TOKENS = ("24.75", "at the cost of")
+
+# Smoke-set claim ids whose frozen claim/evidence text must not leak into V3.
+V3_SMOKE_IDS = (
+    "x2:report:aioir_003:04",
+    "exp:offline:aioir_001:03",
+    "exp:ledger:aioir_002:11",
+    "x2:report:aioir_004:03",
+    "exp:ledger:aioir_004:03",
+    "x2:report:aioir_005:01",
+    "exp:ledger:aioir_003:10",
+    "x2:report:aioir_002:02",
+    "x2:report:aioir_002:04",
+    "x2:report:aioir_004:08",
+)
+
 # Few-shot leaks that must be absent from every holdout profile.
 HOLDOUT_LEAK_TEXTS = (
     "24.75",
@@ -504,6 +569,133 @@ def test_strict_a_v2_holdout_drops_examples_keeps_amendment() -> None:
 
 
 # --------------------------------------------------------------------------- #
+# 2d. V3 profile: V2 verbatim + trade-off/qualifier amendment, leak guards
+# --------------------------------------------------------------------------- #
+
+
+def _dev_packet_claims() -> dict[str, dict[str, str]]:
+    repo = Path(__file__).resolve().parents[2]
+    claims = json.loads(
+        (repo / "docs" / "evaluation" / "p3c_expand" / "judge_A.json").read_text(
+            encoding="utf-8"
+        )
+    )["claims"]
+    return {c["claim_id"]: c for c in claims}
+
+
+def _claim_fragments(text: str) -> list[str]:
+    """Whole text plus >=40-char sentence fragments for substring leak checks."""
+    out = [text]
+    for piece in text.replace("?", ".").split(". "):
+        piece = piece.strip()
+        if len(piece) >= 40:
+            out.append(piece)
+    return out
+
+
+def test_strict_a_v3_composition_length_hash_and_registration() -> None:
+    """V3 = V2 verbatim + "\\n\\n" + amendment; no body or example changes."""
+    script = _load_script()
+    v2 = script.STRICT_A_V2_PROMPT
+    v3 = script.STRICT_A_V3_PROMPT
+    amendment = script._STRICT_V3_AMENDMENT
+
+    assert v3 == v2 + "\n\n" + amendment
+    assert v3.startswith(v2)
+    assert v3[: len(v2)] == v2, "V2 body and examples must stay byte-identical"
+    assert len(amendment) == V3_AMENDMENT_LEN
+    assert len(v3) == V3_LEN
+    assert hashlib.sha256(v3.encode("utf-8")).hexdigest() == V3_SHA256
+
+    assert v3.count("## Output") == 1
+    assert '"labels":[' in v3, "JSON output contract must be preserved"
+
+    assert script.PROMPT_PROFILES["strict-a-v3"] == v3
+    assert script.PROFILE_SUFFIXES["strict-a-v3"] == ".strict-v3"
+
+
+def test_strict_a_v3_rule_texts_present_and_v2_guards_kept() -> None:
+    script = _load_script()
+    v3 = script.STRICT_A_V3_PROMPT
+    for text in V3_RULE_TEXTS:
+        assert text in v3, f"V3 amendment missing rule text: {text!r}"
+    for text in V2_GUARD_TEXTS:
+        assert text in v3, f"V3 regressed on V2 guard text: {text!r}"
+
+
+def test_strict_a_v3_has_no_dev_packet_leak() -> None:
+    """No target/control claim, evidence, id literal or distinctive token may
+    enter the V3 amendment; nothing new may appear in V3 that V2 did not carry."""
+    script = _load_script()
+    v2 = script.STRICT_A_V2_PROMPT
+    v3 = script.STRICT_A_V3_PROMPT
+    amendment = script._STRICT_V3_AMENDMENT
+    by = _dev_packet_claims()
+
+    for cid in V3_SMOKE_IDS:
+        claim = by[cid]
+        for field in ("claim_text", "evidence_text"):
+            text = claim[field]
+            for frag in _claim_fragments(text):
+                assert frag not in amendment, f"amendment leaked {cid}:{field}"
+                if frag not in v2:
+                    assert frag not in v3, f"V3 newly leaked {cid}:{field}: {frag[:50]!r}"
+
+    for lit in V3_LEAK_ID_LITERALS:
+        assert lit not in amendment, f"amendment leaked id literal {lit!r}"
+        if lit not in v2:
+            assert lit not in v3, f"V3 newly leaked id literal {lit!r}"
+
+    for tok in V3_LEAK_TOKENS:
+        assert tok not in amendment, f"amendment leaked token {tok!r}"
+        if tok not in v2:
+            assert tok not in v3, f"V3 newly leaked token {tok!r}"
+
+    for tok in V3_AMENDMENT_ONLY_TOKENS:
+        assert tok not in amendment, f"amendment leaked inherited token {tok!r}"
+
+
+def test_v3_profile_directory_creation_labels_and_raw(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Directory auto-creation holds under V3: both --labels-out and --raw-out
+    create their missing parent trees, and the raw record tags strict-a-v3."""
+    script = _load_script()
+    monkeypatch.setenv("RESEARCHOS_LLM_API_KEY", STUB_KEY)
+
+    packet_dir = _write_packet_dir(tmp_path / "p", IDS)
+    labels_path = tmp_path / "nested" / "deep" / "v3_labels.json"
+    raw_path = tmp_path / "deep" / "nested" / "v3.raw.jsonl"
+    assert not labels_path.parent.exists()
+    assert not raw_path.parent.exists()
+
+    captured: list[dict[str, Any]] = []
+    _install_stub_client(monkeypatch, script, captured, _FakeResponse(_valid_content(IDS)))
+
+    code = script.main(
+        [
+            "--judge", "A",
+            "--packet-dir", str(packet_dir),
+            "--prompt-profile", "strict-a-v3",
+            "--labels-out", str(labels_path),
+            "--raw-out", str(raw_path),
+            "--model", "deepseek-flash",
+        ]
+    )
+    assert code == 0
+    assert labels_path.parent.exists(), "v3 labels-out parent tree must be created"
+    assert labels_path.exists()
+    assert raw_path.parent.exists(), "v3 raw-out parent tree must be created"
+    assert raw_path.exists()
+
+    lines = [ln for ln in raw_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    assert lines
+    record = json.loads(lines[0])
+    assert record["profile"] == "strict-a-v3"
+    assert RAW_REQUIRED_KEYS <= set(record.keys())
+
+
+# --------------------------------------------------------------------------- #
 # 2c. B strict-footnote profile: structure, rules, leak guards, retained body
 # --------------------------------------------------------------------------- #
 
@@ -618,12 +810,13 @@ ALL_PROFILE_SUFFIXES = {
     "strict-a-holdout": ".strict-holdout",
     "strict-a-v2": ".strict-v2",
     "strict-a-v2-holdout": ".strict-v2-holdout",
+    "strict-a-v3": ".strict-v3",
     "b-strict-footnote": ".strict-footnote",
 }
 
 
-def test_six_profile_default_output_paths(tmp_path: Path) -> None:
-    """Resolver maps each of the six profiles to its default label filename,
+def test_seven_profile_default_output_paths(tmp_path: Path) -> None:
+    """Resolver maps each of the seven profiles to its default label filename,
     identically for the judge and contrast modes."""
     script = _load_script()
     packet_dir = _write_packet_dir(tmp_path, IDS)
@@ -646,7 +839,7 @@ def test_six_profile_default_output_paths(tmp_path: Path) -> None:
         assert resolved == packet_dir / f"{mode}_B_labels.strict-footnote.json", mode
 
 
-def test_profile_choices_include_six_and_default_is_baseline(
+def test_profile_choices_include_seven_and_default_is_baseline(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     script = _load_script()
