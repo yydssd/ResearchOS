@@ -1,0 +1,317 @@
+{
+  "schema": "p3c-new-seeds-plan-v1",
+  "generated_at": "2026-11-20T16:05:00+08:00",
+  "head": "6e4b60e",
+  "discipline": {
+    "zero_api": true,
+    "pdf_downloaded": false,
+    "supervisor_run": false,
+    "judge_run": false,
+    "key_read": false,
+    "commit": false,
+    "prompt_changed": false,
+    "existing_docs_modified": false,
+    "note": "本计划阶段 0 API：未下载任何 PDF/全文、未跑 Supervisor/judge、未读 key、未 commit、未改 prompt 与既有文档；联网仅用于核实候选论文标题/编号/会议/开放获取状态。"
+  },
+  "baseline": {
+    "existing_seed_questions": [
+      {"task_id": "aioir_001", "question": "Can unified all-in-one image restoration models reduce parameters or FLOPs while keeping PSNR competitive?"},
+      {"task_id": "aioir_002", "question": "Does degradation-aware prompting improve adverse-weather image restoration?"},
+      {"task_id": "aioir_003", "question": "Do all-in-one image restoration models generalize to unseen or mixed degradation types?"},
+      {"task_id": "aioir_004", "question": "Is multi-scale feature aggregation effective for real image restoration?"},
+      {"task_id": "aioir_005", "question": "How do all-in-one restoration models handle domain-specific degradations such as underwater and adverse weather?"}
+    ],
+    "existing_works": [
+      {"title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation", "arxiv_id": "2504.14249", "local_files": ["data/html/v1h-127e9934096c691c.html"]},
+      {"title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration", "arxiv_id": null, "local_files": ["data/pdfs/sv_f06d5bbb7e4e.pdf"]},
+      {"title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions", "arxiv_id": null, "local_files": ["data/pdfs/v1-090e76182503c55a.pdf"]},
+      {"title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model", "arxiv_id": "2411.07445", "local_files": ["data/html/v1h-783e90937e71b9ac.html"]},
+      {"title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner", "arxiv_id": "2501.12981", "local_files": ["data/pdfs/sv_0dc6f4b68fe5.pdf", "data/pdfs/sv_2bdf576982d3.pdf", "data/pdfs/v1-6a2744f248adefb2.pdf"]},
+      {"title": "Learning Enriched Features for Real Image Restoration and Enhancement (MIRNet/LERF)", "arxiv_id": "2003.06792", "local_files": ["data/pdfs/v1-438c5c0e00eaed3f.pdf", "data/html/v1h-b9e7d2259a5e2430.html"]}
+    ],
+    "cached_non_task_corpus": [
+      {"arxiv_id": "2205.08839", "note": "A Survey on Hyperspectral Image Restoration…；旧 run 缓存 PDF（39,162,196 B），非 p8 任务语料，但本地已存在，候选需避开。"}
+    ],
+    "measured_yield": {
+      "extractive_per_report": {"mean": 12.0, "min": 12, "max": 12, "basis": "judge_report_support.parse_report_markdown 实测解析既有 closeout 报告"},
+      "llm_synthesis_per_report": {"mean": 7.0, "min": 5, "max": 8},
+      "batch1_observed": {"reports": 13, "raw_findings": 156, "dev_overlap_removed": 114, "cross_report_dup": 3, "retained_new_unique": 39, "minority_candidates": 10, "minority_share": 0.256}
+    },
+    "measured_cost": {
+      "supervisor_per_run_tokens": {"min": 17006, "mean": 27690, "max": 39273, "llm_calls": 3, "source": "round4 runs.budget 实测"},
+      "llm_synthesis_per_report_tokens": {"min": 3278, "mean": 4180, "max": 5159, "source": "p8-closeout-p3/summary.json 实测"},
+      "offline_render_tokens": 0,
+      "note": "新 run 的 token 为按实测区间估算；抽取/建包/去重/上下文窗口/risk tag/盲重复全部 0 API。"
+    }
+  },
+  "non_overlap_criteria": [
+    {
+      "id": "C1_work_identity",
+      "rule": "候选论文的 arXiv ID 或 DOI 必须与现有 6 篇 works 及缓存非任务论文全部不同；标识符缺失时回退规范化标题相等，或 title_similarity ≥ 0.92（与 src/research_os/benchmark/tasks.py::source_matches 同序：DOI > arXiv > 标题）。",
+      "answers": {
+        "same_paper_different_version": "不算新语料：同一 arXiv ID 的 v1/v2/v3，或同一 DOI 的预印本/会议版，都判为同一 work；新版本不能作为第二个独立候选。",
+        "same_subfield_different_method": "同子领域可以入选，但仅同领域不够；必须同时满足不同论文身份、不同方法族、不同语料（见 C2/C3）。"
+      }
+    },
+    {
+      "id": "C2_method_family",
+      "rule": "方法族应与现有 6 篇可区分（全局通道注意力 Transformer / 窗口注意力 Transformer / 可学习提示模块 / 无激活简单 CNN / Retinex 分解 / MoE 路由 / 扩散先验等）；同一骨干的小改型不算独立方法族。"
+    },
+    {
+      "id": "C3_corpus_hash",
+      "rule": "新文件 sha256 必须与所有已钉死哈希不同；哈希不同但 arXiv ID/DOI/规范化标题相同的，是同一论文的重复缓存副本，不算新语料。task JSON 以 sha256 钉死，缺文件报 CORPUS_MISSING，哈希不一致报 mismatch。"
+    },
+    {
+      "id": "C4_question_vs_document",
+      "rule": "question 不同但文档相同：不算新 seed。语料碰撞仍会被建包器 text OR evidence_id 双重去重剔除。question 相同但文档不同：语料上可接受，但样本多样性弱，优先配不同问题。"
+    },
+    {
+      "id": "C5_packet_dedup",
+      "rule": "新 run 入库后，逐条与 dev 83 条比对：归一化 claim_text（小写 → 去 hedge 前缀 → 仅保留 [a-z0-9] 词元）命中，或 evidence_id 命中，任一成立即剔除。新语料不应复现 dev 的 58 个 evidence_id 与 83 条归一化句。"
+    },
+    {
+      "id": "C6_local_cache_exclusion",
+      "rule": "data/pdfs 与 data/html 中已存在的全部文件（含旧命名缓存与预览 HTML）均视为已见语料；候选不得与其中任何一份同 work。"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "aioir_006",
+      "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+      "arxiv_id": "2111.09881",
+      "doi": null,
+      "venue": "CVPR 2022",
+      "open_access": {"arXiv_fulltext": true, "proceedings_oa": "CVF Open Access", "paywalled_version": "IEEE Xplore"},
+      "source_and_acquisition": "arXiv 开放 PDF/HTML；本地管线按 ADR-038 优先取 arXiv 直链；本轮不下载，授权后再收集并钉 sha256。",
+      "method_family": "Encoder-decoder Transformer；MDTA（multi-Dconv head transposed attention，通道维注意力）+ GDFN（gated-Dconv FFN）",
+      "degradation_tasks": ["deraining", "motion deblurring", "defocus deblurring", "grayscale/color denoising", "real denoising"],
+      "non_overlap_reason": "不在现有 6 篇 works 清单；与 SASFormer 的 stage-aware selective attention 属不同注意力设计；基准语料（derain/deblur/denoise 16 数据集）与现有 weather/underwater 语料不重叠。",
+      "question_shape": "通道注意力 MDTA 编解码 Transformer 是否在 deraining/deblurring/denoising 上匹配或超过任务专用 CNN 复原器，且不需要逐任务建模？",
+      "estimated_raw_claims_per_run": 12,
+      "estimated_new_unique_per_run": {"conservative": [3.0, 5.4], "optimistic": [8.4, 10.8], "retention_basis": "保守 25–45% 锚定本批实测 39/156=25%；乐观 70–90% 为 INVENTORY §4.4 新语料假设，未实测。"},
+      "supervisor_cost_tokens_estimate": {"min": 17006, "mean": 27690, "max": 39273, "note": "估算，按 round4 每 run 实测区间"},
+      "llm_synth_cost_tokens_if_used": {"min": 3278, "mean": 4180, "max": 5159}
+    },
+    {
+      "id": "aioir_007",
+      "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+      "arxiv_id": "2106.03106",
+      "doi": null,
+      "venue": "CVPR 2022",
+      "open_access": {"arXiv_fulltext": true, "proceedings_oa": "CVF Open Access", "paywalled_version": null},
+      "source_and_acquisition": "arXiv 开放 PDF + CVF 开放获取论文集；本轮不下载。",
+      "method_family": "U 形分层编解码；LeWin 非重叠窗口自注意力 + 可学习多尺度复原调制器（multi-scale spatial bias）",
+      "degradation_tasks": ["denoising", "deraining", "deblurring", "demoireing"],
+      "non_overlap_reason": "独立论文，窗口注意力 + 多尺度偏置调制器，区别于 MIRNet 的多尺度残差 CNN 与 Restormer 的全局通道注意力；demoireing 为现有语料未覆盖的退化类型。",
+      "question_shape": "非重叠窗口自注意力加多尺度空间偏置调制器，是否在 denoise/derain/deblur/demoire 上以更少参数与计算量复原细节，超过 UNet 族骨干？",
+      "estimated_raw_claims_per_run": 12,
+      "estimated_new_unique_per_run": {"conservative": [3.0, 5.4], "optimistic": [8.4, 10.8]},
+      "supervisor_cost_tokens_estimate": {"min": 17006, "mean": 27690, "max": 39273},
+      "llm_synth_cost_tokens_if_used": {"min": 3278, "mean": 4180, "max": 5159}
+    },
+    {
+      "id": "aioir_008",
+      "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+      "arxiv_id": "2306.13090",
+      "doi": "10.52202/075280-3121",
+      "venue": "NeurIPS 2023",
+      "open_access": {"arXiv_fulltext": true, "proceedings_oa": "NeurIPS Proceedings OA", "paywalled_version": "ACM DL"},
+      "source_and_acquisition": "arXiv 开放 PDF/HTML + NeurIPS 会议论文集开放获取；本轮不下载。",
+      "method_family": "UNet 骨架 + transformer 块；可学习提示模块 PGM（Prompt Generation Module）/ PIM（Prompt Interaction Module）",
+      "degradation_tasks": ["denoising", "deraining", "dehazing", "blind all-in-one"],
+      "non_overlap_reason": "与现有 weatherprompt（2411.07445，adaptive degradation-aware self-prompting，仅天气退化）是不同论文、不同 arXiv ID、不同语料；PromptIR 为 denoise/derain/dehaze 盲 AIO 的轻量可学习提示；问题框架避开 weather-only prompting 口径。",
+      "question_shape": "少量轻量可学习提示能否编码退化类型，使单个盲 AIO 模型在 denoising/deraining/dehazing 上保持有竞争力，且无需事先知道腐蚀类型？",
+      "estimated_raw_claims_per_run": 12,
+      "estimated_new_unique_per_run": {"conservative": [3.0, 5.4], "optimistic": [8.4, 10.8]},
+      "supervisor_cost_tokens_estimate": {"min": 17006, "mean": 27690, "max": 39273},
+      "llm_synth_cost_tokens_if_used": {"min": 3278, "mean": 4180, "max": 5159}
+    },
+    {
+      "id": "aioir_009",
+      "title": "Simple Baselines for Image Restoration (NAFNet: Nonlinear Activation Free Network)",
+      "arxiv_id": "2204.04676",
+      "doi": null,
+      "venue": "ECCV 2022",
+      "open_access": {"arXiv_fulltext": true, "proceedings_oa": "ECVA Open Access", "paywalled_version": "Springer"},
+      "source_and_acquisition": "arXiv 开放 PDF + ECVA 开放获取论文集；本轮不下载。",
+      "method_family": "朴素 PlainNet 基线；SimpleGate 替代非线性激活，Simplified Channel Attention；无注意力重栈的简单 CNN",
+      "degradation_tasks": ["denoising (SIDD)", "deblurring (GoPro)"],
+      "non_overlap_reason": "独立论文；与 MIRNet（多尺度残差 + 注意力 CNN）方法族不同；语料 SIDD/GoPro，现有 MIRNet 条目虽引 SIDD/DND/LoL，但全文不在本地。",
+      "question_shape": "去掉非线性激活（SimpleGate + SCA）后，能否在 SIDD/GoPro 上取得与注意力复原器竞争的 PSNR，而计算成本仅为其一小部分？",
+      "estimated_raw_claims_per_run": 12,
+      "estimated_new_unique_per_run": {"conservative": [3.0, 5.4], "optimistic": [8.4, 10.8]},
+      "supervisor_cost_tokens_estimate": {"min": 17006, "mean": 27690, "max": 39273},
+      "llm_synth_cost_tokens_if_used": {"min": 3278, "mean": 4180, "max": 5159}
+    },
+    {
+      "id": "aioir_010",
+      "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+      "arxiv_id": "2303.06705",
+      "doi": null,
+      "venue": "ICCV 2023",
+      "open_access": {"arXiv_fulltext": true, "proceedings_oa": "arXiv 预印本开放", "paywalled_version": "IEEE Xplore"},
+      "source_and_acquisition": "arXiv 开放 PDF/HTML；IEEE 会议版可能付费，如需 camera-ready 须由用户提供。本轮不下载。",
+      "method_family": "One-stage Retinex Framework (ORF) 分解 + Illumination-Guided Transformer (IGT)",
+      "degradation_tasks": ["low-light enhancement"],
+      "non_overlap_reason": "独立论文；低光增强仅作为现有 MIRNet 条目内的 LoL 数字出现，Retinexformer 全文不在本地；语料 LOL-v1/v2、SID、SMID、SDSD、FiveK 与现有清单不重叠。",
+      "question_shape": "一阶段光照引导 Transformer 是否在多个低光基准上超过多阶段 Retinex CNN，同时参数/FLOPs 更低？",
+      "estimated_raw_claims_per_run": 12,
+      "estimated_new_unique_per_run": {"conservative": [3.0, 5.4], "optimistic": [8.4, 10.8]},
+      "supervisor_cost_tokens_estimate": {"min": 17006, "mean": 27690, "max": 39273},
+      "llm_synth_cost_tokens_if_used": {"min": 3278, "mean": 4180, "max": 5159}
+    },
+    {
+      "id": "aioir_011",
+      "title": "Vision Transformers for Single Image Dehazing (DehazeFormer)",
+      "arxiv_id": "2204.03883",
+      "doi": null,
+      "venue": "IEEE TIP 2023",
+      "open_access": {"arXiv_fulltext": true, "proceedings_oa": "arXiv 预印本开放", "paywalled_version": "IEEE Xplore"},
+      "source_and_acquisition": "arXiv 开放 PDF；期刊版在 IEEE Xplore 可能付费。本轮不下载。",
+      "method_family": "Swin 派生 Transformer；改写归一化层/激活函数/空间信息聚合方案，面向单图去雾",
+      "degradation_tasks": ["single-image dehazing", "remote sensing dehazing"],
+      "non_overlap_reason": "独立论文；现有 TransWeather/weatherprompt 为多天气 AIO，DehazeFormer 是单任务去雾架构研究；语料 RESIDE ITS/OTS、SOTS、遥感去雾集与现有不重叠。",
+      "question_shape": "Swin 派生的归一化/激活/空间聚合改造，是否以更小参数与计算量在 SOTS indoor 上超过既往 CNN 去雾器？",
+      "estimated_raw_claims_per_run": 12,
+      "estimated_new_unique_per_run": {"conservative": [3.0, 5.4], "optimistic": [8.4, 10.8]},
+      "supervisor_cost_tokens_estimate": {"min": 17006, "mean": 27690, "max": 39273},
+      "llm_synth_cost_tokens_if_used": {"min": 3278, "mean": 4180, "max": 5159}
+    },
+    {
+      "id": "aioir_012",
+      "title": "Complexity Experts are Task-Discriminative Learners for Any Image Restoration (MoCE-IR)",
+      "arxiv_id": "2411.18466",
+      "doi": null,
+      "venue": "arXiv preprint (2024)",
+      "open_access": {"arXiv_fulltext": true, "proceedings_oa": null, "paywalled_version": null},
+      "source_and_acquisition": "arXiv 开放 PDF/HTML；预印本，无会议/期刊版本登记。本轮不下载。",
+      "method_family": "Mixture-of-Complexity-Experts；复杂度递增的专家块 + 复杂度感知路由偏置，选择性旁路无关专家",
+      "degradation_tasks": ["all-in-one isolated degradations", "composited degradations (up to three types)"],
+      "non_overlap_reason": "独立论文；SASFormer 文中把 MoCE-IR 列为基线引用，但 MoCE-IR 全文不在本地语料；MoE 路由方法族与现有 6 篇均不同；语料含组合退化设定。",
+      "question_shape": "复杂度感知 MoE 路由是否把简单退化分给轻量专家，在孤立与组合退化上都不损失 AIO 复原质量，并降低推理计算量？",
+      "estimated_raw_claims_per_run": 12,
+      "estimated_new_unique_per_run": {"conservative": [3.0, 5.4], "optimistic": [8.4, 10.8]},
+      "supervisor_cost_tokens_estimate": {"min": 17006, "mean": 27690, "max": 39273},
+      "llm_synth_cost_tokens_if_used": {"min": 3278, "mean": 4180, "max": 5159}
+    },
+    {
+      "id": "aioir_013",
+      "title": "DiffBIR: Towards Blind Image Restoration with Generative Diffusion Prior",
+      "arxiv_id": "2308.15070",
+      "doi": null,
+      "venue": "ECCV 2024",
+      "open_access": {"arXiv_fulltext": true, "proceedings_oa": "arXiv 预印本开放", "paywalled_version": "Springer"},
+      "source_and_acquisition": "arXiv 开放 PDF/HTML；ECCV 正式版在 Springer 可能付费。本轮不下载。",
+      "method_family": "两阶段：复原模块去退化 + IRControlNet 基于 latent diffusion 先验再生细节；region-adaptive restoration guidance 调节真实感/保真度",
+      "degradation_tasks": ["blind super-resolution", "blind face restoration", "blind denoising"],
+      "non_overlap_reason": "扩散先验生成式族在现有 6 篇中完全缺失；独立论文；语料为盲超分/人脸复原/真实噪声集，与现有天气/水下/低光清单不重叠。",
+      "question_shape": "复原 + 扩散先验两阶段管线是否以保真度换取感知真实感，该平衡在采样步数与计算成本上代价多大？",
+      "estimated_raw_claims_per_run": 12,
+      "estimated_new_unique_per_run": {"conservative": [3.0, 5.4], "optimistic": [8.4, 10.8]},
+      "supervisor_cost_tokens_estimate": {"min": 17006, "mean": 27690, "max": 39273},
+      "llm_synth_cost_tokens_if_used": {"min": 3278, "mean": 4180, "max": 5159}
+    }
+  ],
+  "projections": {
+    "retention_assumptions": {
+      "conservative": [0.25, 0.45],
+      "conservative_basis": "锚定本批实测保留率 39/156=25%；按任务书口径取 25–45% 保守带。",
+      "optimistic": [0.70, 0.90],
+      "optimistic_basis": "INVENTORY §4.4 新语料假设：新语料 dev 文本重叠趋近 0，剩余损耗为篇内/包内复发与 eligibility 过滤；未实测，仅作敏感性对照。"
+    },
+    "minority_share_band": [0.20, 0.30],
+    "minority_basis": "本批实测 minority 10/39=25.6%（footnote 7 / trade-off 1 / qualifier 3 / table 0 / cross-source 0）；新论文表格/数值密度未知，取 20–30% 带。",
+    "by_n_runs": {
+      "5": {
+        "raw_extractive_findings": 60,
+        "new_unique_conservative": [15.0, 27.0],
+        "new_unique_optimistic": [42.0, 54.0],
+        "minority_conservative": [3.0, 8.1],
+        "minority_optimistic": [8.4, 16.2]
+      },
+      "8": {
+        "raw_extractive_findings": 96,
+        "new_unique_conservative": [24.0, 43.2],
+        "new_unique_optimistic": [67.2, 86.4],
+        "minority_conservative": [4.8, 13.0],
+        "minority_optimistic": [13.4, 25.9]
+      }
+    },
+    "targets": {"new_unique_min": 100, "minority_min": 30},
+    "verdict": "5–8 个新 run 的 extractive 路线达不到 ≥100 条新唯一 claim：原始上限 60–96；保守带 15–43，乐观带 42–86，均低于 100。minority 候选同步低于 30（保守 3–13，乐观 8–26）。",
+    "runs_needed_for_100_new_unique": {
+      "extractive_conservative_runs": [19, 34],
+      "extractive_optimistic_runs": [10, 12],
+      "llm_synthesis_reports": [16, 18],
+      "basis": "100 / (单篇产出 × 保留率中低/高) 向上取整；extractive 12/篇，llm 合成 7.0/篇（保留 80–95%）。"
+    },
+    "minority_30_note": "minority 数 = 保留池 × 20–30%；要达到 30 条 minority，保留池需约 100–150 条，即 minority 目标随新唯一目标联动，不能在小池内单独加密采样解决。"
+  },
+  "alternatives": [
+    {
+      "id": "ALT1_raise_claim_cap",
+      "name": "抬高单篇 claim 抽取上限",
+      "mechanism": "render --max-claims 由默认 12 提到 18–24；既有台账 eligible pool 每 run 119–147 条可用。",
+      "cost": "extractive 渲染 0 API；代价是长报告中重复句/边角句增多，需过 eligibility 过滤与人工复核；建包器双重去重不变。",
+      "acceptability": "优先尝试，代价可接受；不改变语料独立性。"
+    },
+    {
+      "id": "ALT2_mix_llm_synthesis",
+      "name": "混入 llm 合成路径",
+      "mechanism": "在 Supervisor 台账之上跑 llm 一次 JSON 合成，单篇 5–8 条、文本复发低于 extractive。",
+      "cost": "每篇 3,278–5,159 token（均值 4,180）；额外 LLM 依赖；单篇产出低于 extractive，单独撑 100 需 16–18 篇。",
+      "acceptability": "可作为补充路线，不能单独达标；需有 key 授权后才跑。"
+    },
+    {
+      "id": "ALT3_more_papers",
+      "name": "扩到更多论文",
+      "mechanism": "按候选清单继续新增 task seed 与 hash-pinned 语料，线性加 run。",
+      "cost": "Supervisor token 与语料收集量线性增长；extractive 达 100 需 10–12 run（乐观）/ 19–34 run（保守）；需授权收集语料与跑 run。",
+      "acceptability": "最直接但成本最高；建议先 MVP 4 run 实测保留率再决定扩到 8 或更多。"
+    },
+    {
+      "id": "ALT4_citation_level_caliber",
+      "name": "改用 citation-level 口径（口径偏移）",
+      "mechanism": "证据单元从 report-level 句降到引用/条目级。",
+      "cost": "与 dev 的 report-level 口径不可比；判官 schema 与解析器需改动；须在产物中明确标注口径偏移。",
+      "acceptability": "不默认采用；仅在用户明确同意接受口径不可比时启用。"
+    },
+    {
+      "id": "ALT5_offline_fallback_pool",
+      "name": "既有 DB 第二梯队离线切片（0 API 后备）",
+      "mechanism": "round4 库内文本未撞 dev 的 535 条可入选台账 claim 离线切片补充。",
+      "cost": "与 dev 同图同语料，样本独立性弱；须再过双重去重与复发检查；不计入独立新 seed。",
+      "acceptability": "仅作应急补充，不能替代新语料；启用须另行授权。"
+    }
+  ],
+  "user_actions": {
+    "provide_fulltext": [
+      {"candidate": "aioir_010 Retinexformer", "note": "arXiv 预印本已开放；若要求 ICCV camera-ready/IEEE 版本，需用户提供付费全文。"},
+      {"candidate": "aioir_011 DehazeFormer", "note": "arXiv 预印本已开放；TIP/IEEE 版本付费，如需期刊版由用户提供。"},
+      {"candidate": "aioir_013 DiffBIR", "note": "arXiv 预印本已开放；ECCV/Springer 正式版付费，如需由用户提供。"}
+    ],
+    "authorized_self_collection": [
+      "仅允许开放获取端点：arXiv abs/pdf/html、CVF/ECVA/NeurIPS 开放论文集；不碰付费墙、不绕过 DRM。",
+      "收集后为每份全文计算 sha256，写入新 task JSON 的 sources[].sha256/path/arxiv_id；缺文件报 CORPUS_MISSING，不一致报 mismatch。",
+      "即使全部为 OA，开始收集前仍需用户点头；本轮计划阶段不下载。"
+    ],
+    "minimal_viable_batch": {
+      "runs": 4,
+      "selected": ["aioir_006 Restormer", "aioir_008 PromptIR", "aioir_010 Retinexformer", "aioir_012 MoCE-IR"],
+      "selection_rationale": "覆盖全局通道注意力 Transformer / 提示 AIO / Retinex 低光 / MoE 路由四个不同方法族，退化类型含 derain/deblur/denoise、denoise/derain/dehaze、low-light、isolated+composited。",
+      "deferred_batch": ["aioir_007 Uformer", "aioir_009 NAFNet", "aioir_011 DehazeFormer", "aioir_013 DiffBIR"],
+      "tokens_supervisor_only": {"min": 68024, "mean": 110760, "max": 157092},
+      "tokens_supervisor_plus_llm_synth": {"min": 81136, "mean": 127480, "max": 177728},
+      "offline_render_tokens": 0,
+      "est_wall_clock": "Supervisor 每 run 3 次 LLM 调用；仓库内无逐 run 墙钟实测，按端点速度估算 5–15 分钟/run，4 run 约 20–60 分钟；离线渲染秒级。墙钟为估算，以当次网络/端点为准。",
+      "gate": "4 run 跑完离线渲染与双重去重后，报告原始 Finding、新唯一数、实测保留率、minority 候选数；达到门槛再决定扩到 8 run 或启用替代方案，未达门槛停下报告，不硬凑。"
+    },
+    "decisions_required": [
+      "是否授权从 OA 端点自行收集 8 篇全文（或改为用户提供 PDF）。",
+      "是否同意新建 benchmarks/tasks/aioir_006…013.json（仅登记与钉哈希，不跑 run）。",
+      "MVP 4 run 的口径确认：extractive 离线渲染优先，llm 合成是否并行开启。",
+      "若 4 run 未达 ≥100/≥30，选择哪条替代方案（ALT1 抬上限 / ALT2 混 llm / ALT3 扩论文 / ALT4 口径偏移）。",
+      "minority 采样策略：在新语料实测 risk-tag 覆盖前，不擅自过采样或改抽样比例（沿用 RESULT_1ST_BATCH §4.3 结论）。"
+    ]
+  }
+}

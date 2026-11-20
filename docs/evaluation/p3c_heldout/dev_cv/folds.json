@@ -1,0 +1,1660 @@
+{
+  "schema": "p3c-expand-dev-only-5fold-folds-v1",
+  "seed": 20261120,
+  "n_folds": 5,
+  "n": 83,
+  "split_rules": [
+    "blocks (shared normalized claim_text or evidence_id) always stay in one fold",
+    "deterministic greedy balance: sizes 17/17/17/16/16, minority spread first",
+    "fixed seed + block order + fold tie-break recorded here for reproduction"
+  ],
+  "dup_basis": "normalized claim_text clusters: 0 groups in this packet; the enforced same-fold repeats are shared evidence_id blocks (same source sentence repeated across ledger/offline/llm modes).",
+  "target_sizes": [
+    17,
+    17,
+    17,
+    16,
+    16
+  ],
+  "fold_sizes": [
+    17,
+    17,
+    17,
+    16,
+    16
+  ],
+  "blocks": [
+    {
+      "block_id": "b000",
+      "members": [
+        "exp:ledger:aioir_001:01",
+        "x2:report:aioir_001:01"
+      ],
+      "task_ids": [
+        "aioir_001"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_96d22d64af62"
+      ],
+      "normalized_texts": [
+        "comprehensive evaluations across four all in one restoration benchmarks demonstrate that anyir attains state of the art performance while reducing model parameters by 84 and flops by 80 relative to the baseline",
+        "comprehensive evaluations over four all in one restoration benchmarks show that anyir reaches state of the art performance while cutting model parameters by 84 and flops by 80 relative to its baseline"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 0
+    },
+    {
+      "block_id": "b001",
+      "members": [
+        "exp:ledger:aioir_001:02",
+        "exp:offline:aioir_001:02",
+        "x2:report:aioir_001:02"
+      ],
+      "task_ids": [
+        "aioir_001"
+      ],
+      "modes": [
+        "ledger",
+        "llm",
+        "offline"
+      ],
+      "evidence_ids": [
+        "e_a648b73c36a2"
+      ],
+      "normalized_texts": [
+        "compared with measnet 26 our model achieves an average psnr improvement of 0 30 db while reducing parameters by 24 1 highlighting its superior efficiency and performance",
+        "compared with measnet 26 the proposed model achieves an average psnr improvement of 0 30 db while reducing parameters by 24 1 highlighting its superior efficiency and performance",
+        "compared with measnet the model improves average psnr by 0 30 db while reducing parameters by 24 1 highlighting superior efficiency and performance"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 3
+      },
+      "minority_members": [],
+      "fold": 2
+    },
+    {
+      "block_id": "b002",
+      "members": [
+        "exp:ledger:aioir_001:03",
+        "exp:offline:aioir_001:03",
+        "x2:report:aioir_001:03"
+      ],
+      "task_ids": [
+        "aioir_001"
+      ],
+      "modes": [
+        "ledger",
+        "llm",
+        "offline"
+      ],
+      "evidence_ids": [
+        "e_7d520269d2e4"
+      ],
+      "normalized_texts": [
+        "the reported trade off is accompanied by average psnr gains of 0 22 0 36 and 1 01 db over moce ir on the 3 5 and 11 degradation test sets respectively",
+        "this comes with average psnr gains of 0 22 0 36 and 1 01 db over moce ir on the 3 5 and 11 degradation test sets respectively",
+        "this trade off is accompanied by average psnr gains of 0 22 0 36 and 1 01 db over moce ir on the 3 5 and 11 degradation test sets respectively"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2,
+        "partial": 1
+      },
+      "minority_members": [
+        "exp:offline:aioir_001:03"
+      ],
+      "fold": 1
+    },
+    {
+      "block_id": "b003",
+      "members": [
+        "exp:ledger:aioir_001:04"
+      ],
+      "task_ids": [
+        "aioir_001"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_6965d6f7c6f1"
+      ],
+      "normalized_texts": [
+        "the encoder gradually reduces spatial resolution and expands channel capacity yielding a compact latent representation fe4 r8c h 8 w 8"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 1
+    },
+    {
+      "block_id": "b004",
+      "members": [
+        "exp:ledger:aioir_001:05"
+      ],
+      "task_ids": [
+        "aioir_001"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_54bbcccebad6"
+      ],
+      "normalized_texts": [
+        "the time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 256 during the inference stage"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 0
+    },
+    {
+      "block_id": "b005",
+      "members": [
+        "exp:ledger:aioir_001:06",
+        "x2:report:aioir_001:04"
+      ],
+      "task_ids": [
+        "aioir_001"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_84f488ded291"
+      ],
+      "normalized_texts": [
+        "for frames per second anyir records 1 97 fps and promptir 1 34 fps a nearly 50 advantage for anyir",
+        "in terms of frames per second fps anyir achieves 1 97 fps outperforming promptir s 1 34 fps by nearly 50"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 1
+    },
+    {
+      "block_id": "b006",
+      "members": [
+        "exp:ledger:aioir_001:07",
+        "x2:report:aioir_001:05"
+      ],
+      "task_ids": [
+        "aioir_001"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_2a7ade8a7ea5"
+      ],
+      "normalized_texts": [
+        "for denoising at varying noise levels anyir reduces inference time from 41 42 seconds to 30 seconds which represents over a 25 improvement",
+        "for denoising tasks with varying noise levels 15 sigma 15 2525 5050 anyir reduces the inference time from 41 42 seconds to just 30 seconds achieving over a 25 improvement"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 0
+    },
+    {
+      "block_id": "b007",
+      "members": [
+        "exp:ledger:aioir_001:08"
+      ],
+      "task_ids": [
+        "aioir_001"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_c4bfcd71c243"
+      ],
+      "normalized_texts": [
+        "we tabulate the quantitative results in terms of psnr and ssim in tables 1 2 and 3 while evaluating on the test1 fog rain removal snow100k l snow re moval and raindrop rain drop removal test datasets re spectively"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 1
+    },
+    {
+      "block_id": "b008",
+      "members": [
+        "exp:ledger:aioir_001:09"
+      ],
+      "task_ids": [
+        "aioir_001"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_39a63872233d"
+      ],
+      "normalized_texts": [
+        "replacing the decoder s csa ssa with asssa and ascsa yields psnr gains of 0 51 db and 1 17 db respectively validating the effectiveness of the adaptive selection mechanism"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 2
+    },
+    {
+      "block_id": "b009",
+      "members": [
+        "exp:ledger:aioir_001:10"
+      ],
+      "task_ids": [
+        "aioir_001"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_68102c641bb1"
+      ],
+      "normalized_texts": [
+        "the psnr increases from 29 6924 db without prompts to 30 0593 db with three prompts while further increasing the number of prompts brings only marginal gains"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 3
+    },
+    {
+      "block_id": "b010",
+      "members": [
+        "exp:ledger:aioir_001:11"
+      ],
+      "task_ids": [
+        "aioir_001"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_6cc48a9fb9b2"
+      ],
+      "normalized_texts": [
+        "by achieving an effective balance between accuracy and speed anyir provides a compelling solution for efficient high performance image restoration"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 4
+    },
+    {
+      "block_id": "b011",
+      "members": [
+        "exp:ledger:aioir_001:12"
+      ],
+      "task_ids": [
+        "aioir_001"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_1e03c636a87b"
+      ],
+      "normalized_texts": [
+        "despite promising results these approaches significantly increase model size inference time or rely on degradation specific supervision"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 0
+    },
+    {
+      "block_id": "b012",
+      "members": [
+        "exp:ledger:aioir_002:01",
+        "x2:report:aioir_002:01"
+      ],
+      "task_ids": [
+        "aioir_002"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_323ad0f410c2"
+      ],
+      "normalized_texts": [
+        "specifically our proposed adsm shows a performance gain of 0 37 db over dehazeformer 7 on reside 6k dataset",
+        "the proposed adsm reports a 0 37 db gain relative to dehazeformer on the reside 6k dataset"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 2
+    },
+    {
+      "block_id": "b013",
+      "members": [
+        "exp:ledger:aioir_002:02",
+        "exp:offline:aioir_002:02",
+        "x2:report:aioir_002:02"
+      ],
+      "task_ids": [
+        "aioir_002"
+      ],
+      "modes": [
+        "ledger",
+        "llm",
+        "offline"
+      ],
+      "evidence_ids": [
+        "e_bd404081efbd"
+      ],
+      "normalized_texts": [
+        "our approach obtains a performance improvement by 1 13 db over weatherdiff 34 on raindrop a dataset",
+        "the proposed approach obtains a 1 13 db improvement over weatherdiff when tested on the raindrop a dataset",
+        "the proposed approach obtains a performance improvement by 1 13 db over weatherdiff 34 on raindrop a dataset"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 3
+      },
+      "minority_members": [],
+      "fold": 3
+    },
+    {
+      "block_id": "b014",
+      "members": [
+        "exp:ledger:aioir_002:05",
+        "x2:report:aioir_002:05"
+      ],
+      "task_ids": [
+        "aioir_002"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_53860a2f100f"
+      ],
+      "normalized_texts": [
+        "7 demonstrates that our method achieves superior uif and uiqi scores compared to competing approaches across five benchmark datasets u45 euvp 330 squid 16 challenge 60 and uccs",
+        "the method outperforms competing approaches on uif and uiqi scores across five benchmark datasets u45 euvp 330 squid 16 challenge 60 and uccs"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 3
+    },
+    {
+      "block_id": "b015",
+      "members": [
+        "exp:ledger:aioir_002:06",
+        "x2:report:aioir_002:06"
+      ],
+      "task_ids": [
+        "aioir_002"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_37f2c1177ff8"
+      ],
+      "normalized_texts": [
+        "our proposed approach achieves the more visual pleasing raindrop removal results over the other evaluated methods",
+        "the proposed method produces more visually pleasing raindrop removal results than the other evaluated methods"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 4
+    },
+    {
+      "block_id": "b016",
+      "members": [
+        "exp:ledger:aioir_002:07"
+      ],
+      "task_ids": [
+        "aioir_002"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_8021ecaf3e25"
+      ],
+      "normalized_texts": [
+        "quantitative comparison on the raindrop test dataset based on psnr and ssim"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 1
+    },
+    {
+      "block_id": "b017",
+      "members": [
+        "exp:ledger:aioir_002:08",
+        "exp:offline:aioir_002:08",
+        "x2:report:aioir_002:07"
+      ],
+      "task_ids": [
+        "aioir_002"
+      ],
+      "modes": [
+        "ledger",
+        "llm",
+        "offline"
+      ],
+      "evidence_ids": [
+        "e_251e542e859e"
+      ],
+      "normalized_texts": [
+        "latent prompt generators allow the model to focus on the targeted restoration task without extra image pairs or prompts simplifying comprehensive weather degradation removal",
+        "our proposed latent prompt generators enables our model to focus on the targeted restoration task without relying on extra image pairs 16 or prompts 20 thereby simplifying comprehensive weather degradation removal",
+        "our proposed latent prompt generators enables the proposed model to focus on the targeted restoration task without relying on extra image pairs 16 or prompts 20 thereby simplifying comprehensive weather degradation removal"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 3
+      },
+      "minority_members": [],
+      "fold": 4
+    },
+    {
+      "block_id": "b018",
+      "members": [
+        "exp:ledger:aioir_002:09"
+      ],
+      "task_ids": [
+        "aioir_002"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_c6cd2264d30d"
+      ],
+      "normalized_texts": [
+        "the scarcity of such samples not only limits the model s exposure to severe degradation patterns but also biases the training objective toward average case performance reducing its robustness in rare yet critical situ ations"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 2
+    },
+    {
+      "block_id": "b019",
+      "members": [
+        "exp:ledger:aioir_002:10"
+      ],
+      "task_ids": [
+        "aioir_002"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_b0fc3f2d4655"
+      ],
+      "normalized_texts": [
+        "4 3 1 referenced quality metrics we use psnr and ssim to evaluate the performance of dif ferent models"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 3
+    },
+    {
+      "block_id": "b020",
+      "members": [
+        "exp:ledger:aioir_002:11"
+      ],
+      "task_ids": [
+        "aioir_002"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_7d03a26fdc2d"
+      ],
+      "normalized_texts": [
+        "however this comes at the cost of slightly degraded performance with psnr dropping to 24 75 db"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 4
+    },
+    {
+      "block_id": "b021",
+      "members": [
+        "exp:ledger:aioir_002:12"
+      ],
+      "task_ids": [
+        "aioir_002"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_f7478d998ebe"
+      ],
+      "normalized_texts": [
+        "our proposed approach achieves the more visual pleasing desnowing results over the other evaluated methods"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 0
+    },
+    {
+      "block_id": "b022",
+      "members": [
+        "exp:ledger:aioir_003:01",
+        "x2:report:aioir_003:01"
+      ],
+      "task_ids": [
+        "aioir_003"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_6f6c49aa56bc"
+      ],
+      "normalized_texts": [
+        "compared with moce ir our method improves the average psnr by 1 60 db highlighting its superior cross degradation generalization capability",
+        "the comparison with moce ir shows a 1 60 db average psnr improvement which is presented as superior cross degradation generalization"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 1
+    },
+    {
+      "block_id": "b023",
+      "members": [
+        "exp:ledger:aioir_003:02",
+        "x2:report:aioir_003:02"
+      ],
+      "task_ids": [
+        "aioir_003"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_6468912fb1fc"
+      ],
+      "normalized_texts": [
+        "compared to state of the art underwater image restora tion methods uniuir achieves superior results in extensive qualitative and quantitative evaluations",
+        "in extensive qualitative and quantitative evaluations uniuir outperforms state of the art underwater image restoration methods"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 0
+    },
+    {
+      "block_id": "b024",
+      "members": [
+        "exp:ledger:aioir_003:03",
+        "x2:report:aioir_003:03"
+      ],
+      "task_ids": [
+        "aioir_003"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_3af2534a7145"
+      ],
+      "normalized_texts": [
+        "an adaptive degradation aware self prompting model achieves all in one weather degraded image restoration by using latent prompts for degradation type degradation property and image caption",
+        "we achieve all in one weather degraded image restoration via an adaptive degradation aware self prompting model which is prompted by the latent prompts of degradation type degradation property and image caption"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 2
+    },
+    {
+      "block_id": "b025",
+      "members": [
+        "exp:ledger:aioir_003:09"
+      ],
+      "task_ids": [
+        "aioir_003"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_779f9f005221"
+      ],
+      "normalized_texts": [
+        "the removal of key components including dam v2 sfpg or lcdm or their substitution with lighter alternatives such as mmoe uir reduces com plexity and latency but leads to performance degradation"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 1
+    },
+    {
+      "block_id": "b026",
+      "members": [
+        "exp:ledger:aioir_003:10"
+      ],
+      "task_ids": [
+        "aioir_003"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_154a0eb046b4"
+      ],
+      "normalized_texts": [
+        "the encoder learns robust representations with implicit degradation awareness while the decoder adaptively selects informative features to suppress degradation interference and improve restoration quality"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "unsupported": 1
+      },
+      "minority_members": [
+        "exp:ledger:aioir_003:10"
+      ],
+      "fold": 2
+    },
+    {
+      "block_id": "b027",
+      "members": [
+        "exp:ledger:aioir_003:11"
+      ],
+      "task_ids": [
+        "aioir_003"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_726ecf6f4cda"
+      ],
+      "normalized_texts": [
+        "therefore we adopt three prompts as a trade off between restoration accuracy and model complexity"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 2
+    },
+    {
+      "block_id": "b028",
+      "members": [
+        "exp:ledger:aioir_003:12"
+      ],
+      "task_ids": [
+        "aioir_003"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_1fc362889236"
+      ],
+      "normalized_texts": [
+        "these prompts enable our restoration model to understand prevalent weather distortions and effectively aid in reconstructing image contents"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 3
+    },
+    {
+      "block_id": "b029",
+      "members": [
+        "exp:ledger:aioir_004:01",
+        "x2:report:aioir_004:01"
+      ],
+      "task_ids": [
+        "aioir_004"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_1f17bc10356e"
+      ],
+      "normalized_texts": [
+        "compared with vdn the algorithm attains a 0 44 db gain on sidd and a 0 50 db gain on dnd",
+        "speci cally when compared to the recent best method vdn 118 our algorithm demonstrates a performance gain of 0 44 db on sidd and 0 50 db on dnd"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 3
+    },
+    {
+      "block_id": "b030",
+      "members": [
+        "exp:ledger:aioir_004:02",
+        "x2:report:aioir_004:02"
+      ],
+      "task_ids": [
+        "aioir_004"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_1f40034235ed"
+      ],
+      "normalized_texts": [
+        "against cbdnet the approach improves by 8 94 db on sidd and 1 82 db on dnd",
+        "for instance our method achieves 8 94 db improvement over cbdnet 39 on the sidd dataset and 1 82 db on dnd"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 4
+    },
+    {
+      "block_id": "b031",
+      "members": [
+        "exp:ledger:aioir_004:03",
+        "x2:report:aioir_004:03"
+      ],
+      "task_ids": [
+        "aioir_004"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_a83967b96003"
+      ],
+      "normalized_texts": [
+        "mirnet outperforms kind by 3 27 db on lol and deepupe5 by 0 69 db on adobe fivek",
+        "notably when compared to the recent best methods mirnet obtains 3 27 db performance gain over kind 124 on the lol dataset and 0 69 db improvement over deepupe5 100 on the adobe fivek dataset"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "partial": 2
+      },
+      "minority_members": [
+        "exp:ledger:aioir_004:03",
+        "x2:report:aioir_004:03"
+      ],
+      "fold": 0
+    },
+    {
+      "block_id": "b032",
+      "members": [
+        "exp:ledger:aioir_004:04",
+        "x2:report:aioir_004:04"
+      ],
+      "task_ids": [
+        "aioir_004"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_070cdb2cdbbe"
+      ],
+      "normalized_texts": [
+        "compared with lp kpn the method yields performance gains of 0 45 db 0 74 db and 0 22 db at scaling factors 2 3 and 4",
+        "partic ularly compared to lp kpn 14 our method provides performance gains of 0 45 db 0 74 db and 0 22 db for scaling factors 2 3 and 4 respectively"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 1
+    },
+    {
+      "block_id": "b033",
+      "members": [
+        "exp:ledger:aioir_004:09"
+      ],
+      "task_ids": [
+        "aioir_004"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_c68a4870a6f8"
+      ],
+      "normalized_texts": [
+        "method hdrnet 36 w box 45 dr 75 dpe 19 deepupe 100 mirnet ours psnr 21 96 18 57 20 97 22 15 23 04 23 73 ssim 0 866 0 701 0 841 0 850 0 893 0 925 net successfully reconstructs structural patterns and edges col"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 4
+    },
+    {
+      "block_id": "b034",
+      "members": [
+        "exp:ledger:aioir_004:10"
+      ],
+      "task_ids": [
+        "aioir_004"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_3e349ec57aea"
+      ],
+      "normalized_texts": [
+        "we achieve state of the art performance on multiple datasets"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 0
+    },
+    {
+      "block_id": "b035",
+      "members": [
+        "exp:ledger:aioir_004:11"
+      ],
+      "task_ids": [
+        "aioir_004"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_c9d8d71e35df"
+      ],
+      "normalized_texts": [
+        "11 which demonstrate the complementary nature of the two modules"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 1
+    },
+    {
+      "block_id": "b036",
+      "members": [
+        "exp:ledger:aioir_004:12"
+      ],
+      "task_ids": [
+        "aioir_004"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_90750a02edb2"
+      ],
+      "normalized_texts": [
+        "it shows that the proposed anyir can effectively restore the clean image from its degraded counterparts compared to other comparison methods"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 2
+    },
+    {
+      "block_id": "b037",
+      "members": [
+        "exp:ledger:aioir_005:02",
+        "x2:report:aioir_005:02"
+      ],
+      "task_ids": [
+        "aioir_005"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_eb90c1430a53"
+      ],
+      "normalized_texts": [
+        "as illustrated our proposed adsm advances the recent state of the art drsformer 56 by 0 06 db in psnr",
+        "compared with the recent state of the art drsformer the proposed adsm reports a 0 06 db psnr gain"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 0
+    },
+    {
+      "block_id": "b038",
+      "members": [
+        "exp:ledger:aioir_005:06",
+        "x2:report:aioir_005:06"
+      ],
+      "task_ids": [
+        "aioir_005"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_e2807a16ad5c"
+      ],
+      "normalized_texts": [
+        "for rain by raindrop removal the proposed approach produces visually more pleasing results than the other evaluated methods",
+        "our proposed approach achieves the more visual pleasing rain by raindrop removal results over the other evaluated methods"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 2
+    },
+    {
+      "block_id": "b039",
+      "members": [
+        "exp:ledger:aioir_005:07",
+        "x2:report:aioir_005:07"
+      ],
+      "task_ids": [
+        "aioir_005"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_fbbc103d6791"
+      ],
+      "normalized_texts": [
+        "a module gathers degradation prior information in spatial and frequency domains and adaptively chooses task specific prompts according to image content to improve restoration accuracy",
+        "this module extracts degradation prior information in both spatial and frequency domains and adaptively selects the most appropriate task specific prompts based on image content thereby improving the accuracy of image restoration"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 3
+    },
+    {
+      "block_id": "b040",
+      "members": [
+        "exp:ledger:aioir_005:08",
+        "x2:report:aioir_005:08"
+      ],
+      "task_ids": [
+        "aioir_005"
+      ],
+      "modes": [
+        "ledger",
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_49859ef9847c"
+      ],
+      "normalized_texts": [
+        "the spatial frequency prior generator sfpg extracts a compact prior z from xlq and xgt then injects it into mmoe uir to help restore lost details",
+        "to achieve this we use a spatial frequency prior generator sfpg to extract a compact prior z from xlq and xgt injecting it into mmoe uir to provide correct information for restoring the lost details"
+      ],
+      "share_evidence_id": true,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 2
+      },
+      "minority_members": [],
+      "fold": 4
+    },
+    {
+      "block_id": "b041",
+      "members": [
+        "exp:ledger:aioir_005:09"
+      ],
+      "task_ids": [
+        "aioir_005"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_8d589714879e"
+      ],
+      "normalized_texts": [
+        "this design enables collaborative prior extraction and preserves global context all within linear computational complexity"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 3
+    },
+    {
+      "block_id": "b042",
+      "members": [
+        "exp:ledger:aioir_005:10"
+      ],
+      "task_ids": [
+        "aioir_005"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_4c02f56c0e5d"
+      ],
+      "normalized_texts": [
+        "our proposed approach achieves the more visual pleasing deraining results over the other evaluated methods"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 4
+    },
+    {
+      "block_id": "b043",
+      "members": [
+        "exp:ledger:aioir_005:12"
+      ],
+      "task_ids": [
+        "aioir_005"
+      ],
+      "modes": [
+        "ledger"
+      ],
+      "evidence_ids": [
+        "e_d3ff42672bda"
+      ],
+      "normalized_texts": [
+        "for instance the 4 step 8 step setting achieves the highest psnr but requires 154 ms for inference which is considerably longer than the baseline"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 0
+    },
+    {
+      "block_id": "b044",
+      "members": [
+        "x2:report:aioir_002:03"
+      ],
+      "task_ids": [
+        "aioir_002"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_f9cd7379ab5d"
+      ],
+      "normalized_texts": [
+        "the authors evaluate quantitative psnr and ssim results in tables 1 2 and 3 on test1 for fog plus rain removal snow100k l for snow removal and raindrop for raindrop removal"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 1
+    },
+    {
+      "block_id": "b045",
+      "members": [
+        "x2:report:aioir_002:04"
+      ],
+      "task_ids": [
+        "aioir_002"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_9b43976574d8"
+      ],
+      "normalized_texts": [
+        "inference time in the table is measured by feeding a 256 256 image through each model during the inference stage"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 2
+    },
+    {
+      "block_id": "b046",
+      "members": [
+        "x2:report:aioir_003:04"
+      ],
+      "task_ids": [
+        "aioir_003"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_a5f9d2cf5045"
+      ],
+      "normalized_texts": [
+        "relative to moce ir average psnr gains are 0 22 0 36 and 1 01 db on the 3 5 and 11 degradation test sets respectively"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "partial": 1
+      },
+      "minority_members": [
+        "x2:report:aioir_003:04"
+      ],
+      "fold": 3
+    },
+    {
+      "block_id": "b047",
+      "members": [
+        "x2:report:aioir_003:05"
+      ],
+      "task_ids": [
+        "aioir_003"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_08d08321d6f8"
+      ],
+      "normalized_texts": [
+        "when the decoder s csa ssa is replaced by asssa and ascsa psnr rises by 0 51 db and 1 17 db respectively supporting the adaptive selection mechanism s effectiveness"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 3
+    },
+    {
+      "block_id": "b048",
+      "members": [
+        "x2:report:aioir_003:06"
+      ],
+      "task_ids": [
+        "aioir_003"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_f595a5b0a10e"
+      ],
+      "normalized_texts": [
+        "the method reports higher uif and uiqi scores than competing approaches on five benchmark datasets u45 euvp 330 squid 16 challenge 60 and uccs"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 4
+    },
+    {
+      "block_id": "b049",
+      "members": [
+        "x2:report:aioir_003:07"
+      ],
+      "task_ids": [
+        "aioir_003"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_24415f3970c8"
+      ],
+      "normalized_texts": [
+        "psnr rises from 29 6924 db without prompts to 30 0593 db with three prompts and adding more prompts produces only marginal gains"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 0
+    },
+    {
+      "block_id": "b050",
+      "members": [
+        "x2:report:aioir_004:05"
+      ],
+      "task_ids": [
+        "aioir_004"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_22cd09fe6c7d"
+      ],
+      "normalized_texts": [
+        "psnr and ssim results are tabulated in tables 1 2 and 3 for test1 fog rain removal snow100k l snow removal and raindrop rain drop removal respectively"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 1
+    },
+    {
+      "block_id": "b051",
+      "members": [
+        "x2:report:aioir_004:06"
+      ],
+      "task_ids": [
+        "aioir_004"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_8ed632215d24"
+      ],
+      "normalized_texts": [
+        "anyir reaches 1 97 fps while promptir reaches 1 34 fps a nearly 50 advantage for anyir"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 2
+    },
+    {
+      "block_id": "b052",
+      "members": [
+        "x2:report:aioir_004:07"
+      ],
+      "task_ids": [
+        "aioir_004"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_71307b62e8c2"
+      ],
+      "normalized_texts": [
+        "for inference on 256 256 images the table reports the feed forward time for each model"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 3
+    },
+    {
+      "block_id": "b053",
+      "members": [
+        "x2:report:aioir_004:08"
+      ],
+      "task_ids": [
+        "aioir_004"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_98234f9ea7cf"
+      ],
+      "normalized_texts": [
+        "for denoising at noise levels 15 25 and 50 anyir reduces inference time from 41 42 seconds to 30 seconds exceeding a 25 improvement"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 4
+    },
+    {
+      "block_id": "b054",
+      "members": [
+        "x2:report:aioir_005:01"
+      ],
+      "task_ids": [
+        "aioir_005"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_8d83b392a5c1"
+      ],
+      "normalized_texts": [
+        "slightly degraded performance accompanies the approach as indicated by a psnr drop to 24 75 db"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "partial": 1
+      },
+      "minority_members": [
+        "x2:report:aioir_005:01"
+      ],
+      "fold": 4
+    },
+    {
+      "block_id": "b055",
+      "members": [
+        "x2:report:aioir_005:03"
+      ],
+      "task_ids": [
+        "aioir_005"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_db7f1711a6e4"
+      ],
+      "normalized_texts": [
+        "quantitative psnr and ssim results appear in tables 1 2 and 3 for test1 fog rain removal snow100k l snow removal and raindrop rain drop removal respectively"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 0
+    },
+    {
+      "block_id": "b056",
+      "members": [
+        "x2:report:aioir_005:04"
+      ],
+      "task_ids": [
+        "aioir_005"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_cb1158621040"
+      ],
+      "normalized_texts": [
+        "inference time in the table measures how long each model takes to process a 256 256 image during the inference stage"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 1
+    },
+    {
+      "block_id": "b057",
+      "members": [
+        "x2:report:aioir_005:05"
+      ],
+      "task_ids": [
+        "aioir_005"
+      ],
+      "modes": [
+        "llm"
+      ],
+      "evidence_ids": [
+        "e_f4f13b98de48"
+      ],
+      "normalized_texts": [
+        "across five benchmarks u45 euvp 330 squid 16 challenge 60 and uccs the method records higher uif and uiqi scores than competing approaches"
+      ],
+      "share_evidence_id": false,
+      "share_norm_text": false,
+      "human_labels": {
+        "supported": 1
+      },
+      "minority_members": [],
+      "fold": 2
+    }
+  ],
+  "fold_members": {
+    "0": [
+      "exp:ledger:aioir_001:01",
+      "exp:ledger:aioir_001:05",
+      "exp:ledger:aioir_001:07",
+      "exp:ledger:aioir_001:12",
+      "exp:ledger:aioir_002:12",
+      "exp:ledger:aioir_003:02",
+      "exp:ledger:aioir_004:03",
+      "exp:ledger:aioir_004:10",
+      "exp:ledger:aioir_005:02",
+      "exp:ledger:aioir_005:12",
+      "x2:report:aioir_001:01",
+      "x2:report:aioir_001:05",
+      "x2:report:aioir_003:02",
+      "x2:report:aioir_003:07",
+      "x2:report:aioir_004:03",
+      "x2:report:aioir_005:02",
+      "x2:report:aioir_005:03"
+    ],
+    "1": [
+      "exp:ledger:aioir_001:03",
+      "exp:ledger:aioir_001:04",
+      "exp:ledger:aioir_001:06",
+      "exp:ledger:aioir_001:08",
+      "exp:ledger:aioir_002:07",
+      "exp:ledger:aioir_003:01",
+      "exp:ledger:aioir_003:09",
+      "exp:ledger:aioir_004:04",
+      "exp:ledger:aioir_004:11",
+      "exp:offline:aioir_001:03",
+      "x2:report:aioir_001:03",
+      "x2:report:aioir_001:04",
+      "x2:report:aioir_002:03",
+      "x2:report:aioir_003:01",
+      "x2:report:aioir_004:04",
+      "x2:report:aioir_004:05",
+      "x2:report:aioir_005:04"
+    ],
+    "2": [
+      "exp:ledger:aioir_001:02",
+      "exp:ledger:aioir_001:09",
+      "exp:ledger:aioir_002:01",
+      "exp:ledger:aioir_002:09",
+      "exp:ledger:aioir_003:03",
+      "exp:ledger:aioir_003:10",
+      "exp:ledger:aioir_003:11",
+      "exp:ledger:aioir_004:12",
+      "exp:ledger:aioir_005:06",
+      "exp:offline:aioir_001:02",
+      "x2:report:aioir_001:02",
+      "x2:report:aioir_002:01",
+      "x2:report:aioir_002:04",
+      "x2:report:aioir_003:03",
+      "x2:report:aioir_004:06",
+      "x2:report:aioir_005:05",
+      "x2:report:aioir_005:06"
+    ],
+    "3": [
+      "exp:ledger:aioir_001:10",
+      "exp:ledger:aioir_002:02",
+      "exp:ledger:aioir_002:05",
+      "exp:ledger:aioir_002:10",
+      "exp:ledger:aioir_003:12",
+      "exp:ledger:aioir_004:01",
+      "exp:ledger:aioir_005:07",
+      "exp:ledger:aioir_005:09",
+      "exp:offline:aioir_002:02",
+      "x2:report:aioir_002:02",
+      "x2:report:aioir_002:05",
+      "x2:report:aioir_003:04",
+      "x2:report:aioir_003:05",
+      "x2:report:aioir_004:01",
+      "x2:report:aioir_004:07",
+      "x2:report:aioir_005:07"
+    ],
+    "4": [
+      "exp:ledger:aioir_001:11",
+      "exp:ledger:aioir_002:06",
+      "exp:ledger:aioir_002:08",
+      "exp:ledger:aioir_002:11",
+      "exp:ledger:aioir_004:02",
+      "exp:ledger:aioir_004:09",
+      "exp:ledger:aioir_005:08",
+      "exp:ledger:aioir_005:10",
+      "exp:offline:aioir_002:08",
+      "x2:report:aioir_002:06",
+      "x2:report:aioir_002:07",
+      "x2:report:aioir_003:06",
+      "x2:report:aioir_004:02",
+      "x2:report:aioir_004:08",
+      "x2:report:aioir_005:01",
+      "x2:report:aioir_005:08"
+    ]
+  }
+}
