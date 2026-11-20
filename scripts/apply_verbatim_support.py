@@ -2,7 +2,7 @@
 
 This script is 0 API: it reads a P3c packet and an existing judge labels JSON,
 then writes an updated labels file plus a JSON report.  It is the offline
-counterpart of the future ``--verbatim-bypass`` judge-runner flag.
+counterpart of the judge runner's ``--verbatim-bypass`` flag.
 
 Example:
     python scripts/apply_verbatim_support.py \

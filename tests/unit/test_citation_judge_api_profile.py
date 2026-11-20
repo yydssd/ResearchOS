@@ -1000,6 +1000,86 @@ def test_parser_rejects_missing_duplicate_invalid(
     assert list(packet_dir.glob("judge_*_labels*.json")) == []
 
 
+def test_verbatim_bypass_skips_model_for_verbatim_claims_and_keeps_note_cases(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The flag labels exact claim/evidence copies without a model call, but
+    still sends a verbatim claim with an invalidating correction note."""
+    script = _load_script()
+    packet_dir = tmp_path / "verbatim_packet"
+    packet_dir.mkdir()
+    claims = [
+        {
+            "claim_id": "c1",
+            "task_id": "t1",
+            "run_id": "r1",
+            "claim_text": "The model obtains a 3.27 dB gain.",
+            "evidence_text": "The model obtains a 3.27 dB gain.",
+            "source_title": "Source Title",
+            "section": "Section 2",
+            "source_excerpt": "The model obtains a 3.27 dB gain.",
+        },
+        {
+            "claim_id": "c2",
+            "task_id": "t1",
+            "run_id": "r1",
+            "claim_text": "The model obtains a 3.29 dB gain.",
+            "evidence_text": "The model obtains a 3.27 dB gain.",
+            "source_title": "Source Title",
+            "section": "Section 2",
+            "source_excerpt": "The model obtains a 3.27 dB gain.",
+        },
+        {
+            "claim_id": "c3",
+            "task_id": "t1",
+            "run_id": "r1",
+            "claim_text": "The model obtains a 3.27 dB gain.",
+            "evidence_text": "The model obtains a 3.27 dB gain.",
+            "source_title": "Source Title",
+            "section": "Section 2",
+            "source_excerpt": "Note that the quantitative results reported in [100] are incorrect.",
+        },
+    ]
+    (packet_dir / "judge_A.json").write_text(
+        json.dumps({"claims": claims}, ensure_ascii=False), encoding="utf-8"
+    )
+    (packet_dir / "judge_split.json").write_text(
+        json.dumps({"double": [], "single": ["c1", "c2", "c3"]}), encoding="utf-8"
+    )
+    (packet_dir / "contrast_pairs.json").write_text(json.dumps({"pairs": []}), encoding="utf-8")
+
+    seen: list[str] = []
+
+    def fake_call(items: list[dict[str, Any]], **_kwargs: object) -> tuple[dict[str, str], dict[str, str], dict[str, Any], dict[str, Any]]:
+        seen.extend(str(item["claim_id"]) for item in items)
+        labels = {str(item["claim_id"]): "partial" for item in items}
+        reasons = {str(item["claim_id"]): "stub reason" for item in items}
+        return labels, reasons, {"prompt_tokens": 11, "completion_tokens": 7}, {"response_content": "", "usage_raw": {}}
+
+    monkeypatch.setattr(script, "_call_model", fake_call)
+    labels_out = packet_dir / "labels.json"
+    script._run_claims(
+        judge="A",
+        packet_dir=packet_dir,
+        model="deepseek-flash",
+        base_url="https://example.invalid",
+        key=STUB_KEY,
+        group_size=40,
+        limit=None,
+        profile="baseline",
+        labels_out=labels_out,
+        raw_out=None,
+        verbatim_bypass=True,
+    )
+
+    payload = json.loads(labels_out.read_text(encoding="utf-8"))
+    assert seen == ["c2", "c3"]
+    assert payload["labels"] == {"c1": "supported", "c2": "partial", "c3": "partial"}
+    assert payload["reasons"]["c1"] == "verbatim_identity"
+    assert payload["verbatim_bypass"] is True
+    assert payload["verbatim_bypass_labels"] == 1
+
+
 def test_failed_group_writes_no_label_file_end_to_end(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

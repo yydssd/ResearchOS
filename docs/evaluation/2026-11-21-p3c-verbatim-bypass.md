@@ -69,4 +69,5 @@ Held-out v2 的 101 条原件里，**97 条 claim 与 evidence 在 display-clean
 
 - **非逐字 claim 才是判官真正的工作量**。Held-out 里非逐字只占 4/101，却承载 3/4 的少数类；dev 里非逐字 40/83，承载全部 trade-off 漏判。后续应把模型调用集中到非逐字子集。
 - **W3b 的少数类采样可以变得可行**：如果非逐字 claim 的少数类率约 3/4，那么目标 30 条少数类只需约 40 条非逐字 claim，而不是 1000 条自然 claim。前提是**预注册选择规则**：按 claim/evidence 非逐字 + 数字/实体/范围差异选，不看判官错误。
-- **下一步**：把 `--verbatim-bypass` 接进 judge runner（只把非逐字 claim 送模型）；建 W3b 非逐字富集样本；在新样本上比较 A V2+短路 vs A v3+短路，再决定主判官。不要在 101 条上继续调 prompt。
+- **已接入**：`scripts/run_citation_judge_api.py --verbatim-bypass` 会在调用前短路逐字 claim，只把非逐字 claim 送模型；101/83 重评分是对既有标签的离线复核，不是新 run。
+- **下一步**：建 W3b 非逐字富集样本；在新样本上比较 A V2+短路 vs A v3+短路，再决定主判官。不要在 101 条上继续调 prompt。

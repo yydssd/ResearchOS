@@ -43,8 +43,10 @@ import httpx
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(REPO / "src"))
 
 import judge_citation_support as jcs  # noqa: E402
+from research_os.reporting.verbatim_identity import decide_verbatim_support  # noqa: E402
 
 LABELS = set(jcs.LABELS)
 SYSTEM_PROMPT = """You are a strict citation-support judge.
@@ -436,6 +438,7 @@ def _run_claims(
     profile: str,
     labels_out: Path | None,
     raw_out: Path | None,
+    verbatim_bypass: bool = False,
 ) -> int | None:
     claims, judging, _labels_for_score, _pairs = _load_items(packet_dir)
     out_path = _resolve_labels_path(
@@ -449,14 +452,45 @@ def _run_claims(
         selected = list(claims)
     if limit is not None:
         selected = selected[:limit]
-    selected = [claim for claim in selected if str(claim["claim_id"]) not in existing]
-    print(f"judge={judge} selected={len(selected)} already={len(existing)} total={len(claims)}")
+
+    bypass_labels: dict[str, str] = {}
+    if verbatim_bypass:
+        for claim in selected:
+            decision = decide_verbatim_support(claim)
+            if decision.label == "supported":
+                bypass_labels[str(claim["claim_id"])] = "supported"
+
+    selected = [
+        claim
+        for claim in selected
+        if str(claim["claim_id"]) not in existing
+        and str(claim["claim_id"]) not in bypass_labels
+    ]
+    print(
+        f"judge={judge} selected={len(selected)} already={len(existing)} "
+        f"verbatim_bypass={len(bypass_labels)} total={len(claims)}"
+    )
+    labels = dict(existing)
+    labels.update(bypass_labels)
+    reasons: dict[str, str] = {cid: "verbatim_identity" for cid in bypass_labels}
+    calls: list[dict[str, Any]] = []
     if not selected:
+        if bypass_labels:
+            _write_json(
+                out_path,
+                {
+                    "model": model,
+                    "annotator": jcs.ANNOTATOR_IDENTITY,
+                    "labels": labels,
+                    "reasons": reasons,
+                    "calls": calls,
+                    "verbatim_bypass": True,
+                    "verbatim_bypass_labels": len(bypass_labels),
+                },
+            )
+            print(f"judge={judge} wrote {out_path} labels={len(labels)}")
         return None
 
-    labels = dict(existing)
-    reasons: dict[str, str] = {}
-    calls: list[dict[str, Any]] = []
     system_prompt = PROMPT_PROFILES[profile]
     for start in range(0, len(selected), group_size):
         group = selected[start : start + group_size]
@@ -504,6 +538,8 @@ def _run_claims(
                 "labels": labels,
                 "reasons": reasons,
                 "calls": calls,
+                "verbatim_bypass": verbatim_bypass,
+                "verbatim_bypass_labels": len(bypass_labels),
             },
         )
     print(f"judge={judge} wrote {out_path} labels={len(labels)}")
@@ -628,6 +664,12 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="read the API key from a one-line file instead of the environment",
     )
+    parser.add_argument(
+        "--verbatim-bypass",
+        action="store_true",
+        help="label verbatim claim/evidence pairs as supported without a model call; "
+        "claims with an invalidating correction/retraction note are still sent to the model",
+    )
     args = parser.parse_args(argv)
 
     key = os.environ.get("RESEARCHOS_LLM_API_KEY") or os.environ.get("DEEPSEEK_API_KEY")
@@ -655,7 +697,9 @@ def main(argv: list[str] | None = None) -> int:
         "raw_out": args.raw_out,
     }
     if args.judge:
-        result = _run_claims(judge=args.judge, **common)
+        result = _run_claims(
+            judge=args.judge, verbatim_bypass=args.verbatim_bypass, **common
+        )
     else:
         result = _run_contrast(judge=args.contrast, **common)
     return result or 0
