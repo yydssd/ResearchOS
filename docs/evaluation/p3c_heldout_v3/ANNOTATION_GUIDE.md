@@ -4,11 +4,12 @@
 
 ## 用哪个文件
 
-打开 `annotation_sheet_prefilled.csv`，只填 `layer=N` 的 60 行：
+打开 `annotation_sheet_n.csv`（只有 60 条 N 层，最省事），填：
 
 - `label`：`supported` / `partial` / `unsupported` / `unclear` 四选一。
 - `notes`：非 `supported` 时写一句差距（缺数值 / 缺条件 / 实体不符 / 范围不符 / 证据残缺）。
-- V 层 100 行已预填 `supported`，可以不改；若你发现某条逐字句其实不该 supported，把该行改成实际标签并在 `notes` 写原因。
+
+也可以打开 `annotation_sheet_prefilled.csv`（160 行，V 层已预填 `supported`），只改 `layer=N` 的 60 行。V 层 100 行已预填 `supported`；若你发现某条逐字句其实不该 supported，把该行改成实际标签并在 `notes` 写原因。
 
 `annotation_sheet.csv` 是同样的 160 行但全空，供需要完全盲标时使用。
 

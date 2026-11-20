@@ -8,6 +8,7 @@
 - 分层：`V` = claim 与 evidence 归一化逐字相同且无 correction/retract 注释；`N` = 其余。
 - `N` 内再分 `natural`（自然 LLM 改写，测 specificity）与 `hardcase`（受控改动一个数字/实体/范围/限定，测 minority recall）。`slice` 只在 packet 中，标注表不显示。
 - `annotation_sheet_prefilled.csv` 将 V 层 100 条预填 `supported`（短路结果），N 层 60 条留空；实际只标 N 层。
+- `annotation_sheet_n.csv` 是只含 60 条 N 的标注表；`ANNOTATION_GUIDE.md` 给出四类口径与盲标约束。
 
 - 原始唯一：250；V=189，N=61。
 - 风险候选：104。
