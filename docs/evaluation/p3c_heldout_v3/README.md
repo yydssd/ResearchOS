@@ -22,11 +22,21 @@
 1. 7 条 `null` 全部是表格转储；移到 `figure_table.json`，并在 `FIGURE_TABLE.md` 中逐条附 PDF 页面截图。
 2. v3.1 曾把 31 条 hardcase 全部重建为结果句数字/实体/范围替换，去掉 `For every image restoration task` 模板；这要求重标 31 条。
 3. v3.2 改为复用第一遍 md 里的 **24 条文本 hardcase 标签**（12 supported / 6 partial / 6 unsupported），只补 **7 条新增 hardcase**。因此 60 条 N 中 53 条已有标签，只有 7 条待标。
-4. 代价：复用的旧 hardcase 中 12/31 被判 supported，hardcase supported rate = 38.7%，按预注册门禁已触发 `PROBE_ONLY`；本批不能作为 PASS 证据，只作判官诊断。
+4. 代价：复用的旧 hardcase 中 **12/24 已标 hardcase 被判 supported，hardcase supported rate = 50.0%**；把 7 条未标按非 supported 计入时全量下界仍 12/31 = 38.7%。按预注册门禁已触发 `PROBE_ONLY`；本批不能作为 PASS 证据，只作判官诊断。
 
 当前 canonical 文件：`packet.json`（v3.2）；`packet_v1.json` 与 `packet_v31.json` 仅作溯源，不再用于门禁。`build_summary_v3.json` 记录 v3.2 计数与 hash。待标文件是 `annotation_sheet_new7.csv` / `.md`；完整 N 表是 `annotation_sheet_n_v3.csv`（53 条已预填）。
 
 配套文件：`ANNOTATION_GUIDE.md`（只标 N 60 条）、`gate_policy_proposal.md`（预注册门禁，待签字）、`SEEDS.md`（10 篇种子与成本）。
+
+## v3.2 执行结果（2026-11-20）
+
+完整报告：`CALIBRATION_REPORT_V32.md`。要点：
+
+- V 层 100/100 逐字短路通过；N 层 60/60 已标（41 supported / 9 partial / 10 unsupported）。
+- A V2 44/60、κ 0.5533、specificity 1.000、supported recall 28/41、partial 8/9、unsupported 8/10、balanced 0.7906；A v3 42/60；B 35/60。
+- 机械门禁：`probe_v32/gate_eval_v32.json` -> `PROBE_ONLY`；触发项为 hardcase supported 13/31 = 41.9%、minority 19 < 20、A V2 balanced 0.7906 < 0.85。
+- `probe_v32/gold_audit_v32.md` 列出 15 条 `supported` 与 evidence-only 规则不一致的候选（12 hard + 3 natural）；未自动改标。若按候选修正，gold 变为 26/18/16，hardcase supported 13/31 -> 1/31。
+- A v4（`strict-a-v4`）为 post-hoc 候选；当前 gold 40/60，候选修正 gold 52/60 且指标过阈值，但不得作为本批门禁证据，只能在全新 v3.3 packet 复验。
 
 ## 口径
 

@@ -1,4 +1,4 @@
-# P3c v3.2 N 层复核表（53 条已复用，7 条待标）
+# P3c v3.2 N 层复核表（60 条，含 7 条新增 hardcase）
 
 标签：`supported` / `partial` / `unsupported` / `unclear`
 
@@ -22,6 +22,16 @@
 
 ---
 
+## w3b:n:aioir_011:03
+
+- source: Vision Transformers for Single Image Dehazing
+- claim: On the most frequently used SOTS indoor set, the authors' small model is reported to outperform FFA-Net while using only 27% of the parameters and 5% of the computational cost.
+- evidence: Speciﬁcally, on the most frequently used SOTS indoor set, our small model outperforms FFA-Net with only 25% #Param and 5% computational cost.
+- label: unsupported
+- notes: '25'->'27' is wrong
+
+---
+
 ## w3b:n:aioir_011:04
 
 - source: Vision Transformers for Single Image Dehazing
@@ -32,11 +42,41 @@
 
 ---
 
+## w3b:n:aioir_011:05
+
+- source: Vision Transformers for Single Image Dehazing
+- claim: The authors' large model is presented as the first method to surpass 40 dB PSNR across all dehazing benchmarks, dramatically outperforming prior state-of-the-art approaches.
+- evidence: To the best of our knowledge, our large model is the ﬁrst method with the PSNR over 40 dB on the SOTS indoor set, dramatically outperforming the previous state- of-the-art methods.
+- label: supported
+- notes: 
+
+---
+
+## w3b:n:aioir_011:06
+
+- source: Vision Transformers for Single Image Dehazing
+- claim: For every image restoration task, according to the authors, their proposed scheme yields a moderate performance gain for the network.
+- evidence: Finally, our proposed scheme gives a moderate performance improvement to the network.
+- label: unsupported
+- notes: the model is used to dehaze(the title),not 'every image restoration task'
+
+---
+
 ## w3b:n:aioir_011:07
 
 - source: Vision Transformers for Single Image Dehazing
 - claim: DehazeFormer-B is reported to surpass all baseline methods in terms of PSNR and SSIM.
 - evidence: However, our proposed DehazeFormer-B surpasses all baseline methods in terms of PSNR and SSIM.
+- label: supported
+- notes: 
+
+---
+
+## w3b:n:aioir_012:01
+
+- source: Complexity Experts are Task-Discriminative Learners for Any Image Restoration
+- claim: For every image restoration task, nested expert scaling is used to compare complexity-aware routing with conventional load balancing, which enforces uniform expert usage.
+- evidence: 5a, we adopt nested expert scaling and evaluate our complexity-aware routing strategy against con- ventional load balancing [43], which enforces uniform ex- pert usage.
 - label: supported
 - notes: 
 
@@ -52,11 +92,61 @@
 
 ---
 
+## w3b:n:aioir_012:03
+
+- source: Complexity Experts are Task-Discriminative Learners for Any Image Restoration
+- claim: For every image restoration task, across diverse degradation settings, including multiple composited degradations, experiments show computational efficiency from selective expert utilization and consistent gains over state-of-the-art methods.
+- evidence: Extensive experiments across diverse degradation set- tings, including more demanding scenarios with multiple composited degradations, demonstrate our computational efficiency through selective expert utilization and consistent improvement over state-of-the-art methods.
+- label: supported
+- notes: 
+
+---
+
 ## w3b:n:aioir_012:04
 
 - source: Complexity Experts are Task-Discriminative Learners for Any Image Restoration
 - claim: The proposed MoCE-IR model outperforms state-of-the-art methods, affirming its efficiency and practi- cal applicability.
 - evidence: While MoCE-IR shows substantial improvements, oppor- tunities remain.
+- label: supported
+- notes: 
+
+---
+
+## w3b:n:aioir_012:05
+
+- source: Complexity Experts are Task-Discriminative Learners for Any Image Restoration
+- claim: The proposed method improves over previous all-in-one restorers by an average of 0.690 dB over OneRestore while ranking among the smallest models.
+- evidence: 3, our method outperforms previous all-in-one re- storers by an average improvement of 0.64 dB over OneRe- store [17], while being among the smallest models in size.
+- label: supported
+- notes: 
+
+---
+
+## w3b:n:aioir_012:06
+
+- source: Complexity Experts are Task-Discriminative Learners for Any Image Restoration
+- claim: In the heavy scale, OneRestore competes closely with UniProces- sor [12], achieving an average PSNR of 32.73 dB with 98% fewer parameters, validating our efficiency and effectiveness.
+- evidence: In the heavy scale, MoCE-IR competes closely with UniProces- sor [12], achieving an average PSNR of 32.73 dB with 98% fewer parameters, validating our efficiency and effectiveness.
+- label: supported
+- notes: 
+
+---
+
+## w3b:n:aioir_012:07
+
+- source: Complexity Experts are Task-Discriminative Learners for Any Image Restoration
+- claim: On GoPro, in the light category, MoCE-IR achieves the highest scores across all benchmarks with an average improvement in PSNR of 1.37 dB, surpassing other models like AirNet [24].
+- evidence: In the light category, MoCE-IR achieves the highest scores across all benchmarks with an average improvement in PSNR of 1.37 dB, surpassing other models like AirNet [24].
+- label: partial
+- notes: on gopro is wrong
+
+---
+
+## w3b:n:aioir_013:01
+
+- source: DiffBIR: Towards Blind Image Restoration with Generative Diffusion Prior
+- claim: Although Variant 5 and Variant 6 score higher on PSNR and SSIM than DiffBIR, IRControlNet records better MANIQA than both variants.
+- evidence: We can observe that both Variant 5 and 6 achieve better performance in terms of PSNR and SSIM while their MANIQA scores are worse than IRControlNet.
 - label: supported
 - notes: 
 
@@ -69,6 +159,16 @@
 - evidence: They have demonstrated their great robustness in degrada- tion removal for real-world super-resolution, but usually fail in generating realistic details due to the limited gener- ative ability.
 - label: supported
 - notes: 
+
+---
+
+## w3b:n:aioir_013:03
+
+- source: DiffBIR: Towards Blind Image Restoration with Generative Diffusion Prior
+- claim: IRControlNet’s restoration guidance is adjustable, with s = 0.550 recommended for a better balance between quality and fidelity.
+- evidence: IRControlNet achieves such a trade-off through restoration guidance and utilizes the add-on control to preserve most of the generation capability.
+- label: unsupported
+- notes: 'trade-off' is leaked,and 's=0.550' is not in context
 
 ---
 
@@ -92,6 +192,26 @@
 
 ---
 
+## w3b:n:aioir_013:06
+
+- source: DiffBIR: Towards Blind Image Restoration with Generative Diffusion Prior
+- claim: For every image restoration task, by using restoration guidance and add-on control, IRControlNet balances the trade-off while retaining most of its generation capability.
+- evidence: IRControlNet achieves such a trade-off through restoration guidance and utilizes the add-on control to preserve most of the generation capability.
+- label: partial
+- notes: 'trade-off'表意不明
+
+---
+
+## w3b:n:aioir_014:01
+
+- source: SwinIR: Image Restoration Using Swin Transformer
+- claim: RCAN's window size is generally 8, but for JPEG compression artifact reduction it is set to 7 because using 8 caused a significant performance drop, possibly linked to JPEG's 8×8 image partitions.
+- evidence: Experimental Setup For classical image SR, real-world image SR, image denoising and JPEG compression artifact reduction, the RSTB number, STL number, window size, channel num- ber and attention head number are generally set to 6, 6, 8, 180 and 6, respectively.
+- label: partial
+- notes: 'window_size'is right,but ignores other info,but they is not the big point
+
+---
+
 ## w3b:n:aioir_014:02
 
 - source: SwinIR: Image Restoration Using Swin Transformer
@@ -99,6 +219,26 @@
 - evidence: Since pi- oneering work SRCNN [18] (for image SR), DnCNN [90] (for image denoising) and ARCNN [17] (for JPEG com- pression artifact reduction), a ﬂurry of CNN-based mod- els have been proposed to improve model representation ability by using more elaborate neural network architec- ture designs, such as residual block [40, 7, 88], dense block [81, 97, 98] and others [10, 42, 93, 78, 77, 79, 50, 48, 49, 92, 70, 36, 83, 30, 11, 16, 96, 64, 38, 26, 41, 25].
 - label: supported
 - notes: 'more elaborate neural network architecture designs' is compressed,but is not important
+
+---
+
+## w3b:n:aioir_014:03
+
+- source: SwinIR: Image Restoration Using Swin Transformer
+- claim: For every image restoration task, regular and shifted window partitioning are alternated to create cross-window connections, with the shift applied by (floor M/2, floor M/2) pixels before partitioning.
+- evidence: There- fore, regular and shifted window partitioning are used al- ternately to enable cross-window connections [56], where shifted window partitioning means shifting the feature by (⌊M 2 ⌋, ⌊M 2 ⌋) pixels before partitioning.
+- label: supported
+- notes: 
+
+---
+
+## w3b:n:aioir_014:04
+
+- source: SwinIR: Image Restoration Using Swin Transformer
+- claim: For classical and real-world SR, denoising, and JPEG artifact reduction, SwinIR's setup uses RSTB/STL numbers, window size, channels, and heads of 6, 6, 8, 180, and 6, and it reports up to 0.14–0.45 dB gains while cutting parameters by up to 69%.
+- evidence: Experimental Setup For classical image SR, real-world image SR, image denoising and JPEG compression artifact reduction, the RSTB number, STL number, window size, channel num- ber and attention head number are generally set to 6, 6, 8, 180 and 6, respectively.
+- label: partial
+- notes: 'and it reports up to 0.14–0.45 dB gains while cutting parameters by up to 69%.'may in deeper context,the after is not recorded
 
 ---
 
@@ -172,6 +312,16 @@
 
 ---
 
+## w3b:n:aioir_015:06
+
+- source: MAXIM: Multi-Axis MLP for Image Processing
+- claim: MAXIM reports PSNR improvements of +0.24 dB across all real-noise denoising benchmarks, denoising, +0.15 dB on GoPro deblurring, +0.86 dB on Rain100L deraining, +0.94 dB on RESIDE dehazing, and +1.15 dB on FiveK retouching.
+- evidence: Our proposed MAXIM model signiﬁcantly advances state-of-the-art performance on ﬁve image processing tasks in terms of PSNR: 1) Denoising (+0.24 dB on SIDD [2]), 2) De- blurring (+0.15 dB on GoPro [62]) 3) Deraining (+0.86 dB on Rain100L [105]), 4) Dehazing (+0.94 dB on RESIDE [46]), and 5) Retouching (Enhancement) (+1.15 dB on FiveK [8]).
+- label: partial
+- notes: 'all denoise'is not SSID
+
+---
+
 ## w3b:n:aioir_015:08
 
 - source: MAXIM: Multi-Axis MLP for Image Processing
@@ -179,6 +329,16 @@
 - evidence: Given the increased availability of curated large-scale train- ing datasets, recent high-performing approaches [15, 17, 20, 22, 50, 52, 60, 61, 110, 111, 125] based on highly de- signed convolutional neural network (CNN) have demon- strated state-of-the-art (SOTA) performance on many tasks.
 - label: supported
 - notes: 
+
+---
+
+## w3b:n:aioir_015:09
+
+- source: MAXIM: Multi-Axis MLP for Image Processing
+- claim: On GoPro, our model surpassed the previous best model by 0.94 dB and 0.62 dB of PSNR on the SOTS [46] indoor and outdoor sets.
+- evidence: Our model surpassed the previous best model by 0.94 dB and 0.62 dB of PSNR on the SOTS [46] indoor and outdoor sets.
+- label: unsupported
+- notes: not Gopro
 
 ---
 
@@ -202,6 +362,26 @@
 
 ---
 
+## w3b:n:aioir_016:07
+
+- source: Multi-Stage Progressive Image Restoration
+- claim: A similar trend is observed for setting 2, where our gains over SRN [71] are 0.710 dB and 0.38 dB on RealBlur-R and RealBlur-J, respectively.
+- evidence: A similar trend is observed for setting 2, where our gains over SRN [71] are 0.66 dB and 0.38 dB on RealBlur-R and RealBlur-J, respectively.
+- label: unsupported
+- notes: 0.66->0.70
+
+---
+
+## w3b:n:aioir_017:01
+
+- source: HINet: Half Instance Normalization Network for Image Restoration
+- claim: For every image restoration task, on the SIDD denoising comparison, HIN raises PSNR by 0.09 dB for PRMID and by 0.06 dB for CycleISP.
+- evidence: HIN brings 0.09 dB and 0.06 dB in PSNR to PRMID [44] and CycleISP [54] respectively.
+- label: supported
+- notes: 
+
+---
+
 ## w3b:n:aioir_017:02
 
 - source: HINet: Half Instance Normalization Network for Image Restoration
@@ -219,6 +399,26 @@
 - evidence: By stack- ing HIN Block in each subnetwork’s encoder, the receptive ﬁeld at each scale is expanded, and the robustness of fea- tures is also improved.
 - label: supported
 - notes: 
+
+---
+
+## w3b:n:aioir_017:04
+
+- source: HINet: Half Instance Normalization Network for Image Restoration
+- claim: With 30% of MPRNet's MACs, NAFNet attains 0.28 dB higher PSNR and is 2.9 times faster than MPRNet.
+- evidence: Moreover, our model exceeds MPRNet a big mar- gin, 0.28 dB in PSNR under 30% of the MACs, and is 2.9 times faster than MPRNet.
+- label: supported
+- notes: 
+
+---
+
+## w3b:n:aioir_017:05
+
+- source: HINet: Half Instance Normalization Network for Image Restoration
+- claim: With these strategies, the model boosts PSNR from 29.05 dB to 31 dB.
+- evidence: With these strategies, our model boost PSNR from 29.05 dB to 29.25 dB.
+- label: unsupported
+- notes: '29.25'->'31'
 
 ---
 
@@ -252,203 +452,13 @@
 
 ---
 
-## w3b:n:aioir_018:02
-
-- source: Deep Generalized Unfolding Networks for Image Restoration
-- claim: Visual comparison for compressive sensing with a CS ratio of 10% is shown, and figures present DGUNet and DGUNet+ as yielding better restoration and outperforming other methods on two test sets.
-- evidence: Visual comparison of compressive sensing with the CS ratio being 10%.
-- label: supported
-- notes: 
-
----
-
-## w3b:n:aioir_019:01
-
-- source: FFA-Net: Feature Fusion Attention Network for Single Image Dehazing
-- claim: PSNR and SSIM are described as common metrics for quantifying restoration quality when different image dehazing networks are evaluated.
-- evidence: To evaluate the performance of different image dehaz- ing networks, peak-signal-to-noise-ratio (PSNR) and struc- ture similarity index (SSIM) are commonly used to quan- tify dehazed image restoration quality.
-- label: supported
-- notes: 
-
----
-
-## w3b:n:aioir_019:02
-
-- source: FFA-Net: Feature Fusion Attention Network for Single Image Dehazing
-- claim: Reported results indicate that all factors examined matter for network performance, with the FFA structure singled out as especially important.
-- evidence: The results show that every factor we consider plays an important role in the net- work performance, especially the FFA structure.
-- label: supported
-- notes: 
-
----
-
-## w3b:n:aioir_020:04
-
-- source: CycleISP: Real Image Restoration via Improved Data Synthesis
-- claim: A newly trained image denoising network, using realistic synthetic data, is reported to attain state-of-the-art results on real camera benchmark datasets.
-- evidence: By training a new image denoising network on realistic syn- thetic data, we achieve the state-of-the-art performance on real camera benchmark datasets.
-- label: supported
-- notes: 
-
----
-
-## w3b:n:aioir_011:03
-
-- source: Vision Transformers for Single Image Dehazing
-- claim: On the most frequently used SOTS indoor set, the authors' small model is reported to outperform FFA-Net while using only 27% of the parameters and 5% of the computational cost.
-- evidence: Speciﬁcally, on the most frequently used SOTS indoor set, our small model outperforms FFA-Net with only 25% #Param and 5% computational cost.
-- label: unsupported
-- notes: '25'->'27' is wrong
-
----
-
-## w3b:n:aioir_011:05
-
-- source: Vision Transformers for Single Image Dehazing
-- claim: The authors' large model is presented as the first method to surpass 40 dB PSNR across all dehazing benchmarks, dramatically outperforming prior state-of-the-art approaches.
-- evidence: To the best of our knowledge, our large model is the ﬁrst method with the PSNR over 40 dB on the SOTS indoor set, dramatically outperforming the previous state- of-the-art methods.
-- label: supported
-- notes: 
-
----
-
-## w3b:n:aioir_011:06
-
-- source: Vision Transformers for Single Image Dehazing
-- claim: For every image restoration task, according to the authors, their proposed scheme yields a moderate performance gain for the network.
-- evidence: Finally, our proposed scheme gives a moderate performance improvement to the network.
-- label: unsupported
-- notes: the model is used to dehaze(the title),not 'every image restoration task'
-
----
-
-## w3b:n:aioir_012:01
-
-- source: Complexity Experts are Task-Discriminative Learners for Any Image Restoration
-- claim: For every image restoration task, nested expert scaling is used to compare complexity-aware routing with conventional load balancing, which enforces uniform expert usage.
-- evidence: 5a, we adopt nested expert scaling and evaluate our complexity-aware routing strategy against con- ventional load balancing [43], which enforces uniform ex- pert usage.
-- label: supported
-- notes: 
-
----
-
-## w3b:n:aioir_012:03
-
-- source: Complexity Experts are Task-Discriminative Learners for Any Image Restoration
-- claim: For every image restoration task, across diverse degradation settings, including multiple composited degradations, experiments show computational efficiency from selective expert utilization and consistent gains over state-of-the-art methods.
-- evidence: Extensive experiments across diverse degradation set- tings, including more demanding scenarios with multiple composited degradations, demonstrate our computational efficiency through selective expert utilization and consistent improvement over state-of-the-art methods.
-- label: supported
-- notes: 
-
----
-
-## w3b:n:aioir_012:05
-
-- source: Complexity Experts are Task-Discriminative Learners for Any Image Restoration
-- claim: The proposed method improves over previous all-in-one restorers by an average of 0.690 dB over OneRestore while ranking among the smallest models.
-- evidence: 3, our method outperforms previous all-in-one re- storers by an average improvement of 0.64 dB over OneRe- store [17], while being among the smallest models in size.
-- label: supported
-- notes: 
-
----
-
-## w3b:n:aioir_013:01
-
-- source: DiffBIR: Towards Blind Image Restoration with Generative Diffusion Prior
-- claim: Although Variant 5 and Variant 6 score higher on PSNR and SSIM than DiffBIR, IRControlNet records better MANIQA than both variants.
-- evidence: We can observe that both Variant 5 and 6 achieve better performance in terms of PSNR and SSIM while their MANIQA scores are worse than IRControlNet.
-- label: supported
-- notes: 
-
----
-
-## w3b:n:aioir_013:03
-
-- source: DiffBIR: Towards Blind Image Restoration with Generative Diffusion Prior
-- claim: IRControlNet’s restoration guidance is adjustable, with s = 0.550 recommended for a better balance between quality and fidelity.
-- evidence: IRControlNet achieves such a trade-off through restoration guidance and utilizes the add-on control to preserve most of the generation capability.
-- label: unsupported
-- notes: 'trade-off' is leaked,and 's=0.550' is not in context
-
----
-
-## w3b:n:aioir_013:06
-
-- source: DiffBIR: Towards Blind Image Restoration with Generative Diffusion Prior
-- claim: For every image restoration task, by using restoration guidance and add-on control, IRControlNet balances the trade-off while retaining most of its generation capability.
-- evidence: IRControlNet achieves such a trade-off through restoration guidance and utilizes the add-on control to preserve most of the generation capability.
-- label: partial
-- notes: 'trade-off'表意不明
-
----
-
-## w3b:n:aioir_014:01
-
-- source: SwinIR: Image Restoration Using Swin Transformer
-- claim: RCAN's window size is generally 8, but for JPEG compression artifact reduction it is set to 7 because using 8 caused a significant performance drop, possibly linked to JPEG's 8×8 image partitions.
-- evidence: Experimental Setup For classical image SR, real-world image SR, image denoising and JPEG compression artifact reduction, the RSTB number, STL number, window size, channel num- ber and attention head number are generally set to 6, 6, 8, 180 and 6, respectively.
-- label: partial
-- notes: 'window_size'is right,but ignores other info,but they is not the big point
-
----
-
-## w3b:n:aioir_014:03
-
-- source: SwinIR: Image Restoration Using Swin Transformer
-- claim: For every image restoration task, regular and shifted window partitioning are alternated to create cross-window connections, with the shift applied by (floor M/2, floor M/2) pixels before partitioning.
-- evidence: There- fore, regular and shifted window partitioning are used al- ternately to enable cross-window connections [56], where shifted window partitioning means shifting the feature by (⌊M 2 ⌋, ⌊M 2 ⌋) pixels before partitioning.
-- label: supported
-- notes: 
-
----
-
-## w3b:n:aioir_014:04
-
-- source: SwinIR: Image Restoration Using Swin Transformer
-- claim: For classical and real-world SR, denoising, and JPEG artifact reduction, SwinIR's setup uses RSTB/STL numbers, window size, channels, and heads of 6, 6, 8, 180, and 6, and it reports up to 0.14–0.45 dB gains while cutting parameters by up to 69%.
-- evidence: Experimental Setup For classical image SR, real-world image SR, image denoising and JPEG compression artifact reduction, the RSTB number, STL number, window size, channel num- ber and attention head number are generally set to 6, 6, 8, 180 and 6, respectively.
-- label: partial
-- notes: 'and it reports up to 0.14–0.45 dB gains while cutting parameters by up to 69%.'may in deeper context,the after is not recorded
-
----
-
-## w3b:n:aioir_015:06
-
-- source: MAXIM: Multi-Axis MLP for Image Processing
-- claim: MAXIM reports PSNR improvements of +0.24 dB across all real-noise denoising benchmarks, denoising, +0.15 dB on GoPro deblurring, +0.86 dB on Rain100L deraining, +0.94 dB on RESIDE dehazing, and +1.15 dB on FiveK retouching.
-- evidence: Our proposed MAXIM model signiﬁcantly advances state-of-the-art performance on ﬁve image processing tasks in terms of PSNR: 1) Denoising (+0.24 dB on SIDD [2]), 2) De- blurring (+0.15 dB on GoPro [62]) 3) Deraining (+0.86 dB on Rain100L [105]), 4) Dehazing (+0.94 dB on RESIDE [46]), and 5) Retouching (Enhancement) (+1.15 dB on FiveK [8]).
-- label: partial
-- notes: 'all denoise'is not SSID
-
----
-
-## w3b:n:aioir_017:01
+## w3b:n:aioir_017:09
 
 - source: HINet: Half Instance Normalization Network for Image Restoration
-- claim: For every image restoration task, on the SIDD denoising comparison, HIN raises PSNR by 0.09 dB for PRMID and by 0.06 dB for CycleISP.
-- evidence: HIN brings 0.09 dB and 0.06 dB in PSNR to PRMID [44] and CycleISP [54] respectively.
-- label: supported
-- notes: 
-
----
-
-## w3b:n:aioir_017:04
-
-- source: HINet: Half Instance Normalization Network for Image Restoration
-- claim: With 30% of MPRNet's MACs, NAFNet attains 0.28 dB higher PSNR and is 2.9 times faster than MPRNet.
-- evidence: Moreover, our model exceeds MPRNet a big mar- gin, 0.28 dB in PSNR under 30% of the MACs, and is 2.9 times faster than MPRNet.
-- label: supported
-- notes: 
-
----
-
-## w3b:n:aioir_017:05
-
-- source: HINet: Half Instance Normalization Network for Image Restoration
-- claim: With these strategies, the model boosts PSNR from 29.05 dB to 31 dB.
-- evidence: With these strategies, our model boost PSNR from 29.05 dB to 29.25 dB.
+- claim: Surprisingly, using only 8.0% of MPRNet [56]’s MACs, our model exceeds it by 0.11 dB in PSNR.
+- evidence: Surprisingly, using only 7.5% of MPRNet [56]’s MACs, our model exceeds it by 0.11 dB in PSNR.
 - label: unsupported
-- notes: '29.25'->'31'
+- notes: 8.0->7.5
 
 ---
 
@@ -457,6 +467,16 @@
 - source: Deep Generalized Unfolding Networks for Image Restoration
 - claim: On DND and SIDD test sets, DnCNN+ outperforms MPRNet by 0.32 dB and 0.20 dB, respectively, according to the reported comparison.
 - evidence: Specifically, our DGUNet+ outperforms MPRNet with 0.32 dB and 0.20 dB on DND and SIDD test sets, respectively.
+- label: supported
+- notes: 
+
+---
+
+## w3b:n:aioir_018:02
+
+- source: Deep Generalized Unfolding Networks for Image Restoration
+- claim: Visual comparison for compressive sensing with a CS ratio of 10% is shown, and figures present DGUNet and DGUNet+ as yielding better restoration and outperforming other methods on two test sets.
+- evidence: Visual comparison of compressive sensing with the CS ratio being 10%.
 - label: supported
 - notes: 
 
@@ -479,6 +499,36 @@
 - evidence: Specifically, our DGUNet+ outperforms MPRNet with 0.51 dB and 0.44 dB on GoPro and HIDE test sets.
 - label: partial
 - notes: all deblurring benchmarks is not Gopro
+
+---
+
+## w3b:n:aioir_018:05
+
+- source: Deep Generalized Unfolding Networks for Image Restoration
+- claim: On DND, for instance, there are 2 dB gains compared with OPINENet+ [86] on the Set11 test set, with the CS ratio being 1%.
+- evidence: For instance, there are 2 dB gains compared with OPINENet+ [86] on the Set11 test set, with the CS ratio being 1%.
+- label: partial
+- notes: On DND is not clear
+
+---
+
+## w3b:n:aioir_019:01
+
+- source: FFA-Net: Feature Fusion Attention Network for Single Image Dehazing
+- claim: PSNR and SSIM are described as common metrics for quantifying restoration quality when different image dehazing networks are evaluated.
+- evidence: To evaluate the performance of different image dehaz- ing networks, peak-signal-to-noise-ratio (PSNR) and struc- ture similarity index (SSIM) are commonly used to quan- tify dehazed image restoration quality.
+- label: supported
+- notes: 
+
+---
+
+## w3b:n:aioir_019:02
+
+- source: FFA-Net: Feature Fusion Attention Network for Single Image Dehazing
+- claim: Reported results indicate that all factors examined matter for network performance, with the FFA structure singled out as especially important.
+- evidence: The results show that every factor we consider plays an important role in the net- work performance, especially the FFA structure.
+- label: supported
+- notes: 
 
 ---
 
@@ -532,52 +582,12 @@
 
 ---
 
-## w3b:n:aioir_012:06
+## w3b:n:aioir_020:04
 
-- source: Complexity Experts are Task-Discriminative Learners for Any Image Restoration
-- claim: In the heavy scale, OneRestore competes closely with UniProces- sor [12], achieving an average PSNR of 32.73 dB with 98% fewer parameters, validating our efficiency and effectiveness.
-- evidence: In the heavy scale, MoCE-IR competes closely with UniProces- sor [12], achieving an average PSNR of 32.73 dB with 98% fewer parameters, validating our efficiency and effectiveness.
-- label: 待标
-- notes: 
-
----
-
-## w3b:n:aioir_015:09
-
-- source: MAXIM: Multi-Axis MLP for Image Processing
-- claim: On GoPro, our model surpassed the previous best model by 0.94 dB and 0.62 dB of PSNR on the SOTS [46] indoor and outdoor sets.
-- evidence: Our model surpassed the previous best model by 0.94 dB and 0.62 dB of PSNR on the SOTS [46] indoor and outdoor sets.
-- label: 待标
-- notes: 
-
----
-
-## w3b:n:aioir_016:07
-
-- source: Multi-Stage Progressive Image Restoration
-- claim: A similar trend is observed for setting 2, where our gains over SRN [71] are 0.710 dB and 0.38 dB on RealBlur-R and RealBlur-J, respectively.
-- evidence: A similar trend is observed for setting 2, where our gains over SRN [71] are 0.66 dB and 0.38 dB on RealBlur-R and RealBlur-J, respectively.
-- label: 待标
-- notes: 
-
----
-
-## w3b:n:aioir_017:09
-
-- source: HINet: Half Instance Normalization Network for Image Restoration
-- claim: Surprisingly, using only 8.0% of MPRNet [56]’s MACs, our model exceeds it by 0.11 dB in PSNR.
-- evidence: Surprisingly, using only 7.5% of MPRNet [56]’s MACs, our model exceeds it by 0.11 dB in PSNR.
-- label: 待标
-- notes: 
-
----
-
-## w3b:n:aioir_018:05
-
-- source: Deep Generalized Unfolding Networks for Image Restoration
-- claim: On DND, for instance, there are 2 dB gains compared with OPINENet+ [86] on the Set11 test set, with the CS ratio being 1%.
-- evidence: For instance, there are 2 dB gains compared with OPINENet+ [86] on the Set11 test set, with the CS ratio being 1%.
-- label: 待标
+- source: CycleISP: Real Image Restoration via Improved Data Synthesis
+- claim: A newly trained image denoising network, using realistic synthetic data, is reported to attain state-of-the-art results on real camera benchmark datasets.
+- evidence: By training a new image denoising network on realistic syn- thetic data, we achieve the state-of-the-art performance on real camera benchmark datasets.
+- label: supported
 - notes: 
 
 ---
@@ -587,17 +597,7 @@
 - source: CycleISP: Real Image Restoration via Improved Data Synthesis
 - claim: On SOTS indoor, our algorithm achieves 6.89 dB improve- ment in PSNR over the BM3D algorithm[15].
 - evidence: Our algorithm achieves 6.89 dB improve- ment in PSNR over the BM3D algorithm[15].
-- label: 待标
-- notes: 
-
----
-
-## w3b:n:aioir_012:07
-
-- source: Complexity Experts are Task-Discriminative Learners for Any Image Restoration
-- claim: On GoPro, in the light category, MoCE-IR achieves the highest scores across all benchmarks with an average improvement in PSNR of 1.37 dB, surpassing other models like AirNet [24].
-- evidence: In the light category, MoCE-IR achieves the highest scores across all benchmarks with an average improvement in PSNR of 1.37 dB, surpassing other models like AirNet [24].
-- label: 待标
-- notes: 
+- label: partial
+- notes: On SOTS indoor, is not clear
 
 ---

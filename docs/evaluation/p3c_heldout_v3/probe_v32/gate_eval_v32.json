@@ -1,0 +1,180 @@
+{
+  "coverage": {
+    "complete": true,
+    "n_layer": 60,
+    "scored": 60,
+    "unlabeled": 0,
+    "unlabeled_ids": []
+  },
+  "judges": {
+    "A_v2": {
+      "checks": {
+        "balanced_accuracy": {
+          "pass": false,
+          "threshold": 0.85,
+          "value": 0.7906
+        },
+        "partial_recall": {
+          "pass": true,
+          "threshold": 0.6,
+          "value": 0.8889
+        },
+        "supported_specificity": {
+          "pass": true,
+          "threshold": 0.95,
+          "value": 1.0
+        },
+        "unclear_rate": {
+          "pass": true,
+          "threshold_max": 0.1,
+          "value": 0.0
+        },
+        "unsupported_recall": {
+          "pass": true,
+          "threshold": 0.8,
+          "value": 0.8
+        }
+      },
+      "hardcase_supported": {
+        "count": 13,
+        "n": 31,
+        "rate": 0.4194
+      },
+      "hardcase_trigger": true,
+      "metric_failures": [
+        "balanced_accuracy"
+      ],
+      "minority_labeled": 19,
+      "minority_threshold_met": false,
+      "n": 60
+    },
+    "A_v3": {
+      "checks": {
+        "balanced_accuracy": {
+          "pass": false,
+          "threshold": 0.85,
+          "value": 0.7743
+        },
+        "partial_recall": {
+          "pass": true,
+          "threshold": 0.6,
+          "value": 0.8889
+        },
+        "supported_specificity": {
+          "pass": true,
+          "threshold": 0.95,
+          "value": 1.0
+        },
+        "unclear_rate": {
+          "pass": true,
+          "threshold_max": 0.1,
+          "value": 0.0
+        },
+        "unsupported_recall": {
+          "pass": true,
+          "threshold": 0.8,
+          "value": 0.8
+        }
+      },
+      "hardcase_supported": {
+        "count": 13,
+        "n": 31,
+        "rate": 0.4194
+      },
+      "hardcase_trigger": true,
+      "metric_failures": [
+        "balanced_accuracy"
+      ],
+      "minority_labeled": 19,
+      "minority_threshold_met": false,
+      "n": 60
+    },
+    "B": {
+      "checks": {
+        "balanced_accuracy": {
+          "pass": false,
+          "threshold": 0.85,
+          "value": 0.5662
+        },
+        "partial_recall": {
+          "pass": true,
+          "threshold": 0.6,
+          "value": 0.8889
+        },
+        "supported_specificity": {
+          "pass": true,
+          "threshold": 0.95,
+          "value": 1.0
+        },
+        "unclear_rate": {
+          "pass": true,
+          "threshold_max": 0.1,
+          "value": 0.0
+        },
+        "unsupported_recall": {
+          "pass": false,
+          "threshold": 0.8,
+          "value": 0.2
+        }
+      },
+      "hardcase_supported": {
+        "count": 13,
+        "n": 31,
+        "rate": 0.4194
+      },
+      "hardcase_trigger": true,
+      "metric_failures": [
+        "unsupported_recall",
+        "balanced_accuracy"
+      ],
+      "minority_labeled": 19,
+      "minority_threshold_met": false,
+      "n": 60
+    }
+  },
+  "mode": "mechanical application of pre-registered gate_policy_proposal.md",
+  "note": "PROBE_ONLY is structural: the reused hardcase labels already exceed the 20% supported ceiling, so no judge score can turn this packet into a gate pass. The 7 fresh labels are now in, but they add one supported hardcase, leaving 13/31 supported and only 19 minority labels.",
+  "overall_status": "PROBE_ONLY",
+  "primary_judge": "A_v2",
+  "reasons": [
+    "hardcase supported 13/31=41.9% > 20% pre-registered threshold",
+    "hardcase all-31 supported floor 13/31=41.9% > 20%",
+    "N minority 19 < 20 pre-registered minimum",
+    "A_v2 metric failures: balanced_accuracy"
+  ],
+  "schema": "p3c-heldout-v3.2-gate-eval-v1",
+  "structural": {
+    "hardcase_all31_supported_floor": 0.4194,
+    "hardcase_known_supported_rate": 0.4194,
+    "hardcase_n": 31,
+    "hardcase_supported_count": 13,
+    "hardcase_trigger_floor": true,
+    "hardcase_trigger_known": true,
+    "minority_total_possible": 19,
+    "minority_total_possible_met": false
+  },
+  "thresholds": {
+    "balanced_accuracy": 0.85,
+    "hardcase_supported_max": 0.2,
+    "minority_min": 20,
+    "partial_recall": 0.6,
+    "supported_specificity": 0.95,
+    "unclear_rate_max": 0.1,
+    "unsupported_recall": 0.8,
+    "v_agreement": 0.98,
+    "v_supported_rate": 1.0
+  },
+  "v_layer": {
+    "agreement": {
+      "note": "deterministic short-circuit construction check; not an independent judge.",
+      "pass": true,
+      "threshold": 0.98,
+      "value": 1.0
+    },
+    "supported_rate": {
+      "pass": true,
+      "threshold": 1.0,
+      "value": 1.0
+    }
+  }
+}

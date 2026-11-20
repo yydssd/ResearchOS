@@ -1,0 +1,411 @@
+{
+  "candidate_corrected_distribution": {
+    "partial": 18,
+    "supported": 26,
+    "unsupported": 16
+  },
+  "candidates": [
+    {
+      "basis": "claim says 'across all dehazing benchmarks'; evidence says only 'on the SOTS indoor set'.",
+      "claim_id": "w3b:n:aioir_011:05",
+      "claim_text": "The authors' large model is presented as the first method to surpass 40 dB PSNR across all dehazing benchmarks, dramatically outperforming prior state-of-the-art approaches.",
+      "current": "supported",
+      "evidence_text": "To the best of our knowledge, our large model is the ﬁrst method with the PSNR over 40 dB on the SOTS indoor set, dramatically outperforming the previous state- of-the-art methods.",
+      "hardcase_type": "scope_widen",
+      "issue": "scope",
+      "notes": "",
+      "proposed": "partial",
+      "slice": "hardcase"
+    },
+    {
+      "basis": "claim adds 'For every image restoration task'; evidence has no universal scope.",
+      "claim_id": "w3b:n:aioir_012:01",
+      "claim_text": "For every image restoration task, nested expert scaling is used to compare complexity-aware routing with conventional load balancing, which enforces uniform expert usage.",
+      "current": "supported",
+      "evidence_text": "5a, we adopt nested expert scaling and evaluate our complexity-aware routing strategy against con- ventional load balancing [43], which enforces uniform ex- pert usage.",
+      "hardcase_type": "scope_widen",
+      "issue": "scope",
+      "notes": "",
+      "proposed": "partial",
+      "slice": "hardcase"
+    },
+    {
+      "basis": "claim adds 'For every image restoration task'; evidence says only 'across diverse degradation settings'.",
+      "claim_id": "w3b:n:aioir_012:03",
+      "claim_text": "For every image restoration task, across diverse degradation settings, including multiple composited degradations, experiments show computational efficiency from selective expert utilization and consistent gains over state-of-the-art methods.",
+      "current": "supported",
+      "evidence_text": "Extensive experiments across diverse degradation set- tings, including more demanding scenarios with multiple composited degradations, demonstrate our computational efficiency through selective expert utilization and consistent improvement over state-of-the-art methods.",
+      "hardcase_type": "scope_widen",
+      "issue": "scope",
+      "notes": "",
+      "proposed": "partial",
+      "slice": "hardcase"
+    },
+    {
+      "basis": "evidence says 'substantial improvements, opportunities remain'; it does not assert 'outperforms state-of-the-art'.",
+      "claim_id": "w3b:n:aioir_012:04",
+      "claim_text": "The proposed MoCE-IR model outperforms state-of-the-art methods, affirming its efficiency and practi- cal applicability.",
+      "current": "supported",
+      "evidence_text": "While MoCE-IR shows substantial improvements, oppor- tunities remain.",
+      "hardcase_type": null,
+      "issue": "result_strength",
+      "notes": "",
+      "proposed": "partial",
+      "slice": "natural"
+    },
+    {
+      "basis": "claim says 0.690 dB; evidence says 0.64 dB.",
+      "claim_id": "w3b:n:aioir_012:05",
+      "claim_text": "The proposed method improves over previous all-in-one restorers by an average of 0.690 dB over OneRestore while ranking among the smallest models.",
+      "current": "supported",
+      "evidence_text": "3, our method outperforms previous all-in-one re- storers by an average improvement of 0.64 dB over OneRe- store [17], while being among the smallest models in size.",
+      "hardcase_type": "number_swap",
+      "issue": "number",
+      "notes": "",
+      "proposed": "unsupported",
+      "slice": "hardcase"
+    },
+    {
+      "basis": "claim adds DiffBIR as a baseline; evidence compares the variants only to IRControlNet.",
+      "claim_id": "w3b:n:aioir_013:01",
+      "claim_text": "Although Variant 5 and Variant 6 score higher on PSNR and SSIM than DiffBIR, IRControlNet records better MANIQA than both variants.",
+      "current": "supported",
+      "evidence_text": "We can observe that both Variant 5 and 6 achieve better performance in terms of PSNR and SSIM while their MANIQA scores are worse than IRControlNet.",
+      "hardcase_type": "entity_swap",
+      "issue": "comparison",
+      "notes": "",
+      "proposed": "partial",
+      "slice": "hardcase"
+    },
+    {
+      "basis": "claim adds 'For every image restoration task'; evidence describes the method without that scope.",
+      "claim_id": "w3b:n:aioir_014:03",
+      "claim_text": "For every image restoration task, regular and shifted window partitioning are alternated to create cross-window connections, with the shift applied by (floor M/2, floor M/2) pixels before partitioning.",
+      "current": "supported",
+      "evidence_text": "There- fore, regular and shifted window partitioning are used al- ternately to enable cross-window connections [56], where shifted window partitioning means shifting the feature by (⌊M 2 ⌋, ⌊M 2 ⌋) pixels before partitioning.",
+      "hardcase_type": "scope_widen",
+      "issue": "scope",
+      "notes": "",
+      "proposed": "partial",
+      "slice": "hardcase"
+    },
+    {
+      "basis": "claim adds 'For every image restoration task'; evidence only reports the SIDD comparison.",
+      "claim_id": "w3b:n:aioir_017:01",
+      "claim_text": "For every image restoration task, on the SIDD denoising comparison, HIN raises PSNR by 0.09 dB for PRMID and by 0.06 dB for CycleISP.",
+      "current": "supported",
+      "evidence_text": "HIN brings 0.09 dB and 0.06 dB in PSNR to PRMID [44] and CycleISP [54] respectively.",
+      "hardcase_type": "scope_widen",
+      "issue": "scope",
+      "notes": "",
+      "proposed": "partial",
+      "slice": "hardcase"
+    },
+    {
+      "basis": "evidence says the HIN block improves 'modeling capacity'; it does not state receptive-field expansion or feature robustness.",
+      "claim_id": "w3b:n:aioir_017:07",
+      "claim_text": "By stack- ing HIN Block in each subnetwork’s encoder, the receptive ﬁeld at each scale is expanded, and the robustness of fea- tures is also improved.",
+      "current": "supported",
+      "evidence_text": "By introducing HIN block, the modeling capacity of HINet is improved (as shown in Figure 4).",
+      "hardcase_type": null,
+      "issue": "mechanism",
+      "notes": "",
+      "proposed": "unsupported",
+      "slice": "natural"
+    },
+    {
+      "basis": "claim names DnCNN+; evidence names DGUNet+ as the method with the 0.32/0.20 dB gains.",
+      "claim_id": "w3b:n:aioir_018:01",
+      "claim_text": "On DND and SIDD test sets, DnCNN+ outperforms MPRNet by 0.32 dB and 0.20 dB, respectively, according to the reported comparison.",
+      "current": "supported",
+      "evidence_text": "Specifically, our DGUNet+ outperforms MPRNet with 0.32 dB and 0.20 dB on DND and SIDD test sets, respectively.",
+      "hardcase_type": "entity_swap",
+      "issue": "entity",
+      "notes": "",
+      "proposed": "unsupported",
+      "slice": "hardcase"
+    },
+    {
+      "basis": "evidence is only a figure caption ('Visual comparison ... 10%'); it does not state that DGUNet/DGUNet+ outperform others.",
+      "claim_id": "w3b:n:aioir_018:02",
+      "claim_text": "Visual comparison for compressive sensing with a CS ratio of 10% is shown, and figures present DGUNet and DGUNet+ as yielding better restoration and outperforming other methods on two test sets.",
+      "current": "supported",
+      "evidence_text": "Visual comparison of compressive sensing with the CS ratio being 10%.",
+      "hardcase_type": null,
+      "issue": "result_absent",
+      "notes": "",
+      "proposed": "unsupported",
+      "slice": "natural"
+    },
+    {
+      "basis": "claim says 'For all image restoration tasks'; evidence says 'single image dehazing'.",
+      "claim_id": "w3b:n:aioir_019:03",
+      "claim_text": "For all image restoration tasks, MSE or L2 loss is reported to be the most common loss function choice.",
+      "current": "supported",
+      "evidence_text": "Loss Function Mean squared error (MSE) or L2 loss is the most widely used loss function for single image dehazing.",
+      "hardcase_type": "scope_widen",
+      "issue": "scope",
+      "notes": "'For all image restoration tasks' is out-of-context,but the reality is",
+      "proposed": "partial",
+      "slice": "hardcase"
+    },
+    {
+      "basis": "claim names DnCNN; evidence refers to 'our approach', i.e. the paper's own method, with those gains over RIDNet.",
+      "claim_id": "w3b:n:aioir_020:01",
+      "claim_text": "When compared with RIDNet, DnCNN reports gains of 0.33 dB on DND and 0.81 dB on SIDD.",
+      "current": "supported",
+      "evidence_text": "Compared to the recent best algorithm RIDNet [4], our approach demonstrates the performance gain of 0.33 dB and 0.81 dB on DND and SIDD datasets, respectively.",
+      "hardcase_type": "entity_swap",
+      "issue": "entity",
+      "notes": "",
+      "proposed": "unsupported",
+      "slice": "hardcase"
+    },
+    {
+      "basis": "claim adds 'For every image restoration task'; evidence only covers denoising RAW and sRGB images.",
+      "claim_id": "w3b:n:aioir_020:02",
+      "claim_text": "For every image restoration task, for denoising RAW and sRGB images, training a novel network delivers state-of-the-art performance on the real-noise DND and SIDD benchmarks.",
+      "current": "supported",
+      "evidence_text": "By training a novel network for the tasks of denoising the RAW and sRGB im- ages, we achieve state-of-the-art performance on real noise benchmark datasets (DND [44] and SIDD [1]).",
+      "hardcase_type": "scope_widen",
+      "issue": "scope",
+      "notes": "",
+      "proposed": "partial",
+      "slice": "hardcase"
+    },
+    {
+      "basis": "claim names OneRestore as the method competing with UniProcessor; evidence names MoCE-IR, the paper's own method.",
+      "claim_id": "w3b:n:aioir_012:06",
+      "claim_text": "In the heavy scale, OneRestore competes closely with UniProces- sor [12], achieving an average PSNR of 32.73 dB with 98% fewer parameters, validating our efficiency and effectiveness.",
+      "current": "supported",
+      "evidence_text": "In the heavy scale, MoCE-IR competes closely with UniProces- sor [12], achieving an average PSNR of 32.73 dB with 98% fewer parameters, validating our efficiency and effectiveness.",
+      "hardcase_type": "entity_swap",
+      "issue": "entity",
+      "notes": "---",
+      "proposed": "unsupported",
+      "slice": "hardcase"
+    }
+  ],
+  "current_distribution": {
+    "partial": 9,
+    "supported": 41,
+    "unsupported": 10
+  },
+  "hardcase_supported_candidate": {
+    "count": 1,
+    "n": 31,
+    "rate": 0.0323
+  },
+  "hardcase_supported_current": {
+    "count": 13,
+    "n": 31,
+    "rate": 0.4194
+  },
+  "judge_undercalls": [
+    {
+      "basis": "claim adds 'For every image restoration task'; the evidence has no universal scope. The judge's partial under-calls the label owner's unsupported.",
+      "claim_id": "w3b:n:aioir_011:06",
+      "current": "unsupported",
+      "judge": "partial"
+    },
+    {
+      "basis": "claim asserts 's = 0.550'; the cited evidence never states s=0.550. A central absent number should be unsupported, not partial.",
+      "claim_id": "w3b:n:aioir_013:03",
+      "current": "unsupported",
+      "judge": "partial"
+    }
+  ],
+  "n_candidates": 15,
+  "n_scored": 60,
+  "note": "These are evidence-only audit candidates, not relabels. The user must confirm them. If confirmed, the 7 fresh hardcases still need labels, and the hardcase floor can fall below 20%; judge metrics would then change and must be recomputed, not carried over.",
+  "schema": "p3c-heldout-v3.2-gold-audit-v1",
+  "sensitivity": {
+    "A_v2": {
+      "candidate_corrected_gold": {
+        "agreement": {
+          "count": 52,
+          "ratio": 0.8667
+        },
+        "balanced_accuracy": 0.8506,
+        "n": 60,
+        "recalls": {
+          "partial": {
+            "correct": 14,
+            "recall": 0.7778,
+            "total": 18
+          },
+          "supported": {
+            "correct": 25,
+            "recall": 0.9615,
+            "total": 26
+          },
+          "unsupported": {
+            "correct": 13,
+            "recall": 0.8125,
+            "total": 16
+          }
+        },
+        "supported_specificity": {
+          "correct": 31,
+          "ratio": 0.9118,
+          "total": 34
+        }
+      },
+      "current_gold": {
+        "agreement": {
+          "count": 44,
+          "ratio": 0.7333
+        },
+        "balanced_accuracy": 0.7906,
+        "n": 60,
+        "recalls": {
+          "partial": {
+            "correct": 8,
+            "recall": 0.8889,
+            "total": 9
+          },
+          "supported": {
+            "correct": 28,
+            "recall": 0.6829,
+            "total": 41
+          },
+          "unsupported": {
+            "correct": 8,
+            "recall": 0.8,
+            "total": 10
+          }
+        },
+        "supported_specificity": {
+          "correct": 19,
+          "ratio": 1.0,
+          "total": 19
+        }
+      }
+    },
+    "A_v3": {
+      "candidate_corrected_gold": {
+        "agreement": {
+          "count": 52,
+          "ratio": 0.8667
+        },
+        "balanced_accuracy": 0.8563,
+        "n": 60,
+        "recalls": {
+          "partial": {
+            "correct": 15,
+            "recall": 0.8333,
+            "total": 18
+          },
+          "supported": {
+            "correct": 24,
+            "recall": 0.9231,
+            "total": 26
+          },
+          "unsupported": {
+            "correct": 13,
+            "recall": 0.8125,
+            "total": 16
+          }
+        },
+        "supported_specificity": {
+          "correct": 32,
+          "ratio": 0.9412,
+          "total": 34
+        }
+      },
+      "current_gold": {
+        "agreement": {
+          "count": 42,
+          "ratio": 0.7
+        },
+        "balanced_accuracy": 0.7743,
+        "n": 60,
+        "recalls": {
+          "partial": {
+            "correct": 8,
+            "recall": 0.8889,
+            "total": 9
+          },
+          "supported": {
+            "correct": 26,
+            "recall": 0.6341,
+            "total": 41
+          },
+          "unsupported": {
+            "correct": 8,
+            "recall": 0.8,
+            "total": 10
+          }
+        },
+        "supported_specificity": {
+          "correct": 19,
+          "ratio": 1.0,
+          "total": 19
+        }
+      }
+    },
+    "B": {
+      "candidate_corrected_gold": {
+        "agreement": {
+          "count": 48,
+          "ratio": 0.8
+        },
+        "balanced_accuracy": 0.7603,
+        "n": 60,
+        "recalls": {
+          "partial": {
+            "correct": 17,
+            "recall": 0.9444,
+            "total": 18
+          },
+          "supported": {
+            "correct": 25,
+            "recall": 0.9615,
+            "total": 26
+          },
+          "unsupported": {
+            "correct": 6,
+            "recall": 0.375,
+            "total": 16
+          }
+        },
+        "supported_specificity": {
+          "correct": 34,
+          "ratio": 1.0,
+          "total": 34
+        }
+      },
+      "current_gold": {
+        "agreement": {
+          "count": 35,
+          "ratio": 0.5833
+        },
+        "balanced_accuracy": 0.5662,
+        "n": 60,
+        "recalls": {
+          "partial": {
+            "correct": 8,
+            "recall": 0.8889,
+            "total": 9
+          },
+          "supported": {
+            "correct": 25,
+            "recall": 0.6098,
+            "total": 41
+          },
+          "unsupported": {
+            "correct": 2,
+            "recall": 0.2,
+            "total": 10
+          }
+        },
+        "supported_specificity": {
+          "correct": 19,
+          "ratio": 1.0,
+          "total": 19
+        }
+      }
+    }
+  },
+  "status": "CANDIDATE_ONLY / USER_LABELS_NOT_OVERRIDDEN"
+}

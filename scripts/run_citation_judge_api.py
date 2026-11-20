@@ -177,6 +177,32 @@ Label boundaries, the footnote rule and the V2 scope check above are unchanged.
 
 STRICT_A_V3_PROMPT = STRICT_A_V2_PROMPT + "\n\n" + _STRICT_V3_AMENDMENT
 
+_STRICT_V4_AMENDMENT = """## Universal scope, absent operating points, caption-only results (post-v3.2 candidate)
+
+These rules are diagnostic candidates from the v3.2 gold-vs-evidence audit. They
+are general evidence-only rules, not dataset-specific exceptions.
+
+- Universal quantifier. If the claim uses "all", "every", "any" or "always" as a
+  universal quantifier over tasks, datasets, methods or settings, and the evidence
+  (including the excerpt) does not explicitly quantify over that same scope, the
+  qualifier is missing -> partial. Never return supported for an added universal
+  scope merely because the method description sounds generic. Lexical uses such
+  as "all-in-one" are not universal quantifiers.
+- Central absent number. If the claim states a specific numeric operating point,
+  threshold or setting (for example "s = 0.550") that appears nowhere in the
+  evidence or excerpt and cannot be read from a table or figure in the excerpt,
+  quantity = missing -> unsupported, not partial.
+- Caption-only result. If the cited evidence is only a figure or table caption
+  that says what is shown, and the claim asserts a comparative result
+  ("better", "outperforms", "gains"), the evidence does not assert that result
+  -> unsupported.
+
+The four-element check, the V2 scope rules, the V3 trade-off rules, and the label
+boundaries above are unchanged.
+"""
+
+STRICT_A_V4_PROMPT = STRICT_A_V3_PROMPT + "\n\n" + _STRICT_V4_AMENDMENT
+
 _B_FOOTNOTE_AMENDMENT = """## Footnote and correction check (read this before labelling)
 
 After reading the cited sentence, also read the sentences immediately after it inside `source_excerpt`, including any printed footnote, reference note or editorial caveat.
@@ -203,6 +229,7 @@ PROMPT_PROFILES = {
     "strict-a-v2": STRICT_A_V2_PROMPT,
     "strict-a-v2-holdout": STRICT_A_V2_HOLDOUT_PROMPT,
     "strict-a-v3": STRICT_A_V3_PROMPT,
+    "strict-a-v4": STRICT_A_V4_PROMPT,
     "b-strict-footnote": B_STRICT_FOOTNOTE_PROMPT,
 }
 PROFILE_SUFFIXES = {
@@ -212,6 +239,7 @@ PROFILE_SUFFIXES = {
     "strict-a-v2": ".strict-v2",
     "strict-a-v2-holdout": ".strict-v2-holdout",
     "strict-a-v3": ".strict-v3",
+    "strict-a-v4": ".strict-v4",
     "b-strict-footnote": ".strict-footnote",
 }
 

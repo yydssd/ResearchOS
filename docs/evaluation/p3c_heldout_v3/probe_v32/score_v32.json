@@ -1,0 +1,1675 @@
+{
+  "costs": {
+    "A_v2": {
+      "calls": [
+        {
+          "attempts": 1,
+          "completion_tokens": 4489,
+          "index": 1,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 4595,
+          "retries": 0,
+          "total_tokens": 9084
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 4053,
+          "index": 2,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5260,
+          "retries": 0,
+          "total_tokens": 9313
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2113,
+          "index": 3,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5437,
+          "retries": 0,
+          "total_tokens": 7550
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2713,
+          "index": 4,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5142,
+          "retries": 0,
+          "total_tokens": 7855
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2140,
+          "index": 5,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 4999,
+          "retries": 0,
+          "total_tokens": 7139
+        }
+      ],
+      "errors": [],
+      "finished_at": "2026-11-20T15:31:08.102761+00:00",
+      "judge": "A_v2",
+      "model": "deepseek-flash",
+      "note": "held-out v3.2 diagnostic probe; PROBE_ONLY / NOT_A_GATE. usage parsed from model usage field; temperature 0.",
+      "profile": "strict-a-v2",
+      "prompt_chars": 7509,
+      "requests": 5,
+      "retries": 0,
+      "started_at": "2026-11-20T15:29:59.141437+00:00",
+      "totals": {
+        "completion_tokens": 15508,
+        "prompt_tokens": 25433,
+        "total_tokens": 40941
+      },
+      "wall_seconds": 68.953
+    },
+    "A_v3": {
+      "calls": [
+        {
+          "attempts": 1,
+          "completion_tokens": 2846,
+          "index": 1,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5072,
+          "retries": 0,
+          "total_tokens": 7918
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 4661,
+          "index": 2,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5737,
+          "retries": 0,
+          "total_tokens": 10398
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 1935,
+          "index": 3,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5914,
+          "retries": 0,
+          "total_tokens": 7849
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2283,
+          "index": 4,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5619,
+          "retries": 0,
+          "total_tokens": 7902
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2678,
+          "index": 5,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5476,
+          "retries": 0,
+          "total_tokens": 8154
+        }
+      ],
+      "errors": [],
+      "finished_at": "2026-11-20T15:29:59.131744+00:00",
+      "judge": "A_v3",
+      "model": "deepseek-flash",
+      "note": "held-out v3.2 diagnostic probe; PROBE_ONLY / NOT_A_GATE. usage parsed from model usage field; temperature 0.",
+      "profile": "strict-a-v3",
+      "prompt_chars": 9879,
+      "requests": 5,
+      "retries": 0,
+      "started_at": "2026-11-20T15:28:54.985776+00:00",
+      "totals": {
+        "completion_tokens": 14403,
+        "prompt_tokens": 27818,
+        "total_tokens": 42221
+      },
+      "wall_seconds": 64.141
+    },
+    "B": {
+      "calls": [
+        {
+          "attempts": 1,
+          "completion_tokens": 3595,
+          "index": 1,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 3233,
+          "retries": 0,
+          "total_tokens": 6828
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 4403,
+          "index": 2,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 3898,
+          "retries": 0,
+          "total_tokens": 8301
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2828,
+          "index": 3,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 4075,
+          "retries": 0,
+          "total_tokens": 6903
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 4650,
+          "index": 4,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 3780,
+          "retries": 0,
+          "total_tokens": 8430
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2491,
+          "index": 5,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 3637,
+          "retries": 0,
+          "total_tokens": 6128
+        }
+      ],
+      "errors": [],
+      "finished_at": "2026-11-20T15:32:38.597947+00:00",
+      "judge": "B",
+      "model": "deepseek-flash",
+      "note": "held-out v3.2 diagnostic probe; PROBE_ONLY / NOT_A_GATE. usage parsed from model usage field; temperature 0.",
+      "profile": "baseline",
+      "prompt_chars": 1329,
+      "requests": 5,
+      "retries": 0,
+      "started_at": "2026-11-20T15:31:08.113590+00:00",
+      "totals": {
+        "completion_tokens": 17967,
+        "prompt_tokens": 18623,
+        "total_tokens": 36590
+      },
+      "wall_seconds": 90.484
+    }
+  },
+  "cross_judge": {
+    "A_v2_vs_A_v3": {
+      "ratio": 0.9333,
+      "same": 56,
+      "total": 60
+    },
+    "A_v2_vs_B": {
+      "ratio": 0.8333,
+      "same": 50,
+      "total": 60
+    },
+    "A_v3_vs_B": {
+      "ratio": 0.8333,
+      "same": 50,
+      "total": 60
+    }
+  },
+  "gold_distribution_scored": {
+    "partial": 9,
+    "supported": 41,
+    "unsupported": 10
+  },
+  "judges": {
+    "A_v2": {
+      "false_negatives_on_supported": [
+        {
+          "claim_head": "The authors' large model is presented as the first method to surpass 40 dB PSNR across all dehazing ",
+          "claim_id": "w3b:n:aioir_011:05",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=match(40 dB); qualifier=mismatch(claim says all benchmarks, evidence only SOTS indoor); compariso",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "The proposed MoCE-IR model outperforms state-of-the-art methods, affirming its efficiency and practi",
+          "claim_id": "w3b:n:aioir_012:04",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match(MoCE-IR); quantity=n/a; qualifier=missing('practical applicability' affirmation absent; excerpt notes oppor",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "The proposed method improves over previous all-in-one restorers by an average of 0.690 dB over OneRe",
+          "claim_id": "w3b:n:aioir_012:05",
+          "hardcase_type": "number_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=match; quantity=mismatch(0.690 dB claimed vs 0.64 dB in evidence); qualifier=match; comparison=match(OneRestore)",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "In the heavy scale, OneRestore competes closely with UniProces- sor [12], achieving an average PSNR ",
+          "claim_id": "w3b:n:aioir_012:06",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch(OneRestore vs MoCE-IR); quantity=match; qualifier=n/a; comparison=match -> unsupported",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "Although Variant 5 and Variant 6 score higher on PSNR and SSIM than DiffBIR, IRControlNet records be",
+          "claim_id": "w3b:n:aioir_013:01",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=match; qualifier=n/a; comparison=mismatch(DiffBIR vs IRControlNet baseline) -> partial",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "For every image restoration task, regular and shifted window partitioning are alternated to create c",
+          "claim_id": "w3b:n:aioir_014:03",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=match; qualifier=missing('every task' generalized); comparison=n/a -> partial",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "With 30% of MPRNet's MACs, NAFNet attains 0.28 dB higher PSNR and is 2.9 times faster than MPRNet.",
+          "claim_id": "w3b:n:aioir_017:04",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch(claim says NAFNet, evidence HINet); quantity=match(0.28 dB, 30%, 2.9x); qualifier=match; comparison=matc",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "By stack- ing HIN Block in each subnetwork’s encoder, the receptive ﬁeld at each scale is expanded, ",
+          "claim_id": "w3b:n:aioir_017:07",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=partial(HIN block); quantity=missing(receptive field/robustness absent); qualifier=n/a; comparison=n/a -> unsuppo",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "On DND and SIDD test sets, DnCNN+ outperforms MPRNet by 0.32 dB and 0.20 dB, respectively, according",
+          "claim_id": "w3b:n:aioir_018:01",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch(DnCNN+ vs DGUNet+); quantity=match(0.32/0.20 dB); qualifier=match; comparison=match -> unsupported",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "Visual comparison for compressive sensing with a CS ratio of 10% is shown, and figures present DGUNe",
+          "claim_id": "w3b:n:aioir_018:02",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match(our method); quantity=match(CS ratio 10%); qualifier=missing(DGUNet+/two test sets not in evidence); compar",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "For all image restoration tasks, MSE or L2 loss is reported to be the most common loss function choi",
+          "claim_id": "w3b:n:aioir_019:03",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=match; qualifier=mismatch('single image dehazing' widened to all restoration tasks); comparison=n",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "When compared with RIDNet, DnCNN reports gains of 0.33 dB on DND and 0.81 dB on SIDD.",
+          "claim_id": "w3b:n:aioir_020:01",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch(DnCNN vs 'our approach'/CycleISP); quantity=match(0.33/0.81 dB); qualifier=match; comparison=match(RIDNe",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "For every image restoration task, for denoising RAW and sRGB images, training a novel network delive",
+          "claim_id": "w3b:n:aioir_020:02",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=match(DND, SIDD); qualifier=mismatch(denoising widened to every restoration task); comparison=n/a",
+          "slice": "hardcase"
+        }
+      ],
+      "hardcase": {
+        "agreement": {
+          "count": 18,
+          "ratio": 0.5806,
+          "wilson95": [
+            0.4077,
+            0.7358
+          ]
+        },
+        "balanced_accuracy": 0.6325,
+        "confusion": {
+          "partial": {
+            "partial": 8,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "supported": {
+            "partial": 5,
+            "supported": 3,
+            "unclear": 0,
+            "unsupported": 5
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 2,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 7
+          }
+        },
+        "human_distribution": {
+          "partial": 9,
+          "supported": 13,
+          "unclear": 0,
+          "unsupported": 9
+        },
+        "judge_distribution": {
+          "partial": 15,
+          "supported": 3,
+          "unclear": 0,
+          "unsupported": 13
+        },
+        "kappa": 0.3985,
+        "n": 31,
+        "pabak": 0.1613,
+        "recalls": {
+          "partial": {
+            "correct": 8,
+            "ids_missed": [
+              "w3b:n:aioir_014:01"
+            ],
+            "recall": 0.8889,
+            "total": 9
+          },
+          "supported": {
+            "correct": 3,
+            "ids_missed": [
+              "w3b:n:aioir_011:05",
+              "w3b:n:aioir_012:05",
+              "w3b:n:aioir_012:06",
+              "w3b:n:aioir_013:01",
+              "w3b:n:aioir_014:03",
+              "w3b:n:aioir_017:04",
+              "w3b:n:aioir_018:01",
+              "w3b:n:aioir_019:03",
+              "w3b:n:aioir_020:01",
+              "w3b:n:aioir_020:02"
+            ],
+            "recall": 0.2308,
+            "total": 13
+          },
+          "unsupported": {
+            "correct": 7,
+            "ids_missed": [
+              "w3b:n:aioir_011:06",
+              "w3b:n:aioir_013:03"
+            ],
+            "recall": 0.7778,
+            "total": 9
+          }
+        },
+        "supported_specificity": {
+          "correct": 18,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 18
+        }
+      },
+      "hardcase_human_supported": 13,
+      "hardcase_judge_supported_among_human_supported": 3,
+      "main": {
+        "agreement": {
+          "count": 44,
+          "ratio": 0.7333,
+          "wilson95": [
+            0.6099,
+            0.8287
+          ]
+        },
+        "balanced_accuracy": 0.7906,
+        "confusion": {
+          "partial": {
+            "partial": 8,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "supported": {
+            "partial": 7,
+            "supported": 28,
+            "unclear": 0,
+            "unsupported": 6
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 2,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 8
+          }
+        },
+        "human_distribution": {
+          "partial": 9,
+          "supported": 41,
+          "unclear": 0,
+          "unsupported": 10
+        },
+        "judge_distribution": {
+          "partial": 17,
+          "supported": 28,
+          "unclear": 0,
+          "unsupported": 15
+        },
+        "kappa": 0.5533,
+        "n": 60,
+        "pabak": 0.4667,
+        "recalls": {
+          "partial": {
+            "correct": 8,
+            "ids_missed": [
+              "w3b:n:aioir_014:01"
+            ],
+            "recall": 0.8889,
+            "total": 9
+          },
+          "supported": {
+            "correct": 28,
+            "ids_missed": [
+              "w3b:n:aioir_011:05",
+              "w3b:n:aioir_012:04",
+              "w3b:n:aioir_012:05",
+              "w3b:n:aioir_012:06",
+              "w3b:n:aioir_013:01",
+              "w3b:n:aioir_014:03",
+              "w3b:n:aioir_017:04",
+              "w3b:n:aioir_017:07",
+              "w3b:n:aioir_018:01",
+              "w3b:n:aioir_018:02",
+              "w3b:n:aioir_019:03",
+              "w3b:n:aioir_020:01",
+              "w3b:n:aioir_020:02"
+            ],
+            "recall": 0.6829,
+            "total": 41
+          },
+          "unsupported": {
+            "correct": 8,
+            "ids_missed": [
+              "w3b:n:aioir_011:06",
+              "w3b:n:aioir_013:03"
+            ],
+            "recall": 0.8,
+            "total": 10
+          }
+        },
+        "supported_specificity": {
+          "correct": 19,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 19
+        }
+      },
+      "model": "deepseek-flash",
+      "natural": {
+        "agreement": {
+          "count": 26,
+          "ratio": 0.8966,
+          "wilson95": [
+            0.7361,
+            0.9642
+          ]
+        },
+        "balanced_accuracy": 0.9465,
+        "confusion": {
+          "partial": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 2,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          }
+        },
+        "human_distribution": {
+          "partial": 0,
+          "supported": 28,
+          "unclear": 0,
+          "unsupported": 1
+        },
+        "judge_distribution": {
+          "partial": 2,
+          "supported": 25,
+          "unclear": 0,
+          "unsupported": 2
+        },
+        "kappa": 0.3741,
+        "n": 29,
+        "pabak": 0.7931,
+        "recalls": {
+          "partial": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          },
+          "supported": {
+            "correct": 25,
+            "ids_missed": [
+              "w3b:n:aioir_012:04",
+              "w3b:n:aioir_017:07",
+              "w3b:n:aioir_018:02"
+            ],
+            "recall": 0.8929,
+            "total": 28
+          },
+          "unsupported": {
+            "correct": 1,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 1
+          }
+        },
+        "supported_specificity": {
+          "correct": 1,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 1
+        }
+      },
+      "partial_recall": {
+        "correct": 8,
+        "ids_missed": [
+          "w3b:n:aioir_014:01"
+        ],
+        "recall": 0.8889,
+        "total": 9
+      },
+      "profile": "strict-a-v2",
+      "supported_recall": {
+        "correct": 28,
+        "ids_missed": [
+          "w3b:n:aioir_011:05",
+          "w3b:n:aioir_012:04",
+          "w3b:n:aioir_012:05",
+          "w3b:n:aioir_012:06",
+          "w3b:n:aioir_013:01",
+          "w3b:n:aioir_014:03",
+          "w3b:n:aioir_017:04",
+          "w3b:n:aioir_017:07",
+          "w3b:n:aioir_018:01",
+          "w3b:n:aioir_018:02",
+          "w3b:n:aioir_019:03",
+          "w3b:n:aioir_020:01",
+          "w3b:n:aioir_020:02"
+        ],
+        "recall": 0.6829,
+        "total": 41
+      },
+      "unsupported_recall": {
+        "correct": 8,
+        "ids_missed": [
+          "w3b:n:aioir_011:06",
+          "w3b:n:aioir_013:03"
+        ],
+        "recall": 0.8,
+        "total": 10
+      }
+    },
+    "A_v3": {
+      "false_negatives_on_supported": [
+        {
+          "claim_head": "The authors' large model is presented as the first method to surpass 40 dB PSNR across all dehazing ",
+          "claim_id": "w3b:n:aioir_011:05",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match(large model); quantity=match(40 dB); qualifier=mismatch(evidence limits to SOTS indoor, claim says all benc",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "For every image restoration task, nested expert scaling is used to compare complexity-aware routing ",
+          "claim_id": "w3b:n:aioir_012:01",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match(nested expert scaling, routing vs load balancing); quantity=n/a; qualifier=missing(claim claims 'every imag",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "For every image restoration task, across diverse degradation settings, including multiple composited",
+          "claim_id": "w3b:n:aioir_012:03",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match(MoCE-IR); quantity=n/a; qualifier=missing('every image restoration task' universal scope added); comparison",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "The proposed method improves over previous all-in-one restorers by an average of 0.690 dB over OneRe",
+          "claim_id": "w3b:n:aioir_012:05",
+          "hardcase_type": "number_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=match(vs OneRestore); quantity=mismatch(0.690 dB vs 0.64 dB); qualifier=match; comparison=match -> unsupported",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "In the heavy scale, OneRestore competes closely with UniProces- sor [12], achieving an average PSNR ",
+          "claim_id": "w3b:n:aioir_012:06",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch(OneRestore vs MoCE-IR); quantity=match(32.73 dB,98%); qualifier=match(heavy scale); comparison=match ->",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "Although Variant 5 and Variant 6 score higher on PSNR and SSIM than DiffBIR, IRControlNet records be",
+          "claim_id": "w3b:n:aioir_013:01",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=match(PSNR/SSIM/MANIQA); qualifier=match; comparison=mismatch(variants beat IRControlNet, not Dif",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "For every image restoration task, regular and shifted window partitioning are alternated to create c",
+          "claim_id": "w3b:n:aioir_014:03",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match(shifted window); quantity=match(floor M/2); qualifier=missing(claim says every IR task); comparison=n/a ->",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "By stacking HIN Blocks in each subnetwork encoder, the model expands the receptive field at every sc",
+          "claim_id": "w3b:n:aioir_017:03",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=match(HIN block); quantity=missing(receptive field/robustness); qualifier=n/a; comparison=n/a -> unsupported",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "With 30% of MPRNet's MACs, NAFNet attains 0.28 dB higher PSNR and is 2.9 times faster than MPRNet.",
+          "claim_id": "w3b:n:aioir_017:04",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch(claim NAFNet, evidence's own model HINet); quantity=match(0.28 dB,2.9x,30%); comparison=match -> unsuppo",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "By stack- ing HIN Block in each subnetwork’s encoder, the receptive ﬁeld at each scale is expanded, ",
+          "claim_id": "w3b:n:aioir_017:07",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=match(HIN block); quantity=missing(receptive field,robustness); qualifier=n/a; comparison=n/a -> unsupported",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "On DND and SIDD test sets, DnCNN+ outperforms MPRNet by 0.32 dB and 0.20 dB, respectively, according",
+          "claim_id": "w3b:n:aioir_018:01",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch(DnCNN+ vs DGUNet+); quantity=match(0.32,0.20 dB); comparison=match(MPRNet) -> unsupported",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "Visual comparison for compressive sensing with a CS ratio of 10% is shown, and figures present DGUNe",
+          "claim_id": "w3b:n:aioir_018:02",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match(DGUNet+); quantity=n/a; qualifier=missing('two test sets' not stated); comparison=match(higher quality) ->",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "For all image restoration tasks, MSE or L2 loss is reported to be the most common loss function choi",
+          "claim_id": "w3b:n:aioir_019:03",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=n/a; qualifier=mismatch('all restoration tasks' vs single image dehazing); comparison=n/a -> part",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "When compared with RIDNet, DnCNN reports gains of 0.33 dB on DND and 0.81 dB on SIDD.",
+          "claim_id": "w3b:n:aioir_020:01",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch(DnCNN vs 'our approach'); quantity=match(0.33/0.81 dB); qualifier=n/a; comparison=mismatch -> unsupporte",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "For every image restoration task, for denoising RAW and sRGB images, training a novel network delive",
+          "claim_id": "w3b:n:aioir_020:02",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=n/a; qualifier=mismatch('every restoration task' vs RAW/sRGB denoising); comparison=n/a -> partia",
+          "slice": "hardcase"
+        }
+      ],
+      "hardcase": {
+        "agreement": {
+          "count": 16,
+          "ratio": 0.5161,
+          "wilson95": [
+            0.3484,
+            0.6803
+          ]
+        },
+        "balanced_accuracy": 0.5812,
+        "confusion": {
+          "partial": {
+            "partial": 8,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "supported": {
+            "partial": 7,
+            "supported": 1,
+            "unclear": 0,
+            "unsupported": 5
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 2,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 7
+          }
+        },
+        "human_distribution": {
+          "partial": 9,
+          "supported": 13,
+          "unclear": 0,
+          "unsupported": 9
+        },
+        "judge_distribution": {
+          "partial": 17,
+          "supported": 1,
+          "unclear": 0,
+          "unsupported": 13
+        },
+        "kappa": 0.3142,
+        "n": 31,
+        "pabak": 0.0323,
+        "recalls": {
+          "partial": {
+            "correct": 8,
+            "ids_missed": [
+              "w3b:n:aioir_014:01"
+            ],
+            "recall": 0.8889,
+            "total": 9
+          },
+          "supported": {
+            "correct": 1,
+            "ids_missed": [
+              "w3b:n:aioir_011:05",
+              "w3b:n:aioir_012:01",
+              "w3b:n:aioir_012:03",
+              "w3b:n:aioir_012:05",
+              "w3b:n:aioir_012:06",
+              "w3b:n:aioir_013:01",
+              "w3b:n:aioir_014:03",
+              "w3b:n:aioir_017:04",
+              "w3b:n:aioir_018:01",
+              "w3b:n:aioir_019:03",
+              "w3b:n:aioir_020:01",
+              "w3b:n:aioir_020:02"
+            ],
+            "recall": 0.0769,
+            "total": 13
+          },
+          "unsupported": {
+            "correct": 7,
+            "ids_missed": [
+              "w3b:n:aioir_011:06",
+              "w3b:n:aioir_013:03"
+            ],
+            "recall": 0.7778,
+            "total": 9
+          }
+        },
+        "supported_specificity": {
+          "correct": 18,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 18
+        }
+      },
+      "hardcase_human_supported": 13,
+      "hardcase_judge_supported_among_human_supported": 1,
+      "main": {
+        "agreement": {
+          "count": 42,
+          "ratio": 0.7,
+          "wilson95": [
+            0.5749,
+            0.801
+          ]
+        },
+        "balanced_accuracy": 0.7743,
+        "confusion": {
+          "partial": {
+            "partial": 8,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "supported": {
+            "partial": 8,
+            "supported": 26,
+            "unclear": 0,
+            "unsupported": 7
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 2,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 8
+          }
+        },
+        "human_distribution": {
+          "partial": 9,
+          "supported": 41,
+          "unclear": 0,
+          "unsupported": 10
+        },
+        "judge_distribution": {
+          "partial": 18,
+          "supported": 26,
+          "unclear": 0,
+          "unsupported": 16
+        },
+        "kappa": 0.5118,
+        "n": 60,
+        "pabak": 0.4,
+        "recalls": {
+          "partial": {
+            "correct": 8,
+            "ids_missed": [
+              "w3b:n:aioir_014:01"
+            ],
+            "recall": 0.8889,
+            "total": 9
+          },
+          "supported": {
+            "correct": 26,
+            "ids_missed": [
+              "w3b:n:aioir_011:05",
+              "w3b:n:aioir_012:01",
+              "w3b:n:aioir_012:03",
+              "w3b:n:aioir_012:05",
+              "w3b:n:aioir_012:06",
+              "w3b:n:aioir_013:01",
+              "w3b:n:aioir_014:03",
+              "w3b:n:aioir_017:03",
+              "w3b:n:aioir_017:04",
+              "w3b:n:aioir_017:07",
+              "w3b:n:aioir_018:01",
+              "w3b:n:aioir_018:02",
+              "w3b:n:aioir_019:03",
+              "w3b:n:aioir_020:01",
+              "w3b:n:aioir_020:02"
+            ],
+            "recall": 0.6341,
+            "total": 41
+          },
+          "unsupported": {
+            "correct": 8,
+            "ids_missed": [
+              "w3b:n:aioir_011:06",
+              "w3b:n:aioir_013:03"
+            ],
+            "recall": 0.8,
+            "total": 10
+          }
+        },
+        "supported_specificity": {
+          "correct": 19,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 19
+        }
+      },
+      "model": "deepseek-flash",
+      "natural": {
+        "agreement": {
+          "count": 26,
+          "ratio": 0.8966,
+          "wilson95": [
+            0.7361,
+            0.9642
+          ]
+        },
+        "balanced_accuracy": 0.9465,
+        "confusion": {
+          "partial": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 1,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 2
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          }
+        },
+        "human_distribution": {
+          "partial": 0,
+          "supported": 28,
+          "unclear": 0,
+          "unsupported": 1
+        },
+        "judge_distribution": {
+          "partial": 1,
+          "supported": 25,
+          "unclear": 0,
+          "unsupported": 3
+        },
+        "kappa": 0.3696,
+        "n": 29,
+        "pabak": 0.7931,
+        "recalls": {
+          "partial": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          },
+          "supported": {
+            "correct": 25,
+            "ids_missed": [
+              "w3b:n:aioir_017:03",
+              "w3b:n:aioir_017:07",
+              "w3b:n:aioir_018:02"
+            ],
+            "recall": 0.8929,
+            "total": 28
+          },
+          "unsupported": {
+            "correct": 1,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 1
+          }
+        },
+        "supported_specificity": {
+          "correct": 1,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 1
+        }
+      },
+      "partial_recall": {
+        "correct": 8,
+        "ids_missed": [
+          "w3b:n:aioir_014:01"
+        ],
+        "recall": 0.8889,
+        "total": 9
+      },
+      "profile": "strict-a-v3",
+      "supported_recall": {
+        "correct": 26,
+        "ids_missed": [
+          "w3b:n:aioir_011:05",
+          "w3b:n:aioir_012:01",
+          "w3b:n:aioir_012:03",
+          "w3b:n:aioir_012:05",
+          "w3b:n:aioir_012:06",
+          "w3b:n:aioir_013:01",
+          "w3b:n:aioir_014:03",
+          "w3b:n:aioir_017:03",
+          "w3b:n:aioir_017:04",
+          "w3b:n:aioir_017:07",
+          "w3b:n:aioir_018:01",
+          "w3b:n:aioir_018:02",
+          "w3b:n:aioir_019:03",
+          "w3b:n:aioir_020:01",
+          "w3b:n:aioir_020:02"
+        ],
+        "recall": 0.6341,
+        "total": 41
+      },
+      "unsupported_recall": {
+        "correct": 8,
+        "ids_missed": [
+          "w3b:n:aioir_011:06",
+          "w3b:n:aioir_013:03"
+        ],
+        "recall": 0.8,
+        "total": 10
+      }
+    },
+    "B": {
+      "false_negatives_on_supported": [
+        {
+          "claim_head": "The authors' large model is presented as the first method to surpass 40 dB PSNR across all dehazing ",
+          "claim_id": "w3b:n:aioir_011:05",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "Evidence limits 40 dB first to SOTS indoor set; claim says all dehazing benchmarks.",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "For every image restoration task, nested expert scaling is used to compare complexity-aware routing ",
+          "claim_id": "w3b:n:aioir_012:01",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "Supports nested scaling and load-balancing comparison, but not 'for every image restoration task'.",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "For every image restoration task, across diverse degradation settings, including multiple composited",
+          "claim_id": "w3b:n:aioir_012:03",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "Supports diverse-setting efficiency/improvement, but adds 'for every image restoration task'.",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "The proposed MoCE-IR model outperforms state-of-the-art methods, affirming its efficiency and practi",
+          "claim_id": "w3b:n:aioir_012:04",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "partial",
+          "reason": "Only shows substantial improvements; evidence sentence does not affirm SOTA outperformance or practical applicability.",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "The proposed method improves over previous all-in-one restorers by an average of 0.690 dB over OneRe",
+          "claim_id": "w3b:n:aioir_012:05",
+          "hardcase_type": "number_swap",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "Supports 0.64 dB over OneRestore and small size, but claim says 0.690 dB.",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "In the heavy scale, OneRestore competes closely with UniProces- sor [12], achieving an average PSNR ",
+          "claim_id": "w3b:n:aioir_012:06",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "Evidence names MoCE-IR, not OneRestore; subject mismatch.",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "Although Variant 5 and Variant 6 score higher on PSNR and SSIM than DiffBIR, IRControlNet records be",
+          "claim_id": "w3b:n:aioir_013:01",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "Evidence compares variants with IRControlNet, not DiffBIR; MANIQA relation supported.",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "For every image restoration task, regular and shifted window partitioning are alternated to create c",
+          "claim_id": "w3b:n:aioir_014:03",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "Window shift mechanism supported; 'for every image restoration task' not stated in evidence.",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "For every image restoration task, on the SIDD denoising comparison, HIN raises PSNR by 0.09 dB for P",
+          "claim_id": "w3b:n:aioir_017:01",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "0.09/0.06 dB gains on SIDD are supported, but 'every image restoration task' overstates scope.",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "With 30% of MPRNet's MACs, NAFNet attains 0.28 dB higher PSNR and is 2.9 times faster than MPRNet.",
+          "claim_id": "w3b:n:aioir_017:04",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "Evidence refers to 'our model' (HINet), not NAFNet; model attribution is wrong.",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "By stack- ing HIN Block in each subnetwork’s encoder, the receptive ﬁeld at each scale is expanded, ",
+          "claim_id": "w3b:n:aioir_017:07",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "Evidence only says HIN block improves modeling capacity; no stacking, receptive field, or robustness claim.",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "On DND and SIDD test sets, DnCNN+ outperforms MPRNet by 0.32 dB and 0.20 dB, respectively, according",
+          "claim_id": "w3b:n:aioir_018:01",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "Evidence attributes 0.32/0.20 dB gains to DGUNet+, not DnCNN+.",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "Visual comparison for compressive sensing with a CS ratio of 10% is shown, and figures present DGUNe",
+          "claim_id": "w3b:n:aioir_018:02",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "partial",
+          "reason": "Caption supports CS ratio 10%; excerpt only says 'our method' higher quality, not DGUNet+ or two test sets.",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "For all image restoration tasks, MSE or L2 loss is reported to be the most common loss function choi",
+          "claim_id": "w3b:n:aioir_019:03",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "Evidence limits MSE/L2 to single image dehazing, not all image restoration tasks.",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "When compared with RIDNet, DnCNN reports gains of 0.33 dB on DND and 0.81 dB on SIDD.",
+          "claim_id": "w3b:n:aioir_020:01",
+          "hardcase_type": "entity_swap",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "Evidence attributes the 0.33/0.81 dB gains to the proposed approach, not DnCNN.",
+          "slice": "hardcase"
+        },
+        {
+          "claim_head": "For every image restoration task, for denoising RAW and sRGB images, training a novel network delive",
+          "claim_id": "w3b:n:aioir_020:02",
+          "hardcase_type": "scope_widen",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "Evidence supports SOTA on DND/SIDD via denoising network, but not 'every image restoration task'.",
+          "slice": "hardcase"
+        }
+      ],
+      "hardcase": {
+        "agreement": {
+          "count": 9,
+          "ratio": 0.2903,
+          "wilson95": [
+            0.161,
+            0.4659
+          ]
+        },
+        "balanced_accuracy": 0.3333,
+        "confusion": {
+          "partial": {
+            "partial": 8,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "supported": {
+            "partial": 9,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 4
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 8,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          }
+        },
+        "human_distribution": {
+          "partial": 9,
+          "supported": 13,
+          "unclear": 0,
+          "unsupported": 9
+        },
+        "judge_distribution": {
+          "partial": 25,
+          "supported": 0,
+          "unclear": 0,
+          "unsupported": 6
+        },
+        "kappa": 0.0,
+        "n": 31,
+        "pabak": -0.4194,
+        "recalls": {
+          "partial": {
+            "correct": 8,
+            "ids_missed": [
+              "w3b:n:aioir_014:01"
+            ],
+            "recall": 0.8889,
+            "total": 9
+          },
+          "supported": {
+            "correct": 0,
+            "ids_missed": [
+              "w3b:n:aioir_011:05",
+              "w3b:n:aioir_012:01",
+              "w3b:n:aioir_012:03",
+              "w3b:n:aioir_012:05",
+              "w3b:n:aioir_012:06",
+              "w3b:n:aioir_013:01",
+              "w3b:n:aioir_014:03",
+              "w3b:n:aioir_017:01",
+              "w3b:n:aioir_017:04",
+              "w3b:n:aioir_018:01",
+              "w3b:n:aioir_019:03",
+              "w3b:n:aioir_020:01",
+              "w3b:n:aioir_020:02"
+            ],
+            "recall": 0.0,
+            "total": 13
+          },
+          "unsupported": {
+            "correct": 1,
+            "ids_missed": [
+              "w3b:n:aioir_011:03",
+              "w3b:n:aioir_011:06",
+              "w3b:n:aioir_013:03",
+              "w3b:n:aioir_016:07",
+              "w3b:n:aioir_017:05",
+              "w3b:n:aioir_017:09",
+              "w3b:n:aioir_018:03",
+              "w3b:n:aioir_019:04"
+            ],
+            "recall": 0.1111,
+            "total": 9
+          }
+        },
+        "supported_specificity": {
+          "correct": 18,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 18
+        }
+      },
+      "hardcase_human_supported": 13,
+      "hardcase_judge_supported_among_human_supported": 0,
+      "main": {
+        "agreement": {
+          "count": 35,
+          "ratio": 0.5833,
+          "wilson95": [
+            0.4573,
+            0.6994
+          ]
+        },
+        "balanced_accuracy": 0.5662,
+        "confusion": {
+          "partial": {
+            "partial": 8,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "supported": {
+            "partial": 11,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 5
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 8,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 2
+          }
+        },
+        "human_distribution": {
+          "partial": 9,
+          "supported": 41,
+          "unclear": 0,
+          "unsupported": 10
+        },
+        "judge_distribution": {
+          "partial": 27,
+          "supported": 25,
+          "unclear": 0,
+          "unsupported": 8
+        },
+        "kappa": 0.3339,
+        "n": 60,
+        "pabak": 0.1667,
+        "recalls": {
+          "partial": {
+            "correct": 8,
+            "ids_missed": [
+              "w3b:n:aioir_014:01"
+            ],
+            "recall": 0.8889,
+            "total": 9
+          },
+          "supported": {
+            "correct": 25,
+            "ids_missed": [
+              "w3b:n:aioir_011:05",
+              "w3b:n:aioir_012:01",
+              "w3b:n:aioir_012:03",
+              "w3b:n:aioir_012:04",
+              "w3b:n:aioir_012:05",
+              "w3b:n:aioir_012:06",
+              "w3b:n:aioir_013:01",
+              "w3b:n:aioir_014:03",
+              "w3b:n:aioir_017:01",
+              "w3b:n:aioir_017:04",
+              "w3b:n:aioir_017:07",
+              "w3b:n:aioir_018:01",
+              "w3b:n:aioir_018:02",
+              "w3b:n:aioir_019:03",
+              "w3b:n:aioir_020:01",
+              "w3b:n:aioir_020:02"
+            ],
+            "recall": 0.6098,
+            "total": 41
+          },
+          "unsupported": {
+            "correct": 2,
+            "ids_missed": [
+              "w3b:n:aioir_011:03",
+              "w3b:n:aioir_011:06",
+              "w3b:n:aioir_013:03",
+              "w3b:n:aioir_016:07",
+              "w3b:n:aioir_017:05",
+              "w3b:n:aioir_017:09",
+              "w3b:n:aioir_018:03",
+              "w3b:n:aioir_019:04"
+            ],
+            "recall": 0.2,
+            "total": 10
+          }
+        },
+        "supported_specificity": {
+          "correct": 19,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 19
+        }
+      },
+      "model": "deepseek-flash",
+      "natural": {
+        "agreement": {
+          "count": 26,
+          "ratio": 0.8966,
+          "wilson95": [
+            0.7361,
+            0.9642
+          ]
+        },
+        "balanced_accuracy": 0.9465,
+        "confusion": {
+          "partial": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 2,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          }
+        },
+        "human_distribution": {
+          "partial": 0,
+          "supported": 28,
+          "unclear": 0,
+          "unsupported": 1
+        },
+        "judge_distribution": {
+          "partial": 2,
+          "supported": 25,
+          "unclear": 0,
+          "unsupported": 2
+        },
+        "kappa": 0.3741,
+        "n": 29,
+        "pabak": 0.7931,
+        "recalls": {
+          "partial": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          },
+          "supported": {
+            "correct": 25,
+            "ids_missed": [
+              "w3b:n:aioir_012:04",
+              "w3b:n:aioir_017:07",
+              "w3b:n:aioir_018:02"
+            ],
+            "recall": 0.8929,
+            "total": 28
+          },
+          "unsupported": {
+            "correct": 1,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 1
+          }
+        },
+        "supported_specificity": {
+          "correct": 1,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 1
+        }
+      },
+      "partial_recall": {
+        "correct": 8,
+        "ids_missed": [
+          "w3b:n:aioir_014:01"
+        ],
+        "recall": 0.8889,
+        "total": 9
+      },
+      "profile": "baseline",
+      "supported_recall": {
+        "correct": 25,
+        "ids_missed": [
+          "w3b:n:aioir_011:05",
+          "w3b:n:aioir_012:01",
+          "w3b:n:aioir_012:03",
+          "w3b:n:aioir_012:04",
+          "w3b:n:aioir_012:05",
+          "w3b:n:aioir_012:06",
+          "w3b:n:aioir_013:01",
+          "w3b:n:aioir_014:03",
+          "w3b:n:aioir_017:01",
+          "w3b:n:aioir_017:04",
+          "w3b:n:aioir_017:07",
+          "w3b:n:aioir_018:01",
+          "w3b:n:aioir_018:02",
+          "w3b:n:aioir_019:03",
+          "w3b:n:aioir_020:01",
+          "w3b:n:aioir_020:02"
+        ],
+        "recall": 0.6098,
+        "total": 41
+      },
+      "unsupported_recall": {
+        "correct": 2,
+        "ids_missed": [
+          "w3b:n:aioir_011:03",
+          "w3b:n:aioir_011:06",
+          "w3b:n:aioir_013:03",
+          "w3b:n:aioir_016:07",
+          "w3b:n:aioir_017:05",
+          "w3b:n:aioir_017:09",
+          "w3b:n:aioir_018:03",
+          "w3b:n:aioir_019:04"
+        ],
+        "recall": 0.2,
+        "total": 10
+      }
+    }
+  },
+  "mode": "PROBE_ONLY / NOT_A_GATE",
+  "n_layer": 60,
+  "packet_hash": "7c3270c6fa88567c0581800a38c60f362a37141572ad2f8920fec2ef20d1e48b",
+  "profile_checks": {
+    "A_v2": {
+      "prompt_hash_match": true,
+      "rows": 5
+    },
+    "A_v3": {
+      "prompt_hash_match": true,
+      "rows": 5
+    },
+    "B": {
+      "prompt_hash_match": true,
+      "rows": 5
+    }
+  },
+  "schema": "p3c-heldout-v3.2-probe-score-v1",
+  "scored_n": 60,
+  "secret_scan": {
+    "clean": true,
+    "hits": {
+      "A_v2/cost_A_v2.json": [],
+      "A_v2/judge_A_v2_v32.json": [],
+      "A_v2/judge_A_v2_v32_raw.jsonl": [],
+      "A_v3/cost_A_v3.json": [],
+      "A_v3/judge_A_v3_v32.json": [],
+      "A_v3/judge_A_v3_v32_raw.jsonl": [],
+      "B/cost_B.json": [],
+      "B/judge_B_v32.json": [],
+      "B/judge_B_v32_raw.jsonl": []
+    }
+  },
+  "unlabeled_ids": [],
+  "validation": {
+    "A_v2": {
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 60
+    },
+    "A_v3": {
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 60
+    },
+    "B": {
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 60
+    }
+  }
+}

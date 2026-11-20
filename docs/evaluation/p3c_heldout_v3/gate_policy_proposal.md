@@ -10,7 +10,7 @@
 
 ## 当前预注册降级条件已命中
 
-已复用的 24 条文本 hardcase 中，12 条被用户判 `supported`，6 partial，6 unsupported；hardcase supported rate = 12/31 = **38.7%**，超过 20% 阈值。按本提案，本批 N 层结论只能报 `PROBE_ONLY`，不能进门禁；这不是判官失败，而是旧 hardcase 设计未能稳定制造少数类。新增 7 条仍应标完，用于补足 minority 和记录 A V2 / A v3 / B 的诊断差异。
+已复用的 24 条文本 hardcase 中，12 条被用户判 `supported`，6 partial，6 unsupported；**已标 hardcase supported rate = 12/24 = 50.0%**，超过 20% 阈值。把 7 条未标 hardcase 全部按非 supported 计入时，全量下界仍为 12/31 = **38.7%**，同样超过 20%。按本提案，本批 N 层结论只能报 `PROBE_ONLY`，不能进门禁；这不是判官失败，而是旧 hardcase 设计未能稳定制造少数类。新增 7 条仍应标完，用于补足 minority 和记录 A V2 / A v3 / B 的诊断差异。
 
 ## `null` 的处理
 
@@ -53,3 +53,13 @@
 - PASS：`citation_support_gate=PASS`，P8 仍按其他 Phase 8 条件决定，不自动 `MEASURED`。
 - FAIL：`citation_support_gate=FAIL`，保持 `SCREENING_ONLY`，记录失败类别与样本。
 - 样本不足：`PROBE_ONLY / NOT_A_GATE`，不调阈值。
+
+## 运行后记录（2026-11-20，不改变阈值）
+
+状态仍为 `PROPOSED / NOT_ACTIVE`；以下只记录本次执行结果，阈值未改。
+
+- V 层：`v_layer_v32.json`，100/100 归一化逐字相等，0 条 invalidating note，确定性短路 supported rate = 1.00，构造一致性 = 1.00。
+- N 层：60/60 已标（41 supported / 9 partial / 10 unsupported）。A V2 44/60、κ=0.5533、specificity=1.000、supported recall=28/41、partial=8/9、unsupported=8/10、balanced=0.7906；A v3 42/60；B 35/60。
+- 门禁判定：`probe_v32/gate_eval_v32.json` -> `PROBE_ONLY`。触发项：hardcase supported 13/31 = 41.9% > 20%；minority 19 < 20；A V2 balanced 0.7906 < 0.85。V 层通过；A V2 的 specificity、partial、unsupported 三项达阈值。
+- Gold 审计：`probe_v32/gold_audit_v32.md` 列出 15 条 `supported` 与 evidence-only 规则不一致的候选（12 hard + 3 natural），未自动改标。若按候选修正，gold 变为 26/18/16，hardcase supported 13/31 -> 1/31；但这是 sensitivity，不是生效 gold。
+- A v4：`strict-a-v4` 为 post-hoc 候选，追加全称量词、数值缺失、图注结果三条规则。当前 gold 40/60；候选修正 gold 52/60，且在该 sensitivity 下 N 指标全部过阈值。**不得作为本批门禁证据**，只能在全新 v3.3 packet 上复验。
