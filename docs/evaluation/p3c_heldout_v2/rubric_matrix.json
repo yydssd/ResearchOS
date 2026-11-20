@@ -1,0 +1,1499 @@
+{
+  "a_v3_baseline_fp_flips": {
+    "P/V2": [
+      {
+        "A_v3_judge_label": "partial",
+        "claim_id": "ho2:aioir_010:08",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      },
+      {
+        "A_v3_judge_label": "unclear",
+        "claim_id": "ho2:aioir_006:08",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      },
+      {
+        "A_v3_judge_label": "unsupported",
+        "claim_id": "ho2:aioir_010:11",
+        "counts_as_strict_fp": false,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "partial"
+      },
+      {
+        "A_v3_judge_label": "partial",
+        "claim_id": "ho2:aioir_010:25",
+        "counts_as_strict_fp": false,
+        "match": true,
+        "status": "corrected",
+        "variant_human_label": "partial"
+      },
+      {
+        "A_v3_judge_label": "partial",
+        "claim_id": "ho2:aioir_009:04",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      }
+    ],
+    "P/V3": [
+      {
+        "A_v3_judge_label": "partial",
+        "claim_id": "ho2:aioir_010:08",
+        "counts_as_strict_fp": false,
+        "match": true,
+        "status": "corrected",
+        "variant_human_label": "partial"
+      },
+      {
+        "A_v3_judge_label": "unclear",
+        "claim_id": "ho2:aioir_006:08",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      },
+      {
+        "A_v3_judge_label": "unsupported",
+        "claim_id": "ho2:aioir_010:11",
+        "counts_as_strict_fp": false,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "partial"
+      },
+      {
+        "A_v3_judge_label": "partial",
+        "claim_id": "ho2:aioir_010:25",
+        "counts_as_strict_fp": false,
+        "match": true,
+        "status": "corrected",
+        "variant_human_label": "partial"
+      },
+      {
+        "A_v3_judge_label": "partial",
+        "claim_id": "ho2:aioir_009:04",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      }
+    ],
+    "S/V2": [
+      {
+        "A_v3_judge_label": "partial",
+        "claim_id": "ho2:aioir_010:08",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      },
+      {
+        "A_v3_judge_label": "unclear",
+        "claim_id": "ho2:aioir_006:08",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      },
+      {
+        "A_v3_judge_label": "unsupported",
+        "claim_id": "ho2:aioir_010:11",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      },
+      {
+        "A_v3_judge_label": "partial",
+        "claim_id": "ho2:aioir_010:25",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      },
+      {
+        "A_v3_judge_label": "partial",
+        "claim_id": "ho2:aioir_009:04",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      }
+    ],
+    "S/V3": [
+      {
+        "A_v3_judge_label": "partial",
+        "claim_id": "ho2:aioir_010:08",
+        "counts_as_strict_fp": false,
+        "match": true,
+        "status": "corrected",
+        "variant_human_label": "partial"
+      },
+      {
+        "A_v3_judge_label": "unclear",
+        "claim_id": "ho2:aioir_006:08",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      },
+      {
+        "A_v3_judge_label": "unsupported",
+        "claim_id": "ho2:aioir_010:11",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      },
+      {
+        "A_v3_judge_label": "partial",
+        "claim_id": "ho2:aioir_010:25",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      },
+      {
+        "A_v3_judge_label": "partial",
+        "claim_id": "ho2:aioir_009:04",
+        "counts_as_strict_fp": true,
+        "match": false,
+        "status": "still_wrong",
+        "variant_human_label": "supported"
+      }
+    ]
+  },
+  "changed_claim_ids": [
+    "ho2:aioir_010:08",
+    "ho2:aioir_010:11",
+    "ho2:aioir_010:25"
+  ],
+  "degeneration_note": "Originals remain overwhelmingly supported (100 supported in baseline; variants move at most three labels to partial, unsupported stays a single case). Prevalence stays degenerate, p_e stays near 1, so Cohen's kappa remains unstable and descriptive only; it must NOT be used as a gate statistic. Partial recall is informational only.",
+  "held_at_supported_pending_review": [
+    "ho2:aioir_009:04",
+    "ho2:aioir_006:02",
+    "ho2:aioir_006:08",
+    "ho2:aioir_007:24",
+    "ho2:aioir_006:04"
+  ],
+  "mode": "PROBE_ONLY / NOT_A_GATE; 0 API local recomputation",
+  "rankings": {
+    "P/V2": {
+      "by_agreement": [
+        "A_v2",
+        "A_v3",
+        "B"
+      ],
+      "by_pabak": [
+        "A_v2",
+        "A_v3",
+        "B"
+      ]
+    },
+    "P/V3": {
+      "by_agreement": [
+        "A_v3",
+        "A_v2",
+        "B"
+      ],
+      "by_pabak": [
+        "A_v3",
+        "A_v2",
+        "B"
+      ]
+    },
+    "S/V2": {
+      "by_agreement": [
+        "A_v2",
+        "A_v3",
+        "B"
+      ],
+      "by_pabak": [
+        "A_v2",
+        "A_v3",
+        "B"
+      ]
+    },
+    "S/V3": {
+      "by_agreement": [
+        "A_v3",
+        "A_v2",
+        "B"
+      ],
+      "by_pabak": [
+        "A_v3",
+        "A_v2",
+        "B"
+      ]
+    }
+  },
+  "schema": "p3c-heldout-v2-rubric-matrix-v1",
+  "scope": "101 original claims only; 12 blind duplicates excluded from all metrics.",
+  "trajectories": {
+    "agreement_ratio": {
+      "A_v2": {
+        "P/V2": 0.9703,
+        "P/V3": 0.9604,
+        "S/V2": 0.9604,
+        "S/V3": 0.9505
+      },
+      "A_v3": {
+        "P/V2": 0.9604,
+        "P/V3": 0.9703,
+        "S/V2": 0.9505,
+        "S/V3": 0.9604
+      },
+      "B": {
+        "P/V2": 0.9604,
+        "P/V3": 0.9505,
+        "S/V2": 0.9406,
+        "S/V3": 0.9307
+      }
+    },
+    "false_positive_count": {
+      "A_v2": {
+        "P/V2": 2,
+        "P/V3": 2,
+        "S/V2": 4,
+        "S/V3": 4
+      },
+      "A_v3": {
+        "P/V2": 3,
+        "P/V3": 2,
+        "S/V2": 5,
+        "S/V3": 4
+      },
+      "B": {
+        "P/V2": 4,
+        "P/V3": 4,
+        "S/V2": 6,
+        "S/V3": 6
+      }
+    },
+    "kappa": {
+      "A_v2": {
+        "P/V2": 0.615,
+        "P/V3": 0.5414,
+        "S/V2": 0.3255,
+        "S/V3": 0.2713
+      },
+      "A_v3": {
+        "P/V2": 0.5425,
+        "P/V3": 0.6892,
+        "S/V2": 0.2775,
+        "S/V3": 0.4893
+      },
+      "B": {
+        "P/V2": 0.5886,
+        "P/V3": 0.5294,
+        "S/V2": 0.2425,
+        "S/V3": 0.2065
+      }
+    },
+    "pabak": {
+      "A_v2": {
+        "P/V2": 0.9406,
+        "P/V3": 0.9208,
+        "S/V2": 0.9208,
+        "S/V3": 0.901
+      },
+      "A_v3": {
+        "P/V2": 0.9208,
+        "P/V3": 0.9406,
+        "S/V2": 0.901,
+        "S/V3": 0.9208
+      },
+      "B": {
+        "P/V2": 0.9208,
+        "P/V3": 0.901,
+        "S/V2": 0.8812,
+        "S/V3": 0.8614
+      }
+    }
+  },
+  "variant_definitions": {
+    "P/V2": {
+      "human_label_overrides": {
+        "ho2:aioir_010:11": "partial",
+        "ho2:aioir_010:25": "partial"
+      },
+      "note": "Scope mismatch (010:11, 010:25) -> partial; verbatim comparison object supported."
+    },
+    "P/V3": {
+      "human_label_overrides": {
+        "ho2:aioir_010:08": "partial",
+        "ho2:aioir_010:11": "partial",
+        "ho2:aioir_010:25": "partial"
+      },
+      "note": "Scope mismatch (010:11, 010:25) -> partial; verbatim comparison object (010:08) -> partial."
+    },
+    "S/V2": {
+      "human_label_overrides": {},
+      "note": "Current baseline: scope mismatch = supported; verbatim comparison object = supported."
+    },
+    "S/V3": {
+      "human_label_overrides": {
+        "ho2:aioir_010:08": "partial"
+      },
+      "note": "Scope supported; verbatim comparison object (010:08) -> partial."
+    }
+  },
+  "variants": {
+    "P/V2": {
+      "judges": {
+        "A_v2": {
+          "agreement": {
+            "count": 98,
+            "ratio": 0.9703
+          },
+          "confusion": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "supported": {
+              "partial": 1,
+              "supported": 96,
+              "unclear": 1,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            }
+          },
+          "degenerate_prevalence": false,
+          "false_positive_count": 2,
+          "false_positives": [
+            {
+              "claim_id": "ho2:aioir_006:08",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_009:04",
+              "human": "supported",
+              "judge": "partial"
+            }
+          ],
+          "human_distribution": {
+            "partial": 2,
+            "supported": 98,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "judge_distribution": {
+            "partial": 2,
+            "supported": 96,
+            "unclear": 1,
+            "unsupported": 2
+          },
+          "kappa": 0.615,
+          "n": 101,
+          "p_e": 0.9229,
+          "p_o": 0.9703,
+          "pabak": 0.9406,
+          "partial_recall_informational": {
+            "correct": 1,
+            "ratio": 0.5,
+            "total": 2
+          },
+          "supported_recall": {
+            "correct": 96,
+            "ratio": 0.9796,
+            "total": 98
+          },
+          "unsupported_recall": {
+            "caught_ids": [
+              "ho2:aioir_008:09"
+            ],
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "wilson95_agreement": [
+            0.9163,
+            0.9898
+          ]
+        },
+        "A_v3": {
+          "agreement": {
+            "count": 97,
+            "ratio": 0.9604
+          },
+          "confusion": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "supported": {
+              "partial": 2,
+              "supported": 95,
+              "unclear": 1,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            }
+          },
+          "degenerate_prevalence": false,
+          "false_positive_count": 3,
+          "false_positives": [
+            {
+              "claim_id": "ho2:aioir_010:08",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_006:08",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_009:04",
+              "human": "supported",
+              "judge": "partial"
+            }
+          ],
+          "human_distribution": {
+            "partial": 2,
+            "supported": 98,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "judge_distribution": {
+            "partial": 3,
+            "supported": 95,
+            "unclear": 1,
+            "unsupported": 2
+          },
+          "kappa": 0.5425,
+          "n": 101,
+          "p_e": 0.9134,
+          "p_o": 0.9604,
+          "pabak": 0.9208,
+          "partial_recall_informational": {
+            "correct": 1,
+            "ratio": 0.5,
+            "total": 2
+          },
+          "supported_recall": {
+            "correct": 95,
+            "ratio": 0.9694,
+            "total": 98
+          },
+          "unsupported_recall": {
+            "caught_ids": [
+              "ho2:aioir_008:09"
+            ],
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "wilson95_agreement": [
+            0.9026,
+            0.9845
+          ]
+        },
+        "B": {
+          "agreement": {
+            "count": 97,
+            "ratio": 0.9604
+          },
+          "confusion": {
+            "partial": {
+              "partial": 2,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 1,
+              "supported": 94,
+              "unclear": 3,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            }
+          },
+          "degenerate_prevalence": false,
+          "false_positive_count": 4,
+          "false_positives": [
+            {
+              "claim_id": "ho2:aioir_006:08",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_006:02",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_006:04",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_007:24",
+              "human": "supported",
+              "judge": "unclear"
+            }
+          ],
+          "human_distribution": {
+            "partial": 2,
+            "supported": 98,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "judge_distribution": {
+            "partial": 3,
+            "supported": 94,
+            "unclear": 3,
+            "unsupported": 1
+          },
+          "kappa": 0.5886,
+          "n": 101,
+          "p_e": 0.9037,
+          "p_o": 0.9604,
+          "pabak": 0.9208,
+          "partial_recall_informational": {
+            "correct": 2,
+            "ratio": 1.0,
+            "total": 2
+          },
+          "supported_recall": {
+            "correct": 94,
+            "ratio": 0.9592,
+            "total": 98
+          },
+          "unsupported_recall": {
+            "caught_ids": [
+              "ho2:aioir_008:09"
+            ],
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "wilson95_agreement": [
+            0.9026,
+            0.9845
+          ]
+        }
+      },
+      "note": "Scope mismatch (010:11, 010:25) -> partial; verbatim comparison object supported."
+    },
+    "P/V3": {
+      "judges": {
+        "A_v2": {
+          "agreement": {
+            "count": 97,
+            "ratio": 0.9604
+          },
+          "confusion": {
+            "partial": {
+              "partial": 1,
+              "supported": 1,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "supported": {
+              "partial": 1,
+              "supported": 95,
+              "unclear": 1,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            }
+          },
+          "degenerate_prevalence": false,
+          "false_positive_count": 2,
+          "false_positives": [
+            {
+              "claim_id": "ho2:aioir_006:08",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_009:04",
+              "human": "supported",
+              "judge": "partial"
+            }
+          ],
+          "human_distribution": {
+            "partial": 3,
+            "supported": 97,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "judge_distribution": {
+            "partial": 2,
+            "supported": 96,
+            "unclear": 1,
+            "unsupported": 2
+          },
+          "kappa": 0.5414,
+          "n": 101,
+          "p_e": 0.9136,
+          "p_o": 0.9604,
+          "pabak": 0.9208,
+          "partial_recall_informational": {
+            "correct": 1,
+            "ratio": 0.3333,
+            "total": 3
+          },
+          "supported_recall": {
+            "correct": 95,
+            "ratio": 0.9794,
+            "total": 97
+          },
+          "unsupported_recall": {
+            "caught_ids": [
+              "ho2:aioir_008:09"
+            ],
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "wilson95_agreement": [
+            0.9026,
+            0.9845
+          ]
+        },
+        "A_v3": {
+          "agreement": {
+            "count": 98,
+            "ratio": 0.9703
+          },
+          "confusion": {
+            "partial": {
+              "partial": 2,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "supported": {
+              "partial": 1,
+              "supported": 95,
+              "unclear": 1,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            }
+          },
+          "degenerate_prevalence": false,
+          "false_positive_count": 2,
+          "false_positives": [
+            {
+              "claim_id": "ho2:aioir_006:08",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_009:04",
+              "human": "supported",
+              "judge": "partial"
+            }
+          ],
+          "human_distribution": {
+            "partial": 3,
+            "supported": 97,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "judge_distribution": {
+            "partial": 3,
+            "supported": 95,
+            "unclear": 1,
+            "unsupported": 2
+          },
+          "kappa": 0.6892,
+          "n": 101,
+          "p_e": 0.9044,
+          "p_o": 0.9703,
+          "pabak": 0.9406,
+          "partial_recall_informational": {
+            "correct": 2,
+            "ratio": 0.6667,
+            "total": 3
+          },
+          "supported_recall": {
+            "correct": 95,
+            "ratio": 0.9794,
+            "total": 97
+          },
+          "unsupported_recall": {
+            "caught_ids": [
+              "ho2:aioir_008:09"
+            ],
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "wilson95_agreement": [
+            0.9163,
+            0.9898
+          ]
+        },
+        "B": {
+          "agreement": {
+            "count": 96,
+            "ratio": 0.9505
+          },
+          "confusion": {
+            "partial": {
+              "partial": 2,
+              "supported": 1,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 1,
+              "supported": 93,
+              "unclear": 3,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            }
+          },
+          "degenerate_prevalence": false,
+          "false_positive_count": 4,
+          "false_positives": [
+            {
+              "claim_id": "ho2:aioir_006:08",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_006:02",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_006:04",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_007:24",
+              "human": "supported",
+              "judge": "unclear"
+            }
+          ],
+          "human_distribution": {
+            "partial": 3,
+            "supported": 97,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "judge_distribution": {
+            "partial": 3,
+            "supported": 94,
+            "unclear": 3,
+            "unsupported": 1
+          },
+          "kappa": 0.5294,
+          "n": 101,
+          "p_e": 0.8948,
+          "p_o": 0.9505,
+          "pabak": 0.901,
+          "partial_recall_informational": {
+            "correct": 2,
+            "ratio": 0.6667,
+            "total": 3
+          },
+          "supported_recall": {
+            "correct": 93,
+            "ratio": 0.9588,
+            "total": 97
+          },
+          "unsupported_recall": {
+            "caught_ids": [
+              "ho2:aioir_008:09"
+            ],
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "wilson95_agreement": [
+            0.8893,
+            0.9787
+          ]
+        }
+      },
+      "note": "Scope mismatch (010:11, 010:25) -> partial; verbatim comparison object (010:08) -> partial."
+    },
+    "S/V2": {
+      "judges": {
+        "A_v2": {
+          "agreement": {
+            "count": 97,
+            "ratio": 0.9604
+          },
+          "confusion": {
+            "partial": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 2,
+              "supported": 96,
+              "unclear": 1,
+              "unsupported": 1
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            }
+          },
+          "degenerate_prevalence": false,
+          "false_positive_count": 4,
+          "false_positives": [
+            {
+              "claim_id": "ho2:aioir_006:08",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_010:11",
+              "human": "supported",
+              "judge": "unsupported"
+            },
+            {
+              "claim_id": "ho2:aioir_010:25",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_009:04",
+              "human": "supported",
+              "judge": "partial"
+            }
+          ],
+          "human_distribution": {
+            "partial": 0,
+            "supported": 100,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "judge_distribution": {
+            "partial": 2,
+            "supported": 96,
+            "unclear": 1,
+            "unsupported": 2
+          },
+          "kappa": 0.3255,
+          "n": 101,
+          "p_e": 0.9413,
+          "p_o": 0.9604,
+          "pabak": 0.9208,
+          "partial_recall_informational": {
+            "correct": 0,
+            "ratio": null,
+            "total": 0
+          },
+          "supported_recall": {
+            "correct": 96,
+            "ratio": 0.96,
+            "total": 100
+          },
+          "unsupported_recall": {
+            "caught_ids": [
+              "ho2:aioir_008:09"
+            ],
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "wilson95_agreement": [
+            0.9026,
+            0.9845
+          ]
+        },
+        "A_v3": {
+          "agreement": {
+            "count": 96,
+            "ratio": 0.9505
+          },
+          "confusion": {
+            "partial": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 3,
+              "supported": 95,
+              "unclear": 1,
+              "unsupported": 1
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            }
+          },
+          "degenerate_prevalence": false,
+          "false_positive_count": 5,
+          "false_positives": [
+            {
+              "claim_id": "ho2:aioir_010:08",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_006:08",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_010:11",
+              "human": "supported",
+              "judge": "unsupported"
+            },
+            {
+              "claim_id": "ho2:aioir_010:25",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_009:04",
+              "human": "supported",
+              "judge": "partial"
+            }
+          ],
+          "human_distribution": {
+            "partial": 0,
+            "supported": 100,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "judge_distribution": {
+            "partial": 3,
+            "supported": 95,
+            "unclear": 1,
+            "unsupported": 2
+          },
+          "kappa": 0.2775,
+          "n": 101,
+          "p_e": 0.9315,
+          "p_o": 0.9505,
+          "pabak": 0.901,
+          "partial_recall_informational": {
+            "correct": 0,
+            "ratio": null,
+            "total": 0
+          },
+          "supported_recall": {
+            "correct": 95,
+            "ratio": 0.95,
+            "total": 100
+          },
+          "unsupported_recall": {
+            "caught_ids": [
+              "ho2:aioir_008:09"
+            ],
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "wilson95_agreement": [
+            0.8893,
+            0.9787
+          ]
+        },
+        "B": {
+          "agreement": {
+            "count": 95,
+            "ratio": 0.9406
+          },
+          "confusion": {
+            "partial": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 3,
+              "supported": 94,
+              "unclear": 3,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            }
+          },
+          "degenerate_prevalence": false,
+          "false_positive_count": 6,
+          "false_positives": [
+            {
+              "claim_id": "ho2:aioir_006:08",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_010:11",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_010:25",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_006:02",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_006:04",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_007:24",
+              "human": "supported",
+              "judge": "unclear"
+            }
+          ],
+          "human_distribution": {
+            "partial": 0,
+            "supported": 100,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "judge_distribution": {
+            "partial": 3,
+            "supported": 94,
+            "unclear": 3,
+            "unsupported": 1
+          },
+          "kappa": 0.2425,
+          "n": 101,
+          "p_e": 0.9216,
+          "p_o": 0.9406,
+          "pabak": 0.8812,
+          "partial_recall_informational": {
+            "correct": 0,
+            "ratio": null,
+            "total": 0
+          },
+          "supported_recall": {
+            "correct": 94,
+            "ratio": 0.94,
+            "total": 100
+          },
+          "unsupported_recall": {
+            "caught_ids": [
+              "ho2:aioir_008:09"
+            ],
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "wilson95_agreement": [
+            0.8764,
+            0.9725
+          ]
+        }
+      },
+      "note": "Current baseline: scope mismatch = supported; verbatim comparison object = supported."
+    },
+    "S/V3": {
+      "judges": {
+        "A_v2": {
+          "agreement": {
+            "count": 96,
+            "ratio": 0.9505
+          },
+          "confusion": {
+            "partial": {
+              "partial": 0,
+              "supported": 1,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 2,
+              "supported": 95,
+              "unclear": 1,
+              "unsupported": 1
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            }
+          },
+          "degenerate_prevalence": false,
+          "false_positive_count": 4,
+          "false_positives": [
+            {
+              "claim_id": "ho2:aioir_006:08",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_010:11",
+              "human": "supported",
+              "judge": "unsupported"
+            },
+            {
+              "claim_id": "ho2:aioir_010:25",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_009:04",
+              "human": "supported",
+              "judge": "partial"
+            }
+          ],
+          "human_distribution": {
+            "partial": 1,
+            "supported": 99,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "judge_distribution": {
+            "partial": 2,
+            "supported": 96,
+            "unclear": 1,
+            "unsupported": 2
+          },
+          "kappa": 0.2713,
+          "n": 101,
+          "p_e": 0.9321,
+          "p_o": 0.9505,
+          "pabak": 0.901,
+          "partial_recall_informational": {
+            "correct": 0,
+            "ratio": 0.0,
+            "total": 1
+          },
+          "supported_recall": {
+            "correct": 95,
+            "ratio": 0.9596,
+            "total": 99
+          },
+          "unsupported_recall": {
+            "caught_ids": [
+              "ho2:aioir_008:09"
+            ],
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "wilson95_agreement": [
+            0.8893,
+            0.9787
+          ]
+        },
+        "A_v3": {
+          "agreement": {
+            "count": 97,
+            "ratio": 0.9604
+          },
+          "confusion": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 2,
+              "supported": 95,
+              "unclear": 1,
+              "unsupported": 1
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            }
+          },
+          "degenerate_prevalence": false,
+          "false_positive_count": 4,
+          "false_positives": [
+            {
+              "claim_id": "ho2:aioir_006:08",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_010:11",
+              "human": "supported",
+              "judge": "unsupported"
+            },
+            {
+              "claim_id": "ho2:aioir_010:25",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_009:04",
+              "human": "supported",
+              "judge": "partial"
+            }
+          ],
+          "human_distribution": {
+            "partial": 1,
+            "supported": 99,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "judge_distribution": {
+            "partial": 3,
+            "supported": 95,
+            "unclear": 1,
+            "unsupported": 2
+          },
+          "kappa": 0.4893,
+          "n": 101,
+          "p_e": 0.9225,
+          "p_o": 0.9604,
+          "pabak": 0.9208,
+          "partial_recall_informational": {
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "supported_recall": {
+            "correct": 95,
+            "ratio": 0.9596,
+            "total": 99
+          },
+          "unsupported_recall": {
+            "caught_ids": [
+              "ho2:aioir_008:09"
+            ],
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "wilson95_agreement": [
+            0.9026,
+            0.9845
+          ]
+        },
+        "B": {
+          "agreement": {
+            "count": 94,
+            "ratio": 0.9307
+          },
+          "confusion": {
+            "partial": {
+              "partial": 0,
+              "supported": 1,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 3,
+              "supported": 93,
+              "unclear": 3,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            }
+          },
+          "degenerate_prevalence": false,
+          "false_positive_count": 6,
+          "false_positives": [
+            {
+              "claim_id": "ho2:aioir_006:08",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_010:11",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_010:25",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_006:02",
+              "human": "supported",
+              "judge": "partial"
+            },
+            {
+              "claim_id": "ho2:aioir_006:04",
+              "human": "supported",
+              "judge": "unclear"
+            },
+            {
+              "claim_id": "ho2:aioir_007:24",
+              "human": "supported",
+              "judge": "unclear"
+            }
+          ],
+          "human_distribution": {
+            "partial": 1,
+            "supported": 99,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "judge_distribution": {
+            "partial": 3,
+            "supported": 94,
+            "unclear": 3,
+            "unsupported": 1
+          },
+          "kappa": 0.2065,
+          "n": 101,
+          "p_e": 0.9127,
+          "p_o": 0.9307,
+          "pabak": 0.8614,
+          "partial_recall_informational": {
+            "correct": 0,
+            "ratio": 0.0,
+            "total": 1
+          },
+          "supported_recall": {
+            "correct": 93,
+            "ratio": 0.9394,
+            "total": 99
+          },
+          "unsupported_recall": {
+            "caught_ids": [
+              "ho2:aioir_008:09"
+            ],
+            "correct": 1,
+            "ratio": 1.0,
+            "total": 1
+          },
+          "wilson95_agreement": [
+            0.8638,
+            0.966
+          ]
+        }
+      },
+      "note": "Scope supported; verbatim comparison object (010:08) -> partial."
+    }
+  }
+}

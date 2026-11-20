@@ -1,0 +1,188 @@
+{
+  "schema": "p3c-heldout-v2-adjudication-key-v1",
+  "warning": "标完 8 条人工标签后再看本文件，避免锚定。本文件不含人工结论；人工标签以 adjudication_sheet.md 填写结果为准。",
+  "scope": "101 条原件中的 8 条 hard-case；预测为只读 probe 产物的原始输出。",
+  "human_current_baseline": {
+    "ho2:aioir_010:11": "supported",
+    "ho2:aioir_010:25": "supported",
+    "ho2:aioir_010:08": "supported",
+    "ho2:aioir_009:04": "supported",
+    "ho2:aioir_006:02": "supported",
+    "ho2:aioir_006:08": "supported",
+    "ho2:aioir_007:24": "supported",
+    "ho2:aioir_006:04": "supported"
+  },
+  "entries": [
+    {
+      "claim_id": "ho2:aioir_010:11",
+      "source_title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+      "risk_tags": [
+        "footnote"
+      ],
+      "predictions": {
+        "A_v3": {
+          "label": "unsupported",
+          "reason": "entity=match(Retinexformer); quantity=mismatch(six benchmarks vs thirteen datasets); qualifier=mismatch; comparison=miss"
+        },
+        "A_v2": {
+          "label": "unsupported",
+          "reason": "entity=partial(Retinexformer); quantity=mismatch(six vs thirteen datasets); qualifier=missing; comparison=missing(DUPE/R"
+        },
+        "B": {
+          "label": "partial",
+          "reason": "Evidence says 13 datasets and no named methods or six benchmarks; claim adds specifics."
+        }
+      }
+    },
+    {
+      "claim_id": "ho2:aioir_010:25",
+      "source_title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+      "risk_tags": [
+        "footnote"
+      ],
+      "predictions": {
+        "A_v3": {
+          "label": "partial",
+          "reason": "entity=match; quantity=partial(>6 dB only SID/SDSD); qualifier=mismatch(claim adds LOL-v2-synth); comparison=n/a -> part"
+        },
+        "A_v2": {
+          "label": "partial",
+          "reason": "entity=match; quantity=match(SID/SDSD 6dB) but adds LOL-v2; qualifier=mismatch(extra dataset); comparison=n/a -> partial"
+        },
+        "B": {
+          "label": "partial",
+          "reason": "Evidence names only SID and SDSD, not LOL-v2-synthetic, and does not specify indoor."
+        }
+      }
+    },
+    {
+      "claim_id": "ho2:aioir_010:08",
+      "source_title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+      "risk_tags": [
+        "verbatim"
+      ],
+      "predictions": {
+        "A_v3": {
+          "label": "partial",
+          "reason": "entity=match; quantity=match(40%,59%); qualifier=n/a; comparison=missing(SNR-Net baseline dropped) -> partial"
+        },
+        "A_v2": {
+          "label": "supported",
+          "reason": "entity=match(Retinexformer); quantity=match(40% 1.61/4.01, 59% 15.57/26.35); qualifier=match; comparison=match(SNR-Net i"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "Evidence reports the same 40% Params and 59% FLOPS cost ratios."
+        }
+      }
+    },
+    {
+      "claim_id": "ho2:aioir_009:04",
+      "source_title": "Simple Baselines for Image Restoration",
+      "risk_tags": [
+        "footnote",
+        "verbatim"
+      ],
+      "predictions": {
+        "A_v3": {
+          "label": "partial",
+          "reason": "entity=match; quantity=match(Adam,200K,1e-3->1e-6); qualifier=missing(ablation setting); comparison=n/a -> partial"
+        },
+        "A_v2": {
+          "label": "partial",
+          "reason": "entity=match; quantity=match(Adam,200K,1e-3->1e-6); qualifier=missing(ablation SIDD/GoPro); comparison=n/a -> partial"
+        },
+        "B": {
+          "label": "supported",
+          "reason": "Evidence states exactly this Adam optimizer and schedule."
+        }
+      }
+    },
+    {
+      "claim_id": "ho2:aioir_006:02",
+      "source_title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+      "risk_tags": [
+        "footnote",
+        "qualifier",
+        "verbatim"
+      ],
+      "predictions": {
+        "A_v3": {
+          "label": "supported",
+          "reason": "entity=match(Restormer); quantity=match(0.37/0.31 dB); qualifier=match(noise50,Urban100); comparison=match(DRUNet) -> su"
+        },
+        "A_v2": {
+          "label": "supported",
+          "reason": "entity=match(Restormer); quantity=match(0.37/0.31dB); qualifier=match(noise50,Urban100); comparison=match(DRUNet) -> sup"
+        },
+        "B": {
+          "label": "partial",
+          "reason": "The 0.37 dB gain is stated, but 'the recent 7' is a truncated comparator."
+        }
+      }
+    },
+    {
+      "claim_id": "ho2:aioir_006:08",
+      "source_title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+      "risk_tags": [
+        "verbatim"
+      ],
+      "predictions": {
+        "A_v3": {
+          "label": "unclear",
+          "reason": "entity=garbled table row; quantity=unreadable(19.45/23.85/23.56/23.86); qualifier=n/a; comparison=match -> unclear"
+        },
+        "A_v2": {
+          "label": "unclear",
+          "reason": "entity=unreadable; quantity=garbled dB fragment; qualifier=missing; comparison=missing -> unclear"
+        },
+        "B": {
+          "label": "unclear",
+          "reason": "Fragment of a table row with numbers and stray labels; no complete assertion to verify."
+        }
+      }
+    },
+    {
+      "claim_id": "ho2:aioir_007:24",
+      "source_title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+      "risk_tags": [
+        "verbatim"
+      ],
+      "predictions": {
+        "A_v3": {
+          "label": "supported",
+          "reason": "entity=match(Uformer table); quantity=n/a(header only); qualifier=match(GoPro/HIDE/RealBlur); comparison=n/a -> supporte"
+        },
+        "A_v2": {
+          "label": "supported",
+          "reason": "entity=match(Uformer table); quantity=match(table headers); qualifier=n/a; comparison=n/a -> supported"
+        },
+        "B": {
+          "label": "unclear",
+          "reason": "Only table headers and a method name; no result values are present to verify."
+        }
+      }
+    },
+    {
+      "claim_id": "ho2:aioir_006:04",
+      "source_title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+      "risk_tags": [
+        "verbatim"
+      ],
+      "predictions": {
+        "A_v3": {
+          "label": "supported",
+          "reason": "entity=match(restoration Transformers); quantity=match(8x8 windows); qualifier=match; comparison=n/a -> supported"
+        },
+        "A_v2": {
+          "label": "supported",
+          "reason": "entity=match(Transformers for IR); quantity=match(8x8 SA windows); qualifier=match(to reduce computation); comparison=n/"
+        },
+        "B": {
+          "label": "unclear",
+          "reason": "Sentence is truncated after 'or'; the second alternative is missing, making it fragmentary."
+        }
+      }
+    }
+  ]
+}
