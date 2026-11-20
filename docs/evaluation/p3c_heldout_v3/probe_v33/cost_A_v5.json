@@ -1,0 +1,70 @@
+{
+  "calls": [
+    {
+      "attempts": 1,
+      "completion_tokens": 1823,
+      "index": 1,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 6193,
+      "retries": 0,
+      "total_tokens": 8016
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 4802,
+      "index": 2,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 6858,
+      "retries": 0,
+      "total_tokens": 11660
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 1959,
+      "index": 3,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 7035,
+      "retries": 0,
+      "total_tokens": 8994
+    },
+    {
+      "attempts": 2,
+      "completion_tokens": 2295,
+      "index": 4,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 6740,
+      "retries": 1,
+      "total_tokens": 9035
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 3742,
+      "index": 5,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 6597,
+      "retries": 0,
+      "total_tokens": 10339
+    }
+  ],
+  "errors": [],
+  "finished_at": "2026-11-20T16:56:55.606355+00:00",
+  "judge": "A_v5",
+  "model": "deepseek-flash",
+  "note": "held-out v3.2 diagnostic probe; PROBE_ONLY / NOT_A_GATE. usage parsed from model usage field; temperature 0.",
+  "profile": "strict-a-v5",
+  "prompt_chars": 14864,
+  "requests": 5,
+  "retries": 1,
+  "started_at": "2026-11-20T16:55:23.374831+00:00",
+  "totals": {
+    "completion_tokens": 14621,
+    "prompt_tokens": 33423,
+    "total_tokens": 48044
+  },
+  "wall_seconds": 92.234
+}

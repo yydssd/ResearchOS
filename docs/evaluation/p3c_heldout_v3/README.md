@@ -47,6 +47,14 @@
 - `probe_v32/labels_proposed_v32.json`：proposed gold（26 supported / 18 partial / 16 unsupported），45 条继承用户 gold，15 条替换；`effective=false`。
 - `probe_v32/rescore_audit_v32.md` / `rescore_audit_v32.json`：两套 gold 分别机械复判，**均为 `PROBE_ONLY`**。当前 gold 仍由 hardcase 13/31、minority 19、A V2 balanced 0.7906 触发；proposed gold 下结构项转为达标（hardcase 1/31、minority 34），但 A V2 supported specificity 31/34 = 0.9118 < 0.95 仍触发。A v4 仍为 post-hoc 诊断，`gate_eligible=false`。
 
+## v3.3 候选：范围守恒 prompt（2026-11-21，post-hoc，未生效）
+
+- `probe_v33/V33_SCOPE_PROMPT_PLAN.md`：`strict-a-v5` 在 A v4 之后**纯追加**（+64 行、0 删除）双向范围守恒 + 单一身份锚（标题只解析指代），prompt sha256 `434aee46…20773591`。
+- 60 条 post-hoc 回归（proposed gold）：A v5 **55/60**、κ 0.8726、balanced 0.9085、specificity **34/34**；3 条目标 `012:01`/`012:03`/`017:01` 由 supported 修正为 partial；**over_fire 0**。同 prompt 重跑两遍 58/60 一致（翻转 `018:05`、`020:05`，partial↔unsupported 边界）。
+- 关键发现：`017:04` 并非“实体正确”——标题是 HINet、`NAFNet` 全 packet 只在该 claim 出现、证据用 “our model”，实为**第 16 条 gold 候选**（敏感性 25/18/17 下 A v5 56/60、specificity 35/35）。
+- `probe_v33/fresh_v33_requirements.json`：fresh v3.3 packet 最小复验要求（V=100 / N=80、hardcase 40 且含指代对照组、阈值原样、gold 由用户盲标、prompt 先冻结、A V2 同 packet 配对对照）。
+- 本批仍为 **post-hoc 候选**：不得宣布 PASS，不得当门禁证据；`017:04` 归属与是否冻结 prompt 需用户拍板。
+
 ## 口径
 
 - V 层由确定性 verbatim 短路直接判 supported，只作 specificity sanity；若人工判出非 supported，说明短路规则有漏。

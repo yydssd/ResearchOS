@@ -813,12 +813,14 @@ ALL_PROFILE_SUFFIXES = {
     "strict-a-v2": ".strict-v2",
     "strict-a-v2-holdout": ".strict-v2-holdout",
     "strict-a-v3": ".strict-v3",
+    "strict-a-v4": ".strict-v4",
+    "strict-a-v5": ".strict-v5",
     "b-strict-footnote": ".strict-footnote",
 }
 
 
-def test_seven_profile_default_output_paths(tmp_path: Path) -> None:
-    """Resolver maps each of the seven profiles to its default label filename,
+def test_all_profile_default_output_paths(tmp_path: Path) -> None:
+    """Resolver maps each registered profile to its default label filename,
     identically for the judge and contrast modes."""
     script = _load_script()
     packet_dir = _write_packet_dir(tmp_path, IDS)
@@ -841,11 +843,12 @@ def test_seven_profile_default_output_paths(tmp_path: Path) -> None:
         assert resolved == packet_dir / f"{mode}_B_labels.strict-footnote.json", mode
 
 
-def test_profile_choices_include_seven_and_default_is_baseline(
+def test_profile_choices_match_suffix_map_and_default_is_baseline(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     script = _load_script()
     assert set(script.PROMPT_PROFILES) == set(ALL_PROFILE_SUFFIXES)
+    assert "strict-a-v5" in script.PROMPT_PROFILES
 
     packet_dir = _write_packet_dir(tmp_path, IDS)
     claims = json.loads((packet_dir / "judge_A.json").read_text(encoding="utf-8"))["claims"]

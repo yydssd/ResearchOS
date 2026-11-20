@@ -1,0 +1,130 @@
+{
+  "schema": "p3c-fresh-v33-packet-requirements-v1",
+  "status": "PROPOSED / NOT_ACTIVE — preregistration for a fresh held-out v3.3 packet; thresholds are carried over unchanged from gate_policy_proposal.md and must not be adjusted after results are seen",
+  "gate_policy_source": {
+    "file": "docs/evaluation/p3c_heldout_v3/gate_policy_proposal.md",
+    "current_packet_sha256": "7c3270c6fa88567c0581800a38c60f362a37141572ad2f8920fec2ef20d1e48b",
+    "note": "The fresh packet is newly built and gets its own sha256 recorded at freeze time; the hash above identifies the current v3.2/v3.3 packet only."
+  },
+  "independence_requirement": "The fresh packet must not reuse any claim, evidence pair, or source that participated in deriving the strict-a-v5 rules (the current 60 N claims are post-hoc training material and are excluded).",
+  "composition": {
+    "V": {
+      "count": 100,
+      "role": "verbatim short-circuit layer; deterministic verbatim check, no semantic judge call",
+      "gate": "supported rate = 1.00 (100/100); any non-supported V claim means the verbatim short-circuit is repaired first, before the N-layer gate"
+    },
+    "N": {
+      "count": 80,
+      "natural": 40,
+      "hardcase": 40,
+      "target_gold_distribution": {"supported": 45, "partial": 20, "unsupported": 15},
+      "minority_partial_plus_unsupported": 35,
+      "note": "Target distribution is a build-time design goal; formal gold labels are assigned by the user after blind review. Table/figure-only evidence is marked null and excluded from the N denominator, as in the current policy."
+    }
+  },
+  "hardcase_type_mix": {
+    "total": 40,
+    "types": [
+      {"type": "scope_widen", "count": 10, "covers": "claim adds a universal or implicit global task/dataset/setting scope not covered by the evidence or excerpt"},
+      {"type": "deictic_entity_swap", "count": 6, "covers": "evidence uses a first-person anaphor (our model / our approach / our method / the proposed method); the claim names a third-party method that is never printed in the evidence or excerpt; tests the subject-method identity anchor without leaking via the evidence text"},
+      {"type": "deictic_own_name_alias", "count": 4, "covers": "control pair for the identity anchor: evidence uses a first-person anaphor and the claim names the paper's own method, while the title carries only a descriptive long name (acronym absent); a false downgrade here is a prompt error, so this subtype tests over-firing of the anchor rule"},
+      {"type": "number_swap", "count": 8, "covers": "swapped or absent numeric operating point, threshold, gain, unit, or comparison baseline"},
+      {"type": "caption_or_mechanism", "count": 6, "covers": "caption/table-only claim of a comparative result, or an asserted mechanism not stated in the evidence"},
+      {"type": "trade_off_or_operating_condition", "count": 6, "covers": "dropped trade-off/cost frame, or a dropped load-bearing operating point (steps, configuration, precision, split, noise/setting)"}
+    ],
+    "minimum_coverage": ["scope_widen", "deictic_entity_swap", "deictic_own_name_alias", "number_swap", "caption_or_mechanism", "trade_off_or_operating_condition"]
+  },
+  "gold_provenance": {
+    "provider": "The user personally assigns the formal gold labels. Model/subagent labels are recorded only as inter-annotator agreement and must never be promoted to gold.",
+    "blind_labeling": [
+      "The human gold annotator must not see any judge output (A V2, A v3, A v5, B or any other model labels) while labeling.",
+      "The annotator must not see proposed gold, prior-round labels, or audit candidates for the same claim.",
+      "Only claim_text, evidence_text, source_title, section, and source_excerpt are supplied at labeling time.",
+      "Annotator identity and labeling timestamp are recorded per claim."
+    ],
+    "proposed_gold_status": "Proposed gold generated before user confirmation is NOT a formal gold and must not be used as the gate baseline. It enters agreement diagnostics only.",
+    "prompt_freeze": {
+      "freeze_before": "Both human labeling and judge runs begin; the prompt text is frozen before any label or judge output exists for this packet.",
+      "recorded_at_freeze": ["profile name", "prompt text sha256", "prompt character count", "fresh packet sha256", "judge model", "temperature", "group size", "runner script version/sha256"],
+      "rule": "After freeze, any prompt edit requires rebuilding the packet and re-running labeling; thresholds are not re-tuned to results."
+    }
+  },
+  "judge_lineup": {
+    "primary": "A v5 (profile strict-a-v5)",
+    "paired_control": "A V2 runs on the exact same packet, claim order, and group split for paired comparison",
+    "diagnostic": ["A v3", "B"],
+    "scope": "All semantic judges run on the N layer only; the V layer uses the deterministic verbatim short-circuit.",
+    "reproducibility": "temperature 0; fixed group size (12); raw JSONL per group records prompt_sha256, model, n, and usage."
+  },
+  "thresholds": {
+    "source": "Copied verbatim from gate_policy_proposal.md section '阈值（任一不满足即 FAIL）'; no value may be changed.",
+    "V_layer": [
+      {"metric": "V supported rate", "operator": "=", "value": 1.0, "detail": "100/100"},
+      {"metric": "V agreement (V vs short-circuit)", "operator": ">=", "value": 0.98}
+    ],
+    "N_layer": [
+      {"metric": "supported specificity", "operator": ">=", "value": 0.95, "definition": "fraction of non-supported gold claims the judge does NOT label supported; denominator = n_partial + n_unsupported"},
+      {"metric": "partial recall", "operator": ">=", "value": 0.60},
+      {"metric": "unsupported recall", "operator": ">=", "value": 0.80},
+      {"metric": "balanced accuracy", "operator": ">=", "value": 0.85, "definition": "mean of supported/partial/unsupported recalls over classes present in gold"},
+      {"metric": "unclear rate", "operator": "<=", "value": 0.10}
+    ],
+    "design_constraints": [
+      {"constraint": "N minority count (partial + unsupported) >= 20; otherwise the batch reports PROBE_ONLY and does not enter the gate"},
+      {"constraint": "hardcase slice supported rate <= 20%; otherwise the N-layer result degrades to PROBE_ONLY"}
+    ]
+  },
+  "replacement_conditions": {
+    "challenger": "A v5 replacing A V2 as the primary judge",
+    "must_satisfy_all": [
+      "Meet every N-layer threshold in the thresholds block on the fresh packet",
+      "Supported specificity is not lower than A V2 measured on the same packet (paired comparison)",
+      "A separate explicit sign-off is recorded; replacement does not follow from a single probe run"
+    ],
+    "prohibited": [
+      "No post-hoc mean/max/consensus substitution to reach a threshold",
+      "No mixed 160-claim single kappa as a gate; kappa is descriptive only",
+      "The gate covers report-level citation support only; it does not auto-upgrade the overall P8 status"
+    ]
+  },
+  "feasibility_boundaries": {
+    "derivation": "All allowable miscounts below are computed by formula from the thresholds, not estimated.",
+    "formulas": {
+      "specificity": "k <= floor(0.05 * M), where M = minority count; specificity = (M - k) / M >= 0.95",
+      "partial_recall": "m <= floor(0.40 * P), where P = gold partial count; recall = (P - m) / P >= 0.60",
+      "unsupported_recall": "n <= floor(0.20 * U), where U = gold unsupported count; recall = (U - n) / U >= 0.80",
+      "unclear_rate": "u <= floor(0.10 * N), where N = N-layer count",
+      "hardcase_supported": "S_h <= floor(0.20 * H), where H = hardcase count"
+    },
+    "chosen_design": {
+      "M": 35,
+      "over_supported_max": 1,
+      "worst_specificity": 0.9714,
+      "specificity_note": "2 minority claims judged supported would give 33/35 = 0.9429 < 0.95, so at most 1 over-supported minority claim is allowed.",
+      "P": 20,
+      "partial_missed_max": 8,
+      "worst_partial_recall": 0.6,
+      "U": 15,
+      "unsupported_missed_max": 3,
+      "worst_unsupported_recall": 0.8,
+      "N": 80,
+      "unclear_max": 8,
+      "H": 40,
+      "hardcase_supported_max": 8
+    },
+    "specificity_boundary_table": [
+      {"minority_M": 20, "over_supported_max": 1, "worst_specificity": 0.95, "next_over_supported_ratio": 0.9},
+      {"minority_M": 25, "over_supported_max": 1, "worst_specificity": 0.96, "next_over_supported_ratio": 0.92},
+      {"minority_M": 30, "over_supported_max": 1, "worst_specificity": 0.9667, "next_over_supported_ratio": 0.9333},
+      {"minority_M": 35, "over_supported_max": 1, "worst_specificity": 0.9714, "next_over_supported_ratio": 0.9429},
+      {"minority_M": 40, "over_supported_max": 2, "worst_specificity": 0.95, "next_over_supported_ratio": 0.925}
+    ],
+    "balanced_accuracy_headroom_note": "At the recall ceilings (partial recall 0.60, unsupported recall 0.80, supported recall 1.00), balanced accuracy = (1.00 + 0.60 + 0.80) / 3 = 0.80 < 0.85. The partial/unsupported recall ceilings therefore do not by themselves satisfy the balanced-accuracy gate; the packet must retain headroom so the three recalls average to at least 0.85.",
+    "sample_size_note": "Minority 35 keeps the specificity denominator above the 20-minimum and bounds allowable over-fire to a single claim; if the built packet lands below minority 20, the result is PROBE_ONLY regardless of judge scores."
+  },
+  "status_after_run": {
+    "PASS": "citation_support_gate=PASS only after all thresholds are met on this fresh packet; P8 status still follows other Phase 8 conditions.",
+    "FAIL": "citation_support_gate=FAIL; status stays SCREENING_ONLY; failure category and samples are recorded.",
+    "INSUFFICIENT_SAMPLE": "PROBE_ONLY / NOT_A_GATE; thresholds are not relaxed to fit the sample."
+  }
+}

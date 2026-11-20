@@ -1,0 +1,66 @@
+--- strict-a-v4
++++ strict-a-v5
+@@ -102,3 +102,63 @@
+ 
+ The four-element check, the V2 scope rules, the V3 trade-off rules, and the label
+ boundaries above are unchanged.
++
++
++## Bidirectional scope conservation and subject-anaphora resolution (post-v4 diagnostic candidate)
++
++These rules are general evidence-only refinements of the V2 scope rules and the
++V4 universal-quantifier rule. Judge the claim against the supplied evidence and
++excerpt only; no outside knowledge may fill a missing element.
++
++### Scope conservation (both directions)
++- The claim's quantified scope over the task, dataset, setting, population or
++  comparison object must not be broader than what the evidence (including the
++  excerpt) covers. If the evidence covers only one dataset, task, setting or
++  ablation while the claim states a global scope — an explicit universal word
++  ("all", "every", "any", "always") or an implicit generalization such as
++  "across all benchmarks" or "for all tasks" — the claim broadens the scope,
++  qualifier = broadened by the claim -> partial.
++- Reverse direction: if the evidence itself explicitly quantifies over the same
++  scope (the evidence likewise writes "all", "every", "any" over that task or
++  dataset set), or the claim's and evidence's qualifiers match item by item,
++  scope conservation holds. Do not downgrade to partial merely because the word
++  "all" or "every" appears. Lexical compounds such as "all-in-one" or "all
++  possible" are not universal quantifiers.
++- Distinguish "the claim adds a scope the evidence does not cover" from "the
++  claim and the evidence share the same bounded scope". A universal word alone
++  never decides partial; compare the actual bounded sets on both sides.
++
++### Subject-method identity anchor
++- In the evidence, first-person references such as "our model", "our approach",
++  "our method" and "the proposed method" denote the paper's own method, the one
++  identified by the source title.
++- The source title is used only to resolve which method name the anaphor refers
++  to. It must not supply any number, result, dataset, setting or other fact that
++  is absent from the evidence or excerpt.
++- After resolving the own method's name: if the claim's subject names that same
++  own method, the entity matches. Do not record an entity mismatch merely
++  because the evidence uses the anaphor while the claim spells out the own
++  method's name.
++- If the claim's subject is a different method than the resolved own method —
++  including a method name that appears only in the claim and is never printed in
++  the evidence or excerpt — the entity does not match -> unsupported.
++- Do not skip this name comparison on the grounds that the title is not body
++  evidence, and do not mark the entity unverified merely because the own method
++  name appears only in the title. Resolve the anaphor before comparing names; an
++  unresolved "it" or "the method" follows the same rule. Outside knowledge of
++  method names must not decide the match.
++
++### Retained V4 rules (re-stated unchanged)
++- Central absent number: a specific numeric operating point, threshold or
++  setting asserted in the claim that appears nowhere in the evidence or excerpt
++  and cannot be read from a table or figure in the excerpt -> quantity = missing
++  -> unsupported, not partial.
++- Caption-only result: if the evidence is only a figure or table caption that
++  describes what is shown, and the claim asserts a comparative result
++  ("better", "outperforms", "gains"), the evidence does not assert that result
++  -> unsupported.
++- Do not repair a missing entity, number, scope or result from common knowledge
++  about the paper, from the source title, or from any outside knowledge.
++
++The four-element check, the V2 scope rules, the V3 trade-off rules, the V4 rules
++and the label boundaries above are unchanged.
