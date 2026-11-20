@@ -60,6 +60,8 @@
 3. **不能升级 gate**：101 条是 hard-case 富集样本（8 条专挑三方分歧），不是随机 held-out；少数类只有 **1 partial + 2 unsupported**，partial recall 1/1 只是单条。gate 维持 `SCREENING_ONLY`，P8 维持 `PARTIAL`。
 4. **下一步若继续冲门禁**：需要新鲜、少数类足够的样本（partial/unsupported 各至少十余条）；A V2 可作为首选判官进入新样本验证。不要在 101 条上继续调 prompt。
 
+> **2026-11-21 追加（0 API）**：确定性 verbatim 短路已实现（`src/research_os/reporting/verbatim_identity.py`）。97/101 逐字 claim 直接判 supported（脚注 correction 例外则 abstain），A V2/A v3 均达到 **101/101**、B **100/101**；dev 83 上 A v3 **83/83**、A V2 **81/83**。这仍不是 gate 通过，详见 `2026-11-21-p3c-verbatim-bypass.md`；W3b 计划见 `docs/superpowers/plans/2026-11-21-p3c-w3b-non-verbatim.md`。
+
 ## 5. 产物
 
 | 文件 | 内容 |

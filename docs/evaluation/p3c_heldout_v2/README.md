@@ -3,6 +3,8 @@
 本目录是第二批 held-out 标注包，由 5 个**新登记、未进入 dev 池**的图像 restoration 论文各跑 1 次 Supervisor 后离线渲染、双重去重建包。建包全程 **0 API**（建包阶段不读 key、不调模型、不联网；证据库只读打开）。
 
 > **2026-11-21 结果**：probe + 8 条 hard-case 人工裁定已完成。按 `labels_user.v2_hardcase.json`（101 条：98 supported / 1 partial / 2 unsupported）：**A V2 99/101、κ 0.7433；A v3 98/101、κ 0.6572；B 96/101、κ 0.4868**。A V2 为当前最优描述性判官，但本批仍 **`PROBE_ONLY / NOT_A_GATE`**，gate 维持 `SCREENING_ONLY`。详见 `HARDCASE_RESCORE.md` 与 `PROBE_REPORT.md`。
+>
+> **2026-11-21 verbatim 短路（0 API）**：97/101 逐字 claim 由 `src/research_os/reporting/verbatim_identity.py` 直接判 supported（脚注 correction 例外则 abstain）；A V2/A v3 均 **101/101**、B **100/101**；dev 83 上 A v3 **83/83**、A V2 **81/83**。这不是 gate 通过，详见 `docs/evaluation/2026-11-21-p3c-verbatim-bypass.md`。
 
 ## 纪律
 

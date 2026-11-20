@@ -4,6 +4,8 @@
 > 不产出 `MEASURED_CANDIDATE` 结论；未因 probe 结果修改任何 prompt。
 >
 > **2026-11-21 hard-case 裁定更新**：8 条人工标签已回填（`010:11` unsupported、`010:25` partial、`010:08` supported，其余 5 条 supported）。按 `labels_user.v2_hardcase.json` 重评：**A V2 99/101、κ 0.7433；A v3 98/101、κ 0.6572；B 96/101、κ 0.4868**；A V2 为当前最优描述性判官，但仍是 `PROBE_ONLY / NOT_A_GATE`。详见 `HARDCASE_RESCORE.md`。
+>
+> **2026-11-21 verbatim 短路（0 API）**：97/101 逐字 claim 由确定性规则直接判 supported；A V2/A v3 **101/101**、B **100/101**；dev 83 上 A v3 **83/83**、A V2 **81/83**。κ=1.0 是 3 条少数类全对的样本结果，不是 gate 证据；详见 `docs/evaluation/2026-11-21-p3c-verbatim-bypass.md`。
 
 - HEAD：`4526685`；模型：`deepseek-flash`，temperature 0；判官 profile 冻结未改。
 - 样本：113 行 = 101 条唯一原件 + 12 条盲重复副本。

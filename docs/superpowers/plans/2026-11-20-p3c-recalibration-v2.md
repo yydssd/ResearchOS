@@ -3,6 +3,7 @@
 - **日期**：2026-11-20（Asia/Shanghai）
 - **仓库**：`D:\ResearchOS`；HEAD `2aa6dca`；工作树干净
 - **状态**：**PLANNED**；W0 为离线口径冻结，本轮 0 API、不跑 prompt/API、不生成新报告、不 commit
+- **2026-11-21 执行更新（0 API）**：W2 **STOPPED**；W3 实际只跑 101 条（5 篇新 OA，`PROBE_ONLY / NOT_A_GATE`，未达 n≥150 / minority≥30）；随后确定性 verbatim 短路（`src/research_os/reporting/verbatim_identity.py`）使 A V2/A v3 在 101 条上均 **101/101**、B **100/101**；dev 83 上 A v3 **83/83**、A V2 **81/83**；gate 仍 `SCREENING_ONLY`。详见 `docs/evaluation/2026-11-21-p3c-verbatim-bypass.md`。下一步 W3b 见 `docs/superpowers/plans/2026-11-21-p3c-w3b-non-verbatim.md`。
 - **前置**：`docs/evaluation/2026-11-20-p8-p3c-expand-retest.md`（n=83 dev 收口，D1=supported 历史口径）、`docs/evaluation/p3c_expand/score/annotation_score.json`
 - **配套规范**：`docs/evaluation/p3c_expand/annotation_spec_v2.md`（本计划 W0 同批产出的标注口径）
 - **API/凭据**：W0–W1 全程 **0 API**；不读 `.env`、不读临时 key、不调用判官模型、不联网；W2 在 dev 上做离线口径复核，prompt 改动与 API 重跑排在 W3 之前并单独授权
@@ -130,6 +131,10 @@
 
 | **W2 A v3 限定语修复（dev 离线验证）** | W1 分歧清单；spec v2；三条目标条目 | 针对 trade-off 漏判与脚注误杀方向修订 A prompt 规则；在 dev 83 上离线复核；禁止按 83 条逐条记忆式调参 | A v3 prompt（预注册规则）；dev 复核标签 + 对比表；误杀/漏判对照 | **否（dev 复核阶段）**；prompt 定稿后重跑 A 需单独授权 | §3.2 判据：两条 trade-off 转 partial、`002:11` 转 supported、其余 80 条标签不变；不新增 supported→partial 误杀 |
 | **W3 held-out 复评（Path A）** | 新报告 150–200 条；spec v2；双人盲标；A v3 + B 诊断 | 新报告合成 → 建包防泄漏 → 双人独立标注 → A v3/B 双跑 → G1 门禁复评 | held-out 标注包与双人标签；held-out 评分（κA、Wilson、混淆矩阵、少数类 recall）；门禁结论 | **是**（报告生成 + 判官调用，成本 §4 另估） | §3.3 判据：n≥150、少数类≥30、κA≥0.60 且 Wilson 下界≥0.50、双人标注 κ≥0.60，才可 `MEASURED_CANDIDATE` |
+
+> **W3 实际执行（2026-11-21）**：没有达到 150–200。5 篇新 OA 在 `--max-claims 25` 下只产生 125 条原始、101 条新唯一；人标 98 supported / 1 partial / 2 unsupported。A V2 99/101（κ 0.7433）、A v3 98/101（κ 0.6572）、B 96/101（κ 0.4868），状态 **`PROBE_ONLY / NOT_A_GATE`**，gate 仍 `SCREENING_ONLY`。详见 `docs/evaluation/2026-11-21-p8-p3c-hardcase-closeout.md`。
+>
+> **W3b（2026-11-21 计划，0 API 先行）**：先用现有 5 个 run 以 `--max-claims 50` 重渲染，已实测 188 条 eligible（48/45/29/37/29），比 25 条口径多 63 条原始；但非逐字率仅约 4%，即使全部去重后也只能多约 2–3 条非逐字，**不足以凑 30 条少数类**。W3b 因此把“新 LLM 合成报告 + 非逐字预筛”作为主路径；0 API 扩渲染只作补充。详见 `docs/superpowers/plans/2026-11-21-p3c-w3b-non-verbatim.md`。
 
 ### 2.1 W0 明细（本轮范围）
 

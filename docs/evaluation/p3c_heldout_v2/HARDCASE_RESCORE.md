@@ -3,6 +3,8 @@
 > **状态：`PROBE_ONLY / NOT_A_GATE`**
 > 本文件只记录 8 条 hard-case 的人工裁定与本地重评分；**未改 prompt、未跑 API、未动 gate**。
 > 人标文件：`labels_user.v2_hardcase.json`；101 条原件分布 **98 supported / 1 partial / 2 unsupported**。
+>
+> **2026-11-21 后续**：确定性 verbatim 短路（`src/research_os/reporting/verbatim_identity.py`）在 97/101 逐字 claim 上直接判 supported，A V2/A v3 均达到 **101/101**、B **100/101**；dev 83 上 A v3 **83/83**、A V2 **81/83**。这是 0 API 的规则改进，仍 `PROBE_ONLY / NOT_A_GATE`；详见 `docs/evaluation/2026-11-21-p3c-verbatim-bypass.md`。
 
 - 日期：2026-11-21
 - 复核入口：`adjudication_sheet.md`（用户已填 8 条）
