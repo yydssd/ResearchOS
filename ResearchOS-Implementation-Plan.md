@@ -1015,6 +1015,8 @@ A deterministic pre-pass now handles verbatim claims before any model call: if n
 
 Status: **`PROBE_ONLY / NOT_A_GATE`**. The 101-claim sample is hard-case enriched and has only 3 minority labels; gate remains **`SCREENING_ONLY`**, P8 remains **`PARTIAL`**. Do not use this as a primary metric or as evidence that calibration passed. Next step is W3b: a fresh, non-verbatim-enriched held-out with at least 30 minority labels. See `docs/evaluation/2026-11-21-p3c-verbatim-bypass.md` and `docs/superpowers/plans/2026-11-21-p3c-w3b-non-verbatim.md`.
 
+W3b status (2026-11-21): the 10-seed packet is built at `docs/evaluation/p3c_heldout_v3/` (`aioir_011`–`aioir_020`, 10 arXiv OA PDFs hash-pinned). It has **V=100 / N=60** (30 natural LLM paraphrases + 30 controlled hard cases), 160 total, zero overlap with dev-83 and held-out-v2. V is prefilled by the deterministic verbatim rule; only N=60 needs blind human labels. Gate proposal is frozen in `gate_policy_proposal.md` and **not active** until signed; until then status remains `SCREENING_ONLY / P8 PARTIAL`.
+
 ---
 
 ## 21. Initial Evaluation Metrics

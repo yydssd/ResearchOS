@@ -72,7 +72,13 @@ def main() -> int:
         key = settings.llm_api_key
         if args.api_key_file is not None:
             try:
-                key = args.api_key_file.read_text(encoding="utf-8").strip()
+                key = next(
+                    line.strip()
+                    for line in args.api_key_file.read_text(encoding="utf-8").splitlines()
+                    if line.strip()
+                )
+            except StopIteration:
+                key = ""
             except OSError as exc:
                 print(f"cannot read api key file {args.api_key_file}: {exc}", flush=True)
                 return 1

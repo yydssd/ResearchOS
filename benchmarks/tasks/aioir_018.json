@@ -1,0 +1,82 @@
+{
+  "id": "aioir_018",
+  "question": "Does unfolding proximal gradient descent with learned gradient estimation improve interpretability and real-world restoration over black-box denoisers?",
+  "domain": "image restoration",
+  "notes": "W3b fresh seed task (2026-11-21). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "dgunet",
+      "title": "Deep Generalized Unfolding Networks for Image Restoration",
+      "path": "data/pdfs/w3b_dgunet.pdf",
+      "sha256": "3e63cda29430a50b8e651bfea8249198ba52fe01e096c86d91f1cbd7a59d6092",
+      "arxiv_id": "2204.13348",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2204.13348",
+      "pdf_url": "https://arxiv.org/pdf/2204.13348",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v2"
+    }
+  ],
+  "required_source_keys": [
+    "dgunet"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "DGUNet unfolds the Proximal Gradient Descent algorithm into a trainable deep network.",
+      "source_key": "dgunet",
+      "must_match": [
+        "Proximal Gradient Descent",
+        "trainable"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "Proximal Gradient Descent",
+          "trainable"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "It integrates a gradient estimation strategy into the gradient descent step to handle complex real-world degradation.",
+      "source_key": "dgunet",
+      "must_match": [
+        "gradient estimation strategy",
+        "gradient descent step"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "gradient estimation",
+          "gradient descent step"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "Inter-stage information pathways across proximal mapping mitigate information loss in deep unfolding networks.",
+      "source_key": "dgunet",
+      "must_match": [
+        "inter-stage information pathways",
+        "proximal mapping"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "inter-stage information",
+          "proximal mapping"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "interpretable unfolding vs black-box DNN",
+    "single-task restoration"
+  ],
+  "expected_contradictions": []
+}

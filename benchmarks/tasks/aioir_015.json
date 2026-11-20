@@ -1,0 +1,81 @@
+{
+  "id": "aioir_015",
+  "question": "Can a multi-axis MLP backbone match or exceed Transformer/CNN restoration across denoising, deblurring, deraining, dehazing, and enhancement at lower cost?",
+  "domain": "image restoration",
+  "notes": "W3b fresh seed task (2026-11-21). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "maxim",
+      "title": "MAXIM: Multi-Axis MLP for Image Processing",
+      "path": "data/pdfs/w3b_maxim.pdf",
+      "sha256": "21ea164802dce9d867a9ca2f1357dd2266db1a5047cfc963ef733dc6e0f388ad",
+      "arxiv_id": "2201.02973",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2201.02973",
+      "pdf_url": "https://arxiv.org/pdf/2201.02973",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v2"
+    }
+  ],
+  "required_source_keys": [
+    "maxim"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "MAXIM is a UNet-shaped multi-axis MLP architecture with spatially-gated MLPs for long-range interactions.",
+      "source_key": "maxim",
+      "must_match": [
+        "multi-axis MLP",
+        "UNet-shaped"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "multi-axis MLP",
+          "spatially-gated"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "It achieves state-of-the-art performance on more than ten benchmarks across denoising, deblurring, deraining, dehazing, and enhancement.",
+      "source_key": "maxim",
+      "must_match": [
+        "more than ten benchmarks",
+        "denoising, deblurring, deraining, dehazing, and enhancement"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "more than ten benchmarks",
+          "state-of-the-art"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "MAXIM requires fewer or comparable parameters and FLOPs than competitive models.",
+      "source_key": "maxim",
+      "must_match": [
+        "fewer or comparable numbers of parameters and FLOPs"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "fewer or comparable",
+          "parameters and FLOPs"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "five tasks in one backbone",
+    "parameter and FLOP comparisons"
+  ],
+  "expected_contradictions": []
+}

@@ -1,0 +1,85 @@
+{
+  "id": "aioir_020",
+  "question": "Does learning a reversible camera-ISP transform produce realistic denoising pairs that beat AWGN-trained models on real camera benchmarks?",
+  "domain": "image restoration",
+  "notes": "W3b fresh seed task (2026-11-21). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "cycleisp",
+      "title": "CycleISP: Real Image Restoration via Improved Data Synthesis",
+      "path": "data/pdfs/w3b_cycleisp.pdf",
+      "sha256": "e790bc319923c77874d99045a99ae948893b6a7356fbf5513a858c0a87e52581",
+      "arxiv_id": "2003.07761",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2003.07761",
+      "pdf_url": "https://arxiv.org/pdf/2003.07761",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v1"
+    }
+  ],
+  "required_source_keys": [
+    "cycleisp"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "CycleISP learns a device-agnostic transformation between sRGB and RAW image spaces.",
+      "source_key": "cycleisp",
+      "must_match": [
+        "device-agnostic",
+        "sRGB and RAW"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "device-agnostic",
+          "RAW image spaces"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "It synthesizes realistic clean/noisy pairs for denoising in both RAW and sRGB spaces.",
+      "source_key": "cycleisp",
+      "must_match": [
+        "synthesizes realistic",
+        "RAW and sRGB"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "clean/noisy",
+          "RAW and sRGB"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "The denoising network has 2.6M parameters, much fewer than the previous best model's 11.8M.",
+      "source_key": "cycleisp",
+      "must_match": [
+        "2.6M",
+        "11.8M"
+      ],
+      "loose_match": {
+        "numbers": [
+          "2.6",
+          "11.8"
+        ],
+        "any_of": [
+          "2.6M",
+          "11.8M"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "synthetic AWGN vs real camera noise",
+    "RAW vs sRGB denoising"
+  ],
+  "expected_contradictions": []
+}

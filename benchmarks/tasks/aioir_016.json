@@ -1,0 +1,82 @@
+{
+  "id": "aioir_016",
+  "question": "Does a three-stage progressive architecture with supervised attention and cross-stage fusion improve deraining, deblurring, and denoising over single-stage models?",
+  "domain": "image restoration",
+  "notes": "W3b fresh seed task (2026-11-21). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "mprnet",
+      "title": "Multi-Stage Progressive Image Restoration",
+      "path": "data/pdfs/w3b_mprnet.pdf",
+      "sha256": "b6ec438d934bf8504fc2104e76ec631c0230294fc981caaa0f31a8e01a05125d",
+      "arxiv_id": "2102.02808",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2102.02808",
+      "pdf_url": "https://arxiv.org/pdf/2102.02808",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v2"
+    }
+  ],
+  "required_source_keys": [
+    "mprnet"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "MPRNet uses a multi-stage architecture with encoder-decoder stages and a high-resolution branch.",
+      "source_key": "mprnet",
+      "must_match": [
+        "multi-stage architecture",
+        "high-resolution branch"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "multi-stage",
+          "high-resolution branch"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "It introduces per-pixel supervised attention and cross-stage feature fusion between stages.",
+      "source_key": "mprnet",
+      "must_match": [
+        "supervised attention",
+        "cross-stage feature fusion"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "supervised attention",
+          "cross-stage feature fusion"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "MPRNet delivers strong gains on ten datasets for deraining, deblurring, and denoising.",
+      "source_key": "mprnet",
+      "must_match": [
+        "ten datasets",
+        "deraining, deblurring, and denoising"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "ten datasets",
+          "deraining, deblurring, and denoising"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "three progressive stages",
+    "ten restoration datasets"
+  ],
+  "expected_contradictions": []
+}

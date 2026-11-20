@@ -1,0 +1,86 @@
+{
+  "id": "aioir_011",
+  "question": "Do Swin-derived normalization, activation, and spatial aggregation changes let a compact dehazing Transformer outperform CNN dehazers on SOTS indoor without heavy compute?",
+  "domain": "image restoration",
+  "notes": "W3b fresh seed task (2026-11-21). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "dehazeformer",
+      "title": "Vision Transformers for Single Image Dehazing",
+      "path": "data/pdfs/w3b_dehazeformer.pdf",
+      "sha256": "351affc292ee945628412e4fb9910ecec433a1cdca37f86bbabb92c9f9582ca2",
+      "arxiv_id": "2204.03883",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2204.03883",
+      "pdf_url": "https://arxiv.org/pdf/2204.03883",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v1"
+    }
+  ],
+  "required_source_keys": [
+    "dehazeformer"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "On SOTS indoor, the small DehazeFormer outperforms FFA-Net with only 25% parameters and 5% computational cost.",
+      "source_key": "dehazeformer",
+      "must_match": [
+        "FFA-Net",
+        "25%"
+      ],
+      "loose_match": {
+        "numbers": [
+          "25",
+          "5"
+        ],
+        "any_of": [
+          "FFA-Net",
+          "SOTS indoor"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "The large DehazeFormer is the first method to exceed 40 dB PSNR on the SOTS indoor set.",
+      "source_key": "dehazeformer",
+      "must_match": [
+        "40 dB",
+        "SOTS indoor"
+      ],
+      "loose_match": {
+        "numbers": [
+          "40"
+        ],
+        "any_of": [
+          "SOTS indoor",
+          "first"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "The authors collect a large-scale realistic remote sensing dehazing dataset to evaluate highly non-homogeneous haze removal.",
+      "source_key": "dehazeformer",
+      "must_match": [
+        "remote sensing dehazing dataset"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "remote sensing",
+          "non-homogeneous"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "compact Transformer vs CNN dehazers",
+    "synthetic vs remote sensing haze"
+  ],
+  "expected_contradictions": []
+}

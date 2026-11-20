@@ -1,0 +1,82 @@
+{
+  "id": "aioir_012",
+  "question": "Does complexity-aware expert routing let a single all-in-one restoration model bypass irrelevant experts while matching state-of-the-art quality?",
+  "domain": "image restoration",
+  "notes": "W3b fresh seed task (2026-11-21). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "moce_ir",
+      "title": "Complexity Experts are Task-Discriminative Learners for Any Image Restoration",
+      "path": "data/pdfs/w3b_moce_ir.pdf",
+      "sha256": "c5a202440e353780153e82e3e91fb19dd32ac0dc6e334fc313261b0085bc3b0c",
+      "arxiv_id": "2411.18466",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2411.18466",
+      "pdf_url": "https://arxiv.org/pdf/2411.18466",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v2"
+    }
+  ],
+  "required_source_keys": [
+    "moce_ir"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "MoCE-IR introduces complexity experts: flexible expert blocks with varying computational complexity and receptive fields.",
+      "source_key": "moce_ir",
+      "must_match": [
+        "complexity experts",
+        "varying computational complexity"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "complexity experts",
+          "receptive fields"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "A simple bias toward lower complexity drives task-specific allocation without knowing degradation complexity in advance.",
+      "source_key": "moce_ir",
+      "must_match": [
+        "bias toward lower complexity",
+        "degradation complexity"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "lower complexity",
+          "task-specific allocation"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "The model can bypass irrelevant experts during inference while maintaining superior performance.",
+      "source_key": "moce_ir",
+      "must_match": [
+        "bypass irrelevant experts",
+        "superior performance"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "bypass",
+          "superior performance"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "all-in-one restoration",
+    "isolated vs composite degradations"
+  ],
+  "expected_contradictions": []
+}

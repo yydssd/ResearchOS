@@ -1,0 +1,85 @@
+{
+  "id": "aioir_014",
+  "question": "Do shifted-window Transformer blocks improve image restoration over CNN baselines across super-resolution, denoising, and JPEG artifact reduction?",
+  "domain": "image restoration",
+  "notes": "W3b fresh seed task (2026-11-21). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "swinir",
+      "title": "SwinIR: Image Restoration Using Swin Transformer",
+      "path": "data/pdfs/w3b_swinir.pdf",
+      "sha256": "67876a31b61def0ccd133753a4b252329d5fb944802f70c6a85b685d3de1a641",
+      "arxiv_id": "2108.10257",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2108.10257",
+      "pdf_url": "https://arxiv.org/pdf/2108.10257",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v1"
+    }
+  ],
+  "required_source_keys": [
+    "swinir"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "SwinIR uses residual Swin Transformer blocks for deep feature extraction.",
+      "source_key": "swinir",
+      "must_match": [
+        "residual Swin Transformer blocks"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "residual Swin Transformer",
+          "deep feature extraction"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "It is evaluated on three representative tasks: image super-resolution, image denoising, and JPEG compression artifact reduction.",
+      "source_key": "swinir",
+      "must_match": [
+        "three representative tasks",
+        "JPEG compression artifact reduction"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "three representative tasks",
+          "JPEG compression"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "SwinIR outperforms state-of-the-art methods by up to 0.14-0.45 dB while reducing parameters by up to 67%.",
+      "source_key": "swinir",
+      "must_match": [
+        "0.14",
+        "67%"
+      ],
+      "loose_match": {
+        "numbers": [
+          "0.14",
+          "0.45",
+          "67"
+        ],
+        "any_of": [
+          "SwinIR",
+          "outperforms"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "classical vs real-world super-resolution",
+    "different noise levels"
+  ],
+  "expected_contradictions": []
+}

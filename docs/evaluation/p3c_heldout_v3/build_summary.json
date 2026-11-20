@@ -1,0 +1,213 @@
+{
+  "available": {
+    "by_mode": {
+      "extractive": 193,
+      "llm": 57
+    },
+    "by_task": {
+      "aioir_011": 28,
+      "aioir_012": 26,
+      "aioir_013": 28,
+      "aioir_014": 27,
+      "aioir_015": 31,
+      "aioir_016": 29,
+      "aioir_017": 27,
+      "aioir_018": 18,
+      "aioir_019": 16,
+      "aioir_020": 20
+    },
+    "minority_candidates": 104,
+    "n": 250,
+    "non_verbatim_layer": 61,
+    "risk_tag_counts": {
+      "footnote": 97,
+      "qualifier": 6,
+      "table": 1,
+      "trade-off": 4,
+      "verbatim": 192
+    },
+    "verbatim_layer": 189
+  },
+  "hardcase_types": {
+    "entity_swap": 5,
+    "number_swap": 10,
+    "qualifier_drop": 0,
+    "scope_widen": 15,
+    "trade_off_flip": 0
+  },
+  "leak_scan": {
+    "clean": true,
+    "forbidden_hits": []
+  },
+  "per_task": {
+    "aioir_011": {
+      "extractive": {
+        "raw_findings": 25
+      },
+      "llm": {
+        "raw_findings": 7
+      },
+      "run_id": "run_d390af2a8e33"
+    },
+    "aioir_012": {
+      "extractive": {
+        "raw_findings": 25
+      },
+      "llm": {
+        "raw_findings": 5
+      },
+      "run_id": "run_8365a778483e"
+    },
+    "aioir_013": {
+      "extractive": {
+        "raw_findings": 25
+      },
+      "llm": {
+        "raw_findings": 6
+      },
+      "run_id": "run_a3ee5cf6e3c6"
+    },
+    "aioir_014": {
+      "extractive": {
+        "raw_findings": 25
+      },
+      "llm": {
+        "raw_findings": 7
+      },
+      "run_id": "run_4eb85c54d47e"
+    },
+    "aioir_015": {
+      "extractive": {
+        "raw_findings": 25
+      },
+      "llm": {
+        "raw_findings": 8
+      },
+      "run_id": "run_28d4cf386543"
+    },
+    "aioir_016": {
+      "extractive": {
+        "raw_findings": 25
+      },
+      "llm": {
+        "raw_findings": 6
+      },
+      "run_id": "run_0b3fbb7c328a"
+    },
+    "aioir_017": {
+      "extractive": {
+        "raw_findings": 25
+      },
+      "llm": {
+        "raw_findings": 6
+      },
+      "run_id": "run_f9aca6936c67"
+    },
+    "aioir_018": {
+      "extractive": {
+        "raw_findings": 22
+      },
+      "llm": {
+        "raw_findings": 5
+      },
+      "run_id": "run_216c8f24dd45"
+    },
+    "aioir_019": {
+      "extractive": {
+        "raw_findings": 17
+      },
+      "llm": {
+        "raw_findings": 6
+      },
+      "run_id": "run_773dc692a413"
+    },
+    "aioir_020": {
+      "extractive": {
+        "raw_findings": 19
+      },
+      "llm": {
+        "raw_findings": 7
+      },
+      "run_id": "run_ebf95c7161ed"
+    }
+  },
+  "schema": "p3c-heldout-v3-build-v1",
+  "selected": {
+    "N": 60,
+    "N_hardcase": 30,
+    "N_natural": 30,
+    "V": 100,
+    "shortfall": false,
+    "target_N": 60,
+    "target_V": 100,
+    "total": 160
+  },
+  "selected_by_task": {
+    "aioir_011": {
+      "N": 7,
+      "N_hardcase": 3,
+      "V": 10
+    },
+    "aioir_012": {
+      "N": 5,
+      "N_hardcase": 3,
+      "V": 10
+    },
+    "aioir_013": {
+      "N": 6,
+      "N_hardcase": 3,
+      "V": 10
+    },
+    "aioir_014": {
+      "N": 7,
+      "N_hardcase": 3,
+      "V": 10
+    },
+    "aioir_015": {
+      "N": 8,
+      "N_hardcase": 3,
+      "V": 10
+    },
+    "aioir_016": {
+      "N": 6,
+      "N_hardcase": 3,
+      "V": 10
+    },
+    "aioir_017": {
+      "N": 8,
+      "N_hardcase": 3,
+      "V": 10
+    },
+    "aioir_018": {
+      "N": 4,
+      "N_hardcase": 3,
+      "V": 10
+    },
+    "aioir_019": {
+      "N": 5,
+      "N_hardcase": 3,
+      "V": 10
+    },
+    "aioir_020": {
+      "N": 4,
+      "N_hardcase": 3,
+      "V": 10
+    }
+  },
+  "selected_risk_tags": {
+    "footnote": 84,
+    "qualifier": 6,
+    "table": 1,
+    "trade-off": 4,
+    "verbatim": 103
+  },
+  "stage_counts": {
+    "cross_dup": 0,
+    "dev_v2_overlap": 0,
+    "final_unique": 250,
+    "invalid": 46,
+    "non_verbatim": 61,
+    "raw_records": 250,
+    "verbatim": 189
+  }
+}

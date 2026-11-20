@@ -1,0 +1,85 @@
+{
+  "id": "aioir_019",
+  "question": "Does feature fusion attention let a CNN dehazer surpass prior methods on SOTS indoor without a Transformer?",
+  "domain": "image restoration",
+  "notes": "W3b fresh seed task (2026-11-21). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "ffanet",
+      "title": "FFA-Net: Feature Fusion Attention Network for Single Image Dehazing",
+      "path": "data/pdfs/w3b_ffanet.pdf",
+      "sha256": "39326da30e4e7151e934d0e5295d3695770cfff503c7a527fe02539f7a31a262",
+      "arxiv_id": "1911.07559",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/1911.07559",
+      "pdf_url": "https://arxiv.org/pdf/1911.07559",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v2"
+    }
+  ],
+  "required_source_keys": [
+    "ffanet"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "FFA-Net's Feature Attention module combines channel attention with pixel attention.",
+      "source_key": "ffanet",
+      "must_match": [
+        "Feature Attention",
+        "pixel attention"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "Feature Attention",
+          "Pixel Attention"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "It uses local residual learning and an attention-based different-level feature fusion structure.",
+      "source_key": "ffanet",
+      "must_match": [
+        "local residual learning",
+        "feature fusion"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "Local Residual Learning",
+          "Feature Fusion"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "FFA-Net boosts the best published SOTS indoor PSNR from 30.23 dB to 36.39 dB.",
+      "source_key": "ffanet",
+      "must_match": [
+        "30.23",
+        "36.39"
+      ],
+      "loose_match": {
+        "numbers": [
+          "30.23",
+          "36.39"
+        ],
+        "any_of": [
+          "SOTS indoor",
+          "PSNR"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "synthetic SOTS indoor",
+    "CNN vs Transformer dehazing"
+  ],
+  "expected_contradictions": []
+}

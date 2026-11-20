@@ -1,0 +1,90 @@
+{
+  "id": "aioir_017",
+  "question": "Does half instance normalization in a two-stage U-Net improve denoising, deblurring, and deraining efficiency over MPRNet?",
+  "domain": "image restoration",
+  "notes": "W3b fresh seed task (2026-11-21). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "hinet",
+      "title": "HINet: Half Instance Normalization Network for Image Restoration",
+      "path": "data/pdfs/w3b_hinet.pdf",
+      "sha256": "31f6c2fabcbd2897e4d8b26666079849cc4b266beb724e55f4381db0a7e2e4b9",
+      "arxiv_id": "2105.06086",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2105.06086",
+      "pdf_url": "https://arxiv.org/pdf/2105.06086",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v2"
+    }
+  ],
+  "required_source_keys": [
+    "hinet"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "HINet introduces a Half Instance Normalization Block that applies instance normalization to half of the intermediate features.",
+      "source_key": "hinet",
+      "must_match": [
+        "Half Instance Normalization Block",
+        "half of the intermediate features"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "Half Instance Normalization",
+          "intermediate features"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "On SIDD denoising, HINet exceeds MPRNet by 0.11 dB and 0.28 dB with 7.5% and 30% of its MACs.",
+      "source_key": "hinet",
+      "must_match": [
+        "0.11 dB",
+        "7.5%"
+      ],
+      "loose_match": {
+        "numbers": [
+          "0.11",
+          "0.28",
+          "7.5",
+          "30"
+        ],
+        "any_of": [
+          "SIDD",
+          "MPRNet"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "HINet won first place in the NTIRE 2021 Image Deblurring Challenge Track2 JPEG Artifacts with 29.70 dB PSNR.",
+      "source_key": "hinet",
+      "must_match": [
+        "NTIRE 2021",
+        "29.70"
+      ],
+      "loose_match": {
+        "numbers": [
+          "2021",
+          "29.70"
+        ],
+        "any_of": [
+          "NTIRE",
+          "JPEG Artifacts"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "two-stage U-Net",
+    "MACs vs PSNR trade-off"
+  ],
+  "expected_contradictions": []
+}

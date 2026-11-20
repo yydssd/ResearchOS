@@ -1,0 +1,82 @@
+{
+  "id": "aioir_013",
+  "question": "Does a two-stage restoration-plus-diffusion pipeline trade fidelity for perceptual realism, and at what cost in sampling steps?",
+  "domain": "image restoration",
+  "notes": "W3b fresh seed task (2026-11-21). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "diffbir",
+      "title": "DiffBIR: Towards Blind Image Restoration with Generative Diffusion Prior",
+      "path": "data/pdfs/w3b_diffbir.pdf",
+      "sha256": "c07f82ca86d5af007d763edd5b1df392a7ee355a0837e542a506569c53293f10",
+      "arxiv_id": "2308.15070",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2308.15070",
+      "pdf_url": "https://arxiv.org/pdf/2308.15070",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v3"
+    }
+  ],
+  "required_source_keys": [
+    "diffbir"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "DiffBIR decouples blind image restoration into degradation removal and information regeneration stages.",
+      "source_key": "diffbir",
+      "must_match": [
+        "degradation removal",
+        "information regeneration"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "degradation removal",
+          "information regeneration"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "IRControlNet uses latent diffusion models to generate realistic details from specially produced condition images.",
+      "source_key": "diffbir",
+      "must_match": [
+        "IRControlNet",
+        "latent diffusion"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "IRControlNet",
+          "latent diffusion"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "Region-adaptive restoration guidance balances realness and fidelity through a tunable guidance scale without retraining.",
+      "source_key": "diffbir",
+      "must_match": [
+        "region-adaptive restoration guidance",
+        "tunable guidance scale"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "region-adaptive",
+          "guidance scale"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "blind super-resolution vs face restoration",
+    "fidelity vs perceptual realism"
+  ],
+  "expected_contradictions": []
+}
