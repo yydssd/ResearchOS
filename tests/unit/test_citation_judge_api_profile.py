@@ -73,10 +73,10 @@ V2_GUARD_TEXTS = (
 # V3: V2 verbatim + a trade-off / qualifier amendment appended after the full
 # V2 prompt. The V2 body and examples are untouched; the only delta is the
 # amendment string.
-V3_LEN = 9580
-V3_AMENDMENT_LEN = 2069
+V3_LEN = 9879
+V3_AMENDMENT_LEN = 2368
 V3_SHA256 = (
-    "ab80c2b780e2467a7819e8f304fc4ed6b49132f581271b8e1d4498a06e398392"
+    "cbbd1565023f0c695206833c013c9d57821168b48c94692d060f42d9f8df8b72"
 )
 
 # V3 amendment rule strings that must survive verbatim.
@@ -89,6 +89,8 @@ V3_RULE_TEXTS = (
     "overrides the V2 near-verbatim auto-downgrade",
     "A rephrase that keeps the evidence's framing",
     "dropping that framing is decided by the trade-off rule above",
+    "An anaphoric reference to the framing",
+    "the trade-off rule above decides",
     "Footnote exception stands",
     "qualifier = dropped by the claim",
 )

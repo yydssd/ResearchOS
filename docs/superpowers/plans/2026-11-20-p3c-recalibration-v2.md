@@ -126,6 +126,8 @@
 |---|---|---|---|---|---|
 | **W0 口径冻结** | n=83 冻结 packet、v1 人标、A/B 冻结标签、retest 文档 | 冻结 D1/D2/D3 口径；写计划与 spec v2；准备 v2 标签文件与 D1 partial 重算目录；scorer 增加 G1/legacy 双 policy | 本 plan；`annotation_spec_v2.md`；`labels_user.v2.json`（77/5/1）；`score_d1partial/`（json+md）；scorer `gate_policy` 参数 + 双 policy 测试 | **否（0 API）** | 分布 77/5/1 校验通过；双 policy 均可跑；预检 clean；旧 `labels_user.json` 与冻结产物 sha256 不变 |
 | **W1 D1 重算 + G1 门禁** | W0 产物；现有 A/B 冻结标签 | 按 v2 人标重算 agreement/κ/混淆矩阵；G1 下 consensus=κA，B 输出诊断量；并列 legacy min 历史口径；落 dev 敏感性报告 | `docs/evaluation/2026-11-20-p8-p3c-d1-rescore.md`；`score_d1partial/` 可读报告；诊断量（B partial/U recall、FP、unclear） | **否（0 API）** | 重算可复现；dev 数字全部标注 n=83；gate 仍 `SCREENING_ONLY`；不恢复 `MEASURED_CANDIDATE` |
+> **W2 状态（2026-11-20 收口）**：**已停止**。A v3 三条目标全部纠正（dev 83：`002:11`→supported、`offline:001:03`→partial、`003:04`→partial），但出现第 4 条非目标误杀 `exp:ledger:aioir_001:03`（人标 supported、v3 partial），超出"仅 3 目标可翻转"的硬判据，未继续迭代、未跑 held-out。见 `docs/evaluation/2026-11-20-p8-p3c-v3-stop.md`。
+
 | **W2 A v3 限定语修复（dev 离线验证）** | W1 分歧清单；spec v2；三条目标条目 | 针对 trade-off 漏判与脚注误杀方向修订 A prompt 规则；在 dev 83 上离线复核；禁止按 83 条逐条记忆式调参 | A v3 prompt（预注册规则）；dev 复核标签 + 对比表；误杀/漏判对照 | **否（dev 复核阶段）**；prompt 定稿后重跑 A 需单独授权 | §3.2 判据：两条 trade-off 转 partial、`002:11` 转 supported、其余 80 条标签不变；不新增 supported→partial 误杀 |
 | **W3 held-out 复评（Path A）** | 新报告 150–200 条；spec v2；双人盲标；A v3 + B 诊断 | 新报告合成 → 建包防泄漏 → 双人独立标注 → A v3/B 双跑 → G1 门禁复评 | held-out 标注包与双人标签；held-out 评分（κA、Wilson、混淆矩阵、少数类 recall）；门禁结论 | **是**（报告生成 + 判官调用，成本 §4 另估） | §3.3 判据：n≥150、少数类≥30、κA≥0.60 且 Wilson 下界≥0.50、双人标注 κ≥0.60，才可 `MEASURED_CANDIDATE` |
 

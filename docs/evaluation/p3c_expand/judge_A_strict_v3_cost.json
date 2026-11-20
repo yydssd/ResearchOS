@@ -1,0 +1,66 @@
+{
+  "calls": [
+    {
+      "completion_tokens": 2310,
+      "index": 1,
+      "n": 12,
+      "prompt_tokens": 5340,
+      "total_tokens": 7650
+    },
+    {
+      "completion_tokens": 3234,
+      "index": 2,
+      "n": 12,
+      "prompt_tokens": 4864,
+      "total_tokens": 8098
+    },
+    {
+      "completion_tokens": 1750,
+      "index": 3,
+      "n": 12,
+      "prompt_tokens": 5233,
+      "total_tokens": 6983
+    },
+    {
+      "completion_tokens": 1635,
+      "index": 4,
+      "n": 12,
+      "prompt_tokens": 4742,
+      "total_tokens": 6377
+    },
+    {
+      "completion_tokens": 2658,
+      "index": 5,
+      "n": 12,
+      "prompt_tokens": 5138,
+      "total_tokens": 7796
+    },
+    {
+      "completion_tokens": 4625,
+      "index": 6,
+      "n": 12,
+      "prompt_tokens": 5395,
+      "total_tokens": 10020
+    },
+    {
+      "completion_tokens": 2127,
+      "index": 7,
+      "n": 11,
+      "prompt_tokens": 5044,
+      "total_tokens": 7171
+    }
+  ],
+  "errors": [],
+  "judge": "A",
+  "model": "deepseek-flash",
+  "profile": "strict-a-v3",
+  "requests": 7,
+  "retries": 0,
+  "totals": {
+    "completion_tokens": 18339,
+    "prompt_tokens": 35756,
+    "total_tokens": 54095
+  },
+  "wall_seconds": 106.117,
+  "note": "usage parsed from raw records; exit=0, 7/7 groups valid labels; dev readout only, no calibration claim."
+}

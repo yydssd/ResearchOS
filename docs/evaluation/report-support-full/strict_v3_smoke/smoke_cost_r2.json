@@ -1,0 +1,29 @@
+{
+  "profile": "strict-a-v3",
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "n_claims": 13,
+  "calls": 1,
+  "retries": 0,
+  "errors": [],
+  "wall_ms": 104602,
+  "prompt_sha256": "cbbd1565023f0c695206833c013c9d57821168b48c94692d060f42d9f8df8b72",
+  "tokens": {
+    "prompt_tokens": 5374,
+    "completion_tokens": 12241,
+    "total_tokens": 17615,
+    "cached_tokens": 1664,
+    "reasoning_tokens": 11563
+  },
+  "groups": [
+    {
+      "completion_tokens": 12241,
+      "group": 1,
+      "model_returned": "deepseek-flash",
+      "n": 13,
+      "prompt_tokens": 5374
+    }
+  ],
+  "smoke_pass": true,
+  "failures": []
+}
