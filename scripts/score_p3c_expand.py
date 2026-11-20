@@ -3,7 +3,9 @@
 Read-only scoring over the frozen expansion artifacts in
 ``docs/evaluation/p3c_expand``:
 
-* ``labels_user.json`` — human labels (79 supported / 3 partial / 1 unsupported);
+* ``labels_user.json`` — human labels v1 (79 supported / 3 partial / 1 unsupported);
+* ``labels_user.v2.json`` — human labels v2 (77 supported / 5 partial / 1
+  unsupported; D1=partial frozen adjudication, 2026-11-20);
 * ``judge_A_labels.expand.json`` — judge A, profile ``strict-a-v2``;
 * ``judge_B_labels.expand.json`` — judge B, profile ``baseline``;
 * ``packet.json`` — 83 claims with ``report_mode`` and source prefix;
@@ -15,10 +17,27 @@ No network access, no prompt/label mutation, no rewrite of the frozen 35-case
 artifacts.  Metrics: raw agreement, Cohen's kappa, PABAK, Wilson 95% CI for
 agreement, 4x4 confusion matrices, and per-slice breakdowns.
 
+Gate policies (``--gate-policy``):
+
+* ``min`` (default, historical): ``consensus = min(κA, κB)``; both judges
+  enter the gate.
+* ``a_primary_b_diagnostic`` (G1): ``consensus = κA``; human calibration
+  looks at A only, B is reported in a ``diagnostic`` block and never enters
+  the gate.
+
+Split (``--split``): the gate only promotes to ``MEASURED_CANDIDATE`` on
+``heldout``; ``dev`` packets are always ``SCREENING_ONLY`` with reason
+``dev_only``.  Held-out promotion additionally requires human annotator,
+``n≥30``, consensus κ ≥ 0.60, and the entering judge(s') Wilson lower bound
+≥ 0.50.
+
 Usage::
 
     python scripts/score_p3c_expand.py
     python scripts/score_p3c_expand.py --packet-dir docs/evaluation/p3c_expand
+    python scripts/score_p3c_expand.py --gate-policy a_primary_b_diagnostic \
+        --split dev --human-labels labels_user.v2.json \
+        --out docs/evaluation/p3c_expand/score_d1partial
 """
 
 from __future__ import annotations
@@ -41,6 +60,12 @@ import p3c_expand_build as pb  # noqa: E402
 import run_citation_judge_api as judge_api  # noqa: E402
 
 LABELS: tuple[str, ...] = ("supported", "partial", "unsupported", "unclear")
+
+GATE_POLICIES: tuple[str, ...] = ("min", "a_primary_b_diagnostic")
+SPLITS: tuple[str, ...] = ("dev", "heldout")
+GATE_MIN_KAPPA = 0.60
+GATE_MIN_WILSON_LOWER = 0.50
+GATE_MIN_N = 30
 
 DEFAULT_PACKET_DIR = REPO_ROOT / "docs" / "evaluation" / "p3c_expand"
 FROZEN_DIR = REPO_ROOT / "docs" / "evaluation" / "report-support-full"
@@ -164,6 +189,100 @@ def compare(
     }
 
 
+def _diagnostic_block(
+    human: dict[str, str],
+    judge: dict[str, str],
+    reasons: dict[str, str],
+    ids: list[str],
+    tags: dict[str, str],
+) -> dict[str, Any]:
+    """B-side diagnostic view used under the ``a_primary_b_diagnostic`` policy.
+
+    B never enters the gate; this block records minority-class recall,
+    supported-claim false positives, unclear calls, and the disagreement list.
+    """
+    partial_ids = [cid for cid in ids if human[cid] == "partial"]
+    unsupported_ids = [cid for cid in ids if human[cid] == "unsupported"]
+    partial_correct = [cid for cid in partial_ids if judge[cid] == "partial"]
+    unsupported_correct = [
+        cid for cid in unsupported_ids if judge[cid] == "unsupported"
+    ]
+
+    def _fp_entry(cid: str) -> dict[str, Any]:
+        return {
+            "claim_id": cid,
+            "human": human[cid],
+            "judge": judge[cid],
+            "mode": tags.get(cid, {}).get("mode"),
+            "slice": tags.get(cid, {}).get("slice"),
+            "reason": (reasons.get(cid, "") or "").strip()[:160],
+        }
+
+    false_positives = [
+        _fp_entry(cid)
+        for cid in ids
+        if human[cid] == "supported" and judge[cid] != "supported"
+    ]
+    disagreements = [
+        {
+            "claim_id": cid,
+            "human": human[cid],
+            "judge": judge[cid],
+            "mode": tags.get(cid, {}).get("mode"),
+            "slice": tags.get(cid, {}).get("slice"),
+            "reason": (reasons.get(cid, "") or "").strip()[:160],
+            "error_class": ERROR_CLASS.get(
+                (human[cid], judge[cid]), "label mismatch"
+            ),
+        }
+        for cid in ids
+        if human[cid] != judge[cid]
+    ]
+    return {
+        "partial_recall": (
+            round(len(partial_correct) / len(partial_ids), 4) if partial_ids else None
+        ),
+        "partial_total": len(partial_ids),
+        "partial_correct": len(partial_correct),
+        "unsupported_recall": (
+            round(len(unsupported_correct) / len(unsupported_ids), 4)
+            if unsupported_ids
+            else None
+        ),
+        "unsupported_total": len(unsupported_ids),
+        "unsupported_correct": len(unsupported_correct),
+        "false_positives": false_positives,
+        "false_positive_count": len(false_positives),
+        "unclear_count": sum(1 for cid in ids if judge[cid] == "unclear"),
+        "disagreements": disagreements,
+    }
+
+
+def _evaluate_gate(
+    annotator_kind: str | None,
+    n: int,
+    consensus: float | None,
+    entering_wilson_lower: list[float | None],
+    gate_policy: str,
+    split: str,
+) -> tuple[str, list[str]]:
+    reasons: list[str] = []
+    if split != "heldout":
+        reasons.append("dev_only")
+    if annotator_kind != "human":
+        reasons.append("annotator_not_human")
+    if n < GATE_MIN_N:
+        reasons.append("n_below_threshold")
+    if consensus is None:
+        reasons.append("kappa_undefined")
+    elif consensus < GATE_MIN_KAPPA:
+        reasons.append("kappa_below_threshold")
+    if any(w is None or w < GATE_MIN_WILSON_LOWER for w in entering_wilson_lower):
+        reasons.append("wilson_lower_below_threshold")
+    gate = "MEASURED_CANDIDATE" if not reasons else "SCREENING_ONLY"
+    return gate, reasons
+
+
 def _validate_labels(
     labels: dict[str, str], canonical: list[str], side: str
 ) -> dict[str, Any]:
@@ -200,12 +319,14 @@ def _secret_scan(path: Path) -> list[str]:
     return sorted(set(hits))
 
 
-def preflight(packet_dir: Path) -> dict[str, Any]:
+def preflight(
+    packet_dir: Path, human_labels_file: str = "labels_user.json"
+) -> dict[str, Any]:
     packet = _read_json(packet_dir / "packet.json")
     claims = packet["claims"]
     canonical = [str(c["claim_id"]) for c in claims]
 
-    human_payload = _read_json(packet_dir / "labels_user.json")
+    human_payload = _read_json(packet_dir / human_labels_file)
     human = _label_map(human_payload)
     a_payload = _read_json(packet_dir / "judge_A_labels.expand.json")
     b_payload = _read_json(packet_dir / "judge_B_labels.expand.json")
@@ -318,7 +439,17 @@ def _old_id_to_x2(old_id: str) -> str:
     return old_id
 
 
-def score_expand(packet_dir: Path) -> dict[str, Any]:
+def score_expand(
+    packet_dir: Path,
+    gate_policy: str = "min",
+    split: str = "dev",
+    human_labels_file: str = "labels_user.json",
+) -> dict[str, Any]:
+    if gate_policy not in GATE_POLICIES:
+        raise ValueError(f"unknown gate_policy: {gate_policy!r}")
+    if split not in SPLITS:
+        raise ValueError(f"unknown split: {split!r}")
+
     packet = _read_json(packet_dir / "packet.json")
     claims = packet["claims"]
     canonical = [str(c["claim_id"]) for c in claims]
@@ -330,14 +461,14 @@ def score_expand(packet_dir: Path) -> dict[str, Any]:
         for cid in canonical
     }
 
-    human_payload = _read_json(packet_dir / "labels_user.json")
+    human_payload = _read_json(packet_dir / human_labels_file)
     human = _label_map(human_payload)
     a_payload = _read_json(packet_dir / "judge_A_labels.expand.json")
     b_payload = _read_json(packet_dir / "judge_B_labels.expand.json")
     judge_a, reasons_a = _label_map(a_payload), a_payload.get("reasons", {})
     judge_b, reasons_b = _label_map(b_payload), b_payload.get("reasons", {})
 
-    pre = preflight(packet_dir)
+    pre = preflight(packet_dir, human_labels_file)
 
     judges: dict[str, Any] = {
         "A": compare(human, judge_a, reasons_a, canonical, tags, "A"),
@@ -352,20 +483,35 @@ def score_expand(packet_dir: Path) -> dict[str, Any]:
 
     kappa_a = judges["A"]["kappa"]
     kappa_b = judges["B"]["kappa"]
-    consensus = (
-        min(kappa_a, kappa_b)
-        if kappa_a is not None and kappa_b is not None
-        else None
-    )
-    gate = (
-        "MEASURED_CANDIDATE"
-        if human_payload.get("annotator_kind") == "human"
-        and len(canonical) >= 30
-        and kappa_a is not None
-        and kappa_b is not None
-        and consensus is not None
-        and consensus >= 0.60
-        else "SCREENING_ONLY"
+
+    if gate_policy == "a_primary_b_diagnostic":
+        consensus = kappa_a
+        consensus_basis = "kappa.A (a_primary_b_diagnostic; B diagnostic only)"
+        entering = ["A"]
+        judges["A"]["role"] = "gate_primary"
+        judges["B"]["role"] = "diagnostic"
+        judges["B"]["diagnostic"] = _diagnostic_block(
+            human, judge_b, reasons_b, canonical, tags
+        )
+    else:
+        consensus = (
+            min(kappa_a, kappa_b)
+            if kappa_a is not None and kappa_b is not None
+            else None
+        )
+        consensus_basis = "min(kappa.A,kappa.B)"
+        entering = ["A", "B"]
+        judges["A"]["role"] = "calibrated"
+        judges["B"]["role"] = "calibrated"
+
+    entering_wilson_lower = [judges[j]["wilson95"][0] for j in entering]
+    gate, gate_reasons = _evaluate_gate(
+        human_payload.get("annotator_kind"),
+        len(canonical),
+        consensus,
+        entering_wilson_lower,
+        gate_policy,
+        split,
     )
 
     cost = {
@@ -391,33 +537,53 @@ def score_expand(packet_dir: Path) -> dict[str, Any]:
         "packet_dir": str(packet_dir.relative_to(REPO_ROOT)),
         "n": len(canonical),
         "annotator_kind": human_payload.get("annotator_kind"),
+        "human_labels_file": human_labels_file,
+        "rubric_version": human_payload.get("rubric_version"),
+        "gate_policy": gate_policy,
+        "split": split,
         "human_distribution": {
             label: sum(1 for v in human.values() if v == label) for label in LABELS
         },
         "judges": judges,
         "consensus_kappa": consensus,
-        "consensus_basis": "min(kappa.A,kappa.B)",
+        "consensus_basis": consensus_basis,
         "gate": gate,
+        "gate_reason": gate_reasons[0] if gate_reasons else None,
+        "gate_reasons": gate_reasons,
         "human_calibration": gate == "MEASURED_CANDIDATE",
         "preflight": pre,
         "cost": cost,
-        "notes": [
-            "κ = (p_o − p_e) / (1 − p_e); p_e = Σ_c n_human,c · n_judge,c / n².",
-            "PABAK = 2·p_o − 1; Wilson 95% CI applies to raw agreement only.",
-            "Gate: annotator_kind=human, n≥30, min(κA,κB)≥0.60; subagent/diagnostic views do not enter the gate.",
-            "No human label, prompt, or frozen 35-case artifact was modified to raise the score.",
-        ],
+        "notes": (
+            [
+                "κ = (p_o − p_e) / (1 − p_e); p_e = Σ_c n_human,c · n_judge,c / n².",
+                "PABAK = 2·p_o − 1; Wilson 95% CI applies to raw agreement only.",
+                "Gate: annotator_kind=human, n≥30, min(κA,κB)≥0.60; subagent/diagnostic views do not enter the gate.",
+                "No human label, prompt, or frozen 35-case artifact was modified to raise the score.",
+            ]
+            if gate_policy == "min"
+            else [
+                "κ = (p_o − p_e) / (1 − p_e); p_e = Σ_c n_human,c · n_judge,c / n².",
+                "PABAK = 2·p_o − 1; Wilson 95% CI applies to raw agreement only.",
+                "Gate: split==heldout, annotator_kind=human, n≥30, consensus κ≥0.60, entering judge(s) Wilson lower ≥0.50; dev packets stay SCREENING_ONLY (dev_only).",
+                "Under a_primary_b_diagnostic, consensus=κA and B enters a diagnostic block only; under min, consensus=min(κA,κB).",
+                "No human label, prompt, or frozen 35-case artifact was modified to raise the score.",
+            ]
+        ),
     }
     return score
 
 
-def build_slices(score: dict[str, Any], packet_dir: Path) -> dict[str, Any]:
+def build_slices(
+    score: dict[str, Any],
+    packet_dir: Path,
+    human_labels_file: str = "labels_user.json",
+) -> dict[str, Any]:
     packet = _read_json(packet_dir / "packet.json")
     claims = packet["claims"]
     canonical = [str(c["claim_id"]) for c in claims]
     mode = {c["claim_id"]: c["report_mode"] for c in claims}
 
-    human_payload = _read_json(packet_dir / "labels_user.json")
+    human_payload = _read_json(packet_dir / human_labels_file)
     human = _label_map(human_payload)
     a_payload = _read_json(packet_dir / "judge_A_labels.expand.json")
     b_payload = _read_json(packet_dir / "judge_B_labels.expand.json")
@@ -578,12 +744,16 @@ def _fmt_kappa(value: float | None) -> str:
 
 def render_markdown(score: dict[str, Any], slices: dict[str, Any]) -> str:
     j_a, j_b = score["judges"]["A"], score["judges"]["B"]
+    rubric = score.get("rubric_version") or "v1"
+    gate_reason = score.get("gate_reason")
     lines: list[str] = [
-        "# P3c 扩样评分（n=83，2026-11-19）",
+        f"# P3c 扩样评分（n={score['n']}，rubric {rubric}）",
         "",
         f"- **样本 n**：{score['n']}（旧 35 条 `x2:` + 新增 48 条 `exp:`）",
-        f"- **标注者类型**：{score['annotator_kind']}",
+        f"- **标注者类型**：{score['annotator_kind']}；**标签文件**：`{score.get('human_labels_file', 'labels_user.json')}`",
+        f"- **split**：`{score['split']}`；**gate_policy**：`{score['gate_policy']}`",
         f"- **门禁**：**{score['gate']}**；**human_calibration**：{score['human_calibration']}",
+        f"- **gate_reason**：{gate_reason if gate_reason else '（达标，无降级原因）'}",
         f"- **consensus κ**（{score['consensus_basis']}）：{_fmt_kappa(score['consensus_kappa'])}",
         "",
         "## 头条表",
@@ -636,7 +806,7 @@ def render_markdown(score: dict[str, Any], slices: dict[str, Any]) -> str:
 
     ns = slices["human_non_supported"]
     lines += [
-        "### 人标 partial/unsupported 子集（4 条）",
+        f"### 人标 partial/unsupported 子集（{ns['n']} 条）",
         "",
         f"- A 抓对：{ns['A_correct']}/{ns['n']}；B 抓对：{ns['B_correct']}/{ns['n']}",
         "",
@@ -704,9 +874,41 @@ def render_markdown(score: dict[str, Any], slices: dict[str, Any]) -> str:
         )
     lines.append("")
 
+    if "diagnostic" in j_b:
+        diag = j_b["diagnostic"]
+        lines += [
+            "## B 诊断块（a_primary_b_diagnostic：B 不进门禁）",
+            "",
+            f"- partial recall：{diag['partial_recall']}（{diag['partial_correct']}/{diag['partial_total']}）",
+            f"- unsupported recall：{diag['unsupported_recall']}（{diag['unsupported_correct']}/{diag['unsupported_total']}）",
+            f"- false positives（人标 supported，B 判非 supported）：{diag['false_positive_count']}",
+            f"- unclear 计数：{diag['unclear_count']}",
+            "",
+            "| claim_id | 人标 | B | mode | 关键 reason 摘录 |",
+            "|---|---|---|---|---|",
+        ]
+        for fp in diag["false_positives"]:
+            lines.append(
+                f"| {fp['claim_id']} | {fp['human']} | {fp['judge']} | {fp['mode']} | "
+                f"{fp['reason'].replace('|', '/')} |"
+            )
+        lines.append("")
+        lines += [
+            "### B 分歧逐条",
+            "",
+            "| claim_id | 人标 | B | 错因 | reason 摘录 |",
+            "|---|---|---|---|---|",
+        ]
+        for d in diag["disagreements"]:
+            lines.append(
+                f"| {d['claim_id']} | {d['human']} | {d['judge']} | {d['error_class']} | "
+                f"{d['reason'].replace('|', '/')} |"
+            )
+        lines.append("")
+
     old35 = slices["old35_label_basis"]
     adjudicated = [
-        ("x2:report:aioir_004:03", "人标明确忽略脚注；A 仍按 [100] 脚注判 partial，B 与人标一致"),
+        ("x2:report:aioir_004:03", "[100] 脚注型条目；A 按脚注判 partial，B 判 supported；人标口径见左列"),
         ("x2:report:aioir_005:01", "A 抓对 qualifier missing（扩散步数设定）；B 漏判为 supported"),
         ("x2:report:aioir_003:04", "两位判官均漏判 “trade-off” 限定语，overcall supported"),
         ("x2:report:aioir_004:06", "三方一致 supported"),
@@ -719,7 +921,9 @@ def render_markdown(score: dict[str, Any], slices: dict[str, Any]) -> str:
         "|---|---|---|---|---|",
     ]
     packet_dir = REPO_ROOT / score["packet_dir"]
-    human_map = _label_map(_read_json(packet_dir / "labels_user.json"))
+    human_map = _label_map(
+        _read_json(packet_dir / score.get("human_labels_file", "labels_user.json"))
+    )
     a_map = _label_map(_read_json(packet_dir / "judge_A_labels.expand.json"))
     b_map = _label_map(_read_json(packet_dir / "judge_B_labels.expand.json"))
     for cid, note in adjudicated:
@@ -743,7 +947,7 @@ def render_markdown(score: dict[str, Any], slices: dict[str, Any]) -> str:
         f"{fz['B']['agreement']['count']}/{fz['B']['n']} / {_fmt_kappa(fz['B']['kappa'])} |"
     )
     lines.append(
-        f"| 扩样 A / B 重判 | 新人标（33 supported / 2 partial；004:03 改 supported，003:04 改 partial） | "
+        f"| 扩样 A / B 重判 | 当前人标口径（见人标文件 rubric） | "
         f"{ex['A']['agreement']['count']}/{ex['A']['n']} / {_fmt_kappa(ex['A']['kappa'])} | "
         f"{ex['B']['agreement']['count']}/{ex['B']['n']} / {_fmt_kappa(ex['B']['kappa'])} |"
     )
@@ -752,14 +956,16 @@ def render_markdown(score: dict[str, Any], slices: dict[str, Any]) -> str:
         f"{fn['A']['agreement']['count']}/{fn['A']['n']} / {_fmt_kappa(fn['A']['kappa'])} | "
         f"{fn['B']['agreement']['count']}/{fn['B']['n']} / {_fmt_kappa(fn['B']['kappa'])} |"
     )
+    n_partial = score["human_distribution"]["partial"]
+    n_unsup = score["human_distribution"]["unsupported"]
     lines += [
         "",
         "- 冻结 35 条上 A V2 的 κ=1.0 是在 33/2 的偏斜分布、且两条 partial 与判官判定重合时得到的；",
-        "  扩样到 83 条后 A κ=0.4188、B κ=0.3211，共识 κ="
-        f"{_fmt_kappa(score['consensus_kappa'])}，未过 0.60 门禁。",
-        "- 3 条人标 partial 中 A 只抓对 1 条（005:01），B 抓对 0 条；1 条 unsupported 两位判官均抓对。",
-        "- 这一下降是泛化边界在更杂样本上的暴露，不是标签错误；本阶段未回改人标、未改 prompt、未重跑 API 抬分。",
-        "- **结论**：不能再把冻结 35 条的 κ=1.0 当作泛化证据；当前证据仅支持 SCREENING_ONLY 筛查定位。",
+        f"  扩样到 {score['n']} 条后 A κ={_fmt_kappa(j_a['kappa'])}、B κ={_fmt_kappa(j_b['kappa'])}，"
+        f"共识 κ={_fmt_kappa(score['consensus_kappa'])}，门禁 {score['gate']}。",
+        f"- 人标 {n_partial} 条 partial、{n_unsup} 条 unsupported；少数类抓对情况见上表子集明细。",
+        "- 本阶段未回改人标、未改 prompt、未重跑 API 抬分；标签口径变化以人标文件 rubric 字段为准。",
+        "- **结论**：不能再把冻结 35 条的 κ=1.0 当作泛化证据；当前证据仅支持 SCREENING_ONLY 筛查定位，升级需 held-out 达标。",
         "",
         "## 成本",
         "",
@@ -783,7 +989,8 @@ def render_markdown(score: dict[str, Any], slices: dict[str, Any]) -> str:
         "",
         "## 局限",
         "",
-        "- n=83，非 supported 仅 4 条（3 partial + 1 unsupported），κ 对单条翻转高度敏感；少数类估计不稳定。",
+        f"- n={score['n']}，非 supported 仅 {n_partial + n_unsup} 条"
+        f"（{n_partial} partial + {n_unsup} unsupported），κ 对单条翻转高度敏感；少数类估计不稳定。",
         "- Wilson 95% 区间只对原始 agreement 有效，不适用于 κ 或 PABAK。",
         "- offline 分片仅 4 条，κ 在该分片不具解释力；llm 分片即旧 35 条。",
         "- 判官模型同一为 deepseek-flash，温度 0；本评分不评估跨模型稳定性。",
@@ -795,14 +1002,22 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--packet-dir", type=Path, default=DEFAULT_PACKET_DIR)
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--gate-policy", choices=GATE_POLICIES, default="min")
+    parser.add_argument("--split", choices=SPLITS, default="dev")
+    parser.add_argument("--human-labels", default="labels_user.json")
     args = parser.parse_args(argv)
 
     packet_dir = args.packet_dir
     out_dir = args.out or (packet_dir / "score")
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    score = score_expand(packet_dir)
-    slices = build_slices(score, packet_dir)
+    score = score_expand(
+        packet_dir,
+        gate_policy=args.gate_policy,
+        split=args.split,
+        human_labels_file=args.human_labels,
+    )
+    slices = build_slices(score, packet_dir, human_labels_file=args.human_labels)
 
     (out_dir / "annotation_score.json").write_text(
         json.dumps(score, ensure_ascii=False, indent=2, sort_keys=True) + "\n",

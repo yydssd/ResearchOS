@@ -1,0 +1,432 @@
+{
+  "annotator_kind": "human",
+  "consensus_basis": "kappa.A (a_primary_b_diagnostic; B diagnostic only)",
+  "consensus_kappa": 0.7111,
+  "cost": {
+    "A": {
+      "calls": 7,
+      "claims": 83,
+      "errors": [],
+      "judge": "A",
+      "model": "deepseek-flash",
+      "profile": "strict-a-v2",
+      "requests": 7,
+      "retries": 0,
+      "token_sum_check": {
+        "completion_tokens": 17609,
+        "prompt_tokens": 32417,
+        "total_tokens": 50026
+      },
+      "tokens": {
+        "completion_tokens": 17609,
+        "prompt_tokens": 32417,
+        "total_tokens": 50026
+      },
+      "wall_seconds": 79.667
+    },
+    "B": {
+      "calls": 7,
+      "claims": 83,
+      "errors": [],
+      "judge": "B",
+      "model": "deepseek-flash",
+      "profile": "baseline",
+      "requests": 7,
+      "retries": 0,
+      "token_sum_check": {
+        "completion_tokens": 16582,
+        "prompt_tokens": 22883,
+        "total_tokens": 39465
+      },
+      "tokens": {
+        "completion_tokens": 16582,
+        "prompt_tokens": 22883,
+        "total_tokens": 39465
+      },
+      "wall_seconds": 106.0
+    },
+    "combined": {
+      "calls": 14,
+      "claims": 83,
+      "errors": [],
+      "retries": 0,
+      "tokens": {
+        "completion_tokens": 34191,
+        "prompt_tokens": 55300,
+        "total_tokens": 89491
+      },
+      "wall_seconds": 185.667
+    }
+  },
+  "gate": "SCREENING_ONLY",
+  "gate_policy": "a_primary_b_diagnostic",
+  "gate_reason": "dev_only",
+  "gate_reasons": [
+    "dev_only"
+  ],
+  "generated_at": "2026-11-20T04:13:55.888726+00:00",
+  "human_calibration": false,
+  "human_distribution": {
+    "partial": 5,
+    "supported": 77,
+    "unclear": 0,
+    "unsupported": 1
+  },
+  "human_labels_file": "labels_user.v2.json",
+  "judges": {
+    "A": {
+      "agreement": {
+        "count": 80,
+        "ratio": 0.9639
+      },
+      "confusion": {
+        "partial": {
+          "partial": 3,
+          "supported": 2,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "supported": {
+          "partial": 1,
+          "supported": 76,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "unclear": {
+          "partial": 0,
+          "supported": 0,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "unsupported": {
+          "partial": 0,
+          "supported": 0,
+          "unclear": 0,
+          "unsupported": 1
+        }
+      },
+      "degenerate": false,
+      "disagreements": [
+        {
+          "claim_id": "exp:ledger:aioir_002:11",
+          "error_class": "over-flagged a qualifier/footnote as partial",
+          "human": "supported",
+          "judge": "partial",
+          "mode": "ledger",
+          "reason": "entity=match; quantity=match(24.75 dB); qualifier=missing(reducing diffusion steps); comparison=n/a -> partial",
+          "slice": "new48"
+        },
+        {
+          "claim_id": "exp:offline:aioir_001:03",
+          "error_class": "missed a dropped qualifier/scope and overcalled supported",
+          "human": "partial",
+          "judge": "supported",
+          "mode": "offline",
+          "reason": "entity=match(SASFormer); quantity=match(0.22/0.36/1.01 dB, 3/5/11-deg); qualifier=match; comparison=match(MoCE-IR) -> su",
+          "slice": "new48"
+        },
+        {
+          "claim_id": "x2:report:aioir_003:04",
+          "error_class": "missed a dropped qualifier/scope and overcalled supported",
+          "human": "partial",
+          "judge": "supported",
+          "mode": "llm",
+          "reason": "entity=match(SASFormer); quantity=match(0.22/0.36/1.01 dB); qualifier=match(3-,5-,11-degradation sets); comparison=match",
+          "slice": "old35"
+        }
+      ],
+      "judge_distribution": {
+        "partial": 4,
+        "supported": 78,
+        "unclear": 0,
+        "unsupported": 1
+      },
+      "kappa": 0.7111,
+      "model": "deepseek-flash",
+      "n": 83,
+      "note": "",
+      "p_e": 0.8749,
+      "p_o": 0.9639,
+      "pabak": 0.9277,
+      "profile": "strict-a-v2",
+      "role": "gate_primary",
+      "wilson95": [
+        0.899,
+        0.9876
+      ]
+    },
+    "B": {
+      "agreement": {
+        "count": 77,
+        "ratio": 0.9277
+      },
+      "confusion": {
+        "partial": {
+          "partial": 0,
+          "supported": 5,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "supported": {
+          "partial": 0,
+          "supported": 76,
+          "unclear": 1,
+          "unsupported": 0
+        },
+        "unclear": {
+          "partial": 0,
+          "supported": 0,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "unsupported": {
+          "partial": 0,
+          "supported": 0,
+          "unclear": 0,
+          "unsupported": 1
+        }
+      },
+      "degenerate": false,
+      "diagnostic": {
+        "disagreements": [
+          {
+            "claim_id": "exp:ledger:aioir_004:03",
+            "error_class": "missed a dropped qualifier/scope and overcalled supported",
+            "human": "partial",
+            "judge": "supported",
+            "mode": "ledger",
+            "reason": "Evidence directly states 3.27 dB LoL and 0.69 dB Adobe-Fivek gains.",
+            "slice": "new48"
+          },
+          {
+            "claim_id": "exp:ledger:aioir_004:09",
+            "error_class": "treated a readable fragment as unclear",
+            "human": "supported",
+            "judge": "unclear",
+            "mode": "ledger",
+            "reason": "Evidence is a table plus truncated fragment, not a complete assertion to verify.",
+            "slice": "new48"
+          },
+          {
+            "claim_id": "exp:offline:aioir_001:03",
+            "error_class": "missed a dropped qualifier/scope and overcalled supported",
+            "human": "partial",
+            "judge": "supported",
+            "mode": "offline",
+            "reason": "Evidence gives the same PSNR gains over MoCE-IR for 3-, 5-, and 11-degradation sets.",
+            "slice": "new48"
+          },
+          {
+            "claim_id": "x2:report:aioir_003:04",
+            "error_class": "missed a dropped qualifier/scope and overcalled supported",
+            "human": "partial",
+            "judge": "supported",
+            "mode": "llm",
+            "reason": "Evidence directly reports average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on those three test sets.",
+            "slice": "old35"
+          },
+          {
+            "claim_id": "x2:report:aioir_004:03",
+            "error_class": "missed a dropped qualifier/scope and overcalled supported",
+            "human": "partial",
+            "judge": "supported",
+            "mode": "llm",
+            "reason": "Evidence directly states 3.27 dB gain over KinD on LoL and 0.69 dB over DeepUPE5 on Adobe-Fivek.",
+            "slice": "old35"
+          },
+          {
+            "claim_id": "x2:report:aioir_005:01",
+            "error_class": "missed a dropped qualifier/scope and overcalled supported",
+            "human": "partial",
+            "judge": "supported",
+            "mode": "llm",
+            "reason": "Evidence says this costs slightly degraded performance, with PSNR dropping to 24.75 dB.",
+            "slice": "old35"
+          }
+        ],
+        "false_positive_count": 1,
+        "false_positives": [
+          {
+            "claim_id": "exp:ledger:aioir_004:09",
+            "human": "supported",
+            "judge": "unclear",
+            "mode": "ledger",
+            "reason": "Evidence is a table plus truncated fragment, not a complete assertion to verify.",
+            "slice": "new48"
+          }
+        ],
+        "partial_correct": 0,
+        "partial_recall": 0.0,
+        "partial_total": 5,
+        "unclear_count": 1,
+        "unsupported_correct": 1,
+        "unsupported_recall": 1.0,
+        "unsupported_total": 1
+      },
+      "disagreements": [
+        {
+          "claim_id": "exp:ledger:aioir_004:03",
+          "error_class": "missed a dropped qualifier/scope and overcalled supported",
+          "human": "partial",
+          "judge": "supported",
+          "mode": "ledger",
+          "reason": "Evidence directly states 3.27 dB LoL and 0.69 dB Adobe-Fivek gains.",
+          "slice": "new48"
+        },
+        {
+          "claim_id": "exp:ledger:aioir_004:09",
+          "error_class": "treated a readable fragment as unclear",
+          "human": "supported",
+          "judge": "unclear",
+          "mode": "ledger",
+          "reason": "Evidence is a table plus truncated fragment, not a complete assertion to verify.",
+          "slice": "new48"
+        },
+        {
+          "claim_id": "exp:offline:aioir_001:03",
+          "error_class": "missed a dropped qualifier/scope and overcalled supported",
+          "human": "partial",
+          "judge": "supported",
+          "mode": "offline",
+          "reason": "Evidence gives the same PSNR gains over MoCE-IR for 3-, 5-, and 11-degradation sets.",
+          "slice": "new48"
+        },
+        {
+          "claim_id": "x2:report:aioir_003:04",
+          "error_class": "missed a dropped qualifier/scope and overcalled supported",
+          "human": "partial",
+          "judge": "supported",
+          "mode": "llm",
+          "reason": "Evidence directly reports average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on those three test sets.",
+          "slice": "old35"
+        },
+        {
+          "claim_id": "x2:report:aioir_004:03",
+          "error_class": "missed a dropped qualifier/scope and overcalled supported",
+          "human": "partial",
+          "judge": "supported",
+          "mode": "llm",
+          "reason": "Evidence directly states 3.27 dB gain over KinD on LoL and 0.69 dB over DeepUPE5 on Adobe-Fivek.",
+          "slice": "old35"
+        },
+        {
+          "claim_id": "x2:report:aioir_005:01",
+          "error_class": "missed a dropped qualifier/scope and overcalled supported",
+          "human": "partial",
+          "judge": "supported",
+          "mode": "llm",
+          "reason": "Evidence says this costs slightly degraded performance, with PSNR dropping to 24.75 dB.",
+          "slice": "old35"
+        }
+      ],
+      "judge_distribution": {
+        "partial": 0,
+        "supported": 81,
+        "unclear": 1,
+        "unsupported": 1
+      },
+      "kappa": 0.235,
+      "model": "deepseek-flash",
+      "n": 83,
+      "note": "",
+      "p_e": 0.9055,
+      "p_o": 0.9277,
+      "pabak": 0.8554,
+      "profile": "baseline",
+      "role": "diagnostic",
+      "wilson95": [
+        0.8511,
+        0.9665
+      ]
+    }
+  },
+  "n": 83,
+  "notes": [
+    "κ = (p_o − p_e) / (1 − p_e); p_e = Σ_c n_human,c · n_judge,c / n².",
+    "PABAK = 2·p_o − 1; Wilson 95% CI applies to raw agreement only.",
+    "Gate: split==heldout, annotator_kind=human, n≥30, consensus κ≥0.60, entering judge(s) Wilson lower ≥0.50; dev packets stay SCREENING_ONLY (dev_only).",
+    "Under a_primary_b_diagnostic, consensus=κA and B enters a diagnostic block only; under min, consensus=min(κA,κB).",
+    "No human label, prompt, or frozen 35-case artifact was modified to raise the score."
+  ],
+  "packet_dir": "docs\\evaluation\\p3c_expand",
+  "preflight": {
+    "A": {
+      "distribution": {
+        "partial": 4,
+        "supported": 78,
+        "unclear": 0,
+        "unsupported": 1
+      },
+      "ids_duplicate": [],
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 83,
+      "side": "A"
+    },
+    "B": {
+      "distribution": {
+        "partial": 0,
+        "supported": 81,
+        "unclear": 1,
+        "unsupported": 1
+      },
+      "ids_duplicate": [],
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 83,
+      "side": "B"
+    },
+    "annotator_kind": "human",
+    "human": {
+      "distribution": {
+        "partial": 5,
+        "supported": 77,
+        "unclear": 0,
+        "unsupported": 1
+      },
+      "ids_duplicate": [],
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 83,
+      "side": "human"
+    },
+    "packet_ids_unique": true,
+    "packet_leak": {
+      "clean": true,
+      "forbidden_hits": []
+    },
+    "packet_n": 83,
+    "pass": true,
+    "profile_render": {
+      "A": {
+        "distinct_prompt_hashes": 1,
+        "profile": "strict-a-v2",
+        "raw_file": "judge_A_expand_raw.jsonl",
+        "render_hash_match": true,
+        "rows": 7
+      },
+      "B": {
+        "distinct_prompt_hashes": 1,
+        "profile": "baseline",
+        "raw_file": "judge_B_expand_raw.jsonl",
+        "render_hash_match": true,
+        "rows": 7
+      }
+    },
+    "secret_scan": {
+      "clean": true,
+      "hits": {
+        "cost_A.json": [],
+        "cost_B.json": [],
+        "judge_A_expand_raw.jsonl": [],
+        "judge_B_expand_raw.jsonl": []
+      }
+    }
+  },
+  "rubric_version": "v2",
+  "schema": "p3c-expand-annotation-score-v1",
+  "split": "dev"
+}

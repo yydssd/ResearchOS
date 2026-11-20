@@ -193,6 +193,20 @@
 
 ## 7. 下一步的正确路径
 
+> **口径更新（2026-11-20）**：本节原始五条为 **D1=supported 历史口径**下的下一步建议，已被同日重校准计划取代；当前有效方向为 **D1=partial / G1（A 主判官、B 仅诊断）/ Path A（新报告扩到 150–200）**。计划见 `docs/superpowers/plans/2026-11-20-p3c-recalibration-v2.md`，标注口径见 `docs/evaluation/p3c_expand/annotation_spec_v2.md`。本节其余数字与结论均为 v1 历史口径，原样保留，未作改写。
+
+### 7.1 当前有效方向（D1=partial / G1 / Path A）
+
+1. **D1 口径冻结**：脚注 / 更正 / 撤回使被引数字失效 → `partial`；`x2:report:aioir_004:03`、`exp:ledger:aioir_004:03` 由 supported 改 partial，v2 人标分布 77 supported / 5 partial / 1 unsupported。n=83 仅为 dev 敏感性样本，**不能据此恢复 `MEASURED_CANDIDATE`**；当前 gate 仍 `SCREENING_ONLY`，最终 gate 等 held-out 150–200 复评。
+2. **G1 门禁**：A 为主判官进入门禁（consensus=κA，human_calibration 只看 A）；B 仅输出诊断量（partial/unsupported recall、false positives、unclear 分布），不参与聚合；legacy `min(κA,κB)` 口径保留可复算历史。
+3. **Path A 扩样**：新跑 N 篇报告生成新的合成 / 台账句子，held-out 目标 150–200 条，与 dev 83 条不同源、物理隔离；少数类（partial+unsupported）≥30 条后再评 κ。
+4. **W2 A v3 限定语修复（dev 离线验证）**：针对 `x2:report:aioir_003:04`、`exp:offline:aioir_001:03`（trade-off 漏判）与 `exp:ledger:aioir_002:11`（条件误杀）修订规则；dev 上其余 80 条标签不变，不新增 supported→partial 误杀；不在 dev 上按 83 条逐条过拟合。
+5. **W3 held-out 复评门槛**：n≥150、少数类≥30、κA≥0.60 且 agreement Wilson 下界≥0.50、双人标注 κ≥0.60，才可升 `MEASURED_CANDIDATE`；详见计划 §3.3。
+
+### 7.2 历史口径下一步建议（D1=supported，已废止，原文保留）
+
+以下五条写于 D1=supported 口径下，仅作历史轨迹留档；其前提（`004:03` 判 supported、`min` 聚合门禁、非 supported 4 条）已被 §7.1 取代。
+
 1. **扩样到 150–200 条**：当前 n=83 已穷尽本地三个报告目录的可解析记录（155 条原始记录去重后 83 条唯一句）；要继续扩样本，需要先新跑 N 篇报告生成新的合成 / 台账句子，**这一步需要 API**，属下一阶段。
 2. **partial / unsupported 过采样到 ≥30 条**：当前非 supported 仅 4 条（3 partial + 1 unsupported），κ 对单条翻转高度敏感；下一轮标注应定向纳入脚注失效、trade-off 限定语、表格残片、跨源错证据等边界类型，把少数类样本量提到 ≥30 条后再评 κ。
 3. **本轮不做 prompt 微调**：在少数类样本不足、判据口径刚更新的情况下继续按失败条目反推规则，会重蹈“按 2 条 partial 过拟合”的覆辙（见 2026-11-19 final §4.4）；prompt 档位调整排在扩样与二次标注之后，且需预注册判据。
