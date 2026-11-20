@@ -1,0 +1,1647 @@
+{
+  "cross_dup_items": [
+    {
+      "claim_id": "ho:run_0ef4872760a6:aioir_003:10",
+      "claim_text": "During back-propagation, the recon- struction loss reaches β through the continuous surrogate f M.",
+      "evidence_id": "e_51df3d2b5ba6",
+      "reasons": [
+        "cross_dup_text(first=ho:run_c55a512222df:aioir_003:12)"
+      ],
+      "run_id": "run_0ef4872760a6",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "ho:run_f9d6c7f9d231:aioir_003:10",
+      "claim_text": "Extensive experiments conducted on eight publicly available datasets demonstrate the effectiveness of our proposed approach in both task-specific and all-in-one applications.",
+      "evidence_id": "e_50cbe9cc3d11",
+      "reasons": [
+        "cross_dup_text(first=ho:run_a946360729c8:aioir_002:07)"
+      ],
+      "run_id": "run_f9d6c7f9d231",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_id": "ho:run_ddd99514ea87:aioir_001:12",
+      "claim_text": "Introduction Weather conditions like rain, fog, and snow reduce the visibility and corrupt the information captured by an image.",
+      "evidence_id": "e_3d7d5a3dda0c",
+      "reasons": [
+        "cross_dup_text(first=ho:run_94b5b540d88d:aioir_001:11)"
+      ],
+      "run_id": "run_ddd99514ea87",
+      "task_id": "aioir_001"
+    }
+  ],
+  "dev_n": 83,
+  "excluded_count": 114,
+  "invalid_items": [],
+  "items": [
+    {
+      "claim_text": "Comprehensive evaluations across four all-in-one restoration benchmarks demonstrate that AnyIR attains state-of-the-art performance while reducing model parameters by 84% and FLOPs by 80% relative to the baseline.",
+      "evidence_id": "e_6c3867175a7b",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:01"
+      ],
+      "norm_hash": "164653ed3dbce301",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_94b5b540d88d",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Compared with MEASNet [26], our model achieves an average PSNR improvement of 0.30 dB while reducing parameters by 24.1%, highlighting its superior efficiency and performance.",
+      "evidence_id": "e_2c55fbf984b4",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:02"
+      ],
+      "norm_hash": "77664074d87f83dd",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_94b5b540d88d",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_id": "e_5884ecd587fc",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:05"
+      ],
+      "norm_hash": "fa82a1974be049d0",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_94b5b540d88d",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "For denoising tasks with varying noise levels (σ=15\\sigma=15, 2525, 5050), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "evidence_id": "e_5fa1cbd9c228",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:07"
+      ],
+      "norm_hash": "d80a0ea973e75235",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_94b5b540d88d",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "evidence_id": "e_66eb09b27031",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:10"
+      ],
+      "norm_hash": "7399df4de66e0cc8",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_94b5b540d88d",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism.",
+      "evidence_id": "e_3975c0a0a443",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:09"
+      ],
+      "norm_hash": "b8122115d2b8c6b4",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_94b5b540d88d",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The encoder gradually reduces spatial resolution and expands channel capacity, yielding a compact latent representation Fe4 ∈R8C× H 8 × W 8 .",
+      "evidence_id": "e_1242494cd577",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:04"
+      ],
+      "norm_hash": "8cac258433f7f41f",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_94b5b540d88d",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "evidence_id": "e_5e26d6ef9390",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:06"
+      ],
+      "norm_hash": "f4560b8348222ced",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_94b5b540d88d",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_id": "e_403f60adb9fe",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:08"
+      ],
+      "norm_hash": "c522d62c5fdd5a12",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_94b5b540d88d",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "evidence_id": "e_2089833386bf",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:03"
+      ],
+      "norm_hash": "9c59d0819a89b58c",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_94b5b540d88d",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Compared with MoCE-IR, our method improves the average PSNR by 1.60 dB, highlighting its superior cross-degradation generalization capability.",
+      "evidence_id": "e_4c621156feb2",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_003:01"
+      ],
+      "norm_hash": "50eb4ef8fb7bfdcc",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_c55a512222df",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "❑Compared to state-of-the-art underwater image restora- tion methods, UniUIR achieves superior results in extensive qualitative and quantitative evaluations.",
+      "evidence_id": "e_35dad9d3fc6f",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_003:02"
+      ],
+      "norm_hash": "9478fa02fdac415b",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_c55a512222df",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "We achieve all-in-one weather-degraded image restoration via an adaptive degradation-aware self-prompting model, which is prompted by the latent prompts of degradation type, degradation property and image caption.",
+      "evidence_id": "e_51d72549e64a",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_003:03"
+      ],
+      "norm_hash": "1468e1ce4bb7632a",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_c55a512222df",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism.",
+      "evidence_id": "e_9f971ebb2717",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:09"
+      ],
+      "norm_hash": "b8122115d2b8c6b4",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_c55a512222df",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "7 demonstrates that our method achieves superior UIF and UIQI scores compared to competing approaches across five benchmark datasets (U45, EUVP-330, SQUID-16, Challenge- 60, and UCCS).",
+      "evidence_id": "e_796b4475afeb",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_002:05"
+      ],
+      "norm_hash": "52a6a74439f87dc9",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_c55a512222df",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "The encoder gradually reduces spatial resolution and expands channel capacity, yielding a compact latent representation Fe4 ∈R8C× H 8 × W 8 .",
+      "evidence_id": "e_ac405dcc277b",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:04"
+      ],
+      "norm_hash": "8cac258433f7f41f",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_c55a512222df",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "evidence_id": "e_a4e5755ebac6",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:10"
+      ],
+      "norm_hash": "7399df4de66e0cc8",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_c55a512222df",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "evidence_id": "e_dba757357c34",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:03"
+      ],
+      "norm_hash": "9c59d0819a89b58c",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_c55a512222df",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "Comprehensive evaluations across four all-in-one restoration benchmarks demonstrate that AnyIR attains state-of-the-art performance while reducing model parameters by 84% and FLOPs by 80% relative to the baseline.",
+      "evidence_id": "e_644f53ec7bc9",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:01"
+      ],
+      "norm_hash": "164653ed3dbce301",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_07a02126c1ae",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Compared with MEASNet [26], our model achieves an average PSNR improvement of 0.30 dB while reducing parameters by 24.1%, highlighting its superior efficiency and performance.",
+      "evidence_id": "e_c7a5bda03bbe",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:02"
+      ],
+      "norm_hash": "77664074d87f83dd",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_07a02126c1ae",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_id": "e_70fdf66f9605",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:05"
+      ],
+      "norm_hash": "fa82a1974be049d0",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_07a02126c1ae",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "evidence_id": "e_d8a435e2bebb",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:06"
+      ],
+      "norm_hash": "f4560b8348222ced",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_07a02126c1ae",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "For denoising tasks with varying noise levels (σ=15\\sigma=15, 2525, 5050), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "evidence_id": "e_8d99431d14de",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:07"
+      ],
+      "norm_hash": "d80a0ea973e75235",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_07a02126c1ae",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_id": "e_231b022ef904",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:08"
+      ],
+      "norm_hash": "c522d62c5fdd5a12",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_07a02126c1ae",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The encoder gradually reduces spatial resolution and expands channel capacity, yielding a compact latent representation Fe4 ∈R8C× H 8 × W 8 .",
+      "evidence_id": "e_515f3dfb23d7",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:04"
+      ],
+      "norm_hash": "8cac258433f7f41f",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_07a02126c1ae",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism.",
+      "evidence_id": "e_8f9f4edbbc50",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:09"
+      ],
+      "norm_hash": "b8122115d2b8c6b4",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_07a02126c1ae",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "evidence_id": "e_2537fc51215e",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:10"
+      ],
+      "norm_hash": "7399df4de66e0cc8",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_07a02126c1ae",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "evidence_id": "e_7849af6dae9b",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:03"
+      ],
+      "norm_hash": "9c59d0819a89b58c",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_07a02126c1ae",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Specifically, our proposed ADSM shows a performance gain of 0.37 dB over DehazeFormer [7] on RESIDE-6K dataset.",
+      "evidence_id": "e_cc0e33301ec0",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_002:01"
+      ],
+      "norm_hash": "c0c289487f1d8e48",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_06f37fb4ef51",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_text": "Our approach obtains a performance improvement by 1.13 dB over WeatherDiff [34] on Raindrop-A dataset.",
+      "evidence_id": "e_ba08d9228bfc",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_002:02"
+      ],
+      "norm_hash": "a711cbd059059f5b",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_06f37fb4ef51",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_id": "e_69ea5610932b",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:05"
+      ],
+      "norm_hash": "fa82a1974be049d0",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_06f37fb4ef51",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_text": "7 demonstrates that our method achieves superior UIF and UIQI scores compared to competing approaches across five benchmark datasets (U45, EUVP-330, SQUID-16, Challenge- 60, and UCCS).",
+      "evidence_id": "e_cbf9447959c7",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_002:05"
+      ],
+      "norm_hash": "52a6a74439f87dc9",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_06f37fb4ef51",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_id": "e_5ff597c5fcea",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:08"
+      ],
+      "norm_hash": "c522d62c5fdd5a12",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_06f37fb4ef51",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_text": "To achieve this, we use a Spatial- Frequency Prior Generator (SFPG) to extract a compact prior Z from Xlq and Xgt, injecting it into MMoE-UIR to provide correct information for restoring the lost details.",
+      "evidence_id": "e_6cf41fbce5a5",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_005:08"
+      ],
+      "norm_hash": "8508714ed917a37f",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_06f37fb4ef51",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_text": "Speciﬁcally, when compared to the recent best method VDN [118], our algorithm demonstrates a performance gain of 0.44 dB on SIDD and 0.50 dB on DND.",
+      "evidence_id": "e_1d2423f3e38d",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_004:01"
+      ],
+      "norm_hash": "bc741483e57aa23c",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ea9cd3c040fb",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "For instance, our method achieves 8.94 dB improvement over CBDNet [39] on the SIDD dataset and 1.82 dB on DND.",
+      "evidence_id": "e_0ca729b39970",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_004:02"
+      ],
+      "norm_hash": "2acf491b34170c4e",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ea9cd3c040fb",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "Notably, when compared to the recent best methods, MIRNet obtains 3.27 dB performance gain over KinD [124] on the LoL dataset and 0.69 dB improvement over DeepUPE5 [100] on the Adobe-Fivek dataset.",
+      "evidence_id": "e_7d73cc3b9c00",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_004:03"
+      ],
+      "norm_hash": "9c30543b1ef36e5a",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ea9cd3c040fb",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "For denoising tasks with varying noise levels (σ=15\\sigma=15, 2525, 5050), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "evidence_id": "e_a4d59d76fce5",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:07"
+      ],
+      "norm_hash": "d80a0ea973e75235",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ea9cd3c040fb",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "Partic- ularly, compared to LP-KPN [14], our method provides performance gains of 0.45 dB, 0.74 dB, and 0.22 dB for scaling factors ×2, ×3 and ×4, respectively.",
+      "evidence_id": "e_e944b2caeeec",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_004:04"
+      ],
+      "norm_hash": "12abb89dc0686351",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ea9cd3c040fb",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "evidence_id": "e_8cf3ca1a9dcd",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:06"
+      ],
+      "norm_hash": "f4560b8348222ced",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ea9cd3c040fb",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_id": "e_c877438e4f54",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:08"
+      ],
+      "norm_hash": "c522d62c5fdd5a12",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ea9cd3c040fb",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_id": "e_f9c5497d27c7",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:05"
+      ],
+      "norm_hash": "fa82a1974be049d0",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ea9cd3c040fb",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "Method HDRNet [36] W-Box [45] DR [75] DPE [19] DeepUPE [100] MIRNet (Ours) PSNR 21.96 18.57 20.97 22.15 23.04 23.73 SSIM 0.866 0.701 0.841 0.850 0.893 0.925 Net successfully reconstructs structural patterns and edges (col.",
+      "evidence_id": "e_d7c394c74009",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_004:09"
+      ],
+      "norm_hash": "d05b788b0b2b2582",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ea9cd3c040fb",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "Comprehensive evaluations across four all-in-one restoration benchmarks demonstrate that AnyIR attains state-of-the-art performance while reducing model parameters by 84% and FLOPs by 80% relative to the baseline.",
+      "evidence_id": "e_792bf64a7f07",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:01"
+      ],
+      "norm_hash": "164653ed3dbce301",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_78d6fc421297",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Compared with MEASNet [26], our model achieves an average PSNR improvement of 0.30 dB while reducing parameters by 24.1%, highlighting its superior efficiency and performance.",
+      "evidence_id": "e_cd59d3835673",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:02"
+      ],
+      "norm_hash": "77664074d87f83dd",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_78d6fc421297",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism.",
+      "evidence_id": "e_271df0471f2e",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:09"
+      ],
+      "norm_hash": "b8122115d2b8c6b4",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_78d6fc421297",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "evidence_id": "e_0d60c75d243d",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:03"
+      ],
+      "norm_hash": "9c59d0819a89b58c",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_78d6fc421297",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_id": "e_a0a43b6d3b1e",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:08"
+      ],
+      "norm_hash": "c522d62c5fdd5a12",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_78d6fc421297",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "evidence_id": "e_578898e22636",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:10"
+      ],
+      "norm_hash": "7399df4de66e0cc8",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_78d6fc421297",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "evidence_id": "e_2d5d03b60c79",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:06"
+      ],
+      "norm_hash": "f4560b8348222ced",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_78d6fc421297",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The encoder gradually reduces spatial resolution and expands channel capacity, yielding a compact latent representation Fe4 ∈R8C× H 8 × W 8 .",
+      "evidence_id": "e_26e95e1ad575",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:04"
+      ],
+      "norm_hash": "8cac258433f7f41f",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_78d6fc421297",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "For denoising tasks with varying noise levels (σ=15\\sigma=15, 2525, 5050), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "evidence_id": "e_d2beb5d469b6",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:07"
+      ],
+      "norm_hash": "d80a0ea973e75235",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_78d6fc421297",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_id": "e_9d11605190b4",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:05"
+      ],
+      "norm_hash": "fa82a1974be049d0",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_78d6fc421297",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Specifically, our proposed ADSM shows a performance gain of 0.37 dB over DehazeFormer [7] on RESIDE-6K dataset.",
+      "evidence_id": "e_a9dd2b511a6f",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_002:01"
+      ],
+      "norm_hash": "c0c289487f1d8e48",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_a946360729c8",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_text": "Our approach obtains a performance improvement by 1.13 dB over WeatherDiff [34] on Raindrop-A dataset.",
+      "evidence_id": "e_43ee1bd9ceb3",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_002:02"
+      ],
+      "norm_hash": "a711cbd059059f5b",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_a946360729c8",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_text": "7 demonstrates that our method achieves superior UIF and UIQI scores compared to competing approaches across five benchmark datasets (U45, EUVP-330, SQUID-16, Challenge- 60, and UCCS).",
+      "evidence_id": "e_279a55ce2300",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_002:05"
+      ],
+      "norm_hash": "52a6a74439f87dc9",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_a946360729c8",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_id": "e_06909a385dca",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:08"
+      ],
+      "norm_hash": "c522d62c5fdd5a12",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_a946360729c8",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_id": "e_9dc8540f7850",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:05"
+      ],
+      "norm_hash": "fa82a1974be049d0",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_a946360729c8",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_text": "As illustrated, our proposed ADSM advances the recent state-of-the-art DRSformer [56] by 0.06 dB in PSNR.",
+      "evidence_id": "e_30c530148075",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_005:02"
+      ],
+      "norm_hash": "8c022592ac3fdd0d",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_a946360729c8",
+      "task_id": "aioir_002"
+    },
+    {
+      "claim_text": "Compared with MoCE-IR, our method improves the average PSNR by 1.60 dB, highlighting its superior cross-degradation generalization capability.",
+      "evidence_id": "e_9eb48ed0a8df",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_003:01"
+      ],
+      "norm_hash": "50eb4ef8fb7bfdcc",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_0ef4872760a6",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "❑Compared to state-of-the-art underwater image restora- tion methods, UniUIR achieves superior results in extensive qualitative and quantitative evaluations.",
+      "evidence_id": "e_5544ce25a320",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_003:02"
+      ],
+      "norm_hash": "9478fa02fdac415b",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_0ef4872760a6",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "We achieve all-in-one weather-degraded image restoration via an adaptive degradation-aware self-prompting model, which is prompted by the latent prompts of degradation type, degradation property and image caption.",
+      "evidence_id": "e_53944b495d1e",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_003:03"
+      ],
+      "norm_hash": "1468e1ce4bb7632a",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_0ef4872760a6",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "evidence_id": "e_dfda930a4623",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:10"
+      ],
+      "norm_hash": "7399df4de66e0cc8",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_0ef4872760a6",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism.",
+      "evidence_id": "e_189d028ed2cf",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:09"
+      ],
+      "norm_hash": "b8122115d2b8c6b4",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_0ef4872760a6",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "7 demonstrates that our method achieves superior UIF and UIQI scores compared to competing approaches across five benchmark datasets (U45, EUVP-330, SQUID-16, Challenge- 60, and UCCS).",
+      "evidence_id": "e_7f7848f6c241",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_002:05"
+      ],
+      "norm_hash": "52a6a74439f87dc9",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_0ef4872760a6",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "evidence_id": "e_71a67dfff0b8",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:03"
+      ],
+      "norm_hash": "9c59d0819a89b58c",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_0ef4872760a6",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "The encoder gradually reduces spatial resolution and expands channel capacity, yielding a compact latent representation Fe4 ∈R8C× H 8 × W 8 .",
+      "evidence_id": "e_6547c1aa1499",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:04"
+      ],
+      "norm_hash": "8cac258433f7f41f",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_0ef4872760a6",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "Comprehensive evaluations across four all-in-one restoration benchmarks demonstrate that AnyIR attains state-of-the-art performance while reducing model parameters by 84% and FLOPs by 80% relative to the baseline.",
+      "evidence_id": "e_d75f42cb7819",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:01"
+      ],
+      "norm_hash": "164653ed3dbce301",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_484d45633b4a",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Compared with MEASNet [26], our model achieves an average PSNR improvement of 0.30 dB while reducing parameters by 24.1%, highlighting its superior efficiency and performance.",
+      "evidence_id": "e_9019659f92e7",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:02"
+      ],
+      "norm_hash": "77664074d87f83dd",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_484d45633b4a",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "evidence_id": "e_b66f2837a022",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:03"
+      ],
+      "norm_hash": "9c59d0819a89b58c",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_484d45633b4a",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_id": "e_74f05b929921",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:05"
+      ],
+      "norm_hash": "fa82a1974be049d0",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_484d45633b4a",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "For denoising tasks with varying noise levels (σ=15\\sigma=15, 2525, 5050), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "evidence_id": "e_1063033a8e1f",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:07"
+      ],
+      "norm_hash": "d80a0ea973e75235",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_484d45633b4a",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "evidence_id": "e_6536fcac6908",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:10"
+      ],
+      "norm_hash": "7399df4de66e0cc8",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_484d45633b4a",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism.",
+      "evidence_id": "e_67730bdf88a0",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:09"
+      ],
+      "norm_hash": "b8122115d2b8c6b4",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_484d45633b4a",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The encoder gradually reduces spatial resolution and expands channel capacity, yielding a compact latent representation Fe4 ∈R8C× H 8 × W 8 .",
+      "evidence_id": "e_d1d999880bce",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:04"
+      ],
+      "norm_hash": "8cac258433f7f41f",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_484d45633b4a",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "evidence_id": "e_6a7b88c70204",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:06"
+      ],
+      "norm_hash": "f4560b8348222ced",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_484d45633b4a",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_id": "e_ba7362287ea2",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:08"
+      ],
+      "norm_hash": "c522d62c5fdd5a12",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_484d45633b4a",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Speciﬁcally, when compared to the recent best method VDN [118], our algorithm demonstrates a performance gain of 0.44 dB on SIDD and 0.50 dB on DND.",
+      "evidence_id": "e_59cfc1111287",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_004:01"
+      ],
+      "norm_hash": "bc741483e57aa23c",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_74465498b8b5",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "For instance, our method achieves 8.94 dB improvement over CBDNet [39] on the SIDD dataset and 1.82 dB on DND.",
+      "evidence_id": "e_4c29bfedf5c3",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_004:02"
+      ],
+      "norm_hash": "2acf491b34170c4e",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_74465498b8b5",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "Notably, when compared to the recent best methods, MIRNet obtains 3.27 dB performance gain over KinD [124] on the LoL dataset and 0.69 dB improvement over DeepUPE5 [100] on the Adobe-Fivek dataset.",
+      "evidence_id": "e_61b1802dd064",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_004:03"
+      ],
+      "norm_hash": "9c30543b1ef36e5a",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_74465498b8b5",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_id": "e_4dc58f1e8f03",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:05"
+      ],
+      "norm_hash": "fa82a1974be049d0",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_74465498b8b5",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_id": "e_4b4a5fd395a4",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:08"
+      ],
+      "norm_hash": "c522d62c5fdd5a12",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_74465498b8b5",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "Method HDRNet [36] W-Box [45] DR [75] DPE [19] DeepUPE [100] MIRNet (Ours) PSNR 21.96 18.57 20.97 22.15 23.04 23.73 SSIM 0.866 0.701 0.841 0.850 0.893 0.925 Net successfully reconstructs structural patterns and edges (col.",
+      "evidence_id": "e_d4451481d386",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_004:09"
+      ],
+      "norm_hash": "d05b788b0b2b2582",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_74465498b8b5",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "evidence_id": "e_76ec3060bccb",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:06"
+      ],
+      "norm_hash": "f4560b8348222ced",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_74465498b8b5",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "For denoising tasks with varying noise levels (σ=15\\sigma=15, 2525, 5050), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "evidence_id": "e_4da31bda2c0a",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:07"
+      ],
+      "norm_hash": "d80a0ea973e75235",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_74465498b8b5",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "Partic- ularly, compared to LP-KPN [14], our method provides performance gains of 0.45 dB, 0.74 dB, and 0.22 dB for scaling factors ×2, ×3 and ×4, respectively.",
+      "evidence_id": "e_2f39c82b6204",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_004:04"
+      ],
+      "norm_hash": "12abb89dc0686351",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_74465498b8b5",
+      "task_id": "aioir_004"
+    },
+    {
+      "claim_text": "Comprehensive evaluations across four all-in-one restoration benchmarks demonstrate that AnyIR attains state-of-the-art performance while reducing model parameters by 84% and FLOPs by 80% relative to the baseline.",
+      "evidence_id": "e_937356264064",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:01"
+      ],
+      "norm_hash": "164653ed3dbce301",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_3f97c8b19ced",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Compared with MEASNet [26], our model achieves an average PSNR improvement of 0.30 dB while reducing parameters by 24.1%, highlighting its superior efficiency and performance.",
+      "evidence_id": "e_6773ac70ef00",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:02"
+      ],
+      "norm_hash": "77664074d87f83dd",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_3f97c8b19ced",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_id": "e_7fff3eb24087",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:05"
+      ],
+      "norm_hash": "fa82a1974be049d0",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_3f97c8b19ced",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "evidence_id": "e_1e074d6d857d",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:10"
+      ],
+      "norm_hash": "7399df4de66e0cc8",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_3f97c8b19ced",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism.",
+      "evidence_id": "e_186120a16f0e",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:09"
+      ],
+      "norm_hash": "b8122115d2b8c6b4",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_3f97c8b19ced",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "For denoising tasks with varying noise levels (σ=15\\sigma=15, 2525, 5050), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "evidence_id": "e_8a55bac9a3c1",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:07"
+      ],
+      "norm_hash": "d80a0ea973e75235",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_3f97c8b19ced",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The encoder gradually reduces spatial resolution and expands channel capacity, yielding a compact latent representation Fe4 ∈R8C× H 8 × W 8 .",
+      "evidence_id": "e_971012b84e51",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:04"
+      ],
+      "norm_hash": "8cac258433f7f41f",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_3f97c8b19ced",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "evidence_id": "e_6f21c671df79",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:06"
+      ],
+      "norm_hash": "f4560b8348222ced",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_3f97c8b19ced",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "evidence_id": "e_db3a523eae38",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:03"
+      ],
+      "norm_hash": "9c59d0819a89b58c",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_3f97c8b19ced",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_id": "e_b08df8f32043",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:08"
+      ],
+      "norm_hash": "c522d62c5fdd5a12",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_3f97c8b19ced",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Compared with MoCE-IR, our method improves the average PSNR by 1.60 dB, highlighting its superior cross-degradation generalization capability.",
+      "evidence_id": "e_077ece86d096",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_003:01"
+      ],
+      "norm_hash": "50eb4ef8fb7bfdcc",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_f9d6c7f9d231",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "❑Compared to state-of-the-art underwater image restora- tion methods, UniUIR achieves superior results in extensive qualitative and quantitative evaluations.",
+      "evidence_id": "e_bbe83ef7a871",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_003:02"
+      ],
+      "norm_hash": "9478fa02fdac415b",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_f9d6c7f9d231",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "We achieve all-in-one weather-degraded image restoration via an adaptive degradation-aware self-prompting model, which is prompted by the latent prompts of degradation type, degradation property and image caption.",
+      "evidence_id": "e_300699ad3741",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_003:03"
+      ],
+      "norm_hash": "1468e1ce4bb7632a",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_f9d6c7f9d231",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "evidence_id": "e_8fa1008665e2",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:10"
+      ],
+      "norm_hash": "7399df4de66e0cc8",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_f9d6c7f9d231",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "The encoder gradually reduces spatial resolution and expands channel capacity, yielding a compact latent representation Fe4 ∈R8C× H 8 × W 8 .",
+      "evidence_id": "e_b09dd8c14856",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:04"
+      ],
+      "norm_hash": "8cac258433f7f41f",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_f9d6c7f9d231",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism.",
+      "evidence_id": "e_24b582e18e28",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:09"
+      ],
+      "norm_hash": "b8122115d2b8c6b4",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_f9d6c7f9d231",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "7 demonstrates that our method achieves superior UIF and UIQI scores compared to competing approaches across five benchmark datasets (U45, EUVP-330, SQUID-16, Challenge- 60, and UCCS).",
+      "evidence_id": "e_983f8e529509",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_002:05"
+      ],
+      "norm_hash": "52a6a74439f87dc9",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_f9d6c7f9d231",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "evidence_id": "e_a075b7471413",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:03"
+      ],
+      "norm_hash": "9c59d0819a89b58c",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_f9d6c7f9d231",
+      "task_id": "aioir_003"
+    },
+    {
+      "claim_text": "Comprehensive evaluations across four all-in-one restoration benchmarks demonstrate that AnyIR attains state-of-the-art performance while reducing model parameters by 84% and FLOPs by 80% relative to the baseline.",
+      "evidence_id": "e_ab47af1ef2de",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:01"
+      ],
+      "norm_hash": "164653ed3dbce301",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ddd99514ea87",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Compared with MEASNet [26], our model achieves an average PSNR improvement of 0.30 dB while reducing parameters by 24.1%, highlighting its superior efficiency and performance.",
+      "evidence_id": "e_50dbd8e4f83b",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:02"
+      ],
+      "norm_hash": "77664074d87f83dd",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ddd99514ea87",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "This trade-off is accompanied by average PSNR gains of 0.22, 0.36, and 1.01 dB over MoCE-IR on the 3-, 5-, and 11-degradation test sets, respectively.",
+      "evidence_id": "e_d85425bbd456",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:03"
+      ],
+      "norm_hash": "9c59d0819a89b58c",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ddd99514ea87",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "We tabulate the quantitative results in terms of PSNR and SSIM in Tables 1, 2, and 3 while evaluating on the Test1 (fog+rain removal), Snow100K-L (snow re- moval) and RainDrop (rain drop removal) test datasets, re- spectively.",
+      "evidence_id": "e_dfdc7c4a624a",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:08"
+      ],
+      "norm_hash": "c522d62c5fdd5a12",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ddd99514ea87",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The encoder gradually reduces spatial resolution and expands channel capacity, yielding a compact latent representation Fe4 ∈R8C× H 8 × W 8 .",
+      "evidence_id": "e_83e427684545",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:04"
+      ],
+      "norm_hash": "8cac258433f7f41f",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ddd99514ea87",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "For denoising tasks with varying noise levels (σ=15\\sigma=15, 2525, 5050), AnyIR reduces the inference time from 41-42 seconds to just 30 seconds, achieving over a 25% improvement.",
+      "evidence_id": "e_e10aadfcac5e",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:07"
+      ],
+      "norm_hash": "d80a0ea973e75235",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ddd99514ea87",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "In terms of frames per second (FPS), AnyIR achieves 1.97 FPS, outperforming PromptIR’s 1.34 FPS by nearly 50%.",
+      "evidence_id": "e_77c7f1a090e6",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:06"
+      ],
+      "norm_hash": "f4560b8348222ced",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ddd99514ea87",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "Replacing the decoder’s CSA+SSA with ASSSA and ASCSA yields PSNR gains of 0.51 dB and 1.17 dB, respectively, validating the effectiveness of the adaptive selection mechanism.",
+      "evidence_id": "e_0e39b7e7010d",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:09"
+      ],
+      "norm_hash": "b8122115d2b8c6b4",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ddd99514ea87",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The time reported in the table corresponds to the time taken by each model feed forward an image of dimensions 256 × 256 during the inference stage.",
+      "evidence_id": "e_20912a2707b6",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:05"
+      ],
+      "norm_hash": "fa82a1974be049d0",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ddd99514ea87",
+      "task_id": "aioir_001"
+    },
+    {
+      "claim_text": "The PSNR increases from 29.6924 dB without prompts to 30.0593 dB with three prompts, while further increasing the number of prompts brings only marginal gains.",
+      "evidence_id": "e_1dc13da6d78f",
+      "hit_dev_evidence_ids": [],
+      "hit_dev_text_ids": [
+        "exp:ledger:aioir_001:10"
+      ],
+      "norm_hash": "7399df4de66e0cc8",
+      "reasons": [
+        "text_match"
+      ],
+      "run_id": "run_ddd99514ea87",
+      "task_id": "aioir_001"
+    }
+  ],
+  "kept_dev_evidence_overlap": 0,
+  "kept_dev_text_overlap": 0,
+  "raw_findings": 156,
+  "schema": "p3c-heldout-dev-overlap-v1",
+  "stage_counts": {
+    "cross_report_dup": 3,
+    "dev_evidence_only": 0,
+    "dev_overlap": 114,
+    "dev_text_only": 114,
+    "final_unique": 39,
+    "invalid": 0
+  }
+}
