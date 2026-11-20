@@ -1,0 +1,331 @@
+{
+  "schema": "p3c-heldout-inventory-v1",
+  "generated_at": "2026-11-20T13:58:12+08:00",
+  "head": "8c55d63",
+  "discipline": {
+    "zero_api": true,
+    "key_read": false,
+    "network_access": false,
+    "db_open_mode": "ro",
+    "no_prompt_change": true,
+    "no_dev_packet_modification": true,
+    "no_commit": true,
+    "note": "本盘点阶段未调用任何模型；证据库以 sqlite mode=ro 只读打开；所有计数可由 evidence.commands 中的命令复算。"
+  },
+  "dev_packet": {
+    "path": "docs/evaluation/p3c_expand/packet.json",
+    "n": 83,
+    "by_mode": {"ledger": 44, "llm": 35, "offline": 4},
+    "by_task": {"aioir_001": 19, "aioir_002": 19, "aioir_003": 14, "aioir_004": 16, "aioir_005": 15},
+    "distinct_evidence_ids": 58,
+    "evidence_ids_all_resolve_in_round4": true,
+    "evidence_ids_missing_from_db": [],
+    "distinct_normalized_claim_texts": 83,
+    "raw_source_findings": {"p8-closeout-p2": 60, "p8-closeout-p3": 35, "p8-closeout-p3-offline": 60, "total": 155},
+    "recorded_in_dev_inventory": {"text_duplicate_clusters": 42, "shared_evidence_ids": 59},
+    "dev_flag_counts": {"near_verbatim": 58, "footnote_ref": 22, "table_or_figure_reference": 10, "hedge_prefix": 4, "ledger_fragment": 2}
+  },
+  "db_counts": {
+    "path": "reports/bench-p8-round4/bench.db",
+    "tables": {
+      "runs": 5,
+      "questions": 5,
+      "source_versions": 15,
+      "works": 15,
+      "chunks": 5915,
+      "evidence": 5627,
+      "claims": 1004,
+      "claim_evidence_relations": 1007,
+      "quantitative_evidence": 163
+    },
+    "claim_status": {"SUPPORTED": 921, "UNSUPPORTED": 83}
+  },
+  "tasks": [
+    {
+      "task_id": "aioir_001",
+      "question": "Can unified all-in-one image restoration models reduce parameters or FLOPs while keeping PSNR competitive?",
+      "run_id": "run_c73e173328ae",
+      "evidence_total": 1232,
+      "ledger_claims_total": 217,
+      "relations_total": 211,
+      "dev_distinct_evidence": 12,
+      "dev_claims": 19,
+      "evidence_not_in_dev": 1220,
+      "eligible_claims": 138,
+      "eligible_text_not_in_dev": 118,
+      "eligible_evidence_not_in_dev": 142,
+      "eligible_kinds": {"finding": 113, "method": 17, "quantitative": 8}
+    },
+    {
+      "task_id": "aioir_002",
+      "question": "Does degradation-aware prompting improve adverse-weather image restoration?",
+      "run_id": "run_ee66b753d8b7",
+      "evidence_total": 1064,
+      "ledger_claims_total": 182,
+      "relations_total": 188,
+      "dev_distinct_evidence": 12,
+      "dev_claims": 19,
+      "evidence_not_in_dev": 1052,
+      "eligible_claims": 119,
+      "eligible_text_not_in_dev": 95,
+      "eligible_evidence_not_in_dev": 114,
+      "eligible_kinds": {"finding": 108, "method": 8, "quantitative": 3}
+    },
+    {
+      "task_id": "aioir_003",
+      "question": "Do all-in-one image restoration models generalize to unseen or mixed degradation types?",
+      "run_id": "run_88805275c16f",
+      "evidence_total": 1121,
+      "ledger_claims_total": 243,
+      "relations_total": 246,
+      "dev_distinct_evidence": 11,
+      "dev_claims": 14,
+      "evidence_not_in_dev": 1110,
+      "eligible_claims": 147,
+      "eligible_text_not_in_dev": 120,
+      "eligible_evidence_not_in_dev": 147,
+      "eligible_kinds": {"finding": 130, "method": 12, "quantitative": 5}
+    },
+    {
+      "task_id": "aioir_004",
+      "question": "Is multi-scale feature aggregation effective for real image restoration?",
+      "run_id": "run_751a7f63e3ae",
+      "evidence_total": 1146,
+      "ledger_claims_total": 180,
+      "relations_total": 174,
+      "dev_distinct_evidence": 12,
+      "dev_claims": 16,
+      "evidence_not_in_dev": 1134,
+      "eligible_claims": 124,
+      "eligible_text_not_in_dev": 107,
+      "eligible_evidence_not_in_dev": 121,
+      "eligible_kinds": {"finding": 97, "method": 18, "quantitative": 9}
+    },
+    {
+      "task_id": "aioir_005",
+      "question": "How do all-in-one restoration models handle domain-specific degradations such as underwater and adverse weather?",
+      "run_id": "run_827b7e8e326b",
+      "evidence_total": 1064,
+      "ledger_claims_total": 182,
+      "relations_total": 188,
+      "dev_distinct_evidence": 11,
+      "dev_claims": 15,
+      "evidence_not_in_dev": 1053,
+      "eligible_claims": 119,
+      "eligible_text_not_in_dev": 95,
+      "eligible_evidence_not_in_dev": 115,
+      "eligible_kinds": {"finding": 108, "method": 8, "quantitative": 3}
+    }
+  ],
+  "seed_availability": {
+    "task_definition_dir": "benchmarks/tasks",
+    "task_files": ["aioir_001.json", "aioir_002.json", "aioir_003.json", "aioir_004.json", "aioir_005.json"],
+    "unused_tasks": 0,
+    "note": "本地仅有 5 个 task seed，全部已被 83 条 dev 覆盖；仓库内未发现其他任务种子 JSON。"
+  },
+  "other_databases": [
+    {"db": "reports/bench-p8/bench.db", "runs": 10, "evidence": 11254, "claims": 2008, "note": "同一 5 问的两遍抽取，evidence 为 round4 两倍"},
+    {"db": "reports/bench-p8/bench-final.db", "runs": 5, "evidence": 5627, "claims": 1004, "note": "round4 同构快照"},
+    {"db": "reports/bench-p8-dryrun/bench.db", "runs": 1, "evidence": 1232, "claims": 217, "note": "单 task 试跑"},
+    {"db": "reports/bench-p8-round2/bench.db", "runs": 5, "evidence": 5627, "claims": 1004, "note": "round4 同构快照"},
+    {"db": "reports/bench-p8-round3/run1|run2|final-a|final-b|final2-a|final2-b/bench.db", "runs": 5, "evidence": 5627, "claims": 1004, "note": "6 份 round4 同构快照"},
+    {"db": "reports/bench-p8-round4/bench.db", "runs": 5, "evidence": 5627, "claims": 1004, "note": "dev 包解析所用证据库"}
+  ],
+  "pipeline_entrypoints": [
+    {
+      "name": "supervisor-bench",
+      "script": "src/research_os/cli.py (subcommand `bench`) -> src/research_os/benchmark/runner.py",
+      "purpose": "本地 Supervisor 竖切：读本地语料、抽取台账 claim/evidence、写入新 DB 并出 memo/scorecard。",
+      "cli_args": {
+        "--tasks": "任务目录，默认 benchmarks/tasks",
+        "--task / --task-id": "重复传入，只跑指定 task id",
+        "--out": "scorecard 与 memo 目录，默认 reports/bench",
+        "--db": "DB URL 或路径，默认 <out>/bench.db",
+        "--controls": "同时跑抽取式对照（无模型改写）"
+      },
+      "inputs": {"tasks": "benchmarks/tasks/*.json", "corpus": "task.source.path 指向的本地 PDF/HTML，sha256 钉死", "db": "新建或指定 sqlite"},
+      "outputs": ["<out>/memos/<task_id>/", "<out>/bench.db", "<out>/scorecard.json", "<out>/scorecard.md"],
+      "credential": "需要配置 LLM provider（Settings，env 前缀 RESEARCHOS_；llm_provider 默认 none 时零 LLM 调用）；round4 台账记录每 run 3 次 LLM 调用。",
+      "produces_jrs_findings": false,
+      "note": "台账写入 DB 后，需再经 render_p8_reports 或 render_p3_synthesis 渲染成 jrs 可解析的 Finding 行。"
+    },
+    {
+      "name": "baseline-one-shot",
+      "script": "scripts/run_baseline_api.py -> src/research_os/benchmark/baseline_runner.py",
+      "purpose": "Baseline A（全语料 one-shot）/ Baseline B（chunk 检索 one-shot）报告生成。",
+      "cli_args": {
+        "--task": "重复传入选择 task；省略为全部",
+        "--variant": "baseline_a | baseline_b | all，默认 all",
+        "--out": "输出目录，默认 reports/p8-baseline-full",
+        "--model": "默认 deepseek-flash",
+        "--base-url": "默认 https://api.deepseek.com",
+        "--runs": "完整重复次数，默认 1"
+      },
+      "inputs": {"tasks": "benchmarks/tasks/*.json", "corpus": "task 本地语料（A 全量装入；B 取 top-12 chunk）"},
+      "outputs": ["<out>/<variant>/<task_id>.json（claims: text/source_key/quote）", "<out>/scorecards.json（--runs>1 时在 runN/ 子目录）"],
+      "credential": "key 仅从环境 RESEARCHOS_LLM_API_KEY 或 DEEPSEEK_API_KEY 读取；无 key 时写 NOT_MEASURED summary、退出码 3、不联网。",
+      "produces_jrs_findings": false,
+      "note": "JSON claim 只有 source_key+quote，没有 evidence_id/偏移；与 report-level packet 字段口径不同，不能直接喂给 judge_report_support 解析器。"
+    },
+    {
+      "name": "render-extractive-bridge",
+      "script": "scripts/render_p8_reports.py",
+      "purpose": "离线把 DB 台账渲染成逐字桥接报告（p2 口径）。",
+      "cli_args": {"--db": "默认 reports/bench-p8-round4/bench.db", "--tasks": "默认 benchmarks/tasks", "--scorecard": "默认 round4/scorecard.json", "--out": "默认 reports/p8-closeout-p2"},
+      "inputs": {"db": "已有 bench.db", "scorecard": "task_id -> run_id 映射"},
+      "outputs": ["<out>/<task_id>.md", "<out>/summary.json"],
+      "credential": "不需要凭据，0 API。",
+      "produces_jrs_findings": true
+    },
+    {
+      "name": "render-synthesis",
+      "script": "scripts/render_p3_synthesis.py",
+      "purpose": "从 DB 图合成短报告：offline 确定性改写（0 API）或 llm 一次 JSON 调用合成。",
+      "cli_args": {
+        "--db": "默认 round4/bench.db",
+        "--tasks": "默认 benchmarks/tasks",
+        "--scorecard": "默认 round4/scorecard.json",
+        "--out": "默认 reports/p8-closeout-p3",
+        "--mode": "offline | llm，默认 offline",
+        "--model": "默认取 settings.llm_model，否则 deepseek-flash",
+        "--base-url": "默认 https://api.deepseek.com",
+        "--api-key-file": "从单行文件读 key，替代环境变量",
+        "--max-claims": "单篇 claim 上限，默认 12",
+        "--task": "只渲染单个 task（冒烟）"
+      },
+      "inputs": {"db": "已有 bench.db", "scorecard": "task_id -> run_id 映射"},
+      "outputs": ["<out>/<task_id>.md", "<out>/summary.json", "<out>/scorecard.json"],
+      "credential": "llm 模式必须有 RESEARCHOS_LLM_API_KEY 或 --api-key-file；缺 key 直接报错退出，不静默回退 offline。",
+      "produces_jrs_findings": true
+    }
+  ],
+  "per_report_yield": {
+    "basis": "用 judge_report_support.parse_report_markdown 解析既有 closeout 目录的 Finding 行计数（实测，非估算）。",
+    "by_mode": {
+      "ledger_extractive": {"reports": 5, "claims_per_report": [12, 12, 12, 12, 12], "mean": 12.0, "median": 12, "min": 12, "max": 12},
+      "llm_synthesis": {"reports": 5, "claims_per_report": [5, 7, 7, 8, 8], "mean": 7.0, "median": 7, "min": 5, "max": 8},
+      "offline_synthesis": {"reports": 5, "claims_per_report": [12, 12, 12, 12, 12], "mean": 12.0, "median": 12, "min": 12, "max": 12},
+      "baseline_a_recorded": {"reports": 5, "claims_per_report": [6, 6, 6, 6, 6], "mean": 6.0, "median": 6, "min": 6, "max": 6},
+      "baseline_b_recorded": {"reports": 5, "claims_per_report": [4, 6, 5, 6, 6], "mean": 5.4, "median": 6, "min": 4, "max": 6}
+    },
+    "synthesis_prompt_rule": "SYSTEM_PROMPT 要求 3-8 条；validate_synthesis 截断到 max 12；历史 llm 产出 5-8 条。"
+  },
+  "projections_8_reports": {
+    "raw_findings_per_route": {
+      "extractive_or_offline": {"raw": 96, "basis": "12.0 × 8"},
+      "llm_synthesis": {"raw_mean": 56, "raw_range": [40, 64], "basis": "7.0 × 8，区间 5-8 × 8"},
+      "baseline_a": {"raw": 48, "basis": "6.0 × 8"},
+      "baseline_b": {"raw_mean": 43, "raw_range": [32, 48], "basis": "5.4 × 8，区间 4-6 × 8"}
+    },
+    "new_unique_estimate_bands": {
+      "retention_assumption": "估算（依据：dev 155 原始 -> 83 唯一（跨三模式同图池化，53.5%）；evidence 级 dev 占比 58/5627=1.03%；两遍抽取旧 DB 中 evidence 句子文本与 dev 命中 2.0%；报告表面优先选高显著度定量/finding 句，复发率高于 evidence 均值。保留率为区间假设，未实测）。",
+      "extractive_or_offline": {"retention": "70%-90%", "new_unique_range": [67, 86]},
+      "llm_synthesis": {"retention": "80%-95%", "new_unique_range": [45, 53]},
+      "baseline_a": {"retention": "75%-90%", "new_unique_range": [36, 43]},
+      "baseline_b": {"retention": "75%-90%", "new_unique_range": [32, 39]}
+    }
+  },
+  "reports_needed_for_targets": {
+    "basis": "按各路线 mean yield × 保留率中值估算（非实测）。",
+    "unique_per_report": {"extractive_or_offline": 9.6, "llm_synthesis": 6.1, "baseline_a": 4.95, "baseline_b": 4.46},
+    "reports_by_target_n": {
+      "100": {"extractive_or_offline": 11, "llm_synthesis": 17, "baseline_a": 21, "baseline_b": 23},
+      "120": {"extractive_or_offline": 13, "llm_synthesis": 20, "baseline_a": 25, "baseline_b": 27},
+      "150": {"extractive_or_offline": 16, "llm_synthesis": 25, "baseline_a": 31, "baseline_b": 34},
+      "200": {"extractive_or_offline": 21, "llm_synthesis": 33, "baseline_a": 41, "baseline_b": 45}
+    }
+  },
+  "overlap": {
+    "dedup_criterion": "双重去重（并集排除）：归一化 claim_text 命中 dev，或 evidence_id 命中 dev，即剔除；归一化口径=小写、去 hedge 前缀、仅保留 [a-z0-9] 词元，与 p3c_expand_build.normalize_text 兼容。",
+    "dev_evidence_share": {"distinct_dev_evidence": 58, "round4_evidence": 5627, "share": "1.03%"},
+    "evidence_text_match_two_pass_db": {"db": "reports/bench-p8/bench.db", "runs": 10, "evidence": 11254, "texts_matching_dev_evidence": 224, "share": "2.0%"},
+    "primary_overlap_source": "同一 evidence 被不同报告复用：dev 的 58 个 evidence_id 来自 5 个既有 run；新报告若复用同一 DB/同一图，抽出的 claim 直接引用同一 evidence_id；若新 run 重读同 15 份本地语料，evidence 句子按原文复发，但 evidence_id 为新生成。",
+    "secondary_overlap_source": "extractive/offline 模式近逐字照抄证据句，句子级文本撞车概率高于 llm 改写；llm 模式文本改写更多，但实体/数值/比较对象仍与证据重合。"
+  },
+  "cost": {
+    "note": "标注‘实测’的数字来自 round4 台账或既有 summary.json 的 usage 记账；标注‘估算’的依据在条目内写明。抽取/建包/去重/渲染均为 0 API。",
+    "supervisor_pipeline_per_run_measured": {
+      "llm_calls": 3,
+      "input_tokens": {"min": 6552, "mean": 6705, "max": 6787},
+      "output_tokens": {"min": 10310, "mean": 20985, "max": 32497},
+      "total_tokens": {"min": 17006, "mean": 27690, "max": 39273},
+      "source": "runs.budget JSON in reports/bench-p8-round4/bench.db"
+    },
+    "llm_synthesis_per_report_measured": {
+      "claims": {"min": 5, "mean": 7.0, "max": 8},
+      "prompt_tokens": {"min": 1267, "mean": 1353, "max": 1444},
+      "completion_tokens": {"min": 1956, "mean": 2828, "max": 3847},
+      "total_tokens": {"min": 3278, "mean": 4180, "max": 5159},
+      "source": "reports/p8-closeout-p3/summary.json"
+    },
+    "offline_render_per_report": {"tokens": 0, "mode": "deterministic, no model call"},
+    "baseline_a_per_report_estimate": {
+      "basis": "估算（依据：prompt_audit.json 全语料字符 179,121-216,678；按 ~4 字符/token 折 input；输出 ~6 claim × ~70 token；本地无 usage 记账）。",
+      "input_tokens_range": [44800, 54200],
+      "output_tokens_estimate": 420,
+      "total_tokens_range": [45200, 54600]
+    },
+    "baseline_b_per_report_estimate": {
+      "basis": "估算（依据：prompt_audit.json 检索 9,600 字符；按 ~4 字符/token 折 input；输出 ~5 claim × ~70 token）。",
+      "input_tokens_estimate": 2400,
+      "output_tokens_estimate": 350,
+      "total_tokens_estimate": 2750
+    },
+    "eight_report_generation_total": {
+      "fresh_supervisor_plus_llm_synth": {"mean_tokens": 254960, "range": [162272, 355456], "basis": "8 × (supervisor mean 27690 + synth mean 4180)；区间 8 × (min+min) 与 8 × (max+max)"},
+      "resynth_existing_graphs_llm_only": {"mean_tokens": 33440, "range": [26224, 41272], "basis": "8 × synth mean 4180；区间 8 × min/max"},
+      "baseline_a": {"total_tokens_range": [361600, 436800], "basis": "8 × A 单篇区间（估算）"},
+      "baseline_b": {"total_tokens_estimate": 22000, "basis": "8 × B 单篇估算"},
+      "packet_build_extraction": {"tokens": 0, "note": "解析/去重/context window/risk tag/盲重复全部离线完成"}
+    },
+    "judge_phase_reference_only": {
+      "note": "第三阶段才跑判官，本阶段不计入；数字为 dev n=83 实测参考。",
+      "judge_A_total_tokens": 50026,
+      "judge_B_total_tokens": 39465,
+      "per_claim_tokens": {"A": 602, "B": 475},
+      "builder_constants": {"marginal_tokens_per_claim": 331, "fixed_tokens_per_call": 1541, "group_size": 12}
+    }
+  },
+  "offline_fallback_pool": {
+    "path": "reports/bench-p8-round4/bench.db (mode=ro)",
+    "eligible_claims_total": 647,
+    "eligible_claims_evidence_not_in_dev": 589,
+    "eligible_text_not_in_dev": 535,
+    "eligible_distinct_evidence_not_in_dev": 639,
+    "note": "既有 DB 中未被 dev 报告表面选中的第二梯队台账 claim；0 API 即可切片建包，但与 dev 同语料、同图，extractive 句子复发风险需在去重环节剔除。"
+  },
+  "builder_draft": {
+    "script": "scripts/p3c_heldout_build.py",
+    "test": "tests/unit/test_p3c_heldout_build.py",
+    "status": "已存在未跟踪草稿；离线单测 21/21 通过（pytest -q）；本阶段未 commit。",
+    "features": ["14 个 dev 字段原样保留", "context_before/sentence/after 窗口", "risk_tags (footnote/trade-off/qualifier/table/cross-source/verbatim) + risk_score", "12% 盲重复条目（dup: id，duplicate_of 回指，CSV 掩码）", "text OR evidence_id 双重去重", "防泄漏扫描（禁键/禁标签字面量）"],
+    "cli": "python scripts/p3c_heldout_build.py build --report-dir <dir> --db <bench.db> --out docs/evaluation/p3c_heldout [--dup-ratio 0.12] [--seed 20261120]"
+  },
+  "conclusion": {
+    "can_8_reports_reach_100_new_unique": false,
+    "max_feasible_raw_from_8": 96,
+    "estimated_new_unique_from_8": {"extractive_or_offline": [67, 86], "llm_synthesis": [45, 53], "baseline_a": [36, 43], "baseline_b": [32, 39]},
+    "verdict": "8 篇无法保证产出 ≥100 条新唯一 claim：即使最宽松的 extractive 路线，原始 Finding 上限 96，去重后预计 67-86；llm 合成路线原始仅 ~56，新唯一 45-53。",
+    "recommendation": [
+      "按原计划先跑第一批 8 篇作为 gate；若新唯一 <100，停下并报告，不直接扩到 15 篇。",
+      "目标 100-120 条：extractive 约需 11-13 篇，llm 合成约需 17-20 篇。",
+      "目标 150-200 条：extractive 约需 16-21 篇，llm 合成约需 25-33 篇。",
+      "结构性上限：本地仅 5 个 seed / 15 份语料，重复跑同一语料新增事实递减；要稳定支撑 150-200 条 held-out，应先新增 task seed 与 hash-pinned 本地语料，而不是单纯重复既有 5 问。",
+      "若需 0 API 补充样本：可从既有 DB 第二梯队 535 条文本未重复 claim 切片，但须再过双重去重与复发检查。"
+    ]
+  },
+  "evidence": {
+    "commands": [
+      "git log --oneline -5（HEAD=8c55d63）",
+      "python -c sqlite3 mode=ro: SELECT name FROM sqlite_master; SELECT COUNT(*) per table; SELECT id,question_id,budget FROM runs",
+      "python scripts/p3c_expand_build.py inventory（dev 池盘点，既有脚本）",
+      "judge_report_support.parse_report_markdown 解析 reports/p8-closeout-p{2,3,-offline}/*.md",
+      "reports/bench-p8-round4/scorecard.json: task_id -> run_id 映射",
+      "reports/p8-closeout-p3/summary.json: synthesis prompt/completion tokens",
+      "reports/p8-baseline-full-mock/prompt_audit.json: 语料/检索字符数",
+      "reports/p8-baseline-full/run1/{baseline_a,baseline_b}/*.json: 基线记录 claim 数",
+      "pytest tests/unit/test_p3c_heldout_build.py -q（21 passed）"
+    ],
+    "scripts_in_workspace": ["inventory_calc.py", "eligible_pool.py", "scan_dbs.py", "overlap_scan.py", "inspect_db.py"]
+  }
+}
