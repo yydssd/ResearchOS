@@ -1,0 +1,86 @@
+{
+  "id": "aioir_010",
+  "question": "Does a one-stage illumination-guided Transformer outperform multi-stage Retinex CNNs across low-light benchmarks?",
+  "domain": "image restoration",
+  "notes": "New seed task (2026-11-20). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "retinexformer",
+      "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+      "path": "data/pdfs/v1-bc2f72ef7d4a.pdf",
+      "sha256": "bc2f72ef7d4acd723174be7f25b3b887d00ac2336116b5ad26ba892864d245b9",
+      "arxiv_id": "2303.06705",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2303.06705",
+      "pdf_url": "https://arxiv.org/pdf/2303.06705",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v4"
+    }
+  ],
+  "required_source_keys": [
+    "retinexformer"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "Retinexformer significantly outperforms state-of-the-art methods on thirteen benchmarks.",
+      "source_key": "retinexformer",
+      "must_match": [
+        "thirteen benchmarks"
+      ],
+      "loose_match": {
+        "numbers": [],
+        "any_of": [
+          "thirteen",
+          "benchmarks"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "Against SNR-Net, Retinexformer gains 0.55 dB on LOL-v1 and 1.32 dB on LOL-v2-real.",
+      "source_key": "retinexformer",
+      "must_match": [
+        "0.55 dB",
+        "LOL-v1"
+      ],
+      "loose_match": {
+        "numbers": [
+          "0.55",
+          "1.32"
+        ],
+        "any_of": [
+          "SNR-Net",
+          "LOL-v1"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "Against SOTA Retinex-based methods, Retinexformer yields a 4.30 dB improvement on LOL-v1.",
+      "source_key": "retinexformer",
+      "must_match": [
+        "4.30 dB",
+        "LOL-v1"
+      ],
+      "loose_match": {
+        "numbers": [
+          "4.30"
+        ],
+        "any_of": [
+          "LOL-v1",
+          "Retinex"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "one-stage vs multi-stage Retinex pipelines",
+    "different low-light benchmarks"
+  ],
+  "expected_contradictions": []
+}

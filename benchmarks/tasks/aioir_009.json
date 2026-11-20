@@ -1,0 +1,91 @@
+{
+  "id": "aioir_009",
+  "question": "Can an activation-free simple CNN (SimpleGate + SCA) reach PSNR competitive with attention restorers on SIDD and GoPro at a fraction of the compute?",
+  "domain": "image restoration",
+  "notes": "New seed task (2026-11-20). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "nafnet",
+      "title": "Simple Baselines for Image Restoration",
+      "path": "data/pdfs/v1-18c5926879e4.pdf",
+      "sha256": "18c5926879e4f2a193b4a58386a3e24075ee96a34ee22969d0b7a9c74bf538ca",
+      "arxiv_id": "2204.04676",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2204.04676",
+      "pdf_url": "https://arxiv.org/pdf/2204.04676",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v4"
+    }
+  ],
+  "required_source_keys": [
+    "nafnet"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "NAFNet achieves 33.69 dB PSNR on GoPro, exceeding previous SOTA by 0.38 dB with only 8.4% of its computational costs.",
+      "source_key": "nafnet",
+      "must_match": [
+        "33.69 dB",
+        "GoPro"
+      ],
+      "loose_match": {
+        "numbers": [
+          "33.69",
+          "0.38",
+          "8.4"
+        ],
+        "any_of": [
+          "GoPro",
+          "PSNR"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "NAFNet achieves 40.30 dB PSNR on SIDD, exceeding previous SOTA by 0.28 dB with less than half its computational costs.",
+      "source_key": "nafnet",
+      "must_match": [
+        "40.30 dB",
+        "SIDD"
+      ],
+      "loose_match": {
+        "numbers": [
+          "40.30",
+          "0.28"
+        ],
+        "any_of": [
+          "SIDD",
+          "PSNR"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "NAFNet exceeds Restormer by 0.28 dB with only a fraction of its computational cost.",
+      "source_key": "nafnet",
+      "must_match": [
+        "0.28 dB",
+        "Restormer"
+      ],
+      "loose_match": {
+        "numbers": [
+          "0.28"
+        ],
+        "any_of": [
+          "Restormer",
+          "computational"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "CNN vs attention backbones",
+    "different compute budgets"
+  ],
+  "expected_contradictions": []
+}

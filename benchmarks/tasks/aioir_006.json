@@ -1,0 +1,88 @@
+{
+  "id": "aioir_006",
+  "question": "Does Restormer's global channel-attention Transformer match or beat task-specific restoration backbones on deraining, deblurring, and denoising without per-task modeling?",
+  "domain": "image restoration",
+  "notes": "New seed task (2026-11-20). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "restormer",
+      "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+      "path": "data/pdfs/v1-fed6eabacf50.pdf",
+      "sha256": "fed6eabacf50fb5f4159ed49ff8f0da1632e3fbc9ef0ff0c19c995e0b50c185d",
+      "arxiv_id": "2111.09881",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2111.09881",
+      "pdf_url": "https://arxiv.org/pdf/2111.09881",
+      "license": "CC BY-NC-SA 4.0",
+      "license_href": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "version": "v2"
+    }
+  ],
+  "required_source_keys": [
+    "restormer"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "Averaged across five datasets, Restormer advances state-of-the-art by 1.05 dB.",
+      "source_key": "restormer",
+      "must_match": [
+        "1.05 dB",
+        "state-of-the-art"
+      ],
+      "loose_match": {
+        "numbers": [
+          "1.05"
+        ],
+        "any_of": [
+          "state-of-the-art",
+          "Restormer"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "Compared to Uformer, Restormer provides a 1.01 dB PSNR gain.",
+      "source_key": "restormer",
+      "must_match": [
+        "1.01 dB",
+        "Uformer"
+      ],
+      "loose_match": {
+        "numbers": [
+          "1.01"
+        ],
+        "any_of": [
+          "Uformer",
+          "PSNR"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "At noise level 50 on Urban100, Restormer yields a 0.37 dB gain over DRUNet.",
+      "source_key": "restormer",
+      "must_match": [
+        "0.37 dB",
+        "Urban100"
+      ],
+      "loose_match": {
+        "numbers": [
+          "0.37"
+        ],
+        "any_of": [
+          "DRUNet",
+          "Urban100"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "different restoration backbones",
+    "different training datasets"
+  ],
+  "expected_contradictions": []
+}

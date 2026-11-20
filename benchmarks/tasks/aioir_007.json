@@ -1,0 +1,91 @@
+{
+  "id": "aioir_007",
+  "question": "Do non-overlapping LeWin window self-attention with a learnable multi-scale modulator outperform CNN/UNet-family backbones on denoising, deblurring, defocus deblurring, and deraining?",
+  "domain": "image restoration",
+  "notes": "New seed task (2026-11-20). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "uformer",
+      "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+      "path": "data/pdfs/v1-d558950eb9f8.pdf",
+      "sha256": "d558950eb9f8376754c88512687528858ad1a9e5bd7b2ed619b46bf6b684b13d",
+      "arxiv_id": "2106.03106",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2106.03106",
+      "pdf_url": "https://arxiv.org/pdf/2106.03106",
+      "license": "arXiv non-exclusive distribution license 1.0",
+      "license_href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+      "version": "v2"
+    }
+  ],
+  "required_source_keys": [
+    "uformer"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "Uformer outperforms NBNet by 0.14 dB on SIDD and 0.09 dB on DND.",
+      "source_key": "uformer",
+      "must_match": [
+        "0.14 dB",
+        "SIDD"
+      ],
+      "loose_match": {
+        "numbers": [
+          "0.14",
+          "0.09"
+        ],
+        "any_of": [
+          "NBNet",
+          "SIDD",
+          "DND"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "Uformer beats the previous best model by 1.04 dB on the defocus deblurring task.",
+      "source_key": "uformer",
+      "must_match": [
+        "1.04 dB",
+        "defocus deblurring"
+      ],
+      "loose_match": {
+        "numbers": [
+          "1.04"
+        ],
+        "any_of": [
+          "defocus",
+          "deblurring"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "On the SPAD deraining dataset, Uformer reaches 47.84 dB PSNR, a 3.74 dB gain over previous SOTA.",
+      "source_key": "uformer",
+      "must_match": [
+        "47.84 dB",
+        "SPAD"
+      ],
+      "loose_match": {
+        "numbers": [
+          "47.84",
+          "3.74"
+        ],
+        "any_of": [
+          "SPAD",
+          "deraining"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "different window-attention designs",
+    "different benchmark splits"
+  ],
+  "expected_contradictions": []
+}

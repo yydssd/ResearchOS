@@ -29,7 +29,15 @@ def main() -> int:
     parser.add_argument("--tasks", type=Path, default=DEFAULT_TASKS)
     parser.add_argument("--scorecard", type=Path, default=DEFAULT_SCORECARD)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument(
+        "--max-claims",
+        type=int,
+        default=12,
+        help="Maximum report claims per task (default: 12, unchanged from baseline).",
+    )
     args = parser.parse_args()
+    if args.max_claims < 1:
+        parser.error("--max-claims must be a positive integer (>= 1)")
 
     args.out.mkdir(parents=True, exist_ok=True)
     init_db(f"sqlite:///{args.db.as_posix()}")
@@ -50,7 +58,7 @@ def main() -> int:
                 continue
             task = tasks[task_id]
             check = check_citations(session, graph)
-            report = render_research_report(graph, task=task)
+            report = render_research_report(graph, task=task, max_claims=args.max_claims)
             (args.out / f"{task_id}.md").write_text(report, encoding="utf-8")
             report_metric = report_metrics(graph, task, check)
             ledger_metric = ledger_metrics(graph, task)

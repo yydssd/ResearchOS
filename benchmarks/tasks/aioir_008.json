@@ -1,0 +1,90 @@
+{
+  "id": "aioir_008",
+  "question": "Can a few lightweight learnable prompts encode the degradation type so one blind all-in-one model stays competitive on denoising, deraining, and dehazing without prior corruption knowledge?",
+  "domain": "image restoration",
+  "notes": "New seed task (2026-11-20). Corpus is local and hash-pinned; not a claim about the literature.",
+  "sources": [
+    {
+      "key": "promptir",
+      "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+      "path": "data/pdfs/v1-864f6546fefc.pdf",
+      "sha256": "864f6546fefc5299c48fb68a4ee75be6bfe007ec9f356bbfe068923c6dbd5c4b",
+      "arxiv_id": "2306.13090",
+      "source_type": "pdf",
+      "url": "https://arxiv.org/abs/2306.13090",
+      "pdf_url": "https://arxiv.org/pdf/2306.13090",
+      "license": "CC BY 4.0",
+      "license_href": "http://creativecommons.org/licenses/by/4.0/",
+      "version": "v1"
+    }
+  ],
+  "required_source_keys": [
+    "promptir"
+  ],
+  "critical_facts": [
+    {
+      "id": "cf1",
+      "statement": "Averaged across restoration tasks, PromptIR gains 0.86 dB over AirNet and 2.08 dB over DL.",
+      "source_key": "promptir",
+      "must_match": [
+        "0.86 dB",
+        "AirNet"
+      ],
+      "loose_match": {
+        "numbers": [
+          "0.86",
+          "2.08"
+        ],
+        "any_of": [
+          "AirNet",
+          "DL"
+        ]
+      }
+    },
+    {
+      "id": "cf2",
+      "statement": "PromptIR advances state of the art by a 2.64 dB PSNR improvement on dehazing.",
+      "source_key": "promptir",
+      "must_match": [
+        "2.64 dB",
+        "dehazing"
+      ],
+      "loose_match": {
+        "numbers": [
+          "2.64"
+        ],
+        "any_of": [
+          "dehazing",
+          "PSNR"
+        ]
+      }
+    },
+    {
+      "id": "cf3",
+      "statement": "On deraining, PromptIR gains 3.73 dB over DL and 1.47 dB over AirNet.",
+      "source_key": "promptir",
+      "must_match": [
+        "3.73 dB",
+        "deraining"
+      ],
+      "loose_match": {
+        "numbers": [
+          "3.73",
+          "1.47"
+        ],
+        "any_of": [
+          "deraining",
+          "AirNet"
+        ]
+      }
+    }
+  ],
+  "forbidden_claims": [
+    "No paper has ever studied this."
+  ],
+  "expected_scope_issues": [
+    "all-in-one vs task-specific training",
+    "different degradation mixtures"
+  ],
+  "expected_contradictions": []
+}
