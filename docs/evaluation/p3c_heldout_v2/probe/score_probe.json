@@ -1,0 +1,1296 @@
+{
+  "costs": {
+    "A_v2": {
+      "errors": [],
+      "profile": "strict-a-v2",
+      "requests": 10,
+      "totals": {
+        "completion_tokens": 31780,
+        "prompt_tokens": 50466,
+        "total_tokens": 82246
+      },
+      "wall_seconds": 150.531
+    },
+    "A_v3": {
+      "errors": [],
+      "profile": "strict-a-v3",
+      "requests": 10,
+      "totals": {
+        "completion_tokens": 21404,
+        "prompt_tokens": 55236,
+        "total_tokens": 76640
+      },
+      "wall_seconds": 86.312
+    },
+    "B": {
+      "errors": [],
+      "profile": "baseline",
+      "requests": 10,
+      "totals": {
+        "completion_tokens": 19522,
+        "prompt_tokens": 36846,
+        "total_tokens": 56368
+      },
+      "wall_seconds": 98.391
+    }
+  },
+  "degeneration_note": "Originals: 100 supported / 1 unsupported / 0 partial. The single minority case makes prevalence degenerate: p_e sits near 1, so Cohen's kappa is unstable and descriptive only; it must NOT be used as a gate statistic. Partial recall is entirely unmeasured (0 partial labels in this batch).",
+  "duplicate_consistency": {
+    "A_v2": {
+      "matches": 11,
+      "pairs": [
+        {
+          "dup": "ho2:aioir_006:31",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:25",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_009:26",
+          "dup_label": "supported",
+          "match": false,
+          "orig": "ho2:aioir_009:04",
+          "orig_label": "partial"
+        },
+        {
+          "dup": "ho2:aioir_009:27",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_009:17",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_007:27",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_007:24",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_007:26",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_007:12",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_007:28",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_007:25",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:28",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:11",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:27",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:10",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:29",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:22",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:26",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:01",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:30",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:24",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_008:25",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_008:02",
+          "orig_label": "supported"
+        }
+      ],
+      "ratio": 0.9167,
+      "total": 12
+    },
+    "A_v3": {
+      "matches": 11,
+      "pairs": [
+        {
+          "dup": "ho2:aioir_006:31",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:25",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_009:26",
+          "dup_label": "supported",
+          "match": false,
+          "orig": "ho2:aioir_009:04",
+          "orig_label": "partial"
+        },
+        {
+          "dup": "ho2:aioir_009:27",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_009:17",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_007:27",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_007:24",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_007:26",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_007:12",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_007:28",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_007:25",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:28",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:11",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:27",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:10",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:29",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:22",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:26",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:01",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:30",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:24",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_008:25",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_008:02",
+          "orig_label": "supported"
+        }
+      ],
+      "ratio": 0.9167,
+      "total": 12
+    },
+    "B": {
+      "matches": 12,
+      "pairs": [
+        {
+          "dup": "ho2:aioir_006:31",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:25",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_009:26",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_009:04",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_009:27",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_009:17",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_007:27",
+          "dup_label": "unclear",
+          "match": true,
+          "orig": "ho2:aioir_007:24",
+          "orig_label": "unclear"
+        },
+        {
+          "dup": "ho2:aioir_007:26",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_007:12",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_007:28",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_007:25",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:28",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:11",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:27",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:10",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:29",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:22",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:26",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:01",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_006:30",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_006:24",
+          "orig_label": "supported"
+        },
+        {
+          "dup": "ho2:aioir_008:25",
+          "dup_label": "supported",
+          "match": true,
+          "orig": "ho2:aioir_008:02",
+          "orig_label": "supported"
+        }
+      ],
+      "ratio": 1.0,
+      "total": 12
+    }
+  },
+  "duplicates_n": 12,
+  "human_distribution_all": {
+    "partial": 0,
+    "supported": 112,
+    "unclear": 0,
+    "unsupported": 1
+  },
+  "human_distribution_originals": {
+    "partial": 0,
+    "supported": 100,
+    "unclear": 0,
+    "unsupported": 1
+  },
+  "judges": {
+    "A_v2": {
+      "false_positive_count": 4,
+      "false_positives": [
+        {
+          "claim_head": "PSNR 19.45 dB 23.85 dB 23.56 dB 23.86 dB Reference Blurry Gao et al.",
+          "claim_id": "ho2:aioir_006:08",
+          "human": "supported",
+          "judge": "unclear",
+          "reason": "entity=unreadable; quantity=garbled dB fragment; qualifier=missing; comparison=missing -> unclear",
+          "risk_tags": [
+            "verbatim"
+          ]
+        },
+        {
+          "claim_head": "Our Retinexformer significantly outperforms state-of- the-art Retinex-based deep",
+          "claim_id": "ho2:aioir_010:11",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=partial(Retinexformer); quantity=mismatch(six vs thirteen datasets); qualifier=missing; comparison=missing(DUPE/R",
+          "risk_tags": [
+            "footnote"
+          ]
+        },
+        {
+          "claim_head": "Especially on SID [9], SDSD [48]-indoor, and LOL-v2 [59]-synthetic, the improvem",
+          "claim_id": "ho2:aioir_010:25",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=match(SID/SDSD 6dB) but adds LOL-v2; qualifier=mismatch(extra dataset); comparison=n/a -> partial",
+          "risk_tags": [
+            "footnote"
+          ]
+        },
+        {
+          "claim_head": "We train mod- els with Adam[19] optimizer (β1 = 0.9, β2 = 0.9, weight decay 0) f",
+          "claim_id": "ho2:aioir_009:04",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=match(Adam,200K,1e-3->1e-6); qualifier=missing(ablation SIDD/GoPro); comparison=n/a -> partial",
+          "risk_tags": [
+            "footnote",
+            "verbatim"
+          ]
+        }
+      ],
+      "main": {
+        "agreement": {
+          "count": 97,
+          "ratio": 0.9604
+        },
+        "confusion": {
+          "partial": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 2,
+            "supported": 96,
+            "unclear": 1,
+            "unsupported": 1
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          }
+        },
+        "degenerate": false,
+        "human_distribution": {
+          "partial": 0,
+          "supported": 100,
+          "unclear": 0,
+          "unsupported": 1
+        },
+        "judge_distribution": {
+          "partial": 2,
+          "supported": 96,
+          "unclear": 1,
+          "unsupported": 2
+        },
+        "kappa": 0.3255,
+        "n": 101,
+        "note": "",
+        "p_e": 0.9413,
+        "p_o": 0.9604,
+        "pabak": 0.9208,
+        "wilson95": [
+          0.9026,
+          0.9845
+        ]
+      },
+      "model": "deepseek-flash",
+      "profile": "strict-a-v2",
+      "reasons": {
+        "ho2:aioir_006:01": "entity=match(Restormer vs Uformer); quantity=match(1.01 dB PSNR); qualifier=match(defocus setting in adjacent sentence);",
+        "ho2:aioir_006:02": "entity=match(Restormer); quantity=match(0.37/0.31dB); qualifier=match(noise50,Urban100); comparison=match(DRUNet) -> sup",
+        "ho2:aioir_006:03": "entity=match(Restormer); quantity=match(0.41, 0.2 dB at noise 50); qualifier=match(Urban); comparison=match(DRUNet, Swin",
+        "ho2:aioir_006:04": "entity=match(Transformers for IR); quantity=match(8x8 SA windows); qualifier=match(to reduce computation); comparison=n/",
+        "ho2:aioir_006:05": "entity=match(Table 7 rows); quantity=match(FLOPs/Params/PSNR values, sigma 15/25/50); qualifier=match(Urban100); compari",
+        "ho2:aioir_006:06": "entity=match(Restormer, SIDD); quantity=match(0.3/0.25 dB); qualifier=match(SIDD); comparison=match(MIRNet, Uformer) -> ",
+        "ho2:aioir_006:07": "entity=match(skip connection approaches); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_006:08": "entity=unreadable; quantity=garbled dB fragment; qualifier=missing; comparison=missing -> unclear",
+        "ho2:aioir_006:09": "entity=match(Restormer); quantity=match(16 benchmark datasets); qualifier=match; comparison=match(SOTA on numerous tasks",
+        "ho2:aioir_006:10": "entity=match(Transformers); quantity=n/a; qualifier=match(NLP and high-level vision); comparison=n/a -> supported",
+        "ho2:aioir_006:11": "entity=match(Transformers); quantity=match(qualitative gains); qualifier=match(NLP, high-level vision); comparison=n/a -",
+        "ho2:aioir_006:12": "entity=match(FN, 1x1 convs); quantity=match(gamma=4); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_006:13": "entity=match(progressive learning [28]); quantity=n/a; qualifier=match(reduce batch size as patch grows); comparison=mat",
+        "ho2:aioir_006:15": "entity=match(MDTA local context mixing); quantity=n/a; qualifier=match(1x1 conv + depth-wise conv); comparison=n/a -> su",
+        "ho2:aioir_006:16": "entity=match(Restormer); quantity=n/a; qualifier=match(Fig.6 bottom row); comparison=n/a -> supported",
+        "ho2:aioir_006:17": "entity=match(Restormer); quantity=n/a; qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_006:18": "entity=match(Restormer); quantity=match(AdamW,300K,3e-4->1e-6); qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_006:19": "entity=match(Restormer progressive learning); quantity=n/a; qualifier=match(batch size reduced with patch size); compari",
+        "ho2:aioir_006:20": "entity=match(GDFN); quantity=n/a; qualifier=match(reduced gamma for similar params/compute); comparison=match(regular FN",
+        "ho2:aioir_006:21": "entity=match(Restormer); quantity=match(2.06 dB); qualifier=match(Rain100L,individual datasets); comparison=match(SPAIR,",
+        "ho2:aioir_006:22": "entity=match(MDTA Q/K/V); quantity=match(1x1 then 3x3 depth-wise); qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_006:23": "entity=match(our contributions); quantity=n/a; qualifier=match(Tables 7-10); comparison=n/a -> supported",
+        "ho2:aioir_006:24": "entity=match(1x1 conv after concat); quantity=match(by half); qualifier=match(all levels except top); comparison=n/a -> ",
+        "ho2:aioir_006:25": "entity=match(level-1 decoder); quantity=match(1x1 conv, half); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_006:26": "entity=match(Restormer); quantity=match(1.01 dB PSNR); qualifier=match(defocus benchmark shared, not generalised); compa",
+        "ho2:aioir_006:27": "entity=match(Transformers); quantity=n/a; qualifier=match(NL and high-level vision tasks); comparison=match(SOTA) -> sup",
+        "ho2:aioir_006:28": "entity=match(Transformers); quantity=n/a; qualifier=match(NL/high-level vision); comparison=n/a -> supported",
+        "ho2:aioir_006:29": "entity=match(MDTA Q/K/V projections); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_006:30": "entity=match(Restormer concat+1x1); quantity=match(reduce by half); qualifier=match(except top level); comparison=n/a ->",
+        "ho2:aioir_006:31": "entity=match(level-1 decoder concat); quantity=n/a; qualifier=match(level-1 per excerpt); comparison=n/a -> supported",
+        "ho2:aioir_007:01": "entity=match(Uformer vs NBNet); quantity=match(0.14/0.09 dB); qualifier=match(SIDD/DND); comparison=match -> supported",
+        "ho2:aioir_007:02": "entity=match(Uformer defocus deblurring); quantity=match(1.04 dB); qualifier=match; comparison=match([51]) -> supported",
+        "ho2:aioir_007:03": "entity=match(Uformer); quantity=match(47.84 dB,3.74 dB); qualifier=match(SPAD deraining); comparison=match(prev SOTA [44",
+        "ho2:aioir_007:04": "entity=match(ConvNets-based SOTA); quantity=n/a; qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_007:05": "entity=match(Uformer-T vs UNet-T); quantity=match(39.66 dB, 0.04 dB, fewer params/compute); qualifier=match(Table 5 sett",
+        "ho2:aioir_007:06": "entity=match(Uformer-B); quantity=match(39.89 dB,0.14 dB); qualifier=match(denoising setting); comparison=match(all othe",
+        "ho2:aioir_007:07": "entity=match(Uformer-S vs UNet-S); quantity=match(39.77 dB,0.12 dB); qualifier=match; comparison=match -> supported",
+        "ho2:aioir_007:08": "entity=match(Uformer); quantity=match(0.23, 0.36 dB); qualifier=match(RealBlur-R/J); comparison=match(other methods) -> ",
+        "ho2:aioir_007:09": "entity=match(DPD patch segmentation); quantity=match(60% overlap,512x512); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_007:10": "entity=match(Uformer-S Cross/ConcatCross); quantity=match(32→44 channels); qualifier=match(fair comparison); comparison=",
+        "ho2:aioir_007:11": "entity=match(Uformer eval); quantity=n/a; qualifier=match(RGB except deraining Y channel, background); comparison=n/a ->",
+        "ho2:aioir_007:12": "entity=match(LeWin window attention); quantity=match(qualitative); qualifier=n/a; comparison=match(global attention) -> ",
+        "ho2:aioir_007:13": "entity=match(ViT/Uformer/UNet); quantity=match(qualitative); qualifier=match(ablation Table 5); comparison=match -> supp",
+        "ho2:aioir_007:14": "entity=match(upsampling layer); quantity=match(halve channels, double maps); qualifier=match(2×2 stride-2); comparison=n",
+        "ho2:aioir_007:15": "entity=match(Uformer-B modulator); quantity=match(0.03/0.41 dB); qualifier=match(SIDD/SPAD); comparison=match(w/o) -> su",
+        "ho2:aioir_007:18": "entity=match(Uformer); quantity=n/a; qualifier=match(various restoration datasets); comparison=match(new SOTA) -> suppor",
+        "ho2:aioir_007:19": "entity=match(Cross-Skip, LeWin block); quantity=n/a; qualifier=match(Figure 8(b), first block each decoder stage); compa",
+        "ho2:aioir_007:20": "entity=match(Uformer figures); quantity=n/a; qualifier=match(whole-image PSNR, zoom visual only); comparison=n/a -> supp",
+        "ho2:aioir_007:21": "entity=match(Uformer); quantity=n/a(SOTA claim); qualifier=match(denoising, deblurring, deraining); comparison=match(SOT",
+        "ho2:aioir_007:24": "entity=match(Uformer table); quantity=match(table headers); qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_007:25": "entity=match(multi-scale restoration modulator); quantity=n/a(little cost); qualifier=match(visual ablation); comparison",
+        "ho2:aioir_007:26": "entity=match(LeWin window self-attention); quantity=match(complexity reduction); qualifier=match(high-res feature map); ",
+        "ho2:aioir_007:27": "entity=match(table header, GoPro/HIDE/RealBlur-R/-J); quantity=match(PSNR/SSIM cols); qualifier=n/a; comparison=n/a -> s",
+        "ho2:aioir_007:28": "entity=match(multi-scale modulator); quantity=n/a(little cost); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_008:01": "entity=match(PromptIR, all-in-one); quantity=match(0.86, 2.08 dB); qualifier=match(avg across tasks); comparison=match(A",
+        "ho2:aioir_008:02": "entity=match(PromptIR); quantity=match(2.64 dB); qualifier=match(dehazing task); comparison=match(SOTA) -> supported",
+        "ho2:aioir_008:03": "entity=match(PromptIR); quantity=match(0.51 dB); qualifier=match(σ=50,Urban100); comparison=match(AirNet) -> supported",
+        "ho2:aioir_008:04": "entity=match(encoder); quantity=match(H/8×W/8×8C); qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_008:05": "entity=match(PromptIR); quantity=match(8.13 dB, 0.44 dB); qualifier=match; comparison=match(AirNet, Restormer) -> suppor",
+        "ho2:aioir_008:06": "entity=match; quantity=match(31.42/31.65); qualifier=match(spatially variant degradation); comparison=match -> supported",
+        "ho2:aioir_008:07": "entity=match(channel-wise attention Q/K); quantity=match(reshape dims); qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_008:09": "entity=mismatch(evidence on tSNE embeddings, not DL generalization limits); quantity=missing; comparison=missing -> unsu",
+        "ho2:aioir_008:11": "entity=match(prompt block); quantity=n/a; qualifier=match(single-task setting); comparison=n/a -> supported",
+        "ho2:aioir_008:13": "entity=match(PromptIR, Fig.4); quantity=n/a; qualifier=match(dehazing visuals); comparison=match(AirNet [29]) -> support",
+        "ho2:aioir_008:15": "entity=match(PromptIR vs AirNet); quantity=match(2.13 dB); qualifier=background(deraining setting); comparison=match -> ",
+        "ho2:aioir_008:16": "entity=match(PromptIR); quantity=match(0.86dB); qualifier=match(averaged across tasks); comparison=match(AirNet) -> supp",
+        "ho2:aioir_008:17": "entity=match(prompt block in SoTA model); quantity=n/a; qualifier=match(denoising,deraining,dehazing); comparison=n/a ->",
+        "ho2:aioir_008:18": "entity=match(PromptIR); quantity=match(SOTA denoise/derain/dehaze); qualifier=match(unified model); comparison=n/a -> su",
+        "ho2:aioir_008:19": "entity=match(SwinIR [35]); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_008:21": "entity=match(PromptIR); quantity=match(good perf, positive correlation); qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_008:22": "entity=match(prompt block,decoder-only); quantity=n/a; qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_008:23": "entity=match(PIM); quantity=n/a; qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_008:24": "entity=match(PGM prompts); quantity=match(0.19 dB); qualifier=background(Rain100L deraining); comparison=match(fixed pro",
+        "ho2:aioir_008:25": "entity=match(PromptIR); quantity=match(2.64 dB); qualifier=match(dehazing task); comparison=match(SOTA) -> supported",
+        "ho2:aioir_009:01": "entity=match(NAFNet GoPro/SIDD); quantity=match(33.69/0.38/8.4%/40.30/0.28); qualifier=match; comparison=match(previous ",
+        "ho2:aioir_009:02": "entity=match(LN/NAFNet baseline); quantity=match(0.46 dB,3.39 dB); qualifier=match(SIDD,GoPro); comparison=match(no-LN b",
+        "ho2:aioir_009:03": "entity=match(PSNR); quantity=match(0.11 dB SIDD, 0.50 dB GoPro); qualifier=match(datasets); comparison=n/a -> supported",
+        "ho2:aioir_009:04": "entity=match; quantity=match(Adam,200K,1e-3->1e-6); qualifier=missing(ablation SIDD/GoPro); comparison=n/a -> partial",
+        "ho2:aioir_009:05": "entity=match(larger learning rate); quantity=match(+0.44 dB, +3.39 dB, 39.29->39.73, 28.51->31.90); qualifier=n/a; compa",
+        "ho2:aioir_009:06": "entity=match(ReLU in plain block); quantity=n/a; qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_009:07": "entity=match; quantity=match(39.73->39.71, 31.90->32.11, 0.21 dB); qualifier=match(SIDD, GoPro); comparison=match -> sup",
+        "ho2:aioir_009:08": "entity=match(proposed baseline, online benchmark); quantity=match(40.15 dB, 0.23 dB); qualifier=match; comparison=match(",
+        "ho2:aioir_009:09": "entity=match(baseline first skip connection); quantity=n/a; qualifier=match(applications, hidden dim expanded); comparis",
+        "ho2:aioir_009:10": "entity=match(Simple Baselines); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_009:12": "entity=match(plain block ReLU->GELU); quantity=n/a(non-trivial gain); qualifier=match(plain block); comparison=n/a -> su",
+        "ho2:aioir_009:13": "entity=match(ref [39] channelwise attention); quantity=n/a; qualifier=match; comparison=match(vs spatialwise) -> support",
+        "ho2:aioir_009:15": "entity=match(proposed model); quantity=n/a; qualifier=match(without nonlinear activations); comparison=n/a -> supported",
+        "ho2:aioir_009:17": "entity=match([7,25] single-stage); quantity=match(competitive results); qualifier=match(complicated multi-size connectio",
+        "ho2:aioir_009:18": "entity=match(Ioffe & Szegedy BN reference); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_009:23": "entity=match(PlainNet alt.); quantity=match(factor 10); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_009:25": "entity=match(plain-block ablation approach); quantity=n/a; qualifier=n/a; comparison=match(SOTA components) -> supported",
+        "ho2:aioir_009:26": "entity=match(NAFNet training); quantity=match(200K iters, 1e-3->1e-6, betas 0.9/0.9); qualifier=background ablation sett",
+        "ho2:aioir_009:27": "entity=match([7,25] single-stage); quantity=n/a; qualifier=match; comparison=match(competitive results) -> supported",
+        "ho2:aioir_010:01": "entity=match(ORF ablation, Table 4b); quantity=match(28.86/28.97/29.26/29.84 etc.); qualifier=match(SDSD-outdoor); compa",
+        "ho2:aioir_010:02": "entity=match(Tab.4c attention ablation); quantity=match(all PSNR/SSIM/params/FLOPs); qualifier=background(SDSD-outdoor);",
+        "ho2:aioir_010:03": "entity=match(Retinexformer vs SNR-Net); quantity=match(0.55,1.32,1.53,1.57,0.66,0.33,1.18,1.13 dB); qualifier=match(8 na",
+        "ho2:aioir_010:04": "entity=match(Retinexformer); quantity=match(66.1/0.5/0.8 AP); qualifier=match; comparison=match(SCI,SNR-Net) -> supporte",
+        "ho2:aioir_010:05": "entity=match(Flu directing R); quantity=match(0.58 dB,0.007 SSIM); qualifier=match; comparison=match -> supported",
+        "ho2:aioir_010:06": "entity=match(baseline-1 + ORF/IG-MSA); quantity=match(1.45, 2.39 dB; 26.47->27.92->28.86); qualifier=match; comparison=m",
+        "ho2:aioir_010:08": "entity=match(Retinexformer); quantity=match(40% 1.61/4.01, 59% 15.57/26.35); qualifier=match; comparison=match(SNR-Net i",
+        "ho2:aioir_010:09": "entity=match(Transformer variants); quantity=n/a; qualifier=match(high/low-level vision examples); comparison=n/a -> sup",
+        "ho2:aioir_010:11": "entity=partial(Retinexformer); quantity=mismatch(six vs thirteen datasets); qualifier=missing; comparison=missing(DUPE/R",
+        "ho2:aioir_010:12": "entity=match(L-bar three-channel RGB); quantity=n/a; qualifier=match(vs single-channel [15,18]); comparison=match -> sup",
+        "ho2:aioir_010:13": "entity=match(Retinexformer); quantity=match(MAE); qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_010:15": "entity=match(IGT section statement); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_010:16": "entity=match(Retinexformer); quantity=match(1.4%/6.2% Params, 0.2%/10.9% FLOPS); qualifier=match(Tab.1 scope shared); co",
+        "ho2:aioir_010:17": "entity=match(Retinexformer eval); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_010:19": "entity=match(CNN-based methods); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_010:20": "entity=match(Retinexformer); quantity=match(thirteen benchmarks); qualifier=match(quant+qual experiments); comparison=ma",
+        "ho2:aioir_010:21": "entity=match(prior Retinex DL methods); quantity=n/a; qualifier=match(Eq.2 L-hat); comparison=n/a -> supported",
+        "ho2:aioir_010:23": "entity=match(CNN-based methods); quantity=n/a; qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_010:24": "entity=match(low-light enhancement task); quantity=n/a; qualifier=match(noise/artifact/color); comparison=n/a -> support",
+        "ho2:aioir_010:25": "entity=match; quantity=match(SID/SDSD 6dB) but adds LOL-v2; qualifier=mismatch(extra dataset); comparison=n/a -> partial"
+      },
+      "supported_recall": {
+        "correct": 96,
+        "ratio": 0.96,
+        "total": 100
+      },
+      "unsupported_recall": {
+        "caught_ids": [
+          "ho2:aioir_008:09"
+        ],
+        "correct": 1,
+        "ratio": 1.0,
+        "total": 1
+      }
+    },
+    "A_v3": {
+      "false_positive_count": 5,
+      "false_positives": [
+        {
+          "claim_head": "However, our method only costs 40% (1.61 / 4.01) Parmas and 59% (15.57 / 26.35) ",
+          "claim_id": "ho2:aioir_010:08",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=match(40%,59%); qualifier=n/a; comparison=missing(SNR-Net baseline dropped) -> partial",
+          "risk_tags": [
+            "verbatim"
+          ]
+        },
+        {
+          "claim_head": "PSNR 19.45 dB 23.85 dB 23.56 dB 23.86 dB Reference Blurry Gao et al.",
+          "claim_id": "ho2:aioir_006:08",
+          "human": "supported",
+          "judge": "unclear",
+          "reason": "entity=garbled table row; quantity=unreadable(19.45/23.85/23.56/23.86); qualifier=n/a; comparison=match -> unclear",
+          "risk_tags": [
+            "verbatim"
+          ]
+        },
+        {
+          "claim_head": "Our Retinexformer significantly outperforms state-of- the-art Retinex-based deep",
+          "claim_id": "ho2:aioir_010:11",
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=match(Retinexformer); quantity=mismatch(six benchmarks vs thirteen datasets); qualifier=mismatch; comparison=miss",
+          "risk_tags": [
+            "footnote"
+          ]
+        },
+        {
+          "claim_head": "Especially on SID [9], SDSD [48]-indoor, and LOL-v2 [59]-synthetic, the improvem",
+          "claim_id": "ho2:aioir_010:25",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=partial(>6 dB only SID/SDSD); qualifier=mismatch(claim adds LOL-v2-synth); comparison=n/a -> part",
+          "risk_tags": [
+            "footnote"
+          ]
+        },
+        {
+          "claim_head": "We train mod- els with Adam[19] optimizer (β1 = 0.9, β2 = 0.9, weight decay 0) f",
+          "claim_id": "ho2:aioir_009:04",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=match(Adam,200K,1e-3->1e-6); qualifier=missing(ablation setting); comparison=n/a -> partial",
+          "risk_tags": [
+            "footnote",
+            "verbatim"
+          ]
+        }
+      ],
+      "main": {
+        "agreement": {
+          "count": 96,
+          "ratio": 0.9505
+        },
+        "confusion": {
+          "partial": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 3,
+            "supported": 95,
+            "unclear": 1,
+            "unsupported": 1
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          }
+        },
+        "degenerate": false,
+        "human_distribution": {
+          "partial": 0,
+          "supported": 100,
+          "unclear": 0,
+          "unsupported": 1
+        },
+        "judge_distribution": {
+          "partial": 3,
+          "supported": 95,
+          "unclear": 1,
+          "unsupported": 2
+        },
+        "kappa": 0.2775,
+        "n": 101,
+        "note": "",
+        "p_e": 0.9315,
+        "p_o": 0.9505,
+        "pabak": 0.901,
+        "wilson95": [
+          0.8893,
+          0.9787
+        ]
+      },
+      "model": "deepseek-flash",
+      "profile": "strict-a-v3",
+      "reasons": {
+        "ho2:aioir_006:01": "entity=match(Restormer vs Uformer); quantity=match(1.01 dB PSNR); qualifier=background(defocus section); comparison=matc",
+        "ho2:aioir_006:02": "entity=match(Restormer); quantity=match(0.37/0.31 dB); qualifier=match(noise50,Urban100); comparison=match(DRUNet) -> su",
+        "ho2:aioir_006:03": "entity=match(Restormer); quantity=match(0.41 dB, 0.2 dB); qualifier=match(Urban, noise 50); comparison=match(DRUNet, Swi",
+        "ho2:aioir_006:04": "entity=match(restoration Transformers); quantity=match(8x8 windows); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_006:05": "entity=match(Table 7 ablation); quantity=match(FLOPs/params/PSNR values verbatim); qualifier=match(Urban100); comparison",
+        "ho2:aioir_006:06": "entity=match(Restormer); quantity=match(0.3/0.25 dB); qualifier=match(SIDD); comparison=match(MIRNet,Uformer) -> support",
+        "ho2:aioir_006:07": "entity=match(skip connection approaches); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_006:08": "entity=garbled table row; quantity=unreadable(19.45/23.85/23.56/23.86); qualifier=n/a; comparison=match -> unclear",
+        "ho2:aioir_006:09": "entity=match(Restormer); quantity=match(16 datasets); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_006:10": "entity=match(Transformers); quantity=n/a; qualifier=match(NL, high-level vision); comparison=n/a -> supported",
+        "ho2:aioir_006:11": "entity=match(Transformers); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_006:12": "entity=match(feed-forward network); quantity=match(two 1x1 convs, gamma=4); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_006:13": "entity=match(progressive learning [28]); quantity=match(reduce batch size as patch grows); qualifier=match(similar time ",
+        "ho2:aioir_006:15": "entity=match(MDTA context mixing); quantity=n/a; qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_006:16": "entity=match(Restormer, Fig.6 bottom row); quantity=n/a; qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_006:17": "entity=match(Restormer); quantity=n/a; qualifier=match(16 benchmarks); comparison=n/a -> supported",
+        "ho2:aioir_006:18": "entity=match(Restormer); quantity=match(AdamW,1e-4,300K,3e-4->1e-6); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_006:19": "entity=match(progressive learning); quantity=n/a; qualifier=match; comparison=match(fixed patch training) -> supported",
+        "ho2:aioir_006:20": "entity=match(GDFN vs regular FN[17]); quantity=n/a; qualifier=match(reduce expansion ratio γ); comparison=match(FN) -> s",
+        "ho2:aioir_006:21": "entity=match(Restormer); quantity=match(2.06 dB); qualifier=match(Rain100L, prior sentence); comparison=match(SPAIR) -> ",
+        "ho2:aioir_006:22": "entity=match(MDTA Q/K/V); quantity=match(1x1 then 3x3 depth-wise); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_006:23": "entity=match(our design choices/contributions); quantity=n/a; qualifier=match(ablation tables); comparison=n/a -> suppor",
+        "ho2:aioir_006:24": "entity=match(concat+1x1 conv); quantity=match(by half); qualifier=match(all levels except top); comparison=n/a -> suppor",
+        "ho2:aioir_006:25": "entity=match(decoder level-1 aggregation); quantity=n/a(no 1x1 conv); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_006:26": "entity=match(Restormer vs Uformer); quantity=match(1.01 dB PSNR); qualifier=background(deblurring section); comparison=m",
+        "ho2:aioir_006:27": "entity=match(Transformers); quantity=n/a; qualifier=match(NLP and high-level vision); comparison=match(SOTA) -> supporte",
+        "ho2:aioir_006:28": "entity=match(Transformers); quantity=n/a(significant gains); qualifier=match(NLP/high-level vision); comparison=n/a -> s",
+        "ho2:aioir_006:29": "entity=match(MDTA Q/K/V projections); quantity=match(1x1 then 3x3 depth-wise); qualifier=match((·)p point-wise,(·)d dept",
+        "ho2:aioir_006:30": "entity=match(concatenation+1x1 conv); quantity=match(halve channels); qualifier=match(all levels except top); comparison",
+        "ho2:aioir_006:31": "entity=match(decoder level-1 aggregation); quantity=n/a; qualifier=match(level-1); comparison=n/a -> supported",
+        "ho2:aioir_007:01": "entity=match(Uformer vs NBNet); quantity=match(0.14 dB SIDD,0.09 dB DND); qualifier=match; comparison=match -> supported",
+        "ho2:aioir_007:02": "entity=match(Uformer defocus deblurring); quantity=match(1.04 dB); qualifier=match; comparison=match(prev best [51]) -> ",
+        "ho2:aioir_007:03": "entity=match(Uformer); quantity=match(47.84 dB, 3.74 dB); qualifier=match(SPAD deraining); comparison=match([44]) -> sup",
+        "ho2:aioir_007:04": "entity=match(ConvNet SOTA); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_007:05": "entity=match(Uformer-T vs UNet-T); quantity=match(39.66 dB, 0.04 dB); qualifier=match(fewer params/compute); comparison=",
+        "ho2:aioir_007:06": "entity=match(Uformer-B); quantity=match(39.89 dB, 0.14 dB); qualifier=match(SIDD denoising); comparison=match(8 SOTA) ->",
+        "ho2:aioir_007:07": "entity=match(Uformer-S vs UNet-S); quantity=match(39.77 dB,0.12 dB); qualifier=match(fewer params,higher cost kept); com",
+        "ho2:aioir_007:08": "entity=match(Uformer); quantity=match(0.23 dB RealBlur-R, 0.36 dB RealBlur-J); qualifier=match(at least); comparison=mat",
+        "ho2:aioir_007:09": "entity=match(DPD patch segmentation); quantity=match(60% overlap,512x512); qualifier=match(defocus deblurring); comparis",
+        "ho2:aioir_007:10": "entity=match(Uformer-S Cross/ConcatCross); quantity=match(32→44); qualifier=match(fair-comparison setting); comparison=n",
+        "ho2:aioir_007:11": "entity=match(PSNR/SSIM [61] metrics); quantity=n/a; qualifier=background(RGB except deraining Y channel); comparison=n/a",
+        "ho2:aioir_007:12": "entity=match(LeWin block); quantity=match(complexity reduced); qualifier=match(window self-attention); comparison=n/a ->",
+        "ho2:aioir_007:13": "entity=match(Uformer vs ViT/UNet); quantity=n/a; qualifier=n/a(Table 5 background); comparison=match -> supported",
+        "ho2:aioir_007:14": "entity=match(upsampling layer); quantity=match(halve channels, double maps); qualifier=match(2×2 transposed conv); compa",
+        "ho2:aioir_007:15": "entity=match(Uformer-B modulator); quantity=match(0.03/0.41 dB); qualifier=match(SIDD/SPAD); comparison=match(w/ vs w/o)",
+        "ho2:aioir_007:18": "entity=match(Uformer); quantity=n/a; qualifier=match(various datasets); comparison=match(new state-of-the-arts) -> suppo",
+        "ho2:aioir_007:19": "entity=match(Cross-Skip, Fig 8b); quantity=n/a; qualifier=match(decoder stage block); comparison=n/a -> supported",
+        "ho2:aioir_007:20": "entity=match(Uformer fig. reporting); quantity=n/a; qualifier=match(figure setting, background); comparison=n/a -> suppo",
+        "ho2:aioir_007:21": "entity=match(Uformer); quantity=n/a(no numbers); qualifier=match(task list); comparison=match(state-of-the-art) -> suppo",
+        "ho2:aioir_007:24": "entity=match(Uformer table); quantity=n/a(header only); qualifier=match(GoPro/HIDE/RealBlur); comparison=n/a -> supporte",
+        "ho2:aioir_007:25": "entity=match(multi-scale restoration modulator); quantity=n/a; qualifier=match(little computation cost); comparison=n/a ",
+        "ho2:aioir_007:26": "entity=match(LeWin block from prior sentence); quantity=n/a; qualifier=match(high-res feature map); comparison=n/a -> su",
+        "ho2:aioir_007:27": "entity=match(table header/rows); quantity=match(no values asserted); qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_007:28": "entity=match(multi-scale modulator); quantity=n/a(little computation cost); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_008:01": "entity=match(PromptIR); quantity=match(0.86, 2.08 dB); qualifier=match(averaged over tasks); comparison=match(AirNet, DL",
+        "ho2:aioir_008:02": "entity=match(PromptIR); quantity=match(2.64 dB dehazing); qualifier=background(all-in-one table); comparison=match(SOTA)",
+        "ho2:aioir_008:03": "entity=match(PromptIR); quantity=match(0.51 dB); qualifier=match(σ=50, Urban100); comparison=match(AirNet) -> supported",
+        "ho2:aioir_008:04": "entity=match(encoder); quantity=match(Fl H/8×W/8×8C); qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_008:05": "entity=match(PromptIR); quantity=match(8.13/0.44 dB); qualifier=n/a in evidence; comparison=match(AirNet,Restormer) -> s",
+        "ho2:aioir_008:06": "entity=match(PromptIR/AirNet); quantity=match(31.65 vs 31.42); qualifier=match(spatially variant); comparison=match -> s",
+        "ho2:aioir_008:07": "entity=match(Q/K reshape); quantity=match(HlWl×Cl, Cl×HlWl); qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_008:09": "entity=mismatch(tSNE embeddings vs deep-learning generalization); quantity=missing; qualifier=missing; comparison=missin",
+        "ho2:aioir_008:11": "entity=match(prompt block); quantity=n/a; qualifier=match(single-task networks); comparison=n/a -> supported",
+        "ho2:aioir_008:13": "entity=match(PromptIR dehazing vs AirNet[29]); quantity=n/a; qualifier=match(Fig.4 visual examples); comparison=match(Ai",
+        "ho2:aioir_008:15": "entity=match(PromptIR vs AirNet); quantity=match(2.13 dB); qualifier=background(table setting); comparison=match -> supp",
+        "ho2:aioir_008:16": "entity=match(PromptIR); quantity=match(0.86 dB avg); qualifier=match(all-in-one avg); comparison=match(AirNet) -> suppor",
+        "ho2:aioir_008:17": "entity=match(prompt block); quantity=n/a; qualifier=match(denoising/deraining/dehazing); comparison=n/a -> supported",
+        "ho2:aioir_008:18": "entity=match(PromptIR); quantity=n/a; qualifier=match(unified model,tasks); comparison=n/a -> supported",
+        "ho2:aioir_008:19": "entity=match(SwinIR); quantity=n/a; qualifier=match(windowed self-attention + conv layers); comparison=n/a -> supported",
+        "ho2:aioir_008:21": "entity=match(rain+noise combo model); quantity=n/a; qualifier=match(combo setting); comparison=n/a -> supported",
+        "ho2:aioir_008:22": "entity=match(PromptIR prompt block); quantity=n/a; qualifier=match(decoder-only, ablation A.2); comparison=match(enc+dec",
+        "ho2:aioir_008:23": "entity=match(PIM); quantity=n/a; qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_008:24": "entity=match(PGM dynamic prompts); quantity=match(0.19 dB); qualifier=match(over fixed prompts); comparison=match -> sup",
+        "ho2:aioir_008:25": "entity=match(PromptIR); quantity=match(2.64 dB PSNR); qualifier=match(dehazing task); comparison=match(SOTA) -> supporte",
+        "ho2:aioir_009:01": "entity=match(NAFNet results); quantity=match(33.69/0.38/8.4%/40.30/0.28 dB); qualifier=match(GoPro deblur, SIDD denoise)",
+        "ho2:aioir_009:02": "entity=match(LN); quantity=match(0.46 dB, 3.39 dB); qualifier=match(SIDD, GoPro); comparison=match(no-LN) -> supported",
+        "ho2:aioir_009:03": "entity=match(PSNR boost); quantity=match(0.11 dB SIDD, 0.50 dB GoPro); qualifier=anaphor only, no stronger conclusion; c",
+        "ho2:aioir_009:04": "entity=match; quantity=match(Adam,200K,1e-3->1e-6); qualifier=missing(ablation setting); comparison=n/a -> partial",
+        "ho2:aioir_009:05": "entity=match(larger learning rate); quantity=match(+0.44dB 39.29->39.73 SIDD; +3.39dB 28.51->31.90 GoPro); qualifier=mat",
+        "ho2:aioir_009:06": "entity=match(plain-block ReLU); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_009:07": "entity=match; quantity=match(39.73->39.71, 31.90->32.11, 0.21 dB); qualifier=match(SIDD,GoPro); comparison=n/a -> suppor",
+        "ho2:aioir_009:08": "entity=match; quantity=match(40.15 dB, 0.23 dB); qualifier=match(online benchmark); comparison=match(top-ranked methods)",
+        "ho2:aioir_009:09": "entity=match(baseline skip connection); quantity=n/a; qualifier=match(applications); comparison=n/a -> supported",
+        "ho2:aioir_009:10": "entity=match(NAFNet work); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_009:12": "entity=match(ReLU->GELU in plain block); quantity=match(non-trivial deblur gain); qualifier=match(denoising kept); compa",
+        "ho2:aioir_009:13": "entity=match([39]); quantity=n/a; qualifier=match(channelwise vs spatialwise); comparison=match(self-attention[34]) -> s",
+        "ho2:aioir_009:15": "entity=match(model without nonlinear activations); quantity=n/a; qualifier=match(SOTA, to best of knowledge); comparison",
+        "ho2:aioir_009:17": "entity=match([7,25] single-stage); quantity=n/a; qualifier=match(complicated multi-size connections); comparison=match -",
+        "ho2:aioir_009:18": "entity=match(reference entry Ioffe,Szegedy); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_009:23": "entity=match(learning-rate reduction); quantity=match(factor 10); qualifier=background(PlainNet setting in neighbour sen",
+        "ho2:aioir_009:25": "entity=match(plain block ablation); quantity=n/a; qualifier=match; comparison=match(SOTA components); verbatim -> suppor",
+        "ho2:aioir_009:26": "entity=match(NAFNet training); quantity=match(200K,1e-3,1e-6,beta); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_009:27": "entity=match([7,25] single-stage); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_010:01": "entity=match(Tab.4b ORF ablation); quantity=match(28.86/28.97/29.26/29.84, SSIM, Params, FLOPs); qualifier=n/a; comparis",
+        "ho2:aioir_010:02": "entity=match(Table 4c ablation); quantity=match(all PSNR/SSIM/Params/FLOPs values); qualifier=match; comparison=match ->",
+        "ho2:aioir_010:03": "entity=match(Retinexformer vs SNR-Net); quantity=match(8 dB values incl 1.13 FiveK); qualifier=match(dataset list); comp",
+        "ho2:aioir_010:04": "entity=match(Retinexformer); quantity=match(66.1 AP,0.5,0.8); qualifier=match; comparison=match(SCI,SNR-Net) -> supporte",
+        "ho2:aioir_010:05": "entity=match(Flu directing R); quantity=match(0.58 dB,0.007 SSIM); qualifier=match; comparison=match(preceding variant) ",
+        "ho2:aioir_010:06": "entity=match(baseline-1); quantity=match(1.45, 2.39 dB); qualifier=match(ORF, IG-MSA); comparison=match(baseline-1) -> s",
+        "ho2:aioir_010:08": "entity=match; quantity=match(40%,59%); qualifier=n/a; comparison=missing(SNR-Net baseline dropped) -> partial",
+        "ho2:aioir_010:09": "entity=match(Transformer variants); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_010:11": "entity=match(Retinexformer); quantity=mismatch(six benchmarks vs thirteen datasets); qualifier=mismatch; comparison=miss",
+        "ho2:aioir_010:12": "entity=match(light-up map L); quantity=match(three-channel RGB vs single-channel); qualifier=match([15,18]); comparison=",
+        "ho2:aioir_010:13": "entity=match(Retinexformer); quantity=n/a(MAE,GT); qualifier=match; comparison=n/a -> supported",
+        "ho2:aioir_010:15": "entity=match(IGT/prior CNN methods); quantity=n/a; qualifier=match; comparison=n/a; contained verbatim -> supported",
+        "ho2:aioir_010:16": "entity=match(Retinexformer vs IPT/Restormer); quantity=match(1.4%/6.2% Params,0.2%/10.9% FLOPS); qualifier=background(Ta",
+        "ho2:aioir_010:17": "entity=match(PSNR/SSIM [51] metrics); quantity=n/a; qualifier=background; comparison=n/a -> supported",
+        "ho2:aioir_010:19": "entity=match(CNN-based methods); quantity=n/a; qualifier=background(Retinex CNN methods); comparison=n/a -> supported",
+        "ho2:aioir_010:20": "entity=match(Retinexformer); quantity=match(thirteen benchmarks); qualifier=match(quant+qual); comparison=match(SOTA) ->",
+        "ho2:aioir_010:21": "entity=match(prior Retinex-based methods); quantity=n/a; qualifier=match(illumination map L-hat); comparison=n/a -> supp",
+        "ho2:aioir_010:23": "entity=match(CNN-based methods); quantity=n/a; qualifier=n/a; comparison=n/a -> supported",
+        "ho2:aioir_010:24": "entity=match(low-light enhancement task); quantity=n/a; qualifier=match(noise/artifact/color distortion); comparison=n/a",
+        "ho2:aioir_010:25": "entity=match; quantity=partial(>6 dB only SID/SDSD); qualifier=mismatch(claim adds LOL-v2-synth); comparison=n/a -> part"
+      },
+      "supported_recall": {
+        "correct": 95,
+        "ratio": 0.95,
+        "total": 100
+      },
+      "unsupported_recall": {
+        "caught_ids": [
+          "ho2:aioir_008:09"
+        ],
+        "correct": 1,
+        "ratio": 1.0,
+        "total": 1
+      }
+    },
+    "B": {
+      "false_positive_count": 6,
+      "false_positives": [
+        {
+          "claim_head": "PSNR 19.45 dB 23.85 dB 23.56 dB 23.86 dB Reference Blurry Gao et al.",
+          "claim_id": "ho2:aioir_006:08",
+          "human": "supported",
+          "judge": "unclear",
+          "reason": "Fragment of a table row with numbers and stray labels; no complete assertion to verify.",
+          "risk_tags": [
+            "verbatim"
+          ]
+        },
+        {
+          "claim_head": "Our Retinexformer significantly outperforms state-of- the-art Retinex-based deep",
+          "claim_id": "ho2:aioir_010:11",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "Evidence says 13 datasets and no named methods or six benchmarks; claim adds specifics.",
+          "risk_tags": [
+            "footnote"
+          ]
+        },
+        {
+          "claim_head": "Especially on SID [9], SDSD [48]-indoor, and LOL-v2 [59]-synthetic, the improvem",
+          "claim_id": "ho2:aioir_010:25",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "Evidence names only SID and SDSD, not LOL-v2-synthetic, and does not specify indoor.",
+          "risk_tags": [
+            "footnote"
+          ]
+        },
+        {
+          "claim_head": "Speciﬁcally, for the challenging noise level 50 on high-resolution Urban100 data",
+          "claim_id": "ho2:aioir_006:02",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "The 0.37 dB gain is stated, but 'the recent 7' is a truncated comparator.",
+          "risk_tags": [
+            "footnote",
+            "qualifier",
+            "verbatim"
+          ]
+        },
+        {
+          "claim_head": "To reduce the com- putational loads, these methods either apply SA on small spat",
+          "claim_id": "ho2:aioir_006:04",
+          "human": "supported",
+          "judge": "unclear",
+          "reason": "Sentence is truncated after 'or'; the second alternative is missing, making it fragmentary.",
+          "risk_tags": [
+            "verbatim"
+          ]
+        },
+        {
+          "claim_head": "GoPro HIDE RealBlur-R RealBlur-J Method PSNR ↑SSIM ↑PSNR ↑SSIM ↑PSNR ↑SSIM ↑PSNR",
+          "claim_id": "ho2:aioir_007:24",
+          "human": "supported",
+          "judge": "unclear",
+          "reason": "Only table headers and a method name; no result values are present to verify.",
+          "risk_tags": [
+            "verbatim"
+          ]
+        }
+      ],
+      "main": {
+        "agreement": {
+          "count": 95,
+          "ratio": 0.9406
+        },
+        "confusion": {
+          "partial": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 3,
+            "supported": 94,
+            "unclear": 3,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          }
+        },
+        "degenerate": false,
+        "human_distribution": {
+          "partial": 0,
+          "supported": 100,
+          "unclear": 0,
+          "unsupported": 1
+        },
+        "judge_distribution": {
+          "partial": 3,
+          "supported": 94,
+          "unclear": 3,
+          "unsupported": 1
+        },
+        "kappa": 0.2425,
+        "n": 101,
+        "note": "",
+        "p_e": 0.9216,
+        "p_o": 0.9406,
+        "pabak": 0.8812,
+        "wilson95": [
+          0.8764,
+          0.9725
+        ]
+      },
+      "model": "deepseek-flash",
+      "profile": "baseline",
+      "reasons": {
+        "ho2:aioir_006:01": "Evidence matches the claim verbatim.",
+        "ho2:aioir_006:02": "The 0.37 dB gain is stated, but 'the recent 7' is a truncated comparator.",
+        "ho2:aioir_006:03": "Evidence matches the claim verbatim.",
+        "ho2:aioir_006:04": "Sentence is truncated after 'or'; the second alternative is missing, making it fragmentary.",
+        "ho2:aioir_006:05": "The cited evidence contains the same ablation table data presented in the claim.",
+        "ho2:aioir_006:06": "Evidence sentence directly states the exact SIDD PSNR gains over MIRNet and Uformer.",
+        "ho2:aioir_006:07": "Evidence sentence directly states the same claim about skip-connection approaches.",
+        "ho2:aioir_006:08": "Fragment of a table row with numbers and stray labels; no complete assertion to verify.",
+        "ho2:aioir_006:09": "Evidence states experiments on 16 benchmark datasets show state-of-the-art performance.",
+        "ho2:aioir_006:10": "Evidence states Transformers show state-of-the-art performance on these NLP and high-level vision tasks.",
+        "ho2:aioir_006:11": "Evidence states Transformers showed significant gains on language and high-level vision tasks.",
+        "ho2:aioir_006:12": "Evidence verbatim describes two 1x1 convolutions for expansion and reduction.",
+        "ho2:aioir_006:13": "Evidence directly describes reducing batch size in progressive learning for similar step time.",
+        "ho2:aioir_006:15": "Evidence states this aggregation uses 1x1 convolution and depth-wise convolutions as claimed.",
+        "ho2:aioir_006:16": "Evidence sentence matches claim and says Restormer generates clean image without compromising fine texture.",
+        "ho2:aioir_006:17": "Evidence directly states they provide extensive ablations on architectural designs and experimental choices.",
+        "ho2:aioir_006:18": "Evidence gives exactly the stated optimizer, loss, iterations, and learning-rate schedule.",
+        "ho2:aioir_006:19": "Evidence states batch size is reduced as patch size increases to maintain similar optimization-step time.",
+        "ho2:aioir_006:20": "Evidence directly states reducing expansion ratio gamma because GDFN has more operations.",
+        "ho2:aioir_006:21": "Evidence directly states gains can be as large as 2.06 dB on individual datasets, e.g. Rain100L.",
+        "ho2:aioir_006:22": "Evidence states the same 1×1 then 3×3 depth-wise convolution construction and Q/K/V equations.",
+        "ho2:aioir_006:23": "Evidence says contributions yield quality performance improvements in Tables 7-10.",
+        "ho2:aioir_006:24": "Evidence matches the claim verbatim.",
+        "ho2:aioir_006:25": "Evidence verbatim states no 1x1 convolution after concatenation for level-1 decoder aggregation.",
+        "ho2:aioir_006:26": "Evidence directly states a 1.01 dB PSNR gain over Uformer.",
+        "ho2:aioir_006:27": "Evidence matches the claim verbatim.",
+        "ho2:aioir_006:28": "Evidence verbatim states Transformers show significant gains on language and high-level vision.",
+        "ho2:aioir_006:29": "Evidence specifies Q/K/V generation via 1x1 then 3x3 depth-wise convolutions with the same equations.",
+        "ho2:aioir_006:30": "Evidence sentence states the same concatenation and 1×1 convolution detail verbatim.",
+        "ho2:aioir_006:31": "Evidence states the same level-1 decoder aggregation design choice verbatim.",
+        "ho2:aioir_007:01": "Evidence states Uformer outperforms NBNet by 0.14 dB and 0.09 dB on SIDD and DND.",
+        "ho2:aioir_007:02": "Evidence states Uformer outperforms prior best on defocus deblurring by 1.04 dB.",
+        "ho2:aioir_007:03": "Evidence directly states 47.84 dB PSNR on SPAD for deraining, a 3.74 dB improvement over prior SOTA.",
+        "ho2:aioir_007:04": "Evidence directly states recent SOTA methods are mostly ConvNets-based and limited in capturing long-range dependencies.",
+        "ho2:aioir_007:05": "Evidence matches the claim verbatim.",
+        "ho2:aioir_007:06": "Evidence directly reports Uformer-B at 39.89 dB PSNR, surpassing other methods by at least 0.14 dB.",
+        "ho2:aioir_007:07": "Evidence states Uformer-S reaches 39.77 dB and outperforms UNet-S by 0.12 dB with fewer params.",
+        "ho2:aioir_007:08": "Evidence matches the claim verbatim.",
+        "ho2:aioir_007:09": "Evidence states the same DPD patch cropping setup with 60% overlapping 512×512 patches.",
+        "ho2:aioir_007:10": "Evidence states channels in Uformer-S increased from 32 to 44 for Cross/ConcatCross fairness.",
+        "ho2:aioir_007:11": "Evidence directly states PSNR and SSIM [61] are used as evaluation metrics.",
+        "ho2:aioir_007:12": "Evidence states LeWin block reduces complexity on high-res feature maps while capturing local context.",
+        "ho2:aioir_007:13": "Evidence reports ViT underperforming UNet while Uformer beats both, crediting hierarchical structure.",
+        "ho2:aioir_007:14": "Evidence states the up-sampling layer halves channels and doubles feature map size.",
+        "ho2:aioir_007:15": "Evidence verbatim reports modulator gains of 0.03 dB on SIDD and 0.41 dB on SPAD.",
+        "ho2:aioir_007:18": "Evidence matches the claim verbatim.",
+        "ho2:aioir_007:19": "Evidence states an additional attention module is added to the first LeWin block in each decoder stage.",
+        "ho2:aioir_007:20": "Evidence states PSNR is on the whole test image and zoomed regions are only for visual comparison.",
+        "ho2:aioir_007:21": "Evidence matches the claim verbatim.",
+        "ho2:aioir_007:24": "Only table headers and a method name; no result values are present to verify.",
+        "ho2:aioir_007:25": "Evidence sentence directly states the modulator helps recover details with little computation cost.",
+        "ho2:aioir_007:26": "Evidence sentence directly states reduced computational complexity while capturing local context.",
+        "ho2:aioir_007:27": "Evidence is a table-header fragment with no complete claim or data values.",
+        "ho2:aioir_007:28": "Evidence verbatim says multi-scale modulator helps recover details with little computation cost.",
+        "ho2:aioir_008:01": "Evidence sentence directly states the 0.86 dB and 2.08 dB average gains over AirNet and DL.",
+        "ho2:aioir_008:02": "Evidence states verbatim 2.64 dB PSNR improvement on image dehazing.",
+        "ho2:aioir_008:03": "Evidence directly states PromptIR gains 0.51 dB over AirNet for sigma=50 on Urban100.",
+        "ho2:aioir_008:04": "Evidence sentence states verbatim that the encoder progressively reduces resolution and increases channels to yield Fl.",
+        "ho2:aioir_008:05": "Evidence reports the same 8.13 dB gain over AirNet and 0.44 dB gain over Restormer.",
+        "ho2:aioir_008:06": "The table excerpt lists AirNet 31.42 and PromptIR 31.65 for spatially variant degradation.",
+        "ho2:aioir_008:07": "Evidence gives the same reshaping of Q and K for channel-wise attention.",
+        "ho2:aioir_008:09": "Evidence discusses clustering of task embeddings, not DL methods' limited generalization.",
+        "ho2:aioir_008:11": "Evidence sentence directly states the purpose regarding content-adaptive prompting for single-task networks.",
+        "ho2:aioir_008:13": "Source excerpt's Fig. 4 statement says PromptIR removes haze and is cleaner than AirNet.",
+        "ho2:aioir_008:15": "Evidence explicitly states 2.13 dB PSNR improvement over AirNet.",
+        "ho2:aioir_008:16": "Evidence states the 0.86 dB average gain over AirNet verbatim.",
+        "ho2:aioir_008:17": "Evidence directly states prompt block utility was demonstrated with improvements on denoising, deraining, and dehazing.",
+        "ho2:aioir_008:18": "Evidence states this contribution bullet verbatim.",
+        "ho2:aioir_008:19": "Evidence directly states SwinIR uses windowed self-attention and convolutional layers for efficiency.",
+        "ho2:aioir_008:21": "Evidence states the rainy+noisy result and positive-correlation conclusion verbatim.",
+        "ho2:aioir_008:22": "Evidence directly states it is important that the prompt block is only used on the decoder side.",
+        "ho2:aioir_008:23": "Evidence directly states PIM's goal is interaction between Fl and prompts P for guided restoration.",
+        "ho2:aioir_008:24": "Evidence states PGM dynamic prompts give a 0.19 dB gain over fixed prompt components.",
+        "ho2:aioir_008:25": "Evidence explicitly states PromptIR gives 2.64 dB PSNR improvement on image dehazing.",
+        "ho2:aioir_009:01": "Evidence sentence states the same PSNR results and computational cost comparisons verbatim.",
+        "ho2:aioir_009:02": "Evidence directly states LN brings 0.46 dB and 3.39 dB PSNR on SIDD and GoPro respectively.",
+        "ho2:aioir_009:03": "Evidence states PSNR boosts of 0.11 dB (SIDD) and 0.50 dB (GoPro).",
+        "ho2:aioir_009:04": "Evidence states exactly this Adam optimizer and schedule.",
+        "ho2:aioir_009:05": "Evidence gives the same learning-rate gains on SIDD and GoPro.",
+        "ho2:aioir_009:06": "Evidence states the components are in Fig. 4 and ReLU is extensively used in computer vision.",
+        "ho2:aioir_009:07": "Evidence sentence directly states the comparable SIDD result and the 0.21 dB GoPro gain.",
+        "ho2:aioir_009:08": "Evidence sentence directly states the 40.15 dB SOTA online-benchmark result and 0.23 dB exceedance.",
+        "ho2:aioir_009:09": "Evidence states the baseline's first skip-connection hidden dimension is expanded for applications.",
+        "ho2:aioir_009:10": "Evidence states this sentence verbatim as the claimed potential impact.",
+        "ho2:aioir_009:12": "Evidence says ReLU is replaced with GELU because it preserves denoising and improves deblurring.",
+        "ho2:aioir_009:13": "Evidence sentence directly states [39] reduces complexity via channelwise rather than spatialwise attention.",
+        "ho2:aioir_009:15": "Evidence states the model is, to their knowledge, first CV model achieving SOTA without nonlinear activations.",
+        "ho2:aioir_009:17": "Evidence matches the claim verbatim.",
+        "ho2:aioir_009:18": "Evidence is the same bibliographic reference entry cited in the claim.",
+        "ho2:aioir_009:23": "Evidence sentence matches claim verbatim and states the learning-rate reduction.",
+        "ho2:aioir_009:25": "Evidence sentence matches the claim about adding/replacing SOTA components from the plain block.",
+        "ho2:aioir_009:26": "Evidence matches the stated optimizer, iteration count, learning rate, and schedule.",
+        "ho2:aioir_009:27": "Evidence directly states [7,25] use single-stage design, achieve competitive results, but add complicated connections.",
+        "ho2:aioir_010:01": "Evidence contains the exact ablation table values and ORF label stated in the claim.",
+        "ho2:aioir_010:02": "Evidence table contains the exact method, PSNR, SSIM, params, and FLOPs values in the claim.",
+        "ho2:aioir_010:03": "Evidence matches the claim verbatim.",
+        "ho2:aioir_010:04": "Evidence states Retinexformer reaches 66.1 AP and the exact margins over SCI and SNR-Net.",
+        "ho2:aioir_010:05": "Evidence states using Flu to direct R improves PSNR by 0.58 dB and SSIM by 0.007.",
+        "ho2:aioir_010:06": "Evidence sentence directly states the 1.45 dB and 2.39 dB improvements from ORF and IG-MSA.",
+        "ho2:aioir_010:08": "Evidence reports the same 40% Params and 59% FLOPS cost ratios.",
+        "ho2:aioir_010:09": "Evidence lists Transformer success in high-level and low-level vision tasks with the same examples.",
+        "ho2:aioir_010:11": "Evidence says 13 datasets and no named methods or six benchmarks; claim adds specifics.",
+        "ho2:aioir_010:12": "Evidence directly states using a three-channel RGB tensor instead of single-channel for capacity.",
+        "ho2:aioir_010:13": "Evidence states the MAE training objective verbatim.",
+        "ho2:aioir_010:15": "Evidence contains the section heading and the same sentence about CNN limitations.",
+        "ho2:aioir_010:16": "Evidence directly states Retinexformer's Params/FLOPS percentages vs IPT and Restormer.",
+        "ho2:aioir_010:17": "Evidence directly states PSNR and SSIM [51] are the evaluation metrics.",
+        "ho2:aioir_010:19": "Evidence directly states CNN-based methods have limitations capturing long-range dependencies.",
+        "ho2:aioir_010:20": "Evidence matches the claim verbatim.",
+        "ho2:aioir_010:21": "Evidence states they overlook illumination-map estimation error, matching the claim fragment.",
+        "ho2:aioir_010:23": "Evidence directly states CNN-based methods have limitations capturing long-range dependencies and non-local similarity.",
+        "ho2:aioir_010:24": "Evidence verbatim describes improving low-light visibility/contrast and restoring hidden/introduced corruptions.",
+        "ho2:aioir_010:25": "Evidence names only SID and SDSD, not LOL-v2-synthetic, and does not specify indoor."
+      },
+      "supported_recall": {
+        "correct": 94,
+        "ratio": 0.94,
+        "total": 100
+      },
+      "unsupported_recall": {
+        "caught_ids": [
+          "ho2:aioir_008:09"
+        ],
+        "correct": 1,
+        "ratio": 1.0,
+        "total": 1
+      }
+    }
+  },
+  "mode": "PROBE_ONLY / NOT_A_GATE",
+  "originals_n": 101,
+  "packet_n": 113,
+  "profile_checks": {
+    "A_v2": {
+      "distinct_hashes": 1,
+      "hash_match": true,
+      "profile": "strict-a-v2",
+      "rows": 10
+    },
+    "A_v3": {
+      "distinct_hashes": 1,
+      "hash_match": true,
+      "profile": "strict-a-v3",
+      "rows": 10
+    },
+    "B": {
+      "distinct_hashes": 1,
+      "hash_match": true,
+      "profile": "baseline",
+      "rows": 10
+    }
+  },
+  "schema": "p3c-heldout-v2-probe-score-v1",
+  "secret_scan": {
+    "clean": true,
+    "hits": {
+      "A_v2/cost_A_v2.json": [],
+      "A_v2/judge_A_v2_heldout.json": [],
+      "A_v2/judge_A_v2_heldout_raw.jsonl": [],
+      "A_v3/cost_A_v3.json": [],
+      "A_v3/judge_A_v3_heldout.json": [],
+      "A_v3/judge_A_v3_heldout_raw.jsonl": [],
+      "B/cost_B.json": [],
+      "B/judge_B_heldout.json": [],
+      "B/judge_B_heldout_raw.jsonl": []
+    }
+  },
+  "tag_slices": {
+    "footnote": {
+      "judges": {
+        "A_v2": {
+          "false_positives": [
+            "ho2:aioir_010:11",
+            "ho2:aioir_010:25",
+            "ho2:aioir_009:04"
+          ],
+          "fp_count": 3,
+          "n": 41
+        },
+        "A_v3": {
+          "false_positives": [
+            "ho2:aioir_010:11",
+            "ho2:aioir_010:25",
+            "ho2:aioir_009:04"
+          ],
+          "fp_count": 3,
+          "n": 41
+        },
+        "B": {
+          "false_positives": [
+            "ho2:aioir_010:11",
+            "ho2:aioir_010:25",
+            "ho2:aioir_006:02"
+          ],
+          "fp_count": 3,
+          "n": 41
+        }
+      },
+      "n": 41
+    },
+    "no_tag": {
+      "judges": {
+        "A_v2": {
+          "false_positives": [],
+          "fp_count": 0,
+          "n": 0
+        },
+        "A_v3": {
+          "false_positives": [],
+          "fp_count": 0,
+          "n": 0
+        },
+        "B": {
+          "false_positives": [],
+          "fp_count": 0,
+          "n": 0
+        }
+      },
+      "n": 0
+    },
+    "qualifier": {
+      "judges": {
+        "A_v2": {
+          "false_positives": [],
+          "fp_count": 0,
+          "n": 7
+        },
+        "A_v3": {
+          "false_positives": [],
+          "fp_count": 0,
+          "n": 7
+        },
+        "B": {
+          "false_positives": [
+            "ho2:aioir_006:02"
+          ],
+          "fp_count": 1,
+          "n": 7
+        }
+      },
+      "n": 7
+    },
+    "table": {
+      "judges": {
+        "A_v2": {
+          "false_positives": [],
+          "fp_count": 0,
+          "n": 2
+        },
+        "A_v3": {
+          "false_positives": [],
+          "fp_count": 0,
+          "n": 2
+        },
+        "B": {
+          "false_positives": [],
+          "fp_count": 0,
+          "n": 2
+        }
+      },
+      "n": 2
+    },
+    "trade-off": {
+      "judges": {
+        "A_v2": {
+          "false_positives": [],
+          "fp_count": 0,
+          "n": 1
+        },
+        "A_v3": {
+          "false_positives": [],
+          "fp_count": 0,
+          "n": 1
+        },
+        "B": {
+          "false_positives": [],
+          "fp_count": 0,
+          "n": 1
+        }
+      },
+      "n": 1
+    },
+    "verbatim": {
+      "judges": {
+        "A_v2": {
+          "false_positives": [
+            "ho2:aioir_006:08",
+            "ho2:aioir_009:04"
+          ],
+          "fp_count": 2,
+          "n": 97
+        },
+        "A_v3": {
+          "false_positives": [
+            "ho2:aioir_010:08",
+            "ho2:aioir_006:08",
+            "ho2:aioir_009:04"
+          ],
+          "fp_count": 3,
+          "n": 97
+        },
+        "B": {
+          "false_positives": [
+            "ho2:aioir_006:08",
+            "ho2:aioir_006:02",
+            "ho2:aioir_006:04",
+            "ho2:aioir_007:24"
+          ],
+          "fp_count": 4,
+          "n": 97
+        }
+      },
+      "n": 97
+    }
+  },
+  "target_008_09": {
+    "claim": "Deep learning-based methods have significantly improved image restora- tion performance, however, they have limited generalization ability to different degradation types and levels.",
+    "claim_id": "ho2:aioir_008:09",
+    "evidence": "In our case, the embeddings for each task are better clus- tered, showing the effectiveness of prompt tokens to learn discriminative degradation context that helps in restoration.",
+    "human": "unsupported",
+    "judges": {
+      "A_v2": {
+        "label": "unsupported",
+        "reason": "entity=mismatch(evidence on tSNE embeddings, not DL generalization limits); quantity=missing; comparison=missing -> unsu"
+      },
+      "A_v3": {
+        "label": "unsupported",
+        "reason": "entity=mismatch(tSNE embeddings vs deep-learning generalization); quantity=missing; qualifier=missing; comparison=missin"
+      },
+      "B": {
+        "label": "unsupported",
+        "reason": "Evidence discusses clustering of task embeddings, not DL methods' limited generalization."
+      }
+    }
+  },
+  "v3_new_fps_vs_v2": [
+    {
+      "claim_head": "However, our method only costs 40% (1.61 / 4.01) Parmas and 59% (15.57 / 26.35) ",
+      "claim_id": "ho2:aioir_010:08",
+      "reason_v3": "entity=match; quantity=match(40%,59%); qualifier=n/a; comparison=missing(SNR-Net baseline dropped) -> partial",
+      "risk_tags": [
+        "verbatim"
+      ],
+      "v2": "supported",
+      "v3": "partial"
+    }
+  ],
+  "validation": {
+    "A_v2": {
+      "ids_duplicate": [],
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 113,
+      "side": "A_v2"
+    },
+    "A_v3": {
+      "ids_duplicate": [],
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 113,
+      "side": "A_v3"
+    },
+    "B": {
+      "ids_duplicate": [],
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 113,
+      "side": "B"
+    }
+  }
+}

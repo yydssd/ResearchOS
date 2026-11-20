@@ -1,0 +1,35 @@
+judge=A_v3 profile=strict-a-v3 selected=89 already=24 total=113
+judge=A_v3 calling group 3 n=12
+judge=A_v3 calling group 4 n=12
+judge=A_v3 calling group 5 n=12
+judge=A_v3 calling group 6 n=12
+judge=A_v3 calling group 7 n=12
+judge=A_v3 calling group 8 n=12
+judge=A_v3 calling group 9 n=12
+judge=A_v3 calling group 10 n=5
+judge=A_v3 wrote judge_A_v3_heldout.json labels=113 calls=10 tokens=76640
+judge=A_v2 profile=strict-a-v2 selected=113 already=0 total=113
+judge=A_v2 calling group 1 n=12
+judge=A_v2 calling group 2 n=12
+judge=A_v2 calling group 3 n=12
+judge=A_v2 calling group 4 n=12
+judge=A_v2 calling group 5 n=12
+judge=A_v2 calling group 6 n=12
+judge=A_v2 calling group 7 n=12
+judge=A_v2 calling group 8 n=12
+judge=A_v2 calling group 9 n=12
+judge=A_v2 calling group 10 n=5
+judge=A_v2 wrote judge_A_v2_heldout.json labels=113 calls=10 tokens=82246
+judge=B profile=baseline selected=113 already=0 total=113
+judge=B calling group 1 n=12
+judge=B calling group 2 n=12
+judge=B calling group 3 n=12
+judge=B calling group 4 n=12
+judge=B calling group 5 n=12
+judge=B calling group 6 n=12
+judge=B calling group 7 n=12
+judge=B calling group 8 n=12
+judge=B calling group 9 n=12
+judge=B calling group 10 n=5
+judge=B wrote judge_B_heldout.json labels=113 calls=10 tokens=56368
+{"judges": {"A_v3": 10, "A_v2": 10, "B": 10}}

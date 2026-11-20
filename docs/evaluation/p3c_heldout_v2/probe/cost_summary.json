@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-11-20T11:24:53.252293+00:00",
+  "group_size": 12,
+  "judges": {
+    "A_v2": {
+      "profile": "strict-a-v2",
+      "requests": 10,
+      "totals": {
+        "completion_tokens": 31780,
+        "prompt_tokens": 50466,
+        "total_tokens": 82246
+      },
+      "wall_seconds": 150.531
+    },
+    "A_v3": {
+      "profile": "strict-a-v3",
+      "requests": 10,
+      "totals": {
+        "completion_tokens": 21404,
+        "prompt_tokens": 55236,
+        "total_tokens": 76640
+      },
+      "wall_seconds": 86.312
+    },
+    "B": {
+      "profile": "baseline",
+      "requests": 10,
+      "totals": {
+        "completion_tokens": 19522,
+        "prompt_tokens": 36846,
+        "total_tokens": 56368
+      },
+      "wall_seconds": 98.391
+    }
+  },
+  "n_claims": 113,
+  "schema": "p3c-heldout-v2-probe-cost-v1"
+}

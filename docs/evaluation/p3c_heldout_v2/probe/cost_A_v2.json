@@ -1,0 +1,120 @@
+{
+  "calls": [
+    {
+      "attempts": 1,
+      "completion_tokens": 3372,
+      "index": 1,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 5196,
+      "retries": 0,
+      "total_tokens": 8568
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 2138,
+      "index": 2,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 4815,
+      "retries": 0,
+      "total_tokens": 6953
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 3813,
+      "index": 3,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 5055,
+      "retries": 0,
+      "total_tokens": 8868
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 1767,
+      "index": 4,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 5414,
+      "retries": 0,
+      "total_tokens": 7181
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 1708,
+      "index": 5,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 5562,
+      "retries": 0,
+      "total_tokens": 7270
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 2819,
+      "index": 6,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 4949,
+      "retries": 0,
+      "total_tokens": 7768
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 3900,
+      "index": 7,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 5151,
+      "retries": 0,
+      "total_tokens": 9051
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 7631,
+      "index": 8,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 5659,
+      "retries": 0,
+      "total_tokens": 13290
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 3869,
+      "index": 9,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 5605,
+      "retries": 0,
+      "total_tokens": 9474
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 763,
+      "index": 10,
+      "model_returned": "deepseek-flash",
+      "n": 5,
+      "prompt_tokens": 3060,
+      "retries": 0,
+      "total_tokens": 3823
+    }
+  ],
+  "errors": [],
+  "finished_at": "2026-11-20T11:23:14.841095+00:00",
+  "judge": "A_v2",
+  "model": "deepseek-flash",
+  "note": "held-out v2 specificity probe; PROBE_ONLY / NOT_A_GATE. usage parsed from model usage field; temperature 0.",
+  "profile": "strict-a-v2",
+  "prompt_chars": 7509,
+  "requests": 10,
+  "retries": 0,
+  "started_at": "2026-11-20T11:20:44.327490+00:00",
+  "totals": {
+    "completion_tokens": 31780,
+    "prompt_tokens": 50466,
+    "total_tokens": 82246
+  },
+  "wall_seconds": 150.531
+}
