@@ -1,0 +1,474 @@
+{
+  "generated_at": "2026-11-20T09:52:57.937948+00:00",
+  "comparison_complete": false,
+  "comparison_note": "three-way comparison does not hold: Baseline A/B were not run (no LLM credential / no recorded report); only ResearchOS and extractive controls are in this scorecard",
+  "results": [
+    {
+      "task_id": "aioir_008",
+      "status": "MEASURED",
+      "run_id": "run_8635ec5b1ffc",
+      "memo_path": "D:\\ResearchOS\\reports\\bench-p8-seeds\\aioir_008\\memos\\aioir_008\\run_8635ec5b1ffc.md",
+      "issues": [],
+      "error": null,
+      "scorecard": {
+        "task_id": "aioir_008",
+        "run_id": "run_8635ec5b1ffc",
+        "variant": "researchos",
+        "mode": "local",
+        "status": "MEASURED",
+        "metrics": {
+          "unsupported_claim_rate": {
+            "name": "unsupported_claim_rate",
+            "value": 0.0,
+            "status": "MEASURED",
+            "numerator": 0,
+            "denominator": 13,
+            "note": "major claims carry a dB/% value and are not table fragments",
+            "details": {
+              "major_claims": 13,
+              "total_claims": 45
+            }
+          },
+          "citation_locatability": {
+            "name": "citation_locatability",
+            "value": 1.0,
+            "status": "MEASURED",
+            "numerator": 47,
+            "denominator": 47,
+            "note": "locatable citation: stored chunk + exact CHARACTER offset + verified source; does NOT test whether the evidence supports the claim",
+            "details": {
+              "failures": [],
+              "failure_count": 0
+            }
+          },
+          "citation_support": {
+            "name": "citation_support",
+            "value": null,
+            "status": "NOT_MEASURED",
+            "numerator": null,
+            "denominator": null,
+            "note": "§21 asks whether the cited evidence actually supports the claim; that needs a human or model judgment, not an offset check",
+            "details": {}
+          },
+          "citation_completeness": {
+            "name": "citation_completeness",
+            "value": 1.0,
+            "status": "MEASURED",
+            "numerator": 3,
+            "denominator": 3,
+            "note": "a critical fact needs one SUPPORTED claim containing every required phrase, backed by the named source",
+            "details": {
+              "facts": [
+                {
+                  "fact_id": "cf1",
+                  "covered": true,
+                  "claim_ids": [
+                    "c_7d27514e303a",
+                    "c_06eda03dcad7"
+                  ]
+                },
+                {
+                  "fact_id": "cf2",
+                  "covered": true,
+                  "claim_ids": [
+                    "c_1cb4fe7aaf07"
+                  ]
+                },
+                {
+                  "fact_id": "cf3",
+                  "covered": true,
+                  "claim_ids": [
+                    "c_ab2010d85a29"
+                  ]
+                }
+              ]
+            }
+          },
+          "source_coverage": {
+            "name": "source_coverage",
+            "value": null,
+            "status": "NOT_APPLICABLE",
+            "numerator": null,
+            "denominator": null,
+            "note": "local mode: sources were supplied, so 100% would measure the task file, not the system",
+            "details": {}
+          },
+          "contradiction_recall": {
+            "name": "contradiction_recall",
+            "value": null,
+            "status": "NOT_MEASURED",
+            "numerator": null,
+            "denominator": null,
+            "note": "no labelled contradiction task set; the real corpus produced zero true contradictions (P5) and fixtures are excluded as a quality denominator",
+            "details": {}
+          },
+          "traceability": {
+            "name": "traceability",
+            "value": 1.0,
+            "status": "MEASURED",
+            "numerator": 44,
+            "denominator": 44,
+            "note": "supported claim with at least one complete claim->evidence->chunk->source chain; the conclusion->claim hop is not tested (memo conclusion sentences carry no claim id)",
+            "details": {
+              "untraced_claim_ids": []
+            }
+          },
+          "conclusion_claim_coverage": {
+            "name": "conclusion_claim_coverage",
+            "value": 1.0,
+            "status": "MEASURED",
+            "numerator": 2,
+            "denominator": 2,
+            "note": "结论段是聚合计数散文（2 句），该指标接近退化，不能当证据级 traceability; the conclusion paragraph is aggregated 2-sentence prose, so this near-degenerate ratio must not be read as evidence-level traceability",
+            "details": {}
+          },
+          "forbidden_claims": {
+            "name": "forbidden_claims",
+            "value": 0.0,
+            "status": "MEASURED",
+            "numerator": 0,
+            "denominator": 45,
+            "note": "claims containing a phrase the task forbids (expected 0)",
+            "details": {
+              "violations": []
+            }
+          },
+          "method_acquisition": {
+            "name": "method_acquisition",
+            "value": null,
+            "status": "NOT_MEASURED",
+            "numerator": null,
+            "denominator": null,
+            "note": "§21 L1-L4 needs a per-domain labelled corpus (present/absent/ambiguous + quote/location); the seed tasks have none, so no A/C/gaps are reported",
+            "details": {}
+          },
+          "ledger_claim_count": {
+            "name": "ledger_claim_count",
+            "value": 45,
+            "status": "MEASURED",
+            "numerator": 45,
+            "denominator": null,
+            "note": "all claims in the machine ledger; not a report claim count",
+            "details": {}
+          },
+          "ledger_supported_rate": {
+            "name": "ledger_supported_rate",
+            "value": 0.9777777777777777,
+            "status": "MEASURED",
+            "numerator": 44,
+            "denominator": 45,
+            "note": "ledger diagnostic; not citation_support and not a report quality KPI",
+            "details": {}
+          },
+          "ledger_unsupported_count": {
+            "name": "ledger_unsupported_count",
+            "value": 1,
+            "status": "MEASURED",
+            "numerator": 1,
+            "denominator": 45,
+            "note": "all-claim ledger count; not the old major-claim denominator",
+            "details": {}
+          },
+          "ledger_verbatim_rate": {
+            "name": "ledger_verbatim_rate",
+            "value": 0.9777777777777777,
+            "status": "MEASURED",
+            "numerator": 44,
+            "denominator": 45,
+            "note": "claim text equals a supporting evidence sentence; constructional ceiling",
+            "details": {}
+          },
+          "ledger_duplicate_rate": {
+            "name": "ledger_duplicate_rate",
+            "value": 0.0,
+            "status": "MEASURED",
+            "numerator": 0,
+            "denominator": 45,
+            "note": "normalized duplicate claims in the ledger",
+            "details": {}
+          },
+          "ledger_claim_kind_counts": {
+            "name": "ledger_claim_kind_counts",
+            "value": null,
+            "status": "MEASURED",
+            "numerator": null,
+            "denominator": null,
+            "note": "table/figure/truncated claims stay in the ledger but are excluded from report metrics",
+            "details": {
+              "counts": {
+                "finding": 24,
+                "truncated": 2,
+                "figure_caption": 1,
+                "quantitative": 5,
+                "table_fragment": 12,
+                "method": 1
+              }
+            }
+          },
+          "ledger_claims_per_fact": {
+            "name": "ledger_claims_per_fact",
+            "value": 15.0,
+            "status": "MEASURED",
+            "numerator": 45,
+            "denominator": 3,
+            "note": "ledger over-expansion diagnostic; not a report completeness score",
+            "details": {}
+          },
+          "report_claim_count": {
+            "name": "report_claim_count",
+            "value": 12,
+            "status": "MEASURED",
+            "numerator": 12,
+            "denominator": null,
+            "note": "selected, supported, report-eligible claims; excludes table/figure/truncated",
+            "details": {}
+          },
+          "report_citation_support": {
+            "name": "report_citation_support",
+            "value": null,
+            "status": "NOT_MEASURED",
+            "numerator": null,
+            "denominator": null,
+            "note": "needs a separate report-level judge calibrated against human labels",
+            "details": {}
+          },
+          "report_verbatim_rate": {
+            "name": "report_verbatim_rate",
+            "value": 1.0,
+            "status": "MEASURED",
+            "numerator": 12,
+            "denominator": 12,
+            "note": "report claims whose text equals a supporting evidence sentence",
+            "details": {}
+          },
+          "report_unsupported_rate": {
+            "name": "report_unsupported_rate",
+            "value": 0.0,
+            "status": "MEASURED",
+            "numerator": 0,
+            "denominator": 12,
+            "note": "report claims are selected only from SUPPORTED; zero is constructional, not a support judgment",
+            "details": {}
+          },
+          "report_citation_locatability": {
+            "name": "report_citation_locatability",
+            "value": 1.0,
+            "status": "MEASURED",
+            "numerator": 12,
+            "denominator": 12,
+            "note": "report claims with at least one locatable supporting evidence",
+            "details": {
+              "claim_ids": [
+                "c_06eda03dcad7",
+                "c_1cb4fe7aaf07",
+                "c_223eaa401ee5",
+                "c_560c7fb182e3",
+                "c_743ff032bdb2",
+                "c_fb795ab8257a",
+                "c_0e0a95a8d0c8",
+                "c_113b987270cd",
+                "c_1ab5d6fd436f",
+                "c_3828501b16a7",
+                "c_3adabe313bdf",
+                "c_437fd7eabfda"
+              ]
+            }
+          },
+          "report_critical_fact_coverage": {
+            "name": "report_critical_fact_coverage",
+            "value": 0.6666666666666666,
+            "status": "MEASURED",
+            "numerator": 2,
+            "denominator": 3,
+            "note": "critical fact covered by a selected report claim and named source",
+            "details": {
+              "facts": [
+                {
+                  "fact_id": "cf1",
+                  "covered": true,
+                  "claim_ids": [
+                    "c_06eda03dcad7"
+                  ]
+                },
+                {
+                  "fact_id": "cf2",
+                  "covered": true,
+                  "claim_ids": [
+                    "c_1cb4fe7aaf07"
+                  ]
+                },
+                {
+                  "fact_id": "cf3",
+                  "covered": false,
+                  "reason": "no report claim contains all phrases"
+                }
+              ]
+            }
+          },
+          "report_completeness": {
+            "name": "report_completeness",
+            "value": 0.6666666666666666,
+            "status": "MEASURED",
+            "numerator": 2,
+            "denominator": 3,
+            "note": "alias of report_critical_fact_coverage for baseline comparability",
+            "details": {}
+          },
+          "report_critical_fact_coverage_loose": {
+            "name": "report_critical_fact_coverage_loose",
+            "value": 0.6666666666666666,
+            "status": "MEASURED",
+            "numerator": 2,
+            "denominator": 3,
+            "note": "paraphrase-robust coverage proxy (all numbers + one anchor term + named source); not a semantic support judgment",
+            "details": {
+              "facts": [
+                {
+                  "fact_id": "cf1",
+                  "covered": true,
+                  "matched_claim_ids": [
+                    "c_06eda03dcad7"
+                  ],
+                  "numbers_required": [
+                    "0.86",
+                    "2.08"
+                  ],
+                  "numbers_found": [
+                    "0.86",
+                    "2.08"
+                  ],
+                  "numbers_missing": [],
+                  "any_of": [
+                    "AirNet",
+                    "DL"
+                  ],
+                  "any_of_found": [
+                    "AirNet",
+                    "DL"
+                  ],
+                  "source_matched": true,
+                  "reason": "covered by a claim matching all numbers, an anchor term, and the named source"
+                },
+                {
+                  "fact_id": "cf2",
+                  "covered": true,
+                  "matched_claim_ids": [
+                    "c_1cb4fe7aaf07"
+                  ],
+                  "numbers_required": [
+                    "2.64"
+                  ],
+                  "numbers_found": [
+                    "2.64"
+                  ],
+                  "numbers_missing": [],
+                  "any_of": [
+                    "dehazing",
+                    "PSNR"
+                  ],
+                  "any_of_found": [
+                    "PSNR",
+                    "dehazing"
+                  ],
+                  "source_matched": true,
+                  "reason": "covered by a claim matching all numbers, an anchor term, and the named source"
+                },
+                {
+                  "fact_id": "cf3",
+                  "covered": false,
+                  "matched_claim_ids": [],
+                  "numbers_required": [
+                    "3.73",
+                    "1.47"
+                  ],
+                  "numbers_found": [],
+                  "numbers_missing": [
+                    "3.73",
+                    "1.47"
+                  ],
+                  "any_of": [
+                    "deraining",
+                    "AirNet"
+                  ],
+                  "any_of_found": [
+                    "AirNet"
+                  ],
+                  "source_matched": true,
+                  "reason": "missing numbers: 3.73, 1.47"
+                }
+              ]
+            }
+          },
+          "report_source_coverage": {
+            "name": "report_source_coverage",
+            "value": 1.0,
+            "status": "MEASURED",
+            "numerator": 1,
+            "denominator": 1,
+            "note": "distinct required sources cited by report claims; not a retrieval metric",
+            "details": {
+              "covered": [
+                "promptir"
+              ],
+              "missing": []
+            }
+          },
+          "report_concision": {
+            "name": "report_concision",
+            "value": 296.75,
+            "status": "MEASURED",
+            "numerator": 3561,
+            "denominator": 12,
+            "note": "characters per selected report claim; not a quality score",
+            "details": {}
+          }
+        },
+        "cost": {
+          "search_calls": {
+            "value": 0,
+            "status": "MEASURED"
+          },
+          "llm_calls": {
+            "value": 1,
+            "status": "MEASURED"
+          },
+          "sources_deep_read": {
+            "value": 0,
+            "status": "MEASURED"
+          },
+          "cost_usd": {
+            "value": null,
+            "status": "NOT_APPLICABLE",
+            "note": "price_per_million not configured; no USD estimate"
+          },
+          "documents_read": {
+            "value": 1,
+            "status": "MEASURED",
+            "note": "reachable local paths only (relative paths resolve against the repository root); in local mode this is the supplied corpus fed to the run, not a discovery outcome"
+          },
+          "wall_clock_seconds": {
+            "value": 31.58,
+            "status": "MEASURED"
+          },
+          "memo_chars": {
+            "value": 45815,
+            "status": "MEASURED"
+          },
+          "llm_input_tokens": {
+            "value": 2239,
+            "status": "MEASURED"
+          },
+          "llm_output_tokens": {
+            "value": 4663,
+            "status": "MEASURED"
+          },
+          "llm_total_tokens": {
+            "value": 6902,
+            "status": "MEASURED"
+          }
+        },
+        "notes": []
+      }
+    }
+  ]
+}

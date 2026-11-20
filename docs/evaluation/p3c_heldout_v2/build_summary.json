@@ -1,0 +1,42 @@
+{
+  "blind_duplicates": 12,
+  "context_missing": 1,
+  "csv_rows": 113,
+  "dup_mapping": {
+    "ho2:aioir_006:26": "ho2:aioir_006:01",
+    "ho2:aioir_006:27": "ho2:aioir_006:10",
+    "ho2:aioir_006:28": "ho2:aioir_006:11",
+    "ho2:aioir_006:29": "ho2:aioir_006:22",
+    "ho2:aioir_006:30": "ho2:aioir_006:24",
+    "ho2:aioir_006:31": "ho2:aioir_006:25",
+    "ho2:aioir_007:26": "ho2:aioir_007:12",
+    "ho2:aioir_007:27": "ho2:aioir_007:24",
+    "ho2:aioir_007:28": "ho2:aioir_007:25",
+    "ho2:aioir_008:25": "ho2:aioir_008:02",
+    "ho2:aioir_009:26": "ho2:aioir_009:04",
+    "ho2:aioir_009:27": "ho2:aioir_009:17"
+  },
+  "dup_ratio": 0.12,
+  "dup_selection_seed": 20261121,
+  "leak_scan": {
+    "clean": true,
+    "forbidden_hits": []
+  },
+  "mapping_location": [
+    "build_summary.json:dup_mapping",
+    "packet.json:claims[].duplicate_of"
+  ],
+  "minority_count": 45,
+  "original_claims": 101,
+  "risk_tag_counts": {
+    "footnote": 41,
+    "qualifier": 7,
+    "table": 2,
+    "trade-off": 1,
+    "verbatim": 97
+  },
+  "shuffle_seed": 20261134,
+  "stats_basis": "originals_only",
+  "verbatim_count": 97,
+  "verbatim_rate": 0.9604
+}

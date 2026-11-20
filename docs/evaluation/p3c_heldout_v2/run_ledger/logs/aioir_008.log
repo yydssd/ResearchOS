@@ -1,0 +1,6 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+task: aioir_008
+variant: researchos
+status: MEASURED
+scorecard: D:\ResearchOS\reports\bench-p8-seeds\aioir_008\scorecard.md
+scorecard_json: D:\ResearchOS\reports\bench-p8-seeds\aioir_008\scorecard.json

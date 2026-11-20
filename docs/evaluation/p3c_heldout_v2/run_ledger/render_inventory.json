@@ -1,0 +1,37 @@
+{
+  "aioir_006": {
+    "run_id": "run_f4f5ebac6b5a",
+    "status": "RENDERED",
+    "summary_report_claim_count": 12,
+    "real_findings": 25,
+    "summary_verbatim_rate": 1.0
+  },
+  "aioir_007": {
+    "run_id": "run_0af2d13b5558",
+    "status": "RENDERED",
+    "summary_report_claim_count": 12,
+    "real_findings": 25,
+    "summary_verbatim_rate": 1.0
+  },
+  "aioir_008": {
+    "run_id": "run_8635ec5b1ffc",
+    "status": "RENDERED",
+    "summary_report_claim_count": 12,
+    "real_findings": 25,
+    "summary_verbatim_rate": 1.0
+  },
+  "aioir_009": {
+    "run_id": "run_fbf790abaaf7",
+    "status": "RENDERED",
+    "summary_report_claim_count": 12,
+    "real_findings": 25,
+    "summary_verbatim_rate": 1.0
+  },
+  "aioir_010": {
+    "run_id": "run_624468876493",
+    "status": "RENDERED",
+    "summary_report_claim_count": 12,
+    "real_findings": 25,
+    "summary_verbatim_rate": 1.0
+  }
+}

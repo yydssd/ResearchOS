@@ -1,0 +1,324 @@
+{
+  "budget": {
+    "aioir_006": {
+      "input_tokens": 2668,
+      "llm_calls": 1,
+      "output_tokens": 9029,
+      "run_status": "COMPLETED",
+      "scorecard_status": "MEASURED",
+      "total_tokens": 11697,
+      "usage_complete": true
+    },
+    "aioir_007": {
+      "input_tokens": 2435,
+      "llm_calls": 1,
+      "output_tokens": 6978,
+      "run_status": "COMPLETED",
+      "scorecard_status": "MEASURED",
+      "total_tokens": 9413,
+      "usage_complete": true
+    },
+    "aioir_008": {
+      "input_tokens": 2239,
+      "llm_calls": 1,
+      "output_tokens": 4663,
+      "run_status": "COMPLETED",
+      "scorecard_status": "MEASURED",
+      "total_tokens": 6902,
+      "usage_complete": true
+    },
+    "aioir_009": {
+      "input_tokens": 2523,
+      "llm_calls": 1,
+      "output_tokens": 6167,
+      "run_status": "COMPLETED",
+      "scorecard_status": "MEASURED",
+      "total_tokens": 8690,
+      "usage_complete": true
+    },
+    "aioir_010": {
+      "input_tokens": 2444,
+      "llm_calls": 1,
+      "output_tokens": 8674,
+      "run_status": "COMPLETED",
+      "scorecard_status": "MEASURED",
+      "total_tokens": 11118,
+      "usage_complete": true
+    }
+  },
+  "cross_dup_items": [],
+  "dev_n": 83,
+  "invalid_items": [
+    {
+      "claim_text": "CycleISP: Real image restoration via improved data synthesis.",
+      "evidence_id": "e_3efff5d4a68c",
+      "reason": "too_short",
+      "report_index": 14,
+      "run_id": "run_f4f5ebac6b5a",
+      "task_id": "aioir_006"
+    },
+    {
+      "claim_text": "Vision Transformers Transformer [56] shows a signif- icant performance in natural language processing (NLP).",
+      "evidence_id": "e_08d04676bd8c",
+      "reason": "too_short",
+      "report_index": 16,
+      "run_id": "run_0af2d13b5558",
+      "task_id": "aioir_007"
+    },
+    {
+      "claim_text": "The PSNR value under each patch is computed on the corresponding whole image.",
+      "evidence_id": "e_42c066c85c9b",
+      "reason": "too_short",
+      "report_index": 17,
+      "run_id": "run_0af2d13b5558",
+      "task_id": "aioir_007"
+    },
+    {
+      "claim_text": "The PSNR value under each patch is computed on the corresponding whole image.",
+      "evidence_id": "e_7c05e145aa0e",
+      "reason": "too_short",
+      "report_index": 22,
+      "run_id": "run_0af2d13b5558",
+      "task_id": "aioir_007"
+    },
+    {
+      "claim_text": "This experiment further demonstrates the superiority of Uformer.",
+      "evidence_id": "e_ccc59ddb7fd5",
+      "reason": "too_short",
+      "report_index": 23,
+      "run_id": "run_0af2d13b5558",
+      "task_id": "aioir_007"
+    },
+    {
+      "claim_text": "Our PromptIR achieves a significant boost of 8.13 dB over AirNet [29].",
+      "evidence_id": "e_42e7df0128fd",
+      "reason": "too_short",
+      "report_index": 8,
+      "run_id": "run_8635ec5b1ffc",
+      "task_id": "aioir_008"
+    },
+    {
+      "claim_text": "CycleISP: Real image restoration via improved data synthesis.",
+      "evidence_id": "e_442f7f556928",
+      "reason": "too_short",
+      "report_index": 10,
+      "run_id": "run_8635ec5b1ffc",
+      "task_id": "aioir_008"
+    },
+    {
+      "claim_text": "Restormer [67] uses multi-depth convolution head attention to reduce the number of operations.",
+      "evidence_id": "e_86642156247e",
+      "reason": "too_short",
+      "report_index": 12,
+      "run_id": "run_8635ec5b1ffc",
+      "task_id": "aioir_008"
+    },
+    {
+      "claim_text": "Multitask prompted training enables zero-shot task generalization.",
+      "evidence_id": "e_dc1e33df8077",
+      "reason": "too_short",
+      "report_index": 14,
+      "run_id": "run_8635ec5b1ffc",
+      "task_id": "aioir_008"
+    },
+    {
+      "claim_text": "This adaptation enables the network to effectively restore images by dynamically adjusting its behavior.",
+      "evidence_id": "e_6513caec27ba",
+      "reason": "too_short",
+      "report_index": 20,
+      "run_id": "run_8635ec5b1ffc",
+      "task_id": "aioir_008"
+    },
+    {
+      "claim_text": "Multitask prompt tuning enables parameter-efficient transfer learning.",
+      "evidence_id": "e_876f9fba839f",
+      "reason": "too_short",
+      "report_index": 25,
+      "run_id": "run_8635ec5b1ffc",
+      "task_id": "aioir_008"
+    },
+    {
+      "claim_text": "In Tab 2, we show that there is no performance penalty for this simplification.",
+      "evidence_id": "e_9e79df2cb321",
+      "reason": "too_short",
+      "report_index": 11,
+      "run_id": "run_fbf790abaaf7",
+      "task_id": "aioir_009"
+    },
+    {
+      "claim_text": "PSNR on SIDD is basically unaffected (fluctuates from 39.96.",
+      "evidence_id": "e_12b471ef07ef",
+      "reason": "too_short",
+      "report_index": 14,
+      "run_id": "run_fbf790abaaf7",
+      "task_id": "aioir_009"
+    },
+    {
+      "claim_text": "The obtained baseline reaches SOTA perfor- mance on image denoising and image deblurring tasks.",
+      "evidence_id": "e_2704bd74e94d",
+      "reason": "too_short",
+      "report_index": 16,
+      "run_id": "run_fbf790abaaf7",
+      "task_id": "aioir_009"
+    },
+    {
+      "claim_text": "Nair, V., Hinton, G.E.: Rectified linear units improve restricted boltzmann ma- chines.",
+      "evidence_id": "e_14960c5212b3",
+      "reason": "too_short",
+      "report_index": 19,
+      "run_id": "run_fbf790abaaf7",
+      "task_id": "aioir_009"
+    },
+    {
+      "claim_text": "16 GMACs of computational budget, gradient clip, and PSNR loss.",
+      "evidence_id": "e_810f7d180e11",
+      "reason": "too_short",
+      "report_index": 20,
+      "run_id": "run_fbf790abaaf7",
+      "task_id": "aioir_009"
+    },
+    {
+      "claim_text": "This change can make training smooth, even with a 10× increase in learning rate.",
+      "evidence_id": "e_dba4edea7169",
+      "reason": "too_short",
+      "report_index": 21,
+      "run_id": "run_fbf790abaaf7",
+      "task_id": "aioir_009"
+    },
+    {
+      "claim_text": "The baseline is enlarged to achieve better results, details in the appendix.",
+      "evidence_id": "e_2763c6532beb",
+      "reason": "too_short",
+      "report_index": 22,
+      "run_id": "run_fbf790abaaf7",
+      "task_id": "aioir_009"
+    },
+    {
+      "claim_text": "In this paper, we reveal the non-trivial improvement brought by GLU.",
+      "evidence_id": "e_9223f4e0c69f",
+      "reason": "too_short",
+      "report_index": 24,
+      "run_id": "run_fbf790abaaf7",
+      "task_id": "aioir_009"
+    },
+    {
+      "claim_text": "2 (c) shows the situation with k = 1 and omits some details for simplification.",
+      "evidence_id": "e_bf85cf0be1d8",
+      "reason": "too_short",
+      "report_index": 7,
+      "run_id": "run_624468876493",
+      "task_id": "aioir_010"
+    },
+    {
+      "claim_text": "Image quality assessment: from error visibility to structural similarity.",
+      "evidence_id": "e_91acea88efdf",
+      "reason": "too_short",
+      "report_index": 10,
+      "run_id": "run_624468876493",
+      "task_id": "aioir_010"
+    },
+    {
+      "claim_text": "• Quantitative and qualitative experiments show that our Retinexformer outperforms SOTA methods on thirteen datasets.",
+      "evidence_id": "e_6e9c96da1176",
+      "reason": "too_short",
+      "report_index": 14,
+      "run_id": "run_624468876493",
+      "task_id": "aioir_010"
+    },
+    {
+      "claim_text": "These results demonstrate the cost-effectiveness advantage of the proposed IG-MSA.",
+      "evidence_id": "e_2a1c69b8cf05",
+      "reason": "too_short",
+      "report_index": 18,
+      "run_id": "run_624468876493",
+      "task_id": "aioir_010"
+    },
+    {
+      "claim_text": "When jointly exploiting the two techniques, baseline-1 gains by 3.37 dB.",
+      "evidence_id": "e_fbe25ff19e52",
+      "reason": "too_short",
+      "report_index": 22,
+      "run_id": "run_624468876493",
+      "task_id": "aioir_010"
+    }
+  ],
+  "items": [],
+  "kept_dev_evidence_overlap": 0,
+  "kept_dev_text_overlap": 0,
+  "per_run": {
+    "aioir_006": {
+      "after_invalid": 24,
+      "raw_findings": 25,
+      "run_id": "run_f4f5ebac6b5a",
+      "summary_report_claim_count": 12,
+      "summary_verbatim_rate": 1.0
+    },
+    "aioir_007": {
+      "after_invalid": 21,
+      "raw_findings": 25,
+      "run_id": "run_0af2d13b5558",
+      "summary_report_claim_count": 12,
+      "summary_verbatim_rate": 1.0
+    },
+    "aioir_008": {
+      "after_invalid": 19,
+      "raw_findings": 25,
+      "run_id": "run_8635ec5b1ffc",
+      "summary_report_claim_count": 12,
+      "summary_verbatim_rate": 1.0
+    },
+    "aioir_009": {
+      "after_invalid": 17,
+      "raw_findings": 25,
+      "run_id": "run_fbf790abaaf7",
+      "summary_report_claim_count": 12,
+      "summary_verbatim_rate": 1.0
+    },
+    "aioir_010": {
+      "after_invalid": 20,
+      "raw_findings": 25,
+      "run_id": "run_624468876493",
+      "summary_report_claim_count": 12,
+      "summary_verbatim_rate": 1.0
+    }
+  },
+  "schema": "p3c-heldout-v2-overlap-v1",
+  "stage_counts": {
+    "after_invalid": 101,
+    "cross_report_dup": 0,
+    "dev_evidence_only": 0,
+    "dev_overlap": 0,
+    "dev_text_only": 0,
+    "final_unique": 101,
+    "invalid": 24,
+    "raw_findings": 125
+  },
+  "stats": {
+    "by_task": {
+      "aioir_006": 24,
+      "aioir_007": 21,
+      "aioir_008": 19,
+      "aioir_009": 17,
+      "aioir_010": 20
+    },
+    "context_missing": 1,
+    "minority_count": 45,
+    "n": 101,
+    "risk_tag_counts": {
+      "footnote": 41,
+      "qualifier": 7,
+      "table": 2,
+      "trade-off": 1,
+      "verbatim": 97
+    },
+    "source_distribution": {
+      "PromptIR: Prompting for All-in-One Blind Image Restoration": 19,
+      "Restormer: Efficient Transformer for High-Resolution Image Restoration": 24,
+      "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement": 20,
+      "Simple Baselines for Image Restoration": 17,
+      "Uformer: A General U-Shaped Transformer for Image Restoration": 21
+    },
+    "verbatim_count": 97,
+    "verbatim_rate": 0.9604
+  }
+}
