@@ -815,6 +815,7 @@ ALL_PROFILE_SUFFIXES = {
     "strict-a-v3": ".strict-v3",
     "strict-a-v4": ".strict-v4",
     "strict-a-v5": ".strict-v5",
+    "strict-a-v6": ".strict-v6",
     "b-strict-footnote": ".strict-footnote",
 }
 

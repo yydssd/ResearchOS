@@ -265,6 +265,20 @@ and the label boundaries above are unchanged.
 
 STRICT_A_V5_PROMPT = STRICT_A_V4_PROMPT + "\n\n" + _STRICT_V5_AMENDMENT
 
+# v6.1 is frozen as a standalone artifact; the constant loads its prompt_text
+# byte-for-byte from the frozen JSON (no hand-copied prompt body).
+STRICT_A_V6_PROMPT = json.loads(
+    (
+        REPO
+        / "docs"
+        / "evaluation"
+        / "p3c_heldout_v34"
+        / "prompt"
+        / "prompt_v6_frozen.json"
+    )
+    .read_text(encoding="utf-8")
+)["prompt_text"]
+
 _B_FOOTNOTE_AMENDMENT = """## Footnote and correction check (read this before labelling)
 
 After reading the cited sentence, also read the sentences immediately after it inside `source_excerpt`, including any printed footnote, reference note or editorial caveat.
@@ -293,6 +307,7 @@ PROMPT_PROFILES = {
     "strict-a-v3": STRICT_A_V3_PROMPT,
     "strict-a-v4": STRICT_A_V4_PROMPT,
     "strict-a-v5": STRICT_A_V5_PROMPT,
+    "strict-a-v6": STRICT_A_V6_PROMPT,
     "b-strict-footnote": B_STRICT_FOOTNOTE_PROMPT,
 }
 PROFILE_SUFFIXES = {
@@ -304,6 +319,7 @@ PROFILE_SUFFIXES = {
     "strict-a-v3": ".strict-v3",
     "strict-a-v4": ".strict-v4",
     "strict-a-v5": ".strict-v5",
+    "strict-a-v6": ".strict-v6",
     "b-strict-footnote": ".strict-footnote",
 }
 

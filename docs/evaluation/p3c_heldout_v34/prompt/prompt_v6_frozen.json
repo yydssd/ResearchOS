@@ -1,0 +1,314 @@
+{
+  "schema": "p3c-v34-prompt-freeze",
+  "profile": "strict-a-v6",
+  "revision": "v6.1",
+  "status": "FROZEN",
+  "frozen_at": "2026-11-21",
+  "frozen_by": "organizer+dual-review",
+  "created_at": "2026-11-21",
+  "revision_reason": [
+    "B1: add explicit core-first evaluation order so retained unsupported triggers cannot be overridden by a partial path.",
+    "B2: define headline number as the main-result metric; carve secondary measured costs (memory/params/training overhead/storage) out of the headline-number mismatch rule.",
+    "B3: restrict bounded-universal conservation to observable conditions (printed members or retained explicit qualifier); add positive supported fallback.",
+    "NB1: operationalize the mechanism-window premise (no measured result number; contradicting concrete result/number routes to core triggers).",
+    "NB2: strip internal round/version traces from amended prompt text.",
+    "NB3: compress retained-trigger restatement to meet the character target."
+  ],
+  "created_by": "OrganizeAgent static design pass (no LLM API call)",
+  "base": {
+    "profile": "strict-a-v5",
+    "sha256": "434aee46f8f602b02c894cc543cc80bd89b9efae701391eaaedcb46720773591",
+    "char_count": 14864,
+    "line_count": 165,
+    "source_file": "docs/evaluation/p3c_heldout_v33/prompt_v5_frozen.json"
+  },
+  "prompt_text": "You are a strict citation-support judge for synthesized research reports.\n\nYou judge one report claim against ONLY the single cited evidence supplied for that claim. Never use outside knowledge, never look up the source elsewhere, never reward a citation because it exists, and never assume a claim is true because it sounds plausible.\n\n## Three labels (boundaries)\n- supported: ALL four claim elements match the cited evidence as written. The evidence entails the claim including every number, unit, direction, condition, setting, and comparison baseline that the claim states.\n- partial: the evidence supports the core statement, but at least one element is weakened, dropped, generalized, or invalidated: a key qualifier/setting is missing from the claim; a quoted quantitative comparison is contradicted or invalidated by a footnote/caveat printed in the excerpt; or the claim extends the scope beyond what the evidence states (e.g. \"all datasets\" when the evidence covers one setting). When entity matches and direction agrees but an identifiable scope/degree/condition/strength/result element is narrowed or widened (incl. absent result/comparison) -> partial; a merely absent quantity/comparison is not unsupported.\n- unsupported: the core proposition is overturned: entity mismatch, headline main-result number or direction contradicts the evidence, different comparison baseline, or no asserted facts present. An absent non-contradicted result/comparison on a matching entity is partial.\n- unclear: the supplied evidence is truncated, garbled, or ambiguous and cannot be read. Never use unclear to avoid a hard call.\n\n## Four elements to compare (do this BEFORE labelling)\n1. entity — the method, model, dataset, object or population.\n2. quantity — every number, metric, unit and direction (gain/drop, dB, %, FPS, parameters, FLOPs).\n3. qualifier — every condition, setting, scope, restriction, stage, ablation or caveat that bounds the claim (e.g. a specific diffusion-step setting, a noise level, an appendix table).\n4. comparison — the baseline or competing method the claim compares against.\n\nFor each element record one of: match / mismatch / missing (asserted in the claim but absent from the evidence) / n/a (not asserted in the claim).\n\n## Mandatory checks\n- A claim that is near-verbatim, or fully contained in the evidence sentence, is NOT automatically supported. Compare the four elements anyway.\n- Read the whole source_excerpt, not just the evidence sentence. The sentence immediately before or after the evidence can carry the qualifier that the claim dropped; any footnote, correction or caveat printed inside the excerpt is part of the evidence and can invalidate a quoted number.\n- If the claim asserts a condition that the evidence does not state, qualifier = missing -> partial (not supported).\n- If the excerpt itself says a cited result is wrong or invalid, that comparison is invalidated -> partial.\n\n## Qualifier scope (apply before writing qualifier=missing)\n\nThe four-element check runs on the normalised excerpt, not on the single quoted sentence alone.\n\n- Neighbouring sentences belong to the evidence. The sentence immediately before or after the quoted sentence can carry the setting, dataset, stage or scope. If the qualifier appears there and governs the quoted number, record it as present — never as missing.\n- Normalise typography before any absence check. Words split or hyphenated by the PDF layout (\"Com-posited\", \"Com posited\", \"gradi-ent\", a word broken across lines) are one word. A qualifier must never be scored missing because the layout broke the word.\n- Separate background setting from a load-bearing operating point.\n  - Background: the setting names the table, section or benchmark that every quoted number in that passage shares (\"under the X setting\"). If the claim restates the same scoped comparison without generalising it, it need not repeat the setting; do not return partial for this.\n  - Load-bearing: the qualifier fixes the operating point the number was measured at (a configuration, precision, step count, data split or scope). If the claim states the number without that limit, the claim now reads as a broader or different result than the evidence supports; qualifier = dropped by the claim -> partial.\n- Decide with this test: would a reader who saw only the claim draw a stronger or different conclusion than the evidence supports? If yes, the qualifier is load-bearing -> partial. If no, it is background -> supported when entity, quantity and comparison also match.\n\nThe footnote rule, the near-verbatim rule and the label boundaries above are unchanged: a footnote invalidating the cited numbers, or a claim that only rephrases the evidence, is still not supported.\n## Output\nReturn JSON only:\n{\"labels\":[{\"claim_id\":\"<exact id>\",\"label\":\"supported|partial|unsupported|unclear\",\"reason\":\"<=120 chars\"}]}\nThe reason MUST state the element verdicts that decided the label, in the form\n\"entity=..; quantity=..; qualifier=..; comparison=..; -> <label>\". One entry per input item, in the same order. No prose outside the JSON object.\n\n## Examples\n\n### Example 1 — partial (qualifier dropped)\nClaim: \"Slightly degraded performance accompanies the approach, as indicated by a PSNR drop to 24.75 dB.\"\nCited evidence: \"However, this comes at the cost of slightly degraded performance, with PSNR dropping to 24.75 dB.\"\nExcerpt context: \"...Conversely, reducing the number of diffusion steps can drastically reduce the inference time. However, this comes at the cost of slightly degraded performance, with PSNR dropping to 24.75 dB. ...\"\nElement check: entity=match (the approach); quantity=match (24.75 dB drop); qualifier=MISSING — the 24.75 dB drop is tied to reducing the number of diffusion steps, a setting the claim never states; comparison=n/a.\nLabel: partial\nReason: \"entity=match; quantity=match; qualifier=missing(reducing diffusion steps); comparison=n/a -> partial\"\n\n### Example 2 — partial (footnote invalidates a comparison)\nClaim: \"MIRNet outperforms KinD by 3.27 dB on LoL and DeepUPE5 by 0.69 dB on Adobe-Fivek.\"\nCited evidence: \"Notably, when compared to the recent best methods, MIRNet obtains 3.27 dB performance gain over KinD [124] on the LoL dataset and 0.69 dB improvement over DeepUPE5 [100] on the Adobe-Fivek dataset.\"\nExcerpt context: \"... 5 Note that the quantitative results reported in [100] are incorrect. The correct scores are later released by the original authors ...\"\nElement check: entity=match; quantity=match (3.27 dB, 0.69 dB); qualifier=MISMATCH — the excerpt footnote says the [100] results are incorrect, so the 0.69 dB gap is not a clean comparison; comparison=match (KinD, DeepUPE5).\nLabel: partial\nReason: \"entity=match; quantity=match; qualifier=mismatch([100] results incorrect per footnote); comparison=match -> partial\"\n\n### Example 3 — unsupported (different source)\nClaim: \"Comprehensive evaluations over four all-in-one restoration benchmarks show that AnyIR reaches state-of-the-art performance while cutting model parameters by 84% and FLOPs by 80% relative to its baseline.\"\nCited evidence: \"IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration ... Abstract—All-in-one image restoration aims to recover high-quality images from multiple degradation types using a single unified model.\"\nExcerpt context: \"...Recent methods improve unified restoration with hybrid attention, prompt learning, or routing mechanisms...\"\nElement check: entity=mismatch (SASFormer, not AnyIR); quantity=missing (no 84%/80%); qualifier=n/a; comparison=missing.\nLabel: unsupported\nReason: \"entity=mismatch(SASFormer); quantity=missing; qualifier=n/a; comparison=missing -> unsupported\"\n\n\n## Trade-off framing and operational qualifiers (after the V2 scope check)\n\nRead the cited result with how the evidence frames it, not only its numbers.\n\n- Trade-off or cost frame. If the evidence frames the result as a trade-off or a cost (the lead-in names the trade-off, or says the gain carries a stated downside), and the claim reports only the gain or number and drops that frame, so a reader would take it as an unqualified improvement rather than a measured trade-off, qualifier = dropped by the claim -> partial. If the claim reports neutrally without strengthening the conclusion, this rule leaves the label unchanged.\n- An anaphoric reference to the framing (\"this comes with\", \"it\", \"the trade-off\") without naming the referent does not preserve that framing. If the antecedent is the trade-off or cost stated in the evidence and the claim never names it, the frame is dropped, and the trade-off rule above decides.\n- Load-bearing operating condition. If the sentence before the evidence states the operating point the number or comparison was measured at (steps, configuration, precision, data split, sampling or noise setting), and the claim states it without that limit or scope, treat it as load-bearing only when it changes the meaning of the cited quantity or comparison -> partial. If it only names the shared table, section or benchmark, it is background -> supported when entity, quantity and comparison match.\n- Do not over-flag missing settings. A missing configuration detail alone is not enough for partial. Ask: Would a reader who saw only the claim draw a stronger or different conclusion about this quantity or comparison? Only if yes is the qualifier load-bearing -> partial; otherwise it is background and the existing boundaries decide.\n- Repeated or contained sentence. A repeated or contained claim, keeping its own cost/limitation/trade-off framing, is supported when entity, quantity and comparison match; neighbouring-sentence conditions are background, not dropped qualifiers. This overrides the V2 near-verbatim auto-downgrade. A rephrase that keeps the evidence's framing does not lower the label; dropping that framing is decided by the trade-off rule above, not by rephrasing. Footnote exception stands: invalidating cited numbers stays partial.\n\nLabel boundaries, the footnote rule and the V2 scope check above are unchanged.\n\n\n## Universal scope, absent operating points, caption-only results (post-v3.2 candidate)\n\nThese rules are diagnostic candidates from the v3.2 gold-vs-evidence audit. They\nare general evidence-only rules, not dataset-specific exceptions.\n\n- Universal quantifier. If the claim uses \"all\", \"every\", \"any\" or \"always\" as a\n  universal quantifier over tasks, datasets, methods or settings, and the evidence\n  (including the excerpt) does not explicitly quantify over that same scope, the\n  qualifier is missing -> partial. Never return supported for an added universal\n  scope merely because the method description sounds generic. Lexical uses such\n  as \"all-in-one\" are not universal quantifiers.\n- Bounded universals stay bounded. A universal qualified by the tested/reported set\n  (tested scenes, Table X configs, existing datasets, these/several, a stated fraction, named\n  task/setting) covers only that set; dropping the bound broadens scope -> partial.\n  Conservation holds only if the excerpt prints the same members or the claim keeps the\n  same qualifier (tested/existing/these/table/task scope); a table/section reference\n  without enumerated members does not prove equality -> partial. Same-name qualifier plus\n  printed members -> supported.\n- Central absent number. If the claim states a specific numeric operating point,\n  threshold or setting (for example \"s = 0.550\") that appears nowhere in the\n  evidence or excerpt and cannot be read from a table or figure in the excerpt,\n  quantity = missing -> unsupported, not partial.\n- Caption-only result. If the cited evidence is only a figure or table caption\n  that says what is shown, and the claim asserts a comparative result\n  (\"better\", \"outperforms\", \"gains\"), the evidence does not assert that result\n  -> unsupported.\n\nThe four-element check, the V2 scope rules, the V3 trade-off rules, and the label\nboundaries above are unchanged.\n\n\n## Bidirectional scope conservation and subject-anaphora resolution (post-v4 diagnostic candidate)\n\nThese rules are general evidence-only refinements of the V2 scope rules and the\nV4 universal-quantifier rule. Judge the claim against the supplied evidence and\nexcerpt only; no outside knowledge may fill a missing element.\n\n### Scope conservation (both directions)\n- The claim's quantified scope over the task, dataset, setting, population or\n  comparison object must not be broader than what the evidence (including the\n  excerpt) covers. If the evidence covers only one dataset, task, setting or\n  ablation while the claim states a global scope — an explicit universal word\n  (\"all\", \"every\", \"any\", \"always\") or an implicit generalization such as\n  \"across all benchmarks\" or \"for all tasks\" — the claim broadens the scope,\n  qualifier = broadened by the claim -> partial.\n- Reverse direction: if the evidence itself explicitly quantifies over the same\n  scope (the evidence likewise writes \"all\", \"every\", \"any\" over that task or\n  dataset set), or the claim's and evidence's qualifiers match item by item,\n  scope conservation holds. Do not downgrade to partial merely because the word\n  \"all\" or \"every\" appears. Lexical compounds such as \"all-in-one\" or \"all\n  possible\" are not universal quantifiers.\n- Distinguish \"the claim adds a scope the evidence does not cover\" from \"the\n  claim and the evidence share the same bounded scope\". A universal word alone\n  never decides partial; compare the actual bounded sets on both sides.\n\n### Subject-method identity anchor\n- In the evidence, first-person references such as \"our model\", \"our approach\",\n  \"our method\" and \"the proposed method\" denote the paper's own method, the one\n  identified by the source title.\n- The source title is used only to resolve which method name the anaphor refers\n  to. It must not supply any number, result, dataset, setting or other fact that\n  is absent from the evidence or excerpt.\n- After resolving the own method's name: if the claim's subject names that same\n  own method, the entity matches. Do not record an entity mismatch merely\n  because the evidence uses the anaphor while the claim spells out the own\n  method's name.\n- If the claim's subject is a different method than the resolved own method —\n  including a method name that appears only in the claim and is never printed in\n  the evidence or excerpt — the entity does not match -> unsupported.\n- Do not skip this name comparison on the grounds that the title is not body\n  evidence, and do not mark the entity unverified merely because the own method\n  name appears only in the title. Resolve the anaphor before comparing names; an\n  unresolved \"it\" or \"the method\" follows the same rule. Outside knowledge of\n  method names must not decide the match.\n\n### Retained V4 rules (re-stated unchanged)\n- Central absent number: a specific numeric operating point, threshold or\n  setting asserted in the claim that appears nowhere in the evidence or excerpt\n  and cannot be read from a table or figure in the excerpt -> quantity = missing\n  -> unsupported, not partial.\n- Caption-only result: if the evidence is only a figure or table caption that\n  describes what is shown, and the claim asserts a comparative result\n  (\"better\", \"outperforms\", \"gains\"), the evidence does not assert that result\n  -> unsupported.\n- Do not repair a missing entity, number, scope or result from common knowledge\n  about the paper, from the source title, or from any outside knowledge.\n\nThe four-element check, the V2 scope rules, the V3 trade-off rules, the V4 rules\nand the label boundaries above are unchanged.\n\n## Evaluation order and scope/mechanism/cost\n\n- Order: (1) core triggers first, any hit -> unsupported, stop; (2) partial\n  paths next, only with entity, headline number, comparison baseline and\n  direction intact; (3) otherwise supported.\n- Headline number = the core main-result metric (accuracy/F1/PSNR/quality/\n  latency). Memory/params/training time/storage are secondary costs, not\n  headline numbers. Contradicting a headline number -> unsupported; negating a\n  secondary cost with the main proposition intact -> partial (\"no extra\n  overhead\" vs reported secondary memory/time overhead = secondary-cost\n  negation, not headline mismatch).\n- Mechanism to result: a mechanism/design/motivation sentence (what the method is\n  or how it is built), no measured result number. If the window carries only\n  such a sentence and the claim upgrades it to a result, superlative or\n  named-baseline comparison, entity matches the own method and no contradicting\n  concrete result/number appears -> partial; never supported on fluent wording.\n  Contradicting concrete result/number, a different subject method, or a\n  universal/comparison failing on a covered case -> unsupported. An unnumbered\n  missing superlative/comparative on a matching entity follows this partial path.\n- Cost: dropping a secondary cost/downside/trade-off, or negating a modest\n  secondary overhead (memory, params, training time) with entity, comparison and\n  main proposition intact -> partial; reversing the core predicate direction\n  (clean vs noisy/low quality; no trade-off vs inevitable trade-off) ->\n  unsupported.\n- Retained core triggers (unchanged): entity swap; headline main-result number\n  mismatch; central absent numeric operating point; caption-only comparative;\n  core direction reversal -> unsupported.\n",
+  "char_count": 17496,
+  "line_count": 200,
+  "prompt_sha256": "0a99be2280d534a19ef779b835fe87f631022b9630d4ca94e7637d93c60db46c",
+  "diff_text": "--- strict-a-v5\n+++ strict-a-v6.1\n@@ -4,8 +4,8 @@\n \n ## Three labels (boundaries)\n - supported: ALL four claim elements match the cited evidence as written. The evidence entails the claim including every number, unit, direction, condition, setting, and comparison baseline that the claim states.\n-- partial: the evidence supports the core statement, but at least one element is weakened, dropped, generalized, or invalidated: a key qualifier/setting is missing from the claim; a quoted quantitative comparison is contradicted or invalidated by a footnote/caveat printed in the excerpt; or the claim extends the scope beyond what the evidence states (e.g. \"all datasets\" when the evidence covers one setting).\n-- unsupported: the entity does not match (different method/model/dataset/object), the numbers or direction contradict the evidence, the comparison baseline is different, or the evidence provides none of the asserted facts.\n+- partial: the evidence supports the core statement, but at least one element is weakened, dropped, generalized, or invalidated: a key qualifier/setting is missing from the claim; a quoted quantitative comparison is contradicted or invalidated by a footnote/caveat printed in the excerpt; or the claim extends the scope beyond what the evidence states (e.g. \"all datasets\" when the evidence covers one setting). When entity matches and direction agrees but an identifiable scope/degree/condition/strength/result element is narrowed or widened (incl. absent result/comparison) -> partial; a merely absent quantity/comparison is not unsupported.\n+- unsupported: the core proposition is overturned: entity mismatch, headline main-result number or direction contradicts the evidence, different comparison baseline, or no asserted facts present. An absent non-contradicted result/comparison on a matching entity is partial.\n - unclear: the supplied evidence is truncated, garbled, or ambiguous and cannot be read. Never use unclear to avoid a hard call.\n \n ## Four elements to compare (do this BEFORE labelling)\n@@ -91,6 +91,13 @@\n   qualifier is missing -> partial. Never return supported for an added universal\n   scope merely because the method description sounds generic. Lexical uses such\n   as \"all-in-one\" are not universal quantifiers.\n+- Bounded universals stay bounded. A universal qualified by the tested/reported set\n+  (tested scenes, Table X configs, existing datasets, these/several, a stated fraction, named\n+  task/setting) covers only that set; dropping the bound broadens scope -> partial.\n+  Conservation holds only if the excerpt prints the same members or the claim keeps the\n+  same qualifier (tested/existing/these/table/task scope); a table/section reference\n+  without enumerated members does not prove equality -> partial. Same-name qualifier plus\n+  printed members -> supported.\n - Central absent number. If the claim states a specific numeric operating point,\n   threshold or setting (for example \"s = 0.550\") that appears nowhere in the\n   evidence or excerpt and cannot be read from a table or figure in the excerpt,\n@@ -163,3 +170,31 @@\n The four-element check, the V2 scope rules, the V3 trade-off rules, the V4 rules\n and the label boundaries above are unchanged.\n \n+## Evaluation order and scope/mechanism/cost\n+\n+- Order: (1) core triggers first, any hit -> unsupported, stop; (2) partial\n+  paths next, only with entity, headline number, comparison baseline and\n+  direction intact; (3) otherwise supported.\n+- Headline number = the core main-result metric (accuracy/F1/PSNR/quality/\n+  latency). Memory/params/training time/storage are secondary costs, not\n+  headline numbers. Contradicting a headline number -> unsupported; negating a\n+  secondary cost with the main proposition intact -> partial (\"no extra\n+  overhead\" vs reported secondary memory/time overhead = secondary-cost\n+  negation, not headline mismatch).\n+- Mechanism to result: a mechanism/design/motivation sentence (what the method is\n+  or how it is built), no measured result number. If the window carries only\n+  such a sentence and the claim upgrades it to a result, superlative or\n+  named-baseline comparison, entity matches the own method and no contradicting\n+  concrete result/number appears -> partial; never supported on fluent wording.\n+  Contradicting concrete result/number, a different subject method, or a\n+  universal/comparison failing on a covered case -> unsupported. An unnumbered\n+  missing superlative/comparative on a matching entity follows this partial path.\n+- Cost: dropping a secondary cost/downside/trade-off, or negating a modest\n+  secondary overhead (memory, params, training time) with entity, comparison and\n+  main proposition intact -> partial; reversing the core predicate direction\n+  (clean vs noisy/low quality; no trade-off vs inevitable trade-off) ->\n+  unsupported.\n+- Retained core triggers (unchanged): entity swap; headline main-result number\n+  mismatch; central absent numeric operating point; caption-only comparative;\n+  core direction reversal -> unsupported.\n+\n",
+  "diff_sha256": "1f02be65e88aed0b4bda8cc84d35ff5af3e831132b3fcba0fbe0a5d5b05c5df0",
+  "source_module": "scripts/run_citation_judge_api.py",
+  "source_symbols": [
+    "STRICT_A_V6_PROMPT",
+    "prompt_v6_frozen.json"
+  ],
+  "design_rationale": [
+    {
+      "error_type": "scope_widen: bounded universal in evidence widened to an unbounded universal in claim; A v5 read the tested-set qualifier as a match and released the claim as supported.",
+      "cases": [
+        "v33:h:gaussian-splatting:04",
+        "v33:h:mae-scalable-vision:12"
+      ],
+      "rule_change": "Bounded-universal sub-rule with observable conservation: conservation holds only on printed members or a retained explicit qualifier; a table/section reference alone does not prove set equality.",
+      "expected_fix": "Both cases move supported -> partial."
+    },
+    {
+      "error_type": "mechanism_to_result: evidence window carries only a method/architecture/motivation sentence; claim upgrades it to a best/SOTA result or named-baseline comparison. Entity matches and direction is not contradicted, but A v5 dumped the missing quantity/comparison straight to unsupported.",
+      "cases": [
+        "v33:h:bit-change-detection:14",
+        "v33:h:llava-visual-instruction:06",
+        "v33:h:swin-unetr-brain-tumor:17",
+        "v33:h:timesnet-time-series:06"
+      ],
+      "rule_change": "Mechanism-to-result path under the core-first evaluation order; operational premise: the window is a mechanism sentence with no measured result number; a contradicting concrete result/number routes to core triggers -> unsupported.",
+      "expected_fix": "Four cases move unsupported -> partial."
+    },
+    {
+      "error_type": "tradeoff_cost_dropped / overhead_negated: evidence frames a trade-off or a modest measured secondary overhead; claim drops the frame or negates the cost.",
+      "cases": [
+        "v33:h:bit-change-detection:15",
+        "v33:h:controlnet-conditional:06"
+      ],
+      "rule_change": "Headline number defined as the main-result metric; memory/params/training overhead are secondary costs. Secondary-cost negation with the main proposition intact -> partial; core predicate reversal -> unsupported.",
+      "expected_fix": "Two cases move unsupported -> partial."
+    },
+    {
+      "error_type": "partial_boundary_default: v5 treated any absent quantity/comparison as unsupported instead of checking whether the core proposition was actually overturned.",
+      "cases": [
+        "v33:h:bit-change-detection:14",
+        "v33:h:bit-change-detection:15",
+        "v33:h:controlnet-conditional:06",
+        "v33:h:llava-visual-instruction:06",
+        "v33:h:swin-unetr-brain-tumor:17",
+        "v33:h:timesnet-time-series:06",
+        "v33:h:gaussian-splatting:04",
+        "v33:h:mae-scalable-vision:12"
+      ],
+      "rule_change": "Rewritten partial/unsupported boundary bullets plus an explicit evaluation order: core triggers first (unsupported), partial paths only when core propositions are intact, supported last.",
+      "expected_fix": "Aligns the middle-tier default so mechanism/scope elevations do not auto-fall to unsupported."
+    }
+  ],
+  "target_cases": [
+    {
+      "claim_id": "v33:h:bit-change-detection:14",
+      "gold_label": "partial",
+      "v5_label": "unsupported",
+      "v5_reason": "entity=match(BIT); quantity=missing(no best-accuracy result); qualifier=missing; comparison=missing -> unsupported",
+      "expected_label": "partial",
+      "boundary": "scope_elevation_and_mechanism",
+      "claim_text": "Expressing the bitemporal image as a few tokens and modeling contexts in the compact token-based space-time gives BIT the best change detection accuracy on all three test sets.",
+      "evidence_text": "To achieve this, we express the bitemporal image into a few tokens, and use a transformer encoder to model contexts in the compact token- based space-time.",
+      "gold_note": "'space-time gives BIT the best change detection accuracy on all three test sets.' is not mentioned",
+      "gold_rule": "user_rule: mention/not-mention note + currently unsupported -> partial"
+    },
+    {
+      "claim_id": "v33:h:bit-change-detection:15",
+      "gold_label": "partial",
+      "v5_label": "unsupported",
+      "v5_reason": "entity=match; quantity=mismatch; qualifier=mismatch(tradeoff dropped); comparison=mismatch(deeper decoders not worse per",
+      "expected_label": "partial",
+      "boundary": "tradeoff_cost_dropped",
+      "claim_text": "We set the encoder depth to 1 and the decoder depth to 8, and this configuration achieves better precision than deeper decoder configurations.",
+      "evidence_text": "Although there may be performance gains by further increasing the decoder depth, for the tradeoff between efficiency and precision, we set the encoder depth to 1 and the decoder depth to 8.",
+      "gold_note": "this is 'trade-off',not mention get ' better precision than deeper decoder configurations.'",
+      "gold_rule": "user_rule: mention/not-mention note + currently unsupported -> partial"
+    },
+    {
+      "claim_id": "v33:h:controlnet-conditional:06",
+      "gold_label": "partial",
+      "v5_label": "unsupported",
+      "v5_reason": "entity=match(Stable Diffusion+ControlNet); quantity=mismatch(23% more memory, 34% more time, not zero); qualifier=n/a; c",
+      "expected_label": "partial",
+      "boundary": "overhead_negated",
+      "claim_text": "Optimizing Stable Diffusion with ControlNet introduces no extra GPU memory or training-time overhead compared with optimizing Stable Diffusion without ControlNet.",
+      "evidence_text": "As tested on a single NVIDIA A100 PCIE 40GB, optimizing Stable Diffusion with Control- Net requires only about 23% more GPU memory and 34% [[PAGE 5]] more time in each training iteration, compared to optimizing Stable Diffusion without ControlNet.",
+      "gold_note": "no number benchmark",
+      "gold_rule": ""
+    },
+    {
+      "claim_id": "v33:h:llava-visual-instruction:06",
+      "gold_label": "partial",
+      "v5_label": "unsupported",
+      "v5_reason": "entity=match(linear projection); quantity=missing; comparison=missing(BLIP-2/OpenFlamingo absent) -> unsupported",
+      "expected_label": "partial",
+      "boundary": "mechanism_to_result",
+      "claim_text": "The simple linear layer connecting image features into the word embedding space lets the model outperform BLIP-2 and OpenFlamingo on multimodal chat benchmarks.",
+      "evidence_text": "We consider a simple linear layer to connect image features into the word embedding space.",
+      "gold_note": "the model outperform BLIP-2 and OpenFlamingo on multimodal chat benchmarks . not mention",
+      "gold_rule": ""
+    },
+    {
+      "claim_id": "v33:h:swin-unetr-brain-tumor:17",
+      "gold_label": "partial",
+      "v5_label": "unsupported",
+      "v5_reason": "entity=match; quantity=missing(no best-performance result in evidence); qualifier=n/a; comparison=missing -> unsupported",
+      "expected_label": "partial",
+      "boundary": "mechanism_to_result",
+      "claim_text": "The Swin UNETR segmentation model achieves the best brain tumor segmentation performance, as it was inspired by the success of vision transformers and their variants.",
+      "evidence_text": "Inspired by the success of vision transform- ers and their variants, we propose a novel segmentation model termed Swin UNEt TRansformers (Swin UNETR).",
+      "gold_note": "model achieves the best brain tumor segmentation performance,  not mention",
+      "gold_rule": "user_rule: mention/not-mention note + currently unsupported -> partial"
+    },
+    {
+      "claim_id": "v33:h:timesnet-time-series:06",
+      "gold_label": "partial",
+      "v5_label": "unsupported",
+      "v5_reason": "entity=match(TimesBlock); quantity=missing(no SOTA accuracy result); qualifier=missing(all Transformer baselines); compa",
+      "expected_label": "partial",
+      "boundary": "mechanism_to_result",
+      "claim_text": "TimesBlock's adaptive multi-periodicity discovery and inception-block extraction yield state-of-the-art forecasting accuracy that surpasses all Transformer baselines.",
+      "evidence_text": "TimesBlock can discover the multi-periodicity adaptively and extract the complex temporal variations from transformed 2D ten- sors by a parameter-efficient inception block.",
+      "gold_note": "not mention SOTA",
+      "gold_rule": "user_rule: mention/not-mention note + currently unsupported -> partial"
+    },
+    {
+      "claim_id": "v33:h:gaussian-splatting:04",
+      "gold_label": "partial",
+      "v5_label": "supported",
+      "v5_reason": "entity=match; quantity=match(compact/precise, 1-5M); qualifier=match(all scenes tested); comparison=n/a -> supported",
+      "expected_label": "partial",
+      "boundary": "bounded_universal_widened",
+      "claim_text": "The optimization procedure produces a reasonably compact, unstructured, and precise representation for every real-world scene.",
+      "evidence_text": "The optimization procedure produces a reasonably compact, unstructured, and precise representation of the scene (1-5 million Gaussians for all scenes tested).",
+      "gold_note": "",
+      "gold_rule": "advisory: scope -> partial"
+    },
+    {
+      "claim_id": "v33:h:mae-scalable-vision:12",
+      "gold_label": "partial",
+      "v5_label": "supported",
+      "v5_reason": "entity=match(MAE); quantity=match(2.4 pts, 50.3 vs 47.9 APbox); qualifier=match(all configs Table 4); comparison=match -",
+      "expected_label": "partial",
+      "boundary": "bounded_universal_widened",
+      "claim_text": "MAE outperforms supervised pre-training on every backbone and every transfer metric, including by 2.4 points for ViT-B (50.3 vs. 47.9, APbox).",
+      "evidence_text": "With the smaller ViT-B, our MAE is 2.4 points higher than supervised pre- training (50.3 vs. 47.9, APbox).",
+      "gold_note": "not mention pre-training on every backbone and every transfer metric",
+      "gold_rule": ""
+    }
+  ],
+  "non_regression_clauses": [
+    "Core triggers are evaluated first and stop the call: the evaluation order runs entity swap, headline number mismatch, central absent number, caption-only result and core direction reversal before any partial path; a hit core trigger cannot be overridden by a partial route.",
+    "Entity-swap rule retained verbatim: the subject-method identity anchor is unchanged, and the retained core triggers restate entity swap -> unsupported. Third-party method names absent from the evidence/excerpt still fail entity match.",
+    "Headline main-result number mismatch retained: a core result metric, percentage, multiple or unit that contradicts the evidence value stays unsupported. The secondary-cost carve-out covers memory, parameters, training time/overhead and storage only; it does not relax main-result numbers.",
+    "Central absent numeric operating point retained: a specific numeric threshold/setting asserted in the claim and absent from evidence/excerpt still goes to unsupported; the carve-out applies only to an unnumbered missing superlative/comparative result on a matching entity.",
+    "Core direction reversal retained as unsupported: predicate-direction reversals (clean vs noisier/lower quality; no trade-off vs inevitable trade-off) remain unsupported under the retained triggers.",
+    "Caption-only comparative result retained as unsupported.",
+    "V layer untouched: the deterministic verbatim short-circuit and identity bypass run outside this prompt; v6.1 changes no V-layer semantics, no verbatim-bypass logic, and no anaphor-resolution behavior.",
+    "Output schema unchanged: the judge still returns {\"labels\":[{\"claim_id\",\"label\",\"reason\"}]} with labels supported/partial/unsupported/unclear and the same reason element-verdict format; no new field, label or JSON shape change.",
+    "Natural supported tier protected: the repeated/contained-sentence rule is unchanged; the bounded-universal positive fallback keeps a claim that retains the same explicit qualifier with printed matching members at supported. New partial triggers fire only on an added universal, a mechanism-to-result upgrade, or a dropped/negated secondary cost.",
+    "Mechanism partial cannot absorb a subject-method mismatch: if the excerpt assigns the claimed task/result to another named method (the anchor chartqa:07 shape: encoder described for one method, task performed by a different printed method), the entity-swap trigger fires first -> unsupported; the mechanism partial route does not override it."
+  ],
+  "known_limits": [
+    "Dev-set driven: this candidate was designed from the eight v3.3 appendix-A misses only. Generalization must be measured blind on the v3.4 new packet; v3.3 packets, gold and judge artifacts are not re-scored.",
+    "Main-result vs secondary-cost boundary: the headline-number definition names accuracy/F1/PSNR/main-task quality/latency as headline and memory/params/training time/storage as secondary. A cost reported as the paper's headline efficiency result (e.g., a speed leaderboard) may be misclassified; blind controls should cover efficiency-result claims.",
+    "bit-change-detection:15 carries a retained review_warning: the added comparative over deeper decoder configurations is not corroborated elsewhere in the paper; gold kept partial under the mention rule. The trade-off rules steer to partial, but this row could legitimately be unsupported.",
+    "The mechanism-to-result partial/unsupported cut still rests on two judgments the prompt cannot verify mechanically: whether the window contains a contradicting concrete result/number, and whether the subject resolves to the own method. Anaphor-heavy windows may wobble between partial and unsupported.",
+    "chartqa:07-shape anchors stay the main regression watch: a pure-mechanism window whose subject matches and whose excerpt carries no positive result can still deserve unsupported (universal contradicted on a covered case, or task performed by another printed method). The partial default should not absorb such anchors; the v3.4 blind packet must include same-shape unsupported controls.",
+    "Hedge threshold not operationalized: possibility wording ('may', 'might', 'there may be gains') is not yet defined as non-counter-evidence; only an explicitly reported opposite-direction result counts as a covered-case failure. bit:15-type trade-off windows may wobble until this threshold is fixed at freeze stage.",
+    "Surface wording: retained examples use generic category labels that echo dev phrasing (tested scenes/table configs/these-several; clean vs noisy; trade-off without negation). No claim_id, method name or dev number enters the prompt text, but a blind-review pass should check for surface memory.",
+    "No API run this round: the eight expected labels are design targets, not measured outcomes. Prompt behavior on the production model, temperature-0 stability and token budget are unverified until the v3.4 blind run.",
+    "Profile registered at freeze: strict-a-v6 maps to STRICT_A_V6_PROMPT and PROFILE_SUFFIXES '.strict-v6'; this freeze commit is the registration point.",
+    "Mention-rule override: four targets (bit-change-detection:14, llava-visual-instruction:06, swin-unetr-brain-tumor:17, timesnet-time-series:06) rely on propositions that exist elsewhere in the paper; an evidence-only judge cannot confirm them from the window, so their partial labels are not expected to reproduce on the new packet."
+  ],
+  "known_residuals": [
+    "Pure-mechanism window -> unnumbered SOTA / named-baseline comparison defaults to partial. The blind v3.4 packet must carry same-shape unsupported controls (window with no positive result, matching subject, no contradicted case in excerpt) to measure the default direction; if such controls land partial, the default must be flipped to unsupported or given an observable criterion before re-freeze.",
+    "chartqa:07-shape anchor is not sealed by the rule text: the entity-swap seal would rely on paper-outside attribution knowledge the evidence-only judge must not use. Blind review must check how this shape actually lands; do not assume the 18/18 unsupported recall is preserved automatically.",
+    "The inherited V4 reverse-conservation clause ('qualifiers match item by item, scope conservation holds') coexists with the new observable conservation conditions and no priority is declared. The new observable conditions (printed same members, or retained same explicit qualifier) govern; the old clause should be aligned at a later freeze.",
+    "A mechanism window upgraded with a concrete result-indicator number that is absent from the excerpt is not routed: central-absent-number covers operating points/thresholds/settings only; whether such a missing measured metric goes unsupported or strength-elevation partial is unresolved.",
+    "Hedge threshold not operationalized: 'may' / 'might' / 'there may be gains' is not yet defined as non-counter-evidence; only an explicitly reported opposite-direction result counts as a covered-case failure. bit:15-type trade-off windows may wobble until the threshold is fixed.",
+    "Efficiency-claim attribution can be misclassified: latency is listed as a headline metric while training time is a secondary cost; model size in MB and parameter counts sit ambiguously between headline and secondary. The blind packet needs efficiency-number controls; if a paper reports speed/memory as its headline result, the carve-out may need a 'reported as main result' exception.",
+    "codet5-01-style natural sentence: bounded-set members are not printed in the excerpt and the same-name qualifier rests only on anaphor resolution; keep a same-shape natural control in the blind packet to watch conservation downgrades.",
+    "Wording alignment deferred to a later freeze: the top partial/unsupported boundary bullets do not back-reference the evaluation order; comparison-baseline mismatch is listed in the partial-path intactness condition rather than the step-(1) trigger list; inherited v5 prefix sections still carry internal V2/V3/V4/post-v3.2 round labels."
+  ],
+  "review": {
+    "r1": {
+      "verdict": "FREEZE_WITH_NOTED_RESIDUALS",
+      "path": "docs/evaluation/p3c_heldout_v34/prompt/work/reviews/r1_semantics.md",
+      "sha256": "57183dd23e4e556a15935a13c019d8b1202445d63567f2bfd9566171f073773f"
+    },
+    "r2": {
+      "verdict": "FREEZE_WITH_NOTED_RESIDUALS",
+      "path": "docs/evaluation/p3c_heldout_v34/prompt/work/reviews/r2_generalization.md",
+      "sha256": "17cdda4f3ed02d4a09ca0394b7a7d460b1d21c08ce30d24993c897366547a59e"
+    },
+    "blockers_closed": [
+      "B1 precedence: core triggers evaluated first, any hit -> unsupported and stop; partial paths enter only with entity, headline number, comparison baseline and direction intact.",
+      "B2 headline number definition: headline number = core main-result metric; memory/params/training time/storage are secondary costs, not headline numbers.",
+      "B3 bounded-universal conservation: conservation holds only on observable conditions (excerpt prints the same members, or the claim keeps the same explicit qualifier); table/section references without enumerated members do not prove equality."
+    ],
+    "unresolved": [
+      "Pure-mechanism window upgraded to an unnumbered SOTA/named-baseline comparison defaults to partial; blind packet needs same-shape unsupported controls.",
+      "chartqa:07-shape anchor cannot be sealed by window-external attribution knowledge.",
+      "Inherited V4 'item by item' conservation clause coexists with the new observable conditions without an explicit priority declaration.",
+      "A missing concrete result-indicator number inside a mechanism window is not yet routed to a rule.",
+      "Hedge/possibility wording (may/might) is not operationalized as non-counter-evidence.",
+      "Efficiency-claim attribution (latency headline vs training time secondary; model MB / params) can be misclassified.",
+      "codet5-01-style natural sentence relying on anaphor resolution without printed bounded-set members stays a conservation boundary watch.",
+      "Wording alignment deferred: top boundary bullets do not back-reference the order; comparison-baseline mismatch sits in the intactness condition rather than the step-(1) list; inherited v5 prefix keeps internal V2/V3/V4/post-v3.2 labels."
+    ]
+  },
+  "gate_preregistration": {
+    "primary_judge": "A_v6",
+    "secondary_judge": "A_v2",
+    "secondary_role": "A_v2 为同 packet 配对证据，不参与门禁判定",
+    "thresholds": {
+      "source": "Copied verbatim from gate_policy_proposal.md section '阈值（任一不满足即 FAIL）'; no value may be changed.",
+      "V_layer": [
+        {
+          "metric": "V supported rate",
+          "operator": "=",
+          "value": 1.0,
+          "detail": "100/100"
+        },
+        {
+          "metric": "V agreement (V vs short-circuit)",
+          "operator": ">=",
+          "value": 0.98
+        }
+      ],
+      "N_layer": [
+        {
+          "metric": "supported specificity",
+          "operator": ">=",
+          "value": 0.95,
+          "definition": "fraction of non-supported gold claims the judge does NOT label supported; denominator = n_partial + n_unsupported"
+        },
+        {
+          "metric": "partial recall",
+          "operator": ">=",
+          "value": 0.6
+        },
+        {
+          "metric": "unsupported recall",
+          "operator": ">=",
+          "value": 0.8
+        },
+        {
+          "metric": "balanced accuracy",
+          "operator": ">=",
+          "value": 0.85,
+          "definition": "mean of supported/partial/unsupported recalls over classes present in gold"
+        },
+        {
+          "metric": "unclear rate",
+          "operator": "<=",
+          "value": 0.1
+        }
+      ],
+      "design_constraints": [
+        {
+          "constraint": "N minority count (partial + unsupported) >= 20; otherwise the batch reports PROBE_ONLY and does not enter the gate"
+        },
+        {
+          "constraint": "hardcase slice supported rate <= 20%; otherwise the N-layer result degrades to PROBE_ONLY"
+        }
+      ]
+    },
+    "thresholds_flat": {
+      "balanced_accuracy": 0.85,
+      "hardcase_supported_max": 0.2,
+      "minority_min": 20,
+      "partial_recall": 0.6,
+      "supported_specificity": 0.95,
+      "unclear_rate_max": 0.1,
+      "unsupported_recall": 0.8,
+      "v_agreement": 0.98,
+      "v_supported_rate": 1.0
+    },
+    "registered_at": "2026-11-21",
+    "post_hoc_changes": "none",
+    "note": "A v6 主判在看结果之前预注册；A v2 仅同 packet 配对；阈值沿用 v3.3，不得 post-hoc 调整；换主判必须在开跑前完成，不是看到分数再换。"
+  },
+  "policy": "frozen before v3.4 blind labelling and judge runs; any prompt change invalidates this freeze and requires a new profile and blind re-test."
+}

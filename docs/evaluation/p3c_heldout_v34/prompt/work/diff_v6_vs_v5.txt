@@ -1,0 +1,59 @@
+--- strict-a-v5
++++ strict-a-v6.1
+@@ -4,8 +4,8 @@
+ 
+ ## Three labels (boundaries)
+ - supported: ALL four claim elements match the cited evidence as written. The evidence entails the claim including every number, unit, direction, condition, setting, and comparison baseline that the claim states.
+-- partial: the evidence supports the core statement, but at least one element is weakened, dropped, generalized, or invalidated: a key qualifier/setting is missing from the claim; a quoted quantitative comparison is contradicted or invalidated by a footnote/caveat printed in the excerpt; or the claim extends the scope beyond what the evidence states (e.g. "all datasets" when the evidence covers one setting).
+-- unsupported: the entity does not match (different method/model/dataset/object), the numbers or direction contradict the evidence, the comparison baseline is different, or the evidence provides none of the asserted facts.
++- partial: the evidence supports the core statement, but at least one element is weakened, dropped, generalized, or invalidated: a key qualifier/setting is missing from the claim; a quoted quantitative comparison is contradicted or invalidated by a footnote/caveat printed in the excerpt; or the claim extends the scope beyond what the evidence states (e.g. "all datasets" when the evidence covers one setting). When entity matches and direction agrees but an identifiable scope/degree/condition/strength/result element is narrowed or widened (incl. absent result/comparison) -> partial; a merely absent quantity/comparison is not unsupported.
++- unsupported: the core proposition is overturned: entity mismatch, headline main-result number or direction contradicts the evidence, different comparison baseline, or no asserted facts present. An absent non-contradicted result/comparison on a matching entity is partial.
+ - unclear: the supplied evidence is truncated, garbled, or ambiguous and cannot be read. Never use unclear to avoid a hard call.
+ 
+ ## Four elements to compare (do this BEFORE labelling)
+@@ -91,6 +91,13 @@
+   qualifier is missing -> partial. Never return supported for an added universal
+   scope merely because the method description sounds generic. Lexical uses such
+   as "all-in-one" are not universal quantifiers.
++- Bounded universals stay bounded. A universal qualified by the tested/reported set
++  (tested scenes, Table X configs, existing datasets, these/several, a stated fraction, named
++  task/setting) covers only that set; dropping the bound broadens scope -> partial.
++  Conservation holds only if the excerpt prints the same members or the claim keeps the
++  same qualifier (tested/existing/these/table/task scope); a table/section reference
++  without enumerated members does not prove equality -> partial. Same-name qualifier plus
++  printed members -> supported.
+ - Central absent number. If the claim states a specific numeric operating point,
+   threshold or setting (for example "s = 0.550") that appears nowhere in the
+   evidence or excerpt and cannot be read from a table or figure in the excerpt,
+@@ -163,3 +170,31 @@
+ The four-element check, the V2 scope rules, the V3 trade-off rules, the V4 rules
+ and the label boundaries above are unchanged.
+ 
++## Evaluation order and scope/mechanism/cost
++
++- Order: (1) core triggers first, any hit -> unsupported, stop; (2) partial
++  paths next, only with entity, headline number, comparison baseline and
++  direction intact; (3) otherwise supported.
++- Headline number = the core main-result metric (accuracy/F1/PSNR/quality/
++  latency). Memory/params/training time/storage are secondary costs, not
++  headline numbers. Contradicting a headline number -> unsupported; negating a
++  secondary cost with the main proposition intact -> partial ("no extra
++  overhead" vs reported secondary memory/time overhead = secondary-cost
++  negation, not headline mismatch).
++- Mechanism to result: a mechanism/design/motivation sentence (what the method is
++  or how it is built), no measured result number. If the window carries only
++  such a sentence and the claim upgrades it to a result, superlative or
++  named-baseline comparison, entity matches the own method and no contradicting
++  concrete result/number appears -> partial; never supported on fluent wording.
++  Contradicting concrete result/number, a different subject method, or a
++  universal/comparison failing on a covered case -> unsupported. An unnumbered
++  missing superlative/comparative on a matching entity follows this partial path.
++- Cost: dropping a secondary cost/downside/trade-off, or negating a modest
++  secondary overhead (memory, params, training time) with entity, comparison and
++  main proposition intact -> partial; reversing the core predicate direction
++  (clean vs noisy/low quality; no trade-off vs inevitable trade-off) ->
++  unsupported.
++- Retained core triggers (unchanged): entity swap; headline main-result number
++  mismatch; central absent numeric operating point; caption-only comparative;
++  core direction reversal -> unsupported.
++
