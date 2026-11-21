@@ -1,0 +1,311 @@
+{
+ "schema": "p3c-v33-effective-gold-check",
+ "effective_gold": "docs/evaluation/p3c_heldout_v33/labels_effective_v33.json",
+ "all_pass": true,
+ "recomputed": {
+  "counts": {
+   "supported": 44,
+   "partial": 18,
+   "unsupported": 18
+  },
+  "minority": 36,
+  "hardcase_supported": {
+   "count": 4,
+   "total": 40,
+   "proportion": 0.1
+  }
+ },
+ "checks": [
+  {
+   "check": "header_status_frozen",
+   "pass": true,
+   "detail": "FROZEN"
+  },
+  {
+   "check": "header_effective_true",
+   "pass": true,
+   "detail": true
+  },
+  {
+   "check": "header_confirmed_by_user",
+   "pass": true,
+   "detail": "user"
+  },
+  {
+   "check": "header_confirmed_at",
+   "pass": true,
+   "detail": "2026-11-21"
+  },
+  {
+   "check": "sha_md",
+   "pass": true,
+   "detail": "d26d34e3e188365b8019283d8623f4357b00c88c19965cde6009dfd10da4c86d"
+  },
+  {
+   "check": "sha_mention_fixed",
+   "pass": true,
+   "detail": "5b789cc8fd39622ab17843b30c26ffc5a98f869c62698d58e5ceb4ae39897eaf"
+  },
+  {
+   "check": "sha_proposed",
+   "pass": true,
+   "detail": "acbf933c8d2542ec29187629ebc5ab01aeaaf05017d9a3272d6c32ad5d93f154"
+  },
+  {
+   "check": "sha_packet",
+   "pass": true,
+   "detail": "87092269317ddc6e4e207ba491c8abed40fc59c4bf7a29e609722c0bd5bed442"
+  },
+  {
+   "check": "rows_80",
+   "pass": true,
+   "detail": 80
+  },
+  {
+   "check": "rows_unique",
+   "pass": true,
+   "detail": 80
+  },
+  {
+   "check": "rows_match_packet_n",
+   "pass": true,
+   "detail": {
+    "missing": [],
+    "unknown": []
+   }
+  },
+  {
+   "check": "md_basis_80",
+   "pass": true,
+   "detail": 80
+  },
+  {
+   "check": "counts_match_declared",
+   "pass": true,
+   "detail": {
+    "recomputed": {
+     "supported": 44,
+     "partial": 18,
+     "unsupported": 18
+    },
+    "declared": {
+     "supported": 44,
+     "partial": 18,
+     "unsupported": 18,
+     "total": 80
+    }
+   }
+  },
+  {
+   "check": "counts_expected",
+   "pass": true,
+   "detail": {
+    "supported": 44,
+    "partial": 18,
+    "unsupported": 18
+   }
+  },
+  {
+   "check": "minority_match",
+   "pass": true,
+   "detail": {
+    "recomputed": 36,
+    "declared": 36
+   }
+  },
+  {
+   "check": "hardcase_supported_match",
+   "pass": true,
+   "detail": {
+    "recomputed": 4,
+    "declared": {
+     "count": 4,
+     "total": 40,
+     "proportion": 0.1
+    }
+   }
+  },
+  {
+   "check": "provenance_14",
+   "pass": true,
+   "detail": 14
+  },
+  {
+   "check": "provenance_unique",
+   "pass": true,
+   "detail": 14
+  },
+  {
+   "check": "provenance_sources",
+   "pass": true,
+   "detail": {
+    "proposed": 3,
+    "advisory": 11
+   }
+  },
+  {
+   "check": "delta_from_to_self_consistent",
+   "pass": true,
+   "detail": [
+    {
+     "claim_id": "v33:h:controlnet-conditional:04",
+     "from": "unsupported",
+     "to": "partial",
+     "baseline": "unsupported",
+     "effective": "partial",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:n:chartqa-chart-qa:01",
+     "from": "unsupported",
+     "to": "supported",
+     "baseline": "unsupported",
+     "effective": "supported",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:h:timesnet-time-series:04",
+     "from": "unsupported",
+     "to": "partial",
+     "baseline": "unsupported",
+     "effective": "partial",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:h:bit-change-detection:12",
+     "from": "supported",
+     "to": "partial",
+     "baseline": "supported",
+     "effective": "partial",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:h:swin-unetr-brain-tumor:13",
+     "from": "supported",
+     "to": "unsupported",
+     "baseline": "supported",
+     "effective": "unsupported",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:h:swin-unetr-brain-tumor:14",
+     "from": "supported",
+     "to": "unsupported",
+     "baseline": "supported",
+     "effective": "unsupported",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:h:swin-unetr-brain-tumor:15",
+     "from": "supported",
+     "to": "partial",
+     "baseline": "supported",
+     "effective": "partial",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:h:gaussian-splatting:04",
+     "from": "supported",
+     "to": "partial",
+     "baseline": "supported",
+     "effective": "partial",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:h:chartqa-chart-qa:04",
+     "from": "supported",
+     "to": "partial",
+     "baseline": "supported",
+     "effective": "partial",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:h:whisper-asr:05",
+     "from": "supported",
+     "to": "partial",
+     "baseline": "supported",
+     "effective": "partial",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:h:timesnet-time-series:05",
+     "from": "supported",
+     "to": "unsupported",
+     "baseline": "supported",
+     "effective": "unsupported",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:h:clip-transferable-vision:13",
+     "from": "supported",
+     "to": "unsupported",
+     "baseline": "supported",
+     "effective": "unsupported",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:h:codet5-code-pretrain:06",
+     "from": "supported",
+     "to": "unsupported",
+     "baseline": "supported",
+     "effective": "unsupported",
+     "ok": true
+    },
+    {
+     "claim_id": "v33:h:codet5-code-pretrain:08",
+     "from": "supported",
+     "to": "partial",
+     "baseline": "supported",
+     "effective": "partial",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "check": "non_delta_rows_equal_baseline",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "check": "gaussian06_unsupported",
+   "pass": true,
+   "detail": "unsupported"
+  },
+  {
+   "check": "bit15_partial_with_warning",
+   "pass": true,
+   "detail": {
+    "label": "partial",
+    "has_warning": true
+   }
+  },
+  {
+   "check": "alias_control_supported",
+   "pass": true,
+   "detail": {
+    "v33:h:controlnet-conditional:05": "supported",
+    "v33:h:gaussian-splatting:05": "supported",
+    "v33:h:llava-visual-instruction:04": "supported",
+    "v33:h:mae-scalable-vision:13": "supported"
+   }
+  },
+  {
+   "check": "mention_fixed_counts_intact",
+   "pass": true,
+   "detail": {
+    "supported": 54,
+    "partial": 10,
+    "unsupported": 16
+   }
+  },
+  {
+   "check": "proposed_counts_intact",
+   "pass": true,
+   "detail": {
+    "supported": 55,
+    "partial": 12,
+    "unsupported": 13
+   }
+  }
+ ]
+}

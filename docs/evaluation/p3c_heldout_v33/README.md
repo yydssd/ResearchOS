@@ -13,12 +13,13 @@
 | 80 条盲标 | 完成（用户手标 md），原始分布 54 supported / 5 partial / 21 unsupported（其中 2 条拼写为 `unsupport`） |
 | mention 规则修正 | 完成，`labels_gold_v33_mention_fixed.json`（54/10/16，effective 仅覆盖 mention 规则） |
 | 21 条 unsupported 双路审计 + 裁决 | 完成，`UNSUPPORTED_AUDIT_V33.md`（A/B 一致 18、分歧 3） |
-| proposed gold | 完成但**未生效**，`labels_gold_v33_proposed.json`（55/12/13，awaiting user confirmation） |
-| 正式判官（A v5 主判 + A V2 配对） | **未开跑**，等 gold 冻结 |
+| proposed gold | 历史存档，`labels_gold_v33_proposed.json`（55/12/13，awaiting user confirmation，未直接生效） |
+| **effective gold 冻结** | 完成，`labels_effective_v33.json`（**44 supported / 18 partial / 18 unsupported**，minority 36，hardcase supported 4/40，status=FROZEN，confirmed_by=user）；3 条 proposed + 11 条 supported 侧建议全部采纳，14 条 delta 见 `change_provenance` |
+| 正式判官（A v5 主判 + A V2 配对） | **待开跑**：gold 已冻结，可按冻结 prompt 跑 A v5 主判 + A V2 配对 |
 
 ## 现在要做的一件事
 
-把 `UNSUPPORTED_AUDIT_V33.md` §9 的拍板清单过一遍：确认 3 条 proposed 变更、11 条 supported 侧建议是否采纳，以及 `gaussian:06` 到底该是 blank 还是 unsupported（md 原文写的是 unsupported）。确认后再冻结 gold、跑 A v5 / A V2。
+gold 已冻结（`labels_effective_v33.json`，FROZEN）：接下来用冻结的 `strict-a-v5` prompt 跑 **A v5 主判**，再跑 **A V2 配对**，最后对照 44/18/18 的冻结分布算一致性与争议条目。`gaussian:06` 已确认 unsupported（claim 5.8 MB，PDF p9 证据 3.8 MB）；`bit:15` 维持 partial，行内 `review_warning` 保留“优于更深解码器”未获佐证的复核提示。
 
 ## 文件
 
@@ -32,14 +33,17 @@
 | `prompt_v5_frozen.json` | 冻结 prompt 全文、哈希、diff |
 | `SEED_AUDIT_V33.md` / `PACKET_AUDIT_V33.md` / `packet_audit_v33.json` | 两轮独立审查 |
 | `qa_report_v33.json` | `scripts/p3c_v33_validate.py` 的机器校验结果 |
-| `labels_gold_v33_mention_fixed.json` | mention→partial 规则生效后的 gold（effective，作用域仅该规则） |
-| `labels_gold_v33_proposed.json` | 数字/语义复核后的建议 gold（awaiting，未生效） |
+| `labels_gold_v33_mention_fixed.json` | mention→partial 规则生效后的 gold（effective，作用域仅该规则，只读存档） |
+| `labels_gold_v33_proposed.json` | 数字/语义复核后的建议 gold（awaiting，只读存档，未直接生效） |
+| `labels_effective_v33.json` | **冻结版 effective gold**（44/18/18，FROZEN，14 条 delta 溯源见 `change_provenance`） |
+| `work/build_effective_gold_v33.py` | 脚本化构建 effective gold（从 proposed 出发应用 14 条变更，独立解析 md 校验） |
+| `work/verify_effective_gold_v33.py` / `work/effective_gold_check_v33.json` | 独立重算校验脚本及其结果（counts / minority / hardcase_supported / 14 条 delta 自洽） |
 | `UNSUPPORTED_AUDIT_V33.md` / `unsupported_audit_v33.json` / `unsupported_audit_disagreements.json` | 21 条 unsupported 双路审计与裁决 |
 | `packet_fix_list_v33.json` | packet 修复清单（值级 OCR 错 0 条，仅排版痕迹） |
 | `figure_table/*.png` | 表/图页截图 |
 | `work/` | 写作草稿、标注解析、两路审计原始输出（保留以便复核） |
 
-复现：`python scripts/p3c_v33_assemble.py && python scripts/p3c_v33_validate.py`。
+复现：`python scripts/p3c_v33_assemble.py && python scripts/p3c_v33_validate.py`；冻结 gold：`python work/build_effective_gold_v33.py && python work/verify_effective_gold_v33.py`。
 
 ## 边界
 

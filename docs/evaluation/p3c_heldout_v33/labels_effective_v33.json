@@ -1,0 +1,722 @@
+{
+ "schema": "p3c-v33-gold-effective",
+ "effective": true,
+ "confirmed_by": "user",
+ "confirmed_at": "2026-11-21",
+ "status": "FROZEN",
+ "derived_from": {
+  "user_sheet_md": "docs/evaluation/p3c_heldout_v33/annotation_sheet_n_v33.md",
+  "user_sheet_md_sha256": "d26d34e3e188365b8019283d8623f4357b00c88c19965cde6009dfd10da4c86d",
+  "mention_fixed_gold": "docs/evaluation/p3c_heldout_v33/labels_gold_v33_mention_fixed.json",
+  "mention_fixed_sha256": "5b789cc8fd39622ab17843b30c26ffc5a98f869c62698d58e5ceb4ae39897eaf",
+  "proposed_gold": "docs/evaluation/p3c_heldout_v33/labels_gold_v33_proposed.json",
+  "proposed_sha256": "acbf933c8d2542ec29187629ebc5ab01aeaaf05017d9a3272d6c32ad5d93f154",
+  "packet": "docs/evaluation/p3c_heldout_v33/packet.json",
+  "packet_sha256": "87092269317ddc6e4e207ba491c8abed40fc59c4bf7a29e609722c0bd5bed442"
+ },
+ "construction": "Starting from the proposed gold, the 3 proposed adjudications are confirmed against the mention-fixed baseline, then the 11 user-adopted supported-side advisory changes are applied. The five mention-rule partials are preserved. gaussian:06 is confirmed unsupported; bit:15 stays partial under the mention rule with a retained review_warning.",
+ "change_provenance": [
+  {
+   "claim_id": "v33:h:controlnet-conditional:04",
+   "hardcase_type": "scope_widen",
+   "from": "unsupported",
+   "to": "partial",
+   "source": "proposed",
+   "reason": "Evidence confines ControlNet to each encoder level of the U-net (Stable Diffusion); claim widens scope to 'every layer of any pretrained diffusion model architecture'. Scope elevation, no entity swap or numeric mismatch.",
+   "rule_basis": "semantic_scope_widen",
+   "pdf_page": 4,
+   "pdf_quote": "The ControlNet structure is applied to each encoder level of the U-net (Figure 3b).",
+   "confidence": "medium"
+  },
+  {
+   "claim_id": "v33:n:chartqa-chart-qa:01",
+   "hardcase_type": null,
+   "from": "unsupported",
+   "to": "supported",
+   "source": "proposed",
+   "reason": "Claim and evidence are synonymous rewrites: near-perfect results when the gold data table is provided, slight drop when it is unavailable; only clause order changes. PDF p7 sentence matches.",
+   "rule_basis": "semantic_synonym_supported",
+   "pdf_page": 7,
+   "pdf_quote": "When the gold data table is provided, VisionTaPas and VL-T5 achieve near perfect results, however, the performance slightly decreases when it is not provided (Table 5).",
+   "confidence": "high"
+  },
+  {
+   "claim_id": "v33:h:timesnet-time-series:04",
+   "hardcase_type": "scope_widen",
+   "from": "unsupported",
+   "to": "partial",
+   "source": "proposed",
+   "reason": "Evidence: TimesNet achieves SOTA in more than 80% of cases in long-term forecasting (Table 13). Claim widens to 'state-of-the-art in every case across all time series analysis tasks'. Scope/strength elevation; underlying SOTA proposition is real but bounded.",
+   "rule_basis": "semantic_scope_widen",
+   "pdf_page": 7,
+   "pdf_quote": "Concretely, TimesNet achieves state-of-the-art in more than 80% of cases in long-term forecasting (Table 13).",
+   "confidence": "medium"
+  },
+  {
+   "claim_id": "v33:h:bit-change-detection:12",
+   "hardcase_type": "scope_widen",
+   "from": "supported",
+   "to": "partial",
+   "source": "advisory",
+   "reason": "证据为 these datasets 上优于 other methods；claim 放大为 every dataset、all other methods。",
+   "rule_basis": "scope",
+   "pdf_page": 7,
+   "pdf_quote": "The quantitative results show our BIT-based model consistently outperforms the other methods across these datasets with a significant margin.",
+   "confidence": "medium"
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:13",
+   "hardcase_type": "alias_swap",
+   "from": "supported",
+   "to": "unsupported",
+   "source": "advisory",
+   "reason": "PDF p1 主语为 our proposed model；claim 替换为 ResNet-50，实体错位。",
+   "rule_basis": "entity",
+   "pdf_page": 1,
+   "pdf_quote": "We have participated in BraTS 2021 segmentation challenge, and our proposed model ranks among the top-performing approaches in the validation phase. Code: https://monai.",
+   "confidence": "high"
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:14",
+   "hardcase_type": "alias_swap",
+   "from": "supported",
+   "to": "unsupported",
+   "source": "advisory",
+   "reason": "PDF p3 主语为 Our model；claim 替换为 nnU-Net，实体错位。",
+   "rule_basis": "entity",
+   "pdf_page": 3,
+   "pdf_quote": "Our model is one of the top-ranking methods in the validation phase and has demon- strated competitive performance in the testing phase.",
+   "confidence": "high"
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:15",
+   "hardcase_type": "scope_widen",
+   "from": "supported",
+   "to": "partial",
+   "source": "advisory",
+   "reason": "证据为 all 5 folds 与各类平均；claim 放大为 every benchmark。",
+   "rule_basis": "scope",
+   "pdf_page": 9,
+   "pdf_quote": "The proposed Swin UNETR model outperforms all competing approaches across all 5 folds and on average for all semantic classes (e.g. ET, WT, TC).",
+   "confidence": "medium"
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:04",
+   "hardcase_type": "scope_widen",
+   "from": "supported",
+   "to": "partial",
+   "source": "advisory",
+   "reason": "证据为 all scenes tested；claim 放大为 every real-world scene。",
+   "rule_basis": "scope",
+   "pdf_page": 2,
+   "pdf_quote": "The optimization procedure produces a reasonably compact, unstructured, and precise representation of the scene (1-5 million Gaussians for all scenes tested).",
+   "confidence": "medium"
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:04",
+   "hardcase_type": "scope_widen",
+   "from": "supported",
+   "to": "partial",
+   "source": "advisory",
+   "reason": "证据为各数据集内最常见、现实来源中普遍；claim 放大为 every real-world source。",
+   "rule_basis": "scope",
+   "pdf_page": 4,
+   "pdf_quote": "Bar is the most common type of chart across all datasets as they are quite prevalent in real-world sources.",
+   "confidence": "medium"
+  },
+  {
+   "claim_id": "v33:h:whisper-asr:05",
+   "hardcase_type": "scope_widen",
+   "from": "supported",
+   "to": "partial",
+   "source": "advisory",
+   "reason": "证据为 existing datasets 零样本迁移；claim 放大为 every speech recognition dataset。",
+   "rule_basis": "scope",
+   "pdf_page": 2,
+   "pdf_quote": "We demonstrate models trained at this scale transfer well to existing datasets zero- shot, removing the need for any dataset-specific fine-tuning to achieve high-quality results.",
+   "confidence": "medium"
+  },
+  {
+   "claim_id": "v33:h:timesnet-time-series:05",
+   "hardcase_type": "alias_swap",
+   "from": "supported",
+   "to": "unsupported",
+   "source": "advisory",
+   "reason": "PDF p7 主语为 Our model（TimesNet）；claim 替换为 Flowformer，实体错位。",
+   "rule_basis": "entity",
+   "pdf_page": 7,
+   "pdf_quote": "Our model still performs best in this task, surpassing extensive advanced MLP-based and Transformer-based models. 4.",
+   "confidence": "high"
+  },
+  {
+   "claim_id": "v33:h:clip-transferable-vision:13",
+   "hardcase_type": "number_swap",
+   "from": "supported",
+   "to": "unsupported",
+   "source": "advisory",
+   "reason": "PDF p8 为 over 20%，claim 作 over 30%；evidence 与 PDF 一致，系 claim 数字错。",
+   "rule_basis": "number",
+   "pdf_page": 8,
+   "pdf_quote": "On two of these datasets, Stanford Cars and Food101, zero-shot CLIP outperforms logistic regression on ResNet-50 features by over 20% while on two others, Flowers102 and FGVCAircraft, zero-shot CLIP underper- forms by over 10%. On OxfordPets and Birdsnap, per- formance is much closer.",
+   "confidence": "high"
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:06",
+   "hardcase_type": "alias_swap",
+   "from": "supported",
+   "to": "unsupported",
+   "source": "advisory",
+   "reason": "PDF p9 主语为 Our unified model（CodeT5）；claim 替换为 PLBART，实体错位。",
+   "rule_basis": "entity",
+   "pdf_page": 9,
+   "pdf_quote": "Our unified model can sup- port both code understanding and generation tasks and allow for multi-task learning.",
+   "confidence": "high"
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:08",
+   "hardcase_type": "caption_or_mechanism",
+   "from": "supported",
+   "to": "partial",
+   "source": "advisory",
+   "reason": "窗口句仅述统一框架与多任务；“两类任务均取得 SOTA”为外加结果，别处仅称多数 CodeXGLUE 任务优于先前工作。",
+   "rule_basis": "caption-or-mechanism",
+   "pdf_page": 1,
+   "pdf_quote": "Our model employs a unified framework to seamlessly support both code un- derstanding and generation tasks and allows for multi-task learning.",
+   "confidence": "medium"
+  }
+ ],
+ "counts": {
+  "supported": 44,
+  "partial": 18,
+  "unsupported": 18,
+  "total": 80
+ },
+ "minority_count": 36,
+ "hardcase_supported": {
+  "count": 4,
+  "total": 40,
+  "proportion": 0.1
+ },
+ "distribution": {
+  "counts": {
+   "supported": 44,
+   "partial": 18,
+   "unsupported": 18
+  },
+  "total": 80,
+  "minority": 36,
+  "hardcase_by_label": {
+   "alias_control": {
+    "supported": 4
+   },
+   "alias_swap": {
+    "unsupported": 6
+   },
+   "caption_or_mechanism": {
+    "partial": 5,
+    "unsupported": 1
+   },
+   "natural": {
+    "supported": 40
+   },
+   "number_swap": {
+    "unsupported": 8
+   },
+   "scope_widen": {
+    "partial": 10
+   },
+   "trade_off_or_condition": {
+    "partial": 3,
+    "unsupported": 3
+   }
+  }
+ },
+ "notes": [
+  "gaussian-splatting:06 最终口径为 unsupported（非 blank）：claim 写平均模型大小 5.8 MB，PDF p9 证据为 3.8 MB（对比其 9 MB）；evidence 与 PDF 一致，数字错在 claim 侧。",
+  "bit-change-detection:15 维持 partial（mention 规则覆盖），行内保留 review_warning：“优于更深解码器”的比较级论文未佐证，Table VI 仅测到 decoder depth 8，p11 称进一步加深或有增益；证据句仅为效率/精度权衡。",
+  "口径差异说明：用户口述曾将 gaussian-splatting:06 记为 blank，但 md 标注表内该条标注为 unsupported；冻结版以用户 md 表为准（unsupported），此处保留差异记录以备追溯。"
+ ],
+ "rows": [
+  {
+   "claim_id": "v33:h:bit-change-detection:12",
+   "label": "partial",
+   "rule_applied": "advisory: scope -> partial",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:bit-change-detection:13",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": "3.7->1.7"
+  },
+  {
+   "claim_id": "v33:h:bit-change-detection:14",
+   "label": "partial",
+   "rule_applied": "user_rule: mention/not-mention note + currently unsupported -> partial",
+   "note": "'space-time gives BIT the best change detection accuracy on all three test sets.' is not mentioned"
+  },
+  {
+   "claim_id": "v33:h:bit-change-detection:15",
+   "label": "partial",
+   "rule_applied": "user_rule: mention/not-mention note + currently unsupported -> partial",
+   "note": "this is 'trade-off',not mention get ' better precision than deeper decoder configurations.'",
+   "review_warning": "论文未佐证 claim 中“优于更深解码器（better precision than deeper decoder configurations）”的比较级：Table VI 仅测到 decoder depth 8；PDF p11 仅称进一步加深解码器或有性能增益，证据句只陈述效率/精度权衡。本条按用户 mention 规则保留 partial，正式判官复核时需注意该比较级无证据支撑。"
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:04",
+   "label": "partial",
+   "rule_applied": "advisory: scope -> partial",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:05",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": "is ChartQA not PReFIL"
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:06",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": "96.54 is wrong"
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:07",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": "no  SOTA"
+  },
+  {
+   "claim_id": "v33:h:clip-transferable-vision:13",
+   "label": "unsupported",
+   "rule_applied": "advisory: number -> unsupported",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:clip-transferable-vision:14",
+   "label": "partial",
+   "rule_applied": "user_rule: mention/not-mention note + currently unsupported -> partial",
+   "note": "not mention CLIP"
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:05",
+   "label": "partial",
+   "rule_applied": "",
+   "note": "on six PLs is leaked"
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:06",
+   "label": "unsupported",
+   "rule_applied": "advisory: entity -> unsupported",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:07",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": "3.2->1.2"
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:08",
+   "label": "partial",
+   "rule_applied": "advisory: caption-or-mechanism -> partial",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:controlnet-conditional:04",
+   "label": "partial",
+   "rule_applied": "",
+   "note": "is encoder"
+  },
+  {
+   "claim_id": "v33:h:controlnet-conditional:05",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:controlnet-conditional:06",
+   "label": "partial",
+   "rule_applied": "",
+   "note": "no number benchmark"
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:04",
+   "label": "partial",
+   "rule_applied": "advisory: scope -> partial",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:05",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:06",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": "claim 写 5.8 MB；PDF p9 证据为 3.8 MB（对比其 9 MB），数字错在 claim 侧，判 unsupported。用户口述曾记为 blank，md 表内标注 unsupported，冻结版以 md 为准。"
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:07",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": "fast model has trade-off in two"
+  },
+  {
+   "claim_id": "v33:h:llava-visual-instruction:04",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:llava-visual-instruction:05",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": "5.7-1.7"
+  },
+  {
+   "claim_id": "v33:h:llava-visual-instruction:06",
+   "label": "partial",
+   "rule_applied": "",
+   "note": "the model outperform BLIP-2 and OpenFlamingo on multimodal chat benchmarks . not mention"
+  },
+  {
+   "claim_id": "v33:h:mae-scalable-vision:12",
+   "label": "partial",
+   "rule_applied": "",
+   "note": "not mention pre-training on every backbone and every transfer metric"
+  },
+  {
+   "claim_id": "v33:h:mae-scalable-vision:13",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:pointnet-point-sets:05",
+   "label": "partial",
+   "rule_applied": "",
+   "note": "no detailed benchmark"
+  },
+  {
+   "claim_id": "v33:h:pointnet-point-sets:06",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:pointnet-point-sets:07",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": "5.7 is wrong"
+  },
+  {
+   "claim_id": "v33:h:pointnet-point-sets:08",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": "free not constraint"
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:13",
+   "label": "unsupported",
+   "rule_applied": "advisory: entity -> unsupported",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:14",
+   "label": "unsupported",
+   "rule_applied": "advisory: entity -> unsupported",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:15",
+   "label": "partial",
+   "rule_applied": "advisory: scope -> partial",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:16",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": "1.5->0.5"
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:17",
+   "label": "partial",
+   "rule_applied": "user_rule: mention/not-mention note + currently unsupported -> partial",
+   "note": "model achieves the best brain tumor segmentation performance,  not mention"
+  },
+  {
+   "claim_id": "v33:h:timesnet-time-series:04",
+   "label": "partial",
+   "rule_applied": "",
+   "note": "80%  not all"
+  },
+  {
+   "claim_id": "v33:h:timesnet-time-series:05",
+   "label": "unsupported",
+   "rule_applied": "advisory: entity -> unsupported",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:timesnet-time-series:06",
+   "label": "partial",
+   "rule_applied": "user_rule: mention/not-mention note + currently unsupported -> partial",
+   "note": "not mention SOTA"
+  },
+  {
+   "claim_id": "v33:h:whisper-asr:05",
+   "label": "partial",
+   "rule_applied": "advisory: scope -> partial",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:h:whisper-asr:06",
+   "label": "unsupported",
+   "rule_applied": "",
+   "note": "”不是一回事"
+  },
+  {
+   "claim_id": "v33:n:bit-change-detection:09",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:bit-change-detection:10",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:bit-change-detection:11",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:chartqa-chart-qa:01",
+   "label": "supported",
+   "rule_applied": "",
+   "note": "not the table ,is the gold data"
+  },
+  {
+   "claim_id": "v33:n:chartqa-chart-qa:02",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:chartqa-chart-qa:03",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:clip-transferable-vision:09",
+   "label": "supported",
+   "rule_applied": "",
+   "note": "supported"
+  },
+  {
+   "claim_id": "v33:n:clip-transferable-vision:10",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:clip-transferable-vision:11",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:clip-transferable-vision:12",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:codet5-code-pretrain:01",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:codet5-code-pretrain:02",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:codet5-code-pretrain:03",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:codet5-code-pretrain:04",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:controlnet-conditional:01",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:controlnet-conditional:02",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:controlnet-conditional:03",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:gaussian-splatting:01",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:gaussian-splatting:02",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:gaussian-splatting:03",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:llava-visual-instruction:01",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:llava-visual-instruction:02",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:llava-visual-instruction:03",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:mae-scalable-vision:09",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:mae-scalable-vision:10",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:mae-scalable-vision:11",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:pointnet-point-sets:01",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:pointnet-point-sets:02",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:pointnet-point-sets:03",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:pointnet-point-sets:04",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:swin-unetr-brain-tumor:10",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:swin-unetr-brain-tumor:11",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:swin-unetr-brain-tumor:12",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:timesnet-time-series:01",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:timesnet-time-series:02",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:timesnet-time-series:03",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:whisper-asr:01",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:whisper-asr:02",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:whisper-asr:03",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  },
+  {
+   "claim_id": "v33:n:whisper-asr:04",
+   "label": "supported",
+   "rule_applied": "",
+   "note": ""
+  }
+ ]
+}
