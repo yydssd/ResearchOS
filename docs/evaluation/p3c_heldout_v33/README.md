@@ -15,11 +15,11 @@
 | 21 条 unsupported 双路审计 + 裁决 | 完成，`UNSUPPORTED_AUDIT_V33.md`（A/B 一致 18、分歧 3） |
 | proposed gold | 历史存档，`labels_gold_v33_proposed.json`（55/12/13，awaiting user confirmation，未直接生效） |
 | **effective gold 冻结** | 完成，`labels_effective_v33.json`（**44 supported / 18 partial / 18 unsupported**，minority 36，hardcase supported 4/40，status=FROZEN，confirmed_by=user）；3 条 proposed + 11 条 supported 侧建议全部采纳，14 条 delta 见 `change_provenance` |
-| 正式判官（A v5 主判 + A V2 配对） | **待开跑**：gold 已冻结，可按冻结 prompt 跑 A v5 主判 + A V2 配对 |
+| 正式判官（A v5 主判 + A V2 配对） | 完成：两路各 7 请求 / 0 重试 / 0 错误 / 合计 117,420 tokens；主判 A_v5 门禁 **PROBE_ONLY**（supported_specificity 0.9444<0.95、partial_recall 0.5556<0.60），配对 A_v2 五项全过；详见 `VERIFICATION_REPORT_V33.md` |
 
 ## 现在要做的一件事
 
-gold 已冻结（`labels_effective_v33.json`，FROZEN）：接下来用冻结的 `strict-a-v5` prompt 跑 **A v5 主判**，再跑 **A V2 配对**，最后对照 44/18/18 的冻结分布算一致性与争议条目。`gaussian:06` 已确认 unsupported（claim 5.8 MB，PDF p9 证据 3.8 MB）；`bit:15` 维持 partial，行内 `review_warning` 保留“优于更深解码器”未获佐证的复核提示。
+等用户对 **PROBE_ONLY** 拍板：是接受 A_v5 现状（partial 识别偏严、2 条过判），还是改用 A_v2 作主判。**更换主判必须先写进 gate policy 并在开跑前预注册，不得在看到结果后 post-hoc 换主判**；A_v2 配对全过不等于主判通过。`gaussian:06` 已确认 unsupported（claim 5.8 MB，PDF p9 证据 3.8 MB）；`bit:15` 维持 partial，行内 `review_warning` 保留“优于更深解码器”未获佐证的复核提示。
 
 ## 文件
 
@@ -36,6 +36,8 @@ gold 已冻结（`labels_effective_v33.json`，FROZEN）：接下来用冻结的
 | `labels_gold_v33_mention_fixed.json` | mention→partial 规则生效后的 gold（effective，作用域仅该规则，只读存档） |
 | `labels_gold_v33_proposed.json` | 数字/语义复核后的建议 gold（awaiting，只读存档，未直接生效） |
 | `labels_effective_v33.json` | **冻结版 effective gold**（44/18/18，FROZEN，14 条 delta 溯源见 `change_provenance`） |
+| `VERIFICATION_REPORT_V33.md` | 正式判官复验结项报告（结论先行、14 条 gold diff、最终分布、逐条错判清单、门禁逐项、v3.2 定性对比、遗留风险、可复现性） |
+| `work/judge/` | 判官产物与脚本：两路 `judge_*_packet.json` / `_raw.jsonl`、`cost_*_packet.json`、`v_layer_v33.json`、`score_v33.json/.md`、`gate_eval_v33.json/.md`；`run_judge_v33.py` / `check_v_v33.py` / `score_v33.py` / `evaluate_gate_v33.py` |
 | `work/build_effective_gold_v33.py` | 脚本化构建 effective gold（从 proposed 出发应用 14 条变更，独立解析 md 校验） |
 | `work/verify_effective_gold_v33.py` / `work/effective_gold_check_v33.json` | 独立重算校验脚本及其结果（counts / minority / hardcase_supported / 14 条 delta 自洽） |
 | `UNSUPPORTED_AUDIT_V33.md` / `unsupported_audit_v33.json` / `unsupported_audit_disagreements.json` | 21 条 unsupported 双路审计与裁决 |
@@ -43,7 +45,7 @@ gold 已冻结（`labels_effective_v33.json`，FROZEN）：接下来用冻结的
 | `figure_table/*.png` | 表/图页截图 |
 | `work/` | 写作草稿、标注解析、两路审计原始输出（保留以便复核） |
 
-复现：`python scripts/p3c_v33_assemble.py && python scripts/p3c_v33_validate.py`；冻结 gold：`python work/build_effective_gold_v33.py && python work/verify_effective_gold_v33.py`。
+复现：`python scripts/p3c_v33_assemble.py && python scripts/p3c_v33_validate.py`；冻结 gold：`python work/build_effective_gold_v33.py && python work/verify_effective_gold_v33.py`。判官流水线：`python work/judge/check_v_v33.py` → `python work/judge/run_judge_v33.py --judge all --api-key-file <key-file>` → `python work/judge/score_v33.py` → `python work/judge/evaluate_gate_v33.py`（密钥仅经 `--api-key-file` 传入，不落盘）。
 
 ## 边界
 

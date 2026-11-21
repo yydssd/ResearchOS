@@ -1,0 +1,1019 @@
+{
+  "all_supported": true,
+  "claim_ids": [
+    "v33:v:bit-change-detection:01",
+    "v33:v:bit-change-detection:02",
+    "v33:v:bit-change-detection:03",
+    "v33:v:bit-change-detection:04",
+    "v33:v:bit-change-detection:05",
+    "v33:v:bit-change-detection:06",
+    "v33:v:bit-change-detection:07",
+    "v33:v:bit-change-detection:08",
+    "v33:v:swin-unetr-brain-tumor:01",
+    "v33:v:swin-unetr-brain-tumor:02",
+    "v33:v:swin-unetr-brain-tumor:03",
+    "v33:v:swin-unetr-brain-tumor:04",
+    "v33:v:swin-unetr-brain-tumor:05",
+    "v33:v:swin-unetr-brain-tumor:06",
+    "v33:v:swin-unetr-brain-tumor:07",
+    "v33:v:swin-unetr-brain-tumor:08",
+    "v33:v:swin-unetr-brain-tumor:09",
+    "v33:v:gaussian-splatting:01",
+    "v33:v:gaussian-splatting:02",
+    "v33:v:gaussian-splatting:03",
+    "v33:v:gaussian-splatting:04",
+    "v33:v:gaussian-splatting:05",
+    "v33:v:gaussian-splatting:06",
+    "v33:v:gaussian-splatting:07",
+    "v33:v:gaussian-splatting:08",
+    "v33:v:mae-scalable-vision:01",
+    "v33:v:mae-scalable-vision:02",
+    "v33:v:mae-scalable-vision:03",
+    "v33:v:mae-scalable-vision:04",
+    "v33:v:mae-scalable-vision:05",
+    "v33:v:mae-scalable-vision:06",
+    "v33:v:mae-scalable-vision:07",
+    "v33:v:mae-scalable-vision:08",
+    "v33:v:llava-visual-instruction:01",
+    "v33:v:llava-visual-instruction:02",
+    "v33:v:llava-visual-instruction:03",
+    "v33:v:llava-visual-instruction:04",
+    "v33:v:llava-visual-instruction:05",
+    "v33:v:llava-visual-instruction:06",
+    "v33:v:llava-visual-instruction:07",
+    "v33:v:llava-visual-instruction:08",
+    "v33:v:chartqa-chart-qa:01",
+    "v33:v:chartqa-chart-qa:02",
+    "v33:v:chartqa-chart-qa:03",
+    "v33:v:chartqa-chart-qa:04",
+    "v33:v:chartqa-chart-qa:05",
+    "v33:v:chartqa-chart-qa:06",
+    "v33:v:chartqa-chart-qa:07",
+    "v33:v:chartqa-chart-qa:08",
+    "v33:v:chartqa-chart-qa:09",
+    "v33:v:chartqa-chart-qa:10",
+    "v33:v:controlnet-conditional:01",
+    "v33:v:controlnet-conditional:02",
+    "v33:v:controlnet-conditional:03",
+    "v33:v:controlnet-conditional:04",
+    "v33:v:controlnet-conditional:05",
+    "v33:v:controlnet-conditional:06",
+    "v33:v:controlnet-conditional:07",
+    "v33:v:controlnet-conditional:08",
+    "v33:v:pointnet-point-sets:01",
+    "v33:v:pointnet-point-sets:02",
+    "v33:v:pointnet-point-sets:03",
+    "v33:v:pointnet-point-sets:04",
+    "v33:v:pointnet-point-sets:05",
+    "v33:v:pointnet-point-sets:06",
+    "v33:v:pointnet-point-sets:07",
+    "v33:v:pointnet-point-sets:08",
+    "v33:v:pointnet-point-sets:09",
+    "v33:v:whisper-asr:01",
+    "v33:v:whisper-asr:02",
+    "v33:v:whisper-asr:03",
+    "v33:v:whisper-asr:04",
+    "v33:v:whisper-asr:05",
+    "v33:v:whisper-asr:06",
+    "v33:v:timesnet-time-series:01",
+    "v33:v:timesnet-time-series:02",
+    "v33:v:timesnet-time-series:03",
+    "v33:v:timesnet-time-series:04",
+    "v33:v:timesnet-time-series:05",
+    "v33:v:timesnet-time-series:06",
+    "v33:v:timesnet-time-series:07",
+    "v33:v:timesnet-time-series:08",
+    "v33:v:clip-transferable-vision:01",
+    "v33:v:clip-transferable-vision:02",
+    "v33:v:clip-transferable-vision:03",
+    "v33:v:clip-transferable-vision:04",
+    "v33:v:clip-transferable-vision:05",
+    "v33:v:clip-transferable-vision:06",
+    "v33:v:clip-transferable-vision:07",
+    "v33:v:clip-transferable-vision:08",
+    "v33:v:codet5-code-pretrain:01",
+    "v33:v:codet5-code-pretrain:02",
+    "v33:v:codet5-code-pretrain:03",
+    "v33:v:codet5-code-pretrain:04",
+    "v33:v:codet5-code-pretrain:05",
+    "v33:v:codet5-code-pretrain:06",
+    "v33:v:codet5-code-pretrain:07",
+    "v33:v:codet5-code-pretrain:08",
+    "v33:v:codet5-code-pretrain:09",
+    "v33:v:codet5-code-pretrain:10"
+  ],
+  "counts": {
+    "invalidating_note": 0,
+    "missing_or_empty": 0,
+    "n": 100,
+    "not_verbatim": 0,
+    "supported": 100,
+    "verbatim": 100
+  },
+  "entries": [
+    {
+      "claim_id": "v33:v:bit-change-detection:01",
+      "claim_norm_sha": "a0faa19cfa0cd5922ddabbc902f255d8595f8c445698532ea0b5162dc6e45143",
+      "evidence_norm_sha": "a0faa19cfa0cd5922ddabbc902f255d8595f8c445698532ea0b5162dc6e45143",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:bit-change-detection:02",
+      "claim_norm_sha": "79a9beca6ac1c4b47bb0cddb09d9fd20b1b2ca0e8a368c8dfbab3da1ebd6b585",
+      "evidence_norm_sha": "79a9beca6ac1c4b47bb0cddb09d9fd20b1b2ca0e8a368c8dfbab3da1ebd6b585",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:bit-change-detection:03",
+      "claim_norm_sha": "fc4fa68ab8f2001c8c411ba96ff5dff94663df85d36c39cd900014cf02839ded",
+      "evidence_norm_sha": "fc4fa68ab8f2001c8c411ba96ff5dff94663df85d36c39cd900014cf02839ded",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:bit-change-detection:04",
+      "claim_norm_sha": "7cfffece99dd9a273278f544e2a5ce65b55b21c5218dd7695725f612e758d1a6",
+      "evidence_norm_sha": "7cfffece99dd9a273278f544e2a5ce65b55b21c5218dd7695725f612e758d1a6",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:bit-change-detection:05",
+      "claim_norm_sha": "92280c0ceea705d976027e1872b6e6cb05c7aa7acdfafffde5effbab72b4ad20",
+      "evidence_norm_sha": "92280c0ceea705d976027e1872b6e6cb05c7aa7acdfafffde5effbab72b4ad20",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:bit-change-detection:06",
+      "claim_norm_sha": "aacf630b8338f7e50b134c8db89d193c5d487f087a6216661a6ee8d2cff8c006",
+      "evidence_norm_sha": "aacf630b8338f7e50b134c8db89d193c5d487f087a6216661a6ee8d2cff8c006",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:bit-change-detection:07",
+      "claim_norm_sha": "e83c3f8515c61bfa6dd4d22fb9eeb933e19f81f29e5fd4d99853c896fbe7d370",
+      "evidence_norm_sha": "e83c3f8515c61bfa6dd4d22fb9eeb933e19f81f29e5fd4d99853c896fbe7d370",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:bit-change-detection:08",
+      "claim_norm_sha": "78ac32880e66511d80ec82f4dea8eeb69337f4edc085f33f75e32f314843ee90",
+      "evidence_norm_sha": "78ac32880e66511d80ec82f4dea8eeb69337f4edc085f33f75e32f314843ee90",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:swin-unetr-brain-tumor:01",
+      "claim_norm_sha": "7fd79170e8bab6f90a81601081fe34752969b3e8948a64043da54fe5f82c42e7",
+      "evidence_norm_sha": "7fd79170e8bab6f90a81601081fe34752969b3e8948a64043da54fe5f82c42e7",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:swin-unetr-brain-tumor:02",
+      "claim_norm_sha": "8ec61f4cd6af1267152b5e672186615d6028112624e98f2a04398739f0b99ec6",
+      "evidence_norm_sha": "8ec61f4cd6af1267152b5e672186615d6028112624e98f2a04398739f0b99ec6",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:swin-unetr-brain-tumor:03",
+      "claim_norm_sha": "b97da3187c1b0a6865061952471f1facbd93e90203241003f38dd4a0c90c7389",
+      "evidence_norm_sha": "b97da3187c1b0a6865061952471f1facbd93e90203241003f38dd4a0c90c7389",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:swin-unetr-brain-tumor:04",
+      "claim_norm_sha": "87067c30158101ee0d2097c7230a5dbd29a6f57efe036bb897bea1cb02acd8d1",
+      "evidence_norm_sha": "87067c30158101ee0d2097c7230a5dbd29a6f57efe036bb897bea1cb02acd8d1",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:swin-unetr-brain-tumor:05",
+      "claim_norm_sha": "32cb3e4be20ff40ff849c31a42fa4471e22f5fc3676f39b344e3f90669f1c87b",
+      "evidence_norm_sha": "32cb3e4be20ff40ff849c31a42fa4471e22f5fc3676f39b344e3f90669f1c87b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:swin-unetr-brain-tumor:06",
+      "claim_norm_sha": "f185e7a32b22c615e13b9c8ebba29e0263d3e751a6a899a4d53cf61328ec89b8",
+      "evidence_norm_sha": "f185e7a32b22c615e13b9c8ebba29e0263d3e751a6a899a4d53cf61328ec89b8",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:swin-unetr-brain-tumor:07",
+      "claim_norm_sha": "fe1665d70cdc0716c4bcd914baaa945b9ec13ece3f877abb9d3f5d5b25e2ffe5",
+      "evidence_norm_sha": "fe1665d70cdc0716c4bcd914baaa945b9ec13ece3f877abb9d3f5d5b25e2ffe5",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:swin-unetr-brain-tumor:08",
+      "claim_norm_sha": "053cfa2c3ea417674aef496cd6f1afc7d4b92a99190daa416f0e7c93b66a3307",
+      "evidence_norm_sha": "053cfa2c3ea417674aef496cd6f1afc7d4b92a99190daa416f0e7c93b66a3307",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:swin-unetr-brain-tumor:09",
+      "claim_norm_sha": "02b531780036fbd55fddacd041ce6557197d86836aec6d2a370175d460b323cf",
+      "evidence_norm_sha": "02b531780036fbd55fddacd041ce6557197d86836aec6d2a370175d460b323cf",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:gaussian-splatting:01",
+      "claim_norm_sha": "8fdc51d2b1baa25307d4e0fcd5320605312e83d7a74fe4cb883ec55a4974e66d",
+      "evidence_norm_sha": "8fdc51d2b1baa25307d4e0fcd5320605312e83d7a74fe4cb883ec55a4974e66d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:gaussian-splatting:02",
+      "claim_norm_sha": "312726306c7ce8b0cd02c9805265265d1c50c7deed6d322f72485a5302fb3a51",
+      "evidence_norm_sha": "312726306c7ce8b0cd02c9805265265d1c50c7deed6d322f72485a5302fb3a51",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:gaussian-splatting:03",
+      "claim_norm_sha": "b30d2f4ec53fd2fa53dc92dd48d98b9c55facf747b8203335342f1815d5b6c50",
+      "evidence_norm_sha": "b30d2f4ec53fd2fa53dc92dd48d98b9c55facf747b8203335342f1815d5b6c50",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:gaussian-splatting:04",
+      "claim_norm_sha": "e7671f43a1a2d4632e065c661636683a8f7bc6150cfa5814f97f52e7e9abcfbd",
+      "evidence_norm_sha": "e7671f43a1a2d4632e065c661636683a8f7bc6150cfa5814f97f52e7e9abcfbd",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:gaussian-splatting:05",
+      "claim_norm_sha": "9f54b3f885011089c7818c32d7d85ed68128ef1e1fc71caab87c93c83f907302",
+      "evidence_norm_sha": "9f54b3f885011089c7818c32d7d85ed68128ef1e1fc71caab87c93c83f907302",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:gaussian-splatting:06",
+      "claim_norm_sha": "955da8da2cc8e0be330fdeb605df65e596c7ff424e4c3ac8f2663a0287658b26",
+      "evidence_norm_sha": "955da8da2cc8e0be330fdeb605df65e596c7ff424e4c3ac8f2663a0287658b26",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:gaussian-splatting:07",
+      "claim_norm_sha": "b31be14771078314b8ccb937fdfc0228d6467824a6fac821d4c3cce30f9b8fec",
+      "evidence_norm_sha": "b31be14771078314b8ccb937fdfc0228d6467824a6fac821d4c3cce30f9b8fec",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:gaussian-splatting:08",
+      "claim_norm_sha": "f7f8341e68aa6129076f14faea9e5df5eda030b3844147e6e2645a766564841b",
+      "evidence_norm_sha": "f7f8341e68aa6129076f14faea9e5df5eda030b3844147e6e2645a766564841b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:mae-scalable-vision:01",
+      "claim_norm_sha": "808f1b63c75cfc491a29948350e39827e88cda6a540c63429ba36acf2b8a990d",
+      "evidence_norm_sha": "808f1b63c75cfc491a29948350e39827e88cda6a540c63429ba36acf2b8a990d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:mae-scalable-vision:02",
+      "claim_norm_sha": "59c4a24f98c6fcba0704e17ddecbf31b7c6aef43bf04003114d883e63bf4bf7b",
+      "evidence_norm_sha": "59c4a24f98c6fcba0704e17ddecbf31b7c6aef43bf04003114d883e63bf4bf7b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:mae-scalable-vision:03",
+      "claim_norm_sha": "c9bc1a17eb7028439c24bd02998afdc0079448bab1c07a890fdafd4fed5ff79c",
+      "evidence_norm_sha": "c9bc1a17eb7028439c24bd02998afdc0079448bab1c07a890fdafd4fed5ff79c",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:mae-scalable-vision:04",
+      "claim_norm_sha": "51305a1258a41ba0bdc4dee1fdb578dd8a9683de5ef956dd46b320168a0add1a",
+      "evidence_norm_sha": "51305a1258a41ba0bdc4dee1fdb578dd8a9683de5ef956dd46b320168a0add1a",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:mae-scalable-vision:05",
+      "claim_norm_sha": "f7b1daf5ca7c032b2381b483daed447e097f548c028da6ec57729ebe9ae42afd",
+      "evidence_norm_sha": "f7b1daf5ca7c032b2381b483daed447e097f548c028da6ec57729ebe9ae42afd",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:mae-scalable-vision:06",
+      "claim_norm_sha": "e4654bb7a9941a9088c8750d43a72861f421c6822297a0c0148c139bd4660f4c",
+      "evidence_norm_sha": "e4654bb7a9941a9088c8750d43a72861f421c6822297a0c0148c139bd4660f4c",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:mae-scalable-vision:07",
+      "claim_norm_sha": "a9fa6ea0768dfe1d1c031f22ae689ee0c273502779d00bd962236e67865fa014",
+      "evidence_norm_sha": "a9fa6ea0768dfe1d1c031f22ae689ee0c273502779d00bd962236e67865fa014",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:mae-scalable-vision:08",
+      "claim_norm_sha": "ef46ddc5f8803b41e93fa04e34e304b85130836b712b65edb69a14ccaba5e234",
+      "evidence_norm_sha": "ef46ddc5f8803b41e93fa04e34e304b85130836b712b65edb69a14ccaba5e234",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:llava-visual-instruction:01",
+      "claim_norm_sha": "ca4f493642c916261843fbf3dd03db73b11bea995e34d8482672c9937de9b5bb",
+      "evidence_norm_sha": "ca4f493642c916261843fbf3dd03db73b11bea995e34d8482672c9937de9b5bb",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:llava-visual-instruction:02",
+      "claim_norm_sha": "79f1a1dc2f67c32a055f2ea40c0f784d09ba692798f88346ec560e7691e292de",
+      "evidence_norm_sha": "79f1a1dc2f67c32a055f2ea40c0f784d09ba692798f88346ec560e7691e292de",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:llava-visual-instruction:03",
+      "claim_norm_sha": "88d8c1bc1e3a059abded8140f3aec6efe3743a67c6f548bbf22faf41ad2dd7b4",
+      "evidence_norm_sha": "88d8c1bc1e3a059abded8140f3aec6efe3743a67c6f548bbf22faf41ad2dd7b4",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:llava-visual-instruction:04",
+      "claim_norm_sha": "38045a9fe890ac986e8e9e0e7a0a0069f8616343e420324692182e706660ac57",
+      "evidence_norm_sha": "38045a9fe890ac986e8e9e0e7a0a0069f8616343e420324692182e706660ac57",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:llava-visual-instruction:05",
+      "claim_norm_sha": "e5129e40df48048888db82cc16933be79055b7bcaae61eb8399e2fb6d44f6d27",
+      "evidence_norm_sha": "e5129e40df48048888db82cc16933be79055b7bcaae61eb8399e2fb6d44f6d27",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:llava-visual-instruction:06",
+      "claim_norm_sha": "f383969b64f78dddfa434e3a823495b640df40fc3727783597b6f7c40bfae691",
+      "evidence_norm_sha": "f383969b64f78dddfa434e3a823495b640df40fc3727783597b6f7c40bfae691",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:llava-visual-instruction:07",
+      "claim_norm_sha": "57058da106d843ef8674be8721b3c6549a8671b14a999c1c9628b2f503096eac",
+      "evidence_norm_sha": "57058da106d843ef8674be8721b3c6549a8671b14a999c1c9628b2f503096eac",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:llava-visual-instruction:08",
+      "claim_norm_sha": "40dffebb34ec8adc5106bfd116a6d9b5de85b35f2cf8fc5d5251e18270bbbb0d",
+      "evidence_norm_sha": "40dffebb34ec8adc5106bfd116a6d9b5de85b35f2cf8fc5d5251e18270bbbb0d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:chartqa-chart-qa:01",
+      "claim_norm_sha": "c9dda4ab4cfeae858e2403cbc8aa9fe68e20ed40d98277f75293af9e17ae9239",
+      "evidence_norm_sha": "c9dda4ab4cfeae858e2403cbc8aa9fe68e20ed40d98277f75293af9e17ae9239",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:chartqa-chart-qa:02",
+      "claim_norm_sha": "23251eac94e412119e1fe2c1f3d18b60371d80f96b9ead852c1b13b8197a372c",
+      "evidence_norm_sha": "23251eac94e412119e1fe2c1f3d18b60371d80f96b9ead852c1b13b8197a372c",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:chartqa-chart-qa:03",
+      "claim_norm_sha": "c006dae946dd0807b29436f397a80416dc3cb50afd476c648176774794edf64c",
+      "evidence_norm_sha": "c006dae946dd0807b29436f397a80416dc3cb50afd476c648176774794edf64c",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:chartqa-chart-qa:04",
+      "claim_norm_sha": "ad50bd448eb9184f0258aeb19168cb8ddd53cfe405b87b47610b5fe41cb3e24e",
+      "evidence_norm_sha": "ad50bd448eb9184f0258aeb19168cb8ddd53cfe405b87b47610b5fe41cb3e24e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:chartqa-chart-qa:05",
+      "claim_norm_sha": "e99c6f6b091cbdffc6bf13e09b2531df880b736aa5b4835f6eace191e1020049",
+      "evidence_norm_sha": "e99c6f6b091cbdffc6bf13e09b2531df880b736aa5b4835f6eace191e1020049",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:chartqa-chart-qa:06",
+      "claim_norm_sha": "077c7dfc3573327c610a4fb0e386cb704961f77879adfb2079bb79282d0702a4",
+      "evidence_norm_sha": "077c7dfc3573327c610a4fb0e386cb704961f77879adfb2079bb79282d0702a4",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:chartqa-chart-qa:07",
+      "claim_norm_sha": "5a15b914b303ef136f256652259ab365a5b0ea69e787549d8fd33a1eb734352b",
+      "evidence_norm_sha": "5a15b914b303ef136f256652259ab365a5b0ea69e787549d8fd33a1eb734352b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:chartqa-chart-qa:08",
+      "claim_norm_sha": "91f9a14a5d8c2da2789d3d088666d3c2803cc7304193a3978e2747ba8c69908b",
+      "evidence_norm_sha": "91f9a14a5d8c2da2789d3d088666d3c2803cc7304193a3978e2747ba8c69908b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:chartqa-chart-qa:09",
+      "claim_norm_sha": "fd0069205e90cd0ab731409a34bd0e35a46434ed634214eb94623956f6a4ba8b",
+      "evidence_norm_sha": "fd0069205e90cd0ab731409a34bd0e35a46434ed634214eb94623956f6a4ba8b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:chartqa-chart-qa:10",
+      "claim_norm_sha": "b812b4f3ab413796e9aa1c3926260d1c33ed49227453ebce69b7d3d4ff063dcd",
+      "evidence_norm_sha": "b812b4f3ab413796e9aa1c3926260d1c33ed49227453ebce69b7d3d4ff063dcd",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:controlnet-conditional:01",
+      "claim_norm_sha": "bad07b0b9beb46a3da12f8b11009f9e2ef48d9fd0f27750b267e44f444951e36",
+      "evidence_norm_sha": "bad07b0b9beb46a3da12f8b11009f9e2ef48d9fd0f27750b267e44f444951e36",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:controlnet-conditional:02",
+      "claim_norm_sha": "dedfc5508f31382d1c431a1db3875c0c23e5b51672a20dd79c60d98814cf5d37",
+      "evidence_norm_sha": "dedfc5508f31382d1c431a1db3875c0c23e5b51672a20dd79c60d98814cf5d37",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:controlnet-conditional:03",
+      "claim_norm_sha": "552db55c5397e394afd82b7c9c6601cecb9c7edef4919115ac65b9a25696ec85",
+      "evidence_norm_sha": "552db55c5397e394afd82b7c9c6601cecb9c7edef4919115ac65b9a25696ec85",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:controlnet-conditional:04",
+      "claim_norm_sha": "d6edb0d99193e6b7d5ab5a128154f2f1b8f47ede3cd087fe5d39bb8e67fb9125",
+      "evidence_norm_sha": "d6edb0d99193e6b7d5ab5a128154f2f1b8f47ede3cd087fe5d39bb8e67fb9125",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:controlnet-conditional:05",
+      "claim_norm_sha": "6904575efb7a3e67407730b67a738c2e8c674c77590f11d4f643582d1ccfe30e",
+      "evidence_norm_sha": "6904575efb7a3e67407730b67a738c2e8c674c77590f11d4f643582d1ccfe30e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:controlnet-conditional:06",
+      "claim_norm_sha": "85c4a3958c90c01798de21937d19b9fe4abec984223e2cf44340062b4f849745",
+      "evidence_norm_sha": "85c4a3958c90c01798de21937d19b9fe4abec984223e2cf44340062b4f849745",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:controlnet-conditional:07",
+      "claim_norm_sha": "55f15a5e5d1ad555f60a0f58b4c5809a46f23c412775689ab30a6fb29a391110",
+      "evidence_norm_sha": "55f15a5e5d1ad555f60a0f58b4c5809a46f23c412775689ab30a6fb29a391110",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:controlnet-conditional:08",
+      "claim_norm_sha": "ff0aa1a1d76dfb55fdf176d58b9ad557923ea73f7ce841108dbe430ea9ad8aa5",
+      "evidence_norm_sha": "ff0aa1a1d76dfb55fdf176d58b9ad557923ea73f7ce841108dbe430ea9ad8aa5",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:pointnet-point-sets:01",
+      "claim_norm_sha": "4992676ecdfa145d7d37202d14750517d3d34e537bd32afced3d91dfcf1e4c1a",
+      "evidence_norm_sha": "4992676ecdfa145d7d37202d14750517d3d34e537bd32afced3d91dfcf1e4c1a",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:pointnet-point-sets:02",
+      "claim_norm_sha": "a712da9311e674b4fd5873f734f8feadd537ad57c07724dbb7bd1f8e2feb7f9d",
+      "evidence_norm_sha": "a712da9311e674b4fd5873f734f8feadd537ad57c07724dbb7bd1f8e2feb7f9d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:pointnet-point-sets:03",
+      "claim_norm_sha": "cd7fd9dbd115354817cfcf7764a644f47257295d334856a86ddea9401712afaf",
+      "evidence_norm_sha": "cd7fd9dbd115354817cfcf7764a644f47257295d334856a86ddea9401712afaf",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:pointnet-point-sets:04",
+      "claim_norm_sha": "62f62424cf9a08b5ad0d07ae5dffb077f5d77d66262d617d85e8ed9b5411df3b",
+      "evidence_norm_sha": "62f62424cf9a08b5ad0d07ae5dffb077f5d77d66262d617d85e8ed9b5411df3b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:pointnet-point-sets:05",
+      "claim_norm_sha": "e82e10f10e314fdbc6f52f9c6b15a3b6527ecb5aeeb6b9bed8e6350825f0e20d",
+      "evidence_norm_sha": "e82e10f10e314fdbc6f52f9c6b15a3b6527ecb5aeeb6b9bed8e6350825f0e20d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:pointnet-point-sets:06",
+      "claim_norm_sha": "a58e7e3964ef073265e3628f500a8878dcc8b67d739a176a927fd37b8188feeb",
+      "evidence_norm_sha": "a58e7e3964ef073265e3628f500a8878dcc8b67d739a176a927fd37b8188feeb",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:pointnet-point-sets:07",
+      "claim_norm_sha": "5e918d9282eb50d83b960f289bd17dc5db4f3788a9706685d4dacae5aca682a3",
+      "evidence_norm_sha": "5e918d9282eb50d83b960f289bd17dc5db4f3788a9706685d4dacae5aca682a3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:pointnet-point-sets:08",
+      "claim_norm_sha": "ad5dcae4705ed0da883736a091c8bcd9e365d20b67206b353aef6982376682e3",
+      "evidence_norm_sha": "ad5dcae4705ed0da883736a091c8bcd9e365d20b67206b353aef6982376682e3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:pointnet-point-sets:09",
+      "claim_norm_sha": "910aaf577837a22c7d5b84c9e139c086cab43d95f03e883959d566d3fc495ddc",
+      "evidence_norm_sha": "910aaf577837a22c7d5b84c9e139c086cab43d95f03e883959d566d3fc495ddc",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:whisper-asr:01",
+      "claim_norm_sha": "a71490df9c28ae8ab0fe4879dc1b93aad94cfff2aa4973c2e63810f4c73651b1",
+      "evidence_norm_sha": "a71490df9c28ae8ab0fe4879dc1b93aad94cfff2aa4973c2e63810f4c73651b1",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:whisper-asr:02",
+      "claim_norm_sha": "bf0035c92c5bca981abf346c5ecf16799ac0b596d48cc6a715eed2e31a22388b",
+      "evidence_norm_sha": "bf0035c92c5bca981abf346c5ecf16799ac0b596d48cc6a715eed2e31a22388b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:whisper-asr:03",
+      "claim_norm_sha": "78fe307631325b03e18d63fc1c36b605a7aab8113b86ad88fc24f0bb72a1daa6",
+      "evidence_norm_sha": "78fe307631325b03e18d63fc1c36b605a7aab8113b86ad88fc24f0bb72a1daa6",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:whisper-asr:04",
+      "claim_norm_sha": "c101e3cc9ce25cfce7cf870cb8539145f6ec7626fb34ab61545bc076f1ab77b2",
+      "evidence_norm_sha": "c101e3cc9ce25cfce7cf870cb8539145f6ec7626fb34ab61545bc076f1ab77b2",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:whisper-asr:05",
+      "claim_norm_sha": "55cc0116c64b4b2cfeb72d024251be132313ac615247eeede4d818d4b250cfbd",
+      "evidence_norm_sha": "55cc0116c64b4b2cfeb72d024251be132313ac615247eeede4d818d4b250cfbd",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:whisper-asr:06",
+      "claim_norm_sha": "20899b81245fe20258ec922bf394c2274f77aad44603755ae0f1169415a02d79",
+      "evidence_norm_sha": "20899b81245fe20258ec922bf394c2274f77aad44603755ae0f1169415a02d79",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:timesnet-time-series:01",
+      "claim_norm_sha": "a6075a7d3d94e08df005aa6526c6e3fc85fd94163b97e902f4f128ce67f1ecf4",
+      "evidence_norm_sha": "a6075a7d3d94e08df005aa6526c6e3fc85fd94163b97e902f4f128ce67f1ecf4",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:timesnet-time-series:02",
+      "claim_norm_sha": "ebf63dfd3f8a702b81f346f39443ba3437279f416fee81449734ae7e58b6f9b3",
+      "evidence_norm_sha": "ebf63dfd3f8a702b81f346f39443ba3437279f416fee81449734ae7e58b6f9b3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:timesnet-time-series:03",
+      "claim_norm_sha": "b8382f0da13c53e46e743d464df720b5c416c44b91e6f1c61d38f5d08c64697d",
+      "evidence_norm_sha": "b8382f0da13c53e46e743d464df720b5c416c44b91e6f1c61d38f5d08c64697d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:timesnet-time-series:04",
+      "claim_norm_sha": "728fe85f9f924d0f0955ae2485b7c6bb3d7c0cce5ab054664b74886c91f8e419",
+      "evidence_norm_sha": "728fe85f9f924d0f0955ae2485b7c6bb3d7c0cce5ab054664b74886c91f8e419",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:timesnet-time-series:05",
+      "claim_norm_sha": "95eb8206392d88f4195867a81f26ce16062162f7d0663922b3f08ddd991e4646",
+      "evidence_norm_sha": "95eb8206392d88f4195867a81f26ce16062162f7d0663922b3f08ddd991e4646",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:timesnet-time-series:06",
+      "claim_norm_sha": "589c486d9a0434e7c111f0ea6b8f803c92cc160678e32448fdfe92a07a65c6ef",
+      "evidence_norm_sha": "589c486d9a0434e7c111f0ea6b8f803c92cc160678e32448fdfe92a07a65c6ef",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:timesnet-time-series:07",
+      "claim_norm_sha": "9040008a4ecbb445cf5d68019c6cde1e980dc82570e498e7df6d6a47502a51dd",
+      "evidence_norm_sha": "9040008a4ecbb445cf5d68019c6cde1e980dc82570e498e7df6d6a47502a51dd",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:timesnet-time-series:08",
+      "claim_norm_sha": "85369b0842e01b8bb331f26f07ac6ea8f0f376612a79f64ac9377d9d601ec487",
+      "evidence_norm_sha": "85369b0842e01b8bb331f26f07ac6ea8f0f376612a79f64ac9377d9d601ec487",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:clip-transferable-vision:01",
+      "claim_norm_sha": "311e95bbb86de085e8fa9dbfb90fa76bc92213ab7ca5b39aa821e860d3f1183d",
+      "evidence_norm_sha": "311e95bbb86de085e8fa9dbfb90fa76bc92213ab7ca5b39aa821e860d3f1183d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:clip-transferable-vision:02",
+      "claim_norm_sha": "ef5d76caf06504376c2946181fa74f8c766c8afe539de3801ed73c1bccc0f151",
+      "evidence_norm_sha": "ef5d76caf06504376c2946181fa74f8c766c8afe539de3801ed73c1bccc0f151",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:clip-transferable-vision:03",
+      "claim_norm_sha": "f9be37728e6f28c7432246acb59ccf9135e36b241cf2e0547f49ac16b1546710",
+      "evidence_norm_sha": "f9be37728e6f28c7432246acb59ccf9135e36b241cf2e0547f49ac16b1546710",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:clip-transferable-vision:04",
+      "claim_norm_sha": "f229fb36b2a587d96fb60cd93e18dd834fe0fad00509b4608f218f0370db224e",
+      "evidence_norm_sha": "f229fb36b2a587d96fb60cd93e18dd834fe0fad00509b4608f218f0370db224e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:clip-transferable-vision:05",
+      "claim_norm_sha": "8c1ba8aae561e81edc4aa47774bf9236223e30e14efbf5f1b4f33cf3d9ad8955",
+      "evidence_norm_sha": "8c1ba8aae561e81edc4aa47774bf9236223e30e14efbf5f1b4f33cf3d9ad8955",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:clip-transferable-vision:06",
+      "claim_norm_sha": "2e51342054bafe570cd2d5104116fa944db2ffa240fd4466f6ebd003354acd0e",
+      "evidence_norm_sha": "2e51342054bafe570cd2d5104116fa944db2ffa240fd4466f6ebd003354acd0e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:clip-transferable-vision:07",
+      "claim_norm_sha": "29fd232963457cbfa47af79131df5bf8cb6d3fadedf7005f0cce055540bf57e4",
+      "evidence_norm_sha": "29fd232963457cbfa47af79131df5bf8cb6d3fadedf7005f0cce055540bf57e4",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:clip-transferable-vision:08",
+      "claim_norm_sha": "74cfdca5c327bba50e45245696f13ff935250753c0222cba7f44d551df4f3418",
+      "evidence_norm_sha": "74cfdca5c327bba50e45245696f13ff935250753c0222cba7f44d551df4f3418",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:codet5-code-pretrain:01",
+      "claim_norm_sha": "bd21b382ba8f205d2767ef8a52b6e6f43c2ff5c148953b2cc30d762ba851bc22",
+      "evidence_norm_sha": "bd21b382ba8f205d2767ef8a52b6e6f43c2ff5c148953b2cc30d762ba851bc22",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:codet5-code-pretrain:02",
+      "claim_norm_sha": "0ce299c38be8d9e950b012ae790e16e27ba98cae9eae647f9a0ed6d41b2bcf43",
+      "evidence_norm_sha": "0ce299c38be8d9e950b012ae790e16e27ba98cae9eae647f9a0ed6d41b2bcf43",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:codet5-code-pretrain:03",
+      "claim_norm_sha": "2b1694bc44ddcdcbb532c7d052c1bd8501496fc1fcadf373af32571c9a6ac3b1",
+      "evidence_norm_sha": "2b1694bc44ddcdcbb532c7d052c1bd8501496fc1fcadf373af32571c9a6ac3b1",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:codet5-code-pretrain:04",
+      "claim_norm_sha": "36ee5ca452997b875956b454d5c6d4637acd58e4c165454e84709d39400b05d3",
+      "evidence_norm_sha": "36ee5ca452997b875956b454d5c6d4637acd58e4c165454e84709d39400b05d3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:codet5-code-pretrain:05",
+      "claim_norm_sha": "5fa48d1db8c1b49136c1aab736bec3c3b7c18f72802f2fa8154bcc950e3d615e",
+      "evidence_norm_sha": "5fa48d1db8c1b49136c1aab736bec3c3b7c18f72802f2fa8154bcc950e3d615e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:codet5-code-pretrain:06",
+      "claim_norm_sha": "195bd2fe612a89730ec0768bb51c6af5f9599ccca6879e49e663f0c4e3ede4b3",
+      "evidence_norm_sha": "195bd2fe612a89730ec0768bb51c6af5f9599ccca6879e49e663f0c4e3ede4b3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:codet5-code-pretrain:07",
+      "claim_norm_sha": "ed074ecf6186a53478394d953e0a70555c7f6eec8ddcd39214b15f0e6139cfb5",
+      "evidence_norm_sha": "ed074ecf6186a53478394d953e0a70555c7f6eec8ddcd39214b15f0e6139cfb5",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:codet5-code-pretrain:08",
+      "claim_norm_sha": "f2d0e7ddaafb1e0e9cf4afdb4c37fd4fcb093b98335d24dd03c191a0459983c3",
+      "evidence_norm_sha": "f2d0e7ddaafb1e0e9cf4afdb4c37fd4fcb093b98335d24dd03c191a0459983c3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:codet5-code-pretrain:09",
+      "claim_norm_sha": "0649e9263c3c48794ce36731d5703b9e09df12251d116a6baf473093d67b91e4",
+      "evidence_norm_sha": "0649e9263c3c48794ce36731d5703b9e09df12251d116a6baf473093d67b91e4",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v33:v:codet5-code-pretrain:10",
+      "claim_norm_sha": "32126867350a38a2fb7db1f9357f225cde681a573b115dbf9be03ab14c53a470",
+      "evidence_norm_sha": "32126867350a38a2fb7db1f9357f225cde681a573b115dbf9be03ab14c53a470",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    }
+  ],
+  "failures": [],
+  "mode": "deterministic construction check; no model call",
+  "packet_sha256": "87092269317ddc6e4e207ba491c8abed40fc59c4bf7a29e609722c0bd5bed442",
+  "schema": "p3c-heldout-v3.3-v-bypass-check-v1"
+}

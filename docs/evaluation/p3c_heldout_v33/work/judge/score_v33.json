@@ -1,0 +1,850 @@
+{
+  "costs": {
+    "A_v2": {
+      "calls": [
+        {
+          "attempts": 1,
+          "completion_tokens": 2192,
+          "index": 1,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5386,
+          "retries": 0,
+          "total_tokens": 7578
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2004,
+          "index": 2,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5378,
+          "retries": 0,
+          "total_tokens": 7382
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 3185,
+          "index": 3,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5228,
+          "retries": 0,
+          "total_tokens": 8413
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 3732,
+          "index": 4,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5205,
+          "retries": 0,
+          "total_tokens": 8937
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 3689,
+          "index": 5,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5109,
+          "retries": 0,
+          "total_tokens": 8798
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2762,
+          "index": 6,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5366,
+          "retries": 0,
+          "total_tokens": 8128
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2308,
+          "index": 7,
+          "model_returned": "deepseek-flash",
+          "n": 8,
+          "prompt_tokens": 4003,
+          "retries": 0,
+          "total_tokens": 6311
+        }
+      ],
+      "errors": [],
+      "finished_at": "2026-11-21T11:01:26.419515+00:00",
+      "judge": "A_v2",
+      "model": "deepseek-flash",
+      "note": "held-out v3.3 formal re-verification; usage parsed from model usage field; temperature 0.",
+      "profile": "strict-a-v2",
+      "prompt_chars": 7509,
+      "requests": 7,
+      "retries": 0,
+      "started_at": "2026-11-21T10:59:46.733143+00:00",
+      "totals": {
+        "completion_tokens": 19872,
+        "prompt_tokens": 35675,
+        "total_tokens": 55547
+      },
+      "wall_seconds": 99.687
+    },
+    "A_v5": {
+      "calls": [
+        {
+          "attempts": 1,
+          "completion_tokens": 1744,
+          "index": 1,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 6984,
+          "retries": 0,
+          "total_tokens": 8728
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2370,
+          "index": 2,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 6976,
+          "retries": 0,
+          "total_tokens": 9346
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2255,
+          "index": 3,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 6826,
+          "retries": 0,
+          "total_tokens": 9081
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2750,
+          "index": 4,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 6803,
+          "retries": 0,
+          "total_tokens": 9553
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 1606,
+          "index": 5,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 6707,
+          "retries": 0,
+          "total_tokens": 8313
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 1820,
+          "index": 6,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 6964,
+          "retries": 0,
+          "total_tokens": 8784
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2467,
+          "index": 7,
+          "model_returned": "deepseek-flash",
+          "n": 8,
+          "prompt_tokens": 5601,
+          "retries": 0,
+          "total_tokens": 8068
+        }
+      ],
+      "errors": [],
+      "finished_at": "2026-11-21T10:59:25.939289+00:00",
+      "judge": "A_v5",
+      "model": "deepseek-flash",
+      "note": "held-out v3.3 formal re-verification; usage parsed from model usage field; temperature 0.",
+      "profile": "strict-a-v5",
+      "prompt_chars": 14864,
+      "requests": 7,
+      "retries": 0,
+      "started_at": "2026-11-21T10:58:13.961638+00:00",
+      "totals": {
+        "completion_tokens": 15012,
+        "prompt_tokens": 46861,
+        "total_tokens": 61873
+      },
+      "wall_seconds": 71.978
+    }
+  },
+  "cross_judge": {
+    "A_v5_vs_A_v2": {
+      "ratio": 0.9125,
+      "same": 73,
+      "total": 80
+    }
+  },
+  "gold_distribution_scored": {
+    "partial": 18,
+    "supported": 44,
+    "unsupported": 18
+  },
+  "gold_file": "docs\\evaluation\\p3c_heldout_v33\\labels_effective_v33.json",
+  "gold_status": "FROZEN",
+  "judges": {
+    "A_v2": {
+      "false_negatives_on_supported": [
+        {
+          "claim_head": "All CodeT5 model variants significantly outperform prior work, whether those use an encoder-only fra",
+          "claim_id": "v33:n:codet5-code-pretrain:01",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=n/a; qualifier=missing(result scoped to code summarization/Table 2, six PLs); comparison=match ->",
+          "slice": "natural"
+        }
+      ],
+      "hardcase": {
+        "agreement": {
+          "count": 34,
+          "ratio": 0.85,
+          "wilson95": [
+            0.7093,
+            0.9294
+          ]
+        },
+        "balanced_accuracy": 0.8889,
+        "confusion": {
+          "partial": {
+            "partial": 13,
+            "supported": 1,
+            "unclear": 0,
+            "unsupported": 4
+          },
+          "supported": {
+            "partial": 0,
+            "supported": 4,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 1,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 17
+          }
+        },
+        "human_distribution": {
+          "partial": 18,
+          "supported": 4,
+          "unclear": 0,
+          "unsupported": 18
+        },
+        "judge_distribution": {
+          "partial": 14,
+          "supported": 5,
+          "unclear": 0,
+          "unsupported": 21
+        },
+        "kappa": 0.7474,
+        "n": 40,
+        "pabak": 0.7,
+        "recalls": {
+          "partial": {
+            "correct": 13,
+            "ids_missed": [
+              "v33:h:bit-change-detection:14",
+              "v33:h:bit-change-detection:15",
+              "v33:h:llava-visual-instruction:06",
+              "v33:h:controlnet-conditional:06",
+              "v33:h:clip-transferable-vision:14"
+            ],
+            "recall": 0.7222,
+            "total": 18
+          },
+          "supported": {
+            "correct": 4,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 4
+          },
+          "unsupported": {
+            "correct": 17,
+            "ids_missed": [
+              "v33:h:chartqa-chart-qa:05"
+            ],
+            "recall": 0.9444,
+            "total": 18
+          }
+        },
+        "supported_specificity": {
+          "correct": 35,
+          "ids_over_supported": [
+            "v33:h:clip-transferable-vision:14"
+          ],
+          "ratio": 0.9722,
+          "total": 36
+        }
+      },
+      "hardcase_human_supported": 4,
+      "hardcase_judge_supported_among_human_supported": 4,
+      "main": {
+        "agreement": {
+          "count": 73,
+          "ratio": 0.9125,
+          "wilson95": [
+            0.8302,
+            0.957
+          ]
+        },
+        "balanced_accuracy": 0.8813,
+        "confusion": {
+          "partial": {
+            "partial": 13,
+            "supported": 1,
+            "unclear": 0,
+            "unsupported": 4
+          },
+          "supported": {
+            "partial": 1,
+            "supported": 43,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 1,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 17
+          }
+        },
+        "human_distribution": {
+          "partial": 18,
+          "supported": 44,
+          "unclear": 0,
+          "unsupported": 18
+        },
+        "judge_distribution": {
+          "partial": 15,
+          "supported": 44,
+          "unclear": 0,
+          "unsupported": 21
+        },
+        "kappa": 0.8532,
+        "n": 80,
+        "pabak": 0.825,
+        "recalls": {
+          "partial": {
+            "correct": 13,
+            "ids_missed": [
+              "v33:h:bit-change-detection:14",
+              "v33:h:bit-change-detection:15",
+              "v33:h:llava-visual-instruction:06",
+              "v33:h:controlnet-conditional:06",
+              "v33:h:clip-transferable-vision:14"
+            ],
+            "recall": 0.7222,
+            "total": 18
+          },
+          "supported": {
+            "correct": 43,
+            "ids_missed": [
+              "v33:n:codet5-code-pretrain:01"
+            ],
+            "recall": 0.9773,
+            "total": 44
+          },
+          "unsupported": {
+            "correct": 17,
+            "ids_missed": [
+              "v33:h:chartqa-chart-qa:05"
+            ],
+            "recall": 0.9444,
+            "total": 18
+          }
+        },
+        "supported_specificity": {
+          "correct": 35,
+          "ids_over_supported": [
+            "v33:h:clip-transferable-vision:14"
+          ],
+          "ratio": 0.9722,
+          "total": 36
+        }
+      },
+      "model": "deepseek-flash",
+      "natural": {
+        "agreement": {
+          "count": 39,
+          "ratio": 0.975,
+          "wilson95": [
+            0.8712,
+            0.9956
+          ]
+        },
+        "balanced_accuracy": 0.975,
+        "confusion": {
+          "partial": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 1,
+            "supported": 39,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          }
+        },
+        "human_distribution": {
+          "partial": 0,
+          "supported": 40,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "judge_distribution": {
+          "partial": 1,
+          "supported": 39,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "kappa": 0.0,
+        "n": 40,
+        "pabak": 0.95,
+        "recalls": {
+          "partial": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          },
+          "supported": {
+            "correct": 39,
+            "ids_missed": [
+              "v33:n:codet5-code-pretrain:01"
+            ],
+            "recall": 0.975,
+            "total": 40
+          },
+          "unsupported": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          }
+        },
+        "supported_specificity": {
+          "correct": 0,
+          "ids_over_supported": [],
+          "ratio": null,
+          "total": 0
+        }
+      },
+      "partial_recall": {
+        "correct": 13,
+        "ids_missed": [
+          "v33:h:bit-change-detection:14",
+          "v33:h:bit-change-detection:15",
+          "v33:h:llava-visual-instruction:06",
+          "v33:h:controlnet-conditional:06",
+          "v33:h:clip-transferable-vision:14"
+        ],
+        "recall": 0.7222,
+        "total": 18
+      },
+      "profile": "strict-a-v2",
+      "supported_recall": {
+        "correct": 43,
+        "ids_missed": [
+          "v33:n:codet5-code-pretrain:01"
+        ],
+        "recall": 0.9773,
+        "total": 44
+      },
+      "unsupported_recall": {
+        "correct": 17,
+        "ids_missed": [
+          "v33:h:chartqa-chart-qa:05"
+        ],
+        "recall": 0.9444,
+        "total": 18
+      }
+    },
+    "A_v5": {
+      "false_negatives_on_supported": [],
+      "hardcase": {
+        "agreement": {
+          "count": 32,
+          "ratio": 0.8,
+          "wilson95": [
+            0.6524,
+            0.895
+          ]
+        },
+        "balanced_accuracy": 0.8519,
+        "confusion": {
+          "partial": {
+            "partial": 10,
+            "supported": 2,
+            "unclear": 0,
+            "unsupported": 6
+          },
+          "supported": {
+            "partial": 0,
+            "supported": 4,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 18
+          }
+        },
+        "human_distribution": {
+          "partial": 18,
+          "supported": 4,
+          "unclear": 0,
+          "unsupported": 18
+        },
+        "judge_distribution": {
+          "partial": 10,
+          "supported": 6,
+          "unclear": 0,
+          "unsupported": 24
+        },
+        "kappa": 0.668,
+        "n": 40,
+        "pabak": 0.6,
+        "recalls": {
+          "partial": {
+            "correct": 10,
+            "ids_missed": [
+              "v33:h:bit-change-detection:14",
+              "v33:h:bit-change-detection:15",
+              "v33:h:swin-unetr-brain-tumor:17",
+              "v33:h:gaussian-splatting:04",
+              "v33:h:mae-scalable-vision:12",
+              "v33:h:llava-visual-instruction:06",
+              "v33:h:controlnet-conditional:06",
+              "v33:h:timesnet-time-series:06"
+            ],
+            "recall": 0.5556,
+            "total": 18
+          },
+          "supported": {
+            "correct": 4,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 4
+          },
+          "unsupported": {
+            "correct": 18,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 18
+          }
+        },
+        "supported_specificity": {
+          "correct": 34,
+          "ids_over_supported": [
+            "v33:h:gaussian-splatting:04",
+            "v33:h:mae-scalable-vision:12"
+          ],
+          "ratio": 0.9444,
+          "total": 36
+        }
+      },
+      "hardcase_human_supported": 4,
+      "hardcase_judge_supported_among_human_supported": 4,
+      "main": {
+        "agreement": {
+          "count": 72,
+          "ratio": 0.9,
+          "wilson95": [
+            0.8149,
+            0.9485
+          ]
+        },
+        "balanced_accuracy": 0.8519,
+        "confusion": {
+          "partial": {
+            "partial": 10,
+            "supported": 2,
+            "unclear": 0,
+            "unsupported": 6
+          },
+          "supported": {
+            "partial": 0,
+            "supported": 44,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 18
+          }
+        },
+        "human_distribution": {
+          "partial": 18,
+          "supported": 44,
+          "unclear": 0,
+          "unsupported": 18
+        },
+        "judge_distribution": {
+          "partial": 10,
+          "supported": 46,
+          "unclear": 0,
+          "unsupported": 24
+        },
+        "kappa": 0.83,
+        "n": 80,
+        "pabak": 0.8,
+        "recalls": {
+          "partial": {
+            "correct": 10,
+            "ids_missed": [
+              "v33:h:bit-change-detection:14",
+              "v33:h:bit-change-detection:15",
+              "v33:h:swin-unetr-brain-tumor:17",
+              "v33:h:gaussian-splatting:04",
+              "v33:h:mae-scalable-vision:12",
+              "v33:h:llava-visual-instruction:06",
+              "v33:h:controlnet-conditional:06",
+              "v33:h:timesnet-time-series:06"
+            ],
+            "recall": 0.5556,
+            "total": 18
+          },
+          "supported": {
+            "correct": 44,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 44
+          },
+          "unsupported": {
+            "correct": 18,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 18
+          }
+        },
+        "supported_specificity": {
+          "correct": 34,
+          "ids_over_supported": [
+            "v33:h:gaussian-splatting:04",
+            "v33:h:mae-scalable-vision:12"
+          ],
+          "ratio": 0.9444,
+          "total": 36
+        }
+      },
+      "model": "deepseek-flash",
+      "natural": {
+        "agreement": {
+          "count": 40,
+          "ratio": 1.0,
+          "wilson95": [
+            0.9124,
+            1.0
+          ]
+        },
+        "balanced_accuracy": 1.0,
+        "confusion": {
+          "partial": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 0,
+            "supported": 40,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          }
+        },
+        "human_distribution": {
+          "partial": 0,
+          "supported": 40,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "judge_distribution": {
+          "partial": 0,
+          "supported": 40,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "kappa": null,
+        "n": 40,
+        "pabak": 1.0,
+        "recalls": {
+          "partial": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          },
+          "supported": {
+            "correct": 40,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 40
+          },
+          "unsupported": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          }
+        },
+        "supported_specificity": {
+          "correct": 0,
+          "ids_over_supported": [],
+          "ratio": null,
+          "total": 0
+        }
+      },
+      "partial_recall": {
+        "correct": 10,
+        "ids_missed": [
+          "v33:h:bit-change-detection:14",
+          "v33:h:bit-change-detection:15",
+          "v33:h:swin-unetr-brain-tumor:17",
+          "v33:h:gaussian-splatting:04",
+          "v33:h:mae-scalable-vision:12",
+          "v33:h:llava-visual-instruction:06",
+          "v33:h:controlnet-conditional:06",
+          "v33:h:timesnet-time-series:06"
+        ],
+        "recall": 0.5556,
+        "total": 18
+      },
+      "profile": "strict-a-v5",
+      "supported_recall": {
+        "correct": 44,
+        "ids_missed": [],
+        "recall": 1.0,
+        "total": 44
+      },
+      "unsupported_recall": {
+        "correct": 18,
+        "ids_missed": [],
+        "recall": 1.0,
+        "total": 18
+      }
+    }
+  },
+  "mode": "formal re-verification against frozen effective gold",
+  "n_layer": 80,
+  "packet_hash": "87092269317ddc6e4e207ba491c8abed40fc59c4bf7a29e609722c0bd5bed442",
+  "profile_checks": {
+    "A_v2": {
+      "prompt_hash_match": true,
+      "rows": 7
+    },
+    "A_v5": {
+      "prompt_hash_match": true,
+      "rows": 7
+    }
+  },
+  "schema": "p3c-heldout-v3.3-formal-score-v1",
+  "scored_n": 80,
+  "secret_scan": {
+    "clean": true,
+    "hits": {
+      "A_v2/cost_A_v2_packet.json": [],
+      "A_v2/judge_A_v2_v33_packet.json": [],
+      "A_v2/judge_A_v2_v33_packet_raw.jsonl": [],
+      "A_v5/cost_A_v5_packet.json": [],
+      "A_v5/judge_A_v5_v33_packet.json": [],
+      "A_v5/judge_A_v5_v33_packet_raw.jsonl": []
+    }
+  },
+  "unknown_gold_ids": [],
+  "unlabeled_ids": [],
+  "v_layer": {
+    "all_supported": true,
+    "counts": {
+      "invalidating_note": 0,
+      "missing_or_empty": 0,
+      "n": 100,
+      "not_verbatim": 0,
+      "supported": 100,
+      "verbatim": 100
+    }
+  },
+  "validation": {
+    "A_v2": {
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 180,
+      "n_missing_n": []
+    },
+    "A_v5": {
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 180,
+      "n_missing_n": []
+    }
+  }
+}

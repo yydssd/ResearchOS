@@ -1,0 +1,131 @@
+{
+  "coverage": {
+    "complete": true,
+    "n_layer": 80,
+    "scored": 80,
+    "unlabeled": 0,
+    "unlabeled_ids": []
+  },
+  "judges": {
+    "A_v2": {
+      "checks": {
+        "balanced_accuracy": {
+          "pass": true,
+          "threshold": 0.85,
+          "value": 0.8813
+        },
+        "partial_recall": {
+          "pass": true,
+          "threshold": 0.6,
+          "value": 0.7222
+        },
+        "supported_specificity": {
+          "pass": true,
+          "threshold": 0.95,
+          "value": 0.9722
+        },
+        "unclear_rate": {
+          "pass": true,
+          "threshold_max": 0.1,
+          "value": 0.0
+        },
+        "unsupported_recall": {
+          "pass": true,
+          "threshold": 0.8,
+          "value": 0.9444
+        }
+      },
+      "hardcase_supported": {
+        "count": 4,
+        "n": 40,
+        "rate": 0.1
+      },
+      "hardcase_trigger": false,
+      "metric_failures": [],
+      "minority_labeled": 36,
+      "minority_threshold_met": true,
+      "n": 80
+    },
+    "A_v5": {
+      "checks": {
+        "balanced_accuracy": {
+          "pass": true,
+          "threshold": 0.85,
+          "value": 0.8519
+        },
+        "partial_recall": {
+          "pass": false,
+          "threshold": 0.6,
+          "value": 0.5556
+        },
+        "supported_specificity": {
+          "pass": false,
+          "threshold": 0.95,
+          "value": 0.9444
+        },
+        "unclear_rate": {
+          "pass": true,
+          "threshold_max": 0.1,
+          "value": 0.0
+        },
+        "unsupported_recall": {
+          "pass": true,
+          "threshold": 0.8,
+          "value": 1.0
+        }
+      },
+      "hardcase_supported": {
+        "count": 4,
+        "n": 40,
+        "rate": 0.1
+      },
+      "hardcase_trigger": false,
+      "metric_failures": [
+        "supported_specificity",
+        "partial_recall"
+      ],
+      "minority_labeled": 36,
+      "minority_threshold_met": true,
+      "n": 80
+    }
+  },
+  "mode": "mechanical application of pre-registered gate_policy_proposal.md",
+  "overall_status": "PROBE_ONLY",
+  "primary_judge": "A_v5",
+  "reasons": [
+    "A_v5 metric failures: supported_specificity, partial_recall"
+  ],
+  "schema": "p3c-heldout-v3.3-gate-eval-v1",
+  "structural": {
+    "hardcase_known_supported_rate": 0.1,
+    "hardcase_n": 40,
+    "hardcase_supported_count": 4,
+    "hardcase_trigger_known": false,
+    "minority_total_possible": 36,
+    "minority_total_possible_met": true
+  },
+  "thresholds": {
+    "balanced_accuracy": 0.85,
+    "hardcase_supported_max": 0.2,
+    "minority_min": 20,
+    "partial_recall": 0.6,
+    "supported_specificity": 0.95,
+    "unclear_rate_max": 0.1,
+    "unsupported_recall": 0.8,
+    "v_agreement": 0.98,
+    "v_supported_rate": 1.0
+  },
+  "v_layer": {
+    "agreement": {
+      "note": "deterministic short-circuit construction check; not an independent judge.",
+      "pass": true,
+      "threshold": 0.98,
+      "value": 1.0
+    },
+    "supported_rate": {
+      "pass": true,
+      "threshold": 1.0,
+      "value": 1.0
+    }
+  }
+}

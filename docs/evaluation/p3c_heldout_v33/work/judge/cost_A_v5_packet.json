@@ -1,0 +1,90 @@
+{
+  "calls": [
+    {
+      "attempts": 1,
+      "completion_tokens": 1744,
+      "index": 1,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 6984,
+      "retries": 0,
+      "total_tokens": 8728
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 2370,
+      "index": 2,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 6976,
+      "retries": 0,
+      "total_tokens": 9346
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 2255,
+      "index": 3,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 6826,
+      "retries": 0,
+      "total_tokens": 9081
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 2750,
+      "index": 4,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 6803,
+      "retries": 0,
+      "total_tokens": 9553
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 1606,
+      "index": 5,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 6707,
+      "retries": 0,
+      "total_tokens": 8313
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 1820,
+      "index": 6,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 6964,
+      "retries": 0,
+      "total_tokens": 8784
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 2467,
+      "index": 7,
+      "model_returned": "deepseek-flash",
+      "n": 8,
+      "prompt_tokens": 5601,
+      "retries": 0,
+      "total_tokens": 8068
+    }
+  ],
+  "errors": [],
+  "finished_at": "2026-11-21T10:59:25.939289+00:00",
+  "judge": "A_v5",
+  "model": "deepseek-flash",
+  "note": "held-out v3.3 formal re-verification; usage parsed from model usage field; temperature 0.",
+  "profile": "strict-a-v5",
+  "prompt_chars": 14864,
+  "requests": 7,
+  "retries": 0,
+  "started_at": "2026-11-21T10:58:13.961638+00:00",
+  "totals": {
+    "completion_tokens": 15012,
+    "prompt_tokens": 46861,
+    "total_tokens": 61873
+  },
+  "wall_seconds": 71.978
+}
