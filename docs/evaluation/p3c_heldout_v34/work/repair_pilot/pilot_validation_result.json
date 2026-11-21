@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "bclass": 15,
+    "rebuilt": 15,
+    "v_control": 100
+  },
+  "errors": [],
+  "ok": true,
+  "packet": "pilot_packet.json",
+  "subtypes": [
+    "condition_or_cost_omitted",
+    "cross_dataset_generalization",
+    "mechanism_as_result",
+    "scope_widen"
+  ],
+  "v_short_circuit": 100,
+  "warnings": []
+}

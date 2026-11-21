@@ -1,0 +1,43 @@
+{
+  "calls": [
+    {
+      "attempts": 1,
+      "completion_tokens": 2395,
+      "index": 1,
+      "model_returned": "deepseek-flash",
+      "n": 15,
+      "prompt_tokens": 8780,
+      "retries": 0,
+      "total_tokens": 11175
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 4370,
+      "index": 2,
+      "model_returned": "deepseek-flash",
+      "n": 15,
+      "prompt_tokens": 6876,
+      "retries": 0,
+      "total_tokens": 11246
+    }
+  ],
+  "effective": false,
+  "errors": [],
+  "finished_at": "2026-11-21T16:30:33.983465+00:00",
+  "judge": "A_v6",
+  "model": "deepseek-flash",
+  "not_gold": true,
+  "note": "Isolated repair pilot; usage parsed from model usage field; temperature 0; must not be merged with v3.4 provisional gold.",
+  "pilot_only": true,
+  "profile": "strict-a-v6",
+  "prompt_chars": 17496,
+  "requests": 2,
+  "retries": 0,
+  "started_at": "2026-11-21T16:30:01.204571+00:00",
+  "totals": {
+    "completion_tokens": 6765,
+    "prompt_tokens": 15656,
+    "total_tokens": 22421
+  },
+  "wall_seconds": 32.779
+}

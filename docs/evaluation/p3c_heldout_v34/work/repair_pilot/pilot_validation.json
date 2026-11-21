@@ -1,0 +1,167 @@
+{
+  "bclass": [
+    {
+      "char_end": 4672,
+      "char_start": 4536,
+      "claim_id": "pilot:b:detr-end-to-end-detection:01",
+      "distortion_type": "scope_widen"
+    },
+    {
+      "char_end": 1515,
+      "char_start": 1379,
+      "claim_id": "pilot:b:segformer-semantic-segmentation:02",
+      "distortion_type": "condition_or_cost_omitted"
+    },
+    {
+      "char_end": 5096,
+      "char_start": 4929,
+      "claim_id": "pilot:b:vits-end-to-end-tts:03",
+      "distortion_type": "mechanism_as_result"
+    },
+    {
+      "char_end": 6606,
+      "char_start": 6384,
+      "claim_id": "pilot:b:diffusion-policy-visuomotor:04",
+      "distortion_type": "cross_dataset_generalization"
+    },
+    {
+      "char_end": 1979,
+      "char_start": 1678,
+      "claim_id": "pilot:b:lightgcn-graph-rec:05",
+      "distortion_type": "scope_widen"
+    },
+    {
+      "char_end": 1180,
+      "char_start": 984,
+      "claim_id": "pilot:b:patchcore-industrial-anomaly:06",
+      "distortion_type": "condition_or_cost_omitted"
+    },
+    {
+      "char_end": 6205,
+      "char_start": 6026,
+      "claim_id": "pilot:b:hrnet-high-resolution-pose:07",
+      "distortion_type": "cross_dataset_generalization"
+    },
+    {
+      "char_end": 6869,
+      "char_start": 6681,
+      "claim_id": "pilot:b:efficientnet-model-scaling:08",
+      "distortion_type": "scope_widen"
+    },
+    {
+      "char_end": 6020,
+      "char_start": 5853,
+      "claim_id": "pilot:b:gin-powerful-gnn:09",
+      "distortion_type": "mechanism_as_result"
+    },
+    {
+      "char_end": 1260,
+      "char_start": 1086,
+      "claim_id": "pilot:b:chinchilla-compute-optimal-llm:10",
+      "distortion_type": "condition_or_cost_omitted"
+    },
+    {
+      "char_end": 6439,
+      "char_start": 6336,
+      "claim_id": "pilot:b:slowfast-video-recognition:11",
+      "distortion_type": "scope_widen"
+    },
+    {
+      "char_end": 3196,
+      "char_start": 3099,
+      "claim_id": "pilot:b:roberta-robust-pretraining:12",
+      "distortion_type": "scope_widen"
+    },
+    {
+      "char_end": 3875,
+      "char_start": 3713,
+      "claim_id": "pilot:b:detr-end-to-end-detection:13",
+      "distortion_type": "mechanism_as_result"
+    },
+    {
+      "char_end": 1439,
+      "char_start": 1261,
+      "claim_id": "pilot:b:chinchilla-compute-optimal-llm:14",
+      "distortion_type": "cross_dataset_generalization"
+    },
+    {
+      "char_end": 3840,
+      "char_start": 3679,
+      "claim_id": "pilot:b:hrnet-high-resolution-pose:15",
+      "distortion_type": "mechanism_as_result"
+    }
+  ],
+  "counts": {
+    "bclass": 15,
+    "rebuilt": 15,
+    "v_control": 100
+  },
+  "errors": [],
+  "rebuilt": [
+    {
+      "claim_id": "pilot:r:chinchilla-compute-optimal-llm:04",
+      "rebuilt_from": "v34:h:chinchilla-compute-optimal-llm:04"
+    },
+    {
+      "claim_id": "pilot:r:diffusion-policy-visuomotor:04",
+      "rebuilt_from": "v34:h:diffusion-policy-visuomotor:04"
+    },
+    {
+      "claim_id": "pilot:r:diffusion-policy-visuomotor:05",
+      "rebuilt_from": "v34:h:diffusion-policy-visuomotor:05"
+    },
+    {
+      "claim_id": "pilot:r:diffusion-policy-visuomotor:07",
+      "rebuilt_from": "v34:h:diffusion-policy-visuomotor:07"
+    },
+    {
+      "claim_id": "pilot:r:efficientnet-model-scaling:05",
+      "rebuilt_from": "v34:h:efficientnet-model-scaling:05"
+    },
+    {
+      "claim_id": "pilot:r:efficientnet-model-scaling:06",
+      "rebuilt_from": "v34:h:efficientnet-model-scaling:06"
+    },
+    {
+      "claim_id": "pilot:r:lightgcn-graph-rec:04",
+      "rebuilt_from": "v34:h:lightgcn-graph-rec:04"
+    },
+    {
+      "claim_id": "pilot:r:lightgcn-graph-rec:05",
+      "rebuilt_from": "v34:h:lightgcn-graph-rec:05"
+    },
+    {
+      "claim_id": "pilot:r:patchcore-industrial-anomaly:06",
+      "rebuilt_from": "v34:h:patchcore-industrial-anomaly:06"
+    },
+    {
+      "claim_id": "pilot:r:roberta-robust-pretraining:04",
+      "rebuilt_from": "v34:h:roberta-robust-pretraining:04"
+    },
+    {
+      "claim_id": "pilot:r:roberta-robust-pretraining:05",
+      "rebuilt_from": "v34:h:roberta-robust-pretraining:05"
+    },
+    {
+      "claim_id": "pilot:r:segformer-semantic-segmentation:05",
+      "rebuilt_from": "v34:h:segformer-semantic-segmentation:05"
+    },
+    {
+      "claim_id": "pilot:r:segformer-semantic-segmentation:06",
+      "rebuilt_from": "v34:h:segformer-semantic-segmentation:06"
+    },
+    {
+      "claim_id": "pilot:r:slowfast-video-recognition:04",
+      "rebuilt_from": "v34:h:slowfast-video-recognition:04"
+    },
+    {
+      "claim_id": "pilot:r:slowfast-video-recognition:05",
+      "rebuilt_from": "v34:h:slowfast-video-recognition:05"
+    }
+  ],
+  "total": 130,
+  "v_control": {
+    "all_verbatim": true,
+    "n": 100
+  }
+}
