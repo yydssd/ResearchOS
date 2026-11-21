@@ -1,0 +1,1668 @@
+{
+ "schema": "p3c-v33-seeds",
+ "generated": "2026-11-21",
+ "seeds": [
+  {
+   "title": "Remote Sensing Image Change Detection with Transformers",
+   "method_abbrev": "BIT",
+   "title_contains_abbrev": false,
+   "domain": "remote sensing",
+   "task": "bi-temporal image change detection",
+   "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+   "year": 2022,
+   "license": "arXiv non-exclusive distribution license; publicly accessible preprint (no CC badge on arXiv page)",
+   "source_url": "https://arxiv.org/abs/2103.00208",
+   "slug": "bit-change-detection",
+   "pdf_path": "docs/evaluation/p3c_heldout_v33/pdfs/bit-change-detection.pdf",
+   "pdf_sha256": "289dcedb0c7edcf100cbb9cba50c202221a2b0a03a60a9f3b804659550c5c119",
+   "pdf_bytes": 6370521,
+   "pages": 14,
+   "text_path": "docs/evaluation/p3c_heldout_v33/text/bit-change-detection.txt",
+   "text_chars": 69323,
+   "result_sentences": [
+    {
+     "text": "Notably, our BIT-based model significantly outperforms the purely convolutional baseline using only 3 times lower computational costs and model parameters.",
+     "char_start": 1489,
+     "char_end": 1644,
+     "locator": "p.1"
+    },
+    {
+     "text": "Based on a naive backbone (ResNet18) without sophisticated structures (e.g., FPN, UNet), our model surpasses several state-of-the-art CD methods, including better than four recent attention-based methods in terms of efficiency and accuracy.",
+     "char_start": 1645,
+     "char_end": 1885,
+     "locator": "p.1"
+    },
+    {
+     "text": "For exam- ple, BIT S4 outperforms the Base S5 by 1.7/2.4/10.8 points of the F1-score on the three test sets while with 3 times smaller numbers of model parameters and 3 times lower computational costs.",
+     "char_start": 39427,
+     "char_end": 39628,
+     "locator": "p.9"
+    },
+    {
+     "text": "Moreover, we can observe that compared to Base S4, adding more convolutional layers only introduce trivial improvements (i.e., 0.16/0.75/0.18 points of the F1- score on the three test sets) while the improvements by BIT is much more (i.e., 4∼60 times) than that of the CNN.",
+     "char_start": 39629,
+     "char_end": 39902,
+     "locator": "p.9"
+    },
+    {
+     "text": "For example, the F1-score of our BIT exceeds the recent STANet by 2/1.6/4.7 points on the three datasets, respectively.",
+     "char_start": 34184,
+     "char_end": 34303,
+     "locator": "p.7"
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "text": "Here, we propose a bitemporal image transformer (BIT) to efficiently and effectively model contexts within the spatial-temporal domain.",
+     "char_start": 747,
+     "char_end": 882,
+     "locator": "p.1"
+    },
+    {
+     "text": "To achieve this, we express the bitemporal image into a few tokens, and use a transformer encoder to model contexts in the compact token- based space-time.",
+     "char_start": 1020,
+     "char_end": 1175,
+     "locator": "p.1"
+    },
+    {
+     "text": "The learned context-rich tokens are then feedback to the pixel-space for refining the original features via a transformer decoder.",
+     "char_start": 1176,
+     "char_end": 1306,
+     "locator": "p.1"
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "text": "For the limitation of GPU memory capacity, we cut images into small patches of size 256× 256 with no overlap.",
+     "char_start": 29145,
+     "char_end": 29254,
+     "locator": "p.6"
+    },
+    {
+     "text": "Although there may be performance gains by further increasing the decoder depth, for the tradeoff between efficiency and precision, we set the encoder depth to 1 and the decoder depth to 8.",
+     "char_start": 50937,
+     "char_end": 51126,
+     "locator": "p.11"
+    }
+   ],
+   "scope_statements": [
+    {
+     "text": "The goal of CD is to assign binary labels (i.e., change or no change) to every pixel in a region by comparing co-registered images of the same region taken at different times [1].",
+     "char_start": 2200,
+     "char_end": 2379,
+     "locator": "p.1"
+    },
+    {
+     "text": "Some recent work [2, 6, 13] has achieved promising performance by utilizing self-attention to model the semantic relations between any pairs of pixels in space-time.",
+     "char_start": 5759,
+     "char_end": 5924,
+     "locator": "p.1"
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "text": "Extensive experiments on three CD datasets demonstrate the effectiveness and efficiency of the proposed method.",
+     "char_start": 1377,
+     "char_end": 1488,
+     "locator": "p.1"
+    },
+    {
+     "text": "As a result, our method exhibits high efficiency and high performance.",
+     "char_start": 15669,
+     "char_end": 15739,
+     "locator": "p.3"
+    },
+    {
+     "text": "It indicates that our model can implicitly learn some additional concepts to promote change recognition.",
+     "char_start": 53690,
+     "char_end": 53794,
+     "locator": "p.12"
+    }
+   ]
+  },
+  {
+   "title": "Swin UNETR: Swin Transformers for Semantic Segmentation of Brain Tumors in MRI Images",
+   "method_abbrev": "Swin UNETR",
+   "title_contains_abbrev": true,
+   "domain": "medical imaging",
+   "task": "brain tumor MRI 3D semantic segmentation",
+   "venue": "BrainLes Workshop @ MICCAI",
+   "year": 2022,
+   "license": "CC BY-NC-ND 4.0",
+   "source_url": "https://arxiv.org/abs/2201.01266",
+   "slug": "swin-unetr-brain-tumor",
+   "pdf_path": "docs/evaluation/p3c_heldout_v33/pdfs/swin-unetr-brain-tumor.pdf",
+   "pdf_sha256": "02222608b64528fa1c1c5626f4afb321e91905db40ec7b0f516c2ed0a4f15b8c",
+   "pdf_bytes": 844855,
+   "pages": 13,
+   "text_path": "docs/evaluation/p3c_heldout_v33/text/swin-unetr-brain-tumor.txt",
+   "text_chars": 34935,
+   "result_sentences": [
+    {
+     "text": "The proposed Swin UNETR model outperforms all competing approaches across all 5 folds and on average for all semantic classes (e.g. ET, WT, TC).",
+     "char_start": 20571,
+     "char_end": 20715,
+     "locator": "p.9"
+    },
+    {
+     "text": "Specifically, Swin UNETR outperforms the closest competing approaches by 0 .7%, 0.6% and 0.4% for ET,WT and TC classes respectively and on average 0.5% across all classes in all folds.",
+     "char_start": 20716,
+     "char_end": 20900,
+     "locator": "p.9"
+    },
+    {
+     "text": "Swin UNETR 0.858 0.926 0.885 6.016 5.831 3.770",
+     "char_start": 20457,
+     "char_end": 20503,
+     "locator": "p.9"
+    },
+    {
+     "text": "According to the official challenge results5, our bench- marks (Team: NVOptNet) are considered as one of the top-ranking methodolo- gies across more than 2000 submissions during the validation phase, hence being the first transformer-based model to place competitively in BraTS challenges.",
+     "char_start": 21833,
+     "char_end": 22122,
+     "locator": "p.9"
+    },
+    {
+     "text": "However, the segmentation performance of TC is decreased by 0 .9%.",
+     "char_start": 22964,
+     "char_end": 23030,
+     "locator": "p.10"
+    },
+    {
+     "text": "Swin UNETR 0.853 0.927 0.876 16.326 4.739 15.309",
+     "char_start": 22689,
+     "char_end": 22737,
+     "locator": "p.10"
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "text": "Inspired by the success of vision transform- ers and their variants, we propose a novel segmentation model termed Swin UNEt TRansformers (Swin UNETR).",
+     "char_start": 1270,
+     "char_end": 1420,
+     "locator": "p.1"
+    },
+    {
+     "text": "The encoded feature representations in the Swin transformer are fed to a CNN-decoder via skip connection at multiple resolutions.",
+     "char_start": 10216,
+     "char_end": 10345,
+     "locator": "p.4"
+    },
+    {
+     "text": "The self-attention is computed into non-overlapping windows that are created in the partitioning stage for efficient token interaction modeling.",
+     "char_start": 11092,
+     "char_end": 11236,
+     "locator": "p.4"
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "text": "Although several efforts [24,10] have tried to address this limitation by increasing the receptive field of the convolutional kernels, the effective receptive field is still limited to local regions.",
+     "char_start": 4663,
+     "char_end": 4862,
+     "locator": "p.2"
+    },
+    {
+     "text": "Semantic segmentation labels corresponding to validation cases are not publicly available, and performance benchmarks were obtained by making submissions to the official server of BraTS 2021 challenge.",
+     "char_start": 18386,
+     "char_end": 18587,
+     "locator": "p.8"
+    },
+    {
+     "text": "Moreover, it is observed that nnU-Net and SegResNet have competitive benchmarks in these experiments, with nnU-Net demonstrating a slightly better performance.",
+     "char_start": 21207,
+     "char_end": 21366,
+     "locator": "p.9"
+    }
+   ],
+   "scope_statements": [
+    {
+     "text": "We normalize all input images to have zero mean and unit standard deviation according to non-zero voxels.",
+     "char_start": 15376,
+     "char_end": 15481,
+     "locator": "p.6"
+    },
+    {
+     "text": "We did not use any additional data.",
+     "char_start": 18654,
+     "char_end": 18689,
+     "locator": "p.8"
+    },
+    {
+     "text": "We apply a random axis mirror flip with a probability of 0 .5 for all 3 axes.",
+     "char_start": 15567,
+     "char_end": 15644,
+     "locator": "p.6"
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "text": "We have participated in BraTS 2021 segmentation challenge, and our proposed model ranks among the top-performing approaches in the validation phase.",
+     "char_start": 1915,
+     "char_end": 2063,
+     "locator": "p.1"
+    },
+    {
+     "text": "Our model is one of the top-ranking methods in the validation phase and has demon- strated competitive performance in the testing phase.",
+     "char_start": 6807,
+     "char_end": 6943,
+     "locator": "p.3"
+    },
+    {
+     "text": "The input to our model is 3D multi-modal MRI images with 4 channels.",
+     "char_start": 9977,
+     "char_end": 10045,
+     "locator": "p.4"
+    }
+   ]
+  },
+  {
+   "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+   "method_abbrev": "3D Gaussian Splatting",
+   "title_contains_abbrev": false,
+   "domain": "3D vision",
+   "task": "novel view synthesis / radiance field rendering",
+   "venue": "ACM Transactions on Graphics (SIGGRAPH)",
+   "year": 2023,
+   "license": "CC BY 4.0",
+   "source_url": "https://arxiv.org/abs/2308.04079",
+   "slug": "gaussian-splatting",
+   "pdf_path": "docs/evaluation/p3c_heldout_v33/pdfs/gaussian-splatting.pdf",
+   "pdf_sha256": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11",
+   "pdf_bytes": 35829709,
+   "pages": 14,
+   "text_path": "docs/evaluation/p3c_heldout_v33/text/gaussian-splatting.txt",
+   "text_chars": 78663,
+   "result_sentences": [
+    {
+     "text": "We introduce three key elements that allow us to achieve state-of-the-art visual quality while maintaining competitive training times and importantly allow high-quality real-time (≥ 30 fps) novel-view synthesis at 1080p resolu- tion.",
+     "char_start": 1768,
+     "char_end": 2001,
+     "locator": "p.1"
+    },
+    {
+     "text": "The table shows that our fully converged model achieves qual- ity that is on par and sometimes slightly better than the SOTA Mip-NeRF360 method; note that on the same hardware, their aver- age training time was 48 hours 2, compared to our 35-45min, and their rendering time is 10s/frame.",
+     "char_start": 44688,
+     "char_end": 44975,
+     "locator": "p.9"
+    },
+    {
+     "text": "We achieve comparable quality to InstantNGP and Plenoxels after 5-10m of training, but additional training time allows us to achieve SOTA quality which is not the case for the other fast methods.",
+     "char_start": 44976,
+     "char_end": 45171,
+     "locator": "p.9"
+    },
+    {
+     "text": "For Tanks & Temples, we achieve similar quality as the basic InstantNGP at a similar training time (∼7min in our case).",
+     "char_start": 45172,
+     "char_end": 45291,
+     "locator": "p.9"
+    },
+    {
+     "text": "Our approach quickly and automatically prunes them to about 6–10K meaningful Gaussians.",
+     "char_start": 46362,
+     "char_end": 46449,
+     "locator": "p.9"
+    },
+    {
+     "text": "The final size of the trained model after 30K iterations reaches about 200–500K Gaussians per scene.",
+     "char_start": 46450,
+     "char_end": 46550,
+     "locator": "p.9"
+    },
+    {
+     "text": "We surpass their reported metrics using approximately one-fourth of their point count, resulting in an average model size of 3.8 MB, as opposed to their 9 MB.",
+     "char_start": 47491,
+     "char_end": 47649,
+     "locator": "p.9"
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "text": "The second component of our method is optimization of the properties of the 3D Gaussians – 3D position, opacity𝛼, anisotropic covariance, and spherical har- monic (SH) coefficients – interleaved with adaptive density control steps, where we add and occasionally remove 3D Gaussians during optimization.",
+     "char_start": 7154,
+     "char_end": 7456,
+     "locator": "p.2"
+    },
+    {
+     "text": "The third and final element of our method is our real-time rendering solution that uses fast GPU sorting algorithms and is inspired by tile-based rasterization, fol- lowing recent work [Lassner and Zollhofer 2021].",
+     "char_start": 7616,
+     "char_end": 7830,
+     "locator": "p.2"
+    },
+    {
+     "text": "We choose 3D Gaussians, which are differentiable and can be easily projected to 2D splats allowing fast 𝛼-blending for rendering.",
+     "char_start": 21862,
+     "char_end": 21991,
+     "locator": "p.4"
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "text": "However, achieving high visual quality still requires neural networks that are costly to train and ren- der, while recent faster methods inevitably trade off speed for quality.",
+     "char_start": 1439,
+     "char_end": 1615,
+     "locator": "p.1"
+    },
+    {
+     "text": "While the continuous nature of these methods helps optimization, the stochastic sampling required for rendering is costly and can result in noise.",
+     "char_start": 4728,
+     "char_end": 4874,
+     "locator": "p.1"
+    },
+    {
+     "text": "The use of MVS-based geometry is a major drawback of most of these methods; in addition, the use of CNNs for final rendering frequently results in temporal flickering.",
+     "char_start": 11003,
+     "char_end": 11170,
+     "locator": "p.2"
+    }
+   ],
+   "scope_statements": [
+    {
+     "text": "The optimization procedure produces a reasonably compact, unstructured, and precise representation of the scene (1-5 million Gaussians for all scenes tested).",
+     "char_start": 7457,
+     "char_end": 7615,
+     "locator": "p.2"
+    },
+    {
+     "text": "All these methods re-project and blend the input images into the novel view camera, and use the geometry to guide this re-projection.",
+     "char_start": 10171,
+     "char_end": 10304,
+     "locator": "p.2"
+    },
+    {
+     "text": "Specifically, we only keep Gaussians with a 99% confi- dence interval intersecting the view frustum.",
+     "char_start": 32882,
+     "char_end": 32982,
+     "locator": "p.6"
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "text": "Our method starts by splitting the screen into 16×16 tiles, and then proceeds to cull 3D Gaussians against the view frustum and each tile.",
+     "char_start": 32743,
+     "char_end": 32881,
+     "locator": "p.6"
+    },
+    {
+     "text": "Note that for the NeRF-synthetic dataset, our method achieves high qual- ity even with random initialization.",
+     "char_start": 6775,
+     "char_end": 6884,
+     "locator": "p.2"
+    },
+    {
+     "text": "Our method tends to preserve visual detail of well- covered regions even from far away, which is not always the case for previous methods.",
+     "char_start": 45763,
+     "char_end": 45901,
+     "locator": "p.9"
+    }
+   ]
+  },
+  {
+   "title": "Masked Autoencoders Are Scalable Vision Learners",
+   "method_abbrev": "MAE",
+   "title_contains_abbrev": false,
+   "domain": "computer vision",
+   "task": "self-supervised image representation pre-training",
+   "venue": "CVPR",
+   "year": 2022,
+   "license": "CC BY 4.0",
+   "source_url": "https://arxiv.org/abs/2111.06377",
+   "slug": "mae-scalable-vision",
+   "pdf_path": "docs/evaluation/p3c_heldout_v33/pdfs/mae-scalable-vision.pdf",
+   "pdf_sha256": "1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+   "pdf_bytes": 7445748,
+   "pages": 14,
+   "text_path": "docs/evaluation/p3c_heldout_v33/text/mae-scalable-vision.txt",
+   "text_chars": 60852,
+   "result_sentences": [
+    {
+     "text": "Our scalable approach allows for learning high-capacity models that generalize well: e.g., a vanilla ViT-Huge model achieves the best accuracy (87.8%) among methods that use only ImageNet-1K data.",
+     "char_start": 1033,
+     "char_end": 1229,
+     "locator": "p.1"
+    },
+    {
+     "text": "With the smaller ViT-B, our MAE is 2.4 points higher than supervised pre- training (50.3 vs. 47.9, APbox).",
+     "char_start": 34176,
+     "char_end": 34282,
+     "locator": "p.8"
+    },
+    {
+     "text": "More significantly, with the larger ViT-L, our MAE pre-training outperforms supervised pre-training by 4.0 points (53.3 vs. 49.3).",
+     "char_start": 34283,
+     "char_end": 34413,
+     "locator": "p.8"
+    },
+    {
+     "text": "Table 5 shows that our pre- training significantly improves results over supervised pre- training, e.g., by 3.7 points for ViT-L.",
+     "char_start": 34700,
+     "char_end": 34829,
+     "locator": "p.8"
+    },
+    {
+     "text": "With a vanilla ViT-Huge model, we achieve 87.8% accuracy when fine- tuned on ImageNet-1K.",
+     "char_start": 7205,
+     "char_end": 7294,
+     "locator": "p.2"
+    },
+    {
+     "text": "This tokenization improves fine-tuning accuracy by 0.4% vs. unnormalized pixels, but has no advantage vs. normalized pixels.",
+     "char_start": 24294,
+     "char_end": 24418,
+     "locator": "p.6"
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "text": "First, we develop an asymmetric encoder-decoder architecture, with an encoder that oper- ates only on the visible subset of patches (without mask to- kens), along with a lightweight decoder that reconstructs the original image from the latent representation and mask tokens.",
+     "char_start": 466,
+     "char_end": 740,
+     "locator": "p.1"
+    },
+    {
+     "text": "Mask tokens are introduced after the encoder, and the full set of en- coded patches and mask tokens is processed by a small decoder that reconstructs the original image in pixels.",
+     "char_start": 2528,
+     "char_end": 2707,
+     "locator": "p.1"
+    },
+    {
+     "text": "Driven by this analysis, we present a simple, effective, and scalable form of a masked autoencoder (MAE) for visual representation learning.",
+     "char_start": 6028,
+     "char_end": 6168,
+     "locator": "p.2"
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "text": "However, despite signif- icant interest in this idea following the success of BERT, progress of autoencoding methods in vision lags behind NLP.",
+     "char_start": 2882,
+     "char_end": 3025,
+     "locator": "p.1"
+    },
+    {
+     "text": "This simple implementation introduces negligible overhead as the shuffling and unshuf- fling operations are fast.",
+     "char_start": 15164,
+     "char_end": 15277,
+     "locator": "p.4"
+    },
+    {
+     "text": "This can be explained by the gap be- tween a pixel reconstruction task and a recognition task: the last several layers in an autoencoder are more specialized for reconstruction, but are less relevant for recognition.",
+     "char_start": 19898,
+     "char_end": 20114,
+     "locator": "p.5"
+    }
+   ],
+   "scope_statements": [
+    {
+     "text": "However, our encoder only operates on a small subset ( e.g., 25%) of the full set.",
+     "char_start": 12077,
+     "char_end": 12159,
+     "locator": "p.3"
+    },
+    {
+     "text": "This outperforms all previous re- sults that use only ImageNet-1K data.",
+     "char_start": 7295,
+     "char_end": 7366,
+     "locator": "p.2"
+    },
+    {
+     "text": "Like all autoencoders, our approach has an encoder that maps the observed signal to a latent representation, and a decoder that reconstructs the origi- nal signal from the latent representation.",
+     "char_start": 10509,
+     "char_end": 10703,
+     "locator": "p.3"
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "text": "In these tasks, our pre-training achieves better results than its supervised pre-training coun- terparts, and more importantly, we observe significant gains by scaling up models.",
+     "char_start": 7473,
+     "char_end": 7651,
+     "locator": "p.2"
+    },
+    {
+     "text": "On iNat, our method shows strong scaling behavior: accuracy improves considerably with bigger models.",
+     "char_start": 35057,
+     "char_end": 35158,
+     "locator": "p.8"
+    },
+    {
+     "text": "Both experiments suggest that the high-frequency components are useful in our method.",
+     "char_start": 23946,
+     "char_end": 24031,
+     "locator": "p.6"
+    }
+   ]
+  },
+  {
+   "title": "Visual Instruction Tuning",
+   "method_abbrev": "LLaVA",
+   "title_contains_abbrev": false,
+   "domain": "multimodal",
+   "task": "large multimodal model visual instruction tuning",
+   "venue": "NeurIPS (Oral)",
+   "year": 2023,
+   "license": "CC BY 4.0",
+   "source_url": "https://arxiv.org/abs/2304.08485",
+   "slug": "llava-visual-instruction",
+   "pdf_path": "docs/evaluation/p3c_heldout_v33/pdfs/llava-visual-instruction.pdf",
+   "pdf_sha256": "dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+   "pdf_bytes": 5906135,
+   "pages": 25,
+   "text_path": "docs/evaluation/p3c_heldout_v33/text/llava-visual-instruction.txt",
+   "text_chars": 91196,
+   "result_sentences": [
+    {
+     "text": "Our experiments show that LLaV A demon- strates impressive multimodal chat abilities, sometimes exhibiting the behaviors of multimodal GPT-4 on unseen images/instructions, and yields a 85.1% rela- tive score compared with GPT-4 on a synthetic multimodal instruction-following dataset.",
+     "char_start": 953,
+     "char_end": 1237,
+     "locator": "p.1"
+    },
+    {
+     "text": "When fine-tuned on Science QA, the synergy of LLaV A and GPT-4 achieves a new state-of-the-art accuracy of 92.53%.",
+     "char_start": 1238,
+     "char_end": 1352,
+     "locator": "p.1"
+    },
+    {
+     "text": "First, with instruction tuning, the model’s ability of following user instructions improves significantly by over 50 points.",
+     "char_start": 30482,
+     "char_end": 30606,
+     "locator": "p.7"
+    },
+    {
+     "text": "Second, adding a small amount of detailed description and complex reasoning questions contributes to a considerable improvement of the model’s overall capability by 7 points.",
+     "char_start": 30607,
+     "char_end": 30781,
+     "locator": "p.7"
+    },
+    {
+     "text": "Finally, we show that having all three types of data yields the best performance at 85.1%.",
+     "char_start": 30957,
+     "char_end": 31047,
+     "locator": "p.7"
+    },
+    {
+     "text": "Thanks to visual instruction tuning, LLaV A achieves significantly better performance compared with BLIP-2 (+29%) and OpenFlamingo (+48%).",
+     "char_start": 31485,
+     "char_end": 31623,
+     "locator": "p.7"
+    },
+    {
+     "text": "Compared to the text-only GPT-4 that has access to ground-truth labels, LLaV A achieves an impressive 81.7% performance on complex reasoning questions, with an overall score of 67.3%.",
+     "char_start": 31624,
+     "char_end": 31807,
+     "locator": "p.7"
+    },
+    {
+     "text": "It yields 90.92% accuracy, which is quite close to the SoTA 91.68%.",
+     "char_start": 35610,
+     "char_end": 35677,
+     "locator": "p.8"
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "text": "By instruction tuning on such generated data, we in- troduce LLaV A:Large Language and Vision Assistant, an end-to-end trained large multimodal model that connects a vision encoder and an LLM for general- purpose visual and language understanding.",
+     "char_start": 546,
+     "char_end": 793,
+     "locator": "p.1"
+    },
+    {
+     "text": "We consider a simple linear layer to connect image features into the word embedding space.",
+     "char_start": 18622,
+     "char_end": 18712,
+     "locator": "p.4"
+    },
+    {
+     "text": "For LLaV A model training, we consider a two-stage instruction-tuning procedure.",
+     "char_start": 21212,
+     "char_end": 21292,
+     "locator": "p.5"
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "text": "One key challenge is the lack of vision-language instruction-following data.",
+     "char_start": 4279,
+     "char_end": 4355,
+     "locator": "p.2"
+    },
+    {
+     "text": "We conclude that CoT-like reasoning-first strategy can largely improve convergence, but contributes relatively little to the final performance.",
+     "char_start": 39746,
+     "char_end": 39889,
+     "locator": "p.9"
+    },
+    {
+     "text": "However, additional aspects need consideration, such as the degree of visual content hallucination and fine-grained understanding of visual content.",
+     "char_start": 58185,
+     "char_end": 58333,
+     "locator": "p.14"
+    }
+   ],
+   "scope_statements": [
+    {
+     "text": "We present the first attempt to use language-only GPT-4 to generate multimodal language-image instruction-following data.",
+     "char_start": 424,
+     "char_end": 545,
+     "locator": "p.1"
+    },
+    {
+     "text": "Surprisingly, this scheme is able to provide consistent improvement over all question classes, and achieves a new SoTA accuracy of 92.53%.",
+     "char_start": 36545,
+     "char_end": 36683,
+     "locator": "p.8"
+    },
+    {
+     "text": "Only two conversation turns are illustrated here; in practice, the number of turns varies based on the instruction-following data.",
+     "char_start": 20370,
+     "char_end": 20500,
+     "locator": "p.5"
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "text": "We make GPT-4 generated visual instruction tuning data, our model, and code publicly available.",
+     "char_start": 1353,
+     "char_end": 1448,
+     "locator": "p.1"
+    },
+    {
+     "text": "We study our method on the ScienceQA benchmark [ 34], the first large-scale multimodal science question dataset that annotates the answers with detailed lectures and explanations.",
+     "char_start": 22827,
+     "char_end": 23006,
+     "locator": "p.5"
+    },
+    {
+     "text": "Whenever GPT-4 fails to provide answers, we use the prediction from our method.",
+     "char_start": 36105,
+     "char_end": 36184,
+     "locator": "p.8"
+    }
+   ]
+  },
+  {
+   "title": "ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning",
+   "method_abbrev": "ChartQA",
+   "title_contains_abbrev": true,
+   "domain": "document understanding",
+   "task": "chart question answering benchmark",
+   "venue": "Findings of ACL",
+   "year": 2022,
+   "license": "CC BY 4.0",
+   "source_url": "https://arxiv.org/abs/2203.10244",
+   "slug": "chartqa-chart-qa",
+   "pdf_path": "docs/evaluation/p3c_heldout_v33/pdfs/chartqa-chart-qa.pdf",
+   "pdf_sha256": "3b1d863e6f9ca45e84131bc51c8e47c8026faf6a6875edb9032bce2b9fadf0f9",
+   "pdf_bytes": 2938574,
+   "pages": 17,
+   "text_path": "docs/evaluation/p3c_heldout_v33/text/chartqa-chart-qa.txt",
+   "text_chars": 61725,
+   "result_sentences": [
+    {
+     "text": "In this work, we present a large-scale benchmark covering 9.6K human-written questions as well as 23.1K questions generated from human-written chart summaries.",
+     "char_start": 785,
+     "char_end": 944,
+     "locator": "p.1"
+    },
+    {
+     "text": "Overall, the agreement between the crowd workers based on exact matches was 61.04%.",
+     "char_start": 12499,
+     "char_end": 12582,
+     "locator": "p.3"
+    },
+    {
+     "text": "For example, Vi- sionTaPas achieves 94.54% accuracy in the DVQA test set (14.5% margin over PReFIL).",
+     "char_start": 29339,
+     "char_end": 29439,
+     "locator": "p.7"
+    },
+    {
+     "text": "Unlike PReFIL whose performance signif- icantly dropped by 16.49% when using OCR out- puts instead of ORACLE, VisionTaPas only wit- nessed a marginal decrease in performance (0.92%).",
+     "char_start": 29502,
+     "char_end": 29684,
+     "locator": "p.7"
+    },
+    {
+     "text": "From Table 6, we notice that the accu- racy increased from 41.56% to 51.84% for VL- T5 while the improvement for VisionTaPas was marginal (1.56%).",
+     "char_start": 32928,
+     "char_end": 33074,
+     "locator": "p.8"
+    },
+    {
+     "text": "The overall accuracy dropped by 1.80% and the accuracy on ChartQA-H (which have many such questions) dropped by 4.76% which suggests the usefulness of these operations (Table 6).",
+     "char_start": 34350,
+     "char_end": 34528,
+     "locator": "p.8"
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "text": "To address the unique challenges in our benchmark involving visual and log- ical reasoning over charts, we present two transformer-based models that combine visual features and the data table of the chart in a uni- fied way to answer questions.",
+     "char_start": 945,
+     "char_end": 1189,
+     "locator": "p.1"
+    },
+    {
+     "text": "These models use en- coders to encode the question and the chart image and an attention mechanism to combine the features of both the question and chart before applying a classification layer.",
+     "char_start": 8086,
+     "char_end": 8278,
+     "locator": "p.2"
+    },
+    {
+     "text": "VisionTaPas uses a cross-modality encoder to combine visual features from ViT and outputs from TaPas encoders.",
+     "char_start": 22242,
+     "char_end": 22352,
+     "locator": "p.6"
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "text": "However, most existing datasets do not focus on such complex reasoning questions as their ques- tions are template-based and answers come from a fixed-vocabulary.",
+     "char_start": 622,
+     "char_end": 784,
+     "locator": "p.1"
+    },
+    {
+     "text": "However, the T5 question generation model may still generate invalid questions because of the mis- match in training and test domains.",
+     "char_start": 14752,
+     "char_end": 14886,
+     "locator": "p.4"
+    },
+    {
+     "text": "We notice that some questions are either incomplete or not answer- able from the chart (e.g., ‘What province includes Cape Town?’ is not answerable because it requires knowledge outside of the chart).",
+     "char_start": 14887,
+     "char_end": 15087,
+     "locator": "p.4"
+    }
+   ],
+   "scope_statements": [
+    {
+     "text": "PlotQA (Methani et al., 2020) is the only dataset with open-vocabulary questions that require applying aggregation operations on the underlying chart data.",
+     "char_start": 7113,
+     "char_end": 7268,
+     "locator": "p.2"
+    },
+    {
+     "text": "Bar is the most common type of chart across all datasets as they are quite prevalent in real-world sources.",
+     "char_start": 16793,
+     "char_end": 16900,
+     "locator": "p.4"
+    },
+    {
+     "text": "For each chart, the workers provide two questions with the answers.",
+     "char_start": 12213,
+     "char_end": 12280,
+     "locator": "p.3"
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "text": "However, since their data extraction approach is specific to their synthetic dataset that does not generalize well to real-world charts, we use data tables extracted according to our method (§4.1) to evaluate their approach.",
+     "char_start": 28336,
+     "char_end": 28560,
+     "locator": "p.7"
+    },
+    {
+     "text": "Moreover, our approach proved to be more robust to OCR noise.",
+     "char_start": 29440,
+     "char_end": 29501,
+     "locator": "p.7"
+    },
+    {
+     "text": "Currently, our mod- els take the data table and the visual features of the chart separately and then combine them.",
+     "char_start": 36453,
+     "char_end": 36567,
+     "locator": "p.9"
+    }
+   ]
+  },
+  {
+   "title": "Adding Conditional Control to Text-to-Image Diffusion Models",
+   "method_abbrev": "ControlNet",
+   "title_contains_abbrev": false,
+   "domain": "generative AI",
+   "task": "controllable text-to-image diffusion generation",
+   "venue": "ICCV",
+   "year": 2023,
+   "license": "arXiv non-exclusive distribution license; publicly accessible preprint (no CC badge on arXiv page)",
+   "source_url": "https://arxiv.org/abs/2302.05543",
+   "slug": "controlnet-conditional",
+   "pdf_path": "docs/evaluation/p3c_heldout_v33/pdfs/controlnet-conditional.pdf",
+   "pdf_sha256": "1539c841018cea52b7f0d4a108e6e698d2a5ba2a26c0a665df81d5da79f88170",
+   "pdf_bytes": 16345157,
+   "pages": 12,
+   "text_path": "docs/evaluation/p3c_heldout_v33/text/controlnet-conditional.txt",
+   "text_chars": 53855,
+   "result_sentences": [
+    {
+     "text": "Additionally, we report that the training of ControlNet is robust and scalable on datasets of different sizes, and that for some tasks like depth-to-image conditioning, training Con- trolNets on a single NVIDIA RTX 3090Ti GPU can achieve results competitive with industrial models trained on large computation clusters.",
+     "char_start": 5667,
+     "char_end": 5986,
+     "locator": "p.2"
+    },
+    {
+     "text": "We show that the training of Control- Nets is robust with small (<50k) and large (>1m) datasets.",
+     "char_start": 1478,
+     "char_end": 1574,
+     "locator": "p.1"
+    },
+    {
+     "text": "The state-of-the-art segmentation method OneFormer [35] achieves an Intersection-over-Union (IoU) with 0.58 on the ground-truth set.",
+     "char_start": 29210,
+     "char_end": 29342,
+     "locator": "p.7"
+    },
+    {
+     "text": "The average precision of the users is 0.52± 0.17, indicating that the two method yields almost indistinguishable results.",
+     "char_start": 28973,
+     "char_end": 29094,
+     "locator": "p.7"
+    },
+    {
+     "text": "We train a ControlNet for the SD V2 with the same depth conditioning but only use 200k training samples, one single NVIDIA RTX 3090Ti, and 5 days of training.",
+     "char_start": 28609,
+     "char_end": 28767,
+     "locator": "p.7"
+    },
+    {
+     "text": "We invited 12 users to rank these 20 groups of 5 results individually in terms of “the quality of displayed images” and “the fidelity to the sketch”.",
+     "char_start": 27463,
+     "char_end": 27612,
+     "locator": "p.7"
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "text": "We present ControlNet, a neural network architecture to add spatial conditioning controls to large, pretrained text- to-image diffusion models.",
+     "char_start": 728,
+     "char_end": 871,
+     "locator": "p.1"
+    },
+    {
+     "text": "ControlNet locks the production- ready large diffusion models, and reuses their deep and ro- bust encoding layers pretrained with billions of images as a strong backbone to learn a diverse set of conditional controls.",
+     "char_start": 872,
+     "char_end": 1089,
+     "locator": "p.1"
+    },
+    {
+     "text": "The trainable copy and the original, locked model are connected with zero convolutionlayers, with weights initialized to zeros so that they progressively grow during the training.",
+     "char_start": 4842,
+     "char_end": 5021,
+     "locator": "p.2"
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "text": "But this approach can lead to overfitting, mode collapse, and catastrophic for- getting.",
+     "char_start": 6939,
+     "char_end": 7027,
+     "locator": "p.2"
+    },
+    {
+     "text": "The amount of training data for a specific condition may be sig- nificantly smaller than the data available for general text-to- image training.",
+     "char_start": 3480,
+     "char_end": 3624,
+     "locator": "p.2"
+    },
+    {
+     "text": "We observe that the model does not gradually learn the control conditions but abruptly succeeds in following the input conditioning image; usually in less than 10K optimization steps.",
+     "char_start": 20858,
+     "char_end": 21041,
+     "locator": "p.5"
+    }
+   ],
+   "scope_statements": [
+    {
+     "text": "The ControlNet structure is applied to each encoder level of the U-net (Figure 3b).",
+     "char_start": 17663,
+     "char_end": 17746,
+     "locator": "p.4"
+    },
+    {
+     "text": "During the training process, since zero convolutions do not add noise to the network, the model should always be able to predict high-quality images.",
+     "char_start": 20708,
+     "char_end": 20857,
+     "locator": "p.5"
+    },
+    {
+     "text": "Due to the zero convolutions, ControlNet always predicts high-quality images during the entire training.",
+     "char_start": 21386,
+     "char_end": 21490,
+     "locator": "p.5"
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "text": "We test our approach using a single conditioning image, with or without text prompts, and we demonstrate how our approach supports the composition of multiple conditions.",
+     "char_start": 5496,
+     "char_end": 5666,
+     "locator": "p.2"
+    },
+    {
+     "text": "Finally, we conduct ablative studies to investigate the contribution of each component of our model, and compare our models to several strong conditional image generation baselines with user studies.",
+     "char_start": 5987,
+     "char_end": 6186,
+     "locator": "p.2"
+    },
+    {
+     "text": "We report FID, CLIP text-image score, and CLIP aesthetic scores for our method and other baselines.",
+     "char_start": 28287,
+     "char_end": 28386,
+     "locator": "p.7"
+    }
+   ]
+  },
+  {
+   "title": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation",
+   "method_abbrev": "PointNet",
+   "title_contains_abbrev": true,
+   "domain": "point cloud",
+   "task": "3D shape classification and point segmentation",
+   "venue": "CVPR",
+   "year": 2017,
+   "license": "arXiv non-exclusive distribution license; publicly accessible preprint (no CC badge on arXiv page)",
+   "source_url": "https://arxiv.org/abs/1612.00593",
+   "slug": "pointnet-point-sets",
+   "pdf_path": "docs/evaluation/p3c_heldout_v33/pdfs/pointnet-point-sets.pdf",
+   "pdf_sha256": "f13e3b3c744a3977155876e2d5dcd1d0cf83c22f98ce9cc11e0a2f5e37388b6a",
+   "pdf_bytes": 9083131,
+   "pages": 19,
+   "text_path": "docs/evaluation/p3c_heldout_v33/text/pointnet-point-sets.txt",
+   "text_chars": 67780,
+   "result_sentences": [
+    {
+     "text": "Our net achieves state-of-the-art among deep nets on 3D input.",
+     "char_start": 21147,
+     "char_end": 21209,
+     "locator": "p.5"
+    },
+    {
+     "text": "As to missing points, when there are50% points missing, the accuracy only drops by 2.4% and 3.8% w.r.t. furthest and random input sampling.",
+     "char_start": 32302,
+     "char_end": 32441,
+     "locator": "p.7"
+    },
+    {
+     "text": "We observe a 2.3% mean IoU improvement and our net beats the baseline methods in most categories.",
+     "char_start": 26459,
+     "char_end": 26556,
+     "locator": "p.6"
+    },
+    {
+     "text": "Our model achieved state-of-the-art performance among methods based on 3D input (volumetric and point cloud).",
+     "char_start": 24581,
+     "char_end": 24690,
+     "locator": "p.6"
+    },
+    {
+     "text": "As shown in Fig 5, max- pooling operation achieves the best performance by a large winning margin, which validates our choice.",
+     "char_start": 31434,
+     "char_end": 31560,
+     "locator": "p.7"
+    },
+    {
+     "text": "Using input transformation gives a 0.8% performance boost.",
+     "char_start": 31817,
+     "char_end": 31875,
+     "locator": "p.7"
+    },
+    {
+     "text": "V oxNet’s accuracy dramatically drops when half of the input points are missing, from 86.3% to 46.0% with a 40.3% difference, while our PointNet only has a3.7% performance drop.",
+     "char_start": 44149,
+     "char_end": 44326,
+     "locator": "p.10"
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "text": "We propose a novel deep net architecture that consumes raw point cloud (set of points) without voxelization or rendering.",
+     "char_start": 2336,
+     "char_end": 2457,
+     "locator": "p.1"
+    },
+    {
+     "text": "Our network has three key modules: the max pooling layer as a symmetric function to aggregate information from all the points, a local and global information combination structure, and two joint alignment networks that align both input points and point features.",
+     "char_start": 11722,
+     "char_end": 11984,
+     "locator": "p.3"
+    },
+    {
+     "text": "Key to our approach is the use of a single symmetric function, max pooling.",
+     "char_start": 3400,
+     "char_end": 3475,
+     "locator": "p.1"
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "text": "This, however, renders data unnecessarily voluminous and causes issues.",
+     "char_start": 350,
+     "char_end": 421,
+     "locator": "p.1"
+    },
+    {
+     "text": "However, volumetric representation is constrained by its resolution due to data sparsity and computation cost of 3D convolution.",
+     "char_start": 6605,
+     "char_end": 6733,
+     "locator": "p.2"
+    },
+    {
+     "text": "FPNN [13] and V ote3D [26] proposed special methods to deal with the sparsity problem; however, their operations are still on sparse volumes, it’s challenging for them to process very large point clouds.",
+     "char_start": 6734,
+     "char_end": 6937,
+     "locator": "p.2"
+    }
+   ],
+   "scope_statements": [
+    {
+     "text": "Our PointNet is a unified architecture that directly takes point clouds as input and outputs either class labels for the entire input or per point segment/part labels for each point of the input.",
+     "char_start": 2884,
+     "char_end": 3079,
+     "locator": "p.1"
+    },
+    {
+     "text": "The basic architecture of our network is surprisingly simple as in the initial stages each point is processed identically and independently.",
+     "char_start": 3080,
+     "char_end": 3220,
+     "locator": "p.1"
+    },
+    {
+     "text": "Batchnorm is used for all layers with ReLU.",
+     "char_start": 10247,
+     "char_end": 10290,
+     "locator": "p.3"
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "text": "Our input format is easy to apply rigid or affine transfor- mations to, as each point transforms independently.",
+     "char_start": 3894,
+     "char_end": 4005,
+     "locator": "p.1"
+    },
+    {
+     "text": "We show that our network can approximate any set function that is continuous.",
+     "char_start": 4321,
+     "char_end": 4398,
+     "locator": "p.2"
+    },
+    {
+     "text": "Our proposed deep network outputs k scores for all the k candidate classes.",
+     "char_start": 9072,
+     "char_end": 9147,
+     "locator": "p.2"
+    }
+   ]
+  },
+  {
+   "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+   "method_abbrev": "Whisper",
+   "title_contains_abbrev": false,
+   "domain": "speech / audio",
+   "task": "zero-shot multilingual automatic speech recognition",
+   "venue": "OpenAI technical report",
+   "year": 2022,
+   "license": "arXiv non-exclusive distribution license; publicly accessible preprint (no CC badge on arXiv page)",
+   "source_url": "https://arxiv.org/abs/2212.04356",
+   "slug": "whisper-asr",
+   "pdf_path": "docs/evaluation/p3c_heldout_v33/pdfs/whisper-asr.pdf",
+   "pdf_sha256": "6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+   "pdf_bytes": 1008644,
+   "pages": 28,
+   "text_path": "docs/evaluation/p3c_heldout_v33/text/whisper-asr.txt",
+   "text_chars": 112271,
+   "result_sentences": [
+    {
+     "text": "When scaled to 680,000 hours of multilingual and multitask supervision, the resulting models generalize well to standard benchmarks and are often competitive with prior fully supervised results but in a zero- shot transfer setting without the need for any fine- tuning.",
+     "char_start": 311,
+     "char_end": 580,
+     "locator": "p.1"
+    },
+    {
+     "text": "Of those 680,000 hours of audio, 117,000 hours cover 96 other languages.",
+     "char_start": 5981,
+     "char_end": 6053,
+     "locator": "p.2"
+    },
+    {
+     "text": "Although the best zero-shot Whisper model has a relatively unremarkable LibriSpeech clean-test WER of 2.5, which is roughly the performance of modern supervised baseline or the mid-2019 state of the art, zero-shot Whisper models have very different robustness properties than supervised LibriSpeech models and out-perform all benchmarked Lib- riSpeech models by large amounts on other datasets.",
+     "char_start": 26770,
+     "char_end": 27164,
+     "locator": "p.6"
+    },
+    {
+     "text": "Despite their very close performance on the reference distribution, the zero-shot Whisper model achieves an average relative error reduction of 55.2% when evaluated on other speech recognition datasets.",
+     "char_start": 28557,
+     "char_end": 28759,
+     "locator": "p.6"
+    },
+    {
+     "text": "Checking the regression coefficient for a linear fit to these log-log values results in an estimate that WER halves for every 16× increase in training data.",
+     "char_start": 32557,
+     "char_end": 32713,
+     "locator": "p.7"
+    },
+    {
+     "text": "Figure 7 shows the distribution of per-example WERs and aggregate WER across the 25 recordings, where the computer-assisted service has the lowest aggregate WER that is 1.15% point better than Whis- per’s, and the pure-human performance is only a fraction of a percentage point better than Whisper’s.",
+     "char_start": 43425,
+     "char_end": 43725,
+     "locator": "p.10"
+    },
+    {
+     "text": "Since Whisper eval- uation is zero-shot, it does particularly well on the lowest resource grouping of CoV oST2, improving over mSLAM by 6.7 BLEU.",
+     "char_start": 34681,
+     "char_end": 34826,
+     "locator": "p.8"
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "text": "Our work suggests that simple scaling of weakly supervised pre-training has been underappreciated so far for speech recognition.",
+     "char_start": 6248,
+     "char_end": 6376,
+     "locator": "p.2"
+    },
+    {
+     "text": "Data Processing Following the trend of recent work leveraging web-scale text from the internet for training machine learning systems, we take a minimalist approach to data pre-processing.",
+     "char_start": 6733,
+     "char_end": 6920,
+     "locator": "p.2"
+    },
+    {
+     "text": "Since our decoder is an audio-conditional language model, we also train it to condition on the history of text of the transcript in the hope that it will learn to use longer-range text context to resolve ambiguous audio.",
+     "char_start": 13838,
+     "char_end": 14058,
+     "locator": "p.3"
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "text": "However, some of these patterns are brittle and spurious and don’t generalize to other datasets and distributions.",
+     "char_start": 2322,
+     "char_end": 2436,
+     "locator": "p.1"
+    },
+    {
+     "text": "This trade-off between quality and quantity is often the right call.",
+     "char_start": 4857,
+     "char_end": 4925,
+     "locator": "p.2"
+    },
+    {
+     "text": "However, WER, which is based on string edit distance, pe- nalizes all differences between the model’s output and the reference transcript including innocuous differences in tran- script style.",
+     "char_start": 20950,
+     "char_end": 21142,
+     "locator": "p.5"
+    }
+   ],
+   "scope_statements": [
+    {
+     "text": "We train on all audio, including segments where there is no speech (though with sub-sampled probability) and use these segments as training data for voice activity detection.",
+     "char_start": 9945,
+     "char_end": 10119,
+     "locator": "p.2"
+    },
+    {
+     "text": "We demonstrate models trained at this scale transfer well to existing datasets zero- shot, removing the need for any dataset-specific fine-tuning to achieve high-quality results.",
+     "char_start": 5620,
+     "char_end": 5798,
+     "locator": "p.2"
+    },
+    {
+     "text": "In addition to scale, our work also focuses on broaden- ing the scope of weakly supervised pre-training beyond English-only speech recognition to be both multilingual and multitask.",
+     "char_start": 5799,
+     "char_end": 5980,
+     "locator": "p.2"
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "text": "For our analy- sis, we use LibriSpeech as the reference dataset due to its central role in modern speech recognition research and the availability of many released models trained on it, which allows for characterizing robustness behaviors.",
+     "char_start": 26306,
+     "char_end": 26545,
+     "locator": "p.6"
+    },
+    {
+     "text": "We are releasing the code for our text nor- malizer to allow for easy comparison and to help others study the performance of speech recognition systems in out-of-distribution settings.",
+     "char_start": 22422,
+     "char_end": 22606,
+     "locator": "p.5"
+    },
+    {
+     "text": "Since our pre-training dataset is currently very English-heavy due to biases of our data collection pipeline, which sourced primarily from English-centric parts of the internet, most languages have less than 1000 hours of training data.",
+     "char_start": 62323,
+     "char_end": 62559,
+     "locator": "p.14"
+    }
+   ]
+  },
+  {
+   "title": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis",
+   "method_abbrev": "TimesNet",
+   "title_contains_abbrev": true,
+   "domain": "time series",
+   "task": "general time series analysis (forecasting / imputation / anomaly / classification)",
+   "venue": "ICLR",
+   "year": 2023,
+   "license": "CC BY-NC-ND 4.0",
+   "source_url": "https://arxiv.org/abs/2210.02186",
+   "slug": "timesnet-time-series",
+   "pdf_path": "docs/evaluation/p3c_heldout_v33/pdfs/timesnet-time-series.pdf",
+   "pdf_sha256": "a45cb3d35c7b4db7091439ee714fd43dd6cd9e8f2fb1867f5463ae0433aebbd1",
+   "pdf_bytes": 4106684,
+   "pages": 23,
+   "text_path": "docs/evaluation/p3c_heldout_v33/text/timesnet-time-series.txt",
+   "text_chars": 120267,
+   "result_sentences": [
+    {
+     "text": "As a foundation model, TimesNet achieves consistent state-of-the-art performance on five mainstream analysis tasks compared with other customized models (Figure 4 left).",
+     "char_start": 43235,
+     "char_end": 43404,
+     "locator": "p.6"
+    },
+    {
+     "text": "Concretely, TimesNet achieves state-of-the-art in more than 80% of cases in long-term forecasting (Table 13).",
+     "char_start": 47318,
+     "char_end": 47427,
+     "locator": "p.7"
+    },
+    {
+     "text": "As shown in Table 4, our proposed TimesNet still achieves the consistent state-of-the-art in this difficult task, verifying the model capacity in capturing temporal variation from extremely complicated time series.",
+     "char_start": 48571,
+     "char_end": 48785,
+     "locator": "p.7"
+    },
+    {
+     "text": "As shown in Figure 5, TimesNet achieves the best perfor- mance with an average accuracy of 73.6%, surpassing the previous state-of-the-art classical method Rocket (72.5%) and deep model Flowformer (73.0%).",
+     "char_start": 51270,
+     "char_end": 51475,
+     "locator": "p.8"
+    },
+    {
+     "text": "Table 5 demonstrates that TimesNet still achieves the best performance in anomaly detec- tion, outperforming the advanced Transformer-based models FEDformer (2022) and Autoformer (2021).",
+     "char_start": 53208,
+     "char_end": 53394,
+     "locator": "p.8"
+    },
+    {
+     "text": "As shown in Table 11, our proposed TimesNet achieves the best performance in all five tasks.",
+     "char_start": 94359,
+     "char_end": 94451,
+     "locator": "p.18"
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "text": "TimesBlock can discover the multi-periodicity adaptively and extract the complex temporal variations from transformed 2D ten- sors by a parameter-efficient inception block.",
+     "char_start": 1478,
+     "char_end": 1650,
+     "locator": "p.1"
+    },
+    {
+     "text": "TimesNet is stacked by TimesBlocks in a residual way.",
+     "char_start": 37359,
+     "char_end": 37412,
+     "locator": "p.5"
+    },
+    {
+     "text": "Concretely, as shown in Figure 1, we can reshape the 1D time series into a 2D tensor, where each column contains the time points within a period and each row involves the time points at the same phase among different periods.",
+     "char_start": 7408,
+     "char_end": 7633,
+     "locator": "p.2"
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "text": "However, these methods usually fail in capturing the long- term dependencies and their efficiencies suffer from the sequential computation paradigm.",
+     "char_start": 3557,
+     "char_end": 3705,
+     "locator": "p.1"
+    },
+    {
+     "text": "However, it is notable that the 1D time series is hard to explicitly present two different types of variations simultaneously.",
+     "char_start": 7191,
+     "char_end": 7317,
+     "locator": "p.2"
+    },
+    {
+     "text": "This is because DLinear only adopts a one-layer MLP model on the temporal dimension, which might be suitable for some autore- gressive tasks with fixed temporal dependencies but will degenerate a lot in learning high-level representations.",
+     "char_start": 51635,
+     "char_end": 51874,
+     "locator": "p.8"
+    }
+   ],
+   "scope_statements": [
+    {
+     "text": "Different from other types of sequential data, such as language or video, time series is recorded continuously and each time point only saves some scalars.",
+     "char_start": 2446,
+     "char_end": 2601,
+     "locator": "p.1"
+    },
+    {
+     "text": "By conducting the same reshape operation to all variates of time series, we can extend the above process to multivariate time series.",
+     "char_start": 14492,
+     "char_end": 14625,
+     "locator": "p.4"
+    },
+    {
+     "text": "All the results are averaged from 4 different prediction lengths, that is{24, 36, 48, 60} for ILI and{96, 192, 336, 720} for the others.",
+     "char_start": 44813,
+     "char_end": 44949,
+     "locator": "p.7"
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "text": "Our model still performs best in this task, surpassing extensive advanced MLP-based and Transformer-based models.",
+     "char_start": 47596,
+     "char_end": 47709,
+     "locator": "p.7"
+    },
+    {
+     "text": "These results also verify that our design bridges the 1D time series analysis with 2D computer vision backbones.",
+     "char_start": 77481,
+     "char_end": 77593,
+     "locator": "p.15"
+    },
+    {
+     "text": "Table 10 demonstrates that our design in adaptive aggregation performs the best.",
+     "char_start": 81082,
+     "char_end": 81162,
+     "locator": "p.16"
+    }
+   ]
+  },
+  {
+   "title": "Learning Transferable Visual Models From Natural Language Supervision",
+   "method_abbrev": "CLIP",
+   "title_contains_abbrev": false,
+   "domain": "multimodal",
+   "task": "image-text contrastive representation learning / zero-shot transfer",
+   "venue": "ICML",
+   "year": 2021,
+   "license": "arXiv non-exclusive distribution license; publicly accessible preprint (no CC badge on arXiv page)",
+   "source_url": "https://arxiv.org/abs/2103.00020",
+   "slug": "clip-transferable-vision",
+   "pdf_path": "docs/evaluation/p3c_heldout_v33/pdfs/clip-transferable-vision.pdf",
+   "pdf_sha256": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+   "pdf_bytes": 6813639,
+   "pages": 48,
+   "text_path": "docs/evaluation/p3c_heldout_v33/text/clip-transferable-vision.txt",
+   "text_chars": 225102,
+   "result_sentences": [
+    {
+     "text": "We demonstrate that the simple pre-training task of predicting which caption goes with which im- age is an efficient and scalable way to learn SOTA image representations from scratch on a dataset of 400 million (image, text) pairs collected from the internet.",
+     "char_start": 678,
+     "char_end": 937,
+     "locator": "p.1"
+    },
+    {
+     "text": "The best CLIP model improves accuracy on ImageNet from a proof of concept 11.5% to 76.2% and matches the performance of the original ResNet-50 despite using none of the 1.28 million crowd-labeled training examples available for this dataset.",
+     "char_start": 31206,
+     "char_end": 31447,
+     "locator": "p.6"
+    },
+    {
+     "text": "Additionally, the top-5 accuracy of CLIP models are noticeably higher than their top-1, and this model has a 95% top-5 accuracy, matching Inception-V4 (Szegedy et al., 2016).",
+     "char_start": 31448,
+     "char_end": 31622,
+     "locator": "p.6"
+    },
+    {
+     "text": "On aYahoo, CLIP achieves a 95% reduction in the number of errors, and on SUN, CLIP more than dou- bles the accuracy of Visual N-Grams.",
+     "char_start": 33211,
+     "char_end": 33345,
+     "locator": "p.7"
+    },
+    {
+     "text": "Compared to the baseline of using contextless class names, prompt engineering and ensembling boost zero-shot classification performance by almost 5 points on average across 36 datasets.",
+     "char_start": 34657,
+     "char_end": 34842,
+     "locator": "p.7"
+    },
+    {
+     "text": "On two of these datasets, Stanford Cars and Food101, zero-shot CLIP outperforms logistic regression on ResNet-50 features by over 20% while on two others, Flowers102 and FGVCAircraft, zero-shot CLIP underper- forms by over 10%.",
+     "char_start": 40116,
+     "char_end": 40343,
+     "locator": "p.8"
+    },
+    {
+     "text": "On Kinet- ics700, CLIP outperforms a ResNet-50 by 14.5%.",
+     "char_start": 40942,
+     "char_end": 40998,
+     "locator": "p.8"
+    },
+    {
+     "text": "This model outperforms the best existing model across this evaluation suite by an average of 2.6%.",
+     "char_start": 55851,
+     "char_end": 55949,
+     "locator": "p.11"
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "text": "While standard image models jointly train an image feature extractor and a linear classifier to predict some label, CLIP jointly trains an image encoder and a text encoder to predict the correct pairings of a batch of (image, text) training examples.",
+     "char_start": 5269,
+     "char_end": 5519,
+     "locator": "p.2"
+    },
+    {
+     "text": "The text encoder is a Transformer (Vaswani et al., 2017) with the architecture modifications described in Radford et al.",
+     "char_start": 21803,
+     "char_end": 21923,
+     "locator": "p.5"
+    },
+    {
+     "text": "At the core of our approach is the idea of learning percep- tion from supervision contained in natural language.",
+     "char_start": 10788,
+     "char_end": 10900,
+     "locator": "p.3"
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "text": "While we have emphasized throughout this work that speci- fying image classifiers through natural language is a flexible and general interface, it has its own limitations.",
+     "char_start": 94288,
+     "char_end": 94459,
+     "locator": "p.20"
+    },
+    {
+     "text": "Many com- plex tasks and visual concepts can be difficult to specify just through text.",
+     "char_start": 94460,
+     "char_end": 94547,
+     "locator": "p.20"
+    },
+    {
+     "text": "YFCC100M, at 100 million photos, is a possible alternative, but the metadata for each image is sparse and of varying quality.",
+     "char_start": 13255,
+     "char_end": 13380,
+     "locator": "p.3"
+    }
+   ],
+   "scope_statements": [
+    {
+     "text": "The model transfers non-trivially to most tasks and is often competitive with a fully supervised baseline without the need for any dataset spe- cific training.",
+     "char_start": 1355,
+     "char_end": 1514,
+     "locator": "p.1"
+    },
+    {
+     "text": "All these approaches are learning from natural language super- vision.",
+     "char_start": 11572,
+     "char_end": 11642,
+     "locator": "p.3"
+    },
+    {
+     "text": "For instance, we match the ac- curacy of the original ResNet-50 on ImageNet zero-shot without needing to use any of the 1.28 million training examples it was trained on.",
+     "char_start": 1515,
+     "char_end": 1684,
+     "locator": "p.1"
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "text": "In a bit more detail, we first compute the feature embedding of the image and the feature embed- ding of the set of possible texts by their respective encoders.",
+     "char_start": 29596,
+     "char_end": 29756,
+     "locator": "p.6"
+    },
+    {
+     "text": "Another issue we encountered is that it’s relatively rare in our pre-training dataset for the text paired with the image to be just a single word.",
+     "char_start": 35775,
+     "char_end": 35921,
+     "locator": "p.7"
+    },
+    {
+     "text": "Overall, these results are encouraging as they suggest our approach can use any reasonably filtered collection of paired (text, image) data.",
+     "char_start": 209214,
+     "char_end": 209354,
+     "locator": "p.44"
+    }
+   ]
+  },
+  {
+   "title": "CodeT5: Identifier-aware Unified Pre-trained Encoder-Decoder Models for Code Understanding and Generation",
+   "method_abbrev": "CodeT5",
+   "title_contains_abbrev": true,
+   "domain": "code intelligence",
+   "task": "code understanding and generation pre-training",
+   "venue": "EMNLP",
+   "year": 2021,
+   "license": "CC BY-NC-SA 4.0",
+   "source_url": "https://arxiv.org/abs/2109.00859",
+   "slug": "codet5-code-pretrain",
+   "pdf_path": "docs/evaluation/p3c_heldout_v33/pdfs/codet5-code-pretrain.pdf",
+   "pdf_sha256": "095c9374519e87366f0819d1b067771e847f9932df79a6bedaca5646f67ca014",
+   "pdf_bytes": 495072,
+   "pages": 13,
+   "text_path": "docs/evaluation/p3c_heldout_v33/text/codet5-code-pretrain.txt",
+   "text_chars": 56769,
+   "result_sentences": [
+    {
+     "text": "Comprehensive experiments show that CodeT5 significantly outperforms prior methods on understanding tasks such as code defect detection and clone detection, and gen- eration tasks across various directions includ- ing PL-NL, NL-PL, and PL-PL.",
+     "char_start": 1412,
+     "char_end": 1654,
+     "locator": "p.1"
+    },
+    {
+     "text": "Both CodeT5-small and CodeT5-base out- perform all baselines on the defect detection task while CodeT5-base yields 2.6 accuracy score im- provement than PLBART.",
+     "char_start": 34174,
+     "char_end": 34334,
+     "locator": "p.8"
+    },
+    {
+     "text": "By increasing the model size, our CodeT5-base boosts the overall performance by over 1.2 absolute points over PLBART.",
+     "char_start": 30225,
+     "char_end": 30342,
+     "locator": "p.7"
+    },
+    {
+     "text": "Particularly, it achieves around 4.7 points improvement on CodeBLEU over PLBART, indicating our CodeT5 can better com- prehend the code syntax and semantics with the help of identifier-aware pre-training.",
+     "char_start": 30692,
+     "char_end": 30896,
+     "locator": "p.7"
+    },
+    {
+     "text": "Our CodeT5-base significantly outperforms all base- lines on EM and especially boosts over 4.8 points for the more challenging medium task (13.96 vs.",
+     "char_start": 33155,
+     "char_end": 33304,
+     "locator": "p.8"
+    },
+    {
+     "text": "We also investigate the identifier tagging perfor- mance and find it achieves over 99% F1 for all PLs, showing that our CodeT5 can confidently distin- guish identifiers in code.",
+     "char_start": 38483,
+     "char_end": 38660,
+     "locator": "p.9"
+    },
+    {
+     "text": "In fact, compared to the recent large-scale language model Codex (Chen et al., 2021), our CodeT5-base has a much smaller model size of 220M than theirs of 12B (∼ 55×).",
+     "char_start": 42512,
+     "char_end": 42679,
+     "locator": "p.10"
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "text": "Our model employs a unified framework to seamlessly support both code un- derstanding and generation tasks and allows for multi-task learning.",
+     "char_start": 958,
+     "char_end": 1100,
+     "locator": "p.1"
+    },
+    {
+     "text": "Besides, we propose a novel identifier-aware pre-training task that en- ables the model to distinguish which code to- kens are identifiers and to recover them when they are masked.",
+     "char_start": 1101,
+     "char_end": 1281,
+     "locator": "p.1"
+    },
+    {
+     "text": "Furthermore, we propose to exploit the user-written code comments with a bimodal dual generation task for better NL-PL alignment.",
+     "char_start": 1282,
+     "char_end": 1411,
+     "locator": "p.1"
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "text": "For exam- ple, CodeBERT (Feng et al., 2020) requires an additional decoder when applied for the code sum- marization task, where this decoder cannot bene- fit from the pre-training.",
+     "char_start": 2884,
+     "char_end": 3065,
+     "locator": "p.1"
+    },
+    {
+     "text": "Note that deobfus- cation is a more challenging task that requires the model to comprehend the code semantics based on obfuscated code and link the occurrences of the same identifiers together.",
+     "char_start": 15918,
+     "char_end": 16111,
+     "locator": "p.4"
+    },
+    {
+     "text": "However, this pre-training task does not help and even sometimes slightly hurts the performance for PL-PL generation and understanding tasks.",
+     "char_start": 34896,
+     "char_end": 35037,
+     "locator": "p.8"
+    }
+   ],
+   "scope_statements": [
+    {
+     "text": "We pre-train CodeT5 on the CodeSearchNet data (Husain et al., 2019) following (Feng et al., 2020) that consists of both unimodal (PL-only) and bimodal (PL-NL) data on six PLs.",
+     "char_start": 5063,
+     "char_end": 5238,
+     "locator": "p.2"
+    },
+    {
+     "text": "However, all the above prior work simply processes code in the same way as nat- ural language and largely ignores the code-specific characteristics.",
+     "char_start": 9940,
+     "char_end": 10088,
+     "locator": "p.3"
+    },
+    {
+     "text": "In the pre-training phase, the decoder only sees discrete masked spans and identifiers, which is disparate from the down- stream tasks where the decoder needs to gener- ate either fluent NL texts or syntactically correct code snippets.",
+     "char_start": 16281,
+     "char_end": 16516,
+     "locator": "p.4"
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "text": "Our unified model can sup- port both code understanding and generation tasks and allow for multi-task learning.",
+     "char_start": 40092,
+     "char_end": 40203,
+     "locator": "p.9"
+    },
+    {
+     "text": "Further analy- sis reveals that our model can better capture semantic information from code.",
+     "char_start": 1655,
+     "char_end": 1747,
+     "locator": "p.1"
+    },
+    {
+     "text": "At last, combining them can help our model to make a good trade-off on both tasks.",
+     "char_start": 39674,
+     "char_end": 39756,
+     "locator": "p.9"
+    }
+   ]
+  }
+ ]
+}

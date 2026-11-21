@@ -1,0 +1,2484 @@
+{
+  "api_calls": 0,
+  "cross_judge_agreement": {
+    "A_v2_vs_A_v4": {
+      "ratio": 0.8667,
+      "same": 52,
+      "total": 60
+    },
+    "A_v2_vs_A_v5": {
+      "ratio": 0.8833,
+      "same": 53,
+      "total": 60
+    },
+    "A_v4_vs_A_v5": {
+      "ratio": 0.9167,
+      "same": 55,
+      "total": 60
+    }
+  },
+  "cross_validation": {
+    "effective_gold_sensitivity_expected": {
+      "A_v2": {
+        "agree": 53,
+        "balanced": 0.8671,
+        "kappa": 0.8204,
+        "partial": [
+          14,
+          18
+        ],
+        "spec": [
+          32,
+          35
+        ],
+        "sup": [
+          25,
+          25
+        ],
+        "unsup": [
+          14,
+          17
+        ]
+      },
+      "A_v4": {
+        "agree": 53,
+        "balanced": 0.8682,
+        "kappa": 0.8218,
+        "partial": [
+          13,
+          18
+        ],
+        "spec": [
+          34,
+          35
+        ],
+        "sup": [
+          25,
+          25
+        ],
+        "unsup": [
+          15,
+          17
+        ]
+      },
+      "A_v5": {
+        "agree": 56,
+        "balanced": 0.9238,
+        "kappa": 0.8984,
+        "partial": [
+          16,
+          18
+        ],
+        "spec": [
+          35,
+          35
+        ],
+        "sup": [
+          25,
+          25
+        ],
+        "unsup": [
+          15,
+          17
+        ]
+      }
+    },
+    "exact_reproduction": true,
+    "mismatches": [],
+    "proposed_gold_baselines": {
+      "A_v2": {
+        "agree": 52,
+        "balanced": 0.8506,
+        "kappa": 0.7936,
+        "partial": [
+          14,
+          18
+        ],
+        "spec": [
+          31,
+          34
+        ],
+        "sup": [
+          25,
+          26
+        ],
+        "unsup": [
+          13,
+          16
+        ]
+      },
+      "A_v4": {
+        "agree": 52,
+        "balanced": 0.8529,
+        "kappa": 0.7957,
+        "partial": [
+          13,
+          18
+        ],
+        "spec": [
+          33,
+          34
+        ],
+        "sup": [
+          25,
+          26
+        ],
+        "unsup": [
+          14,
+          16
+        ]
+      },
+      "A_v5": {
+        "agree": 55,
+        "balanced": 0.9085,
+        "kappa": 0.8726,
+        "partial": [
+          16,
+          18
+        ],
+        "spec": [
+          34,
+          34
+        ],
+        "sup": [
+          25,
+          26
+        ],
+        "unsup": [
+          14,
+          16
+        ]
+      }
+    }
+  },
+  "delta_proposed_to_effective": {
+    "A_v2": {
+      "delta": {
+        "agreement": 1,
+        "balanced_accuracy": 0.0165,
+        "kappa": 0.0268,
+        "partial_recall": 0,
+        "partial_recall_total": 0,
+        "specificity": 1,
+        "specificity_total": 1,
+        "supported_recall": 0,
+        "supported_recall_total": -1,
+        "unsupported_recall": 1,
+        "unsupported_recall_total": 1
+      },
+      "effective": {
+        "agreement": 53,
+        "balanced_accuracy": 0.8671,
+        "kappa": 0.8204,
+        "partial_recall": 14,
+        "partial_recall_total": 18,
+        "specificity": 32,
+        "specificity_total": 35,
+        "supported_recall": 25,
+        "supported_recall_total": 25,
+        "unsupported_recall": 14,
+        "unsupported_recall_total": 17
+      },
+      "proposed": {
+        "agreement": 52,
+        "balanced_accuracy": 0.8506,
+        "kappa": 0.7936,
+        "partial_recall": 14,
+        "partial_recall_total": 18,
+        "specificity": 31,
+        "specificity_total": 34,
+        "supported_recall": 25,
+        "supported_recall_total": 26,
+        "unsupported_recall": 13,
+        "unsupported_recall_total": 16
+      }
+    },
+    "A_v4": {
+      "delta": {
+        "agreement": 1,
+        "balanced_accuracy": 0.0153,
+        "kappa": 0.0261,
+        "partial_recall": 0,
+        "partial_recall_total": 0,
+        "specificity": 1,
+        "specificity_total": 1,
+        "supported_recall": 0,
+        "supported_recall_total": -1,
+        "unsupported_recall": 1,
+        "unsupported_recall_total": 1
+      },
+      "effective": {
+        "agreement": 53,
+        "balanced_accuracy": 0.8682,
+        "kappa": 0.8218,
+        "partial_recall": 13,
+        "partial_recall_total": 18,
+        "specificity": 34,
+        "specificity_total": 35,
+        "supported_recall": 25,
+        "supported_recall_total": 25,
+        "unsupported_recall": 15,
+        "unsupported_recall_total": 17
+      },
+      "proposed": {
+        "agreement": 52,
+        "balanced_accuracy": 0.8529,
+        "kappa": 0.7957,
+        "partial_recall": 13,
+        "partial_recall_total": 18,
+        "specificity": 33,
+        "specificity_total": 34,
+        "supported_recall": 25,
+        "supported_recall_total": 26,
+        "unsupported_recall": 14,
+        "unsupported_recall_total": 16
+      }
+    },
+    "A_v5": {
+      "delta": {
+        "agreement": 1,
+        "balanced_accuracy": 0.0153,
+        "kappa": 0.0258,
+        "partial_recall": 0,
+        "partial_recall_total": 0,
+        "specificity": 1,
+        "specificity_total": 1,
+        "supported_recall": 0,
+        "supported_recall_total": -1,
+        "unsupported_recall": 1,
+        "unsupported_recall_total": 1
+      },
+      "effective": {
+        "agreement": 56,
+        "balanced_accuracy": 0.9238,
+        "kappa": 0.8984,
+        "partial_recall": 16,
+        "partial_recall_total": 18,
+        "specificity": 35,
+        "specificity_total": 35,
+        "supported_recall": 25,
+        "supported_recall_total": 25,
+        "unsupported_recall": 15,
+        "unsupported_recall_total": 17
+      },
+      "proposed": {
+        "agreement": 55,
+        "balanced_accuracy": 0.9085,
+        "kappa": 0.8726,
+        "partial_recall": 16,
+        "partial_recall_total": 18,
+        "specificity": 34,
+        "specificity_total": 34,
+        "supported_recall": 25,
+        "supported_recall_total": 26,
+        "unsupported_recall": 14,
+        "unsupported_recall_total": 16
+      }
+    }
+  },
+  "effective_gold": {
+    "judges": {
+      "A_v2": {
+        "gate_checks": {
+          "checks": {
+            "balanced_accuracy": {
+              "pass": true,
+              "threshold": 0.85,
+              "value": 0.8671
+            },
+            "partial_recall": {
+              "pass": true,
+              "threshold": 0.6,
+              "value": 0.7778
+            },
+            "supported_specificity": {
+              "pass": false,
+              "threshold": 0.95,
+              "value": 0.9143
+            },
+            "unclear_rate": {
+              "pass": true,
+              "threshold_max": 0.1,
+              "value": 0.0
+            },
+            "unsupported_recall": {
+              "pass": true,
+              "threshold": 0.8,
+              "value": 0.8235
+            }
+          },
+          "metric_failures": [
+            "supported_specificity"
+          ]
+        },
+        "gate_eligible": true,
+        "hardcase": {
+          "agreement": {
+            "count": 25,
+            "ratio": 0.8065,
+            "wilson95": [
+              0.6372,
+              0.9081
+            ]
+          },
+          "balanced_accuracy": 0.8109,
+          "confusion": {
+            "partial": {
+              "partial": 13,
+              "supported": 3,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 12
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 13,
+              "supported": 3,
+              "unsupported": 1
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unsupported": 12
+            }
+          },
+          "gold_distribution": {
+            "partial": 17,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 14
+          },
+          "judge_distribution": {
+            "partial": 15,
+            "supported": 3,
+            "unclear": 0,
+            "unsupported": 13
+          },
+          "kappa": 0.645,
+          "n": 31,
+          "pabak": 0.6129,
+          "recalls": {
+            "partial": {
+              "correct": 13,
+              "ids_missed": [
+                "w3b:n:aioir_012:01",
+                "w3b:n:aioir_012:03",
+                "w3b:n:aioir_014:01",
+                "w3b:n:aioir_017:01"
+              ],
+              "recall": 0.7647,
+              "total": 17
+            },
+            "supported": {
+              "correct": 0,
+              "ids_missed": [],
+              "recall": null,
+              "total": 0
+            },
+            "unsupported": {
+              "correct": 12,
+              "ids_missed": [
+                "w3b:n:aioir_011:06",
+                "w3b:n:aioir_013:03"
+              ],
+              "recall": 0.8571,
+              "total": 14
+            }
+          },
+          "supported_specificity": {
+            "correct": 28,
+            "ids_over_supported": [
+              "w3b:n:aioir_012:01",
+              "w3b:n:aioir_012:03",
+              "w3b:n:aioir_017:01"
+            ],
+            "ratio": 0.9032,
+            "total": 31
+          }
+        },
+        "main": {
+          "agreement": {
+            "count": 53,
+            "ratio": 0.8833,
+            "wilson95": [
+              0.7782,
+              0.9423
+            ]
+          },
+          "balanced_accuracy": 0.8671,
+          "confusion": {
+            "partial": {
+              "partial": 14,
+              "supported": 3,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 3,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 14
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 14,
+              "supported": 3,
+              "unsupported": 1
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 3,
+              "supported": 0,
+              "unsupported": 14
+            }
+          },
+          "gold_distribution": {
+            "partial": 18,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 17
+          },
+          "judge_distribution": {
+            "partial": 17,
+            "supported": 28,
+            "unclear": 0,
+            "unsupported": 15
+          },
+          "kappa": 0.8204,
+          "n": 60,
+          "pabak": 0.7667,
+          "recalls": {
+            "partial": {
+              "correct": 14,
+              "ids_missed": [
+                "w3b:n:aioir_012:01",
+                "w3b:n:aioir_012:03",
+                "w3b:n:aioir_014:01",
+                "w3b:n:aioir_017:01"
+              ],
+              "recall": 0.7778,
+              "total": 18
+            },
+            "supported": {
+              "correct": 25,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 25
+            },
+            "unsupported": {
+              "correct": 14,
+              "ids_missed": [
+                "w3b:n:aioir_011:06",
+                "w3b:n:aioir_013:03",
+                "w3b:n:aioir_018:02"
+              ],
+              "recall": 0.8235,
+              "total": 17
+            }
+          },
+          "supported_specificity": {
+            "correct": 32,
+            "ids_over_supported": [
+              "w3b:n:aioir_012:01",
+              "w3b:n:aioir_012:03",
+              "w3b:n:aioir_017:01"
+            ],
+            "ratio": 0.9143,
+            "total": 35
+          }
+        },
+        "model": "deepseek-flash",
+        "natural": {
+          "agreement": {
+            "count": 28,
+            "ratio": 0.9655,
+            "wilson95": [
+              0.8282,
+              0.9939
+            ]
+          },
+          "balanced_accuracy": 0.8889,
+          "confusion": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 2
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 1,
+              "supported": 0,
+              "unsupported": 2
+            }
+          },
+          "gold_distribution": {
+            "partial": 1,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 3
+          },
+          "judge_distribution": {
+            "partial": 2,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 2
+          },
+          "kappa": 0.8606,
+          "n": 29,
+          "pabak": 0.931,
+          "recalls": {
+            "partial": {
+              "correct": 1,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 1
+            },
+            "supported": {
+              "correct": 25,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 25
+            },
+            "unsupported": {
+              "correct": 2,
+              "ids_missed": [
+                "w3b:n:aioir_018:02"
+              ],
+              "recall": 0.6667,
+              "total": 3
+            }
+          },
+          "supported_specificity": {
+            "correct": 4,
+            "ids_over_supported": [],
+            "ratio": 1.0,
+            "total": 4
+          }
+        },
+        "post_hoc": false,
+        "profile": "strict-a-v2",
+        "role": "primary",
+        "source_file": "docs/evaluation/p3c_heldout_v3/probe_v32/judge_A_v2_v32.json"
+      },
+      "A_v4": {
+        "gate_checks": {
+          "checks": {
+            "balanced_accuracy": {
+              "pass": true,
+              "threshold": 0.85,
+              "value": 0.8682
+            },
+            "partial_recall": {
+              "pass": true,
+              "threshold": 0.6,
+              "value": 0.7222
+            },
+            "supported_specificity": {
+              "pass": true,
+              "threshold": 0.95,
+              "value": 0.9714
+            },
+            "unclear_rate": {
+              "pass": true,
+              "threshold_max": 0.1,
+              "value": 0.0
+            },
+            "unsupported_recall": {
+              "pass": true,
+              "threshold": 0.8,
+              "value": 0.8824
+            }
+          },
+          "metric_failures": []
+        },
+        "gate_eligible": false,
+        "hardcase": {
+          "agreement": {
+            "count": 25,
+            "ratio": 0.8065,
+            "wilson95": [
+              0.6372,
+              0.9081
+            ]
+          },
+          "balanced_accuracy": 0.8173,
+          "confusion": {
+            "partial": {
+              "partial": 12,
+              "supported": 1,
+              "unclear": 0,
+              "unsupported": 4
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 13
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 12,
+              "supported": 1,
+              "unsupported": 4
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 1,
+              "supported": 0,
+              "unsupported": 13
+            }
+          },
+          "gold_distribution": {
+            "partial": 17,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 14
+          },
+          "judge_distribution": {
+            "partial": 13,
+            "supported": 1,
+            "unclear": 0,
+            "unsupported": 17
+          },
+          "kappa": 0.6295,
+          "n": 31,
+          "pabak": 0.6129,
+          "recalls": {
+            "partial": {
+              "correct": 12,
+              "ids_missed": [
+                "w3b:n:aioir_013:01",
+                "w3b:n:aioir_014:01",
+                "w3b:n:aioir_014:04",
+                "w3b:n:aioir_018:05",
+                "w3b:n:aioir_020:05"
+              ],
+              "recall": 0.7059,
+              "total": 17
+            },
+            "supported": {
+              "correct": 0,
+              "ids_missed": [],
+              "recall": null,
+              "total": 0
+            },
+            "unsupported": {
+              "correct": 13,
+              "ids_missed": [
+                "w3b:n:aioir_011:06"
+              ],
+              "recall": 0.9286,
+              "total": 14
+            }
+          },
+          "supported_specificity": {
+            "correct": 30,
+            "ids_over_supported": [
+              "w3b:n:aioir_013:01"
+            ],
+            "ratio": 0.9677,
+            "total": 31
+          }
+        },
+        "main": {
+          "agreement": {
+            "count": 53,
+            "ratio": 0.8833,
+            "wilson95": [
+              0.7782,
+              0.9423
+            ]
+          },
+          "balanced_accuracy": 0.8682,
+          "confusion": {
+            "partial": {
+              "partial": 13,
+              "supported": 1,
+              "unclear": 0,
+              "unsupported": 4
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 15
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 13,
+              "supported": 1,
+              "unsupported": 4
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unsupported": 15
+            }
+          },
+          "gold_distribution": {
+            "partial": 18,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 17
+          },
+          "judge_distribution": {
+            "partial": 15,
+            "supported": 26,
+            "unclear": 0,
+            "unsupported": 19
+          },
+          "kappa": 0.8218,
+          "n": 60,
+          "pabak": 0.7667,
+          "recalls": {
+            "partial": {
+              "correct": 13,
+              "ids_missed": [
+                "w3b:n:aioir_013:01",
+                "w3b:n:aioir_014:01",
+                "w3b:n:aioir_014:04",
+                "w3b:n:aioir_018:05",
+                "w3b:n:aioir_020:05"
+              ],
+              "recall": 0.7222,
+              "total": 18
+            },
+            "supported": {
+              "correct": 25,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 25
+            },
+            "unsupported": {
+              "correct": 15,
+              "ids_missed": [
+                "w3b:n:aioir_011:06",
+                "w3b:n:aioir_018:02"
+              ],
+              "recall": 0.8824,
+              "total": 17
+            }
+          },
+          "supported_specificity": {
+            "correct": 34,
+            "ids_over_supported": [
+              "w3b:n:aioir_013:01"
+            ],
+            "ratio": 0.9714,
+            "total": 35
+          }
+        },
+        "model": "deepseek-flash",
+        "natural": {
+          "agreement": {
+            "count": 28,
+            "ratio": 0.9655,
+            "wilson95": [
+              0.8282,
+              0.9939
+            ]
+          },
+          "balanced_accuracy": 0.8889,
+          "confusion": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 2
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 1,
+              "supported": 0,
+              "unsupported": 2
+            }
+          },
+          "gold_distribution": {
+            "partial": 1,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 3
+          },
+          "judge_distribution": {
+            "partial": 2,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 2
+          },
+          "kappa": 0.8606,
+          "n": 29,
+          "pabak": 0.931,
+          "recalls": {
+            "partial": {
+              "correct": 1,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 1
+            },
+            "supported": {
+              "correct": 25,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 25
+            },
+            "unsupported": {
+              "correct": 2,
+              "ids_missed": [
+                "w3b:n:aioir_018:02"
+              ],
+              "recall": 0.6667,
+              "total": 3
+            }
+          },
+          "supported_specificity": {
+            "correct": 4,
+            "ids_over_supported": [],
+            "ratio": 1.0,
+            "total": 4
+          }
+        },
+        "post_hoc": true,
+        "profile": "strict-a-v4",
+        "role": "challenger_posthoc",
+        "source_file": "docs/evaluation/p3c_heldout_v3/probe_v32/judge_A_v4_v32.json"
+      },
+      "A_v5": {
+        "gate_checks": {
+          "checks": {
+            "balanced_accuracy": {
+              "pass": true,
+              "threshold": 0.85,
+              "value": 0.9238
+            },
+            "partial_recall": {
+              "pass": true,
+              "threshold": 0.6,
+              "value": 0.8889
+            },
+            "supported_specificity": {
+              "pass": true,
+              "threshold": 0.95,
+              "value": 1.0
+            },
+            "unclear_rate": {
+              "pass": true,
+              "threshold_max": 0.1,
+              "value": 0.0
+            },
+            "unsupported_recall": {
+              "pass": true,
+              "threshold": 0.8,
+              "value": 0.8824
+            }
+          },
+          "metric_failures": []
+        },
+        "gate_eligible": false,
+        "hardcase": {
+          "agreement": {
+            "count": 27,
+            "ratio": 0.871,
+            "wilson95": [
+              0.7115,
+              0.9487
+            ]
+          },
+          "balanced_accuracy": 0.8698,
+          "confusion": {
+            "partial": {
+              "partial": 15,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 2
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 12
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 15,
+              "supported": 0,
+              "unsupported": 2
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unsupported": 12
+            }
+          },
+          "gold_distribution": {
+            "partial": 17,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 14
+          },
+          "judge_distribution": {
+            "partial": 17,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 14
+          },
+          "kappa": 0.7395,
+          "n": 31,
+          "pabak": 0.7419,
+          "recalls": {
+            "partial": {
+              "correct": 15,
+              "ids_missed": [
+                "w3b:n:aioir_014:01",
+                "w3b:n:aioir_014:04"
+              ],
+              "recall": 0.8824,
+              "total": 17
+            },
+            "supported": {
+              "correct": 0,
+              "ids_missed": [],
+              "recall": null,
+              "total": 0
+            },
+            "unsupported": {
+              "correct": 12,
+              "ids_missed": [
+                "w3b:n:aioir_011:06",
+                "w3b:n:aioir_015:09"
+              ],
+              "recall": 0.8571,
+              "total": 14
+            }
+          },
+          "supported_specificity": {
+            "correct": 31,
+            "ids_over_supported": [],
+            "ratio": 1.0,
+            "total": 31
+          }
+        },
+        "main": {
+          "agreement": {
+            "count": 56,
+            "ratio": 0.9333,
+            "wilson95": [
+              0.8407,
+              0.9738
+            ]
+          },
+          "balanced_accuracy": 0.9238,
+          "confusion": {
+            "partial": {
+              "partial": 16,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 2
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 15
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 16,
+              "supported": 0,
+              "unsupported": 2
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unsupported": 15
+            }
+          },
+          "gold_distribution": {
+            "partial": 18,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 17
+          },
+          "judge_distribution": {
+            "partial": 18,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 17
+          },
+          "kappa": 0.8984,
+          "n": 60,
+          "pabak": 0.8667,
+          "recalls": {
+            "partial": {
+              "correct": 16,
+              "ids_missed": [
+                "w3b:n:aioir_014:01",
+                "w3b:n:aioir_014:04"
+              ],
+              "recall": 0.8889,
+              "total": 18
+            },
+            "supported": {
+              "correct": 25,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 25
+            },
+            "unsupported": {
+              "correct": 15,
+              "ids_missed": [
+                "w3b:n:aioir_011:06",
+                "w3b:n:aioir_015:09"
+              ],
+              "recall": 0.8824,
+              "total": 17
+            }
+          },
+          "supported_specificity": {
+            "correct": 35,
+            "ids_over_supported": [],
+            "ratio": 1.0,
+            "total": 35
+          }
+        },
+        "model": "deepseek-flash",
+        "natural": {
+          "agreement": {
+            "count": 29,
+            "ratio": 1.0,
+            "wilson95": [
+              0.883,
+              1.0
+            ]
+          },
+          "balanced_accuracy": 1.0,
+          "confusion": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 3
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unsupported": 3
+            }
+          },
+          "gold_distribution": {
+            "partial": 1,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 3
+          },
+          "judge_distribution": {
+            "partial": 1,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 3
+          },
+          "kappa": 1.0,
+          "n": 29,
+          "pabak": 1.0,
+          "recalls": {
+            "partial": {
+              "correct": 1,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 1
+            },
+            "supported": {
+              "correct": 25,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 25
+            },
+            "unsupported": {
+              "correct": 3,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 3
+            }
+          },
+          "supported_specificity": {
+            "correct": 4,
+            "ids_over_supported": [],
+            "ratio": 1.0,
+            "total": 4
+          }
+        },
+        "post_hoc": true,
+        "profile": "strict-a-v5",
+        "role": "primary_candidate_posthoc",
+        "source_file": "docs/evaluation/p3c_heldout_v3/probe_v33/judge_A_v5_v33.json"
+      }
+    },
+    "source": "docs/evaluation/p3c_heldout_v3/probe_v33/labels_effective_v33.json",
+    "structural": {
+      "distribution": {
+        "partial": 18,
+        "supported": 25,
+        "unsupported": 17
+      },
+      "hardcase_n": 31,
+      "hardcase_rate": 0.0,
+      "hardcase_supported": 0,
+      "hardcase_supported_max": 0.2,
+      "hardcase_trigger": false,
+      "minority": 35,
+      "minority_threshold_met": true,
+      "minority_threshold_min": 20,
+      "n": 60,
+      "natural_n": 29,
+      "supported": 25
+    }
+  },
+  "gate_verdict": {
+    "basis": "effective_gold_v33",
+    "eligible_judges": [
+      "A_v2"
+    ],
+    "is_effective_pass": false,
+    "pending_note": "effective gold 已由用户确认（仅 017:04 一条纠正），但本批 60 条同时是 A_v4/A_v5 的规则来源与评测集，属 post-hoc；即使 N 层指标全部达阈值，也只能报 PROBE_ONLY，必须在全新 v3.3 packet 上按 fresh requirements 盲标复验后才可讨论 PASS。",
+    "post_hoc_excluded": [
+      "A_v4",
+      "A_v5"
+    ],
+    "primary_judge": "A_v2",
+    "primary_metric_failures": [
+      "supported_specificity"
+    ],
+    "reasons": [
+      "A_v2 指标未达标: supported_specificity=0.9143",
+      "A_v4/A_v5 为 post-hoc：规则形成与评测都在同一批 60 条上，gate_eligible=false，其分数不得作为门禁证据。",
+      "正式门禁待 fresh v3.3 packet（见 fresh_v33_requirements.json）复验；本批结论保持 PROBE_ONLY，不得报 PASS。"
+    ],
+    "status": "PROBE_ONLY",
+    "structural_triggered": false
+  },
+  "generated_at": "2026-11-21",
+  "gold_change": {
+    "attribution": "proposed → effective 的全部指标 delta 仅来自这一条 gold 纠正；三份判官预测未发生任何变化。",
+    "changed_ids": [
+      "w3b:n:aioir_017:04"
+    ],
+    "count": 1,
+    "inherited_from_proposed": 59,
+    "proposed_to_effective": {
+      "w3b:n:aioir_017:04": [
+        "supported",
+        "unsupported"
+      ]
+    }
+  },
+  "method_note": "指标由本脚本独立重算（未 import evaluate_gate_v32.py / score_v32.py / score_v4_v32.py / rescore_audit_v32.py 作为计算内核）。κ 在四类 (supported/partial/unsupported/unclear) 上计算；balanced_accuracy = supported/partial/unsupported 三类 recall 的算术平均（空类记 null 并剔除），不是 (specificity+recall)/2；supported_specificity 分母为 gold 少数类 (partial+unsupported)；unclear 仅计入 judge 分布与 unclear_rate，不进 gold recall 分母；minority = n − gold supported。口径与 gate_policy_proposal.md、CALIBRATION_REPORT_V32.md 对齐。口径一致性核对：policy 第 21–27 行定义 balanced 为三类 recall 均值；校准报告 v3.2 的 A_v2 balanced=0.7906 可由 28/41、8/9、8/10 三个 recall 均值复现，与本实现一致，未发现历史口径分歧；balanced 始终为三类 recall 均值，未另算 (specificity+recall)/2 第二套。",
+  "mode": "EFFECTIVE GOLD RESCORE / POST-HOC PROBE, NOT A GATE PASS",
+  "offline": true,
+  "proposed_gold": {
+    "judges": {
+      "A_v2": {
+        "gate_checks": {
+          "checks": {
+            "balanced_accuracy": {
+              "pass": true,
+              "threshold": 0.85,
+              "value": 0.8506
+            },
+            "partial_recall": {
+              "pass": true,
+              "threshold": 0.6,
+              "value": 0.7778
+            },
+            "supported_specificity": {
+              "pass": false,
+              "threshold": 0.95,
+              "value": 0.9118
+            },
+            "unclear_rate": {
+              "pass": true,
+              "threshold_max": 0.1,
+              "value": 0.0
+            },
+            "unsupported_recall": {
+              "pass": true,
+              "threshold": 0.8,
+              "value": 0.8125
+            }
+          },
+          "metric_failures": [
+            "supported_specificity"
+          ]
+        },
+        "gate_eligible": true,
+        "hardcase": {
+          "agreement": {
+            "count": 24,
+            "ratio": 0.7742,
+            "wilson95": [
+              0.6019,
+              0.8861
+            ]
+          },
+          "balanced_accuracy": 0.537,
+          "confusion": {
+            "partial": {
+              "partial": 13,
+              "supported": 3,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 11
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 13,
+              "supported": 3,
+              "unsupported": 1
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 0,
+              "unsupported": 1
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unsupported": 11
+            }
+          },
+          "gold_distribution": {
+            "partial": 17,
+            "supported": 1,
+            "unclear": 0,
+            "unsupported": 13
+          },
+          "judge_distribution": {
+            "partial": 15,
+            "supported": 3,
+            "unclear": 0,
+            "unsupported": 13
+          },
+          "kappa": 0.5936,
+          "n": 31,
+          "pabak": 0.5484,
+          "recalls": {
+            "partial": {
+              "correct": 13,
+              "ids_missed": [
+                "w3b:n:aioir_012:01",
+                "w3b:n:aioir_012:03",
+                "w3b:n:aioir_014:01",
+                "w3b:n:aioir_017:01"
+              ],
+              "recall": 0.7647,
+              "total": 17
+            },
+            "supported": {
+              "correct": 0,
+              "ids_missed": [
+                "w3b:n:aioir_017:04"
+              ],
+              "recall": 0.0,
+              "total": 1
+            },
+            "unsupported": {
+              "correct": 11,
+              "ids_missed": [
+                "w3b:n:aioir_011:06",
+                "w3b:n:aioir_013:03"
+              ],
+              "recall": 0.8462,
+              "total": 13
+            }
+          },
+          "supported_specificity": {
+            "correct": 27,
+            "ids_over_supported": [
+              "w3b:n:aioir_012:01",
+              "w3b:n:aioir_012:03",
+              "w3b:n:aioir_017:01"
+            ],
+            "ratio": 0.9,
+            "total": 30
+          }
+        },
+        "main": {
+          "agreement": {
+            "count": 52,
+            "ratio": 0.8667,
+            "wilson95": [
+              0.7583,
+              0.9309
+            ]
+          },
+          "balanced_accuracy": 0.8506,
+          "confusion": {
+            "partial": {
+              "partial": 14,
+              "supported": 3,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 3,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 13
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 14,
+              "supported": 3,
+              "unsupported": 1
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unsupported": 1
+            },
+            "unsupported": {
+              "partial": 3,
+              "supported": 0,
+              "unsupported": 13
+            }
+          },
+          "gold_distribution": {
+            "partial": 18,
+            "supported": 26,
+            "unclear": 0,
+            "unsupported": 16
+          },
+          "judge_distribution": {
+            "partial": 17,
+            "supported": 28,
+            "unclear": 0,
+            "unsupported": 15
+          },
+          "kappa": 0.7936,
+          "n": 60,
+          "pabak": 0.7333,
+          "recalls": {
+            "partial": {
+              "correct": 14,
+              "ids_missed": [
+                "w3b:n:aioir_012:01",
+                "w3b:n:aioir_012:03",
+                "w3b:n:aioir_014:01",
+                "w3b:n:aioir_017:01"
+              ],
+              "recall": 0.7778,
+              "total": 18
+            },
+            "supported": {
+              "correct": 25,
+              "ids_missed": [
+                "w3b:n:aioir_017:04"
+              ],
+              "recall": 0.9615,
+              "total": 26
+            },
+            "unsupported": {
+              "correct": 13,
+              "ids_missed": [
+                "w3b:n:aioir_011:06",
+                "w3b:n:aioir_013:03",
+                "w3b:n:aioir_018:02"
+              ],
+              "recall": 0.8125,
+              "total": 16
+            }
+          },
+          "supported_specificity": {
+            "correct": 31,
+            "ids_over_supported": [
+              "w3b:n:aioir_012:01",
+              "w3b:n:aioir_012:03",
+              "w3b:n:aioir_017:01"
+            ],
+            "ratio": 0.9118,
+            "total": 34
+          }
+        },
+        "model": "deepseek-flash",
+        "natural": {
+          "agreement": {
+            "count": 28,
+            "ratio": 0.9655,
+            "wilson95": [
+              0.8282,
+              0.9939
+            ]
+          },
+          "balanced_accuracy": 0.8889,
+          "confusion": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 2
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 1,
+              "supported": 0,
+              "unsupported": 2
+            }
+          },
+          "gold_distribution": {
+            "partial": 1,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 3
+          },
+          "judge_distribution": {
+            "partial": 2,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 2
+          },
+          "kappa": 0.8606,
+          "n": 29,
+          "pabak": 0.931,
+          "recalls": {
+            "partial": {
+              "correct": 1,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 1
+            },
+            "supported": {
+              "correct": 25,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 25
+            },
+            "unsupported": {
+              "correct": 2,
+              "ids_missed": [
+                "w3b:n:aioir_018:02"
+              ],
+              "recall": 0.6667,
+              "total": 3
+            }
+          },
+          "supported_specificity": {
+            "correct": 4,
+            "ids_over_supported": [],
+            "ratio": 1.0,
+            "total": 4
+          }
+        },
+        "post_hoc": false,
+        "profile": "strict-a-v2",
+        "role": "primary",
+        "source_file": "docs/evaluation/p3c_heldout_v3/probe_v32/judge_A_v2_v32.json"
+      },
+      "A_v4": {
+        "gate_checks": {
+          "checks": {
+            "balanced_accuracy": {
+              "pass": true,
+              "threshold": 0.85,
+              "value": 0.8529
+            },
+            "partial_recall": {
+              "pass": true,
+              "threshold": 0.6,
+              "value": 0.7222
+            },
+            "supported_specificity": {
+              "pass": true,
+              "threshold": 0.95,
+              "value": 0.9706
+            },
+            "unclear_rate": {
+              "pass": true,
+              "threshold_max": 0.1,
+              "value": 0.0
+            },
+            "unsupported_recall": {
+              "pass": true,
+              "threshold": 0.8,
+              "value": 0.875
+            }
+          },
+          "metric_failures": []
+        },
+        "gate_eligible": false,
+        "hardcase": {
+          "agreement": {
+            "count": 24,
+            "ratio": 0.7742,
+            "wilson95": [
+              0.6019,
+              0.8861
+            ]
+          },
+          "balanced_accuracy": 0.543,
+          "confusion": {
+            "partial": {
+              "partial": 12,
+              "supported": 1,
+              "unclear": 0,
+              "unsupported": 4
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 12
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 12,
+              "supported": 1,
+              "unsupported": 4
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 0,
+              "unsupported": 1
+            },
+            "unsupported": {
+              "partial": 1,
+              "supported": 0,
+              "unsupported": 12
+            }
+          },
+          "gold_distribution": {
+            "partial": 17,
+            "supported": 1,
+            "unclear": 0,
+            "unsupported": 13
+          },
+          "judge_distribution": {
+            "partial": 13,
+            "supported": 1,
+            "unclear": 0,
+            "unsupported": 17
+          },
+          "kappa": 0.5811,
+          "n": 31,
+          "pabak": 0.5484,
+          "recalls": {
+            "partial": {
+              "correct": 12,
+              "ids_missed": [
+                "w3b:n:aioir_013:01",
+                "w3b:n:aioir_014:01",
+                "w3b:n:aioir_014:04",
+                "w3b:n:aioir_018:05",
+                "w3b:n:aioir_020:05"
+              ],
+              "recall": 0.7059,
+              "total": 17
+            },
+            "supported": {
+              "correct": 0,
+              "ids_missed": [
+                "w3b:n:aioir_017:04"
+              ],
+              "recall": 0.0,
+              "total": 1
+            },
+            "unsupported": {
+              "correct": 12,
+              "ids_missed": [
+                "w3b:n:aioir_011:06"
+              ],
+              "recall": 0.9231,
+              "total": 13
+            }
+          },
+          "supported_specificity": {
+            "correct": 29,
+            "ids_over_supported": [
+              "w3b:n:aioir_013:01"
+            ],
+            "ratio": 0.9667,
+            "total": 30
+          }
+        },
+        "main": {
+          "agreement": {
+            "count": 52,
+            "ratio": 0.8667,
+            "wilson95": [
+              0.7583,
+              0.9309
+            ]
+          },
+          "balanced_accuracy": 0.8529,
+          "confusion": {
+            "partial": {
+              "partial": 13,
+              "supported": 1,
+              "unclear": 0,
+              "unsupported": 4
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 14
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 13,
+              "supported": 1,
+              "unsupported": 4
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unsupported": 1
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unsupported": 14
+            }
+          },
+          "gold_distribution": {
+            "partial": 18,
+            "supported": 26,
+            "unclear": 0,
+            "unsupported": 16
+          },
+          "judge_distribution": {
+            "partial": 15,
+            "supported": 26,
+            "unclear": 0,
+            "unsupported": 19
+          },
+          "kappa": 0.7957,
+          "n": 60,
+          "pabak": 0.7333,
+          "recalls": {
+            "partial": {
+              "correct": 13,
+              "ids_missed": [
+                "w3b:n:aioir_013:01",
+                "w3b:n:aioir_014:01",
+                "w3b:n:aioir_014:04",
+                "w3b:n:aioir_018:05",
+                "w3b:n:aioir_020:05"
+              ],
+              "recall": 0.7222,
+              "total": 18
+            },
+            "supported": {
+              "correct": 25,
+              "ids_missed": [
+                "w3b:n:aioir_017:04"
+              ],
+              "recall": 0.9615,
+              "total": 26
+            },
+            "unsupported": {
+              "correct": 14,
+              "ids_missed": [
+                "w3b:n:aioir_011:06",
+                "w3b:n:aioir_018:02"
+              ],
+              "recall": 0.875,
+              "total": 16
+            }
+          },
+          "supported_specificity": {
+            "correct": 33,
+            "ids_over_supported": [
+              "w3b:n:aioir_013:01"
+            ],
+            "ratio": 0.9706,
+            "total": 34
+          }
+        },
+        "model": "deepseek-flash",
+        "natural": {
+          "agreement": {
+            "count": 28,
+            "ratio": 0.9655,
+            "wilson95": [
+              0.8282,
+              0.9939
+            ]
+          },
+          "balanced_accuracy": 0.8889,
+          "confusion": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 2
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 1,
+              "supported": 0,
+              "unsupported": 2
+            }
+          },
+          "gold_distribution": {
+            "partial": 1,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 3
+          },
+          "judge_distribution": {
+            "partial": 2,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 2
+          },
+          "kappa": 0.8606,
+          "n": 29,
+          "pabak": 0.931,
+          "recalls": {
+            "partial": {
+              "correct": 1,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 1
+            },
+            "supported": {
+              "correct": 25,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 25
+            },
+            "unsupported": {
+              "correct": 2,
+              "ids_missed": [
+                "w3b:n:aioir_018:02"
+              ],
+              "recall": 0.6667,
+              "total": 3
+            }
+          },
+          "supported_specificity": {
+            "correct": 4,
+            "ids_over_supported": [],
+            "ratio": 1.0,
+            "total": 4
+          }
+        },
+        "post_hoc": true,
+        "profile": "strict-a-v4",
+        "role": "challenger_posthoc",
+        "source_file": "docs/evaluation/p3c_heldout_v3/probe_v32/judge_A_v4_v32.json"
+      },
+      "A_v5": {
+        "gate_checks": {
+          "checks": {
+            "balanced_accuracy": {
+              "pass": true,
+              "threshold": 0.85,
+              "value": 0.9085
+            },
+            "partial_recall": {
+              "pass": true,
+              "threshold": 0.6,
+              "value": 0.8889
+            },
+            "supported_specificity": {
+              "pass": true,
+              "threshold": 0.95,
+              "value": 1.0
+            },
+            "unclear_rate": {
+              "pass": true,
+              "threshold_max": 0.1,
+              "value": 0.0
+            },
+            "unsupported_recall": {
+              "pass": true,
+              "threshold": 0.8,
+              "value": 0.875
+            }
+          },
+          "metric_failures": []
+        },
+        "gate_eligible": false,
+        "hardcase": {
+          "agreement": {
+            "count": 26,
+            "ratio": 0.8387,
+            "wilson95": [
+              0.6737,
+              0.9291
+            ]
+          },
+          "balanced_accuracy": 0.5762,
+          "confusion": {
+            "partial": {
+              "partial": 15,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 2
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 11
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 15,
+              "supported": 0,
+              "unsupported": 2
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 0,
+              "unsupported": 1
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unsupported": 11
+            }
+          },
+          "gold_distribution": {
+            "partial": 17,
+            "supported": 1,
+            "unclear": 0,
+            "unsupported": 13
+          },
+          "judge_distribution": {
+            "partial": 17,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 14
+          },
+          "kappa": 0.6837,
+          "n": 31,
+          "pabak": 0.6774,
+          "recalls": {
+            "partial": {
+              "correct": 15,
+              "ids_missed": [
+                "w3b:n:aioir_014:01",
+                "w3b:n:aioir_014:04"
+              ],
+              "recall": 0.8824,
+              "total": 17
+            },
+            "supported": {
+              "correct": 0,
+              "ids_missed": [
+                "w3b:n:aioir_017:04"
+              ],
+              "recall": 0.0,
+              "total": 1
+            },
+            "unsupported": {
+              "correct": 11,
+              "ids_missed": [
+                "w3b:n:aioir_011:06",
+                "w3b:n:aioir_015:09"
+              ],
+              "recall": 0.8462,
+              "total": 13
+            }
+          },
+          "supported_specificity": {
+            "correct": 30,
+            "ids_over_supported": [],
+            "ratio": 1.0,
+            "total": 30
+          }
+        },
+        "main": {
+          "agreement": {
+            "count": 55,
+            "ratio": 0.9167,
+            "wilson95": [
+              0.8193,
+              0.9639
+            ]
+          },
+          "balanced_accuracy": 0.9085,
+          "confusion": {
+            "partial": {
+              "partial": 16,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 2
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unclear": 0,
+              "unsupported": 1
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 14
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 16,
+              "supported": 0,
+              "unsupported": 2
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unsupported": 1
+            },
+            "unsupported": {
+              "partial": 2,
+              "supported": 0,
+              "unsupported": 14
+            }
+          },
+          "gold_distribution": {
+            "partial": 18,
+            "supported": 26,
+            "unclear": 0,
+            "unsupported": 16
+          },
+          "judge_distribution": {
+            "partial": 18,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 17
+          },
+          "kappa": 0.8726,
+          "n": 60,
+          "pabak": 0.8333,
+          "recalls": {
+            "partial": {
+              "correct": 16,
+              "ids_missed": [
+                "w3b:n:aioir_014:01",
+                "w3b:n:aioir_014:04"
+              ],
+              "recall": 0.8889,
+              "total": 18
+            },
+            "supported": {
+              "correct": 25,
+              "ids_missed": [
+                "w3b:n:aioir_017:04"
+              ],
+              "recall": 0.9615,
+              "total": 26
+            },
+            "unsupported": {
+              "correct": 14,
+              "ids_missed": [
+                "w3b:n:aioir_011:06",
+                "w3b:n:aioir_015:09"
+              ],
+              "recall": 0.875,
+              "total": 16
+            }
+          },
+          "supported_specificity": {
+            "correct": 34,
+            "ids_over_supported": [],
+            "ratio": 1.0,
+            "total": 34
+          }
+        },
+        "model": "deepseek-flash",
+        "natural": {
+          "agreement": {
+            "count": 29,
+            "ratio": 1.0,
+            "wilson95": [
+              0.883,
+              1.0
+            ]
+          },
+          "balanced_accuracy": 1.0,
+          "confusion": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unclear": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unclear": 0,
+              "unsupported": 3
+            }
+          },
+          "confusion_3x3": {
+            "partial": {
+              "partial": 1,
+              "supported": 0,
+              "unsupported": 0
+            },
+            "supported": {
+              "partial": 0,
+              "supported": 25,
+              "unsupported": 0
+            },
+            "unsupported": {
+              "partial": 0,
+              "supported": 0,
+              "unsupported": 3
+            }
+          },
+          "gold_distribution": {
+            "partial": 1,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 3
+          },
+          "judge_distribution": {
+            "partial": 1,
+            "supported": 25,
+            "unclear": 0,
+            "unsupported": 3
+          },
+          "kappa": 1.0,
+          "n": 29,
+          "pabak": 1.0,
+          "recalls": {
+            "partial": {
+              "correct": 1,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 1
+            },
+            "supported": {
+              "correct": 25,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 25
+            },
+            "unsupported": {
+              "correct": 3,
+              "ids_missed": [],
+              "recall": 1.0,
+              "total": 3
+            }
+          },
+          "supported_specificity": {
+            "correct": 4,
+            "ids_over_supported": [],
+            "ratio": 1.0,
+            "total": 4
+          }
+        },
+        "post_hoc": true,
+        "profile": "strict-a-v5",
+        "role": "primary_candidate_posthoc",
+        "source_file": "docs/evaluation/p3c_heldout_v3/probe_v33/judge_A_v5_v33.json"
+      }
+    },
+    "sha256": "d4de4b1b9eeeb02b4fbe1cf54d5df04c6a780f04a3057e437ec5acdb119f2cfb",
+    "source": "docs/evaluation/p3c_heldout_v3/probe_v32/labels_proposed_v32.json",
+    "structural": {
+      "distribution": {
+        "partial": 18,
+        "supported": 26,
+        "unsupported": 16
+      },
+      "hardcase_n": 31,
+      "hardcase_rate": 0.0323,
+      "hardcase_supported": 1,
+      "hardcase_supported_max": 0.2,
+      "hardcase_trigger": false,
+      "minority": 34,
+      "minority_threshold_met": true,
+      "minority_threshold_min": 20,
+      "n": 60,
+      "natural_n": 29,
+      "supported": 26
+    }
+  },
+  "protected_file_sha256": {
+    "after_run": {
+      "docs\\evaluation\\p3c_heldout_v3\\annotation_sheet_n_v3.csv": "e1c7e7f6a68834688c37fbf763a1ba563eb628dfe73c7562a1521a63671c7950",
+      "docs\\evaluation\\p3c_heldout_v3\\annotation_sheet_new7.csv": "2b90ac7d7429ae0bdfd1bab064ed953c7286de4b64e1a1b07f6e4e355cd1c5c2",
+      "docs\\evaluation\\p3c_heldout_v3\\labels_user_v3_all60.json": "1b06ec8e000aa0e2c6ce084a43950333b814aa5242eb3cb383590712d50336cf",
+      "docs\\evaluation\\p3c_heldout_v3\\packet.json": "7c3270c6fa88567c0581800a38c60f362a37141572ad2f8920fec2ef20d1e48b"
+    },
+    "before_run": {
+      "docs\\evaluation\\p3c_heldout_v3\\annotation_sheet_n_v3.csv": "e1c7e7f6a68834688c37fbf763a1ba563eb628dfe73c7562a1521a63671c7950",
+      "docs\\evaluation\\p3c_heldout_v3\\annotation_sheet_new7.csv": "2b90ac7d7429ae0bdfd1bab064ed953c7286de4b64e1a1b07f6e4e355cd1c5c2",
+      "docs\\evaluation\\p3c_heldout_v3\\labels_user_v3_all60.json": "1b06ec8e000aa0e2c6ce084a43950333b814aa5242eb3cb383590712d50336cf",
+      "docs\\evaluation\\p3c_heldout_v3\\packet.json": "7c3270c6fa88567c0581800a38c60f362a37141572ad2f8920fec2ef20d1e48b"
+    },
+    "unchanged": true
+  },
+  "schema": "p3c-heldout-v3.3-effective-rescore-v1",
+  "thresholds": {
+    "balanced_accuracy": 0.85,
+    "hardcase_supported_max": 0.2,
+    "minority_min": 20,
+    "partial_recall": 0.6,
+    "supported_specificity": 0.95,
+    "unclear_rate_max": 0.1,
+    "unsupported_recall": 0.8,
+    "v_agreement": 0.98,
+    "v_supported_rate": 1.0
+  },
+  "v_layer": {
+    "note": "V 层为确定性 verbatim 短路构造检查，不经语义判官；本轮未改动 V 层。",
+    "source_file": "docs/evaluation/p3c_heldout_v3/probe_v32/v_layer_v32.json",
+    "v_agreement": 1.0,
+    "v_agreement_pass": true,
+    "v_agreement_threshold": 0.98,
+    "v_n": 100,
+    "v_supported": 100,
+    "v_supported_rate": 1.0,
+    "v_supported_rate_pass": true,
+    "v_supported_rate_threshold": 1.0
+  }
+}

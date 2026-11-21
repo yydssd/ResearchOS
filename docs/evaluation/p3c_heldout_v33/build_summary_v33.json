@@ -1,0 +1,102 @@
+{
+ "schema": "p3c-heldout-v3.3-build",
+ "packet_sha256": "87092269317ddc6e4e207ba491c8abed40fc59c4bf7a29e609722c0bd5bed442",
+ "selected": {
+  "V": 100,
+  "N": 80,
+  "N_natural": 40,
+  "N_hardcase": 40,
+  "seeds": 12,
+  "figure_table": 6
+ },
+ "hardcase_types": {
+  "scope_widen": 10,
+  "number_swap": 8,
+  "caption_or_mechanism": 6,
+  "trade_off_or_condition": 6,
+  "alias_swap": 6,
+  "alias_control": 4
+ },
+ "per_slug": {
+  "bit-change-detection": {
+   "all": 15,
+   "V": 8,
+   "N": 7
+  },
+  "swin-unetr-brain-tumor": {
+   "all": 17,
+   "V": 9,
+   "N": 8
+  },
+  "gaussian-splatting": {
+   "all": 15,
+   "V": 8,
+   "N": 7
+  },
+  "mae-scalable-vision": {
+   "all": 13,
+   "V": 8,
+   "N": 5
+  },
+  "llava-visual-instruction": {
+   "all": 14,
+   "V": 8,
+   "N": 6
+  },
+  "chartqa-chart-qa": {
+   "all": 17,
+   "V": 10,
+   "N": 7
+  },
+  "controlnet-conditional": {
+   "all": 14,
+   "V": 8,
+   "N": 6
+  },
+  "pointnet-point-sets": {
+   "all": 17,
+   "V": 9,
+   "N": 8
+  },
+  "whisper-asr": {
+   "all": 12,
+   "V": 6,
+   "N": 6
+  },
+  "timesnet-time-series": {
+   "all": 14,
+   "V": 8,
+   "N": 6
+  },
+  "clip-transferable-vision": {
+   "all": 14,
+   "V": 8,
+   "N": 6
+  },
+  "codet5-code-pretrain": {
+   "all": 18,
+   "V": 10,
+   "N": 8
+  }
+ },
+ "dedup": {
+  "claim_overlaps": {},
+  "evidence_overlaps": {},
+  "checked_against": [
+   "dev83",
+   "v2",
+   "v32"
+  ]
+ },
+ "blind_sheet": {
+  "rows": 80,
+  "shuffle_seed": 20261121,
+  "sha256": "efd6a16e3fb1a6fe43e2a1dd38c02bdaef15bdb28f8ac7f31300c573c0484838"
+ },
+ "checks": {
+  "quota": "exact",
+  "unique_claim_id": true,
+  "unique_evidence_id": true,
+  "cross_packet_zero_overlap": true
+ }
+}

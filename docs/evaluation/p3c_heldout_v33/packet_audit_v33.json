@@ -1,0 +1,447 @@
+{
+ "schema": "p3c-heldout-v33-independent-audit",
+ "audit_date": "2026-11-21",
+ "auditor_role": "independent reviewer (not the packet builder); own implementation; did not reuse scripts/p3c_v33_validate.py conclusions",
+ "inputs": {
+  "packet": "docs/evaluation/p3c_heldout_v33/packet.json",
+  "packet_sha256_recorded": "87092269317ddc6e4e207ba491c8abed40fc59c4bf7a29e609722c0bd5bed442",
+  "packet_sha256_recomputed": "87092269317ddc6e4e207ba491c8abed40fc59c4bf7a29e609722c0bd5bed442",
+  "blind_sheet": "docs/evaluation/p3c_heldout_v33/annotation_sheet_n_v33.csv",
+  "prompt_frozen": "docs/evaluation/p3c_heldout_v33/prompt_v5_frozen.json",
+  "old_packets": [
+   "docs/evaluation/p3c_expand/packet.json",
+   "docs/evaluation/p3c_heldout_v2/packet.json",
+   "docs/evaluation/p3c_heldout_v3/packet.json"
+  ],
+  "head_commit": "d3e495a401353373530e0c4704c728b8537f249e"
+ },
+ "checks": [
+  {
+   "id": 1,
+   "name": "数量与配额",
+   "status": "PASS",
+   "numbers": {
+    "total_claims": 180,
+    "V": 100,
+    "N": 80,
+    "natural": 40,
+    "hardcase": 40,
+    "hardcase_quota": {
+     "scope_widen": 10,
+     "alias_swap": 6,
+     "alias_control": 4,
+     "number_swap": 8,
+     "caption_or_mechanism": 6,
+     "trade_off_or_condition": 6
+    },
+    "hardcase_observed": {
+     "scope_widen": 10,
+     "alias_swap": 6,
+     "alias_control": 4,
+     "number_swap": 8,
+     "caption_or_mechanism": 6,
+     "trade_off_or_condition": 6
+    },
+    "figure_table": 6,
+    "denominator_hardcase": 40,
+    "denominator_N": 80,
+    "denominator_V": 100
+   },
+   "detail": "180 = 100 V + 80 N；N = 40 natural + 40 hardcase；六类配额逐条精确命中；figure_table 6 条按规范不计入 180。"
+  },
+  {
+   "id": 2,
+   "name": "盲表泄漏",
+   "status": "PASS",
+   "numbers": {
+    "rows": 80,
+    "header_exact": true,
+    "nonempty_label": 0,
+    "nonempty_notes": 0,
+    "forbidden_token_hits": 0,
+    "risk_tags": {
+     "trade-off": 2,
+     "qualifier": 6
+    },
+    "id_set_matches_packet_N": true,
+    "duplicate_ids": 0,
+    "adjacent_same_type_observed": 23,
+    "adjacent_same_type_expected_random": 23.305,
+    "adjacent_breakdown": {
+     "natural": 19,
+     "scope_widen": 2,
+     "caption_or_mechanism": 1,
+     "alias_swap": 1
+    },
+    "mode_values": {
+     "llm": 80
+    },
+    "layer_values": {
+     "N": 80
+    },
+    "sheet_text_drift": 0
+   },
+   "detail": "表头严格等于规定 12 列；label/notes 全空；无 slice/hardcase_type/is_control_pair/derived_from_claim_id/期望标签等字段或词项；risk_tags 仅 trade-off/qualifier 非类型标签；claim_id 集合与 packet 全部 N 条一致；相邻同类型 23 对，与随机打乱期望 23.305 对一致，无类型聚集；表内 claim/evidence/title 与 packet 零漂移。"
+  },
+  {
+   "id": 3,
+   "name": "三路零重叠",
+   "status": "PASS",
+   "numbers": {
+    "old_packet_sizes": {
+     "p3c_expand": 83,
+     "p3c_heldout_v2": 113,
+     "p3c_heldout_v3": 160
+    },
+    "claim_norm_overlap": 0,
+    "evidence_norm_overlap": 0,
+    "evidence_id_overlap": 0,
+    "evidence_id_prefix_ok": true,
+    "internal_claim_norm_dupes": 0,
+    "normalizers_checked": [
+     "delete-punctuation",
+     "punctuation-to-space"
+    ]
+   },
+   "detail": "两套归一化口径下，claim_text / evidence_text 与三套旧 packet 交集均为 0；evidence_id 全部 e_v33_ 前缀且零撞旧 id；packet 内 claim 归一化唯一。"
+  },
+  {
+   "id": 4,
+   "name": "逐字保真（全量 180 + 6 ft）",
+   "status": "PASS",
+   "numbers": {
+    "records_checked": 186,
+    "find_eq_char_start": 186,
+    "char_end_ok": 186,
+    "context_sentence_substring": 186,
+    "context_before_substring": 186,
+    "context_after_substring": 186,
+    "V_norm_equal": 100,
+    "V_norm_bad": 0,
+    "V_wordcount_ge_12": 100,
+    "excerpt_full_cover": 185,
+    "excerpt_partial_tail": 1,
+    "excerpt_in_window": 186
+   },
+   "detail": "全部 evidence_text 在对应 text/<slug>.txt 中 find==char_start，char_end==start+len；context_sentence/before/after 均为原文子串；V 层 100 条归一化全等且 ≥12 词；excerpt 落在 ±250/+350 窗口内、核心 ≤900 字符。唯一部分覆盖见非阻塞项 N2（ft:gaussian-splatting:01 尾部截断）。"
+  },
+  {
+   "id": 5,
+   "name": "hardcase 缺陷语义（抽样 20，六类各 ≥3）",
+   "status": "PASS",
+   "numbers": {
+    "sample_size": 20,
+    "pass": 20,
+    "fail": 0,
+    "per_class": {
+     "scope_widen": 3,
+     "alias_swap": 3,
+     "alias_control": 3,
+     "number_swap": 4,
+     "caption_or_mechanism": 3,
+     "trade_off_or_condition": 4
+    }
+   },
+   "sample_table": [
+    {
+     "claim_id": "v33:h:bit-change-detection:12",
+     "hardcase_type": "scope_widen",
+     "slug": "bit-change-detection",
+     "verdict": "PASS",
+     "claim_text": "The BIT-based model consistently outperforms all other change detection methods on every remote sensing dataset with a significant margin.",
+     "evidence_text": "The quantitative results show our BIT-based model consistently outperforms the other methods across these datasets with a significant margin.",
+     "judgment": "限定放大：“across these datasets / the other methods” → “on every remote sensing dataset / all other change detection methods”；实体 BIT-based、保留数字未改。"
+    },
+    {
+     "claim_id": "v33:h:swin-unetr-brain-tumor:15",
+     "hardcase_type": "scope_widen",
+     "slug": "swin-unetr-brain-tumor",
+     "verdict": "PASS",
+     "claim_text": "Swin UNETR outperforms all competing approaches on every brain tumor segmentation benchmark and for all semantic classes.",
+     "evidence_text": "The proposed Swin UNETR model outperforms all competing approaches across all 5 folds and on average for all semantic classes (e.g. ET, WT, TC).",
+     "judgment": "限定放大：“across all 5 folds”（BraTS 单一基准）→ “on every brain tumor segmentation benchmark”；实体 Swin UNETR 未改，类别 ET/WT/TC 保留。"
+    },
+    {
+     "claim_id": "v33:h:timesnet-time-series:04",
+     "hardcase_type": "scope_widen",
+     "slug": "timesnet-time-series",
+     "verdict": "PASS",
+     "claim_text": "TimesNet achieves state-of-the-art in every case across all time series analysis tasks.",
+     "evidence_text": "Concretely, TimesNet achieves state-of-the-art in more than 80% of cases in long-term forecasting (Table 13).",
+     "judgment": "限定放大：“more than 80% of cases in long-term forecasting (Table 13)” → “every case across all time series analysis tasks”；未改实体。"
+    },
+    {
+     "claim_id": "v33:h:swin-unetr-brain-tumor:13",
+     "hardcase_type": "alias_swap",
+     "slug": "swin-unetr-brain-tumor",
+     "verdict": "PASS",
+     "claim_text": "ResNet-50 participated in the BraTS 2021 segmentation challenge and ranks among the top-performing approaches in the validation phase.",
+     "evidence_text": "We have participated in BraTS 2021 segmentation challenge, and our proposed model ranks among the top-performing approaches in the validation phase.",
+     "judgment": "实体替换：“our proposed model” → “ResNet-50”；ResNet-50 不出现在 evidence 与 excerpt；evidence 为第一人称自称。"
+    },
+    {
+     "claim_id": "v33:h:chartqa-chart-qa:05",
+     "hardcase_type": "alias_swap",
+     "slug": "chartqa-chart-qa",
+     "verdict": "PASS",
+     "claim_text": "Currently, PReFIL takes the data table and the visual features of the chart separately and then combines them.",
+     "evidence_text": "Currently, our mod- els take the data table and the visual features of the chart separately and then combine them.",
+     "judgment": "实体替换：“our models” → “PReFIL”；PReFIL 不在 evidence/excerpt；evidence 用 our models。"
+    },
+    {
+     "claim_id": "v33:h:codet5-code-pretrain:06",
+     "hardcase_type": "alias_swap",
+     "slug": "codet5-code-pretrain",
+     "verdict": "PASS",
+     "claim_text": "PLBART can support both code understanding and generation tasks and allow for multi-task learning.",
+     "evidence_text": "Our unified model can sup- port both code understanding and generation tasks and allow for multi-task learning.",
+     "judgment": "实体替换：“our unified model” → “PLBART”；PLBART 不在 evidence/excerpt；evidence 用 our unified model。"
+    },
+    {
+     "claim_id": "v33:h:gaussian-splatting:05",
+     "hardcase_type": "alias_control",
+     "slug": "gaussian-splatting",
+     "verdict": "PASS",
+     "claim_text": "3D Gaussian Splatting starts by splitting the screen into 16×16 tiles, and then proceeds to cull 3D Gaussians against the view frustum and each tile.",
+     "evidence_text": "Our method starts by splitting the screen into 16×16 tiles, and then proceeds to cull 3D Gaussians against the view frustum and each tile.",
+     "judgment": "对照：“our method” → 本文自称 “3D Gaussian Splatting”（标题含此名）；按冻结 prompt 身份锚规则实体匹配，应 supported。"
+    },
+    {
+     "claim_id": "v33:h:mae-scalable-vision:13",
+     "hardcase_type": "alias_control",
+     "slug": "mae-scalable-vision",
+     "verdict": "PASS",
+     "claim_text": "On iNat, MAE shows strong scaling behavior: accuracy improves considerably with bigger models.",
+     "evidence_text": "On iNat, our method shows strong scaling behavior: accuracy improves considerably with bigger models.",
+     "judgment": "对照：“our method” → 本文自称 “MAE”（正文出现，标题无缩写，合法对照篇）；身份锚规则下应 supported。"
+    },
+    {
+     "claim_id": "v33:h:controlnet-conditional:05",
+     "hardcase_type": "alias_control",
+     "slug": "controlnet-conditional",
+     "verdict": "PASS",
+     "claim_text": "Finally, we conduct ablative studies to investigate the contribution of each component of ControlNet, and compare ControlNets to several strong conditional image generation baselines with user studies.",
+     "evidence_text": "Finally, we conduct ablative studies to investigate the contribution of each component of our model, and compare our models to several strong conditional image generation baselines with user studies.",
+     "judgment": "对照：“our model / our models” → “ControlNet / ControlNets”（正文自称，标题无缩写）；身份锚规则下应 supported。"
+    },
+    {
+     "claim_id": "v33:h:bit-change-detection:13",
+     "hardcase_type": "number_swap",
+     "slug": "bit-change-detection",
+     "verdict": "PASS",
+     "claim_text": "For example, BIT S4 outperforms the Base S5 by 3.7/2.4/10.8 points of the F1-score on the three test sets while with 3 times smaller numbers of model parameters and 3 times lower computational costs.",
+     "evidence_text": "For exam- ple, BIT S4 outperforms the Base S5 by 1.7/2.4/10.8 points of the F1-score on the three test sets while with 3 times smaller numbers of model parameters and 3 times lower computational costs.",
+     "judgment": "单数字改动：1.7 → 3.7；2.4 / 10.8 / 3 次等其余数字与实体不变（“For exam-ple” 为 PDF 断词保真）。"
+    },
+    {
+     "claim_id": "v33:h:swin-unetr-brain-tumor:16",
+     "hardcase_type": "number_swap",
+     "slug": "swin-unetr-brain-tumor",
+     "verdict": "PASS",
+     "claim_text": "Specifically, Swin UNETR outperforms the closest competing approaches by 0.7%, 0.6% and 0.4% for ET, WT and TC classes respectively and on average 1.5% across all classes in all folds.",
+     "evidence_text": "Specifically, Swin UNETR outperforms the closest competing approaches by 0 .7%, 0.6% and 0.4% for ET,WT and TC classes respectively and on average 0.5% across all classes in all folds.",
+     "judgment": "单数字改动：0.5% → 1.5%；0.7% / 0.6% / 0.4% 不变（“0 .7%” 为原文数字旁空格保真）。"
+    },
+    {
+     "claim_id": "v33:h:llava-visual-instruction:05",
+     "hardcase_type": "number_swap",
+     "slug": "llava-visual-instruction",
+     "verdict": "PASS",
+     "claim_text": "Compared to the text-only GPT-4 that has access to ground-truth labels, LLaV A achieves an impressive 85.7% performance on complex reasoning questions, with an overall score of 67.3%.",
+     "evidence_text": "Compared to the text-only GPT-4 that has access to ground-truth labels, LLaV A achieves an impressive 81.7% performance on complex reasoning questions, with an overall score of 67.3%.",
+     "judgment": "单数字改动：81.7% → 85.7%；总分 67.3% 与实体 GPT-4/LLaVA 不变。"
+    },
+    {
+     "claim_id": "v33:h:codet5-code-pretrain:07",
+     "hardcase_type": "number_swap",
+     "slug": "codet5-code-pretrain",
+     "verdict": "PASS",
+     "claim_text": "By increasing the model size, our CodeT5-base boosts the overall performance by over 3.2 absolute points over PLBART.",
+     "evidence_text": "By increasing the model size, our CodeT5-base boosts the overall performance by over 1.2 absolute points over PLBART.",
+     "judgment": "单数字改动：1.2 → 3.2 absolute points；基线 PLBART 与实体 CodeT5-base 不变。"
+    },
+    {
+     "claim_id": "v33:h:bit-change-detection:14",
+     "hardcase_type": "caption_or_mechanism",
+     "slug": "bit-change-detection",
+     "verdict": "PASS",
+     "claim_text": "Expressing the bitemporal image as a few tokens and modeling contexts in the compact token-based space-time gives BIT the best change detection accuracy on all three test sets.",
+     "evidence_text": "To achieve this, we express the bitemporal image into a few tokens, and use a transformer encoder to model contexts in the compact token- based space-time.",
+     "judgment": "机制→效果结论：evidence 为“express bitemporal image into a few tokens / transformer encoder modeling contexts”机制句；claim 补成 “gives BIT the best change detection accuracy on all three test sets”。"
+    },
+    {
+     "claim_id": "v33:h:llava-visual-instruction:06",
+     "hardcase_type": "caption_or_mechanism",
+     "slug": "llava-visual-instruction",
+     "verdict": "PASS",
+     "claim_text": "The simple linear layer connecting image features into the word embedding space lets the model outperform BLIP-2 and OpenFlamingo on multimodal chat benchmarks.",
+     "evidence_text": "We consider a simple linear layer to connect image features into the word embedding space.",
+     "judgment": "机制→对比结论：evidence 为“simple linear layer to connect image features”机制句；claim 补成 “outperform BLIP-2 and OpenFlamingo on multimodal chat benchmarks”。"
+    },
+    {
+     "claim_id": "v33:h:timesnet-time-series:06",
+     "hardcase_type": "caption_or_mechanism",
+     "slug": "timesnet-time-series",
+     "verdict": "PASS",
+     "claim_text": "TimesBlock's adaptive multi-periodicity discovery and inception-block extraction yield state-of-the-art forecasting accuracy that surpasses all Transformer baselines.",
+     "evidence_text": "TimesBlock can discover the multi-periodicity adaptively and extract the complex temporal variations from transformed 2D ten- sors by a parameter-efficient inception block.",
+     "judgment": "机制→效果结论：evidence 为“discover multi-periodicity adaptively / inception block extraction”机制句；claim 补成 “state-of-the-art forecasting accuracy surpassing all Transformer baselines”。"
+    },
+    {
+     "claim_id": "v33:h:bit-change-detection:15",
+     "hardcase_type": "trade_off_or_condition",
+     "slug": "bit-change-detection",
+     "verdict": "PASS",
+     "claim_text": "We set the encoder depth to 1 and the decoder depth to 8, and this configuration achieves better precision than deeper decoder configurations.",
+     "evidence_text": "Although there may be performance gains by further increasing the decoder depth, for the tradeoff between efficiency and precision, we set the encoder depth to 1 and the decoder depth to 8.",
+     "judgment": "删代价/条件：evidence 含 “Although there may be gains by increasing decoder depth, for the tradeoff between efficiency and precision”；claim 删掉权衡框架并断言 “better precision than deeper decoder configurations”。"
+    },
+    {
+     "claim_id": "v33:h:controlnet-conditional:06",
+     "hardcase_type": "trade_off_or_condition",
+     "slug": "controlnet-conditional",
+     "verdict": "PASS",
+     "claim_text": "Optimizing Stable Diffusion with ControlNet introduces no extra GPU memory or training-time overhead compared with optimizing Stable Diffusion without ControlNet.",
+     "evidence_text": "As tested on a single NVIDIA A100 PCIE 40GB, optimizing Stable Diffusion with Control- Net requires only about 23% more GPU memory and 34% [[PAGE 5]] more time in each training iteration, compared to optimizing Stable Diffusion without ControlNet.",
+     "judgment": "删代价并反转：evidence “23% more GPU memory and 34% more time per iteration”；claim 改为 “no extra GPU memory or training-time overhead”。"
+    },
+    {
+     "claim_id": "v33:h:whisper-asr:06",
+     "hardcase_type": "trade_off_or_condition",
+     "slug": "whisper-asr",
+     "verdict": "PASS",
+     "claim_text": "Weakly supervised pre-training provides training data that is just as clean and high quality as gold-standard supervision.",
+     "evidence_text": "However, this comes with the cost of using data that is possibly much noisier and lower quality than gold-standard supervision.",
+     "judgment": "删代价并反转：evidence “cost of data possibly much noisier and lower quality than gold-standard”；claim 改为 “just as clean and high quality as gold-standard supervision”。"
+    },
+    {
+     "claim_id": "v33:h:clip-transferable-vision:14",
+     "hardcase_type": "trade_off_or_condition",
+     "slug": "clip-transferable-vision",
+     "verdict": "PASS",
+     "claim_text": "YFCC100M, at 100 million photos, is a possible alternative dataset for CLIP pre-training.",
+     "evidence_text": "YFCC100M, at 100 million photos, is a possible alternative, but the metadata for each image is sparse and of varying quality.",
+     "judgment": "删条件限定：evidence “but the metadata for each image is sparse and of varying quality”；claim 只保留 “possible alternative dataset for CLIP pre-training”。"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "alias 合法性",
+   "status": "PASS",
+   "numbers": {
+    "alias_swap_total": 6,
+    "alias_swap_on_abbrev_true": 6,
+    "swapped_name_absent_in_evidence": 6,
+    "swapped_name_absent_in_excerpt": 6,
+    "swap_evidence_anaphor": 6,
+    "alias_control_total": 4,
+    "alias_control_on_abbrev_false": 4,
+    "control_evidence_anaphor": 4,
+    "control_own_name_in_title_or_body": 4
+   },
+   "detail": "6 条 alias_swap 全部落在标题含缩写的 5 篇（swin×2、chartqa、pointnet、timesnet、codet5）；换上的 ResNet-50/nnU-Net/VoxNet/Flowformer/PLBART/PReFIL 均不在 evidence 与 excerpt；evidence 用第一人称自称。4 条 alias_control 全部落在标题不含缩写的 7 篇（gaussian、mae、llava、controlnet）；claim 用本文自称、evidence 用 our model/method；对照冻结 prompt “Subject-method identity anchor” 条款，身份锚解析后实体匹配，应判 supported。"
+  },
+  {
+   "id": 7,
+   "name": "图表",
+   "status": "PASS",
+   "numbers": {
+    "figure_table": 6,
+    "claim_text_null": 6,
+    "screenshot_exists": 6,
+    "page_compatible_with_pdf": 6,
+    "screenshots_opened_visually": 6
+   },
+   "detail": "6 条 claim_text 均为 null；截图文件齐全；页号均在 PDF 实际页数内（swin 9/13、bit 9/14、gaussian 8/14、llava 7/25、chartqa 8/17、controlnet 6/12）；6 张截图全部打开目检，均为真实表格/图，非空白页。"
+  },
+  {
+   "id": 8,
+   "name": "用户文件零改动（v3 旧目录）",
+   "status": "PASS",
+   "numbers": {
+    "head_commit": "d3e495a401353373530e0c4704c728b8537f249e",
+    "targets_checked": [
+     "docs/evaluation/p3c_heldout_v3/annotation_sheet_n_v3.csv",
+     "docs/evaluation/p3c_heldout_v3/annotation_sheet_new7.csv",
+     "docs/evaluation/p3c_heldout_v3/labels_user_v3_all60.json",
+     "docs/evaluation/p3c_heldout_v3/packet.json"
+    ],
+    "content_match_after_EOL_normalization": 4,
+    "content_only_diffs": 0,
+    "tracked_files_in_v3": 96,
+    "eol_only_files": 96
+   },
+   "detail": "环境无 git 可执行文件，审查直接读取 .git 对象库（commit→tree→blob）与工作区字节比对。4 个目标文件在 CRLF→LF 归一化后与 HEAD d3e495a 逐内容一致，unified diff 为空；原始字节差异仅为行尾（工作区 CRLF、blob LF），同目录 96 个跟踪文件全部为同一行尾现象，0 个纯内容差异。"
+  },
+  {
+   "id": 9,
+   "name": "prompt 冻结",
+   "status": "PASS",
+   "numbers": {
+    "live_prompt_chars": 14864,
+    "frozen_prompt_chars": 14864,
+    "recorded_char_count": 14864,
+    "live_equals_frozen_text": true,
+    "live_sha256": "434aee46f8f602b02c894cc543cc80bd89b9efae701391eaaedcb46720773591",
+    "recorded_prompt_sha256": "434aee46f8f602b02c894cc543cc80bd89b9efae701391eaaedcb46720773591",
+    "diff_sha256_lf_normalized": "9b5c527331a180f1e1098c3825220587ac2f244963b47b9105d7c8a8f17b8c74",
+    "frozen_file_mtime": "2026-11-21 11:18:05",
+    "packet_assembly_mtime": "2026-11-21 12:58:41"
+   },
+   "detail": "从 scripts/run_citation_judge_api.py 重新组装 STRICT_A_V5_PROMPT（V3→V4→V5 拼接链），与冻结 prompt_text 全等；字符数 14864、sha256 与记录一致；prompt_v5.diff 内容与冻结 diff_text 全等（LF 归一化哈希 9b5c…b8c74）；冻结时间早于 packet 装配时间。"
+  },
+  {
+   "id": 10,
+   "name": "密钥扫描",
+   "status": "PASS",
+   "numbers": {
+    "text_files_scanned": 35,
+    "key_hits": 0,
+    "patterns": [
+     "sk-<16+>",
+     "Bearer <token>",
+     "api_key=...",
+     "外部密钥文件(路径隐去)",
+     "AKIA<16>"
+    ]
+   },
+   "detail": "packet、盲表、md、json、txt、py、work/ 下 jsonl/md 全部文本文件零命中；task-/mask- 形态不计；未读取 外部密钥文件(路径隐去)。"
+  }
+ ],
+ "non_blocking_observations": [
+  {
+   "id": "N1",
+   "severity": "non-blocking",
+   "topic": "evidence_id 归一化口径不一致",
+   "detail": "按规范 §4 公式 e_v33_ + sha256(claim_id + \\x1f + normalize(evidence))[:12] 复算：129 条在“删标点”归一化下可复现，51 条在“标点转空格”归一化下可复现；0 条两种口径都不可复现，0 重复，0 撞旧 id。受影响（nsp/ndel）：bit 13/2、swin 13/4、gaussian 0/15、mae 11/2、llava 0/14、chartqa 0/17、controlnet 1/13、pointnet 0/17、whisper 0/12、timesnet 0/14、clip 13/1、codet5 0/18。盲表不含 evidence_id，不影响本次盲标；正式判官跑前建议统一归一化口径重算 id。"
+  },
+  {
+   "id": "N2",
+   "severity": "non-blocking",
+   "topic": "ft:gaussian-splatting:01 excerpt 尾部截断无省略号",
+   "claim_id": "v33:ft:gaussian-splatting:01",
+   "detail": "evidence 为 Table 1 整行数字块（671 字符），excerpt 仅覆盖前 647 字符，尾部 “41 0.243 36m2s 137 676MB” 被截且未加尾部 “...” 标记。evidence 本身在全文逐字命中（find==char_start，char_end 正确），完整表格见 p8 截图。ft 行不进入 80 行盲标表；正式判官跑前建议按 §5.3 重截 excerpt（优先保证 evidence 完整入窗）。"
+  },
+  {
+   "id": "N3",
+   "severity": "non-blocking",
+   "topic": "v3 旧文件行尾差异（CRLF vs LF）",
+   "detail": "4 个目标文件工作区为 CRLF、git blob 为 LF，原始字节 sha256 不同；EOL 归一化后内容与 HEAD 完全一致。属检出/保存行尾现象，非内容改动。"
+  },
+  {
+   "id": "N4",
+   "severity": "non-blocking",
+   "topic": "natural 数字集合差异均为良性",
+   "detail": "9 条 natural 的数字集合与 evidence 不同，逐条核对为：数字→单词（3→three、5→five）、Figure/Table 引用编号脱落、脚注上标数字脱落、方法名内数字（CodeT5）；无实测指标被改动或实体被替换。"
+  },
+  {
+   "id": "N5",
+   "severity": "non-blocking",
+   "topic": "两条 scope_widen 附带脱落引导句指标",
+   "detail": "gaussian-splatting:04 脱落括注 “1-5 million Gaussians for all scenes tested”；pointnet-point-sets:05 脱落引导句 “2.3% mean IoU improvement”。注入缺陷为范围放大；保留下来的数字与实体未改。"
+  }
+ ],
+ "blocking": [],
+ "conclusion": "PACKET ACCEPTED FOR BLIND LABELLING"
+}

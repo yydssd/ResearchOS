@@ -1,0 +1,39 @@
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "stats": {
+  "n_claims": 180,
+  "n_figure_table": 6,
+  "layers": {
+   "V": 100,
+   "N": 80
+  },
+  "n_slices": {
+   "natural": 40,
+   "hardcase": 40
+  },
+  "hardcase_types": {
+   "scope_widen": 10,
+   "number_swap": 8,
+   "caption_or_mechanism": 6,
+   "trade_off_or_condition": 6,
+   "alias_swap": 6,
+   "alias_control": 4
+  },
+  "text_files_checked": 12,
+  "claim_overlaps": 0,
+  "evidence_overlaps": 0,
+  "blind_rows": 80,
+  "seeds": {
+   "total": 12,
+   "with_abbrev": 5,
+   "without_abbrev": 7
+  },
+  "prompt_sha256": "434aee46f8f602b02c894cc543cc80bd89b9efae701391eaaedcb46720773591",
+  "schema": "p3c-report-citation-support-heldout-v3.3",
+  "packet_sha256": "87092269317ddc6e4e207ba491c8abed40fc59c4bf7a29e609722c0bd5bed442"
+ },
+ "collided_claims": [],
+ "collided_evidence": []
+}
