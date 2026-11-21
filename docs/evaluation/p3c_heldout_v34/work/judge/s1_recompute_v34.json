@@ -1,0 +1,257 @@
+{
+  "S1_remove_A": {
+    "gate_checks": {
+      "A_v2": {
+        "balanced_accuracy": {
+          "pass": false,
+          "threshold": 0.85,
+          "value": 0.8278
+        },
+        "hardcase_supported_max": {
+          "pass": true,
+          "threshold": 0.2,
+          "value": 0.2
+        },
+        "minority_min": {
+          "pass": true,
+          "threshold": 20,
+          "value": 20
+        },
+        "partial_recall": {
+          "pass": true,
+          "threshold": 0.6,
+          "value": 0.7
+        },
+        "supported_specificity": {
+          "pass": false,
+          "threshold": 0.95,
+          "value": 0.9
+        },
+        "unclear_rate": {
+          "pass": true,
+          "threshold_max": 0.1,
+          "value": 0.0
+        },
+        "unsupported_recall": {
+          "note": "class removed; denominator 0",
+          "pass": false,
+          "threshold": 0.8,
+          "value": null
+        }
+      },
+      "A_v6": {
+        "balanced_accuracy": {
+          "pass": true,
+          "threshold": 0.85,
+          "value": 0.9778
+        },
+        "hardcase_supported_max": {
+          "pass": true,
+          "threshold": 0.2,
+          "value": 0.2
+        },
+        "minority_min": {
+          "pass": true,
+          "threshold": 20,
+          "value": 20
+        },
+        "partial_recall": {
+          "pass": true,
+          "threshold": 0.6,
+          "value": 1.0
+        },
+        "supported_specificity": {
+          "pass": true,
+          "threshold": 0.95,
+          "value": 1.0
+        },
+        "unclear_rate": {
+          "pass": true,
+          "threshold_max": 0.1,
+          "value": 0.0
+        },
+        "unsupported_recall": {
+          "note": "class removed; denominator 0",
+          "pass": false,
+          "threshold": 0.8,
+          "value": null
+        }
+      }
+    },
+    "judges": {
+      "A_v2": {
+        "agree": 57,
+        "agreement": 0.8769,
+        "balanced_accuracy": 0.8278,
+        "gold_dist": {
+          "partial": 20,
+          "supported": 45
+        },
+        "hardcase_n": 25,
+        "hardcase_rate": 0.2,
+        "hardcase_supported": 5,
+        "judge_dist": {
+          "partial": 16,
+          "supported": 45,
+          "unsupported": 4
+        },
+        "minority": 20,
+        "n": 65,
+        "recalls": {
+          "partial": {
+            "correct": 14,
+            "recall": 0.7,
+            "total": 20
+          },
+          "supported": {
+            "correct": 43,
+            "recall": 0.9556,
+            "total": 45
+          },
+          "unsupported": {
+            "correct": 0,
+            "recall": null,
+            "total": 0
+          }
+        },
+        "specificity": {
+          "correct": 18,
+          "ratio": 0.9,
+          "total": 20
+        },
+        "unclear_rate": 0.0
+      },
+      "A_v6": {
+        "agree": 63,
+        "agreement": 0.9692,
+        "balanced_accuracy": 0.9778,
+        "gold_dist": {
+          "partial": 20,
+          "supported": 45
+        },
+        "hardcase_n": 25,
+        "hardcase_rate": 0.2,
+        "hardcase_supported": 5,
+        "judge_dist": {
+          "partial": 22,
+          "supported": 43
+        },
+        "minority": 20,
+        "n": 65,
+        "recalls": {
+          "partial": {
+            "correct": 20,
+            "recall": 1.0,
+            "total": 20
+          },
+          "supported": {
+            "correct": 43,
+            "recall": 0.9556,
+            "total": 45
+          },
+          "unsupported": {
+            "correct": 0,
+            "recall": null,
+            "total": 0
+          }
+        },
+        "specificity": {
+          "correct": 20,
+          "ratio": 1.0,
+          "total": 20
+        },
+        "unclear_rate": 0.0
+      }
+    },
+    "k": 15,
+    "remaining_n": 65
+  },
+  "baseline": {
+    "A_v2": {
+      "agree": 72,
+      "agreement": 0.9,
+      "balanced_accuracy": 0.8852,
+      "gold_dist": {
+        "partial": 20,
+        "supported": 45,
+        "unsupported": 15
+      },
+      "hardcase_n": 40,
+      "hardcase_rate": 0.125,
+      "hardcase_supported": 5,
+      "judge_dist": {
+        "partial": 16,
+        "supported": 45,
+        "unsupported": 19
+      },
+      "minority": 35,
+      "n": 80,
+      "recalls": {
+        "partial": {
+          "correct": 14,
+          "recall": 0.7,
+          "total": 20
+        },
+        "supported": {
+          "correct": 43,
+          "recall": 0.9556,
+          "total": 45
+        },
+        "unsupported": {
+          "correct": 15,
+          "recall": 1.0,
+          "total": 15
+        }
+      },
+      "specificity": {
+        "correct": 33,
+        "ratio": 0.9429,
+        "total": 35
+      },
+      "unclear_rate": 0.0
+    },
+    "A_v6": {
+      "agree": 77,
+      "agreement": 0.9625,
+      "balanced_accuracy": 0.963,
+      "gold_dist": {
+        "partial": 20,
+        "supported": 45,
+        "unsupported": 15
+      },
+      "hardcase_n": 40,
+      "hardcase_rate": 0.125,
+      "hardcase_supported": 5,
+      "judge_dist": {
+        "partial": 23,
+        "supported": 43,
+        "unsupported": 14
+      },
+      "minority": 35,
+      "n": 80,
+      "recalls": {
+        "partial": {
+          "correct": 20,
+          "recall": 1.0,
+          "total": 20
+        },
+        "supported": {
+          "correct": 43,
+          "recall": 0.9556,
+          "total": 45
+        },
+        "unsupported": {
+          "correct": 14,
+          "recall": 0.9333,
+          "total": 15
+        }
+      },
+      "specificity": {
+        "correct": 35,
+        "ratio": 1.0,
+        "total": 35
+      },
+      "unclear_rate": 0.0
+    }
+  }
+}
