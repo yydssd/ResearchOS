@@ -1,2 +1,5 @@
 pdfs/
 text/
+# Sealed until the user finishes the 80-row blind labelling.
+# Unlocking is a deliberate `git add -f`, never automatic.
+work/advisory/
