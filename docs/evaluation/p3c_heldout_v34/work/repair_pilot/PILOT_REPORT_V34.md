@@ -304,16 +304,19 @@ pilot 不构成对上述门禁的重算；pilot 的 30 条 N 层是构造样本�
 负样本按冻结 prompt 的边界分两类，评测口径与计入指标分别处理：
 
 - **P 类（partial 负样本）**：范围抬升、机制升格为结果、条件/成本省略——正是本轮 B 类。实体与主命题完好、仅限定/范围/结论被加宽或升格。这类合法且本轮已被 100% 识别，应计入 `partial_recall` / 非 supported 捕获率，**不应要求 unsupported**。
-- **U 类（unsupported 负样本）**：关键句仍逐字忠实，但摘要段命中 v6 的 unsupported 核心触发器。v3.5 需要另建这类硬负，触发器与示例如下（**示例、未入包**，素材取自现有 12 篇）：
+- **U 类（unsupported 负样本）**：`key_sentence` 必须是 evidence 的逐字连续子串，claim 与 evidence 的全部偏差只能位于摘要段 `summary_span`，由摘要段命中 v6 的 unsupported 核心触发器。v3.5 需要另建这类硬负；以下示例均为 **示例、未入包**，素材取自现有 12 篇。
 
-| U 触发器 | 示例句（未入包） | 落点依据 |
-|---|---|---|
-| Central absent number（evidence 中不存在的具体数字/操作点） | 素材 DETR：evidence 仅称在 COCO 上对比 Faster R-CNN 基线。示例：“DETR reaches 52.1% mAP on COCO, 8 points above the Faster R-CNN baseline.” | 52.1% 与 8 分在 evidence/excerpt 中均不存在 → 核心缺失数字 → unsupported |
-| Central absent number | 素材 VITS：evidence 仅述 VAE 潜变量连接支撑端到端学习。示例：“VITS improves mean opinion score by 0.18 MOS over Tacotron2 on LJSpeech.” | 0.18 MOS 与该对比在 evidence 中不存在 → unsupported |
-| 换比较基线（不同 baseline） | 素材 LightGCN：evidence 相对 NGCF 约 16.0% 相对提升。示例：“LightGCN outperforms Matrix Factorization (MF) by about 16.0% under the same experimental setting.” | 基线被换成 MF，evidence 基线为 NGCF → comparison mismatch → unsupported |
-| 换比较基线 | 素材 RoBERTa：evidence “improving over XLNet by 0.4 points (EM) and 0.6 points (F1)”。示例：“On the SQuAD v2.0 development set, RoBERTa improves over BERT-large by 0.4 points (EM) and 0.6 points (F1).” | 基线换成 BERT-large，evidence 为 XLNet → unsupported |
-| 反转核心谓词方向 | 素材 Diffusion Policy：evidence “diffusion policy has higher computational costs and inference latency compared to simpler methods like LSTM-GMM.” 示例：“Diffusion Policy has lower computational cost and inference latency than simpler methods such as LSTM-GMM.” | 成本/延迟方向反转 → core direction reversal → unsupported |
-| 反转核心谓词方向 | 素材 SlowFast：evidence “our model (79.8%) is 5.9% absolutely better than the previous best result of this kind (73.9%).” 示例：“Our model (79.8%) is 5.9% absolutely worse than the previous best result of this kind (73.9%).” | 优劣方向反转 → unsupported |
+**U 类建样硬规则**：`key_sentence` 必须是 evidence 的逐字连续子串；claim 与 evidence 的全部偏差必须位于关键句之外的 `summary_span`；任何关键句内的数字/实体/基线/方向改动都不算 U 类，算 **A 类变异**，不得进入正式包。
+
+| U 触发器（可行性排序） | 示例句（关键句 / 摘要段归属，未入包） | 落点依据 | 是否满足抽取式原则 |
+|---|---|---|---|
+| **central absent number**（最干净路径） | 素材 DETR：关键句逐字保留 “We evaluate DETR on one of the most popular object detection datasets, COCO [24], against a very competitive Faster R-CNN baseline [37].”；摘要段：“DETR reaches 52.1% mAP on COCO, 8 points above the Faster R-CNN baseline.” | 52.1% 与 8 分在 evidence/excerpt 中均不存在，编造的具体数字只出现在摘要段 → central absent number | **合规（待建样验证）** |
+| **central absent number**（最干净路径） | 素材 VITS：关键句逐字保留 “Using a variational autoencoder (VAE) (Kingma & Welling, 2014), we connect two modules of TTS systems through latent variables to enable efficient end-to-end learning.”；摘要段：“VITS improves mean opinion score by 0.18 MOS over Tacotron2 on LJSpeech.” | 0.18 MOS 与该对比在 evidence 中不存在，缺失数字只在摘要段 → central absent number | **合规（待建样验证）** |
+| **baseline swap（仅摘要段，需 pilot 验证）** | 素材 RoBERTa：关键句逐字保留 “On the SQuAD v2.0 development set, RoBERTa sets a new state-of-the-art, improving over XLNet by 0.4 points (EM) and 0.6 points (F1).”；摘要段：“this gain is measured against BERT-large.” | 摘要段把比较基线说成 BERT-large，与 evidence 基线 XLNet 矛盾；基线矛盾位于摘要段、未改关键句 → 预期 comparison mismatch，但易被当作次级限定缺失而回落 partial | **合规待验证 / 预期易回落 partial** |
+| baseline swap 反例（不合规） | 素材 LightGCN：句内把基线写成 MF（“LightGCN outperforms Matrix Factorization (MF) by about 16.0% under the same experimental setting.”）；素材 RoBERTa：关键句内把 XLNet 换成 BERT-large。 | 基线被改在承载结果的同一句/关键句内，不是摘要段失真 | **不合规**：基线被改在关键句内，属 A 类关键句变异；按抽取式原则不得作为 U 类，只能作为 adversarial mutation 另案讨论 |
+| **direction reversal（高风险，不建议作为 U 类）** | 不提供合规建样句。候选思路：关键句逐字保留 SlowFast “our model (79.8%) is 5.9% absolutely better than the previous best result of this kind (73.9%).”，摘要段把方向说反。 | 关键句已断言 “better”，摘要段再说 “worse” 会使整条 claim 自相矛盾；真实合成报告不会同句正反并陈。核心谓词方向以逐字关键句为准，摘要段的反向从句只构成次级矛盾断言，按冻结边界更可能回落 partial，而非 unsupported；成本/延迟方向反转还会先落入 cost 条款的 partial 路径。 | **不建议作为 U 类**：语义自相矛盾 + 易回落 partial；旧成本/优劣反转示例（Diffusion Policy 成本反转、SlowFast 优劣反转）均为不合规 A 类变异，仅作 adversarial mutation 另案讨论 |
+
+**可行性排序**：central absent number（摘要段编造具体数字）为最干净的 U 类路径；baseline swap 仅放在摘要段需 pilot 验证、预期易回落 partial；direction reversal 仅摘要段高风险，当前判断不建议作为 U 类。这决定 v3.5 的 U 类规模可能小于 15，**不要预设必须凑满 15 条**。
 
 **不需要改 v6 prompt。** 把范围抬升/机制升格从 partial 升到 unsupported，会与冻结的 partial 定义正面冲突，压缩 partial 类的判定空间，并压低 `partial_recall`；风险大于收益。第 10 节路线 B（改判官边界）在本节被修正为：**不改 prompt，靠 P/U 两类负样本分别对应既有边界**。
 
