@@ -17,6 +17,8 @@
 | 3 | 子型全中（2/2 或 3/3，双判官一致） | ≥1 个子型 | v6 三子型全中；v2 三子型全未中 | — | **未达** |
 | 4 | 两判官一致率 | 参考项 | 0/8（0.0000） | — | 参考 |
 
+**注**：本表「不稳定」指跨 profile 不一致；按主判 v6 单侧为 8/8 稳定。口径区分见 §10。
+
 **总体结论：不稳定。** A v6 把 8 条全部判为 `unsupported`；A v2 把 8 条全部回落为 `partial`，无一条 `unsupported`，亦无一条 `supported`。失败模式单一且集中：**v2 侧 partial 回落**；不存在 supported 漏放，也不存在被当作次级成本（显存/参数/训练时间/延迟）或机制升格的误判。本结果仅作 v3.5 修法信号，**不据此改 v3.4 gold、不重跑正式判官、不自动建 v3.5 包**。
 
 ---
@@ -163,7 +165,7 @@
 ## 8. 对 v3.5 的含义（不稳定口径下）
 
 1. **本批 `u_pilot_packet.json` 只作为 P 类 + 重建控制之外的 U 类候选素材，不得直接当 v3.5 正式包；U 类硬负需在口径稳定后另建。** 全部 `PILOT_ONLY`，gold/effective 不变。
-2. **U 类正式规模不应预设必须凑 15。** 本批 8 条在双判官口径下仅 v6 单侧命中；在 v6/v2 升级边界未对齐前，可稳定双判的 U 类规模可能明显小于 15。
+2. **U 类正式规模不应预设必须凑 15。** 本批 8 条在双判官口径下仅 v6 单侧命中；在 v6/v2 升级边界未对齐前，可稳定双判的 U 类规模可能明显小于 15。若按 v6 单侧口径，本批 8/8 已达标，规模瓶颈不在构造而在是否要求跨 profile 一致。
 3. **central absent number 是 v6 侧最干净的 U 触发器**（三子型全中、0 supported、0 次级成本/机制误判），但不能仅凭 v6 单侧结果扩量；下一步应先在更大样本上复核 v2 对「缺失编造头条数字」的边界，再决定 v3.5 U 类口径。
 4. **不改 v6/v2 冻结 prompt。** 按 addendum 第 12 节结论，把范围抬升/缺失数字直接升为 unsupported 会与 partial 定义正面冲突并压低 partial 类；本 pilot 不做 prompt 改动，也不据此重跑正式判官。
 5. 后续若扩量（本次不执行、不自动建包）：
@@ -188,3 +190,33 @@
 - 构建校验：`u_validation.json`，`total=8`，`counts={U1:3, U2:3, U3:2}`，`errors=[]`，`distinct_slugs=7`。
 - 聚合：`u_score.json`；稳定判据字段 `stability.stable=false`。
 - 正式包 sha256 复核：`f056e09525d7916eef057bfb45d2947462477df0f49256d03cf32d104ef5d14d`（未变）。
+
+---
+
+## 10. 判据口径：primary-stable 与 cross-profile-unstable
+
+### 10.1 两份冻结 profile 的 unsupported 定义差异（来源核对）
+
+- **`strict-a-v2`**（来源：`scripts/run_citation_judge_api.py` → `PROMPT_PROFILES["strict-a-v2"]`，即 `STRICT_A_V2_PROMPT`；sha256 `687e7af86dbeeddc417ffad9e1c248ae317848856ea84d4065595be40584b64b`）：unsupported 仅覆盖四类——实体不匹配（不同方法/模型/数据集/对象）、数字或方向与证据矛盾、比较基线不同、证据完全没有所断言的事实。**未包含**「缺失一个 evidence/excerpt 中不存在的具体数字/操作点」这条触发器；在实体匹配、方向不矛盾的前提下，一个不矛盾的缺失数量或比较按其边界只能记 `quantity=missing` → `partial`。
+- **`strict-a-v6`**（来源：`docs/evaluation/p3c_heldout_v34/prompt/prompt_v6_frozen.json` 的 `prompt_text`，与 `strict-a-v6` 内联常量字节一致；sha256 `0a99be2280d534a19ef779b835fe87f631022b9630d4ca94e7637d93c60db46c`）：在上述核心触发器之外新增 **central absent number** 条款——claim 断言一个 evidence/excerpt 中不存在、且无法从摘录表格或图中读到的具体数值操作点（阈值/设定/头条指标）→ `quantity=missing` → **unsupported，not partial**；该条款同时列入 v6 末尾「Retained core triggers」清单（entity swap；headline main-result number mismatch；central absent numeric operating point；caption-only comparative；core direction reversal）。
+
+### 10.2 本批 8 条在两份口径下的归属
+
+本批 8 条的编造数字不与证据矛盾（证据里没有该数字，而非给出相反数字），关键句事实在 evidence 中存在，实体匹配。因此两份口径的落点如下：
+
+| 口径 | 实测 | 判定标签 | 含义 |
+|---|---|---|---|
+| A v6（primary，central absent number 规则在档） | 8/8 unsupported；0 supported；0 cost/mechanism 误判 | **primary-stable** | 按 v6 单一口径，central absent number 构造路径稳定可用 |
+| A v2（配对，无 central absent number 规则） | 0/8 unsupported；8/8 partial；0 supported | **cross-profile-unstable（预期）** | v2 规则集缺少该触发器，落 partial 是规则缺失导致的预期差异，不是判官误判 |
+
+跨判官一致率 0/8 只说明两份 profile 不同代（v2 不含 V4 起的 absent operating point 规则），不说明构造前后不一致。
+
+### 10.3 决策含义
+
+1. **若 v3.5 沿用 v3.4 门禁策略**（`primary_judge=A_v6`，A v2 仅作配对证据记录）：U 类**可用**；gold 必须按 v6 单一口径定义，A v2 的分歧只记录、不作为通过条件，也不据此把 U 类条目从 gold 剔除。
+2. **若 v3.5 要求两判官一致或 AI 双标共识**：U 类会因 profile 代差被大量判为分歧，可稳定双判的规模会缩小；需先做一次 profile 对齐评审（明确 absent numeric operating point 是否进入共同 unsupported 边界），再定 U 类规模。
+3. **不为跨判官一致去改构造或改 prompt。** 本批构造已通过抽取式硬规则校验；v6/v2 冻结 prompt 均不改。
+
+### 10.4 口径结论
+
+本批 8 条**不是构造失败，也不是判官误判**：v6 按在档规则命中 unsupported，v2 因规则集缺失只能记 partial。§1/§6 中「不稳定」一词仅指 **cross-profile-unstable（跨 profile 不一致）**；按主判 v6 单侧口径，本批为 8/8 primary-stable。
