@@ -5651,7 +5651,7 @@
   },
   {
    "claim_id": "v34:n:roberta-robust-pretraining:02",
-   "claim_text": "Of the selected tokens, 80% are replaced with [MASK], 10% are left unchanged, and 10% are replaced by a randomly selected vocabulary token.",
+   "claim_text": "Among the tokens chosen for replacement, 80% are assigned the [MASK] token, 10% keep their original form, and the remaining 10% receive a token picked at random from the vocabulary.",
    "evidence_id": "e_v34_9b65e3a20b3e",
    "evidence_text": "Of the selected tokens, 80% are replaced with [MASK], 10% are left unchanged, and 10% are replaced by a randomly selected vo- cabulary token.",
    "evidence_kind": "text",

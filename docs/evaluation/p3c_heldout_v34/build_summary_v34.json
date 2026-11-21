@@ -1,6 +1,6 @@
 {
  "schema": "p3c-heldout-v3.4-build",
- "packet_sha256": "870b42ebc2f3ac6a0194dc8e1118f6e2d029305fa22fadd7ba2a1012a0d35e9b",
+ "packet_sha256": "70af63a48e102c7fc3778e380a396fcd2bccbb24f5819599746ba94d83c6df63",
  "selected": {
   "V": 100,
   "N": 80,
@@ -95,7 +95,7 @@
  "blind_sheet": {
   "rows": 80,
   "shuffle_seed": 20261121,
-  "sha256": "d0027996a5aabf6c4f681ebc6e845c44b5654106eb0528d7774d04dac349163c"
+  "sha256": "5816c54b8d94e0f19c51cc3a4418ceb1dab941c8e3cc2cef25ca9d3de51be990"
  },
  "checks": {
   "quota": "exact",
@@ -103,6 +103,16 @@
   "unique_evidence_id": true,
   "cross_packet_zero_overlap": true,
   "blind_sheet_empty_labels": true,
+  "v_layer_all_verbatim": true,
+  "n_layer_all_not_verbatim": true,
   "validator_ok": true
+ },
+ "verbatim_check": {
+  "v_total": 100,
+  "v_verbatim": 100,
+  "v_supported": 100,
+  "n_total": 80,
+  "n_verbatim": 0,
+  "n_not_verbatim": 80
  }
 }

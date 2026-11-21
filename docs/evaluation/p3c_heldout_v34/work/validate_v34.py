@@ -28,6 +28,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = Path(HERE).parent
 REPO = Path(ROOT).parents[2]
 
+sys.path.insert(0, str(REPO / "src"))
+from research_os.reporting.verbatim_identity import decide_verbatim_support  # noqa: E402
+
 REQUIRED_FIELDS = (
     "claim_id", "claim_text", "evidence_id", "evidence_text", "evidence_kind",
     "source_title", "source_local_path", "source_excerpt", "char_start", "char_end",
@@ -179,6 +182,30 @@ def main() -> int:
             fail(f"{slug} N={n} outside [4,8]")
         if v + n > 20:
             fail(f"{slug} total {v+n} > 20")
+
+    # ---- verbatim identity via decide_verbatim_support ----
+    # Fixed v3.4 contract: V 100/100 short-circuit as verbatim_identity/supported;
+    # the whole N layer (natural + hardcase, 80) must NOT short-circuit — every
+    # N claim goes to the semantic judge.
+    v_decisions = [decide_verbatim_support(c) for c in claims if c.get("layer") == "V"]
+    n_decisions = [decide_verbatim_support(c) for c in claims if c.get("layer") == "N"]
+    verbatim_check = {
+        "v_total": len(v_decisions),
+        "v_verbatim": sum(d.verbatim for d in v_decisions),
+        "v_supported": sum(d.label == "supported" and d.reason == "verbatim_identity" for d in v_decisions),
+        "n_total": len(n_decisions),
+        "n_verbatim": sum(d.verbatim for d in n_decisions),
+        "n_not_verbatim": sum(d.reason == "not_verbatim" for d in n_decisions),
+    }
+    stats["verbatim_check"] = verbatim_check
+    for d in v_decisions:
+        if not (d.verbatim and d.label == "supported" and d.reason == "verbatim_identity"):
+            fail(f"{d.claim_id}: V decide_verbatim not verbatim_identity (reason={d.reason})")
+    for d in n_decisions:
+        if d.verbatim:
+            fail(f"{d.claim_id}: N layer short-circuits as verbatim (must go to semantic judge)")
+        if d.reason != "not_verbatim":
+            fail(f"{d.claim_id}: N decide_verbatim reason={d.reason} (expected not_verbatim)")
 
     # ---- verbatim spans + excerpt ----
     seeds_path = ROOT / "seeds_v34.json"
@@ -402,6 +429,7 @@ def main() -> int:
             "claim_entity_hits": stats.get("claim_entity_hits", 0),
             "rule": "normalized exact equality fail; LCS>=20 with digit fail; LCS>=20 boilerplate-only warning; old-seed entity whole-word match in claim_text fail",
         }
+        summary["verbatim_check"] = stats.get("verbatim_check", {})
         summary["checks"] = {
             "quota": "exact" if not any("!=" in e or "outside" in e or "under" in e for e in errors) else "mismatch",
             "unique_claim_id": True,
@@ -410,6 +438,8 @@ def main() -> int:
             and stats.get("evidence_overlaps", 0) == 0
             and stats.get("claim_entity_hits", 0) == 0,
             "blind_sheet_empty_labels": not any("label" in e for e in errors),
+            "v_layer_all_verbatim": stats.get("verbatim_check", {}).get("v_verbatim") == 100,
+            "n_layer_all_not_verbatim": stats.get("verbatim_check", {}).get("n_verbatim") == 0,
             "validator_ok": not errors,
         }
         summary["packet_sha256"] = packet_sha

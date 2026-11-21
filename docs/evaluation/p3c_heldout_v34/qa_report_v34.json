@@ -21,6 +21,14 @@
    "alias_swap": 6,
    "number_swap": 8
   },
+  "verbatim_check": {
+   "v_total": 100,
+   "v_verbatim": 100,
+   "v_supported": 100,
+   "n_total": 80,
+   "n_verbatim": 0,
+   "n_not_verbatim": 80
+  },
   "text_files_checked": 12,
   "claim_overlaps": 0,
   "evidence_overlaps": 0,
@@ -33,9 +41,9 @@
    "without_abbrev": 6
   },
   "alias_control_pairs": 4,
-  "distinct_claim_openers": 62,
+  "distinct_claim_openers": 63,
   "schema": "p3c-report-citation-support-heldout-v3.4",
-  "packet_sha256": "870b42ebc2f3ac6a0194dc8e1118f6e2d029305fa22fadd7ba2a1012a0d35e9b"
+  "packet_sha256": "70af63a48e102c7fc3778e380a396fcd2bccbb24f5819599746ba94d83c6df63"
  },
  "collided_claims": [],
  "collided_evidence": [],

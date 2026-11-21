@@ -9,15 +9,15 @@
 
 | 产物 | 路径 | 大小 / 指纹 |
 |---|---|---|
-| packet | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\packet.json` | 486,714 B；sha256 `870b42ebc2f3ac6a0194dc8e1118f6e2d029305fa22fadd7ba2a1012a0d35e9b` |
+| packet | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\packet.json` | 486,756 B；sha256 `70af63a48e102c7fc3778e380a396fcd2bccbb24f5819599746ba94d83c6df63` |
 | 构建摘要 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\build_summary_v34.json` | 2,112 B |
-| 盲标表 CSV | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\annotation_sheet_n_v34.csv` | sha256 `d0027996a5aabf6c4f681ebc6e845c44b5654106eb0528d7774d04dac349163c`；打乱种子 `20261121`；`risk_tags`/`label`/`notes` 全空 |
+| 盲标表 CSV | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\annotation_sheet_n_v34.csv` | sha256 `5816c54b8d94e0f19c51cc3a4418ceb1dab941c8e3cc2cef25ca9d3de51be990`；打乱种子 `20261121`；`risk_tags`/`label`/`notes` 全空 |
 | 盲标说明 MD | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\annotation_sheet_n_v34.md` | 1,845 B |
 | QA 报告 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\qa_report_v34.json` | 2,489 B |
 | 校验脚本 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\work\validate_v34.py` | — |
 | 装配脚本 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\work\assemble_v34.py`、`work\build_packet_v34.py` | — |
 | 选题计划 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\work\plan_v34.py` | 80 条 authored claim_text 与证据引用 |
-| 单元测试 | `D:\ResearchOS\tests\unit\test_p3c_v34_packet.py` | 8 项离线断言（配额、逐字、盲表卫生、指纹一致、截图、validator 复跑） |
+| 单元测试 | `D:\ResearchOS\tests\unit\test_p3c_v34_packet.py` | 9 项离线断言（配额、V 逐字、N 全部非逐字、盲表卫生、指纹一致、截图、validator 复跑） |
 | 截图目录 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\figure_table\` | 6 张 PNG（335,927–418,215 B） |
 
 复现命令（PowerShell，Python `D:\Anaconda\python.exe`）：
@@ -91,10 +91,10 @@ alias_swap 仅落在标题含缩写的 6 篇（SegFormer、Diffusion Policy、Li
 
 ## 3. V 层逐字校验
 
-- V 层 100 条：`verbatim=true`、`identity_reason=verbatim_identity`、`report_mode=extractive`、`slice=text_verbatim`，逐条与 `evidence_text` 做归一化（小写 → 去标点/中文标点 → 空白折叠）比对，**100/100 相等，非逐字 0 条**。
+- V 层 100 条：`verbatim=true`、`identity_reason=verbatim_identity`、`report_mode=extractive`、`slice=text_verbatim`；逐条经 `decide_verbatim_support` 判定，**100/100 `verbatim=true`、`label=supported`、`reason=verbatim_identity`**，非逐字 0 条。
 - 证据偏移：180 条 claims 的 `evidence_text` 均在源文本 `char_start` 处命中，`char_end = char_start + len(evidence_text)`，偏移错误 0 条；`source_excerpt` 居中窗口规则匹配失败 0 条；`context_sentence` 均可在源文本中逐字定位。
 - V 层 claim 词数 ≥12，不足 12 词 0 条。
-- N 层 80 条：`verbatim=false`、`identity_reason=not_verbatim`、`report_mode=llm`，与 V 层口径分离。
+- N 层 80 条（natural 40 + hardcase 40）：`verbatim=false`、`identity_reason=not_verbatim`、`report_mode=llm`；逐条经 `decide_verbatim_support` 判定，**逐字短路 0 条、`reason=not_verbatim` 80 条**，全部进入语义判官，不经短路支持。该校验为 v3.4 固定口径，校验器与单元测试均有硬断言。
 
 ## 4. Hardcase 缺陷逐条登记
 
@@ -215,7 +215,7 @@ alias_swap 仅落在标题含缩写的 6 篇（SegFormer、Diffusion Policy、Li
 
 ## 8. 句式多样性与上下文
 
-- claim 首词（归一化后） distinct 数：**62**（≥5 种句式的要求通过）；高频首词：the 36、in 18、we 15、our 13、on 12、for 7、because 4、to 4。
+- claim 首词（归一化后） distinct 数：**63**（≥5 种句式的要求通过）；高频首词：the 36、in 18、we 15、our 13、on 12、for 7、because 4、to 4、compared 4、as 3。
 - `context_before` / `context_after` 缺失：0 / 0；`context_missing=false` 180 条。前后句由整文句子边界扫描切分，小数标点（如 40.6、76.3%）与缩写处不断句；2 条邻居为章节标题残片（`Result Analysis.`、`5.2. Ablation Experiments …`），不影响判读。
 - `source_excerpt` 覆盖证据句前后窗口（前 250 / 后 350 字符，上限 900），180 条均可在 excerpt 内找到 evidence_text。
 
@@ -227,11 +227,12 @@ alias_swap 仅落在标题含缩写的 6 篇（SegFormer、Diffusion Policy、Li
 4. `report_index` 按 slug × layer 连续。
 5. per-slug 边界：V 4–10、N 4–8、总量 ≤20。
 6. 证据偏移与 excerpt：evidence 在 `char_start` 命中、`char_end` 闭合；excerpt 窗口规则；`context_sentence` 原文可定位；V 层归一化逐字相等；V 层 ≥12 词。
-7. 四包去重：精确相等、含数字 LCS、旧实体整词命中、包内重复 claim。
-8. 盲表：表头精确匹配、无禁列（含 `verbatim`/`identity_reason`）、80 行、ID 集合一致、`label`/`notes`/`risk_tags` 全空、layer=N、已打乱。
-9. figure_table：`claim_text=null`、截图落盘、id 格式合法。
-10. 种子：12 篇；标题含缩写 6 / 不含 6；pdf sha256 无重复；alias_swap 只在含缩写篇、alias_control 只在不含缩写篇。
-11. schema 声明 `p3c-report-citation-support-heldout-v3.4`。
+7. decide_verbatim 身份判定：V 100/100 `verbatim=true` 且 `supported/verbatim_identity`；N 80/80 `not_verbatim`，逐字短路 0 条（固定口径，校验器硬失败项）。
+8. 四包去重：精确相等、含数字 LCS、旧实体整词命中、包内重复 claim。
+9. 盲表：表头精确匹配、无禁列（含 `verbatim`/`identity_reason`）、80 行、ID 集合一致、`label`/`notes`/`risk_tags` 全空、layer=N、已打乱。
+10. figure_table：`claim_text=null`、截图落盘、id 格式合法。
+11. 种子：12 篇；标题含缩写 6 / 不含 6；pdf sha256 无重复；alias_swap 只在含缩写篇、alias_control 只在不含缩写篇。
+12. schema 声明 `p3c-report-citation-support-heldout-v3.4`。
 
 **未通过项：无。** qa_report `errors=[]`、`warnings=[]`。
 

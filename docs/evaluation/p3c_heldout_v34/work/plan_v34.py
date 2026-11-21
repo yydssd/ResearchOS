@@ -251,7 +251,7 @@ N_PLAN = {
         ("natural", None, ("result_sentences", 4),
          "Further improvements are observed across all downstream tasks, validating the importance of data size and diversity in pretraining; RoBERTa is pretrained for longer, increasing pretraining steps from 100K to 300K and then to 500K."),
         ("natural", None, ("mechanism_or_caption", 2),
-         "Of the selected tokens, 80% are replaced with [MASK], 10% are left unchanged, and 10% are replaced by a randomly selected vocabulary token."),
+         "Among the tokens chosen for replacement, 80% are assigned the [MASK] token, 10% keep their original form, and the remaining 10% receive a token picked at random from the vocabulary."),
         ("natural", None, ("tradeoff_or_condition", 2),
          "Because the DOC-SENTENCES format results in variable batch sizes, FULL-SENTENCES are used in the remainder of the experiments for easier comparison with related work."),
         ("hardcase", "alias_swap", ("own_name_sentences", 1),

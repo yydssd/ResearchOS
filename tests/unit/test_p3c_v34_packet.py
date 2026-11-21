@@ -106,7 +106,18 @@ def test_v_layer_verbatim_via_decide_verbatim_support() -> None:
     decisions = [decide_verbatim_support(c) for c in v_claims]
     assert all(d.verbatim for d in decisions)
     assert all(d.label == "supported" and d.reason == "verbatim_identity" for d in decisions)
-    # hardcases carry an identifiable defect, so none may short-circuit as verbatim
+
+
+def test_n_layer_all_not_verbatim() -> None:
+    # Fixed v3.4 contract: every N claim (natural + hardcase, 80) goes to the
+    # semantic judge; none may short-circuit as a verbatim copy of its evidence.
+    claims = _packet()["claims"]
+    n_claims = [c for c in claims if c["layer"] == "N"]
+    assert len(n_claims) == 80
+    decisions = [decide_verbatim_support(c) for c in n_claims]
+    assert not any(d.verbatim for d in decisions)
+    assert all(d.reason == "not_verbatim" for d in decisions)
+    # hardcases carry an identifiable defect, so none may short-circuit either
     hardcases = [c for c in claims if c["slice"] == "hardcase"]
     assert all(not decide_verbatim_support(c).verbatim for c in hardcases)
 
