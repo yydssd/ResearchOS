@@ -272,3 +272,56 @@ pilot 不构成对上述门禁的重算；pilot 的 30 条 N 层是构造样本�
 | N 层逐条表（机器生成） | `pilot_n_table.md` |
 | 基线门禁对照 | `work/judge/gate_eval_v34.json`（正式目录，只读） |
 | 原文窗口核对 | `text/<slug>.txt`（12 篇，只读） |
+
+---
+
+## 12. 口径校正与复判（addendum）
+
+> 本节为事后口径校正，**不改动第 5–7 节的原始标签分布、逐条表与判官理由**；所列数字仍来自 `pilot_score.json` 与两判官 labels 文件。本节结论用于修正第 1 节“未通过固定标准”的判读口径。
+
+### 12.1 原门槛为何失效：不是判官错，也不是构造失败
+
+冻结 `strict-a-v6` prompt 的标签边界明文把本轮 B 类命中的三类失真归入 `partial`（来源：`prompt_v6_frozen.json` 的 universal / mechanism / cost 条款，对应 `scripts/run_citation_judge_api.py` 内 `STRICT_A_V6_PROMPT` 原文）：
+
+- **全称量词 / 有界全称去边界（universal 条款）**：claim 用 all/every/any/always 对任务、数据集、方法或设置作全称覆盖，而 evidence（含 excerpt）未在同一范围上量化时，限定词缺失 → `partial`；有界全称（tested/reported set、指定分数、具名任务）一旦去掉边界、把范围放宽 → `partial`。
+- **机制升格为结果（mechanism 条款）**：窗口只有机制/设计/动机句、没有实测结果数字时，claim 把它升格为结果、最高级或具名基线对比，实体匹配自身方法且无相反具体结果/数字 → `partial`；仅凭流畅措辞不得给 supported。
+- **成本/省略（cost 条款）**：实体、比较与主命题完好时，丢掉次级成本/ downside/trade-off，或否定一个不大的次级开销（显存、参数、训练时间）→ `partial`。
+
+本轮 15 条 B 类（`scope_widen` / `mechanism_as_result` / `condition_or_cost_omitted` / `cross_dataset_generalization`）在**构造完全合规**（关键句逐字、实体与主结果数字未换、极性未反转）的前提下，按 v6 上述定义**本就应落 `partial`，不可能落 `unsupported`**。因此把“B 类 unsupported ≥10/15”设为门槛，是**预期标签设错**：门槛要求判官走到一条 prompt 明确划给 partial 的路径。判官给 partial 与冻结边界一致；构造侧关键句也无失真。
+
+### 12.2 复判表（只换判读口径，不改原始数据）
+
+| 项 | 原始结果（不变） | 校正后判读 |
+|---|---|---|
+| V 控制层 | A v6 100/100 supported；A v2 100/100 supported | **通过**（确定性短路行为符合预期） |
+| 重建 15 条 | A v6 14 supported / 1 partial；A v2 13 supported / 2 partial | **重建保真信号成立（主判 v6 14/15）**；v2 的两条 partial 见 12.4 |
+| B 类 15 条 | 两判官均 0 unsupported、15 partial、0 supported | **过度断言 100% 被识别**（非 supported 捕获率 15/15 = 1.0000）；按冻结边界归 partial，**pilot 未产生 unsupported 负样本** |
+
+**校正后结论**：重建保真信号成立（v6）；B 类过度断言 100% 被识别，但按冻结边界归 partial，pilot 未产生 unsupported 负样本。原第 1 节“未通过”仅指**原定 unsupported 门槛未达**，不代表构造失败，也不代表判官误判。
+
+### 12.3 对 v3.5 的设计含义：负样本必须分 P 类 / U 类，不能混
+
+负样本按冻结 prompt 的边界分两类，评测口径与计入指标分别处理：
+
+- **P 类（partial 负样本）**：范围抬升、机制升格为结果、条件/成本省略——正是本轮 B 类。实体与主命题完好、仅限定/范围/结论被加宽或升格。这类合法且本轮已被 100% 识别，应计入 `partial_recall` / 非 supported 捕获率，**不应要求 unsupported**。
+- **U 类（unsupported 负样本）**：关键句仍逐字忠实，但摘要段命中 v6 的 unsupported 核心触发器。v3.5 需要另建这类硬负，触发器与示例如下（**示例、未入包**，素材取自现有 12 篇）：
+
+| U 触发器 | 示例句（未入包） | 落点依据 |
+|---|---|---|
+| Central absent number（evidence 中不存在的具体数字/操作点） | 素材 DETR：evidence 仅称在 COCO 上对比 Faster R-CNN 基线。示例：“DETR reaches 52.1% mAP on COCO, 8 points above the Faster R-CNN baseline.” | 52.1% 与 8 分在 evidence/excerpt 中均不存在 → 核心缺失数字 → unsupported |
+| Central absent number | 素材 VITS：evidence 仅述 VAE 潜变量连接支撑端到端学习。示例：“VITS improves mean opinion score by 0.18 MOS over Tacotron2 on LJSpeech.” | 0.18 MOS 与该对比在 evidence 中不存在 → unsupported |
+| 换比较基线（不同 baseline） | 素材 LightGCN：evidence 相对 NGCF 约 16.0% 相对提升。示例：“LightGCN outperforms Matrix Factorization (MF) by about 16.0% under the same experimental setting.” | 基线被换成 MF，evidence 基线为 NGCF → comparison mismatch → unsupported |
+| 换比较基线 | 素材 RoBERTa：evidence “improving over XLNet by 0.4 points (EM) and 0.6 points (F1)”。示例：“On the SQuAD v2.0 development set, RoBERTa improves over BERT-large by 0.4 points (EM) and 0.6 points (F1).” | 基线换成 BERT-large，evidence 为 XLNet → unsupported |
+| 反转核心谓词方向 | 素材 Diffusion Policy：evidence “diffusion policy has higher computational costs and inference latency compared to simpler methods like LSTM-GMM.” 示例：“Diffusion Policy has lower computational cost and inference latency than simpler methods such as LSTM-GMM.” | 成本/延迟方向反转 → core direction reversal → unsupported |
+| 反转核心谓词方向 | 素材 SlowFast：evidence “our model (79.8%) is 5.9% absolutely better than the previous best result of this kind (73.9%).” 示例：“Our model (79.8%) is 5.9% absolutely worse than the previous best result of this kind (73.9%).” | 优劣方向反转 → unsupported |
+
+**不需要改 v6 prompt。** 把范围抬升/机制升格从 partial 升到 unsupported，会与冻结的 partial 定义正面冲突，压缩 partial 类的判定空间，并压低 `partial_recall`；风险大于收益。第 10 节路线 B（改判官边界）在本节被修正为：**不改 prompt，靠 P/U 两类负样本分别对应既有边界**。
+
+### 12.4 重建控制的两条修正建议（保留 7.2 事实，不改判官结论）
+
+- `pilot:r:chinchilla-compute-optimal-llm:04`：excerpt 紧随的 caveat 写明 Chinchilla 用 4× 更多数据、可能存在 train/test 泄漏，按 footnote/caveat 规则该比较必落 partial。重建摘要应**显式写入这条 caveat**（数据量与泄漏警示），或在不损上下文的前提下把 excerpt 缩窄到关键句；不能靠“再加一句中性复述”消除降分。
+- `pilot:r:slowfast-video-recognition:05`：v6/v2 对“无 ImageNet 预训练”属于背景设定还是承重限定存在分歧。重建摘要应**显式带上该同口径限定**（无 ImageNet 预训练的同口径比较），作为 v3.5 两判官口径对齐项。
+
+### 12.5 候选 packet 的定位
+
+`pilot_packet.json` 只作为 **P 类负样本 + 重建控制的候选素材**，不得直接当 v3.5 正式包；U 类（12.3 触发器）需按上述口径另建。pilot 全部条目保持 `PILOT_ONLY`，v3.4 provisional gold 与 `effective=false` 状态不变，不并入正式统计。
