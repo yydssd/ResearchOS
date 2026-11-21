@@ -1,0 +1,138 @@
+{
+  "comparable_to_v33_human_gold": false,
+  "coverage": {
+    "complete": true,
+    "n_layer": 80,
+    "scored": 80,
+    "unlabeled": 0,
+    "unlabeled_ids": []
+  },
+  "evidence_class": "PROVISIONAL_AI_GOLD",
+  "gold_provenance": {
+    "effective": false,
+    "evidence_class": "PROVISIONAL_AI_GOLD",
+    "human_confirmed": false,
+    "labeler": "independent_agents",
+    "status": "AI_CONSENSUS_PROVISIONAL"
+  },
+  "judges": {
+    "A_v2": {
+      "checks": {
+        "balanced_accuracy": {
+          "pass": true,
+          "threshold": 0.85,
+          "value": 0.8852
+        },
+        "partial_recall": {
+          "pass": true,
+          "threshold": 0.6,
+          "value": 0.7
+        },
+        "supported_specificity": {
+          "pass": false,
+          "threshold": 0.95,
+          "value": 0.9429
+        },
+        "unclear_rate": {
+          "pass": true,
+          "threshold_max": 0.1,
+          "value": 0.0
+        },
+        "unsupported_recall": {
+          "pass": true,
+          "threshold": 0.8,
+          "value": 1.0
+        }
+      },
+      "hardcase_supported": {
+        "count": 5,
+        "n": 40,
+        "rate": 0.125
+      },
+      "hardcase_trigger": false,
+      "metric_failures": [
+        "supported_specificity"
+      ],
+      "minority_labeled": 35,
+      "minority_threshold_met": true,
+      "n": 80
+    },
+    "A_v6": {
+      "checks": {
+        "balanced_accuracy": {
+          "pass": true,
+          "threshold": 0.85,
+          "value": 0.963
+        },
+        "partial_recall": {
+          "pass": true,
+          "threshold": 0.6,
+          "value": 1.0
+        },
+        "supported_specificity": {
+          "pass": true,
+          "threshold": 0.95,
+          "value": 1.0
+        },
+        "unclear_rate": {
+          "pass": true,
+          "threshold_max": 0.1,
+          "value": 0.0
+        },
+        "unsupported_recall": {
+          "pass": true,
+          "threshold": 0.8,
+          "value": 0.9333
+        }
+      },
+      "hardcase_supported": {
+        "count": 5,
+        "n": 40,
+        "rate": 0.125
+      },
+      "hardcase_trigger": false,
+      "metric_failures": [],
+      "minority_labeled": 35,
+      "minority_threshold_met": true,
+      "n": 80
+    }
+  },
+  "mode": "mechanical application of pre-registered gate_policy_proposal.md to provisional AI gold",
+  "overall_status": "PASS",
+  "primary_judge": "A_v6",
+  "provisional": true,
+  "reasons": [],
+  "schema": "p3c-heldout-v3.4-provisional-gate-eval-v1",
+  "structural": {
+    "hardcase_known_supported_rate": 0.125,
+    "hardcase_n": 40,
+    "hardcase_supported_count": 5,
+    "hardcase_trigger_known": false,
+    "minority_total_possible": 35,
+    "minority_total_possible_met": true
+  },
+  "thresholds": {
+    "balanced_accuracy": 0.85,
+    "hardcase_supported_max": 0.2,
+    "minority_min": 20,
+    "partial_recall": 0.6,
+    "supported_specificity": 0.95,
+    "unclear_rate_max": 0.1,
+    "unsupported_recall": 0.8,
+    "v_agreement": 0.98,
+    "v_supported_rate": 1.0
+  },
+  "v_layer": {
+    "agreement": {
+      "note": "deterministic short-circuit construction check; not an independent judge.",
+      "pass": true,
+      "threshold": 0.98,
+      "value": 1.0
+    },
+    "supported_rate": {
+      "pass": true,
+      "threshold": 1.0,
+      "value": 1.0
+    }
+  }
+}

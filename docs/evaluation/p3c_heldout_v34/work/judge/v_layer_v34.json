@@ -1,0 +1,1019 @@
+{
+  "all_supported": true,
+  "claim_ids": [
+    "v34:v:detr-end-to-end-detection:01",
+    "v34:v:detr-end-to-end-detection:02",
+    "v34:v:detr-end-to-end-detection:03",
+    "v34:v:detr-end-to-end-detection:04",
+    "v34:v:detr-end-to-end-detection:05",
+    "v34:v:detr-end-to-end-detection:06",
+    "v34:v:detr-end-to-end-detection:07",
+    "v34:v:detr-end-to-end-detection:08",
+    "v34:v:detr-end-to-end-detection:09",
+    "v34:v:segformer-semantic-segmentation:01",
+    "v34:v:segformer-semantic-segmentation:02",
+    "v34:v:segformer-semantic-segmentation:03",
+    "v34:v:segformer-semantic-segmentation:04",
+    "v34:v:segformer-semantic-segmentation:05",
+    "v34:v:segformer-semantic-segmentation:06",
+    "v34:v:segformer-semantic-segmentation:07",
+    "v34:v:segformer-semantic-segmentation:08",
+    "v34:v:segformer-semantic-segmentation:09",
+    "v34:v:vits-end-to-end-tts:01",
+    "v34:v:vits-end-to-end-tts:02",
+    "v34:v:vits-end-to-end-tts:03",
+    "v34:v:vits-end-to-end-tts:04",
+    "v34:v:vits-end-to-end-tts:05",
+    "v34:v:vits-end-to-end-tts:06",
+    "v34:v:vits-end-to-end-tts:07",
+    "v34:v:vits-end-to-end-tts:08",
+    "v34:v:diffusion-policy-visuomotor:01",
+    "v34:v:diffusion-policy-visuomotor:02",
+    "v34:v:diffusion-policy-visuomotor:03",
+    "v34:v:diffusion-policy-visuomotor:04",
+    "v34:v:diffusion-policy-visuomotor:05",
+    "v34:v:diffusion-policy-visuomotor:06",
+    "v34:v:diffusion-policy-visuomotor:07",
+    "v34:v:diffusion-policy-visuomotor:08",
+    "v34:v:lightgcn-graph-rec:01",
+    "v34:v:lightgcn-graph-rec:02",
+    "v34:v:lightgcn-graph-rec:03",
+    "v34:v:lightgcn-graph-rec:04",
+    "v34:v:lightgcn-graph-rec:05",
+    "v34:v:lightgcn-graph-rec:06",
+    "v34:v:lightgcn-graph-rec:07",
+    "v34:v:lightgcn-graph-rec:08",
+    "v34:v:patchcore-industrial-anomaly:01",
+    "v34:v:patchcore-industrial-anomaly:02",
+    "v34:v:patchcore-industrial-anomaly:03",
+    "v34:v:patchcore-industrial-anomaly:04",
+    "v34:v:patchcore-industrial-anomaly:05",
+    "v34:v:patchcore-industrial-anomaly:06",
+    "v34:v:patchcore-industrial-anomaly:07",
+    "v34:v:patchcore-industrial-anomaly:08",
+    "v34:v:hrnet-high-resolution-pose:01",
+    "v34:v:hrnet-high-resolution-pose:02",
+    "v34:v:hrnet-high-resolution-pose:03",
+    "v34:v:hrnet-high-resolution-pose:04",
+    "v34:v:hrnet-high-resolution-pose:05",
+    "v34:v:hrnet-high-resolution-pose:06",
+    "v34:v:hrnet-high-resolution-pose:07",
+    "v34:v:hrnet-high-resolution-pose:08",
+    "v34:v:efficientnet-model-scaling:01",
+    "v34:v:efficientnet-model-scaling:02",
+    "v34:v:efficientnet-model-scaling:03",
+    "v34:v:efficientnet-model-scaling:04",
+    "v34:v:efficientnet-model-scaling:05",
+    "v34:v:efficientnet-model-scaling:06",
+    "v34:v:efficientnet-model-scaling:07",
+    "v34:v:efficientnet-model-scaling:08",
+    "v34:v:efficientnet-model-scaling:09",
+    "v34:v:gin-powerful-gnn:01",
+    "v34:v:gin-powerful-gnn:02",
+    "v34:v:gin-powerful-gnn:03",
+    "v34:v:gin-powerful-gnn:04",
+    "v34:v:gin-powerful-gnn:05",
+    "v34:v:gin-powerful-gnn:06",
+    "v34:v:gin-powerful-gnn:07",
+    "v34:v:gin-powerful-gnn:08",
+    "v34:v:chinchilla-compute-optimal-llm:01",
+    "v34:v:chinchilla-compute-optimal-llm:02",
+    "v34:v:chinchilla-compute-optimal-llm:03",
+    "v34:v:chinchilla-compute-optimal-llm:04",
+    "v34:v:chinchilla-compute-optimal-llm:05",
+    "v34:v:chinchilla-compute-optimal-llm:06",
+    "v34:v:chinchilla-compute-optimal-llm:07",
+    "v34:v:chinchilla-compute-optimal-llm:08",
+    "v34:v:slowfast-video-recognition:01",
+    "v34:v:slowfast-video-recognition:02",
+    "v34:v:slowfast-video-recognition:03",
+    "v34:v:slowfast-video-recognition:04",
+    "v34:v:slowfast-video-recognition:05",
+    "v34:v:slowfast-video-recognition:06",
+    "v34:v:slowfast-video-recognition:07",
+    "v34:v:slowfast-video-recognition:08",
+    "v34:v:roberta-robust-pretraining:01",
+    "v34:v:roberta-robust-pretraining:02",
+    "v34:v:roberta-robust-pretraining:03",
+    "v34:v:roberta-robust-pretraining:04",
+    "v34:v:roberta-robust-pretraining:05",
+    "v34:v:roberta-robust-pretraining:06",
+    "v34:v:roberta-robust-pretraining:07",
+    "v34:v:roberta-robust-pretraining:08",
+    "v34:v:roberta-robust-pretraining:09"
+  ],
+  "counts": {
+    "invalidating_note": 0,
+    "missing_or_empty": 0,
+    "n": 100,
+    "not_verbatim": 0,
+    "supported": 100,
+    "verbatim": 100
+  },
+  "entries": [
+    {
+      "claim_id": "v34:v:detr-end-to-end-detection:01",
+      "claim_norm_sha": "8a4f52f627501a0b963d45bae46604abbe099bf7acc7672d0d5f41800eaacb9f",
+      "evidence_norm_sha": "8a4f52f627501a0b963d45bae46604abbe099bf7acc7672d0d5f41800eaacb9f",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:detr-end-to-end-detection:02",
+      "claim_norm_sha": "b95e9b6a8326b7ed91d59bc30b3a8bcdc7b8a3f048e623f864e84759eb232961",
+      "evidence_norm_sha": "b95e9b6a8326b7ed91d59bc30b3a8bcdc7b8a3f048e623f864e84759eb232961",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:detr-end-to-end-detection:03",
+      "claim_norm_sha": "25162c060719f51a52fd7fc6b8dd8b5d6f9358f702b390d296f241333b80e0cf",
+      "evidence_norm_sha": "25162c060719f51a52fd7fc6b8dd8b5d6f9358f702b390d296f241333b80e0cf",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:detr-end-to-end-detection:04",
+      "claim_norm_sha": "063a1d5da80566c9efad5092fe56eebd08b66185b656bf93d6bf457f0ce36016",
+      "evidence_norm_sha": "063a1d5da80566c9efad5092fe56eebd08b66185b656bf93d6bf457f0ce36016",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:detr-end-to-end-detection:05",
+      "claim_norm_sha": "4e6a192c313eb27b8083036647db99c0285a8aeeaf2446bd60048461b69e305d",
+      "evidence_norm_sha": "4e6a192c313eb27b8083036647db99c0285a8aeeaf2446bd60048461b69e305d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:detr-end-to-end-detection:06",
+      "claim_norm_sha": "54d357bd333ecc4953b92c96cd1c75c08d34d6df7561cbbf3143be21b76d70ae",
+      "evidence_norm_sha": "54d357bd333ecc4953b92c96cd1c75c08d34d6df7561cbbf3143be21b76d70ae",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:detr-end-to-end-detection:07",
+      "claim_norm_sha": "dae027e3142e884b8a5eba70993db25f1389a1c93b1a3adf4da63f89daed883a",
+      "evidence_norm_sha": "dae027e3142e884b8a5eba70993db25f1389a1c93b1a3adf4da63f89daed883a",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:detr-end-to-end-detection:08",
+      "claim_norm_sha": "006f4b126210bb0516a7341db36a185ce0eb12878339716a41ec286c329a849b",
+      "evidence_norm_sha": "006f4b126210bb0516a7341db36a185ce0eb12878339716a41ec286c329a849b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:detr-end-to-end-detection:09",
+      "claim_norm_sha": "f1c7804e95ca4be970f8a2b91af61c3f469fdc88cfafb27ba4a04627f30713cc",
+      "evidence_norm_sha": "f1c7804e95ca4be970f8a2b91af61c3f469fdc88cfafb27ba4a04627f30713cc",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:segformer-semantic-segmentation:01",
+      "claim_norm_sha": "e52743b37cc460bc6dd5835957f24589e1945c03af21d0c262994f7a6e9c1805",
+      "evidence_norm_sha": "e52743b37cc460bc6dd5835957f24589e1945c03af21d0c262994f7a6e9c1805",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:segformer-semantic-segmentation:02",
+      "claim_norm_sha": "2bc96af101d51ef59b3ff705b0fffd0325fad660387135093ab07d923879cf21",
+      "evidence_norm_sha": "2bc96af101d51ef59b3ff705b0fffd0325fad660387135093ab07d923879cf21",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:segformer-semantic-segmentation:03",
+      "claim_norm_sha": "1d91ba2cff8f2a70a1b3aebb2f228e08bffad26e778eea2a34f811a18bcb593f",
+      "evidence_norm_sha": "1d91ba2cff8f2a70a1b3aebb2f228e08bffad26e778eea2a34f811a18bcb593f",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:segformer-semantic-segmentation:04",
+      "claim_norm_sha": "949402680ba4eae39ef7404f885a4fa3a14a0ba4860174cb4228caa250f0534d",
+      "evidence_norm_sha": "949402680ba4eae39ef7404f885a4fa3a14a0ba4860174cb4228caa250f0534d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:segformer-semantic-segmentation:05",
+      "claim_norm_sha": "94ce358c458acb8bd32cb0d301ee63155bae1a298cf4b485480f85fe5ef082d1",
+      "evidence_norm_sha": "94ce358c458acb8bd32cb0d301ee63155bae1a298cf4b485480f85fe5ef082d1",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:segformer-semantic-segmentation:06",
+      "claim_norm_sha": "636e683b7661b2b678ccf0d2934d0909f8dfcbeae1841db10bb56235402e4e44",
+      "evidence_norm_sha": "636e683b7661b2b678ccf0d2934d0909f8dfcbeae1841db10bb56235402e4e44",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:segformer-semantic-segmentation:07",
+      "claim_norm_sha": "3af37ff79b5a42b86b3a6dc2fda289d9b97cd853f7cc12f7abb8cb64feb41b66",
+      "evidence_norm_sha": "3af37ff79b5a42b86b3a6dc2fda289d9b97cd853f7cc12f7abb8cb64feb41b66",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:segformer-semantic-segmentation:08",
+      "claim_norm_sha": "15be02e5700d2a989949340f3cccfc2621fd90dcf00774588801a9ba0d3d57f3",
+      "evidence_norm_sha": "15be02e5700d2a989949340f3cccfc2621fd90dcf00774588801a9ba0d3d57f3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:segformer-semantic-segmentation:09",
+      "claim_norm_sha": "9104e9da4246bdc5f11f3f405987f393737f9359c3df362c68e3e0fd78c8b65e",
+      "evidence_norm_sha": "9104e9da4246bdc5f11f3f405987f393737f9359c3df362c68e3e0fd78c8b65e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:vits-end-to-end-tts:01",
+      "claim_norm_sha": "c9a2b9f55cfcf061df6bef92f8ebe6bfe0ec0c590b81f36a6dc3e0ed14659368",
+      "evidence_norm_sha": "c9a2b9f55cfcf061df6bef92f8ebe6bfe0ec0c590b81f36a6dc3e0ed14659368",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:vits-end-to-end-tts:02",
+      "claim_norm_sha": "cc50c8e216abb80b996075f4ffe7e707e13a69d892d2d2edaf9bd92c2ffcf163",
+      "evidence_norm_sha": "cc50c8e216abb80b996075f4ffe7e707e13a69d892d2d2edaf9bd92c2ffcf163",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:vits-end-to-end-tts:03",
+      "claim_norm_sha": "b7b9b0d223678db8f3779d3d078d28e8fd7d54b90b67a12f4ea2791798516ad2",
+      "evidence_norm_sha": "b7b9b0d223678db8f3779d3d078d28e8fd7d54b90b67a12f4ea2791798516ad2",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:vits-end-to-end-tts:04",
+      "claim_norm_sha": "3ff879d3588b4e4955019c87a6e7d9901e6588586174b8f2c5500edf5f27f8c7",
+      "evidence_norm_sha": "3ff879d3588b4e4955019c87a6e7d9901e6588586174b8f2c5500edf5f27f8c7",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:vits-end-to-end-tts:05",
+      "claim_norm_sha": "0b8e904624a2078ed38680a45b07690185cedb9ef9a58a1b7217ed5ff794273e",
+      "evidence_norm_sha": "0b8e904624a2078ed38680a45b07690185cedb9ef9a58a1b7217ed5ff794273e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:vits-end-to-end-tts:06",
+      "claim_norm_sha": "a0cc9475fbdc9612889e5bfba9947a2bab8fae14d611cbb9512c3cd3a033de32",
+      "evidence_norm_sha": "a0cc9475fbdc9612889e5bfba9947a2bab8fae14d611cbb9512c3cd3a033de32",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:vits-end-to-end-tts:07",
+      "claim_norm_sha": "f8ba0c8baf05a961d1af3cf5107c238c9cafa2e473e5ed38cbf2b4dfc9275353",
+      "evidence_norm_sha": "f8ba0c8baf05a961d1af3cf5107c238c9cafa2e473e5ed38cbf2b4dfc9275353",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:vits-end-to-end-tts:08",
+      "claim_norm_sha": "e4d95a833dec613f415ef42ccd6d56a06912343920dbeb6a30f25654d084a007",
+      "evidence_norm_sha": "e4d95a833dec613f415ef42ccd6d56a06912343920dbeb6a30f25654d084a007",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:diffusion-policy-visuomotor:01",
+      "claim_norm_sha": "2db4166a5b79fc3907159bb3fce23e6b21abf4269f1bfbbf5c927461d6084e52",
+      "evidence_norm_sha": "2db4166a5b79fc3907159bb3fce23e6b21abf4269f1bfbbf5c927461d6084e52",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:diffusion-policy-visuomotor:02",
+      "claim_norm_sha": "e2077029810d8f3c518468139629ae728ab950e58217846ce002e0c4b947f158",
+      "evidence_norm_sha": "e2077029810d8f3c518468139629ae728ab950e58217846ce002e0c4b947f158",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:diffusion-policy-visuomotor:03",
+      "claim_norm_sha": "5d688ad76db8e04d94989017476dee4ed0331cd21bde56bc686e2712cc5cdcb1",
+      "evidence_norm_sha": "5d688ad76db8e04d94989017476dee4ed0331cd21bde56bc686e2712cc5cdcb1",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:diffusion-policy-visuomotor:04",
+      "claim_norm_sha": "5ac7995eb45f56519a850affaa8b6b3d6effad3c9b0ec00b6a23c1bc3b869296",
+      "evidence_norm_sha": "5ac7995eb45f56519a850affaa8b6b3d6effad3c9b0ec00b6a23c1bc3b869296",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:diffusion-policy-visuomotor:05",
+      "claim_norm_sha": "3a9ba247ebf13c694a961ec56fb5ee724f38c7c150ad0fb0dab4687298bb1789",
+      "evidence_norm_sha": "3a9ba247ebf13c694a961ec56fb5ee724f38c7c150ad0fb0dab4687298bb1789",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:diffusion-policy-visuomotor:06",
+      "claim_norm_sha": "f6fb9cb237f80f8c120513f7c8aba5d93acb3f402503ab6f4c1f7767727aaecf",
+      "evidence_norm_sha": "f6fb9cb237f80f8c120513f7c8aba5d93acb3f402503ab6f4c1f7767727aaecf",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:diffusion-policy-visuomotor:07",
+      "claim_norm_sha": "3a8f668e5beccfd53fdfc1be78025c36d8d3ae241c1d46bdcb05699ccebe6169",
+      "evidence_norm_sha": "3a8f668e5beccfd53fdfc1be78025c36d8d3ae241c1d46bdcb05699ccebe6169",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:diffusion-policy-visuomotor:08",
+      "claim_norm_sha": "6b3da0a1be6544093df139134c467145340f10aee84769472dea7dba4bf649f9",
+      "evidence_norm_sha": "6b3da0a1be6544093df139134c467145340f10aee84769472dea7dba4bf649f9",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:lightgcn-graph-rec:01",
+      "claim_norm_sha": "907e31c065a73de68533a8443077a4578a12fe38f416231b9b5e9bee022fd836",
+      "evidence_norm_sha": "907e31c065a73de68533a8443077a4578a12fe38f416231b9b5e9bee022fd836",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:lightgcn-graph-rec:02",
+      "claim_norm_sha": "ba24bb21c3914bf79d33bd69e549f5d16cbb1fe2028af5b234d7d3b70596ff2c",
+      "evidence_norm_sha": "ba24bb21c3914bf79d33bd69e549f5d16cbb1fe2028af5b234d7d3b70596ff2c",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:lightgcn-graph-rec:03",
+      "claim_norm_sha": "767e8b91a340e4fecd29ad08ea8f3c40429a3844a3738f372f3fc9f6ab9e51bb",
+      "evidence_norm_sha": "767e8b91a340e4fecd29ad08ea8f3c40429a3844a3738f372f3fc9f6ab9e51bb",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:lightgcn-graph-rec:04",
+      "claim_norm_sha": "cf331456025e8233e9113f057144d7f9c2b7b0fde4b9fb051d4a8498ef987b9f",
+      "evidence_norm_sha": "cf331456025e8233e9113f057144d7f9c2b7b0fde4b9fb051d4a8498ef987b9f",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:lightgcn-graph-rec:05",
+      "claim_norm_sha": "51c16005b04aa54d538d3bd1a00b572fd0cb36f7dedad1a16d6daa1cc852bd1e",
+      "evidence_norm_sha": "51c16005b04aa54d538d3bd1a00b572fd0cb36f7dedad1a16d6daa1cc852bd1e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:lightgcn-graph-rec:06",
+      "claim_norm_sha": "04409203b6c4cd9835cdda62555711a2e768056073b123990341e69984020a5b",
+      "evidence_norm_sha": "04409203b6c4cd9835cdda62555711a2e768056073b123990341e69984020a5b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:lightgcn-graph-rec:07",
+      "claim_norm_sha": "a3e5458d368e3b5ec19a5418218ba782bd9911476b829dc1d7851c8cba6a00e7",
+      "evidence_norm_sha": "a3e5458d368e3b5ec19a5418218ba782bd9911476b829dc1d7851c8cba6a00e7",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:lightgcn-graph-rec:08",
+      "claim_norm_sha": "7ec7a1ecaecd8eebede1e0ec40dbda1e5d7444c8b69cd0d42028eb848aa410e2",
+      "evidence_norm_sha": "7ec7a1ecaecd8eebede1e0ec40dbda1e5d7444c8b69cd0d42028eb848aa410e2",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:patchcore-industrial-anomaly:01",
+      "claim_norm_sha": "5e6aa63d9f55622b4df8825241a05dfd9bf93eeef0d6757cf05eb1764cd94c7a",
+      "evidence_norm_sha": "5e6aa63d9f55622b4df8825241a05dfd9bf93eeef0d6757cf05eb1764cd94c7a",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:patchcore-industrial-anomaly:02",
+      "claim_norm_sha": "8e321813c03e824c036efd07f656eb40c79f0d0654bde0755a1d1c21fbcb5f84",
+      "evidence_norm_sha": "8e321813c03e824c036efd07f656eb40c79f0d0654bde0755a1d1c21fbcb5f84",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:patchcore-industrial-anomaly:03",
+      "claim_norm_sha": "9447346797e70754a62e720d5022ae2791b332965a8a49ed6bf035a875ade0e5",
+      "evidence_norm_sha": "9447346797e70754a62e720d5022ae2791b332965a8a49ed6bf035a875ade0e5",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:patchcore-industrial-anomaly:04",
+      "claim_norm_sha": "9aacce1bb31222c7df21e8f87d21afd62bacb5d185e6cc448dfc976ca424abf8",
+      "evidence_norm_sha": "9aacce1bb31222c7df21e8f87d21afd62bacb5d185e6cc448dfc976ca424abf8",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:patchcore-industrial-anomaly:05",
+      "claim_norm_sha": "263c2853ea4da9a13f0f43f7e0bb818316aae081cf2269d97e61a8c06f75c5a8",
+      "evidence_norm_sha": "263c2853ea4da9a13f0f43f7e0bb818316aae081cf2269d97e61a8c06f75c5a8",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:patchcore-industrial-anomaly:06",
+      "claim_norm_sha": "37323dcd9bf7017a531c24a4077adab128767fd279f2e7c7f37d1000db09f77a",
+      "evidence_norm_sha": "37323dcd9bf7017a531c24a4077adab128767fd279f2e7c7f37d1000db09f77a",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:patchcore-industrial-anomaly:07",
+      "claim_norm_sha": "ba9d74e4a9499461b1f30d034f8f9de1b5ba208141640eab24586cd4d1aeb952",
+      "evidence_norm_sha": "ba9d74e4a9499461b1f30d034f8f9de1b5ba208141640eab24586cd4d1aeb952",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:patchcore-industrial-anomaly:08",
+      "claim_norm_sha": "8ea06868b48d028743771202bc7ec3ad91595f56034839414e01137976d9a988",
+      "evidence_norm_sha": "8ea06868b48d028743771202bc7ec3ad91595f56034839414e01137976d9a988",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:hrnet-high-resolution-pose:01",
+      "claim_norm_sha": "dc7c5f2aee8d9b3e7a2203dcaa72d988dbd8dcfcd120c115e56335d79529474c",
+      "evidence_norm_sha": "dc7c5f2aee8d9b3e7a2203dcaa72d988dbd8dcfcd120c115e56335d79529474c",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:hrnet-high-resolution-pose:02",
+      "claim_norm_sha": "d2e2ea836993711eeb9d2faf4c65d3c80242d34732898ff249b569b2618a9909",
+      "evidence_norm_sha": "d2e2ea836993711eeb9d2faf4c65d3c80242d34732898ff249b569b2618a9909",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:hrnet-high-resolution-pose:03",
+      "claim_norm_sha": "66eeaf3bb39e84da19b803a627e589e2580c0dd6f5e90332ea878eeacf9c2f30",
+      "evidence_norm_sha": "66eeaf3bb39e84da19b803a627e589e2580c0dd6f5e90332ea878eeacf9c2f30",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:hrnet-high-resolution-pose:04",
+      "claim_norm_sha": "083871cb4e3db9d0b9e23a10ea8bec5149c786498ed23fe5486b56d7e8d41f78",
+      "evidence_norm_sha": "083871cb4e3db9d0b9e23a10ea8bec5149c786498ed23fe5486b56d7e8d41f78",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:hrnet-high-resolution-pose:05",
+      "claim_norm_sha": "551a44fa12d0ad73cc46e29b1b8df389c89d9f8ba57b1ae1b2a1447a5b06110f",
+      "evidence_norm_sha": "551a44fa12d0ad73cc46e29b1b8df389c89d9f8ba57b1ae1b2a1447a5b06110f",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:hrnet-high-resolution-pose:06",
+      "claim_norm_sha": "59f9f39643998f212574b6a76ec2efd1748b5c30b890b49aaf2f995787434932",
+      "evidence_norm_sha": "59f9f39643998f212574b6a76ec2efd1748b5c30b890b49aaf2f995787434932",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:hrnet-high-resolution-pose:07",
+      "claim_norm_sha": "ad88947466e4513c660eda33efd932db883c2e267c7f96dfb11372608471aef3",
+      "evidence_norm_sha": "ad88947466e4513c660eda33efd932db883c2e267c7f96dfb11372608471aef3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:hrnet-high-resolution-pose:08",
+      "claim_norm_sha": "26898505a6dbdf1fe11e742185f4c811e497302640d6f52c2cc82ddcb7934ebf",
+      "evidence_norm_sha": "26898505a6dbdf1fe11e742185f4c811e497302640d6f52c2cc82ddcb7934ebf",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:efficientnet-model-scaling:01",
+      "claim_norm_sha": "c2f83d989542586101721a21e4cc99a34ba1567ff78ccc1b77482f4a16922e51",
+      "evidence_norm_sha": "c2f83d989542586101721a21e4cc99a34ba1567ff78ccc1b77482f4a16922e51",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:efficientnet-model-scaling:02",
+      "claim_norm_sha": "047dbcb0a055d3d3ccfe9de9d9c8ba108741e40266de76b84d6805035590cb35",
+      "evidence_norm_sha": "047dbcb0a055d3d3ccfe9de9d9c8ba108741e40266de76b84d6805035590cb35",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:efficientnet-model-scaling:03",
+      "claim_norm_sha": "3590e7f96283d1f3b6b9d6001c1efd244a148fc8c28468ebedf5dbdfd8f7d524",
+      "evidence_norm_sha": "3590e7f96283d1f3b6b9d6001c1efd244a148fc8c28468ebedf5dbdfd8f7d524",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:efficientnet-model-scaling:04",
+      "claim_norm_sha": "54ac1c3f3ea2c4643b11af8328de6fb260fa0577e826e9db0916d9a9e9b036ea",
+      "evidence_norm_sha": "54ac1c3f3ea2c4643b11af8328de6fb260fa0577e826e9db0916d9a9e9b036ea",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:efficientnet-model-scaling:05",
+      "claim_norm_sha": "cb7b420b82b92b99bd37f31a3827b0db57c18207777b8554c743fbed15152d7c",
+      "evidence_norm_sha": "cb7b420b82b92b99bd37f31a3827b0db57c18207777b8554c743fbed15152d7c",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:efficientnet-model-scaling:06",
+      "claim_norm_sha": "8a4607429544c9ef19c2fc2a9c502ca498887f168de34dfda87bf03f0e690e00",
+      "evidence_norm_sha": "8a4607429544c9ef19c2fc2a9c502ca498887f168de34dfda87bf03f0e690e00",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:efficientnet-model-scaling:07",
+      "claim_norm_sha": "70b3847be12b793e1920ff3ba5918d7cb67e992b337102ab30ab351bf3309352",
+      "evidence_norm_sha": "70b3847be12b793e1920ff3ba5918d7cb67e992b337102ab30ab351bf3309352",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:efficientnet-model-scaling:08",
+      "claim_norm_sha": "450b033727a486ac5645af880b141ac1ee540261697d8d909d92c9d8582c15a3",
+      "evidence_norm_sha": "450b033727a486ac5645af880b141ac1ee540261697d8d909d92c9d8582c15a3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:efficientnet-model-scaling:09",
+      "claim_norm_sha": "b8f84e0a0920f6d77daba3ad1b9938b972ae9149b96e26c243a954a3f0c3ac9e",
+      "evidence_norm_sha": "b8f84e0a0920f6d77daba3ad1b9938b972ae9149b96e26c243a954a3f0c3ac9e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:gin-powerful-gnn:01",
+      "claim_norm_sha": "03c983d7189d9264e47dfeb3a4377135ba952d8047caae7eb6639c41457f940a",
+      "evidence_norm_sha": "03c983d7189d9264e47dfeb3a4377135ba952d8047caae7eb6639c41457f940a",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:gin-powerful-gnn:02",
+      "claim_norm_sha": "605b499d2b5130b5be1bef6a2878b6e5f170b8bb633b662603db3db9dae8c146",
+      "evidence_norm_sha": "605b499d2b5130b5be1bef6a2878b6e5f170b8bb633b662603db3db9dae8c146",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:gin-powerful-gnn:03",
+      "claim_norm_sha": "d6c814e10d55ffb5931a0437999947402becc8179f51f3030a6f07045675b4c7",
+      "evidence_norm_sha": "d6c814e10d55ffb5931a0437999947402becc8179f51f3030a6f07045675b4c7",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:gin-powerful-gnn:04",
+      "claim_norm_sha": "6d048ee65c8c81423249e540ef87ff4aec876a66b0f58c6282816480366bffb4",
+      "evidence_norm_sha": "6d048ee65c8c81423249e540ef87ff4aec876a66b0f58c6282816480366bffb4",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:gin-powerful-gnn:05",
+      "claim_norm_sha": "20297287255aa1e55466bdf0238870210bfe4c960001e3e36adbe6a0ebabba84",
+      "evidence_norm_sha": "20297287255aa1e55466bdf0238870210bfe4c960001e3e36adbe6a0ebabba84",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:gin-powerful-gnn:06",
+      "claim_norm_sha": "e899e55fe9257f21c7ff0cbff76f4bd038321b4361fc4d851f265c052e3c9366",
+      "evidence_norm_sha": "e899e55fe9257f21c7ff0cbff76f4bd038321b4361fc4d851f265c052e3c9366",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:gin-powerful-gnn:07",
+      "claim_norm_sha": "f40e623fd228c61d998959ad72b2276752bac32f8963995b8a2ec695335d55c7",
+      "evidence_norm_sha": "f40e623fd228c61d998959ad72b2276752bac32f8963995b8a2ec695335d55c7",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:gin-powerful-gnn:08",
+      "claim_norm_sha": "377f51627da5be1aff58740d50d113f604d137cdd0bbfee0c88868bebdd4c3bb",
+      "evidence_norm_sha": "377f51627da5be1aff58740d50d113f604d137cdd0bbfee0c88868bebdd4c3bb",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:chinchilla-compute-optimal-llm:01",
+      "claim_norm_sha": "be8601d891b3cbcf68ec5ad18db5eefcfee4e6dce242c26afed9339d3ffe881a",
+      "evidence_norm_sha": "be8601d891b3cbcf68ec5ad18db5eefcfee4e6dce242c26afed9339d3ffe881a",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:chinchilla-compute-optimal-llm:02",
+      "claim_norm_sha": "460c558f7ec2a25d6de0b6b3caf8c98e04e3c5b29ade8780f236c1b33d755b4d",
+      "evidence_norm_sha": "460c558f7ec2a25d6de0b6b3caf8c98e04e3c5b29ade8780f236c1b33d755b4d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:chinchilla-compute-optimal-llm:03",
+      "claim_norm_sha": "390c80ea025d77fcfe93306b3019fbab976874f99fd07680036ececf2d60b35b",
+      "evidence_norm_sha": "390c80ea025d77fcfe93306b3019fbab976874f99fd07680036ececf2d60b35b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:chinchilla-compute-optimal-llm:04",
+      "claim_norm_sha": "f6c359d4b88e1ecb2a40a812bd7111a9ef6bd2f7904a687432a16d7186f52002",
+      "evidence_norm_sha": "f6c359d4b88e1ecb2a40a812bd7111a9ef6bd2f7904a687432a16d7186f52002",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:chinchilla-compute-optimal-llm:05",
+      "claim_norm_sha": "4d715241b3bf93e3ca79c2d6eab6284c383cff6f3eb43966bbd88e046dd24b47",
+      "evidence_norm_sha": "4d715241b3bf93e3ca79c2d6eab6284c383cff6f3eb43966bbd88e046dd24b47",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:chinchilla-compute-optimal-llm:06",
+      "claim_norm_sha": "f70e16bd443f417f77c0881fa7265326123d43b2acf3feb09784e53b2fd66ede",
+      "evidence_norm_sha": "f70e16bd443f417f77c0881fa7265326123d43b2acf3feb09784e53b2fd66ede",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:chinchilla-compute-optimal-llm:07",
+      "claim_norm_sha": "40f81a55497c6ce2e85614644dd9ed4c93aa75993db3788dc6f4c2b469daccec",
+      "evidence_norm_sha": "40f81a55497c6ce2e85614644dd9ed4c93aa75993db3788dc6f4c2b469daccec",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:chinchilla-compute-optimal-llm:08",
+      "claim_norm_sha": "3ade7fbd08929aa74a132cf77714c62bc019cafd27fb4665eb35c6def2abba88",
+      "evidence_norm_sha": "3ade7fbd08929aa74a132cf77714c62bc019cafd27fb4665eb35c6def2abba88",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:slowfast-video-recognition:01",
+      "claim_norm_sha": "c8de630b9855c17944382ca71b60cbafbfc9f33f2ebd3d690cb60e667a3ecd00",
+      "evidence_norm_sha": "c8de630b9855c17944382ca71b60cbafbfc9f33f2ebd3d690cb60e667a3ecd00",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:slowfast-video-recognition:02",
+      "claim_norm_sha": "05e2eb4e5f82708f2cb2061cbdfc1f2dcf4d07d048fdfa640fcff47de83b5149",
+      "evidence_norm_sha": "05e2eb4e5f82708f2cb2061cbdfc1f2dcf4d07d048fdfa640fcff47de83b5149",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:slowfast-video-recognition:03",
+      "claim_norm_sha": "ab8f8ff2979735e26e5094e62f24d781394035355b5db92eb8926174eae0e8ef",
+      "evidence_norm_sha": "ab8f8ff2979735e26e5094e62f24d781394035355b5db92eb8926174eae0e8ef",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:slowfast-video-recognition:04",
+      "claim_norm_sha": "aebe3927221ba02872bf5267baac38c60658b92645409dc06dd711ad66c52821",
+      "evidence_norm_sha": "aebe3927221ba02872bf5267baac38c60658b92645409dc06dd711ad66c52821",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:slowfast-video-recognition:05",
+      "claim_norm_sha": "cd36cfc1bf6579b5189f1fe2036a19785a883f1698e40e0f1a54789cc010b3d5",
+      "evidence_norm_sha": "cd36cfc1bf6579b5189f1fe2036a19785a883f1698e40e0f1a54789cc010b3d5",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:slowfast-video-recognition:06",
+      "claim_norm_sha": "1d6d88b02a0d5842151d5904e15cd02c6dfea32ed98723f8e84f60a125bac4d8",
+      "evidence_norm_sha": "1d6d88b02a0d5842151d5904e15cd02c6dfea32ed98723f8e84f60a125bac4d8",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:slowfast-video-recognition:07",
+      "claim_norm_sha": "abca3d7a4c7473b60b137696a477fcc13cc0a67aabda997306e7b91cf4c10976",
+      "evidence_norm_sha": "abca3d7a4c7473b60b137696a477fcc13cc0a67aabda997306e7b91cf4c10976",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:slowfast-video-recognition:08",
+      "claim_norm_sha": "bf086b3ae652f4f0c04098e96be9aa5bc684e756577ba7e8a21e0f7de7705c1c",
+      "evidence_norm_sha": "bf086b3ae652f4f0c04098e96be9aa5bc684e756577ba7e8a21e0f7de7705c1c",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:roberta-robust-pretraining:01",
+      "claim_norm_sha": "3b32a3c6bf60bdd1cee224c0e75581f7983102e6529e3d32fe10799dc8ad8c1f",
+      "evidence_norm_sha": "3b32a3c6bf60bdd1cee224c0e75581f7983102e6529e3d32fe10799dc8ad8c1f",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:roberta-robust-pretraining:02",
+      "claim_norm_sha": "bc66eeb5173d58282026452e5cbdc82cc2967d35563bbc379a7326bc1bf34b0b",
+      "evidence_norm_sha": "bc66eeb5173d58282026452e5cbdc82cc2967d35563bbc379a7326bc1bf34b0b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:roberta-robust-pretraining:03",
+      "claim_norm_sha": "a3df472800bf2f12ebc371dbb14531be251620755c5370716f0e0b483fc73d10",
+      "evidence_norm_sha": "a3df472800bf2f12ebc371dbb14531be251620755c5370716f0e0b483fc73d10",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:roberta-robust-pretraining:04",
+      "claim_norm_sha": "a53428ee63158fa50a54a1c7edfe07f0f90d835c0d886eff8c1654db90746f36",
+      "evidence_norm_sha": "a53428ee63158fa50a54a1c7edfe07f0f90d835c0d886eff8c1654db90746f36",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:roberta-robust-pretraining:05",
+      "claim_norm_sha": "e706d5ebc744b8a83c68c02f17a13e5bd11ccba64945f0e531a90142e6cee5ab",
+      "evidence_norm_sha": "e706d5ebc744b8a83c68c02f17a13e5bd11ccba64945f0e531a90142e6cee5ab",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:roberta-robust-pretraining:06",
+      "claim_norm_sha": "0e2eaa556815dd6725056454cdaf0e61820dd4f3a4612fb93dab62aead572c81",
+      "evidence_norm_sha": "0e2eaa556815dd6725056454cdaf0e61820dd4f3a4612fb93dab62aead572c81",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:roberta-robust-pretraining:07",
+      "claim_norm_sha": "616a87aa60ef82eef9c8733bf32635e7c920444a83e76fbda0c83cb38e3fa9c7",
+      "evidence_norm_sha": "616a87aa60ef82eef9c8733bf32635e7c920444a83e76fbda0c83cb38e3fa9c7",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:roberta-robust-pretraining:08",
+      "claim_norm_sha": "2292574167c99d91163b99eda2b25189692a52b1decdf972e686e2bcf7b2a298",
+      "evidence_norm_sha": "2292574167c99d91163b99eda2b25189692a52b1decdf972e686e2bcf7b2a298",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v34:v:roberta-robust-pretraining:09",
+      "claim_norm_sha": "b21b6bc90d1f2aa584c801d21511181228e7cfe208d80d71c50916301187f088",
+      "evidence_norm_sha": "b21b6bc90d1f2aa584c801d21511181228e7cfe208d80d71c50916301187f088",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    }
+  ],
+  "failures": [],
+  "mode": "deterministic construction check; no model call",
+  "packet_sha256": "f056e09525d7916eef057bfb45d2947462477df0f49256d03cf32d104ef5d14d",
+  "schema": "p3c-heldout-v3.4-v-bypass-check-v1"
+}

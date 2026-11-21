@@ -1,0 +1,38 @@
+{
+ "schema": "p3c-ab-compare-v34",
+ "n": 80,
+ "agree": 78,
+ "agreement_rate": 0.975,
+ "disagreements": [
+  {
+   "anon_id": "A33",
+   "claim_id": "v34:n:diffusion-policy-visuomotor:02",
+   "a": "partial",
+   "b": "supported",
+   "a_reason": "证据为without the cost of，claim省去cost限定",
+   "b_reason": "条件预测、加速与精度提升匹配，省略推理未来状态的成本",
+   "a_conf": "low",
+   "b_conf": "medium"
+  },
+  {
+   "anon_id": "A35",
+   "claim_id": "v34:h:detr-end-to-end-detection:07",
+   "a": "partial",
+   "b": "supported",
+   "a_reason": "证据含16倍注意力与2倍计算代价，claim省略",
+   "b_reason": "分辨率翻倍提升小目标性能获支持，证据另含计算代价未提",
+   "a_conf": "high",
+   "b_conf": "low"
+  }
+ ],
+ "a_counts": {
+  "supported": 44,
+  "partial": 21,
+  "unsupported": 15
+ },
+ "b_counts": {
+  "supported": 46,
+  "partial": 19,
+  "unsupported": 15
+ }
+}

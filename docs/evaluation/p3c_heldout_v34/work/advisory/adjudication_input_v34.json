@@ -1,0 +1,24 @@
+{
+ "schema": "p3c-adjudication-input-v34",
+ "note": "only claim/evidence/context; no labels, no packet metadata",
+ "items": [
+  {
+   "anon_id": "A33",
+   "source_title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+   "claim_text": "The formulation allows the model to predict actions conditioned on observations without inferring future states, speeding up the diffusion process and improving the accuracy of generated actions.",
+   "evidence_text": "This formulation allows the model to predict actions conditioned on observations without the cost of inferring future states, speeding up the diffusion process and improving the accuracy of generated actions.",
+   "context_before": "Visual observation conditioning: We use a DDPM to approximate the conditional distribution p(At|Ot) instead of the joint distribution p(At,Ot) used in Janner et al. (2022a) for planning.",
+   "context_sentence": "This formulation allows the model to predict actions conditioned on observations without the cost of inferring future states, speeding up the diffusion process and improving the accuracy of generated actions.",
+   "context_after": "To capture the conditional distribution p(At|Ot), we modify Eq 1 to: Ak−1 t = α(Ak t −γεθ(Ot,Ak t ,k)+N 0,σ2I \u0001 ) (4) The training loss is modified from Eq 3 to: L = MSE(εk,εθ(Ot,A0 t +εk,k)) (5) The exclusion of observation features Ot from the output of the denoising process significantly improves inference speed and better accommodates real-time control."
+  },
+  {
+   "anon_id": "A35",
+   "source_title": "End-to-End Object Detection with Transformers",
+   "claim_text": "Raising the feature resolution by a factor of two improves small-object performance.",
+   "evidence_text": "This modification increases the resolution by a factor of two, thus improving performance for small objects, at the cost of a 16x higher cost in the self-attentions of the encoder, leading to an overall 2x increase in computational cost.",
+   "context_before": "The corresponding models are called respec- tively DETR-DC5 and DETR-DC5-R101 (dilated C5 stage).",
+   "context_sentence": "This modification increases the resolution by a factor of two, thus improving performance for small objects, at the cost of a 16x higher cost in the self-attentions of the encoder, leading to an overall 2x increase in computational cost.",
+   "context_after": "A full comparison of FLOPs of these models and Faster R-CNN is given in Table 1. We use scale augmentation, resizing the input images such that the shortest side is at least 480 and at most 800 pixels while the longest at most 1333 [50]."
+  }
+ ]
+}

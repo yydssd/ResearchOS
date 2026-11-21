@@ -1,0 +1,725 @@
+{
+ "schema": "p3c-advisory-input-v34",
+ "items": [
+  {
+   "anon_id": "A01",
+   "source_title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+   "claim_text": "SegFormer reaches a new state-of-the-art 51.0% mIoU while being significantly more efficient than previous methods.",
+   "evidence_text": "SegFormer achieves a new state-of-the-art 51.0% mIoU while being significantly more efficient than previous methods.",
+   "context_before": "All results are reported with single model and single-scale inference.",
+   "context_sentence": "SegFormer achieves a new state-of-the-art 51.0% mIoU while being significantly more efficient than previous methods.",
+   "context_after": "Semantic segmentation is a fundamental task in computer vision and enables many downstream applications."
+  },
+  {
+   "anon_id": "A02",
+   "source_title": "Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech",
+   "claim_text": "The posterior encoder, prior encoder, decoder, discriminator, and stochastic duration predictor give the model state-of-the-art MOS on every TTS benchmark.",
+   "evidence_text": "Model Architecture The overall architecture of the proposed model consists of a posterior encoder, prior encoder, decoder, discriminator, and stochastic duration predictor.",
+   "context_before": "Notably, the feature matching loss can be seen as reconstruction loss that is measured in the hidden layers of the discriminator sug- gested as an alternative to the element-wise reconstruction loss of VAEs (Larsen et al., 2016).",
+   "context_sentence": "Model Architecture The overall architecture of the proposed model consists of a posterior encoder, prior encoder, decoder, discriminator, and stochastic duration predictor.",
+   "context_after": "The posterior encoder and discriminator are only used for training, not for inference."
+  },
+  {
+   "anon_id": "A03",
+   "source_title": "End-to-End Object Detection with Transformers",
+   "claim_text": "Unlike the original transformer, the proposed model decodes the N objects in parallel at each decoder layer, whereas Vaswani et al. use an autoregressive model predicting the output sequence one element at a time.",
+   "evidence_text": "The difference with the original trans- former is that our model decodes the N objects in parallel at each decoder layer, while Vaswani et al. [47] use an autoregressive model that predicts the output sequence one element at a time.",
+   "context_before": "The decoder follows the standard architecture of the transformer, transforming N embeddings of size d using multi-headed self- and encoder-decoder attention mechanisms.",
+   "context_sentence": "The difference with the original trans- former is that our model decodes the N objects in parallel at each decoder layer, while Vaswani et al. [47] use an autoregressive model that predicts the output sequence one element at a time.",
+   "context_after": "We refer the reader unfamiliar with the concepts to the supplementary material."
+  },
+  {
+   "anon_id": "A04",
+   "source_title": "End-to-End Object Detection with Transformers",
+   "claim_text": "DETR-DC5 has higher AP than the baseline DETR at a comparable number of parameters and FLOPs, although it still lags significantly on small objects (APS).",
+   "evidence_text": "DETR-DC5 with the same number of parameters and similar FLOP count has higher AP, but is still significantly behind in APS too.",
+   "context_before": "The way DETR achieves this is by improving APL (+7.8), however note that the model is still lagging behind in APS (-5.5).",
+   "context_sentence": "DETR-DC5 with the same number of parameters and similar FLOP count has higher AP, but is still significantly behind in APS too.",
+   "context_after": "Faster R-CNN and DETR with ResNet-101 backbone show comparable results as well."
+  },
+  {
+   "anon_id": "A05",
+   "source_title": "Deep High-Resolution Representation Learning for Human Pose Estimation",
+   "claim_text": "One exchange block contains 4 residual units, where each unit holds two 3×3 convolutions in each resolution and an exchange unit across resolutions.",
+   "evidence_text": "One exchange block con- tains 4 residual units where each unit contains two 3 × 3 convolutions in each resolution and an exchange unit across resolutions.",
+   "context_before": "The 2nd, 3rd, 4th stages contain 1, 4, 3 exchange blocks, respectively.",
+   "context_sentence": "One exchange block con- tains 4 residual units where each unit contains two 3 × 3 convolutions in each resolution and an exchange unit across resolutions.",
+   "context_after": "In summary, there are totally 8 exchange units, i.e."
+  },
+  {
+   "anon_id": "A06",
+   "source_title": "Towards Total Recall in Industrial Anomaly Detection",
+   "claim_text": "To reduce redundancy and inference time, the memory bank is downsampled via greedy coreset subsampling.",
+   "evidence_text": "For reduced redundancy and inference time, this memory bank is downsampled via greedy coreset subsampling.",
+   "context_before": "Nominal samples are broken down into a memory bank of neighbourhood-aware patch-level features.",
+   "context_sentence": "For reduced redundancy and inference time, this memory bank is downsampled via greedy coreset subsampling.",
+   "context_after": "At test time, images are classified as anomalies if at least one patch is anomalous, and pixel-level anomaly segmentation is generated by scoring each patch-feature. (a) (b) Figure 3. Comparison: coreset (top) vs."
+  },
+  {
+   "anon_id": "A07",
+   "source_title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+   "claim_text": "The method solves this issue by searching once on the small baseline network and then reusing the same scaling coefficients for all other models.",
+   "evidence_text": "Our method solves this issue by only doing search once on the small baseline network (step 1), and then use the same scaling coefficients for all other models (step 2).",
+   "context_before": "Notably, it is possible to achieve even better performance by searching for α, β, γ directly around a large model, but the search cost becomes prohibitively more expensive on larger models.",
+   "context_sentence": "Our method solves this issue by only doing search once on the small baseline network (step 1), and then use the same scaling coefficients for all other models (step 2).",
+   "context_after": "5. Experiments In this section, we will first evaluate our scaling method on existing ConvNets and the new proposed EfficientNets."
+  },
+  {
+   "anon_id": "A08",
+   "source_title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+   "claim_text": "In contrast to previous methods, SETR redesigns both the encoder and the decoder.",
+   "evidence_text": "In contrast to previous methods, our framework redesigns both the encoder and the decoder.",
+   "context_before": "This paper introduces SegFormer, a cutting-edge Transformer framework for semantic segmentation that jointly considers efficiency, accuracy, and robustness.",
+   "context_sentence": "In contrast to previous methods, our framework redesigns both the encoder and the decoder.",
+   "context_after": "The key novelties of our approach are: • A novel positional-encoding-free and hierarchical Transformer encoder. • A lightweight All-MLP decoder design that yields a powerful representation without complex and computationally demanding modules. • As shown in Figure 1, SegFormer sets new a state-of-the-art in terms of efficiency, accuracy and robustness in three publicly available semantic segmentation datasets."
+  },
+  {
+   "anon_id": "A09",
+   "source_title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+   "claim_text": "Further improvements are observed across all downstream tasks, validating the importance of data size and diversity in pretraining; RoBERTa is pretrained for longer, increasing pretraining steps from 100K to 300K and then to 500K.",
+   "evidence_text": "We ob- serve further improvements in performance across all downstream tasks, validating the importance of data size and diversity in pretraining.9 Finally, we pretrain RoBERTa for significantly longer, increasing the number of pretraining steps from 100K to 300K, and then further to 500K.",
+   "context_before": "In total, we pretrain over 160GB of text.",
+   "context_sentence": "We ob- serve further improvements in performance across all downstream tasks, validating the importance of data size and diversity in pretraining.9 Finally, we pretrain RoBERTa for significantly longer, increasing the number of pretraining steps from 100K to 300K, and then further to 500K.",
+   "context_after": "We again observe significant gains in downstream task performance, and the 300K and 500K step mod- els outperform XLNetLARGE across most tasks."
+  },
+  {
+   "anon_id": "A10",
+   "source_title": "Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech",
+   "claim_text": "The prior encoder consists of a text encoder processing the input phonemes and a normalizing flow that improves the flexibility of the prior distribution.",
+   "evidence_text": "PRIOR ENCODER The prior encoder consists of a text encoder that processes the input phonemes ctext and a normalizing flow fθ that improves the flexibility of the prior distribution.",
+   "context_before": ", 2016) in residual blocks to add speaker embedding.",
+   "context_sentence": "PRIOR ENCODER The prior encoder consists of a text encoder that processes the input phonemes ctext and a normalizing flow fθ that improves the flexibility of the prior distribution.",
+   "context_after": "The text encoder is a transformer encoder (Vaswani et al."
+  },
+  {
+   "anon_id": "A11",
+   "source_title": "Towards Total Recall in Industrial Anomaly Detection",
+   "claim_text": "PatchCore achieves state-of-the-art image-level anomaly detection and localization on every industrial anomaly detection benchmark.",
+   "evidence_text": "It achieves state-of-the-art image-level detection scores on MVTec AD and MTD, with nearly perfect scores on MVTec AD (up to AUROC 99.6%), reducing detection error of previous methods by more than half, as well as state-of- the-art industrial anomaly localization performance.",
+   "context_before": "Thorough experiments on the diverse MVTec AD [5] as well as the specialized Magnetic Tile Defects (MTD) [26] industrial anomaly detection benchmarks showcase the power of PatchCore for industrial anomaly detection.",
+   "context_sentence": "It achieves state-of-the-art image-level detection scores on MVTec AD and MTD, with nearly perfect scores on MVTec AD (up to AUROC 99.6%), reducing detection error of previous methods by more than half, as well as state-of- the-art industrial anomaly localization performance.",
+   "context_after": "Patch- Core achieves this while retaining fast inference times with- out requiring training on the dataset at hand."
+  },
+  {
+   "anon_id": "A12",
+   "source_title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+   "claim_text": "Diffusion-based visuomotor policies consistently outperform every existing robot learning method in every simulation and real-world setting.",
+   "evidence_text": "Through a comprehensive evaluation of 15 tasks in simulation and the real world, we demonstrate that diffusion-based visuomotor policies consistently and definitively outperform existing methods while also being stable and easy to train.",
+   "context_before": "10 Conclusion In this work, we assess the feasibility of diffusion-based policies for robot behaviors.",
+   "context_sentence": "Through a comprehensive evaluation of 15 tasks in simulation and the real world, we demonstrate that diffusion-based visuomotor policies consistently and definitively outperform existing methods while also being stable and easy to train.",
+   "context_after": "Our results also highlight critical design factors, including receding-horizon action prediction, end-effector position control, and efficient visual conditioning, that is crucial for unlocking the full potential of diffusion-based policies."
+  },
+  {
+   "anon_id": "A13",
+   "source_title": "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation",
+   "claim_text": "For example, on Gowalla the highest recall reported in the NGCF paper is 0.1570, while the LightGCN model can reach 0.2030 under the 4-layer setting, which is 16.56% higher.",
+   "evidence_text": "For example, on Gowalla the highest recall reported in the NGCF paper is 0.1570, while our LightGCN can reach 0.1830 under the 4-layer setting, which is 16.56% higher.",
+   "context_before": "The main observations are as follows: • In all cases, LightGCN outperforms NGCF by a large margin.",
+   "context_sentence": "For example, on Gowalla the highest recall reported in the NGCF paper is 0.1570, while our LightGCN can reach 0.1830 under the 4-layer setting, which is 16.56% higher.",
+   "context_after": "On average, the recall improvement on the three datasets is 16.52% and the ndcg improvement is 16.87%, which are rather significant. • Aligning Table 4 with Table 1 in Section 2, we can see that LightGCN performs better than NGCF-fn, the variant of NGCF that removes feature transformation and nonlinear activation."
+  },
+  {
+   "anon_id": "A14",
+   "source_title": "Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech",
+   "claim_text": "Glow-TTS can increase the diversity of pitch by increasing the standard deviation of the prior distribution.",
+   "evidence_text": "Note that Glow-TTS could increase the diversity of pitch by increasing the standard deviation of the prior distribution, but on the contrary, it could lower the synthesis quality.",
+   "context_before": "F0 contours of 10 utterances extracted with the YIN algorithm (De Cheveign´e & Kawahara, 2002) in Fig- ure 3 shows that our model generates speech with diverse pitches and rhythms, and five samples generated with each of different speaker identities in Figure 3d demonstrates our model expresses very different lengths and pitches of speech for each speaker identity.",
+   "context_sentence": "Note that Glow-TTS could increase the diversity of pitch by increasing the standard deviation of the prior distribution, but on the contrary, it could lower the synthesis quality.",
+   "context_after": "4.4. Synthesis Speed We compared the synthesis speed of our model with a paral- lel two-stage TTS system, Glow-TTS and HiFi-GAN."
+  },
+  {
+   "anon_id": "A15",
+   "source_title": "Deep High-Resolution Representation Learning for Human Pose Estimation",
+   "claim_text": "The HRNet approach is more advantageous than existing pose estimation methods in real-world applications.",
+   "evidence_text": "This implies that our ap- proach is more advantageous in the real applications where the computation cost is also an important factor.",
+   "context_before": ", the improvement is 4.0 points for 256 × 192 and 6.3 points for 128 × 96. The reason is that we maintain the high reso- lution through the whole process.",
+   "context_sentence": "This implies that our ap- proach is more advantageous in the real applications where the computation cost is also an important factor.",
+   "context_after": "On the other hand, our approach with the input size 256 × 192 out- performs the SimpleBaseline [72] with the large input size of 384 × 288. [[PAGE 9]] 5. Conclusion and Future Works In this paper, we present a high-resolution network for human pose estimation, yielding accurate and spatially- precise keypoint heatmaps."
+  },
+  {
+   "anon_id": "A16",
+   "source_title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+   "claim_text": "The best RoBERTa model achieves state-of-the-art results on every natural language understanding benchmark it was evaluated on.",
+   "evidence_text": "Our best model achieves state-of-the-art results on GLUE, RACE and SQuAD.",
+   "context_before": "We find that BERT was significantly undertrained, and can match or exceed the performance of every model published after it.",
+   "context_sentence": "Our best model achieves state-of-the-art results on GLUE, RACE and SQuAD.",
+   "context_after": "These results highlight the impor- tance of previously overlooked design choices, and raise questions about the source of re- cently reported improvements."
+  },
+  {
+   "anon_id": "A17",
+   "source_title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+   "claim_text": "Based on this observation, ResNet-50 proposes a new scaling method that uniformly scales all dimensions of depth/width/resolution using a simple yet highly effective compound coefficient.",
+   "evidence_text": "Based on this observation, we propose a new scaling method that uniformly scales all dimensions of depth/width/resolution using a simple yet highly effective compound coefficient.",
+   "context_before": "In this paper, we sys- tematically study model scaling and identify that carefully balancing network depth, width, and res- olution can lead to better performance.",
+   "context_sentence": "Based on this observation, we propose a new scaling method that uniformly scales all dimensions of depth/width/resolution using a simple yet highly effective compound coefficient.",
+   "context_after": "We demonstrate the effectiveness of this method on scaling up MobileNets and ResNet."
+  },
+  {
+   "anon_id": "A18",
+   "source_title": "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation",
+   "claim_text": "Smoothing a node's embedding with its first-order and second-order neighbors is very useful for CF.",
+   "evidence_text": "This indicates that smoothing a node’s embedding with its first-order and second- order neighbors is very useful for CF, but will suffer from over- smoothing issues when higher-order neighbors are used. • Focusing on LightGCN, we find that its performance gradually improves with the increasing of layers.",
+   "context_before": "Dataset Gowalla Yelp2018 Amazon-Book Method recall ndcg recall ndcg recall ndcg LightGCN-L1-L 0.1724 0.1414 0.0630 0.0511 0.0419 0.0320 LightGCN-L1-R 0.1578 0.1348 0.0587 0.0477 0.0334 0.0259 LightGCN-L1 0.159 0.1319 0.0573 0.0465 0.0361 0.0275 LightGCN-L 0.1589 0.1317 0.0619 0.0509 0.0383 0.0299 LightGCN-R 0.1420 0.1156 0.0521 0.0401 0.0252 0.0196 LightGCN 0.1830 0.1554 0.0649 0.0530 0.0411 0.0315 Method notation: -L means only the left-side norm is used, -R means only the right-side norm is used, and -L1 means the L1 norm is used.",
+   "context_sentence": "This indicates that smoothing a node’s embedding with its first-order and second- order neighbors is very useful for CF, but will suffer from over- smoothing issues when higher-order neighbors are used. • Focusing on LightGCN, we find that its performance gradually improves with the increasing of layers.",
+   "context_after": "Even using 4 layers, LightGCN’s performance is not degraded."
+  },
+  {
+   "anon_id": "A19",
+   "source_title": "Training Compute-Optimal Large Language Models",
+   "claim_text": "The risk-decomposition functional form lets Chinchilla reach state-of-the-art accuracy on every downstream benchmark.",
+   "evidence_text": "Following a classical risk decomposition (see Section D.2), we propose the following functional form ˆ𝐿(𝑁, 𝐷) ≜𝐸+ 𝐴 𝑁𝛼+ 𝐵 𝐷𝛽. (2) The first term captures the loss for an ideal generative process on the data distribution, and should correspond to the entropy of natural text.",
+   "context_before": "Again, we fit exponents of the form 𝑁𝑜𝑝𝑡∝𝐶𝑎and 𝐷𝑜𝑝𝑡∝𝐶𝑏and we find that 𝑎= 0.49 and 𝑏= 0.51—as summarized in Table 2. 3.3. Approach 3: Fitting a parametric loss function Lastly, we model all final losses from experiments in Approach 1 & 2 as a parametric function of model parameter count and the number of seen tokens.",
+   "context_sentence": "Following a classical risk decomposition (see Section D.2), we propose the following functional form ˆ𝐿(𝑁, 𝐷) ≜𝐸+ 𝐴 𝑁𝛼+ 𝐵 𝐷𝛽. (2) The first term captures the loss for an ideal generative process on the data distribution, and should correspond to the entropy of natural text.",
+   "context_after": "The second term captures the fact that a perfectly trained transformer with 𝑁parameters underperforms the ideal generative process."
+  },
+  {
+   "anon_id": "A20",
+   "source_title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+   "claim_text": "Among the tokens chosen for replacement, 80% are assigned the [MASK] token, 10% keep their original form, and the remaining 10% receive a token picked at random from the vocabulary.",
+   "evidence_text": "Of the selected tokens, 80% are replaced with [MASK], 10% are left unchanged, and 10% are replaced by a randomly selected vo- cabulary token.",
+   "context_before": "BERT uni- formly selects 15% of the input tokens for possi- ble replacement.",
+   "context_sentence": "Of the selected tokens, 80% are replaced with [MASK], 10% are left unchanged, and 10% are replaced by a randomly selected vo- cabulary token.",
+   "context_after": "In the original implementation, random mask- ing and replacement is performed once in the be- ginning and saved for the duration of training, al- though in practice, data is duplicated so the mask is not always the same for every training sentence (see Section 4.1)."
+  },
+  {
+   "anon_id": "A21",
+   "source_title": "How Powerful are Graph Neural Networks?",
+   "claim_text": "For graph classification tasks, a readout function takes embeddings of individual nodes and produces the embedding of the entire graph.",
+   "evidence_text": "For graph classification tasks we propose the following “readout” function that, given embeddings of individual nodes, produces the embedding of the entire graph.",
+   "context_before": "4.2 GRAPH-LEVEL READOUT OF GIN Node embeddings learned by GIN can be directly used for tasks like node classification and link prediction.",
+   "context_sentence": "For graph classification tasks we propose the following “readout” function that, given embeddings of individual nodes, produces the embedding of the entire graph.",
+   "context_after": "An important aspect of the graph-level readout is that node representations, corresponding to subtree structures, get more refined and global as the number of iterations increases."
+  },
+  {
+   "anon_id": "A22",
+   "source_title": "How Powerful are Graph Neural Networks?",
+   "claim_text": "Representing neighbor feature vectors as a multiset lets GIN outperform all other graph models on every graph classification benchmark.",
+   "evidence_text": "To mathematically formalize the above insight, our framework first represents the set of feature vectors of a given node’s neighbors as a multiset, i.e., a set with possibly repeating elements.",
+   "context_before": "Our key insight is that a GNN can have as large discriminative power as the WL test if the GNN’s aggregation scheme is highly expressive and can model injective functions.",
+   "context_sentence": "To mathematically formalize the above insight, our framework first represents the set of feature vectors of a given node’s neighbors as a multiset, i.e., a set with possibly repeating elements.",
+   "context_after": ", a set with possibly repeating elements."
+  },
+  {
+   "anon_id": "A23",
+   "source_title": "Towards Total Recall in Industrial Anomaly Detection",
+   "claim_text": "PatchCore proposes to use a memory bank M of patch-level features comprising intermediate or mid-level feature representations to make use of provided training context, avoiding features too generic or too heavily biased towards ImageNet classification.",
+   "evidence_text": "We thus propose to use a memory bank M of patch-level features comprising intermediate or mid-level feature repre- sentations to make use of provided training context, avoid- ing features too generic or too heavily biased towards Im- ageNet classification.",
+   "context_before": "Secondly, very deep and abstract features in ImageNet pretrained networks are bi- ased towards the task of natural image classification, which has only little overlap with the cold-start industrial anomaly detection task and the evaluated data at hand.",
+   "context_sentence": "We thus propose to use a memory bank M of patch-level features comprising intermediate or mid-level feature repre- sentations to make use of provided training context, avoid- ing features too generic or too heavily biased towards Im- ageNet classification.",
+   "context_after": "In the specific case of ResNet-like architectures, this would refer to e.g."
+  },
+  {
+   "anon_id": "A24",
+   "source_title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+   "claim_text": "EfficientNets transfer to every downstream vision dataset and achieve state-of-the-art accuracy on all of them.",
+   "evidence_text": "Our EfficientNets also transfer well and achieve state-of-the-art accuracy on CIFAR-100 (91.7%), Flowers (98.8%), and 3 other transfer learning datasets, with an order of magnitude fewer parameters.",
+   "context_before": "In particular, our EfficientNet-B7 achieves state-of-the-art 84.3% top-1 accuracy on ImageNet, while being 8.4x smaller and 6.1x faster on inference than the best existing ConvNet.",
+   "context_sentence": "Our EfficientNets also transfer well and achieve state-of-the-art accuracy on CIFAR-100 (91.7%), Flowers (98.8%), and 3 other transfer learning datasets, with an order of magnitude fewer parameters.",
+   "context_after": "Source code is at https: //github.com/tensorflow/tpu/tree/ master/models/official/efficientnet."
+  },
+  {
+   "anon_id": "A25",
+   "source_title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+   "claim_text": "For example, SegFormer-B4 achieves 52.3% mIoU on ADE20K with 64M parameters, being 5× smaller and 2.2% better than the previous best method.",
+   "evidence_text": "For example, SegFormer-B4 achieves 50.3% mIoU on ADE20K with 64M parameters, being 5× smaller and 2.2% better than the previous best method.",
+   "context_before": "We scale our approach up to obtain a series of models from SegFormer-B0 to SegFormer-B5, reaching significantly better performance and efficiency than previous counterparts.",
+   "context_sentence": "For example, SegFormer-B4 achieves 50.3% mIoU on ADE20K with 64M parameters, being 5× smaller and 2.2% better than the previous best method.",
+   "context_after": "Our best model, SegFormer-B5, achieves 84.0% mIoU on Cityscapes validation set and shows excellent zero-shot robustness on Cityscapes-C."
+  },
+  {
+   "anon_id": "A26",
+   "source_title": "SlowFast Networks for Video Recognition",
+   "claim_text": "In comparison to the previous state-of-the-art, ResNet-50 provides 2.1% higher top-1 accuracy.",
+   "evidence_text": "In comparison to the previous state-of-the-art [56] our best model provides 2.1% higher top-1 accuracy.",
+   "context_before": "4.1. Main Results Kinetics-400. Table 2 shows the comparison with state-of- the-art results for our SlowFast instantiations using vari- ous input samplings (T×τ) and backbones: ResNet-50/101 (R50/101) [24] and Nonlocal (NL) [56].",
+   "context_sentence": "In comparison to the previous state-of-the-art [56] our best model provides 2.1% higher top-1 accuracy.",
+   "context_after": "Notably, all our results are substantially better than existing results that are also without ImageNet pre-training."
+  },
+  {
+   "anon_id": "A27",
+   "source_title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+   "claim_text": "We found BC-RNN to consistently outperform the prior state-of-the-art on all of the tested benchmarks, with an average success-rate improvement of 46.9%.",
+   "evidence_text": "We found Diffusion Policy to consistently outperform the prior state-of-the-art on all of the tested benchmarks, with an average success-rate improvement of 46.9%.",
+   "context_before": "This evaluation suite includes both simulated and real environments, single and multiple task benchmarks, fully actuated and under-actuated systems, and rigid and fluid objects.",
+   "context_sentence": "We found Diffusion Policy to consistently outperform the prior state-of-the-art on all of the tested benchmarks, with an average success-rate improvement of 46.9%.",
+   "context_after": "In the following sections, we provide an overview of each task, our evaluation methodology on that task, and our key takeaways."
+  },
+  {
+   "anon_id": "A28",
+   "source_title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+   "claim_text": "The approach is significantly more robust to common corruptions and perturbations than existing methods, making it suitable for safety-critical applications.",
+   "evidence_text": "Moreover, our approach is significantly more robust to common corruptions and perturbations than existing methods, therefore being suitable for safety-critical applications.",
+   "context_before": "On ADE20K, this model sets a new state-of-the-art of 51.8% mIoU while being 4 × smaller than SETR.",
+   "context_sentence": "Moreover, our approach is significantly more robust to common corruptions and perturbations than existing methods, therefore being suitable for safety-critical applications.",
+   "context_after": "Code will be publicly available."
+  },
+  {
+   "anon_id": "A29",
+   "source_title": "Deep High-Resolution Representation Learning for Human Pose Estimation",
+   "claim_text": "The model is trained on the COCO train2017 dataset, including 57K images and 150K person instances.",
+   "evidence_text": "We train our model on COCO train2017 dataset, in- cluding 57K images and 150K person instances.",
+   "context_before": "The COCO dataset [36] contains over 200, 000 images and 250, 000 person instances labeled with 17 key- points.",
+   "context_sentence": "We train our model on COCO train2017 dataset, in- cluding 57K images and 150K person instances.",
+   "context_after": "We eval- uate our approach on the val2017 set and test-dev2017 set, containing 5000 images and 20K images, respectively."
+  },
+  {
+   "anon_id": "A30",
+   "source_title": "How Powerful are Graph Neural Networks?",
+   "claim_text": "The results provide a general framework for analyzing and characterizing the expressive power of a broad class of GNNs.",
+   "evidence_text": "In contrast, our results above provide a general framework for analyzing and characterizing the expressive power of a broad class of GNNs.",
+   "context_before": "Each of these works focuses on a specific architecture and do not easily generalize to multple architectures.",
+   "context_sentence": "In contrast, our results above provide a general framework for analyzing and characterizing the expressive power of a broad class of GNNs.",
+   "context_after": "Recently, many GNN-based architectures have been proposed, including sum aggregation and MLP encoding (Battaglia et al."
+  },
+  {
+   "anon_id": "A31",
+   "source_title": "End-to-End Object Detection with Transformers",
+   "claim_text": "Streamlining the detection pipeline and removing hand-designed components such as non-maximum suppression and anchor generation gives DETR the best reported COCO detection accuracy.",
+   "evidence_text": "Our approach streamlines the detection pipeline, effectively removing the need for many hand-designed compo- nents like a non-maximum suppression procedure or anchor generation that explicitly encode our prior knowledge about the task.",
+   "context_before": "We present a new method that views object detection as a direct set prediction problem.",
+   "context_sentence": "Our approach streamlines the detection pipeline, effectively removing the need for many hand-designed compo- nents like a non-maximum suppression procedure or anchor generation that explicitly encode our prior knowledge about the task.",
+   "context_after": "The main ingredients of the new framework, called DEtection TRansformer or DETR, are a set-based global loss that forces unique predictions via bi- partite matching, and a transformer encoder-decoder architecture."
+  },
+  {
+   "anon_id": "A32",
+   "source_title": "SlowFast Networks for Video Recognition",
+   "claim_text": "The method improves by 5.2 mAP, a relative 28%, from 19.0 to 24.2.",
+   "evidence_text": "Our method improves massively by 5.2 mAP (relative 28%) from 19.0 to 24.2.",
+   "context_before": "5.2. Ablation Experiments Table 9 compares a Slow-only baseline with its SlowFast counterpart, with the per-category AP shown in Fig.",
+   "context_sentence": "Our method improves massively by 5.2 mAP (relative 28%) from 19.0 to 24.2.",
+   "context_after": "Category-wise (Fig."
+  },
+  {
+   "anon_id": "A33",
+   "source_title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+   "claim_text": "The formulation allows the model to predict actions conditioned on observations without inferring future states, speeding up the diffusion process and improving the accuracy of generated actions.",
+   "evidence_text": "This formulation allows the model to predict actions conditioned on observations without the cost of inferring future states, speeding up the diffusion process and improving the accuracy of generated actions.",
+   "context_before": "Visual observation conditioning: We use a DDPM to approximate the conditional distribution p(At|Ot) instead of the joint distribution p(At,Ot) used in Janner et al. (2022a) for planning.",
+   "context_sentence": "This formulation allows the model to predict actions conditioned on observations without the cost of inferring future states, speeding up the diffusion process and improving the accuracy of generated actions.",
+   "context_after": "To capture the conditional distribution p(At|Ot), we modify Eq 1 to: Ak−1 t = α(Ak t −γεθ(Ot,Ak t ,k)+N 0,σ2I \u0001 ) (4) The training loss is modified from Eq 3 to: L = MSE(εk,εθ(Ot,A0 t +εk,k)) (5) The exclusion of observation features Ot from the output of the denoising process significantly improves inference speed and better accommodates real-time control."
+  },
+  {
+   "anon_id": "A34",
+   "source_title": "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation",
+   "claim_text": "After associating each user and item with an ID embedding, the embeddings are propagated on the user-item interaction graph to refine them.",
+   "evidence_text": "Specifically, after associating each user (item) with an ID embedding, we propagate the embeddings on the user-item interaction graph to refine them.",
+   "context_before": "Motivated by these empirical findings, we present a new model named LightGCN, including the most essential component of GCN — neighborhood aggregation — for collaborative filtering.",
+   "context_sentence": "Specifically, after associating each user (item) with an ID embedding, we propagate the embeddings on the user-item interaction graph to refine them.",
+   "context_after": "We then combine the embeddings learned at different propagation layers with a weighted sum to obtain the final embedding for prediction."
+  },
+  {
+   "anon_id": "A35",
+   "source_title": "End-to-End Object Detection with Transformers",
+   "claim_text": "Raising the feature resolution by a factor of two improves small-object performance.",
+   "evidence_text": "This modification increases the resolution by a factor of two, thus improving performance for small objects, at the cost of a 16x higher cost in the self-attentions of the encoder, leading to an overall 2x increase in computational cost.",
+   "context_before": "The corresponding models are called respec- tively DETR-DC5 and DETR-DC5-R101 (dilated C5 stage).",
+   "context_sentence": "This modification increases the resolution by a factor of two, thus improving performance for small objects, at the cost of a 16x higher cost in the self-attentions of the encoder, leading to an overall 2x increase in computational cost.",
+   "context_after": "A full comparison of FLOPs of these models and Faster R-CNN is given in Table 1. We use scale augmentation, resizing the input images such that the shortest side is at least 480 and at most 800 pixels while the longest at most 1333 [50]."
+  },
+  {
+   "anon_id": "A36",
+   "source_title": "End-to-End Object Detection with Transformers",
+   "claim_text": "In DETR, the hand-crafted process can be removed and the detection process streamlined by directly predicting the set of detections with absolute box prediction relative to the input image rather than an anchor.",
+   "evidence_text": "In our model we are able to remove this hand-crafted process and streamline the detection process by directly predicting the set of detections with absolute box prediction w.r.t. the input image rather than an anchor.",
+   "context_before": "Recent work [52] demonstrate that the final performance of these systems heavily depends on the exact way these initial guesses are set.",
+   "context_sentence": "In our model we are able to remove this hand-crafted process and streamline the detection process by directly predicting the set of detections with absolute box prediction w.r.t. the input image rather than an anchor.",
+   "context_after": "the input image rather than an anchor."
+  },
+  {
+   "anon_id": "A37",
+   "source_title": "Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech",
+   "claim_text": "Because the model does not require modules for generating predefined intermediate representations, its sampling efficiency and speed are greatly improved.",
+   "evidence_text": "Since our model does not require modules for generating predefined intermediate representations, its sampling effi- ciency and speed are greatly improved.",
+   "context_before": "with 100 sentences randomly selected from the test set of the LJ Speech dataset.",
+   "context_sentence": "Since our model does not require modules for generating predefined intermediate representations, its sampling effi- ciency and speed are greatly improved.",
+   "context_after": "5. Related Work 5.1. End-to-End Text-to-Speech Currently, neural TTS models with a two-stage pipeline can synthesize human-like speech (Oord et al."
+  },
+  {
+   "anon_id": "A38",
+   "source_title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+   "claim_text": "Compared to the widely used ResNet-50 (He et al., 2016), EfficientNet-B4 improves the top-1 accuracy from 76.3% to 85.0% (+8.7%) with similar FLOPS.",
+   "evidence_text": "Compared to the widely used ResNet-50 (He et al., 2016), our EfficientNet-B4 improves the top-1 accuracy from 76.3% to 83.0% (+6.7%) with similar FLOPS.",
+   "context_before": ", 2018), but using 8.4x fewer parameters and running 6.1x faster on in- ference.",
+   "context_sentence": "Compared to the widely used ResNet-50 (He et al., 2016), our EfficientNet-B4 improves the top-1 accuracy from 76.3% to 83.0% (+6.7%) with similar FLOPS.",
+   "context_after": ", 2016), our EfficientNet-B4 improves the top-1 accuracy from 76.3% to 83.0% (+6.7%) with similar FLOPS."
+  },
+  {
+   "anon_id": "A39",
+   "source_title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+   "claim_text": "Across every real-time semantic segmentation benchmark, SegFormer-B0 outperforms all other real-time counterparts in parameters, FLOPs, and latency.",
+   "evidence_text": "As shown, on ADE20K, SegFormer-B0 yields 37.4% mIoU using only 3.8M parameters and 8.4G FLOPs, outperforming all other real-time counterparts in terms of parameters, flops, and latency.",
+   "context_before": "In the bottom part, we focus on performance and report the results of our approach and related works using stronger encoders.",
+   "context_sentence": "As shown, on ADE20K, SegFormer-B0 yields 37.4% mIoU using only 3.8M parameters and 8.4G FLOPs, outperforming all other real-time counterparts in terms of parameters, flops, and latency.",
+   "context_after": "For instance, compared to DeeplabV3+ (MobileNetV2), SegFormer-B0 is 7.4 FPS, which is faster and keeps 3.4% better mIoU."
+  },
+  {
+   "anon_id": "A40",
+   "source_title": "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation",
+   "claim_text": "ResNet-50 consistently outperforms other methods on all three datasets, demonstrating its high effectiveness with simple yet reasonable designs.",
+   "evidence_text": "We can see that LightGCN consistently outperforms other methods on all three datasets, demonstrating its high effectiveness with simple yet reasonable designs.",
+   "context_before": "We show the best score we can obtain for each method.",
+   "context_sentence": "We can see that LightGCN consistently outperforms other methods on all three datasets, demonstrating its high effectiveness with simple yet reasonable designs.",
+   "context_after": "Note that LightGCN can be further improved by tuning the αk (see Figure 4 for an evidence), while here we only use a uniform setting of 1 K+1 to avoid over-tuning it."
+  },
+  {
+   "anon_id": "A41",
+   "source_title": "Training Compute-Optimal Large Language Models",
+   "claim_text": "In the Chinchilla model configuration, the feed-forward hidden size is always set to 4 times the model dimension dmodel.",
+   "evidence_text": "The feed-forward size is always set to 4 × dmodel.",
+   "context_before": "We list the number of layers, the key/value size, the bottleneck activation size dmodel, the maximum learning rate, and the training batch size (# tokens).",
+   "context_sentence": "The feed-forward size is always set to 4 × dmodel.",
+   "context_after": "Note that we double the batch size midway through training for both Chinchilla and Gopher."
+  },
+  {
+   "anon_id": "A42",
+   "source_title": "Towards Total Recall in Industrial Anomaly Detection",
+   "claim_text": "Because an image can be classified as anomalous as soon as a single patch is anomalous, PatchCore uses locally aggregated mid-level feature patches.",
+   "evidence_text": "Relying on the fact that an image can be already classified as anomalous as soon as a single patch is anomalous [14, 56], Patch- Core achieves this by utilizing locally aggregated, mid-level features patches.",
+   "context_before": "In this paper, we present PatchCore as an effective rem- edy by (1) maximizing nominal information available at test time, (2) reducing biases towards ImageNet classes and (3) retaining high inference speeds.",
+   "context_sentence": "Relying on the fact that an image can be already classified as anomalous as soon as a single patch is anomalous [14, 56], Patch- Core achieves this by utilizing locally aggregated, mid-level features patches.",
+   "context_after": "The usage of mid-level network patch features allows PatchCore to operate with minimal bias to- wards ImageNet classes on a high resolution, while a fea- ture aggregation over a local neighbourhood ensures reten- tion of sufficient spatial context."
+  },
+  {
+   "anon_id": "A43",
+   "source_title": "Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech",
+   "claim_text": "In this work, VITS is a parallel end-to-end TTS method that generates more natural sounding audio than current two-stage models.",
+   "evidence_text": "In this work, we present a parallel end- to-end TTS method that generates more natu- ral sounding audio than current two-stage mod- els.",
+   "context_before": "[[PAGE 1]] Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech Jaehyeon Kim 1 Jungil Kong 1 Juhee Son 1 2 Abstract Several recent end-to-end text-to-speech (TTS) models enabling single-stage training and parallel sampling have been proposed, but their sample quality does not match that of two-stage TTS sys- tems.",
+   "context_sentence": "In this work, we present a parallel end- to-end TTS method that generates more natu- ral sounding audio than current two-stage mod- els.",
+   "context_after": "Our method adopts variational inference aug- mented with normalizing flows and an adversarial training process, which improves the expressive power of generative modeling."
+  },
+  {
+   "anon_id": "A44",
+   "source_title": "Towards Total Recall in Industrial Anomaly Detection",
+   "claim_text": "Compared to image-level memory approaches in [10], the method matches localization and detection performance using only 5/1 nominal shots.",
+   "evidence_text": "Compared to image-level memory approaches in [10], we find matching localization and detection performance with only 5/1 nominal shots.",
+   "context_before": "In addition, comparing to the 16-shot experi- ments performed in [42], we find PatchCore to outperform their approach which adapts a normalizing flows model on top of already pretrained features.",
+   "context_sentence": "Compared to image-level memory approaches in [10], we find matching localization and detection performance with only 5/1 nominal shots.",
+   "context_after": "4.6. Evaluation on other benchmarks We benchmark PatchCore on two additional anomaly de- tection performance benchmarks: The ShanghaiTech Cam- pus dataset (STC) [32] and the Magnetic Tile Defects dataset (MTD) [26]."
+  },
+  {
+   "anon_id": "A45",
+   "source_title": "Towards Total Recall in Industrial Anomaly Detection",
+   "claim_text": "Please note that a reduction from an error of 2.1% (PaDiM) to 1.9% for PatchCore−25% means a reduction of the error by 57%.",
+   "evidence_text": "Please note, that a reduc- tion from an error of 2.1% (PaDiM) to 0.9% for Patch- Core−25% means a reduction of the error by 57%.",
+   "context_before": "For all cases, PatchCore achieves significantly higher mean image anomaly detection performance with consis- tently high performance on all sub-datasets (see supplemen- tary B for detailed comparison).",
+   "context_sentence": "Please note, that a reduc- tion from an error of 2.1% (PaDiM) to 0.9% for Patch- Core−25% means a reduction of the error by 57%.",
+   "context_after": "In in- dustrial inspection settings this is a relevant and significant reduction."
+  },
+  {
+   "anon_id": "A46",
+   "source_title": "Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech",
+   "claim_text": "The LJ Speech dataset contains 13,100 short audio clips from a single speaker, totaling approximately 24 hours of audio.",
+   "evidence_text": "The LJ Speech dataset consists of 13,100 short audio clips of a single speaker with a total length of approximately 24 hours.",
+   "context_before": ", 2017) to verify whether our model can learn and express diverse speech characteristics.",
+   "context_sentence": "The LJ Speech dataset consists of 13,100 short audio clips of a single speaker with a total length of approximately 24 hours.",
+   "context_after": "The audio format is 16-bit PCM with a sample rate of 22 kHz, and we used it without any manipulation."
+  },
+  {
+   "anon_id": "A47",
+   "source_title": "SlowFast Networks for Video Recognition",
+   "claim_text": "The Slow and Fast pathways let SlowFast achieve the best reported accuracy on all video action recognition benchmarks.",
+   "evidence_text": "Our model involves (i) a Slow pathway, operating at low frame rate, to capture spatial semantics, and (ii) a Fast path- way, operating at high frame rate, to capture motion at fine temporal resolution.",
+   "context_before": "[[PAGE 1]] SlowFast Networks for Video Recognition Christoph Feichtenhofer Haoqi Fan Jitendra Malik Kaiming He Facebook AI Research (FAIR) Abstract We present SlowFast networks for video recognition.",
+   "context_sentence": "Our model involves (i) a Slow pathway, operating at low frame rate, to capture spatial semantics, and (ii) a Fast path- way, operating at high frame rate, to capture motion at fine temporal resolution.",
+   "context_after": "The Fast pathway can be made very lightweight by reducing its channel capacity, yet can learn useful temporal information for video recognition."
+  },
+  {
+   "anon_id": "A48",
+   "source_title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+   "claim_text": "Compared with simpler methods like LSTM-GMM, the diffusion policy incurs no extra computational cost or inference latency.",
+   "evidence_text": "Second, diffusion policy has higher computational costs and inference latency compared to simpler methods like LSTM-GMM.",
+   "context_before": "Diffusion policy can be applied to other paradigms, such as reinforcement learning Wang et al. (2023); Hansen-Estruch et al. (2023), to take advantage of suboptimal and negative data.",
+   "context_sentence": "Second, diffusion policy has higher computational costs and inference latency compared to simpler methods like LSTM-GMM.",
+   "context_after": "Our action sequence prediction approach partially mitigates this issue, but may not suffice for tasks requiring high rate control."
+  },
+  {
+   "anon_id": "A49",
+   "source_title": "Training Compute-Optimal Large Language Models",
+   "claim_text": "On the final word prediction dataset LAMBADA, Chinchilla achieves 77.4% accuracy, compared to 74.5% from Gopher and 76.6% from MT-NLG 530B.",
+   "evidence_text": "Reading comprehension On the final word prediction dataset LAMBADA (Paperno et al., 2016), Chinchilla achieves 77.4% accuracy, compared to 74.5% accuracy from Gopher and 76.6% from MT-NLG 530B (see Table 7).",
+   "context_before": "On four tasks (college_mathematics, econometrics, moral_scenarios, and formal_logic) Chinchilla underperforms Gopher, and there is no change in performance on two tasks.",
+   "context_sentence": "Reading comprehension On the final word prediction dataset LAMBADA (Paperno et al., 2016), Chinchilla achieves 77.4% accuracy, compared to 74.5% accuracy from Gopher and 76.6% from MT-NLG 530B (see Table 7).",
+   "context_after": ", 2016), Chinchilla achieves 77.4% accuracy, compared to 74.5% accuracy from Gopher and 76.6% from MT-NLG 530B (see Table 7)."
+  },
+  {
+   "anon_id": "A50",
+   "source_title": "Training Compute-Optimal Large Language Models",
+   "claim_text": "Chinchilla uniformly and significantly outperforms every existing large language model on every downstream evaluation task.",
+   "evidence_text": "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+   "context_before": "We test this hypothesis by training a predicted compute- optimal model, Chinchilla, that uses the same compute budget as Gopher but with 70B parameters and 4× more more data.",
+   "context_sentence": "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+   "context_after": "This also means that Chinchilla uses substantially less compute for fine-tuning and inference, greatly facilitating downstream usage."
+  },
+  {
+   "anon_id": "A51",
+   "source_title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+   "claim_text": "To build effective visuomotor control policies, the approach combines DDPM's ability to predict high-dimensional action sequences with closed-loop control, a new transformer architecture for action diffusion, and integration of visual inputs.",
+   "evidence_text": "To construct effective visuomotor control policies, we propose to combine DDPM’s ability to predict high-dimensional action squences with closed-loop control, as well as a new transformer architecture for action diffusion and a manner to integrate visual inputs into the action diffusion model.",
+   "context_before": "In contrast, in this work, we explore how diffusion models may instead be effectively applied in the context of behavioral cloning for effective visuomotor control policy.",
+   "context_sentence": "To construct effective visuomotor control policies, we propose to combine DDPM’s ability to predict high-dimensional action squences with closed-loop control, as well as a new transformer architecture for action diffusion and a manner to integrate visual inputs into the action diffusion model.",
+   "context_after": "Wang et al. (2023) explore how diffusion models learned from expert demonstrations can be used to augment classical explicit polices without directly taking advantage of diffusion models as policy representation."
+  },
+  {
+   "anon_id": "A52",
+   "source_title": "How Powerful are Graph Neural Networks?",
+   "claim_text": "The results characterize the discriminative power of popular GNN variants such as Graph Convolutional Networks and GraphSAGE, and show that they cannot learn to distinguish certain simple graph structures.",
+   "evidence_text": "Our results characterize the discriminative power of popular GNN variants, such as Graph Convolutional Networks and GraphSAGE, and show that they cannot learn to distinguish certain simple graph structures.",
+   "context_before": "Here, we present a theoretical framework for analyzing the expressive power of GNNs to capture different graph structures.",
+   "context_sentence": "Our results characterize the discriminative power of popular GNN variants, such as Graph Convolutional Networks and GraphSAGE, and show that they cannot learn to distinguish certain simple graph structures.",
+   "context_after": "We then develop a simple architecture that is provably the most expressive among the class of GNNs and is as powerful as the Weisfeiler- Lehman graph isomorphism test."
+  },
+  {
+   "anon_id": "A53",
+   "source_title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+   "claim_text": "The FLOPs of a regular convolution are proportional to depth, width squared, and resolution squared: doubling network depth doubles FLOPs, while doubling width or resolution increases FLOPs by four times.",
+   "evidence_text": "Notably, the FLOPS of a regular convolution op is proportional to d, w2, r2, i.e., doubling network depth will double FLOPS, but doubling network width or resolu- tion will increase FLOPS by four times.",
+   "context_before": "Intuitively, φ is a user-specified coeffi- cient that controls how many more resources are available for model scaling, while α, β, γ specify how to assign these extra resources to network width, depth, and resolution re- spectively.",
+   "context_sentence": "Notably, the FLOPS of a regular convolution op is proportional to d, w2, r2, i.e., doubling network depth will double FLOPS, but doubling network width or resolu- tion will increase FLOPS by four times.",
+   "context_after": ", doubling network depth will double FLOPS, but doubling network width or resolu- tion will increase FLOPS by four times."
+  },
+  {
+   "anon_id": "A54",
+   "source_title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+   "claim_text": "Diffusion Policy copes well with this type of multimodality; it outperforms baselines on both tasks by a large margin: 132% improvement on Block Push's p2 metric and 213% improvement on Kitchen's p4 metric.",
+   "evidence_text": "We find that Diffusion Policy copes well with this type of multimodality; it outperforms baselines on both tasks by a large margin: 32% improvement on Block Push’s p2 metric and 213% improvement on Kitchen’s p4 metric.",
+   "context_before": "For example, the order of pushing a particular block in the Block Push task or the order of interacting with 7 possible objects in the Kitchen task are arbitrary.",
+   "context_sentence": "We find that Diffusion Policy copes well with this type of multimodality; it outperforms baselines on both tasks by a large margin: 32% improvement on Block Push’s p2 metric and 213% improvement on Kitchen’s p4 metric.",
+   "context_after": "Diffusion Policy can better leverage position control."
+  },
+  {
+   "anon_id": "A55",
+   "source_title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+   "claim_text": "The approach is less sensitive to differences in test resolution, with accuracy dropping by 3.3% when a positional encoding at a lower resolution is used.",
+   "evidence_text": "Moreover, our approach is less sensitive to differences in the test resolution: the accuracy drops 3.3% when using a positional encoding with a lower resolution.",
+   "context_before": "As shown, for a given resolution, our approach using Mix-FFN clearly outperforms using a positional encoding.",
+   "context_sentence": "Moreover, our approach is less sensitive to differences in the test resolution: the accuracy drops 3.3% when using a positional encoding with a lower resolution.",
+   "context_after": "In contrast, when we use the proposed Mix-FFN the performance drop is reduced to only 0.7%."
+  },
+  {
+   "anon_id": "A56",
+   "source_title": "SlowFast Networks for Video Recognition",
+   "claim_text": "In particular, the model (75.8%) is 5.9% absolutely better than the previous best result of this kind (73.9%).",
+   "evidence_text": "In particular, our model (79.8%) is 5.9% absolutely better than the previous best result of this kind (73.9%).",
+   "context_before": "Notably, all our results are substantially better than existing results that are also without ImageNet pre-training.",
+   "context_sentence": "In particular, our model (79.8%) is 5.9% absolutely better than the previous best result of this kind (73.9%).",
+   "context_after": "We have experimented with ImageNet pretraining for SlowFast networks and found that they perform similar (±0.3%) for both the pre-trained and the train from scratch (random initialization) variants."
+  },
+  {
+   "anon_id": "A57",
+   "source_title": "Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech",
+   "claim_text": "VITS outperforms every TTS system on all speech corpora and reaches the same MOS as ground-truth human recordings.",
+   "evidence_text": "VITS outper- forms other TTS systems and achieves a similar MOS to that of ground truth.",
+   "context_before": "All of the quality assessments in this work were conducted in this manner.",
+   "context_sentence": "VITS outper- forms other TTS systems and achieves a similar MOS to that of ground truth.",
+   "context_after": "The VITS (DDP), which employs the same deterministic duration predictor architecture used in Glow- TTS rather than the stochastic duration predictor, scores the second-highest among TTS systems in the MOS evaluation."
+  },
+  {
+   "anon_id": "A58",
+   "source_title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+   "claim_text": "GPT-3 presents a replication study of BERT pretraining that carefully measures the impact of many key hyperparameters and training data size.",
+   "evidence_text": "We present a replication study of BERT pretraining (Devlin et al., 2019) that carefully measures the impact of many key hyperparam- eters and training data size.",
+   "context_before": "Training is computationally expen- sive, often done on private datasets of different sizes, and, as we will show, hyperparameter choices have significant impact on the final re- sults.",
+   "context_sentence": "We present a replication study of BERT pretraining (Devlin et al., 2019) that carefully measures the impact of many key hyperparam- eters and training data size.",
+   "context_after": ", 2019) that carefully measures the impact of many key hyperparam- eters and training data size."
+  },
+  {
+   "anon_id": "A59",
+   "source_title": "SlowFast Networks for Video Recognition",
+   "claim_text": "The Fast pathway not only has a high input resolution, but also pursues high-resolution features throughout the network hierarchy.",
+   "evidence_text": "Our Fast pathway not only has a high input resolution, but also pursues high- resolution features throughout the network hierarchy.",
+   "context_before": "It explicitly indicates that the two path- ways work on different temporal speeds, and thus drives the expertise of the two subnets instantiating the two pathways. [[PAGE 3]] High temporal resolution features.",
+   "context_sentence": "Our Fast pathway not only has a high input resolution, but also pursues high- resolution features throughout the network hierarchy.",
+   "context_after": "In our instantiations, we use no temporal downsampling lay- ers (neither temporal pooling nor time-strided convolutions) throughout the Fast pathway, until the global pooling layer before classification."
+  },
+  {
+   "anon_id": "A60",
+   "source_title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+   "claim_text": "On the SQuAD v2.0 development set, RoBERTa sets a new state-of-the-art, improving over XLNet by 1.4 points (EM) and 0.6 points (F1).",
+   "evidence_text": "On the SQuAD v2.0 development set, RoBERTa sets a new state-of-the-art, improving over XLNet by 0.4 points (EM) and 0.6 points (F1).",
+   "context_before": "Results We present our results in Table 6. On the SQuAD v1.1 development set, RoBERTa matches the state-of-the-art set by XLNet.",
+   "context_sentence": "On the SQuAD v2.0 development set, RoBERTa sets a new state-of-the-art, improving over XLNet by 0.4 points (EM) and 0.6 points (F1).",
+   "context_after": "We also submit RoBERTa to the public SQuAD 2.0 leaderboard and evaluate its performance rel- ative to other systems."
+  },
+  {
+   "anon_id": "A61",
+   "source_title": "Deep High-Resolution Representation Learning for Human Pose Estimation",
+   "claim_text": "HRNet is able to maintain the high resolution instead of recovering the resolution through a low-to-high process, and the predicted heatmap is potentially spatially more precise.",
+   "evidence_text": "Thus, our approach is able to main- tain the high resolution instead of recovering the resolu- tion through a low-to-high process, and accordingly the pre- dicted heatmap is potentially spatially more precise. (ii) Most existing fusion schemes aggregate low-level and high- level representations.",
+   "context_before": "ing widely-used networks [40, 27, 77, 72] for pose estima- tion. (i) Our approach connects high-to-low resolution sub- networks in parallel rather than in series as done in most existing solutions.",
+   "context_sentence": "Thus, our approach is able to main- tain the high resolution instead of recovering the resolu- tion through a low-to-high process, and accordingly the pre- dicted heatmap is potentially spatially more precise. (ii) Most existing fusion schemes aggregate low-level and high- level representations.",
+   "context_after": "Instead, we perform repeated multi- scale fusions to boost the high-resolution representations with the help of the low-resolution representations of the same depth and similar level, and vice versa, resulting in that high-resolution representations are also rich for pose estimation."
+  },
+  {
+   "anon_id": "A62",
+   "source_title": "Deep High-Resolution Representation Learning for Human Pose Estimation",
+   "claim_text": "The models can achieve comparable performance to networks specifically designed for image classification, such as ResNet.",
+   "evidence_text": "Our models can achieve comparable performance as those networks specifically designed for image classifi- cation, such as ResNet [22].",
+   "context_before": "The models are trained and evaluated on the ImageNet 2013 classification dataset [54].",
+   "context_sentence": "Our models can achieve comparable performance as those networks specifically designed for image classifi- cation, such as ResNet [22].",
+   "context_after": "Our HRNet-W32 has a single- model top-5 validation error of 6.5% and has a single-model top-1 validation error of 22.7% with the single-crop testing."
+  },
+  {
+   "anon_id": "A63",
+   "source_title": "How Powerful are Graph Neural Networks?",
+   "claim_text": "The mean aggregator performs well if the statistical and distributional information in the graph is more important than the exact structure.",
+   "evidence_text": "The mean aggregator may perform well if, for the task, the statistical and distributional information in the graph is more important than the exact structure.",
+   "context_before": "There exists a function f : X →Rn so that for h(X) = 1 |X| P x∈X f(x), h(X1) = h(X2) if and only if multisets X1 and X2 have the same distribution.",
+   "context_sentence": "The mean aggregator may perform well if, for the task, the statistical and distributional information in the graph is more important than the exact structure.",
+   "context_after": "Moreover, when node features are diverse and rarely repeat, the mean aggregator is as powerful as the sum aggregator."
+  },
+  {
+   "anon_id": "A64",
+   "source_title": "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation",
+   "claim_text": "LightGCN consistently outperforms every existing recommender method on every recommendation dataset in the evaluation setting.",
+   "evidence_text": "We can see that LightGCN consistently outperforms other methods on all three datasets, demonstrating its high effectiveness with simple yet reasonable designs.",
+   "context_before": "We show the best score we can obtain for each method.",
+   "context_sentence": "We can see that LightGCN consistently outperforms other methods on all three datasets, demonstrating its high effectiveness with simple yet reasonable designs.",
+   "context_after": "Note that LightGCN can be further improved by tuning the αk (see Figure 4 for an evidence), while here we only use a uniform setting of 1 K+1 to avoid over-tuning it."
+  },
+  {
+   "anon_id": "A65",
+   "source_title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+   "claim_text": "Powered by the compound scaling method, a mobile-size EfficientNet model can be scaled up very effectively, surpassing state-of-the-art accuracy with an order of magnitude fewer parameters and FLOPs on ImageNet and five commonly used transfer learning datasets.",
+   "evidence_text": "Powered by this compound scaling method, we demonstrate that a mobile- size EfficientNet model can be scaled up very effectively, surpassing state-of-the-art accuracy with an order of magni- tude fewer parameters and FLOPS, on both ImageNet and five commonly used transfer learning datasets.",
+   "context_before": "To address this issue, we propose a simple and highly effective compound scaling method, which enables us to easily scale up a baseline Con- vNet to any target resource constraints in a more principled way, while maintaining model efficiency.",
+   "context_sentence": "Powered by this compound scaling method, we demonstrate that a mobile- size EfficientNet model can be scaled up very effectively, surpassing state-of-the-art accuracy with an order of magni- tude fewer parameters and FLOPS, on both ImageNet and five commonly used transfer learning datasets.",
+   "context_after": "Acknowledgements We thank Ruoming Pang, Vijay Vasudevan, Alok Aggarwal, Barret Zoph, Hongkun Yu, Jonathon Shlens, Raphael Gon- tijo Lopes, Yifeng Lu, Daiyi Peng, Xiaodan Song, Samy Bengio, Jeff Dean, and the Google Brain team for their help."
+  },
+  {
+   "anon_id": "A66",
+   "source_title": "Towards Total Recall in Industrial Anomaly Detection",
+   "claim_text": "The method uses an efficient patch-feature memory bank equally accessible to all patches evaluated at test time, whereas PaDiM limits patch-level anomaly detection to Mahalanobis distance measures specific to each patch.",
+   "evidence_text": "We make use of an efficient patch-feature memory bank equally accessible to all patches evaluated at test time, whereas PaDiM limits patch-level anomaly detection to Mahalanobis distance measures spe- cific to each patch.",
+   "context_before": "Finally, our patch-level approach to both image-level anomaly detection and anomaly segmentation is related to PaDiM with the goal of encouraging higher anomaly detection sensitivity.",
+   "context_sentence": "We make use of an efficient patch-feature memory bank equally accessible to all patches evaluated at test time, whereas PaDiM limits patch-level anomaly detection to Mahalanobis distance measures spe- cific to each patch.",
+   "context_after": "In doing so, PatchCore becomes less reliant on image alignment while also estimating anomalies using a much larger nominal context."
+  },
+  {
+   "anon_id": "A67",
+   "source_title": "Deep High-Resolution Representation Learning for Human Pose Estimation",
+   "claim_text": "The exchange units across parallel subnetworks let HRNet achieve the best reported AP on the COCO keypoint benchmark.",
+   "evidence_text": "We introduce exchange units across parallel subnetworks such that each subnetwork re- peatedly receives the information from other parallel sub- networks.",
+   "context_before": "Repeated multi-scale fusion.",
+   "context_sentence": "We introduce exchange units across parallel subnetworks such that each subnetwork re- peatedly receives the information from other parallel sub- networks.",
+   "context_after": "Here is an example showing the scheme of ex- changing information."
+  },
+  {
+   "anon_id": "A68",
+   "source_title": "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation",
+   "claim_text": "Adding a self-connection to the adjacency matrix turns out to be redundant, as the weighted sum of embeddings across different layers already captures the same effect.",
+   "evidence_text": "However, as we have shown before, this is redundant due to the weighted sum of different layers.",
+   "context_before": "Another minor difference is that APPNP adds self-connection into the adjacency matrix.",
+   "context_sentence": "However, as we have shown before, this is redundant due to the weighted sum of different layers.",
+   "context_after": "3.2.3 Second-Order Embedding Smoothness."
+  },
+  {
+   "anon_id": "A69",
+   "source_title": "SlowFast Networks for Video Recognition",
+   "claim_text": "The method does not compute optical flow, and therefore its models are learned end-to-end from the raw data.",
+   "evidence_text": "Our method does not compute optical flow, and therefore, our models are learned end-to-end from the raw data.",
+   "context_before": "The two-stream method adopts the same backbone structure to both streams, whereas our Fast pathway is more lightweight.",
+   "context_sentence": "Our method does not compute optical flow, and therefore, our models are learned end-to-end from the raw data.",
+   "context_after": "In our experiments we observe that the SlowFast network is empirically more effective."
+  },
+  {
+   "anon_id": "A70",
+   "source_title": "Training Compute-Optimal Large Language Models",
+   "claim_text": "Because of the cost of training large models, only two comparable training runs exist at large scale (Chinchilla and Gopher), with no additional tests at intermediate scales.",
+   "evidence_text": "Due to the cost of training large models, we only have two comparable training runs at large scale (Chinchilla and Gopher), and we do not have additional tests at intermediate scales.",
+   "context_before": "Whilst our method allows us to make predictions on how to scale large models when given additional compute, there are several limitations.",
+   "context_sentence": "Due to the cost of training large models, we only have two comparable training runs at large scale (Chinchilla and Gopher), and we do not have additional tests at intermediate scales.",
+   "context_after": "Furthermore, we assume that the efficient computational frontier can be described by a power-law relationship between the compute budget, model size, and number of training tokens."
+  },
+  {
+   "anon_id": "A71",
+   "source_title": "How Powerful are Graph Neural Networks?",
+   "claim_text": "The nine graph classification benchmarks contain 1000, 1500, 2000, 5000, 5000, 188, 1113, 344, and 4110 graphs respectively.",
+   "evidence_text": "# graphs 1000 1500 2000 5000 5000 188 1113 344 4110",
+   "context_before": "In our experiments, explicit learning of ϵ in GIN-ϵ yields no gain in fitting training data compared to fixing ϵ to 0 as in GIN-0. In comparison, the GNN variants using mean/max pooling or 1-layer perceptrons severely underfit on many datasets.",
+   "context_sentence": "# graphs 1000 1500 2000 5000 5000 188 1113 344 4110",
+   "context_after": "The best-performing GNNs are highlighted with boldface."
+  },
+  {
+   "anon_id": "A72",
+   "source_title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+   "claim_text": "The diffusion policy completes the task with a 90% success rate over 20 trials.",
+   "evidence_text": "Diffusion policy is able to complete this task with 90% success rate over 20 trials.",
+   "context_before": "Result Analysis.",
+   "context_sentence": "Diffusion policy is able to complete this task with 90% success rate over 20 trials.",
+   "context_after": "The richness of captured behaviors is best appreciated with the video."
+  },
+  {
+   "anon_id": "A73",
+   "source_title": "End-to-End Object Detection with Transformers",
+   "claim_text": "The proposed direct set prediction approach significantly outperforms competitive object detection baselines on the reported benchmarks.",
+   "evidence_text": "We show that it significantly outperforms com- petitive baselines.",
+   "context_before": "More- over, DETR can be easily generalized to produce panoptic segmentation in a unified manner.",
+   "context_sentence": "We show that it significantly outperforms com- petitive baselines.",
+   "context_after": "Training code and pretrained models are available at https://github.com/facebookresearch/detr."
+  },
+  {
+   "anon_id": "A74",
+   "source_title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+   "claim_text": "Because the DOC-SENTENCES format results in variable batch sizes, FULL-SENTENCES are used in the remainder of the experiments for easier comparison with related work.",
+   "evidence_text": "However, because the DOC-SENTENCES format results in variable batch sizes, we use FULL- SENTENCES in the remainder of our experiments for easier comparison with related work.",
+   "context_before": "Finally we find that restricting sequences to come from a single document (DOC-SENTENCES) performs slightly better than packing sequences from multiple documents (FULL-SENTENCES).",
+   "context_sentence": "However, because the DOC-SENTENCES format results in variable batch sizes, we use FULL- SENTENCES in the remainder of our experiments for easier comparison with related work.",
+   "context_after": "4.3 Training with large batches Past work in Neural Machine Translation has shown that training with very large mini-batches can both improve optimization speed and end-task performance when the learning rate is increased appropriately (Ott et al., 2018)."
+  },
+  {
+   "anon_id": "A75",
+   "source_title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+   "claim_text": "The proposed MLP decoder aggregates information from different layers, combining both local attention and global attention to produce powerful representations.",
+   "evidence_text": "The proposed MLP decoder aggregates information from different layers, and thus combining both local attention and global attention to render powerful representations.",
+   "context_before": "2) SegFormer avoids complex decoders.",
+   "context_sentence": "The proposed MLP decoder aggregates information from different layers, and thus combining both local attention and global attention to render powerful representations.",
+   "context_after": "We show that this simple and lightweight design is the key to efficient segmentation on Transformers."
+  },
+  {
+   "anon_id": "A76",
+   "source_title": "End-to-End Object Detection with Transformers",
+   "claim_text": "DETR achieves comparable or superior results to optimized Faster R-CNN baselines on every object detection benchmark.",
+   "evidence_text": "The approach achieves comparable results to an optimized Faster R-CNN baseline on the chal- lenging COCO dataset.",
+   "context_before": "We hope that our approach will inspire the exploration of fully unified models for panoptic segmentation in future work. [[PAGE 17]] End-to-End Object Detection with Transformers 17 5 Conclusion We presented DETR, a new design for object detection systems based on trans- formers and bipartite matching loss for direct set prediction.",
+   "context_sentence": "The approach achieves comparable results to an optimized Faster R-CNN baseline on the chal- lenging COCO dataset.",
+   "context_after": "DETR is straightforward to implement and has a flexible architecture that is easily extensible to panoptic segmentation, with competitive results."
+  },
+  {
+   "anon_id": "A77",
+   "source_title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+   "claim_text": "Searching α, β, γ directly around a large model could yield even better performance, but the search cost becomes prohibitively more expensive on larger models.",
+   "evidence_text": "Notably, it is possible to achieve even better performance by searching for α, β, γ directly around a large model, but the search cost becomes prohibitively more expensive on larger models.",
+   "context_before": "Starting from the baseline EfficientNet-B0, we apply our compound scaling method to scale it up with two steps: • STEP 1: we first fix φ = 1, assuming twice more re- sources available, and do a small grid search of α, β, γ based on Equation 2 and 3. In particular, we find the best values for EfficientNet-B0 are α = 1.2, β = 1.1, γ = 1.15, under constraint of α · β2 · γ2 ≈2. • STEP 2: we then fix α, β, γ as constants and scale up baseline network with different φ using Equation 3, to obtain EfficientNet-B1 to B7 (Details in Table 2).",
+   "context_sentence": "Notably, it is possible to achieve even better performance by searching for α, β, γ directly around a large model, but the search cost becomes prohibitively more expensive on larger models.",
+   "context_after": "Our method solves this issue by only doing search once on the small baseline network (step 1), and then use the same scaling coefficients for all other models (step 2)."
+  },
+  {
+   "anon_id": "A78",
+   "source_title": "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation",
+   "claim_text": "For CF accuracy, LightGCN outperforms GCN by a large margin, with over 15% improvement over NGCF.",
+   "evidence_text": "While for CF accuracy, LightGCN outperforms GCN by a large margin (over 15% improvement over NGCF).",
+   "context_before": "For node classification accuracy, SGCN is on par with (sometimes weaker than) GCN.",
+   "context_sentence": "While for CF accuracy, LightGCN outperforms GCN by a large margin (over 15% improvement over NGCF).",
+   "context_after": "Lastly, another work conducted in the same time [4] also finds that the nonlinearity is unnecessary in NGCF and develops linear GCN model for CF."
+  },
+  {
+   "anon_id": "A79",
+   "source_title": "Training Compute-Optimal Large Language Models",
+   "claim_text": "On Wikitext103 (Merity et al., 2017), Chinchilla achieves a perplexity of 8.16 compared to 7.75 for Gopher.",
+   "evidence_text": "On Wikitext103 (Merity et al., 2017), Chinchilla achieves a perplexity of 7.16 compared to 7.75 for Gopher.",
+   "context_before": ", 2020), as shown in Figure 5. Compared to Jurassic-1 (178B) Lieber et al. (2021), Chinchilla is more performant on all but two subsets– dm_mathematics and ubuntu_irc– see Table A5 for a raw bits-per-byte comparison.",
+   "context_sentence": "On Wikitext103 (Merity et al., 2017), Chinchilla achieves a perplexity of 7.16 compared to 7.75 for Gopher.",
+   "context_after": ", 2017), Chinchilla achieves a perplexity of 7.16 compared to 7.75 for Gopher."
+  },
+  {
+   "anon_id": "A80",
+   "source_title": "SlowFast Networks for Video Recognition",
+   "claim_text": "The method is evaluated and achieves state-of-the-art results on every video action recognition dataset.",
+   "evidence_text": "We evaluate our method on the Kinetics-400 [30], Kinetics-600 [3], Charades [43] and AVA [20] datasets.",
+   "context_before": "We hope these relations will inspire more computer vision models for video recognition.",
+   "context_sentence": "We evaluate our method on the Kinetics-400 [30], Kinetics-600 [3], Charades [43] and AVA [20] datasets.",
+   "context_after": "Our comprehensive ablation experiments on Kinetics action clas- sification demonstrate the efficacy contributed by SlowFast."
+  }
+ ]
+}

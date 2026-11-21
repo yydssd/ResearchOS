@@ -1,0 +1,90 @@
+{
+  "calls": [
+    {
+      "attempts": 1,
+      "completion_tokens": 6282,
+      "index": 1,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 7239,
+      "retries": 0,
+      "total_tokens": 13521
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 1319,
+      "index": 2,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 7533,
+      "retries": 0,
+      "total_tokens": 8852
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 2472,
+      "index": 3,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 7384,
+      "retries": 0,
+      "total_tokens": 9856
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 1722,
+      "index": 4,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 7613,
+      "retries": 0,
+      "total_tokens": 9335
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 1383,
+      "index": 5,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 7791,
+      "retries": 0,
+      "total_tokens": 9174
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 2680,
+      "index": 6,
+      "model_returned": "deepseek-flash",
+      "n": 12,
+      "prompt_tokens": 7542,
+      "retries": 0,
+      "total_tokens": 10222
+    },
+    {
+      "attempts": 1,
+      "completion_tokens": 2299,
+      "index": 7,
+      "model_returned": "deepseek-flash",
+      "n": 8,
+      "prompt_tokens": 6321,
+      "retries": 0,
+      "total_tokens": 8620
+    }
+  ],
+  "errors": [],
+  "finished_at": "2026-11-21T15:49:31.547849+00:00",
+  "judge": "A_v6",
+  "model": "deepseek-flash",
+  "note": "held-out v3.4 provisional re-verification against AI-consensus provisional gold; usage parsed from model usage field; temperature 0.",
+  "profile": "strict-a-v6",
+  "prompt_chars": 17496,
+  "requests": 7,
+  "retries": 0,
+  "started_at": "2026-11-21T15:47:31.880300+00:00",
+  "totals": {
+    "completion_tokens": 18157,
+    "prompt_tokens": 51423,
+    "total_tokens": 69580
+  },
+  "wall_seconds": 119.669
+}

@@ -1,0 +1,572 @@
+{
+ "schema": "p3c-advisory-labels-a-v34",
+ "labeler": "agent_A",
+ "source": "advisory_labels_v34.json (unsealed)",
+ "counts": {
+  "supported": 44,
+  "partial": 21,
+  "unsupported": 15
+ },
+ "items": [
+  {
+   "claim_id": "v34:n:segformer-semantic-segmentation:04",
+   "anon_id": "A01",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "claim与evidence逐字一致，实体数值强度均匹配"
+  },
+  {
+   "claim_id": "v34:h:vits-end-to-end-tts:06",
+   "anon_id": "A02",
+   "label": "partial",
+   "confidence": "medium",
+   "reason": "证据仅列架构组件，无MOS结果，SOTA结论被升格"
+  },
+  {
+   "claim_id": "v34:n:detr-end-to-end-detection:02",
+   "anon_id": "A03",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "并行解码与自回归逐元素预测对比与证据一致"
+  },
+  {
+   "claim_id": "v34:n:detr-end-to-end-detection:01",
+   "anon_id": "A04",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "AP更高、APS仍显著落后与证据一致"
+  },
+  {
+   "claim_id": "v34:n:hrnet-high-resolution-pose:02",
+   "anon_id": "A05",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "4残差单元、每层两个3×3卷积与证据一致"
+  },
+  {
+   "claim_id": "v34:n:patchcore-industrial-anomaly:02",
+   "anon_id": "A06",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "贪心coreset下采样冗余与推理耗时，与证据一致"
+  },
+  {
+   "claim_id": "v34:n:efficientnet-model-scaling:03",
+   "anon_id": "A07",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "小基线搜索一次、系数复用其余模型，一致"
+  },
+  {
+   "claim_id": "v34:h:segformer-semantic-segmentation:05",
+   "anon_id": "A08",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据为本文框架，claim主语换成SETR，实体被换"
+  },
+  {
+   "claim_id": "v34:n:roberta-robust-pretraining:01",
+   "anon_id": "A09",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "任务提升与步数100K到300K再到500K均一致"
+  },
+  {
+   "claim_id": "v34:n:vits-end-to-end-tts:02",
+   "anon_id": "A10",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "文本编码器加归一化流构成先验编码器，一致"
+  },
+  {
+   "claim_id": "v34:h:patchcore-industrial-anomaly:07",
+   "anon_id": "A11",
+   "label": "partial",
+   "confidence": "high",
+   "reason": "证据仅两具名基准，claim放大为every benchmark"
+  },
+  {
+   "claim_id": "v34:h:diffusion-policy-visuomotor:06",
+   "anon_id": "A12",
+   "label": "partial",
+   "confidence": "high",
+   "reason": "15任务内优于现有方法，被放大为所有方法所有场景"
+  },
+  {
+   "claim_id": "v34:h:lightgcn-graph-rec:05",
+   "anon_id": "A13",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据recall为0.1830，claim作0.2030，关键数值矛盾"
+  },
+  {
+   "claim_id": "v34:h:vits-end-to-end-tts:07",
+   "anon_id": "A14",
+   "label": "partial",
+   "confidence": "high",
+   "reason": "证据另有降低合成质量的代价，claim省略该限定"
+  },
+  {
+   "claim_id": "v34:h:hrnet-high-resolution-pose:06",
+   "anon_id": "A15",
+   "label": "partial",
+   "confidence": "medium",
+   "reason": "证据限定计算成本重要的场景，claim省略该条件"
+  },
+  {
+   "claim_id": "v34:h:roberta-robust-pretraining:06",
+   "anon_id": "A16",
+   "label": "partial",
+   "confidence": "high",
+   "reason": "证据仅三个具名基准，claim放大为every NLU benchmark"
+  },
+  {
+   "claim_id": "v34:h:efficientnet-model-scaling:05",
+   "anon_id": "A17",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "方法为本文EfficientNet提出，claim安到ResNet-50"
+  },
+  {
+   "claim_id": "v34:h:lightgcn-graph-rec:07",
+   "anon_id": "A18",
+   "label": "supported",
+   "confidence": "medium",
+   "reason": "一、二阶邻居平滑有用与证据一致；高阶瑕疵不在claim范围"
+  },
+  {
+   "claim_id": "v34:h:chinchilla-compute-optimal-llm:06",
+   "anon_id": "A19",
+   "label": "partial",
+   "confidence": "medium",
+   "reason": "证据仅损失函数形式，SOTA下游结果无支撑"
+  },
+  {
+   "claim_id": "v34:n:roberta-robust-pretraining:02",
+   "anon_id": "A20",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "80%/10%/10%掩码比例与证据逐字一致"
+  },
+  {
+   "claim_id": "v34:n:gin-powerful-gnn:02",
+   "anon_id": "A21",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "节点嵌入聚合为整图嵌入的readout，一致"
+  },
+  {
+   "claim_id": "v34:h:gin-powerful-gnn:05",
+   "anon_id": "A22",
+   "label": "partial",
+   "confidence": "medium",
+   "reason": "证据仅多集表示，优于所有模型与基准的结果无支撑"
+  },
+  {
+   "claim_id": "v34:h:patchcore-industrial-anomaly:05",
+   "anon_id": "A23",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "中层特征记忆库及避免ImageNet偏置，一致"
+  },
+  {
+   "claim_id": "v34:h:efficientnet-model-scaling:07",
+   "anon_id": "A24",
+   "label": "partial",
+   "confidence": "high",
+   "reason": "证据为5个迁移数据集，claim放大为全部下游数据集"
+  },
+  {
+   "claim_id": "v34:h:segformer-semantic-segmentation:06",
+   "anon_id": "A25",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据50.3% mIoU，claim作52.3%，数值矛盾"
+  },
+  {
+   "claim_id": "v34:h:slowfast-video-recognition:04",
+   "anon_id": "A26",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据为our best model，claim主语换成ResNet-50"
+  },
+  {
+   "claim_id": "v34:h:diffusion-policy-visuomotor:04",
+   "anon_id": "A27",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据为Diffusion Policy，claim换成BC-RNN，方法被换"
+  },
+  {
+   "claim_id": "v34:n:segformer-semantic-segmentation:03",
+   "anon_id": "A28",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "鲁棒性优于现有方法、适用安全关键场景，一致"
+  },
+  {
+   "claim_id": "v34:n:hrnet-high-resolution-pose:01",
+   "anon_id": "A29",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "57K图像、150K实例与证据一致"
+  },
+  {
+   "claim_id": "v34:n:gin-powerful-gnn:03",
+   "anon_id": "A30",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "通用框架刻画GNN表达力，与证据一致"
+  },
+  {
+   "claim_id": "v34:h:detr-end-to-end-detection:06",
+   "anon_id": "A31",
+   "label": "partial",
+   "confidence": "medium",
+   "reason": "证据仅流程简化设计，最佳COCO精度结果无支撑"
+  },
+  {
+   "claim_id": "v34:n:slowfast-video-recognition:01",
+   "anon_id": "A32",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "5.2 mAP、相对28%、19.0到24.2数值一致"
+  },
+  {
+   "claim_id": "v34:n:diffusion-policy-visuomotor:02",
+   "anon_id": "A33",
+   "label": "partial",
+   "confidence": "low",
+   "reason": "证据为without the cost of，claim省去cost限定"
+  },
+  {
+   "claim_id": "v34:n:lightgcn-graph-rec:01",
+   "anon_id": "A34",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "ID嵌入在交互图上传播精炼，与证据一致"
+  },
+  {
+   "claim_id": "v34:h:detr-end-to-end-detection:07",
+   "anon_id": "A35",
+   "label": "partial",
+   "confidence": "high",
+   "reason": "证据含16倍注意力与2倍计算代价，claim省略"
+  },
+  {
+   "claim_id": "v34:h:detr-end-to-end-detection:04",
+   "anon_id": "A36",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "直接预测检测集、绝对框而非anchor，一致"
+  },
+  {
+   "claim_id": "v34:n:vits-end-to-end-tts:03",
+   "anon_id": "A37",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "无需中间表示模块，采样效率与速度提升，一致"
+  },
+  {
+   "claim_id": "v34:h:efficientnet-model-scaling:06",
+   "anon_id": "A38",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据83.0%加6.7%，claim作85.0%加8.7%，矛盾"
+  },
+  {
+   "claim_id": "v34:h:segformer-semantic-segmentation:07",
+   "anon_id": "A39",
+   "label": "partial",
+   "confidence": "high",
+   "reason": "证据仅ADE20K，claim放大为全部实时基准"
+  },
+  {
+   "claim_id": "v34:h:lightgcn-graph-rec:04",
+   "anon_id": "A40",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据为LightGCN，claim换成ResNet-50，实体被换"
+  },
+  {
+   "claim_id": "v34:n:chinchilla-compute-optimal-llm:02",
+   "anon_id": "A41",
+   "label": "supported",
+   "confidence": "medium",
+   "reason": "前馈4倍dmodel与证据一致；Chinchilla限定未被否定"
+  },
+  {
+   "claim_id": "v34:n:patchcore-industrial-anomaly:03",
+   "anon_id": "A42",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "单patch即判异常、局部聚合中层特征，一致"
+  },
+  {
+   "claim_id": "v34:h:vits-end-to-end-tts:04",
+   "anon_id": "A43",
+   "label": "supported",
+   "confidence": "medium",
+   "reason": "并行端到端、优于两阶段模型一致；VITS名证据省略"
+  },
+  {
+   "claim_id": "v34:n:patchcore-industrial-anomaly:01",
+   "anon_id": "A44",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "5/1 shots下定位与检测性能持平，一致"
+  },
+  {
+   "claim_id": "v34:h:patchcore-industrial-anomaly:06",
+   "anon_id": "A45",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据降至0.9%，claim作1.9%，数值矛盾"
+  },
+  {
+   "claim_id": "v34:n:vits-end-to-end-tts:01",
+   "anon_id": "A46",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "13100条、单说话人、约24小时，一致"
+  },
+  {
+   "claim_id": "v34:h:slowfast-video-recognition:07",
+   "anon_id": "A47",
+   "label": "partial",
+   "confidence": "medium",
+   "reason": "证据仅快慢通路设计，最佳精度结果无支撑"
+  },
+  {
+   "claim_id": "v34:h:diffusion-policy-visuomotor:07",
+   "anon_id": "A48",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据称成本延迟更高，claim称无额外成本，方向矛盾"
+  },
+  {
+   "claim_id": "v34:n:chinchilla-compute-optimal-llm:01",
+   "anon_id": "A49",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "77.4/74.5/76.6三项数值与证据一致"
+  },
+  {
+   "claim_id": "v34:h:chinchilla-compute-optimal-llm:05",
+   "anon_id": "A50",
+   "label": "partial",
+   "confidence": "high",
+   "reason": "四个具名模型、large range被放大为every model与task"
+  },
+  {
+   "claim_id": "v34:n:diffusion-policy-visuomotor:03",
+   "anon_id": "A51",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "DDPM动作序列加闭环加Transformer加视觉输入，一致"
+  },
+  {
+   "claim_id": "v34:n:gin-powerful-gnn:04",
+   "anon_id": "A52",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "GCN/GraphSAGE判别力刻画及局限，一致"
+  },
+  {
+   "claim_id": "v34:n:efficientnet-model-scaling:01",
+   "anon_id": "A53",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "FLOPs正比d/w平方/r平方及翻倍关系，一致"
+  },
+  {
+   "claim_id": "v34:h:diffusion-policy-visuomotor:05",
+   "anon_id": "A54",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据Block Push为32%，claim作132%，数值矛盾"
+  },
+  {
+   "claim_id": "v34:n:segformer-semantic-segmentation:02",
+   "anon_id": "A55",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "低分辨率位置编码掉点3.3%，与证据一致"
+  },
+  {
+   "claim_id": "v34:h:slowfast-video-recognition:05",
+   "anon_id": "A56",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据79.8%，claim作75.8%，数值矛盾"
+  },
+  {
+   "claim_id": "v34:h:vits-end-to-end-tts:05",
+   "anon_id": "A57",
+   "label": "partial",
+   "confidence": "high",
+   "reason": "other到every、similar到same、语料范围被放大"
+  },
+  {
+   "claim_id": "v34:h:roberta-robust-pretraining:04",
+   "anon_id": "A58",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "研究为RoBERTa本文，claim安到GPT-3，实体被换"
+  },
+  {
+   "claim_id": "v34:n:slowfast-video-recognition:02",
+   "anon_id": "A59",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "Fast通路高输入分辨率并保持高分辨率特征，一致"
+  },
+  {
+   "claim_id": "v34:h:roberta-robust-pretraining:05",
+   "anon_id": "A60",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据EM提升0.4，claim作1.4，数值矛盾"
+  },
+  {
+   "claim_id": "v34:h:hrnet-high-resolution-pose:04",
+   "anon_id": "A61",
+   "label": "supported",
+   "confidence": "medium",
+   "reason": "保持高分辨率、热图更精确一致；HRNet名证据省略"
+  },
+  {
+   "claim_id": "v34:n:hrnet-high-resolution-pose:03",
+   "anon_id": "A62",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "与ResNet等分类网络性能可比，一致"
+  },
+  {
+   "claim_id": "v34:h:gin-powerful-gnn:06",
+   "anon_id": "A63",
+   "label": "partial",
+   "confidence": "low",
+   "reason": "证据may perform well，claim去掉情态词抬高强度"
+  },
+  {
+   "claim_id": "v34:h:lightgcn-graph-rec:06",
+   "anon_id": "A64",
+   "label": "partial",
+   "confidence": "high",
+   "reason": "其他方法与三数据集被放大为every method与dataset"
+  },
+  {
+   "claim_id": "v34:n:efficientnet-model-scaling:04",
+   "anon_id": "A65",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "移动端模型超SOTA、参数FLOPs少一个数量级，一致"
+  },
+  {
+   "claim_id": "v34:n:patchcore-industrial-anomaly:04",
+   "anon_id": "A66",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "共享记忆库对比PaDiM逐patch马氏距离，一致"
+  },
+  {
+   "claim_id": "v34:h:hrnet-high-resolution-pose:05",
+   "anon_id": "A67",
+   "label": "partial",
+   "confidence": "medium",
+   "reason": "证据仅交换单元设计，最佳AP结果无支撑"
+  },
+  {
+   "claim_id": "v34:n:lightgcn-graph-rec:02",
+   "anon_id": "A68",
+   "label": "supported",
+   "confidence": "medium",
+   "reason": "自连接冗余由上下文指代，加权和解释一致"
+  },
+  {
+   "claim_id": "v34:n:slowfast-video-recognition:03",
+   "anon_id": "A69",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "不计算光流、端到端从原始数据学习，一致"
+  },
+  {
+   "claim_id": "v34:n:chinchilla-compute-optimal-llm:03",
+   "anon_id": "A70",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "仅Chinchilla/Gopher两次大规模、无中间尺度测试，一致"
+  },
+  {
+   "claim_id": "v34:n:gin-powerful-gnn:01",
+   "anon_id": "A71",
+   "label": "supported",
+   "confidence": "medium",
+   "reason": "九组图数量与表格行逐字一致；基准归属由上下文支持"
+  },
+  {
+   "claim_id": "v34:n:diffusion-policy-visuomotor:01",
+   "anon_id": "A72",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "20次试验90%成功率，与证据一致"
+  },
+  {
+   "claim_id": "v34:n:detr-end-to-end-detection:03",
+   "anon_id": "A73",
+   "label": "supported",
+   "confidence": "medium",
+   "reason": "显著优于有竞争力基线与证据一致；基准范围未被否定"
+  },
+  {
+   "claim_id": "v34:n:roberta-robust-pretraining:03",
+   "anon_id": "A74",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "可变batch size故后续用FULL-SENTENCES，一致"
+  },
+  {
+   "claim_id": "v34:n:segformer-semantic-segmentation:01",
+   "anon_id": "A75",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "MLP解码器聚合多层、局部加全局注意力，一致"
+  },
+  {
+   "claim_id": "v34:h:detr-end-to-end-detection:05",
+   "anon_id": "A76",
+   "label": "partial",
+   "confidence": "high",
+   "reason": "证据仅COCO可比，claim放大为全部基准并加superior"
+  },
+  {
+   "claim_id": "v34:n:efficientnet-model-scaling:02",
+   "anon_id": "A77",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "大模型直接搜索可更好但成本过高，一致"
+  },
+  {
+   "claim_id": "v34:n:lightgcn-graph-rec:03",
+   "anon_id": "A78",
+   "label": "supported",
+   "confidence": "high",
+   "reason": "大幅优于GCN、较NGCF提升超15%，一致"
+  },
+  {
+   "claim_id": "v34:h:chinchilla-compute-optimal-llm:04",
+   "anon_id": "A79",
+   "label": "unsupported",
+   "confidence": "high",
+   "reason": "证据7.16，claim作8.16，数值且方向矛盾"
+  },
+  {
+   "claim_id": "v34:h:slowfast-video-recognition:06",
+   "anon_id": "A80",
+   "label": "partial",
+   "confidence": "medium",
+   "reason": "证据仅四数据集评测，SOTA every dataset无支撑且范围放大"
+  }
+ ]
+}

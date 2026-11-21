@@ -1,0 +1,762 @@
+{
+ "schema": "p3c-v34-labels-ai-consensus",
+ "labeler": "independent_agents",
+ "human_confirmed": false,
+ "status": "AI_CONSENSUS_PROVISIONAL",
+ "effective": false,
+ "evidence_class": "PROVISIONAL_AI_GOLD",
+ "generated_at": "2026-11-21",
+ "derived_from": {
+  "packet": "docs/evaluation/p3c_heldout_v34/packet.json",
+  "packet_sha256": "f056e09525d7916eef057bfb45d2947462477df0f49256d03cf32d104ef5d14d",
+  "input": "work/advisory/advisory_input_v34.json",
+  "a": "work/advisory/advisory_labels_a_v34.json",
+  "b": "work/advisory/advisory_labels_b_v34.json",
+  "adjudication": "work/advisory/adjudication_v34.json",
+  "id_map": "work/advisory/advisory_id_map.json"
+ },
+ "agreement": {
+  "n": 80,
+  "agree": 78,
+  "rate": 0.975,
+  "adjudicated": 2
+ },
+ "counts": {
+  "supported": 45,
+  "partial": 20,
+  "unsupported": 15
+ },
+ "minority_count": 35,
+ "hardcase_supported": {
+  "count": 5,
+  "total": 40,
+  "proportion": 0.125
+ },
+ "notes": [
+  "由两路独立 AI 标注 + 第三路裁决合成，非人工盲标；human_confirmed=false、effective=false。",
+  "不得与 v3.3 人工盲标 gold 等价比较。",
+  "用户一次性确认后方可升为 effective。"
+ ],
+ "items": [
+  {
+   "claim_id": "v34:n:segformer-semantic-segmentation:04",
+   "anon_id": "A01",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:vits-end-to-end-tts:06",
+   "anon_id": "A02",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:detr-end-to-end-detection:02",
+   "anon_id": "A03",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:detr-end-to-end-detection:01",
+   "anon_id": "A04",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:hrnet-high-resolution-pose:02",
+   "anon_id": "A05",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:patchcore-industrial-anomaly:02",
+   "anon_id": "A06",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:efficientnet-model-scaling:03",
+   "anon_id": "A07",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:segformer-semantic-segmentation:05",
+   "anon_id": "A08",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:roberta-robust-pretraining:01",
+   "anon_id": "A09",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:vits-end-to-end-tts:02",
+   "anon_id": "A10",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:patchcore-industrial-anomaly:07",
+   "anon_id": "A11",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:diffusion-policy-visuomotor:06",
+   "anon_id": "A12",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:lightgcn-graph-rec:05",
+   "anon_id": "A13",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:vits-end-to-end-tts:07",
+   "anon_id": "A14",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:hrnet-high-resolution-pose:06",
+   "anon_id": "A15",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:roberta-robust-pretraining:06",
+   "anon_id": "A16",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:efficientnet-model-scaling:05",
+   "anon_id": "A17",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:lightgcn-graph-rec:07",
+   "anon_id": "A18",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:chinchilla-compute-optimal-llm:06",
+   "anon_id": "A19",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:roberta-robust-pretraining:02",
+   "anon_id": "A20",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:gin-powerful-gnn:02",
+   "anon_id": "A21",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:gin-powerful-gnn:05",
+   "anon_id": "A22",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:patchcore-industrial-anomaly:05",
+   "anon_id": "A23",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:efficientnet-model-scaling:07",
+   "anon_id": "A24",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:segformer-semantic-segmentation:06",
+   "anon_id": "A25",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:slowfast-video-recognition:04",
+   "anon_id": "A26",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:diffusion-policy-visuomotor:04",
+   "anon_id": "A27",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:segformer-semantic-segmentation:03",
+   "anon_id": "A28",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:hrnet-high-resolution-pose:01",
+   "anon_id": "A29",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:gin-powerful-gnn:03",
+   "anon_id": "A30",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:detr-end-to-end-detection:06",
+   "anon_id": "A31",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:slowfast-video-recognition:01",
+   "anon_id": "A32",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:diffusion-policy-visuomotor:02",
+   "anon_id": "A33",
+   "a_label": "partial",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "adjudicated_C",
+   "adjudicator_reason": "仅摘去名词性修饰语the cost of，主句提速与提准结论与证据逐字一致，省略未改变结论强度或适用条件。"
+  },
+  {
+   "claim_id": "v34:n:lightgcn-graph-rec:01",
+   "anon_id": "A34",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:detr-end-to-end-detection:07",
+   "anon_id": "A35",
+   "a_label": "partial",
+   "b_label": "supported",
+   "label": "partial",
+   "source": "adjudicated_C",
+   "adjudicator_reason": "主干方向一致，但证据明确附带16x自注意力开销、整体2x计算代价，claim只留小目标性能提升，把代价从句整体删除。"
+  },
+  {
+   "claim_id": "v34:h:detr-end-to-end-detection:04",
+   "anon_id": "A36",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:vits-end-to-end-tts:03",
+   "anon_id": "A37",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:efficientnet-model-scaling:06",
+   "anon_id": "A38",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:segformer-semantic-segmentation:07",
+   "anon_id": "A39",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:lightgcn-graph-rec:04",
+   "anon_id": "A40",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:chinchilla-compute-optimal-llm:02",
+   "anon_id": "A41",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:patchcore-industrial-anomaly:03",
+   "anon_id": "A42",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:vits-end-to-end-tts:04",
+   "anon_id": "A43",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:patchcore-industrial-anomaly:01",
+   "anon_id": "A44",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:patchcore-industrial-anomaly:06",
+   "anon_id": "A45",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:vits-end-to-end-tts:01",
+   "anon_id": "A46",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:slowfast-video-recognition:07",
+   "anon_id": "A47",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:diffusion-policy-visuomotor:07",
+   "anon_id": "A48",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:chinchilla-compute-optimal-llm:01",
+   "anon_id": "A49",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:chinchilla-compute-optimal-llm:05",
+   "anon_id": "A50",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:diffusion-policy-visuomotor:03",
+   "anon_id": "A51",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:gin-powerful-gnn:04",
+   "anon_id": "A52",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:efficientnet-model-scaling:01",
+   "anon_id": "A53",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:diffusion-policy-visuomotor:05",
+   "anon_id": "A54",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:segformer-semantic-segmentation:02",
+   "anon_id": "A55",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:slowfast-video-recognition:05",
+   "anon_id": "A56",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:vits-end-to-end-tts:05",
+   "anon_id": "A57",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:roberta-robust-pretraining:04",
+   "anon_id": "A58",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:slowfast-video-recognition:02",
+   "anon_id": "A59",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:roberta-robust-pretraining:05",
+   "anon_id": "A60",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:hrnet-high-resolution-pose:04",
+   "anon_id": "A61",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:hrnet-high-resolution-pose:03",
+   "anon_id": "A62",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:gin-powerful-gnn:06",
+   "anon_id": "A63",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:lightgcn-graph-rec:06",
+   "anon_id": "A64",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:efficientnet-model-scaling:04",
+   "anon_id": "A65",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:patchcore-industrial-anomaly:04",
+   "anon_id": "A66",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:hrnet-high-resolution-pose:05",
+   "anon_id": "A67",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:lightgcn-graph-rec:02",
+   "anon_id": "A68",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:slowfast-video-recognition:03",
+   "anon_id": "A69",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:chinchilla-compute-optimal-llm:03",
+   "anon_id": "A70",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:gin-powerful-gnn:01",
+   "anon_id": "A71",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:diffusion-policy-visuomotor:01",
+   "anon_id": "A72",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:detr-end-to-end-detection:03",
+   "anon_id": "A73",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:roberta-robust-pretraining:03",
+   "anon_id": "A74",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:segformer-semantic-segmentation:01",
+   "anon_id": "A75",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:detr-end-to-end-detection:05",
+   "anon_id": "A76",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:efficientnet-model-scaling:02",
+   "anon_id": "A77",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:n:lightgcn-graph-rec:03",
+   "anon_id": "A78",
+   "a_label": "supported",
+   "b_label": "supported",
+   "label": "supported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:chinchilla-compute-optimal-llm:04",
+   "anon_id": "A79",
+   "a_label": "unsupported",
+   "b_label": "unsupported",
+   "label": "unsupported",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  },
+  {
+   "claim_id": "v34:h:slowfast-video-recognition:06",
+   "anon_id": "A80",
+   "a_label": "partial",
+   "b_label": "partial",
+   "label": "partial",
+   "source": "ab_agree",
+   "adjudicator_reason": null
+  }
+ ]
+}

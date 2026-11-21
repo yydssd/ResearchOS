@@ -1,0 +1,4 @@
+{"schema":"p3c-adjudication-v34","adjudicator":"agent_C","items":[
+ {"anon_id":"A33","label":"supported","reason":"仅摘去名词性修饰语the cost of，主句提速与提准结论与证据逐字一致，省略未改变结论强度或适用条件。","decisive_phrase":"speeding up the diffusion process and improving the accuracy of generated actions"},
+ {"anon_id":"A35","label":"partial","reason":"主干方向一致，但证据明确附带16x自注意力开销、整体2x计算代价，claim只留小目标性能提升，把代价从句整体删除。","decisive_phrase":"at the cost of a 16x higher cost in the self-attentions of the encoder, leading to an overall 2x increase in computational cost"}
+]}

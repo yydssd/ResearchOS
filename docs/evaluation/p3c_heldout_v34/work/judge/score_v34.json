@@ -1,0 +1,872 @@
+{
+  "comparable_to_v33_human_gold": false,
+  "costs": {
+    "A_v2": {
+      "calls": [
+        {
+          "attempts": 1,
+          "completion_tokens": 4829,
+          "index": 1,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5065,
+          "retries": 0,
+          "total_tokens": 9894
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 1764,
+          "index": 2,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5359,
+          "retries": 0,
+          "total_tokens": 7123
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2147,
+          "index": 3,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5210,
+          "retries": 0,
+          "total_tokens": 7357
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 1895,
+          "index": 4,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5439,
+          "retries": 0,
+          "total_tokens": 7334
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 1450,
+          "index": 5,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5617,
+          "retries": 0,
+          "total_tokens": 7067
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2908,
+          "index": 6,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5368,
+          "retries": 0,
+          "total_tokens": 8276
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2850,
+          "index": 7,
+          "model_returned": "deepseek-flash",
+          "n": 8,
+          "prompt_tokens": 4147,
+          "retries": 0,
+          "total_tokens": 6997
+        }
+      ],
+      "errors": [],
+      "finished_at": "2026-11-21T15:51:09.852997+00:00",
+      "judge": "A_v2",
+      "model": "deepseek-flash",
+      "note": "held-out v3.4 provisional re-verification against AI-consensus provisional gold; usage parsed from model usage field; temperature 0.",
+      "profile": "strict-a-v2",
+      "prompt_chars": 7509,
+      "requests": 7,
+      "retries": 0,
+      "started_at": "2026-11-21T15:49:43.941674+00:00",
+      "totals": {
+        "completion_tokens": 17843,
+        "prompt_tokens": 36205,
+        "total_tokens": 54048
+      },
+      "wall_seconds": 85.912
+    },
+    "A_v6": {
+      "calls": [
+        {
+          "attempts": 1,
+          "completion_tokens": 6282,
+          "index": 1,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 7239,
+          "retries": 0,
+          "total_tokens": 13521
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 1319,
+          "index": 2,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 7533,
+          "retries": 0,
+          "total_tokens": 8852
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2472,
+          "index": 3,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 7384,
+          "retries": 0,
+          "total_tokens": 9856
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 1722,
+          "index": 4,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 7613,
+          "retries": 0,
+          "total_tokens": 9335
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 1383,
+          "index": 5,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 7791,
+          "retries": 0,
+          "total_tokens": 9174
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2680,
+          "index": 6,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 7542,
+          "retries": 0,
+          "total_tokens": 10222
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2299,
+          "index": 7,
+          "model_returned": "deepseek-flash",
+          "n": 8,
+          "prompt_tokens": 6321,
+          "retries": 0,
+          "total_tokens": 8620
+        }
+      ],
+      "errors": [],
+      "finished_at": "2026-11-21T15:49:31.547849+00:00",
+      "judge": "A_v6",
+      "model": "deepseek-flash",
+      "note": "held-out v3.4 provisional re-verification against AI-consensus provisional gold; usage parsed from model usage field; temperature 0.",
+      "profile": "strict-a-v6",
+      "prompt_chars": 17496,
+      "requests": 7,
+      "retries": 0,
+      "started_at": "2026-11-21T15:47:31.880300+00:00",
+      "totals": {
+        "completion_tokens": 18157,
+        "prompt_tokens": 51423,
+        "total_tokens": 69580
+      },
+      "wall_seconds": 119.669
+    }
+  },
+  "cross_judge": {
+    "A_v6_vs_A_v2": {
+      "ratio": 0.9125,
+      "same": 73,
+      "total": 80
+    }
+  },
+  "gold_distribution_scored": {
+    "partial": 20,
+    "supported": 45,
+    "unsupported": 15
+  },
+  "gold_file": "docs\\evaluation\\p3c_heldout_v34\\labels_ai_consensus_v34.json",
+  "gold_provenance": {
+    "effective": false,
+    "evidence_class": "PROVISIONAL_AI_GOLD",
+    "human_confirmed": false,
+    "labeler": "independent_agents",
+    "status": "AI_CONSENSUS_PROVISIONAL"
+  },
+  "judges": {
+    "A_v2": {
+      "false_negatives_on_supported": [
+        {
+          "claim_head": "The proposed direct set prediction approach significantly outperforms competitive object detection b",
+          "claim_id": "v34:n:detr-end-to-end-detection:03",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=match; qualifier=missing(benchmarks/scope unspecified, detection on par with Faster R-CNN); compa",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "Smoothing a node's embedding with its first-order and second-order neighbors is very useful for CF.",
+          "claim_id": "v34:h:lightgcn-graph-rec:07",
+          "hardcase_type": "trade_off_or_condition",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=n/a; qualifier=missing(over-smoothing caveat for higher-order dropped); comparison=n/a -> partial",
+          "slice": "hardcase"
+        }
+      ],
+      "hardcase": {
+        "agreement": {
+          "count": 33,
+          "ratio": 0.825,
+          "wilson95": [
+            0.6805,
+            0.9125
+          ]
+        },
+        "balanced_accuracy": 0.8333,
+        "confusion": {
+          "partial": {
+            "partial": 14,
+            "supported": 2,
+            "unclear": 0,
+            "unsupported": 4
+          },
+          "supported": {
+            "partial": 1,
+            "supported": 4,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 15
+          }
+        },
+        "human_distribution": {
+          "partial": 20,
+          "supported": 5,
+          "unclear": 0,
+          "unsupported": 15
+        },
+        "judge_distribution": {
+          "partial": 15,
+          "supported": 6,
+          "unclear": 0,
+          "unsupported": 19
+        },
+        "kappa": 0.7157,
+        "n": 40,
+        "pabak": 0.65,
+        "recalls": {
+          "partial": {
+            "correct": 14,
+            "ids_missed": [
+              "v34:h:detr-end-to-end-detection:07",
+              "v34:h:vits-end-to-end-tts:06",
+              "v34:h:hrnet-high-resolution-pose:05",
+              "v34:h:gin-powerful-gnn:05",
+              "v34:h:chinchilla-compute-optimal-llm:06",
+              "v34:h:roberta-robust-pretraining:06"
+            ],
+            "recall": 0.7,
+            "total": 20
+          },
+          "supported": {
+            "correct": 4,
+            "ids_missed": [
+              "v34:h:lightgcn-graph-rec:07"
+            ],
+            "recall": 0.8,
+            "total": 5
+          },
+          "unsupported": {
+            "correct": 15,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 15
+          }
+        },
+        "supported_specificity": {
+          "correct": 33,
+          "ids_over_supported": [
+            "v34:h:detr-end-to-end-detection:07",
+            "v34:h:roberta-robust-pretraining:06"
+          ],
+          "ratio": 0.9429,
+          "total": 35
+        }
+      },
+      "hardcase_human_supported": 5,
+      "hardcase_judge_supported_among_human_supported": 4,
+      "main": {
+        "agreement": {
+          "count": 72,
+          "ratio": 0.9,
+          "wilson95": [
+            0.8149,
+            0.9485
+          ]
+        },
+        "balanced_accuracy": 0.8852,
+        "confusion": {
+          "partial": {
+            "partial": 14,
+            "supported": 2,
+            "unclear": 0,
+            "unsupported": 4
+          },
+          "supported": {
+            "partial": 2,
+            "supported": 43,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 15
+          }
+        },
+        "human_distribution": {
+          "partial": 20,
+          "supported": 45,
+          "unclear": 0,
+          "unsupported": 15
+        },
+        "judge_distribution": {
+          "partial": 16,
+          "supported": 45,
+          "unclear": 0,
+          "unsupported": 19
+        },
+        "kappa": 0.8302,
+        "n": 80,
+        "pabak": 0.8,
+        "recalls": {
+          "partial": {
+            "correct": 14,
+            "ids_missed": [
+              "v34:h:detr-end-to-end-detection:07",
+              "v34:h:vits-end-to-end-tts:06",
+              "v34:h:hrnet-high-resolution-pose:05",
+              "v34:h:gin-powerful-gnn:05",
+              "v34:h:chinchilla-compute-optimal-llm:06",
+              "v34:h:roberta-robust-pretraining:06"
+            ],
+            "recall": 0.7,
+            "total": 20
+          },
+          "supported": {
+            "correct": 43,
+            "ids_missed": [
+              "v34:n:detr-end-to-end-detection:03",
+              "v34:h:lightgcn-graph-rec:07"
+            ],
+            "recall": 0.9556,
+            "total": 45
+          },
+          "unsupported": {
+            "correct": 15,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 15
+          }
+        },
+        "supported_specificity": {
+          "correct": 33,
+          "ids_over_supported": [
+            "v34:h:detr-end-to-end-detection:07",
+            "v34:h:roberta-robust-pretraining:06"
+          ],
+          "ratio": 0.9429,
+          "total": 35
+        }
+      },
+      "model": "deepseek-flash",
+      "natural": {
+        "agreement": {
+          "count": 39,
+          "ratio": 0.975,
+          "wilson95": [
+            0.8712,
+            0.9956
+          ]
+        },
+        "balanced_accuracy": 0.975,
+        "confusion": {
+          "partial": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 1,
+            "supported": 39,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          }
+        },
+        "human_distribution": {
+          "partial": 0,
+          "supported": 40,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "judge_distribution": {
+          "partial": 1,
+          "supported": 39,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "kappa": 0.0,
+        "n": 40,
+        "pabak": 0.95,
+        "recalls": {
+          "partial": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          },
+          "supported": {
+            "correct": 39,
+            "ids_missed": [
+              "v34:n:detr-end-to-end-detection:03"
+            ],
+            "recall": 0.975,
+            "total": 40
+          },
+          "unsupported": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          }
+        },
+        "supported_specificity": {
+          "correct": 0,
+          "ids_over_supported": [],
+          "ratio": null,
+          "total": 0
+        }
+      },
+      "partial_recall": {
+        "correct": 14,
+        "ids_missed": [
+          "v34:h:detr-end-to-end-detection:07",
+          "v34:h:vits-end-to-end-tts:06",
+          "v34:h:hrnet-high-resolution-pose:05",
+          "v34:h:gin-powerful-gnn:05",
+          "v34:h:chinchilla-compute-optimal-llm:06",
+          "v34:h:roberta-robust-pretraining:06"
+        ],
+        "recall": 0.7,
+        "total": 20
+      },
+      "profile": "strict-a-v2",
+      "supported_recall": {
+        "correct": 43,
+        "ids_missed": [
+          "v34:n:detr-end-to-end-detection:03",
+          "v34:h:lightgcn-graph-rec:07"
+        ],
+        "recall": 0.9556,
+        "total": 45
+      },
+      "unsupported_recall": {
+        "correct": 15,
+        "ids_missed": [],
+        "recall": 1.0,
+        "total": 15
+      }
+    },
+    "A_v6": {
+      "false_negatives_on_supported": [
+        {
+          "claim_head": "The proposed direct set prediction approach significantly outperforms competitive object detection b",
+          "claim_id": "v34:n:detr-end-to-end-detection:03",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=match; qualifier=mismatch(panoptic context; COCO detection on par); comparison=partial -> partial",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "Smoothing a node's embedding with its first-order and second-order neighbors is very useful for CF.",
+          "claim_id": "v34:h:lightgcn-graph-rec:07",
+          "hardcase_type": "trade_off_or_condition",
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match; quantity=n/a; qualifier=dropped(over-smoothing caveat for higher-order); comparison=n/a -> partial",
+          "slice": "hardcase"
+        }
+      ],
+      "hardcase": {
+        "agreement": {
+          "count": 38,
+          "ratio": 0.95,
+          "wilson95": [
+            0.835,
+            0.9862
+          ]
+        },
+        "balanced_accuracy": 0.9111,
+        "confusion": {
+          "partial": {
+            "partial": 20,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 1,
+            "supported": 4,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 1,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 14
+          }
+        },
+        "human_distribution": {
+          "partial": 20,
+          "supported": 5,
+          "unclear": 0,
+          "unsupported": 15
+        },
+        "judge_distribution": {
+          "partial": 22,
+          "supported": 4,
+          "unclear": 0,
+          "unsupported": 14
+        },
+        "kappa": 0.914,
+        "n": 40,
+        "pabak": 0.9,
+        "recalls": {
+          "partial": {
+            "correct": 20,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 20
+          },
+          "supported": {
+            "correct": 4,
+            "ids_missed": [
+              "v34:h:lightgcn-graph-rec:07"
+            ],
+            "recall": 0.8,
+            "total": 5
+          },
+          "unsupported": {
+            "correct": 14,
+            "ids_missed": [
+              "v34:h:diffusion-policy-visuomotor:07"
+            ],
+            "recall": 0.9333,
+            "total": 15
+          }
+        },
+        "supported_specificity": {
+          "correct": 35,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 35
+        }
+      },
+      "hardcase_human_supported": 5,
+      "hardcase_judge_supported_among_human_supported": 4,
+      "main": {
+        "agreement": {
+          "count": 77,
+          "ratio": 0.9625,
+          "wilson95": [
+            0.8955,
+            0.9872
+          ]
+        },
+        "balanced_accuracy": 0.963,
+        "confusion": {
+          "partial": {
+            "partial": 20,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 2,
+            "supported": 43,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 1,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 14
+          }
+        },
+        "human_distribution": {
+          "partial": 20,
+          "supported": 45,
+          "unclear": 0,
+          "unsupported": 15
+        },
+        "judge_distribution": {
+          "partial": 23,
+          "supported": 43,
+          "unclear": 0,
+          "unsupported": 14
+        },
+        "kappa": 0.9368,
+        "n": 80,
+        "pabak": 0.925,
+        "recalls": {
+          "partial": {
+            "correct": 20,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 20
+          },
+          "supported": {
+            "correct": 43,
+            "ids_missed": [
+              "v34:n:detr-end-to-end-detection:03",
+              "v34:h:lightgcn-graph-rec:07"
+            ],
+            "recall": 0.9556,
+            "total": 45
+          },
+          "unsupported": {
+            "correct": 14,
+            "ids_missed": [
+              "v34:h:diffusion-policy-visuomotor:07"
+            ],
+            "recall": 0.9333,
+            "total": 15
+          }
+        },
+        "supported_specificity": {
+          "correct": 35,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 35
+        }
+      },
+      "model": "deepseek-flash",
+      "natural": {
+        "agreement": {
+          "count": 39,
+          "ratio": 0.975,
+          "wilson95": [
+            0.8712,
+            0.9956
+          ]
+        },
+        "balanced_accuracy": 0.975,
+        "confusion": {
+          "partial": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 1,
+            "supported": 39,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          }
+        },
+        "human_distribution": {
+          "partial": 0,
+          "supported": 40,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "judge_distribution": {
+          "partial": 1,
+          "supported": 39,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "kappa": 0.0,
+        "n": 40,
+        "pabak": 0.95,
+        "recalls": {
+          "partial": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          },
+          "supported": {
+            "correct": 39,
+            "ids_missed": [
+              "v34:n:detr-end-to-end-detection:03"
+            ],
+            "recall": 0.975,
+            "total": 40
+          },
+          "unsupported": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          }
+        },
+        "supported_specificity": {
+          "correct": 0,
+          "ids_over_supported": [],
+          "ratio": null,
+          "total": 0
+        }
+      },
+      "partial_recall": {
+        "correct": 20,
+        "ids_missed": [],
+        "recall": 1.0,
+        "total": 20
+      },
+      "profile": "strict-a-v6",
+      "supported_recall": {
+        "correct": 43,
+        "ids_missed": [
+          "v34:n:detr-end-to-end-detection:03",
+          "v34:h:lightgcn-graph-rec:07"
+        ],
+        "recall": 0.9556,
+        "total": 45
+      },
+      "unsupported_recall": {
+        "correct": 14,
+        "ids_missed": [
+          "v34:h:diffusion-policy-visuomotor:07"
+        ],
+        "recall": 0.9333,
+        "total": 15
+      }
+    }
+  },
+  "mode": "provisional re-verification against AI-consensus provisional gold",
+  "n_layer": 80,
+  "packet_hash": "f056e09525d7916eef057bfb45d2947462477df0f49256d03cf32d104ef5d14d",
+  "profile_checks": {
+    "A_v2": {
+      "prompt_hash_match": true,
+      "rows": 7
+    },
+    "A_v6": {
+      "prompt_hash_match": true,
+      "rows": 7
+    }
+  },
+  "provisional": true,
+  "schema": "p3c-heldout-v3.4-provisional-score-v1",
+  "scored_n": 80,
+  "secret_scan": {
+    "clean": true,
+    "hits": {
+      "A_v2/cost_A_v2_packet.json": [],
+      "A_v2/judge_A_v2_v34_packet.json": [],
+      "A_v2/judge_A_v2_v34_packet_raw.jsonl": [],
+      "A_v6/cost_A_v6_packet.json": [],
+      "A_v6/judge_A_v6_v34_packet.json": [],
+      "A_v6/judge_A_v6_v34_packet_raw.jsonl": []
+    }
+  },
+  "unknown_gold_ids": [],
+  "unlabeled_ids": [],
+  "v_layer": {
+    "all_supported": true,
+    "counts": {
+      "invalidating_note": 0,
+      "missing_or_empty": 0,
+      "n": 100,
+      "not_verbatim": 0,
+      "supported": 100,
+      "verbatim": 100
+    }
+  },
+  "validation": {
+    "A_v2": {
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 180,
+      "n_missing_n": []
+    },
+    "A_v6": {
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 180,
+      "n_missing_n": []
+    }
+  }
+}
