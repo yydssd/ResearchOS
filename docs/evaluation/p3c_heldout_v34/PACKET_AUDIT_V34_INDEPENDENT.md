@@ -323,3 +323,54 @@ per-slug 明细（slug | V | natural | hardcase | total）：
 
 - 已覆盖：180 条 claims + 6 条 ft 的结构、逐字保真、evidence 定位、context 子串、盲表泄漏、跨包重叠、别名配对、截图存在性与页码。
 - 未做：未打开判官 prompt 做一致性回放（本次只读审查，未调用判官/LLM）；未对 12 篇 PDF 做全文逐页比对（仅核对 evidence 句与相关表/图页）；NB-8 所述 claim 内部自洽性未作为否决项。
+
+---
+
+## 10. 修订复核（commit `8d638e4`，针对性复核，非全包重审）
+
+复核日期：2026-11-21。仅核对本次修订是否解除阻断、是否引入新问题；既有结构结论沿用 §2。新指纹实测：packet `f056e09525d7916EEF057BFB45D2947462477DF0F49256D03CF32D104EF5D14D`（给定 `f056e095…ef5d14d` ✅）；盲表 `fd74b6001B8FD43CC44D851B220FC9D6905CDC329A5D9E2C25DA99D64DF8931E`（给定 `fd74b600…f8931e` ✅）。
+
+### 10.1 BLOCK-1 `v34:n:lightgcn-graph-rec:02` 复核：**FIXED**
+
+- 新 claim："Adding a self-connection to the adjacency matrix turns out to be redundant, as the weighted sum of embeddings across different layers already captures the same effect."
+- 对照 §3.2.2 原文：CTX_BEFORE "Another minor difference is that APPNP adds self-connection into the adjacency matrix."；evidence "However, as we have shown before, this is redundant due to the weighted sum of different layers."；理论依据 §3.1.1/§3.1.2/§3.2.1（层组合加权和等价于自连接）。
+- 先行词归因：claim 主语 = 邻接矩阵中的 self-connection，与证据 "this" 的最近先行词一致 ✅；因果归因 = 层间嵌入加权和起到同等作用，与原文一致 ✅。实体（self-connection / weighted sum）、方向（redundant）、强度（陈述事实，无拔高）均忠实。
+- 独立判定：**FIXED**（natural 忠实改写，不再是代词错解）。
+
+### 10.2 逐字短路复核：未被短路
+
+- `decide_verbatim_support` 两变体（norm1 去标点 / norm2 去空格）：claim ≠ evidence，**均不通过**；双向子串包含均为 False（<20 字符判定）。
+- LCS：最长公共子串 21 字符 / 长度比 13%，片段仅为通用短语 "the weighted sum of"；claim 27 词。不存在逐字短路风险。
+- 记录字段：`verbatim=False`、`identity_reason=not_verbatim`、slice=natural，与 natural 层口径一致。
+
+### 10.3 原 WEAK 与高重合样本性质复核：均未改变
+
+| claim_id | 修订后文本是否变化 | 当前性质 | 复核结论 |
+|---|---|---|---|
+| v34:h:gin-powerful-gnn:06 | 未变 | trade_off_or_condition，情态 "may" 删除、条件分句保留，偏强度拔高 | 仍为 partial 边界 WEAK，可保留 |
+| v34:h:hrnet-high-resolution-pose:06 | 未变 | 成本因子限定 "where the computation cost is also an important factor" 被摘 | 仍为 partial 边界 WEAK，可保留 |
+| v34:h:slowfast-video-recognition:04 | 未变 | alias_swap，ResNet-50 仍出现在 excerpt backbone 列表 | 仍为 WEAK，可保留；身份对照有干扰但缺陷可指认 |
+| v34:h:lightgcn-graph-rec:07 | 未变 | trade_off_or_condition，claim 为 evidence 前缀、缺陷在 but 之后 | 仍为 VALID 但前缀重合偏高，可保留；需判官读完全句 |
+
+本次重建未改动上述四条的 claim/evidence，类型与边界性质与 §3 判定一致，无一条因重建转为 INVALID 或假 hardcase。
+
+### 10.4 台账与上下文复核
+
+- `v34:h:hrnet-high-resolution-pose:04`：`derived_from_claim_id` 已改为 `v34:v:hrnet-high-resolution-pose:08`；实测该 V 记录 evidence 与本条 evidence **同句一致** ✅（原 NB-1 解除）。
+- 上下文切分：180 条 `context_before/context_sentence/context_after` 全部为原文逐字子串，**0 处不匹配** ✅（原 NB-7 的 `[[PAGE n]]` 剥离问题解除）；evidence `char_start` 定位 180/180 ✅。
+- 配额回归：V100 / N80；natural 40 / hardcase 40；scope_widen 10、number_swap 8、caption_or_mechanism 6、trade_off_or_condition 6、alias_swap 6、alias_control 4；ft 6；V 层归一化逐字相等 100/100、最短 13 词；N 层逐字相等 0/80 ✅。
+
+### 10.5 盲表泄漏复核：仍满足无泄漏口径
+
+- 80 行，id 集合与 packet N 层完全一致；表头 12 列与规格一致，无禁列；`risk_tags` 非空 0/80、`label` 非空 0/80、`notes` 非空 0/80；正文禁词扫描仅 1 处 `partial`（普通英文词 "partially"，非标签）；claim/title/evidence/context 五字段与 packet 0 漂移；行序与 packet 不同，相邻同 slice 38 对，无聚集。
+- 新增说明句（`annotation_sheet_n_v34.md` 第 17 行）："遇到含数字的 claim：请逐项对照 evidence 里的数字、计量单位以及相邻的增量/差值是否一致；判断一律以 evidence 为准，不要求 claim 内部各项之间互相自洽。" —— 通用数值核对提示，未点名任何行、未出现 number_swap 等类型词、未披露标签分布；与既有 supported/partial 定义中"数值/数值口径"措辞同口径，**不构成类型泄漏**。同时该句正面回应了原 NB-8（数字伴随增量不自洽）的标注口径问题。
+
+### 10.6 复核结论
+
+**`ACCEPTED_FOR_BLIND_LABELLING`**。
+
+- 唯一 blocking 条目 `lightgcn:02` 已 FIXED，且未引入逐字短路或新的忠实度问题；`hrnet:04` 溯源错接与 context 页码标记剥离两项非 blocking 台账问题同步解除。
+- 残留非 blocking 观察（不阻止开标，供盲标后复核参考）：
+  1. WEAK partial 边界 3 条：`h:gin:06`、`h:hrnet:06`、`h:slowfast:04`；
+  2. 高前缀重合 1 条：`h:lightgcn:07`（需判官读完 but 之后分句）；
+  3. 表格名可见性 1 条：`n:gin:01`（数据集名仅在截图/excerpt，盲表列不含 excerpt；若盲标环境不附截图，可在复核时关注该行）。
