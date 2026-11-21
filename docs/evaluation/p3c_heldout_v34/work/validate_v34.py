@@ -239,9 +239,11 @@ def main() -> int:
             excerpt_mismatch += 1
             if excerpt_mismatch <= 5:
                 fail(f"{c.get('claim_id')}: source_excerpt does not match window rule")
-        cs = c.get("context_sentence")
-        if cs and str(cs) not in text:
-            fail(f"{c.get('claim_id')}: context_sentence not verbatim in text")
+        ws_text = re.sub(r"\s+", " ", text)
+        for ctx_key in ("context_before", "context_sentence", "context_after"):
+            ctx_val = c.get(ctx_key)
+            if ctx_val and re.sub(r"\s+", " ", str(ctx_val)).strip() not in ws_text:
+                fail(f"{c.get('claim_id')}: {ctx_key} not a verbatim substring of text")
         if c.get("layer") == "V" and normalize(c.get("claim_text")) != normalize(ev):
             fail(f"{c.get('claim_id')}: V claim_text is not verbatim-equal to evidence")
     stats["text_files_checked"] = len(text_cache)
@@ -370,6 +372,16 @@ def main() -> int:
             fail(f"figure_table screenshot missing on disk: {shot}")
         if not ft_re.match(str(item.get("claim_id", ""))):
             fail(f"bad figure claim_id: {item.get('claim_id')}")
+
+    # ---- alias_control: derived V record must share the same evidence sentence ----
+    by_id = {str(c.get("claim_id")): c for c in claims}
+    for c in claims:
+        if c.get("hardcase_type") == "alias_control":
+            derived = by_id.get(str(c.get("derived_from_claim_id") or ""))
+            if derived is None:
+                fail(f"{c.get('claim_id')}: alias_control derived claim missing")
+            elif normalize(derived.get("evidence_text")) != normalize(c.get("evidence_text")):
+                fail(f"{c.get('claim_id')}: alias_control derived V evidence does not match")
 
     # ---- seeds ----
     if len(seeds) != 12:

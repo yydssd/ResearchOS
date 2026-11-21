@@ -1,6 +1,6 @@
 {
  "schema": "p3c-heldout-v3.4-build",
- "packet_sha256": "70af63a48e102c7fc3778e380a396fcd2bccbb24f5819599746ba94d83c6df63",
+ "packet_sha256": "f056e09525d7916eef057bfb45d2947462477df0f49256d03cf32d104ef5d14d",
  "selected": {
   "V": 100,
   "N": 80,
@@ -88,14 +88,14 @@
   ],
   "claim_overlaps": 0,
   "evidence_overlaps": 0,
-  "boilerplate_lcs_warnings": 225,
+  "boilerplate_lcs_warnings": 224,
   "claim_entity_hits": 0,
   "rule": "normalized exact equality fail; LCS>=20 with digit fail; LCS>=20 boilerplate-only warning; old-seed entity whole-word match in claim_text fail"
  },
  "blind_sheet": {
   "rows": 80,
   "shuffle_seed": 20261121,
-  "sha256": "5816c54b8d94e0f19c51cc3a4418ceb1dab941c8e3cc2cef25ca9d3de51be990"
+  "sha256": "fd74b6001b8fd43cc44d851b220fc9d6905cdc329a5d9e2c25da99d64df8931e"
  },
  "checks": {
   "quota": "exact",

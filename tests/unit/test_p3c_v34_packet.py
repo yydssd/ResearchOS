@@ -162,6 +162,7 @@ def test_figure_table_screenshots_exist() -> None:
 def test_alias_swap_and_control_placement() -> None:
     seeds_doc = json.loads((V34 / "seeds_v34.json").read_text(encoding="utf-8"))
     seeds = {s["slug"]: s for s in seeds_doc["seeds"]}
+    by_id = {c["claim_id"]: c for c in _packet()["claims"]}
     for c in _packet()["claims"]:
         if c["hardcase_type"] == "alias_swap":
             assert seeds[c["task_id"]]["title_contains_abbrev"] is True
@@ -170,6 +171,9 @@ def test_alias_swap_and_control_placement() -> None:
             assert seeds[c["task_id"]]["title_contains_abbrev"] is False
             assert c["is_control_pair"] is True
             assert c["derived_from_claim_id"]
+            # control pair's derived V record must share the same evidence sentence
+            derived = by_id[c["derived_from_claim_id"]]
+            assert derived["evidence_text"] == c["evidence_text"]
 
 
 def test_validator_script_passes(tmp_path: Path) -> None:

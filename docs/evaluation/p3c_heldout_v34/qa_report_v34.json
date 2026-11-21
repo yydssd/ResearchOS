@@ -32,7 +32,7 @@
   "text_files_checked": 12,
   "claim_overlaps": 0,
   "evidence_overlaps": 0,
-  "boilerplate_lcs_warnings": 225,
+  "boilerplate_lcs_warnings": 224,
   "claim_entity_hits": 0,
   "blind_rows": 80,
   "seeds": {
@@ -41,9 +41,9 @@
    "without_abbrev": 6
   },
   "alias_control_pairs": 4,
-  "distinct_claim_openers": 63,
+  "distinct_claim_openers": 65,
   "schema": "p3c-report-citation-support-heldout-v3.4",
-  "packet_sha256": "70af63a48e102c7fc3778e380a396fcd2bccbb24f5819599746ba94d83c6df63"
+  "packet_sha256": "f056e09525d7916eef057bfb45d2947462477df0f49256d03cf32d104ef5d14d"
  },
  "collided_claims": [],
  "collided_evidence": [],

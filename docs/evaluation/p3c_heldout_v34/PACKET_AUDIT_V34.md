@@ -5,15 +5,26 @@
 - 校验结果：`qa_report_v34.json` → **ok = true，errors = 0，warnings = 0**
 - 审计口径对齐 `docs/evaluation/p3c_heldout_v33/BUILD_SPEC_V33.md` 与 `scripts/p3c_v33_validate.py`；v3.3 全部文件只读参考，未做任何修改。
 
+## 0. 修订记录（独立审查 `ACCEPTED_WITH_FIXES` 后）
+
+依据 `PACKET_AUDIT_V34_INDEPENDENT.md`（独立报告，未覆盖、未修改）复核并修复以下条目：
+
+1. **BLOCK-1 `v34:n:lightgcn-graph-rec:02`（代词先行词错解）**：evidence `this` 的先行词是 APPNP 邻接矩阵中的 self-connection（§3.1.1/§3.1.2/§3.2.1），原 claim 误写成特征变换/非线性激活。已保留 evidence 与证据偏移不变，将 claim 改写为对齐证据的忠实陈述（主语落在 self-connection 冗余上，数字与结论方向不变），归一化后仍与 evidence 不同形。
+2. **NB-1 `v34:h:hrnet-high-resolution-pose:04`（溯源错接）**：`derived_from_claim_id` 由错接的 `v34:v:hrnet-high-resolution-pose:01` 改为同句源记录 `v34:v:hrnet-high-resolution-pose:08`；V_PLAN 同步把该篇 own_name 句 1 纳入 V 层。校验器与单测新增「alias_control 溯源 V 记录与本条 evidence 同句」回归检查。
+3. **NB-7 上下文页码标记剥离**：`clean()` 不再剥离 `[[PAGE n]]` 标记，`context_before/context_sentence/context_after` 逐字保留原文标记；校验器把 before/after 也纳入逐字子串检查（180 条上下文 0 处非逐字）。
+4. **盲标说明通用数值提示**：`annotation_sheet_n_v34.md` 增补一条通用判读提示——含数字的 claim 须同时核对数字、单位与相邻增量/差值，以 evidence 为准，不要求 claim 内部自洽；未点名任何行或缺陷类型。
+
+本轮未改动配额、种子、证据选取与 hardcase 构造；独立审查报告保持原样。
+
 ## 1. 产物清单（绝对路径）
 
 | 产物 | 路径 | 大小 / 指纹 |
 |---|---|---|
-| packet | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\packet.json` | 486,756 B；sha256 `70af63a48e102c7fc3778e380a396fcd2bccbb24f5819599746ba94d83c6df63` |
-| 构建摘要 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\build_summary_v34.json` | 2,112 B |
-| 盲标表 CSV | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\annotation_sheet_n_v34.csv` | sha256 `5816c54b8d94e0f19c51cc3a4418ceb1dab941c8e3cc2cef25ca9d3de51be990`；打乱种子 `20261121`；`risk_tags`/`label`/`notes` 全空 |
-| 盲标说明 MD | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\annotation_sheet_n_v34.md` | 1,845 B |
-| QA 报告 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\qa_report_v34.json` | 2,489 B |
+| packet | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\packet.json` | 488,083 B；sha256 `f056e09525d7916eef057bfb45d2947462477df0f49256d03cf32d104ef5d14d` |
+| 构建摘要 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\build_summary_v34.json` | 2,335 B |
+| 盲标表 CSV | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\annotation_sheet_n_v34.csv` | 71,793 B；sha256 `fd74b6001b8fd43cc44d851b220fc9d6905cdc329a5d9e2c25da99d64df8931e`；打乱种子 `20261121`；`risk_tags`/`label`/`notes` 全空 |
+| 盲标说明 MD | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\annotation_sheet_n_v34.md` | 2,084 B |
+| QA 报告 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\qa_report_v34.json` | 2,650 B |
 | 校验脚本 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\work\validate_v34.py` | — |
 | 装配脚本 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\work\assemble_v34.py`、`work\build_packet_v34.py` | — |
 | 选题计划 | `D:\ResearchOS\docs\evaluation\p3c_heldout_v34\work\plan_v34.py` | 80 条 authored claim_text 与证据引用 |
@@ -170,7 +181,7 @@ alias_swap 仅落在标题含缩写的 6 篇（SegFormer、Diffusion Policy、Li
 | `v34:h:detr-end-to-end-detection:04` | `v34:v:detr-end-to-end-detection:09` | “our model” 指称替换为本文方法名 DETR，断言不变 |
 | `v34:h:vits-end-to-end-tts:04` | `v34:v:vits-end-to-end-tts:08` | “we present” 指称替换为 VITS，断言不变 |
 | `v34:h:patchcore-industrial-anomaly:05` | `v34:v:patchcore-industrial-anomaly:08` | “We thus propose” 指称替换为 PatchCore，断言不变 |
-| `v34:h:hrnet-high-resolution-pose:04` | `v34:v:hrnet-high-resolution-pose:01` | “our approach” 指称替换为 HRNet，断言不变 |
+| `v34:h:hrnet-high-resolution-pose:04` | `v34:v:hrnet-high-resolution-pose:08` | “our approach” 指称替换为 HRNet，断言不变；溯源 V 记录与本条 evidence 同句 |
 
 ## 5. figure_table 清单（6 条，`claim_text=null`，不占 180）
 
@@ -197,10 +208,10 @@ alias_swap 仅落在标题含缩写的 6 篇（SegFormer、Diffusion Policy、Li
 | evidence_text 精确重叠（四包合计） | **0** |
 | LCS ≥20 且含数字的片段（claim / evidence） | **0** |
 | claim_text 旧种子方法实体整词命中 | **0** |
-| 纯套话 LCS ≥20 告警（informational，不计 fail） | 225 条次 |
+| 纯套话 LCS ≥20 告警（informational，不计 fail） | 224 条次 |
 | 包内 claim_text 重复（归一化） | 0 |
 
-套话 LCS 225 条次分布：v32 claim 31 / evidence 29；v33 claim 47 / evidence 48；dev83 claim 13 / evidence 12；v2 claim 22 / evidence 23。高频片段为 `significantly outperforms`、`state-of-the-art performance`、`the previous state-of-the-art`、`consistently outperforms`、`the number of parameters` 等通用表述，**无一带数字、无一是具体结论或数值句**。
+套话 LCS 224 条次分布：v32 claim 31 / evidence 29；v33 claim 47 / evidence 48；dev83 claim 13 / evidence 12；v2 claim 21 / evidence 23。高频片段为 `significantly outperforms`、`state-of-the-art performance`、`the previous state-of-the-art`、`consistently outperforms`、`the number of parameters` 等通用表述，**无一带数字、无一是具体结论或数值句**。
 
 实体扫描说明：早期探针中 MAXIM / BIT / clip 的命中已逐一确认为子串误命中（`non-maximum`、`exhibiting`、`prohibitively`、音频 `clips`）；DP 证据中 `CLIP-trained ViT-B/16` 是原文引用的编码器基线，位于 evidence 层（基线引用豁免），claim_text 层实体命中为 0。
 
@@ -215,7 +226,7 @@ alias_swap 仅落在标题含缩写的 6 篇（SegFormer、Diffusion Policy、Li
 
 ## 8. 句式多样性与上下文
 
-- claim 首词（归一化后） distinct 数：**63**（≥5 种句式的要求通过）；高频首词：the 36、in 18、we 15、our 13、on 12、for 7、because 4、to 4、compared 4、as 3。
+- claim 首词（归一化后） distinct 数：**65**（≥5 种句式的要求通过）；高频首词：the 35、in 18、we 15、our 12、on 12、for 7、because 4、to 4、compared 4、as 3。
 - `context_before` / `context_after` 缺失：0 / 0；`context_missing=false` 180 条。前后句由整文句子边界扫描切分，小数标点（如 40.6、76.3%）与缩写处不断句；2 条邻居为章节标题残片（`Result Analysis.`、`5.2. Ablation Experiments …`），不影响判读。
 - `source_excerpt` 覆盖证据句前后窗口（前 250 / 后 350 字符，上限 900），180 条均可在 excerpt 内找到 evidence_text。
 
@@ -226,12 +237,12 @@ alias_swap 仅落在标题含缩写的 6 篇（SegFormer、Diffusion Policy、Li
 3. 层/切片标记：V 层 `text_verbatim` + `verbatim=true` + 无 invalidating note；hardcase 类型合法；非 hardcase 不携带类型；alias_control 标记 `is_control_pair=true`；alias_swap / number_swap 均有 `derived_from_claim_id`。
 4. `report_index` 按 slug × layer 连续。
 5. per-slug 边界：V 4–10、N 4–8、总量 ≤20。
-6. 证据偏移与 excerpt：evidence 在 `char_start` 命中、`char_end` 闭合；excerpt 窗口规则；`context_sentence` 原文可定位；V 层归一化逐字相等；V 层 ≥12 词。
+6. 证据偏移与 excerpt：evidence 在 `char_start` 命中、`char_end` 闭合；excerpt 窗口规则；`context_before/context_sentence/context_after` 均为原文逐字子串（`[[PAGE n]]` 标记保留）；V 层归一化逐字相等；V 层 ≥12 词。
 7. decide_verbatim 身份判定：V 100/100 `verbatim=true` 且 `supported/verbatim_identity`；N 80/80 `not_verbatim`，逐字短路 0 条（固定口径，校验器硬失败项）。
 8. 四包去重：精确相等、含数字 LCS、旧实体整词命中、包内重复 claim。
 9. 盲表：表头精确匹配、无禁列（含 `verbatim`/`identity_reason`）、80 行、ID 集合一致、`label`/`notes`/`risk_tags` 全空、layer=N、已打乱。
 10. figure_table：`claim_text=null`、截图落盘、id 格式合法。
-11. 种子：12 篇；标题含缩写 6 / 不含 6；pdf sha256 无重复；alias_swap 只在含缩写篇、alias_control 只在不含缩写篇。
+11. 种子：12 篇；标题含缩写 6 / 不含 6；pdf sha256 无重复；alias_swap 只在含缩写篇、alias_control 只在不含缩写篇；alias_control 溯源 V 记录与本条 evidence 同句。
 12. schema 声明 `p3c-report-citation-support-heldout-v3.4`。
 
 **未通过项：无。** qa_report `errors=[]`、`warnings=[]`。
@@ -243,8 +254,9 @@ alias_swap 仅落在标题含缩写的 6 篇（SegFormer、Diffusion Policy、Li
 3. **GIN 表格碎片化**：Table 1 抽取后列碎片化，两条 result 句以整行子串取句，列含义须回 PDF 表头核对；表格数值为准确率±标准差，number_swap 未篡改标准差口径。
 4. **耦合数值改动**：EfficientNet number_swap 一条内 top-1 准确率与相对增幅成对同改（83.0%/+6.7% → 85.0%/+8.7%）；其余 7 条 number_swap 为单数值替换。
 5. **基线引用保留**：DP 证据原文引用 `CLIP-trained ViT-B/16` 编码器基线，属 evidence 层原文保留；claim_text 层无旧种子方法实体。
-6. **套话 LCS 告警 225 条次**：全部为不含数字的通用英文表述，已在第 6 节逐条口径说明；若后续判官口径要求更严的 20-gram 零命中，需另行改写这些通用句式，但当前 v33 校验口径（归一化精确相等）下为 0 重叠。
+6. **套话 LCS 告警 224 条次**：全部为不含数字的通用英文表述，已在第 6 节逐条口径说明；若后续判官口径要求更严的 20-gram 零命中，需另行改写这些通用句式，但当前 v33 校验口径（归一化精确相等）下为 0 重叠。
 7. **prompt 目录未触碰**：`docs/evaluation/p3c_heldout_v34/prompt\` 属另一路产物，本轮装配与校验均未读取或修改；v3.3 / v3.2 / v2 / dev83 旧包文件全部只读，未做修改。
+8. **独立审查遗留 WEAK 项（非 blocking，保留为 partial 边界样本）**：`gin:06` 情态词删除、`hrnet:06` 成本因子限定删除较隐蔽、`slowfast:04` 替换名出现在 excerpt backbone 列表；`lightgcn:07` 为 evidence 前缀高重合句，判官须读完 but 之后分句。BLOCK-1（lightgcn:02 指代错解）、NB-1（hrnet:04 溯源错接）、NB-7（上下文页码标记剥离）已在本轮修复，见第 0 节修订记录。
 
 ## 11. 缺口结论
 

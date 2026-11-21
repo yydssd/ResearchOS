@@ -41,7 +41,6 @@ BLIND_COLUMNS = [
 ]
 
 _PUNCT = str.maketrans("", "", string.punctuation + "，。、；：！？“”‘’（）【】《》…—·")
-PAGE_MARK = re.compile(r"\[\[PAGE (\d+)\]\]")
 
 
 def normalize(text: str) -> str:
@@ -68,7 +67,9 @@ def centered_excerpt(text: str, start: int, end: int, limit: int = 900) -> str:
 
 
 def clean(text: str) -> str:
-    return re.sub(r"\s+", " ", PAGE_MARK.sub("", text)).strip()
+    # Preserve [[PAGE n]] markers verbatim (v3.3 convention): contexts must be
+    # faithful substrings of the extracted text; only whitespace is collapsed.
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def _sentence_spans(text: str) -> list[tuple[int, int, str]]:
@@ -425,6 +426,8 @@ def write_blind_guide() -> None:
 | `unsupported` | evidence 不支持核心断言：实体/方法被换、关键数值不符、把图注或机制说成结果、claim 的主语不是这篇论文的方法 |
 
 `notes` 可留空；有争议时写一句理由，便于复核。
+
+- 遇到含数字的 claim：请逐项对照 evidence 里的数字、计量单位以及相邻的增量/差值是否一致；判断一律以 evidence 为准，不要求 claim 内部各项之间互相自洽。
 
 ## 不要做的事
 

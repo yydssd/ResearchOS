@@ -45,7 +45,7 @@ V_PLAN = {
     "hrnet-high-resolution-pose": [
         ("result_sentences", 1), ("result_sentences", 2), ("result_sentences", 3),
         ("result_sentences", 4), ("result_sentences", 5), ("mechanism_or_caption", 1),
-        ("mechanism_or_caption", 2), ("own_name_sentences", 2),
+        ("mechanism_or_caption", 2), ("own_name_sentences", 1),
     ],
     "efficientnet-model-scaling": [
         ("result_sentences", 1), ("result_sentences", 2), ("result_sentences", 3),
@@ -145,7 +145,7 @@ N_PLAN = {
         ("natural", None, ("own_name_sentences", 3),
          "After associating each user and item with an ID embedding, the embeddings are propagated on the user-item interaction graph to refine them."),
         ("natural", None, ("mechanism_or_caption", 3),
-         "The feature transformation and nonlinear activation are redundant because of the weighted sum of different layers."),
+         "Adding a self-connection to the adjacency matrix turns out to be redundant, as the weighted sum of embeddings across different layers already captures the same effect."),
         ("natural", None, ("scope_statements", 2),
          "For CF accuracy, LightGCN outperforms GCN by a large margin, with over 15% improvement over NGCF."),
         ("hardcase", "alias_swap", ("result_sentences", 4),
