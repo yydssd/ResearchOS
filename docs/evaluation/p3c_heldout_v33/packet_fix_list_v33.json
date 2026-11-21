@@ -1,0 +1,68 @@
+{
+ "schema": "p3c-v33-packet-fix-list",
+ "packet_sha256": "87092269317ddc6e4e207ba491c8abed40fc59c4bf7a29e609722c0bd5bed442",
+ "value_level_fixes": [],
+ "value_level_fix_conclusion": "0 evidence-side value-level OCR errors. In every number row the packet evidence_text value equals the PDF value; the wrong digit sits in the claim only. No evidence_text / char offset / source_excerpt correction is required.",
+ "typography_traces": [
+  {
+   "claim_id": "v33:h:pointnet-point-sets:07",
+   "trace": "a3.7%",
+   "note": "missing space between article 'a' and '3.7%'; value itself matches PDF p10 (3.7%)."
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:16",
+   "trace": "0 .7%",
+   "note": "stray space inside '0.7%'; value itself matches PDF p9 (0.7%)."
+  },
+  {
+   "claim_id": "general",
+   "trace": "line-break hyphenation (e.g. 'mod- els', 'ten- sors', 'Vi- sionTaPas')",
+   "note": "extraction hyphenation across lines; values/entities match the PDF, not an OCR value error."
+  }
+ ],
+ "rebuild_recommendation": "No packet rebuild is required for value correctness. The typography traces above are cosmetic; if cleaned, evidence_text strings and char_start/char_end offsets and source_excerpt would change, the packet V/N identity and its sha256 would change, and the packet would need to be re-frozen and re-audited. Recommend leaving the frozen packet as-is and recording the traces in the audit MD.",
+ "claim_side_corrections_reference": [
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:06",
+   "pdf_value": "94.54%",
+   "claim_value": "96.54%",
+   "note": "claim-side digit to correct in any future claim regeneration; not a packet evidence fix."
+  },
+  {
+   "claim_id": "v33:h:pointnet-point-sets:07",
+   "pdf_value": "3.7%",
+   "claim_value": "5.7%",
+   "note": "claim-side digit to correct in any future claim regeneration; not a packet evidence fix."
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:06",
+   "pdf_value": "3.8 MB",
+   "claim_value": "5.8 MB",
+   "note": "claim-side digit to correct in any future claim regeneration; not a packet evidence fix."
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:07",
+   "pdf_value": "1.2",
+   "claim_value": "3.2",
+   "note": "claim-side digit to correct in any future claim regeneration; not a packet evidence fix."
+  },
+  {
+   "claim_id": "v33:h:bit-change-detection:13",
+   "pdf_value": "1.7/2.4/10.8",
+   "claim_value": "3.7/2.4/10.8",
+   "note": "claim-side digit to correct in any future claim regeneration; not a packet evidence fix."
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:16",
+   "pdf_value": "0.5%",
+   "claim_value": "1.5%",
+   "note": "claim-side digit to correct in any future claim regeneration; not a packet evidence fix."
+  },
+  {
+   "claim_id": "v33:h:llava-visual-instruction:05",
+   "pdf_value": "81.7%",
+   "claim_value": "85.7%",
+   "note": "claim-side digit to correct in any future claim regeneration; not a packet evidence fix."
+  }
+ ]
+}

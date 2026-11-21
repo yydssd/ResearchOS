@@ -10,12 +10,15 @@
 | 180 条 claim + 6 条图表 | 完成，`packet.json` |
 | 独立泄漏/配额/逐字审查 | 完成，`PACKET_AUDIT_V33.md` = **PACKET ACCEPTED FOR BLIND LABELLING**（0 blocking） |
 | prompt 冻结 | 完成，`prompt_v5_frozen.json`（sha256 `434aee46…20773591`） |
-| 80 条盲标 | **等用户标注** |
-| 正式判官（A v5 主判 + A V2 配对） | **未开跑**，必须先有人工 gold |
+| 80 条盲标 | 完成（用户手标 md），原始分布 54 supported / 5 partial / 21 unsupported（其中 2 条拼写为 `unsupport`） |
+| mention 规则修正 | 完成，`labels_gold_v33_mention_fixed.json`（54/10/16，effective 仅覆盖 mention 规则） |
+| 21 条 unsupported 双路审计 + 裁决 | 完成，`UNSUPPORTED_AUDIT_V33.md`（A/B 一致 18、分歧 3） |
+| proposed gold | 完成但**未生效**，`labels_gold_v33_proposed.json`（55/12/13，awaiting user confirmation） |
+| 正式判官（A v5 主判 + A V2 配对） | **未开跑**，等 gold 冻结 |
 
 ## 现在要做的一件事
 
-打开 `annotation_sheet_n_v33.csv`，给 80 行的 `label` 列填 `supported` / `partial` / `unsupported`；规则见 `annotation_sheet_v33.md`。`notes` 可留空。
+把 `UNSUPPORTED_AUDIT_V33.md` §9 的拍板清单过一遍：确认 3 条 proposed 变更、11 条 supported 侧建议是否采纳，以及 `gaussian:06` 到底该是 blank 还是 unsupported（md 原文写的是 unsupported）。确认后再冻结 gold、跑 A v5 / A V2。
 
 ## 文件
 
@@ -29,8 +32,12 @@
 | `prompt_v5_frozen.json` | 冻结 prompt 全文、哈希、diff |
 | `SEED_AUDIT_V33.md` / `PACKET_AUDIT_V33.md` / `packet_audit_v33.json` | 两轮独立审查 |
 | `qa_report_v33.json` | `scripts/p3c_v33_validate.py` 的机器校验结果 |
+| `labels_gold_v33_mention_fixed.json` | mention→partial 规则生效后的 gold（effective，作用域仅该规则） |
+| `labels_gold_v33_proposed.json` | 数字/语义复核后的建议 gold（awaiting，未生效） |
+| `UNSUPPORTED_AUDIT_V33.md` / `unsupported_audit_v33.json` / `unsupported_audit_disagreements.json` | 21 条 unsupported 双路审计与裁决 |
+| `packet_fix_list_v33.json` | packet 修复清单（值级 OCR 错 0 条，仅排版痕迹） |
 | `figure_table/*.png` | 表/图页截图 |
-| `work/` | 三位写作 agent 的草稿与自查（保留以便复核） |
+| `work/` | 写作草稿、标注解析、两路审计原始输出（保留以便复核） |
 
 复现：`python scripts/p3c_v33_assemble.py && python scripts/p3c_v33_validate.py`。
 

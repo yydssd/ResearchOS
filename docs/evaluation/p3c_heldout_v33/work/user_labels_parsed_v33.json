@@ -1,0 +1,565 @@
+{
+ "schema": "p3c-v33-user-labels-parsed",
+ "rows": [
+  {
+   "claim_id": "v33:h:mae-scalable-vision:13",
+   "label_raw": "“supported”",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:controlnet-conditional:03",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:pointnet-point-sets:01",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:14",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:15",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:04",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:bit-change-detection:14",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "'space-time gives BIT the best change detection accuracy on all three test sets.' is not mentioned"
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:17",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "model achieves the best brain tumor segmentation performance,  not mention"
+  },
+  {
+   "claim_id": "v33:n:timesnet-time-series:03",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:06",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "96.54 is wrong"
+  },
+  {
+   "claim_id": "v33:n:clip-transferable-vision:12",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:controlnet-conditional:02",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:codet5-code-pretrain:02",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:llava-visual-instruction:02",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:codet5-code-pretrain:03",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:05",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:bit-change-detection:15",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "this is 'trade-off',not mention get ' better precision than deeper decoder configurations.'"
+  },
+  {
+   "claim_id": "v33:n:mae-scalable-vision:09",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:codet5-code-pretrain:04",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:whisper-asr:06",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "”不是一回事"
+  },
+  {
+   "claim_id": "v33:n:gaussian-splatting:02",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:pointnet-point-sets:07",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "5.7 is wrong"
+  },
+  {
+   "claim_id": "v33:n:mae-scalable-vision:10",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:llava-visual-instruction:01",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:chartqa-chart-qa:03",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:06",
+   "label_raw": "“\"unsupported\"”",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:gaussian-splatting:03",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:mae-scalable-vision:11",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:timesnet-time-series:05",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:timesnet-time-series:06",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "not mention SOTA"
+  },
+  {
+   "claim_id": "v33:n:bit-change-detection:09",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:pointnet-point-sets:08",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "free not constraint"
+  },
+  {
+   "claim_id": "v33:n:bit-change-detection:11",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:mae-scalable-vision:12",
+   "label_raw": "\"partial\"",
+   "label": "partial",
+   "label_token": "partial",
+   "notes": "not mention pre-training on every backbone and every transfer metric"
+  },
+  {
+   "claim_id": "v33:n:whisper-asr:02",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:clip-transferable-vision:10",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:controlnet-conditional:06",
+   "label_raw": "\"partial\"",
+   "label": "partial",
+   "label_token": "partial",
+   "notes": "no number benchmark"
+  },
+  {
+   "claim_id": "v33:h:clip-transferable-vision:13",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:06",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:07",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "3.2->1.2"
+  },
+  {
+   "claim_id": "v33:n:clip-transferable-vision:11",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:bit-change-detection:13",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "3.7->1.7"
+  },
+  {
+   "claim_id": "v33:h:pointnet-point-sets:06",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:bit-change-detection:10",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:16",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "1.5->0.5"
+  },
+  {
+   "claim_id": "v33:n:llava-visual-instruction:03",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:swin-unetr-brain-tumor:12",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:swin-unetr-brain-tumor:11",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:08",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:timesnet-time-series:02",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:controlnet-conditional:04",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "is encoder"
+  },
+  {
+   "claim_id": "v33:n:controlnet-conditional:01",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:timesnet-time-series:01",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:swin-unetr-brain-tumor:10",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:05",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "is ChartQA not PReFIL"
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:13",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:04",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:pointnet-point-sets:05",
+   "label_raw": "\"partial\"",
+   "label": "partial",
+   "label_token": "partial",
+   "notes": "no detailed benchmark"
+  },
+  {
+   "claim_id": "v33:h:controlnet-conditional:05",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:07",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "no  SOTA"
+  },
+  {
+   "claim_id": "v33:n:gaussian-splatting:01",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:whisper-asr:05",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:whisper-asr:03",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:pointnet-point-sets:03",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:codet5-code-pretrain:01",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:pointnet-point-sets:04",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:whisper-asr:04",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:llava-visual-instruction:04",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:whisper-asr:01",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:n:clip-transferable-vision:09",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": "supported"
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:07",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "fast model has trade-off in two"
+  },
+  {
+   "claim_id": "v33:h:llava-visual-instruction:06",
+   "label_raw": "\"partial\"",
+   "label": "partial",
+   "label_token": "partial",
+   "notes": "the model outperform BLIP-2 and OpenFlamingo on multimodal chat benchmarks . not mention"
+  },
+  {
+   "claim_id": "v33:h:bit-change-detection:12",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:clip-transferable-vision:14",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "not mention CLIP"
+  },
+  {
+   "claim_id": "v33:n:chartqa-chart-qa:01",
+   "label_raw": "\"unsupported\"",
+   "label": "unsupported",
+   "label_token": "unsupported",
+   "notes": "not the table ,is the gold data"
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:05",
+   "label_raw": "\"partial\"",
+   "label": "partial",
+   "label_token": "partial",
+   "notes": "on six PLs is leaked"
+  },
+  {
+   "claim_id": "v33:n:chartqa-chart-qa:02",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  },
+  {
+   "claim_id": "v33:h:timesnet-time-series:04",
+   "label_raw": "\"unsupport\"",
+   "label": null,
+   "label_token": "unsupport",
+   "notes": "80%  not all"
+  },
+  {
+   "claim_id": "v33:h:llava-visual-instruction:05",
+   "label_raw": "\"unsupport\"",
+   "label": null,
+   "label_token": "unsupport",
+   "notes": "5.7-1.7"
+  },
+  {
+   "claim_id": "v33:n:pointnet-point-sets:02",
+   "label_raw": "\"supported\"",
+   "label": "supported",
+   "label_token": "supported",
+   "notes": ""
+  }
+ ]
+}

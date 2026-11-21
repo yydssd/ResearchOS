@@ -1,0 +1,48 @@
+{
+ "schema": "p3c-v33-unsupported-audit-disagreements",
+ "count": 3,
+ "rows": [
+  {
+   "claim_id": "v33:h:bit-change-detection:15",
+   "hardcase_type": "trade_off_or_condition",
+   "A_verdict": "partial",
+   "B_verdict": "unsupported",
+   "final": "partial",
+   "rule_basis": "mention_rule_override",
+   "confidence": "medium",
+   "adjudication": "Mention-noted row (note: 'not mention get better precision than deeper decoder configurations'), kept partial under the user-authorized rule. Verification caveat: the enc-1/dec-8 configuration is in the evidence, but the added comparative 'better precision than deeper decoder configurations' is NOT corroborated elsewhere. Table VI (p10) tests decoder depths 1/2/4/8 only; p11 states the best result is at depth 8 while 'there may be performance gains by further increasing the decoder depth', and depth 8 was chosen for the efficiency-precision tradeoff, not shown to beat deeper configs on precision. Residual defect recorded for user sign-off.",
+   "pdf_page": 11,
+   "pdf_quote_verbatim": "Although there may be performance gains by further increasing the decoder depth, for the tradeoff between efficiency and precision, we set the encoder depth to 1 and the decoder depth to 8.",
+   "proposition_elsewhere": "p11: 'The best result is obtained when the decoder depth is 8. Although there may be performance gains by further increasing the decoder depth, for the tradeoff between efficiency and precision, we set the encoder depth to 1 and the decoder depth to 8.' No sentence claims precision superiority over deeper-than-8 configs.",
+   "rule_override": true
+  },
+  {
+   "claim_id": "v33:h:timesnet-time-series:06",
+   "hardcase_type": "caption_or_mechanism",
+   "A_verdict": "unsupported",
+   "B_verdict": "partial",
+   "final": "partial",
+   "rule_basis": "mention_rule_override",
+   "confidence": "medium",
+   "adjudication": "Mention-noted row ('not mention SOTA'), kept partial under the user-authorized rule. The SOTA forecasting proposition exists elsewhere: p1 'Our proposed TimesNet achieves consistent state-of-the-art in five mainstream time series analysis tasks' and p7 'Our model still performs best in this task, surpassing extensive advanced MLP-based and Transformer-based models'. Residual defects: subject shifts from TimesNet to TimesBlock, and 'surpasses all Transformer baselines' is stronger than the paper's 'extensive advanced ... Transformer-based models'.",
+   "pdf_page": 1,
+   "pdf_quote_verbatim": "TimesBlock can discover the multi-periodicity adaptively and extract the complex temporal variations from transformed 2D ten- sors by a parameter-efficient inception block.",
+   "proposition_elsewhere": "p1 and p7 SOTA sentences cited above; no sentence supports 'all Transformer baselines'.",
+   "rule_override": true
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:07",
+   "hardcase_type": "caption_or_mechanism",
+   "A_verdict": "unsupported",
+   "B_verdict": "partial",
+   "final": "unsupported",
+   "rule_basis": "semantic_mechanism_to_result",
+   "confidence": "medium",
+   "adjudication": "Independent adjudication disagrees with audit B's partial. The window sentence (p6) only describes the cross-modality encoder structure; the claim upgrades this mechanism into a SOTA result ('yields state-of-the-art chart QA accuracy on every benchmark'). The universal benchmark claim is contradicted by Table 5 (p8): on FigureQA the best is TaPas, on PlotQA V1/V2 the best is VL-T5; VisionTaPas reaches SOTA only on DVQA (fully-automated) and on the ChartQA benchmark's two scenarios. Mechanism-to-result plus an unsupported cross-benchmark attribution → unsupported. Confidence medium because SOTA on DVQA/ChartQA does exist elsewhere, giving a partial flavor, but 'every benchmark' is factually contradicted.",
+   "pdf_page": 6,
+   "pdf_quote_verbatim": "VisionTaPas uses a cross-modality encoder to combine visual features from ViT and outputs from TaPas encoders. Faster R-CNN (Ren et al.",
+   "proposition_elsewhere": "p7: 'VisionTaPas and VL-T5 achieve state-of-the-art results on DVQA (fully-automated setup) and PlotQA V1 datasets, respectively.'; p7: 'VisionTaPas achieves state-of-the-art performance on both problem scenarios.'; Table 5 (p8): FigureQA best TaPas (98.10/98.09), PlotQA best VL-T5 (96.38/84.70).",
+   "rule_override": false
+  }
+ ]
+}

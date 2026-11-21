@@ -1,0 +1,654 @@
+{
+ "schema": "p3c-v33-unsupported-audit-a",
+ "audit_side": "A",
+ "scope": "independent audit A; evidence+PDF based; gold/packet/user files unchanged",
+ "verdict_distribution": {
+  "partial": 6,
+  "unsupported": 14,
+  "supported": 1
+ },
+ "mention_rule_hits": [
+  "v33:h:bit-change-detection:14",
+  "v33:h:swin-unetr-brain-tumor:17",
+  "v33:h:clip-transferable-vision:14"
+ ],
+ "ocr_value_error_rows": [],
+ "rows": [
+  {
+   "claim_id": "v33:h:bit-change-detection:14",
+   "verdict": "partial",
+   "category": "caption-or-mechanism",
+   "rationale": "三数据集领先结论见 p7 Tab I 别处；窗口仅覆盖机制句，“best on all three test sets”最高级与因果连接为强度抬高。",
+   "mention_rule_applies": true,
+   "pdf": {
+    "page": 1,
+    "quote_verbatim": "To achieve this, we express the bitemporal image into a few tokens, and use a transformer encoder to model contexts in the compact token- based space-time.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "gives BIT the best change detection accuracy on all three test sets",
+    "Expressing",
+    "as a few tokens",
+    "modeling contexts"
+   ]
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:17",
+   "verdict": "partial",
+   "category": "caption-or-mechanism",
+   "rationale": "最佳性能结论见 p9 别处（outperforms all competing approaches）；窗口仅含动机句，“as”因果连接为外加。",
+   "mention_rule_applies": true,
+   "pdf": {
+    "page": 1,
+    "quote_verbatim": "Inspired by the success of vision transform- ers and their variants, we propose a novel segmentation model termed Swin UNEt TRansformers (Swin UNETR).",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "achieves the best brain tumor segmentation performance",
+    "as it was inspired by",
+    "The Swin UNETR segmentation model"
+   ]
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:06",
+   "verdict": "unsupported",
+   "category": "number",
+   "rationale": "PDF p7 为 94.54%，claim 作 96.54%；evidence 与 PDF 一致，系 claim 数字错。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 7,
+    "quote_verbatim": "For example, Vi- sionTaPas achieves 94.54% accuracy in the DVQA test set (14.5% margin over PReFIL).",
+    "evidence_value": "94.54%",
+    "claim_value": "96.54%",
+    "pdf_value": "94.54%",
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "96.54%"
+   ]
+  },
+  {
+   "claim_id": "v33:h:bit-change-detection:15",
+   "verdict": "partial",
+   "category": "trade-off",
+   "rationale": "深度 1/8 配置一致；claim 删去效率-精度权衡，并称精度优于更深解码器，证据保留更深层或有收益。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 11,
+    "quote_verbatim": "Although there may be performance gains by further increasing the decoder depth, for the tradeoff between efﬁciency and precision, we set the encoder depth to 1 and the decoder depth to 8.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "achieves better precision than deeper decoder configurations",
+    "（删去）there may be performance gains by further increasing the decoder depth / tradeoff between efficiency and precision"
+   ]
+  },
+  {
+   "claim_id": "v33:h:whisper-asr:06",
+   "verdict": "unsupported",
+   "category": "trade-off",
+   "rationale": "证据称弱监督数据可能更噪、质量更低；claim 反转为与金标准同样干净高质量。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 10,
+    "quote_verbatim": "However, this comes with the cost of using data that is possibly much noisier and lower quality than gold-standard supervision.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "just as clean and high quality as",
+    "noisier and lower quality than"
+   ]
+  },
+  {
+   "claim_id": "v33:h:pointnet-point-sets:07",
+   "verdict": "unsupported",
+   "category": "number",
+   "rationale": "PDF p10 为 3.7%，claim 作 5.7%；evidence 粘连前缀 a 为排版痕迹，数值与 PDF 一致。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 10,
+    "quote_verbatim": "VoxNet’s accuracy dramatically drops when half of the input points are missing, from 86.3% to 46.0% with a 40.3% difference, while our PointNet only has a 3.7% performance drop.",
+    "evidence_value": "3.7%",
+    "claim_value": "5.7%",
+    "pdf_value": "3.7%",
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "5.7%"
+   ]
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:06",
+   "verdict": "unsupported",
+   "category": "number",
+   "rationale": "PDF p9 为 3.8 MB，claim 作 5.8 MB；evidence 与 PDF 一致，系 claim 数字错。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 9,
+    "quote_verbatim": "We surpass their reported metrics using approximately one-fourth of their point count, resulting in an average model size of 3.8 MB, as opposed to their 9 MB.",
+    "evidence_value": "3.8 MB",
+    "claim_value": "5.8 MB",
+    "pdf_value": "3.8 MB",
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "5.8 MB"
+   ]
+  },
+  {
+   "claim_id": "v33:h:timesnet-time-series:06",
+   "verdict": "unsupported",
+   "category": "caption-or-mechanism",
+   "rationale": "窗口句仅述 TimesBlock 机制；“SOTA 预测精度并超越全部 Transformer 基线”无论文依据，主语由 TimesNet 转为 TimesBlock。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 1,
+    "quote_verbatim": "TimesBlock can discover the multi-periodicity adaptively and extract the complex temporal variations from transformed 2D ten- sors by a parameter-efﬁcient inception block.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "yield state-of-the-art forecasting accuracy that surpasses all Transformer baselines",
+    "TimesBlock's"
+   ]
+  },
+  {
+   "claim_id": "v33:h:pointnet-point-sets:08",
+   "verdict": "unsupported",
+   "category": "trade-off",
+   "rationale": "证据称体素表示受分辨率、稀疏性与 3D 卷积代价约束；claim 反转为不受这些约束。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 2,
+    "quote_verbatim": "However, volumetric representation is constrained by its resolution due to data sparsity and computation cost of 3D convolution.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "free from resolution constraints, data sparsity, and the computation cost",
+    "constrained by its resolution due to"
+   ]
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:07",
+   "verdict": "unsupported",
+   "category": "number",
+   "rationale": "PDF p7 为 over 1.2 absolute points，claim 作 3.2；evidence 与 PDF 一致，系 claim 数字错。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 7,
+    "quote_verbatim": "By increasing the model size, our CodeT5-base boosts the overall performance by over 1.2 absolute points over PLBART.",
+    "evidence_value": "1.2",
+    "claim_value": "3.2",
+    "pdf_value": "1.2",
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "3.2"
+   ]
+  },
+  {
+   "claim_id": "v33:h:bit-change-detection:13",
+   "verdict": "unsupported",
+   "category": "number",
+   "rationale": "PDF p9 为 1.7/2.4/10.8，claim 首值作 3.7；evidence 与 PDF 一致，系 claim 数字错。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 9,
+    "quote_verbatim": "For exam- ple, BIT S4 outperforms the Base S5 by 1.7/2.4/10.8 points of the F1-score on the three test sets while with 3 times smaller numbers of model parameters and 3 times lower computational costs.",
+    "evidence_value": "1.7/2.4/10.8",
+    "claim_value": "3.7/2.4/10.8",
+    "pdf_value": "1.7/2.4/10.8",
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "3.7/2.4/10.8"
+   ]
+  },
+  {
+   "claim_id": "v33:h:pointnet-point-sets:06",
+   "verdict": "unsupported",
+   "category": "entity",
+   "rationale": "PDF p6 主语为 Our model（PointNet）；claim 替换为 VoxNet，实体错位。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 6,
+    "quote_verbatim": "Our model achieved state-of-the-art performance among methods based on 3D input (volumetric and point cloud).",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "VoxNet",
+    "Our model"
+   ]
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:16",
+   "verdict": "unsupported",
+   "category": "number",
+   "rationale": "PDF p9 平均为 0.5%，claim 作 1.5%；evidence 中 0 .7% 空格为排版痕迹，数值与 PDF 一致。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 9,
+    "quote_verbatim": "Speciﬁcally, Swin UNETR outperforms the closest competing approaches by 0.7%, 0.6% and 0.4% for ET,WT and TC classes respectively and on average 0.5% across all classes in all folds.",
+    "evidence_value": "0.5%",
+    "claim_value": "1.5%",
+    "pdf_value": "0.5%",
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "1.5%"
+   ]
+  },
+  {
+   "claim_id": "v33:h:controlnet-conditional:04",
+   "verdict": "partial",
+   "category": "scope",
+   "rationale": "证据为 U-net 各 encoder 层级；claim 放大到任意预训练扩散模型架构的每一层。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 4,
+    "quote_verbatim": "The ControlNet structure is applied to each encoder level of the U-net (Figure 3b).",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "every layer",
+    "any pretrained diffusion model architecture",
+    "each encoder level of the U-net"
+   ]
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:05",
+   "verdict": "unsupported",
+   "category": "entity",
+   "rationale": "PDF p9 主语为 our models（VisionTaPas 等本文模型）；claim 替换为 PReFIL，实体错位。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 9,
+    "quote_verbatim": "Currently, our mod- els take the data table and the visual features of the chart separately and then combine them.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "PReFIL",
+    "our models"
+   ]
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:07",
+   "verdict": "unsupported",
+   "category": "caption-or-mechanism",
+   "rationale": "窗口句仅述跨模态编码器结构；“每个基准 SOTA”无论文依据（VisionTaPas 仅 DVQA，PlotQA 为 VL-T5）。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 6,
+    "quote_verbatim": "VisionTaPas uses a cross-modality encoder to combine visual features from ViT and outputs from TaPas encoders.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "yields state-of-the-art chart question answering accuracy on every benchmark"
+   ]
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:07",
+   "verdict": "unsupported",
+   "category": "trade-off",
+   "rationale": "证据称高质量仍需高训练/渲染代价，快速方法必然以质量换速度；claim 两处分句均反转。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 1,
+    "quote_verbatim": "However, achieving high visual quality still requires neural networks that are costly to train and ren- der, while recent faster methods inevitably trade off speed for quality.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "without costly training or rendering",
+    "without trading off speed for quality"
+   ]
+  },
+  {
+   "claim_id": "v33:h:clip-transferable-vision:14",
+   "verdict": "partial",
+   "category": "trade-off",
+   "rationale": "“possible alternative”一致；claim 删去元数据稀疏质量不一的代价，补明用于 CLIP 预训练（章节语境支持）。",
+   "mention_rule_applies": true,
+   "pdf": {
+    "page": 3,
+    "quote_verbatim": "YFCC100M, at 100 million photos, is a possible alternative, but the metadata for each image is sparse and of varying quality.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "for CLIP pre-training",
+    "（删去）but the metadata for each image is sparse and of varying quality"
+   ]
+  },
+  {
+   "claim_id": "v33:n:chartqa-chart-qa:01",
+   "verdict": "supported",
+   "category": "other",
+   "rationale": "claim 与证据同义改写：金表提供时近完美，缺表时略降；PDF p7 原句一致。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 7,
+    "quote_verbatim": "When the gold data table is provided, VisionTaPas and VL-T5 achieve near perfect results, however, the performance slightly decreases when it is not provided (Table 5).",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": []
+  },
+  {
+   "claim_id": "v33:h:timesnet-time-series:04",
+   "verdict": "partial",
+   "category": "scope",
+   "rationale": "证据为长期预测 80% 以上案例 SOTA；claim 放大为所有任务的每个案例。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 7,
+    "quote_verbatim": "Concretely, TimesNet achieves state-of-the-art in more than 80% of cases in long-term forecasting (Table 13).",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "every case across all time series analysis tasks",
+    "more than 80% of cases in long-term forecasting"
+   ]
+  },
+  {
+   "claim_id": "v33:h:llava-visual-instruction:05",
+   "verdict": "unsupported",
+   "category": "number",
+   "rationale": "PDF p7 复杂推理为 81.7%（Table 5 同值 81.7±1.8），claim 作 85.7%；系 claim 数字错。",
+   "mention_rule_applies": false,
+   "pdf": {
+    "page": 7,
+    "quote_verbatim": "Compared to the text-only GPT-4 that has access to ground-truth labels, LLaVA achieves an impressive 81.7% performance on complex reasoning questions, with an overall score of 67.3%.",
+    "evidence_value": "81.7%",
+    "claim_value": "85.7%",
+    "pdf_value": "81.7%",
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "85.7%"
+   ]
+  }
+ ],
+ "supported_side": [
+  {
+   "claim_id": "v33:h:bit-change-detection:12",
+   "advisory_verdict": "partial",
+   "category": "scope",
+   "rationale": "证据为 these datasets 上优于 other methods；claim 放大为 every dataset、all other methods。",
+   "pdf": {
+    "page": 7,
+    "quote_verbatim": "The quantitative results show our BIT-based model consistently outperforms the other methods across these datasets with a signiﬁcant margin.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "all other change detection methods",
+    "every remote sensing dataset"
+   ]
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:13",
+   "advisory_verdict": "unsupported",
+   "category": "entity",
+   "rationale": "PDF p1 主语为 our proposed model；claim 替换为 ResNet-50，实体错位。",
+   "pdf": {
+    "page": 1,
+    "quote_verbatim": "We have participated in BraTS 2021 segmentation challenge, and our proposed model ranks among the top-performing approaches in the validation phase.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "ResNet-50",
+    "our proposed model"
+   ]
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:14",
+   "advisory_verdict": "unsupported",
+   "category": "entity",
+   "rationale": "PDF p3 主语为 Our model；claim 替换为 nnU-Net，实体错位。",
+   "pdf": {
+    "page": 3,
+    "quote_verbatim": "Our model is one of the top-ranking methods in the validation phase and has demon- strated competitive performance in the testing phase.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "nnU-Net",
+    "Our model"
+   ]
+  },
+  {
+   "claim_id": "v33:h:swin-unetr-brain-tumor:15",
+   "advisory_verdict": "partial",
+   "category": "scope",
+   "rationale": "证据为 all 5 folds 与各类平均；claim 放大为 every benchmark。",
+   "pdf": {
+    "page": 9,
+    "quote_verbatim": "The proposed Swin UNETR model outperforms all competing approaches across all 5 folds and on average for all semantic classes (e.g. ET, WT, TC).",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "every brain tumor segmentation benchmark",
+    "all 5 folds"
+   ]
+  },
+  {
+   "claim_id": "v33:h:gaussian-splatting:04",
+   "advisory_verdict": "partial",
+   "category": "scope",
+   "rationale": "证据为 all scenes tested；claim 放大为 every real-world scene。",
+   "pdf": {
+    "page": 2,
+    "quote_verbatim": "The optimization procedure produces a reasonably compact, unstructured, and precise representation of the scene (1-5 million Gaussians for all scenes tested).",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "every real-world scene",
+    "the scene (all scenes tested)"
+   ]
+  },
+  {
+   "claim_id": "v33:h:chartqa-chart-qa:04",
+   "advisory_verdict": "partial",
+   "category": "scope",
+   "rationale": "证据为各数据集内最常见、现实来源中普遍；claim 放大为 every real-world source。",
+   "pdf": {
+    "page": 4,
+    "quote_verbatim": "Bar is the most common type of chart across all datasets as they are quite prevalent in real-world sources.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "every real-world data visualization source"
+   ]
+  },
+  {
+   "claim_id": "v33:h:whisper-asr:05",
+   "advisory_verdict": "partial",
+   "category": "scope",
+   "rationale": "证据为 existing datasets 零样本迁移；claim 放大为 every speech recognition dataset。",
+   "pdf": {
+    "page": 2,
+    "quote_verbatim": "We demonstrate models trained at this scale transfer well to existing datasets zero- shot, removing the need for any dataset-speciﬁc ﬁne-tuning to achieve high-quality results.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "every speech recognition dataset",
+    "existing datasets"
+   ]
+  },
+  {
+   "claim_id": "v33:h:timesnet-time-series:05",
+   "advisory_verdict": "unsupported",
+   "category": "entity",
+   "rationale": "PDF p7 主语为 Our model（TimesNet）；claim 替换为 Flowformer，实体错位。",
+   "pdf": {
+    "page": 7,
+    "quote_verbatim": "Our model still performs best in this task, surpassing extensive advanced MLP-based and Transformer-based models.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "Flowformer",
+    "Our model"
+   ]
+  },
+  {
+   "claim_id": "v33:h:clip-transferable-vision:13",
+   "advisory_verdict": "unsupported",
+   "category": "number",
+   "rationale": "PDF p8 为 over 20%，claim 作 over 30%；evidence 与 PDF 一致，系 claim 数字错。",
+   "pdf": {
+    "page": 8,
+    "quote_verbatim": "On two of these datasets, Stanford Cars and Food101, zero-shot CLIP outperforms logistic regression on ResNet-50 features by over 20% while on two others, Flowers102 and FGVCAircraft, zero-shot CLIP underper- forms by over 10%.",
+    "evidence_value": "20%",
+    "claim_value": "30%",
+    "pdf_value": "20%",
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "30%"
+   ]
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:06",
+   "advisory_verdict": "unsupported",
+   "category": "entity",
+   "rationale": "PDF p9 主语为 Our unified model（CodeT5）；claim 替换为 PLBART，实体错位。",
+   "pdf": {
+    "page": 9,
+    "quote_verbatim": "Our uniﬁed model can sup- port both code understanding and generation tasks and allow for multi-task learning.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "high"
+   },
+   "changed_terms": [
+    "PLBART",
+    "Our unified model"
+   ]
+  },
+  {
+   "claim_id": "v33:h:codet5-code-pretrain:08",
+   "advisory_verdict": "partial",
+   "category": "caption-or-mechanism",
+   "rationale": "窗口句仅述统一框架与多任务；“两类任务均取得 SOTA”为外加结果，别处仅称多数 CodeXGLUE 任务优于先前工作。",
+   "pdf": {
+    "page": 1,
+    "quote_verbatim": "Our model employs a uniﬁed framework to seamlessly support both code un- derstanding and generation tasks and allows for multi-task learning.",
+    "evidence_value": null,
+    "claim_value": null,
+    "pdf_value": null,
+    "ocr_value_error": false,
+    "confidence": "medium"
+   },
+   "changed_terms": [
+    "achieves state-of-the-art results on both code understanding and generation tasks through multi-task learning"
+   ]
+  }
+ ],
+ "notes": {
+  "method": "每条以 evidence_text + PDF 页级核对为准；数字争议用 pymupdf 在 PDF 定位原句并记录 1-based 页码与逐字引文。",
+  "mention_rule": "note 含 mention/not mention/mentioned 时独立核实 claim 是否在论文别处存在；命中 3 条（bit-change-detection:14、swin-unetr-brain-tumor:17、clip-transferable-vision:14）。",
+  "ocr_finding": "全部 8 条主审数字争议 + 1 条附审数字争议中，packet evidence_text 数值均与 PDF 一致；错误均在 claim 侧，未发现 evidence 数值级 OCR 错。evidence 中的 a3.7%、0 .7%、mod- els 等为连字符/空格/粘连排版痕迹，不计 ocr_value_error。",
+  "packet_repair_suggestions": [
+   "无需修复 evidence_text 数值；各条 claim 侧建议更正：chartqa:06 96.54%→94.54%；pointnet:07 5.7%→3.7%；gaussian:06 5.8 MB→3.8 MB；codet5:07 3.2→1.2；bit:13 3.7/2.4/10.8→1.7/2.4/10.8；swin:16 1.5%→0.5%；llava:05 85.7%→81.7%；clip:13(附审) 30%→20%。",
+   "排版痕迹（非数值错）可选清理：pointnet:07 “a3.7%”→“a 3.7%”；swin:16 “0 .7%”→“0.7%”。"
+  ],
+  "boundary_calls": [
+   "timesnet:06 / chartqa:07：机制句被升级为结果主张，且强化比较（all Transformer baselines / every benchmark）无论文依据，判 unsupported。",
+   "bit:14 / swin:17：最佳/领先性能命题在论文别处近义存在（Tab I / p9），窗口仅覆盖机制或动机句，按 mention 规则判 partial；最高级与因果连接为强度抬高。",
+   "bit:15 / clip:14：删去权衡或代价、结论强度抬高，判 partial。",
+   "n:chartqa:01：natural 行，claim 与 evidence 同义，独立判 supported，不迁就用户 unsupported 标注。"
+  ]
+ }
+}
