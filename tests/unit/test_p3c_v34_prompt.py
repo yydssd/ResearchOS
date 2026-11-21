@@ -86,6 +86,34 @@ def test_v5_constant_and_profile_unchanged_regression() -> None:
     assert japi.PROFILE_SUFFIXES["strict-a-v5"] == ".strict-v5"
 
 
+def test_v6_constant_is_inline_without_import_time_file_read() -> None:
+    """The v6 prompt must be an inline literal: a package/install that ships
+    only ``.py`` files (no ``docs/``) must still import the module. The guard
+    fails if the constant ever reverts to reading the frozen JSON at import.
+    """
+    script_source = (REPO / "scripts" / "run_citation_judge_api.py").read_text(
+        encoding="utf-8"
+    )
+    assert "prompt_v6_frozen.json" not in script_source
+    assert "p3c_heldout_v34" not in script_source
+
+    v6_lines = [
+        ln for ln in script_source.splitlines() if ln.startswith("STRICT_A_V6_PROMPT =")
+    ]
+    assert len(v6_lines) == 1
+    assignment = v6_lines[0]
+    assert "json.loads" not in assignment
+    assert "read_text" not in assignment
+    assert "open(" not in assignment
+    # The literal itself still matches the frozen artifact byte-for-byte.
+    frozen = _load(FROZEN_PATH)
+    assert japi.STRICT_A_V6_PROMPT == frozen["prompt_text"]
+    assert (
+        hashlib.sha256(japi.STRICT_A_V6_PROMPT.encode("utf-8")).hexdigest()
+        == frozen["prompt_sha256"]
+    )
+
+
 # --------------------------------------------------------------------------- #
 # 2. Review record and residuals
 # --------------------------------------------------------------------------- #
