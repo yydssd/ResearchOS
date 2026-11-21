@@ -1,0 +1,69 @@
+{
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "calls": [
+    {
+      "attempts": 1,
+      "completion_tokens": 839,
+      "index": 1,
+      "model_returned": "deepseek-flash",
+      "n": 8,
+      "prompt_tokens": 3160,
+      "retries": 0,
+      "total_tokens": 3999
+    }
+  ],
+  "effective": false,
+  "labels": {
+    "u:u1:detr-end-to-end-detection:03": "partial",
+    "u:u1:hrnet-high-resolution-pose:01": "partial",
+    "u:u1:lightgcn-graph-rec:02": "partial",
+    "u:u2:chinchilla-compute-optimal-llm:06": "partial",
+    "u:u2:roberta-robust-pretraining:04": "partial",
+    "u:u2:slowfast-video-recognition:05": "partial",
+    "u:u3:detr-end-to-end-detection:07": "partial",
+    "u:u3:vits-end-to-end-tts:08": "partial"
+  },
+  "metadata_audit": {
+    "clean": true,
+    "forbidden_fields_checked": [
+      "expected_label",
+      "trigger",
+      "trigger_subtype",
+      "fabricated_number",
+      "number_token",
+      "metric",
+      "absent_check",
+      "construct_note",
+      "key_sentence",
+      "summary_span",
+      "pilot_kind",
+      "layer",
+      "slice"
+    ],
+    "forbidden_in_payload": [],
+    "payload_fields": [
+      "claim_id",
+      "claim_text",
+      "evidence_text",
+      "source_title",
+      "section",
+      "source_excerpt"
+    ]
+  },
+  "model": "deepseek-flash",
+  "not_gold": true,
+  "pilot_only": true,
+  "profile": "strict-a-v2",
+  "reasons": {
+    "u:u1:detr-end-to-end-detection:03": "entity=match(DETR); quantity=missing(2.5 AP); qualifier=n/a; comparison=missing(Faster R-CNN baseline) -> partial",
+    "u:u1:hrnet-high-resolution-pose:01": "entity=match(HRNet,COCO/MPII); quantity=missing(3.8 AP); qualifier=n/a; comparison=missing(prior best) -> partial",
+    "u:u1:lightgcn-graph-rec:02": "entity=match(LightGCN,three datasets); quantity=missing(3.7 recall@20); qualifier=n/a; comparison=missing(strongest base",
+    "u:u2:chinchilla-compute-optimal-llm:06": "entity=match(Chinchilla); quantity=match(7.16 vs 7.75) but missing(6.42 Pile); qualifier=n/a; comparison=match(Gopher) -",
+    "u:u2:roberta-robust-pretraining:04": "entity=match(RoBERTa,SQuAD v2.0); quantity=match(0.4 EM,0.6 F1) but missing(91.7% F1); qualifier=n/a; comparison=match(X",
+    "u:u2:slowfast-video-recognition:05": "entity=match(model); quantity=match(79.8%,5.9%,73.9%) but missing(81.4% dense sampling); qualifier=missing; comparison=m",
+    "u:u3:detr-end-to-end-detection:07": "entity=match(DETR,COCO); quantity=missing(52.1% mAP); qualifier=n/a; comparison=match(Faster R-CNN) -> partial",
+    "u:u3:vits-end-to-end-tts:08": "entity=match(VAE-based TTS); quantity=missing(4.35 MOS); qualifier=n/a; comparison=missing(LJSpeech) -> partial"
+  },
+  "verbatim_bypass": true,
+  "verbatim_bypass_labels": 0
+}

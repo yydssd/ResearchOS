@@ -1,0 +1,108 @@
+{
+  "counts": {
+    "U1": 3,
+    "U2": 3,
+    "U3": 2
+  },
+  "distinct_slugs": [
+    "chinchilla-compute-optimal-llm",
+    "detr-end-to-end-detection",
+    "hrnet-high-resolution-pose",
+    "lightgcn-graph-rec",
+    "roberta-robust-pretraining",
+    "slowfast-video-recognition",
+    "vits-end-to-end-tts"
+  ],
+  "entries": [
+    {
+      "char_end": 6205,
+      "char_start": 6026,
+      "claim_id": "u:u1:hrnet-high-resolution-pose:01",
+      "fabricated_number": "3.8 AP",
+      "metric": "AP",
+      "number_token": "3.8",
+      "paper_count": 0,
+      "slug": "hrnet-high-resolution-pose",
+      "subtype": "U1"
+    },
+    {
+      "char_end": 37133,
+      "char_start": 36974,
+      "claim_id": "u:u1:lightgcn-graph-rec:02",
+      "fabricated_number": "3.7 points",
+      "metric": "recall@20",
+      "number_token": "3.7",
+      "paper_count": 0,
+      "slug": "lightgcn-graph-rec",
+      "subtype": "U1"
+    },
+    {
+      "char_end": 1380,
+      "char_start": 1314,
+      "claim_id": "u:u1:detr-end-to-end-detection:03",
+      "fabricated_number": "2.5 AP",
+      "metric": "AP",
+      "number_token": "2.5",
+      "paper_count": 0,
+      "slug": "detr-end-to-end-detection",
+      "subtype": "U1"
+    },
+    {
+      "char_end": 33753,
+      "char_start": 33621,
+      "claim_id": "u:u2:roberta-robust-pretraining:04",
+      "fabricated_number": "91.7%",
+      "metric": "F1",
+      "number_token": "91.7",
+      "paper_count": 0,
+      "slug": "roberta-robust-pretraining",
+      "subtype": "U2"
+    },
+    {
+      "char_end": 20127,
+      "char_start": 20017,
+      "claim_id": "u:u2:slowfast-video-recognition:05",
+      "fabricated_number": "81.4%",
+      "metric": "top-1 accuracy",
+      "number_token": "81.4",
+      "paper_count": 0,
+      "slug": "slowfast-video-recognition",
+      "subtype": "U2"
+    },
+    {
+      "char_end": 31205,
+      "char_start": 31098,
+      "claim_id": "u:u2:chinchilla-compute-optimal-llm:06",
+      "fabricated_number": "6.42",
+      "metric": "perplexity",
+      "number_token": "6.42",
+      "paper_count": 0,
+      "slug": "chinchilla-compute-optimal-llm",
+      "subtype": "U2"
+    },
+    {
+      "char_end": 4672,
+      "char_start": 4536,
+      "claim_id": "u:u3:detr-end-to-end-detection:07",
+      "fabricated_number": "52.1%",
+      "metric": "mAP",
+      "number_token": "52.1",
+      "paper_count": 0,
+      "slug": "detr-end-to-end-detection",
+      "subtype": "U3"
+    },
+    {
+      "char_end": 5096,
+      "char_start": 4929,
+      "claim_id": "u:u3:vits-end-to-end-tts:08",
+      "fabricated_number": "4.35 MOS",
+      "metric": "MOS",
+      "number_token": "4.35",
+      "paper_count": 0,
+      "slug": "vits-end-to-end-tts",
+      "subtype": "U3"
+    }
+  ],
+  "errors": [],
+  "total": 8
+}

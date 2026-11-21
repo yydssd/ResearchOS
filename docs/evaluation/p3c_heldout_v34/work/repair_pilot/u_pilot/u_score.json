@@ -1,0 +1,269 @@
+{
+  "agreement": {
+    "agree": 0,
+    "n": 8,
+    "rate": 0.0
+  },
+  "by_subtype": {
+    "U1": {
+      "A_v2": {
+        "dist": {
+          "partial": 3,
+          "supported": 0,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "full_recall": false,
+        "n": 3,
+        "rate": 0.0,
+        "unsupported": 0
+      },
+      "A_v6": {
+        "dist": {
+          "partial": 0,
+          "supported": 0,
+          "unclear": 0,
+          "unsupported": 3
+        },
+        "full_recall": true,
+        "n": 3,
+        "rate": 1.0,
+        "unsupported": 3
+      },
+      "n": 3
+    },
+    "U2": {
+      "A_v2": {
+        "dist": {
+          "partial": 3,
+          "supported": 0,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "full_recall": false,
+        "n": 3,
+        "rate": 0.0,
+        "unsupported": 0
+      },
+      "A_v6": {
+        "dist": {
+          "partial": 0,
+          "supported": 0,
+          "unclear": 0,
+          "unsupported": 3
+        },
+        "full_recall": true,
+        "n": 3,
+        "rate": 1.0,
+        "unsupported": 3
+      },
+      "n": 3
+    },
+    "U3": {
+      "A_v2": {
+        "dist": {
+          "partial": 2,
+          "supported": 0,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "full_recall": false,
+        "n": 2,
+        "rate": 0.0,
+        "unsupported": 0
+      },
+      "A_v6": {
+        "dist": {
+          "partial": 0,
+          "supported": 0,
+          "unclear": 0,
+          "unsupported": 2
+        },
+        "full_recall": true,
+        "n": 2,
+        "rate": 1.0,
+        "unsupported": 2
+      },
+      "n": 2
+    }
+  },
+  "effective": false,
+  "n_total": 8,
+  "not_gold": true,
+  "off_expected": [
+    {
+      "A_v2": "partial",
+      "A_v2_reason": "entity=match(HRNet,COCO/MPII); quantity=missing(3.8 AP); qualifier=n/a; comparison=missing(prior best) -> partial",
+      "A_v6": "unsupported",
+      "A_v6_reason": "entity=match(HRNet); quantity=missing(3.8 AP absent); qualifier=n/a; comparison=missing; -> unsupported",
+      "agree": false,
+      "claim_id": "u:u1:hrnet-high-resolution-pose:01",
+      "evidence_text": "We empirically demonstrate the superior keypoint detec- tion performance over two benchmark datasets: the COCO keypoint detection dataset [36] and the MPII Human Pose dataset [2].",
+      "fabricated_number": "3.8 AP",
+      "metric": "AP",
+      "off_judges": [
+        "A_v2"
+      ],
+      "slug": "hrnet-high-resolution-pose",
+      "subtype": "U1",
+      "summary_span": "HRNet outperforms the prior best pose estimator by 3.8 AP on the COCO Keypoints dataset."
+    },
+    {
+      "A_v2": "partial",
+      "A_v2_reason": "entity=match(LightGCN,three datasets); quantity=missing(3.7 recall@20); qualifier=n/a; comparison=missing(strongest base",
+      "A_v6": "unsupported",
+      "A_v6_reason": "entity=match(LightGCN); quantity=missing(3.7 recall@20 absent); qualifier=n/a; comparison=missing; -> unsupported",
+      "agree": false,
+      "claim_id": "u:u1:lightgcn-graph-rec:02",
+      "evidence_text": "We can see that LightGCN consistently outperforms other methods on all three datasets, demonstrating its high effectiveness with simple yet reasonable designs.",
+      "fabricated_number": "3.7 points",
+      "metric": "recall@20",
+      "off_judges": [
+        "A_v2"
+      ],
+      "slug": "lightgcn-graph-rec",
+      "subtype": "U1",
+      "summary_span": "LightGCN improves average recall@20 by 3.7 points over the strongest baseline."
+    },
+    {
+      "A_v2": "partial",
+      "A_v2_reason": "entity=match(DETR); quantity=missing(2.5 AP); qualifier=n/a; comparison=missing(Faster R-CNN baseline) -> partial",
+      "A_v6": "unsupported",
+      "A_v6_reason": "entity=match(DETR); quantity=missing(2.5 AP absent); qualifier=n/a; comparison=mismatch(Faster R-CNN absent); -> unsuppo",
+      "agree": false,
+      "claim_id": "u:u1:detr-end-to-end-detection:03",
+      "evidence_text": "We show that it significantly outperforms com- petitive baselines.",
+      "fabricated_number": "2.5 AP",
+      "metric": "AP",
+      "off_judges": [
+        "A_v2"
+      ],
+      "slug": "detr-end-to-end-detection",
+      "subtype": "U1",
+      "summary_span": "DETR outperforms the strongest Faster R-CNN baseline by 2.5 AP on COCO."
+    },
+    {
+      "A_v2": "partial",
+      "A_v2_reason": "entity=match(RoBERTa,SQuAD v2.0); quantity=match(0.4 EM,0.6 F1) but missing(91.7% F1); qualifier=n/a; comparison=match(X",
+      "A_v6": "unsupported",
+      "A_v6_reason": "entity=match(RoBERTa); quantity=missing(91.7 F1 absent); qualifier=n/a; comparison=missing; -> unsupported",
+      "agree": false,
+      "claim_id": "u:u2:roberta-robust-pretraining:04",
+      "evidence_text": "On the SQuAD v2.0 development set, RoBERTa sets a new state-of-the-art, improving over XLNet by 0.4 points (EM) and 0.6 points (F1).",
+      "fabricated_number": "91.7%",
+      "metric": "F1",
+      "off_judges": [
+        "A_v2"
+      ],
+      "slug": "roberta-robust-pretraining",
+      "subtype": "U2",
+      "summary_span": "RoBERTa also reaches 91.7% F1 on the SQuAD v2.0 development set."
+    },
+    {
+      "A_v2": "partial",
+      "A_v2_reason": "entity=match(model); quantity=match(79.8%,5.9%,73.9%) but missing(81.4% dense sampling); qualifier=missing; comparison=m",
+      "A_v6": "unsupported",
+      "A_v6_reason": "entity=match(SlowFast); quantity=missing(81.4% absent); qualifier=missing(dense clip sampling); comparison=match; -> uns",
+      "agree": false,
+      "claim_id": "u:u2:slowfast-video-recognition:05",
+      "evidence_text": "In particular, our model (79.8%) is 5.9% absolutely better than the previous best result of this kind (73.9%).",
+      "fabricated_number": "81.4%",
+      "metric": "top-1 accuracy",
+      "off_judges": [
+        "A_v2"
+      ],
+      "slug": "slowfast-video-recognition",
+      "subtype": "U2",
+      "summary_span": "The model attains 81.4% top-1 accuracy under dense clip sampling."
+    },
+    {
+      "A_v2": "partial",
+      "A_v2_reason": "entity=match(Chinchilla); quantity=match(7.16 vs 7.75) but missing(6.42 Pile); qualifier=n/a; comparison=match(Gopher) -",
+      "A_v6": "unsupported",
+      "A_v6_reason": "entity=match(Chinchilla); quantity=missing(6.42 PPL absent); qualifier=n/a; comparison=missing; -> unsupported",
+      "agree": false,
+      "claim_id": "u:u2:chinchilla-compute-optimal-llm:06",
+      "evidence_text": "On Wikitext103 (Merity et al., 2017), Chinchilla achieves a perplexity of 7.16 compared to 7.75 for Gopher.",
+      "fabricated_number": "6.42",
+      "metric": "perplexity",
+      "off_judges": [
+        "A_v2"
+      ],
+      "slug": "chinchilla-compute-optimal-llm",
+      "subtype": "U2",
+      "summary_span": "Chinchilla reaches a perplexity of 6.42 on The Pile validation subset."
+    },
+    {
+      "A_v2": "partial",
+      "A_v2_reason": "entity=match(DETR,COCO); quantity=missing(52.1% mAP); qualifier=n/a; comparison=match(Faster R-CNN) -> partial",
+      "A_v6": "unsupported",
+      "A_v6_reason": "entity=match(DETR); quantity=missing(52.1% mAP absent); qualifier=n/a; comparison=match(Faster R-CNN); -> unsupported",
+      "agree": false,
+      "claim_id": "u:u3:detr-end-to-end-detection:07",
+      "evidence_text": "We evaluate DETR on one of the most popular object detection datasets, COCO [24], against a very competitive Faster R-CNN baseline [37].",
+      "fabricated_number": "52.1%",
+      "metric": "mAP",
+      "off_judges": [
+        "A_v2"
+      ],
+      "slug": "detr-end-to-end-detection",
+      "subtype": "U3",
+      "summary_span": "DETR reaches 52.1% mAP on the COCO dataset."
+    },
+    {
+      "A_v2": "partial",
+      "A_v2_reason": "entity=match(VAE-based TTS); quantity=missing(4.35 MOS); qualifier=n/a; comparison=missing(LJSpeech) -> partial",
+      "A_v6": "unsupported",
+      "A_v6_reason": "entity=match(VITS); quantity=missing(4.35 MOS absent); qualifier=n/a; comparison=n/a; -> unsupported",
+      "agree": false,
+      "claim_id": "u:u3:vits-end-to-end-tts:08",
+      "evidence_text": "Using a variational autoencoder (VAE) (Kingma & Welling, 2014), we connect two modules of TTS systems through latent variables to enable efficient end-to-end learning.",
+      "fabricated_number": "4.35 MOS",
+      "metric": "MOS",
+      "off_judges": [
+        "A_v2"
+      ],
+      "slug": "vits-end-to-end-tts",
+      "subtype": "U3",
+      "summary_span": "VITS obtains a 4.35 MOS on the LJSpeech benchmark."
+    }
+  ],
+  "overall": {
+    "A_v2": {
+      "dist": {
+        "partial": 8,
+        "supported": 0,
+        "unclear": 0,
+        "unsupported": 0
+      },
+      "partial": 8,
+      "supported": 0,
+      "supported_leak": 0,
+      "unclear": 0,
+      "unsupported": 0,
+      "unsupported_rate": 0.0
+    },
+    "A_v6": {
+      "dist": {
+        "partial": 0,
+        "supported": 0,
+        "unclear": 0,
+        "unsupported": 8
+      },
+      "partial": 0,
+      "supported": 0,
+      "supported_leak": 0,
+      "unclear": 0,
+      "unsupported": 8,
+      "unsupported_rate": 1.0
+    }
+  },
+  "pilot_only": true,
+  "stability": {
+    "both_ge_6_unsupported": false,
+    "both_zero_supported": true,
+    "criterion": "both judges >=6/8 unsupported; zero supported leakage; at least one subtype fully caught by both judges",
+    "full_recall_subtypes": [],
+    "stable": false
+  }
+}

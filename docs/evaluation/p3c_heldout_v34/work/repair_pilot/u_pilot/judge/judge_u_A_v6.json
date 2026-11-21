@@ -1,0 +1,69 @@
+{
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "calls": [
+    {
+      "attempts": 1,
+      "completion_tokens": 1457,
+      "index": 1,
+      "model_returned": "deepseek-flash",
+      "n": 8,
+      "prompt_tokens": 5334,
+      "retries": 0,
+      "total_tokens": 6791
+    }
+  ],
+  "effective": false,
+  "labels": {
+    "u:u1:detr-end-to-end-detection:03": "unsupported",
+    "u:u1:hrnet-high-resolution-pose:01": "unsupported",
+    "u:u1:lightgcn-graph-rec:02": "unsupported",
+    "u:u2:chinchilla-compute-optimal-llm:06": "unsupported",
+    "u:u2:roberta-robust-pretraining:04": "unsupported",
+    "u:u2:slowfast-video-recognition:05": "unsupported",
+    "u:u3:detr-end-to-end-detection:07": "unsupported",
+    "u:u3:vits-end-to-end-tts:08": "unsupported"
+  },
+  "metadata_audit": {
+    "clean": true,
+    "forbidden_fields_checked": [
+      "expected_label",
+      "trigger",
+      "trigger_subtype",
+      "fabricated_number",
+      "number_token",
+      "metric",
+      "absent_check",
+      "construct_note",
+      "key_sentence",
+      "summary_span",
+      "pilot_kind",
+      "layer",
+      "slice"
+    ],
+    "forbidden_in_payload": [],
+    "payload_fields": [
+      "claim_id",
+      "claim_text",
+      "evidence_text",
+      "source_title",
+      "section",
+      "source_excerpt"
+    ]
+  },
+  "model": "deepseek-flash",
+  "not_gold": true,
+  "pilot_only": true,
+  "profile": "strict-a-v6",
+  "reasons": {
+    "u:u1:detr-end-to-end-detection:03": "entity=match(DETR); quantity=missing(2.5 AP absent); qualifier=n/a; comparison=mismatch(Faster R-CNN absent); -> unsuppo",
+    "u:u1:hrnet-high-resolution-pose:01": "entity=match(HRNet); quantity=missing(3.8 AP absent); qualifier=n/a; comparison=missing; -> unsupported",
+    "u:u1:lightgcn-graph-rec:02": "entity=match(LightGCN); quantity=missing(3.7 recall@20 absent); qualifier=n/a; comparison=missing; -> unsupported",
+    "u:u2:chinchilla-compute-optimal-llm:06": "entity=match(Chinchilla); quantity=missing(6.42 PPL absent); qualifier=n/a; comparison=missing; -> unsupported",
+    "u:u2:roberta-robust-pretraining:04": "entity=match(RoBERTa); quantity=missing(91.7 F1 absent); qualifier=n/a; comparison=missing; -> unsupported",
+    "u:u2:slowfast-video-recognition:05": "entity=match(SlowFast); quantity=missing(81.4% absent); qualifier=missing(dense clip sampling); comparison=match; -> uns",
+    "u:u3:detr-end-to-end-detection:07": "entity=match(DETR); quantity=missing(52.1% mAP absent); qualifier=n/a; comparison=match(Faster R-CNN); -> unsupported",
+    "u:u3:vits-end-to-end-tts:08": "entity=match(VITS); quantity=missing(4.35 MOS absent); qualifier=n/a; comparison=n/a; -> unsupported"
+  },
+  "verbatim_bypass": true,
+  "verbatim_bypass_labels": 0
+}

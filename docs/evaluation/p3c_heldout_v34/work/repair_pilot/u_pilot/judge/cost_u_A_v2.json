@@ -1,0 +1,33 @@
+{
+  "calls": [
+    {
+      "attempts": 1,
+      "completion_tokens": 839,
+      "index": 1,
+      "model_returned": "deepseek-flash",
+      "n": 8,
+      "prompt_tokens": 3160,
+      "retries": 0,
+      "total_tokens": 3999
+    }
+  ],
+  "effective": false,
+  "errors": [],
+  "finished_at": "2026-11-21T16:49:00.694314+00:00",
+  "judge": "A_v2",
+  "model": "deepseek-flash",
+  "not_gold": true,
+  "note": "Isolated U-class unsupported pilot; usage parsed from model usage field; temperature 0; must not be merged with v3.4 provisional gold.",
+  "pilot_only": true,
+  "profile": "strict-a-v2",
+  "prompt_chars": 7509,
+  "requests": 1,
+  "retries": 0,
+  "started_at": "2026-11-21T16:48:56.776425+00:00",
+  "totals": {
+    "completion_tokens": 839,
+    "prompt_tokens": 3160,
+    "total_tokens": 3999
+  },
+  "wall_seconds": 3.918
+}
