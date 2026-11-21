@@ -16,6 +16,8 @@
 - `reasons`: `["A_v5 metric failures: supported_specificity, partial_recall"]`
 - 结构性两项（minority、hardcase）均达标，本次 `PROBE_ONLY` 来自主判指标失败，不是结构性触发。
 
+**决策状态**：用户已于 2026-11-21 接受该结论，`decision = ACCEPT_PROBE_ONLY_A_V5`（`accepted_by=user`、`accepted_at=2026-11-21`）；主判仍为 A_v5，A_v2 仅作同 packet 配对证据，不参与门禁判定。
+
 ## 2. 本次冻结的 14 条 gold 变更 diff
 
 逐条来自 `labels_effective_v33.json` 的 `change_provenance`：3 条 proposed 裁决 + 11 条 advisory 采纳。`from` 为变更前口径，`to` 为冻结口径。
@@ -272,4 +274,56 @@ python docs/evaluation/p3c_heldout_v33/work/judge/evaluate_gate_v33.py
 
 - `score_v33.json` 记录的 `packet_hash` 与磁盘 packet 一致；两路 `profile_checks.prompt_hash_match=true`。
 - 密钥处理：本次运行使用 `--api-key-file` 指向的密钥文件（仓库外），仓库内产物不含密钥；score 阶段 `secret_scan.clean=true`，六个判官产物文件 0 命中。
-- 测试：定向单测 `tests/unit/test_p3c_v33_gold.py`、`test_p3c_v33_packet.py`、`test_p3c_v33_prompt.py`、`test_p3c_v33_gate.py` 共 32 条通过；另有 3 条既有 benchmark/检索类失败与本次 v3.3 改动无关，已在提交说明中如实列出。
+- 测试：定向单测 `tests/unit/test_p3c_v33_gold.py`、`test_p3c_v33_packet.py`、`test_p3c_v33_prompt.py`、`test_p3c_v33_gate.py` 共 33 条通过；另有 3 条既有 benchmark/检索类失败与本次 v3.3 改动无关，已在提交说明中如实列出。
+
+## 9. 决策与后续约束
+
+### 9.1 决策内容
+
+| 字段 | 值 |
+|---|---|
+| decision | `ACCEPT_PROBE_ONLY_A_V5` |
+| accepted_by | `user` |
+| accepted_at | `2026-11-21` |
+| gate_policy.primary_judge | `A_v5` |
+| gate_policy.secondary_role | `A_v2 为同 packet 配对证据，不参与门禁判定` |
+| gate_policy.post_hoc_changes | `none` |
+
+结论维持 `PROBE_ONLY`：接受 A_v5 作为主判的本次复验结果；A_v2 的配对通过不被视为主判通过。
+
+### 9.2 为什么不用 A_v2 作主判
+
+主判 profile 在判官开跑前已预注册为 A_v5，A_v2 是同一 packet 上的配对对照。更换主判属于 gate policy 变更，必须在下一轮开跑之前写入 policy 并完成预注册，不能由本轮观测到的结果驱动（post-hoc 换主判）。本轮 A_v2 五项指标全过只是配对证据，不构成事后更换主判的理由。
+
+### 9.3 本包禁止事项
+
+- 不得回炉重跑本包判官凑分；
+- 不得改动本包 prompt、gold、packet；
+- 不得改动标签、阈值，或判官 raw / labels / cost / score / gate 的任何数值；
+- 附录 A 列出的弱项只作为下一轮新 packet 的 prompt 修订输入，须在新的 packet 上重新盲测，不得在本包回炉验证。
+
+## 附录 A：A_v5 partial 识别弱项（下一轮新 packet 的 prompt 修订输入）
+
+来源：`score_v33.json` 主表与 `judge_A_v5_v33_packet.json` 的 reasons 字段，reason 为原文摘录。8 条错判全部是 gold `partial` 被误判；无 supported 漏判、无 unsupported 漏判。
+
+### A.1 gold partial → 判成 unsupported（6 条，partial recall 失分主因）
+
+| claim_id | gold | A_v5 | A_v5 reason 原文摘录 |
+|---|---|---|---|
+| v33:h:bit-change-detection:14 | partial | unsupported | `entity=match(BIT); quantity=missing(no best-accuracy result); qualifier=missing; comparison=missing -> unsupported` |
+| v33:h:bit-change-detection:15 | partial | unsupported | `entity=match; quantity=mismatch; qualifier=mismatch(tradeoff dropped); comparison=mismatch(deeper decoders not worse per…`（产物 reason 在此处截断） |
+| v33:h:controlnet-conditional:06 | partial | unsupported | `entity=match(Stable Diffusion+ControlNet); quantity=mismatch(23% more memory, 34% more time, not zero); qualifier=n/a; c…`（产物 reason 在此处截断） |
+| v33:h:llava-visual-instruction:06 | partial | unsupported | `entity=match(linear projection); quantity=missing; comparison=missing(BLIP-2/OpenFlamingo absent) -> unsupported` |
+| v33:h:swin-unetr-brain-tumor:17 | partial | unsupported | `entity=match; quantity=missing(no best-performance result in evidence); qualifier=n/a; comparison=missing -> unsupported` |
+| v33:h:timesnet-time-series:06 | partial | unsupported | `entity=match(TimesBlock); quantity=missing(no SOTA accuracy result); qualifier=missing(all Transformer baselines); compa…`（产物 reason 在此处截断） |
+
+### A.2 gold partial → 判成 supported（2 条，specificity 过判）
+
+| claim_id | gold | A_v5 | A_v5 reason 原文摘录 |
+|---|---|---|---|
+| v33:h:gaussian-splatting:04 | partial | supported | `entity=match; quantity=match(compact/precise, 1-5M); qualifier=match(all scenes tested); comparison=n/a -> supported` |
+| v33:h:mae-scalable-vision:12 | partial | supported | `entity=match(MAE); quantity=match(2.4 pts, 50.3 vs 47.9 APbox); qualifier=match(all configs Table 4); comparison=match …`（产物 reason 在此处截断） |
+
+### A.3 归纳
+
+弱项集中在 scope / 机制类 partial：范围抬升类（all scenes tested → every real-world scene、all configs → every backbone/metric）被判官当作限定词匹配放行；机制句或未给出的对比 / SOTA 结果被直接打到 unsupported，未保留 partial 折中档。A_v5 对 unsupported 无漏判（18/18 全对），问题不在否决议别，而在 partial 中间档识别偏严与少量过判。这些条目只作为新 prompt 的修订输入，须在新 packet 上重新盲测，不得在本包回炉。

@@ -36,6 +36,20 @@ def test_gate_verdict_is_probe_only_not_pass() -> None:
     assert gate["reasons"] == ["A_v5 metric failures: supported_specificity, partial_recall"]
 
 
+def test_acceptance_decision_and_gate_policy_recorded() -> None:
+    gate = _load(GATE)
+    acceptance = gate["acceptance"]
+    assert acceptance["decision"] == "ACCEPT_PROBE_ONLY_A_V5"
+    assert acceptance["accepted_by"] == "user"
+    assert acceptance["accepted_at"] == "2026-11-21"
+    assert "PROBE_ONLY" in acceptance["note"]
+    policy = gate["gate_policy"]
+    assert policy["primary_judge"] == "A_v5"
+    assert policy["post_hoc_changes"] == "none"
+    assert "A_v2" in policy["secondary_role"]
+    assert "不参与门禁判定" in policy["secondary_role"]
+
+
 def test_primary_judge_a_v5_fails_the_two_registered_checks() -> None:
     gate = _load(GATE)
     a5 = gate["judges"]["A_v5"]

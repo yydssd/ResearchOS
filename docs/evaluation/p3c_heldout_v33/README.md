@@ -15,11 +15,11 @@
 | 21 条 unsupported 双路审计 + 裁决 | 完成，`UNSUPPORTED_AUDIT_V33.md`（A/B 一致 18、分歧 3） |
 | proposed gold | 历史存档，`labels_gold_v33_proposed.json`（55/12/13，awaiting user confirmation，未直接生效） |
 | **effective gold 冻结** | 完成，`labels_effective_v33.json`（**44 supported / 18 partial / 18 unsupported**，minority 36，hardcase supported 4/40，status=FROZEN，confirmed_by=user）；3 条 proposed + 11 条 supported 侧建议全部采纳，14 条 delta 见 `change_provenance` |
-| 正式判官（A v5 主判 + A V2 配对） | 完成：两路各 7 请求 / 0 重试 / 0 错误 / 合计 117,420 tokens；主判 A_v5 门禁 **PROBE_ONLY**（supported_specificity 0.9444<0.95、partial_recall 0.5556<0.60），配对 A_v2 五项全过；详见 `VERIFICATION_REPORT_V33.md` |
+| 正式判官（A v5 主判 + A V2 配对） | **ACCEPTED — PROBE_ONLY (A_v5 主判, user 2026-11-21)**：两路各 7 请求 / 0 重试 / 0 错误 / 合计 117,420 tokens；主判 A_v5 supported_specificity 0.9444<0.95、partial_recall 0.5556<0.60，配对 A_v2 五项全过（仅作配对证据，不参与门禁判定）；决策 `ACCEPT_PROBE_ONLY_A_V5`，详见 `VERIFICATION_REPORT_V33.md` |
 
 ## 现在要做的一件事
 
-等用户对 **PROBE_ONLY** 拍板：是接受 A_v5 现状（partial 识别偏严、2 条过判），还是改用 A_v2 作主判。**更换主判必须先写进 gate policy 并在开跑前预注册，不得在看到结果后 post-hoc 换主判**；A_v2 配对全过不等于主判通过。`gaussian:06` 已确认 unsupported（claim 5.8 MB，PDF p9 证据 3.8 MB）；`bit:15` 维持 partial，行内 `review_warning` 保留“优于更深解码器”未获佐证的复核提示。
+下一轮：基于报告**附录 A** 的 A_v5 partial 弱项修订 prompt，并在**新 packet** 上重新盲测；**本包冻结不再改动**（prompt / gold / packet / 判官产物 / 阈值均不得回炉）。A_v2 仅为同 packet 配对证据；如未来要换主判，须在下一轮开跑前写入 gate policy 完成预注册，不得 post-hoc 更换。口径备查：`gaussian:06` = unsupported（claim 5.8 MB，PDF p9 证据 3.8 MB）；`bit:15` 维持 partial，行内 `review_warning` 保留“优于更深解码器”未获佐证的复核提示。
 
 ## 文件
 

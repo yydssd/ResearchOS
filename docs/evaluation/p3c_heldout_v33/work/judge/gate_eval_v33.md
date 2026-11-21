@@ -6,6 +6,14 @@ Reasons:
 
 - A_v5 metric failures: supported_specificity, partial_recall
 
+## 决策记录
+
+- decision: `ACCEPT_PROBE_ONLY_A_V5`
+- accepted_by: `user`
+- accepted_at: `2026-11-21`
+- gate_policy：primary_judge `A_v5`；secondary_role `A_v2 为同 packet 配对证据，不参与门禁判定`；post_hoc_changes `none`
+- 结论维持 PROBE_ONLY，主判 A v5，A v2 仅作配对证据；未做 post-hoc 更换主判、未调阈值、未改标签。
+
 ## V layer
 
 | Check | Value | Threshold | Pass |
