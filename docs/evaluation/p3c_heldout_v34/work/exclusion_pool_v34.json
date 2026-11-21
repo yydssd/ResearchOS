@@ -1,0 +1,1750 @@
+{
+ "hard": [
+  {
+   "source": "v3.3",
+   "title": "Remote Sensing Image Change Detection with Transformers",
+   "arxiv_id": "2103.00208",
+   "slug": "bit-change-detection",
+   "title_key": "remotesensingimagechangedetectionwithtransformers"
+  },
+  {
+   "source": "v3.3",
+   "title": "Swin UNETR: Swin Transformers for Semantic Segmentation of Brain Tumors in MRI Images",
+   "arxiv_id": "2201.01266",
+   "slug": "swin-unetr-brain-tumor",
+   "title_key": "swinunetrswintransformersforsemanticsegmentationofbraintumorsinmriimages"
+  },
+  {
+   "source": "v3.3",
+   "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+   "arxiv_id": "2308.04079",
+   "slug": "gaussian-splatting",
+   "title_key": "3dgaussiansplattingforrealtimeradiancefieldrendering"
+  },
+  {
+   "source": "v3.3",
+   "title": "Masked Autoencoders Are Scalable Vision Learners",
+   "arxiv_id": "2111.06377",
+   "slug": "mae-scalable-vision",
+   "title_key": "maskedautoencodersarescalablevisionlearners"
+  },
+  {
+   "source": "v3.3",
+   "title": "Visual Instruction Tuning",
+   "arxiv_id": "2304.08485",
+   "slug": "llava-visual-instruction",
+   "title_key": "visualinstructiontuning"
+  },
+  {
+   "source": "v3.3",
+   "title": "ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning",
+   "arxiv_id": "2203.10244",
+   "slug": "chartqa-chart-qa",
+   "title_key": "chartqaabenchmarkforquestionansweringaboutchartswithvisualandlogicalreasoning"
+  },
+  {
+   "source": "v3.3",
+   "title": "Adding Conditional Control to Text-to-Image Diffusion Models",
+   "arxiv_id": "2302.05543",
+   "slug": "controlnet-conditional",
+   "title_key": "addingconditionalcontroltotexttoimagediffusionmodels"
+  },
+  {
+   "source": "v3.3",
+   "title": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation",
+   "arxiv_id": "1612.00593",
+   "slug": "pointnet-point-sets",
+   "title_key": "pointnetdeeplearningonpointsetsfor3dclassificationandsegmentation"
+  },
+  {
+   "source": "v3.3",
+   "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+   "arxiv_id": "2212.04356",
+   "slug": "whisper-asr",
+   "title_key": "robustspeechrecognitionvialargescaleweaksupervision"
+  },
+  {
+   "source": "v3.3",
+   "title": "TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis",
+   "arxiv_id": "2210.02186",
+   "slug": "timesnet-time-series",
+   "title_key": "timesnettemporal2dvariationmodelingforgeneraltimeseriesanalysis"
+  },
+  {
+   "source": "v3.3",
+   "title": "Learning Transferable Visual Models From Natural Language Supervision",
+   "arxiv_id": "2103.00020",
+   "slug": "clip-transferable-vision",
+   "title_key": "learningtransferablevisualmodelsfromnaturallanguagesupervision"
+  },
+  {
+   "source": "v3.3",
+   "title": "CodeT5: Identifier-aware Unified Pre-trained Encoder-Decoder Models for Code Understanding and Generation",
+   "arxiv_id": "2109.00859",
+   "slug": "codet5-code-pretrain",
+   "title_key": "codet5identifierawareunifiedpretrainedencoderdecodermodelsforcodeunderstandingandgeneration"
+  },
+  {
+   "source": "v3.2",
+   "title": "Vision Transformers for Single Image Dehazing",
+   "arxiv_id": "",
+   "slug": "",
+   "title_key": "visiontransformersforsingleimagedehazing"
+  },
+  {
+   "source": "v3.2",
+   "title": "Complexity Experts are Task-Discriminative Learners for Any Image Restoration",
+   "arxiv_id": "",
+   "slug": "",
+   "title_key": "complexityexpertsaretaskdiscriminativelearnersforanyimagerestoration"
+  },
+  {
+   "source": "v3.2",
+   "title": "DiffBIR: Towards Blind Image Restoration with Generative Diffusion Prior",
+   "arxiv_id": "",
+   "slug": "",
+   "title_key": "diffbirtowardsblindimagerestorationwithgenerativediffusionprior"
+  },
+  {
+   "source": "v3.2",
+   "title": "SwinIR: Image Restoration Using Swin Transformer",
+   "arxiv_id": "",
+   "slug": "",
+   "title_key": "swinirimagerestorationusingswintransformer"
+  },
+  {
+   "source": "v3.2",
+   "title": "MAXIM: Multi-Axis MLP for Image Processing",
+   "arxiv_id": "",
+   "slug": "",
+   "title_key": "maximmultiaxismlpforimageprocessing"
+  },
+  {
+   "source": "v3.2",
+   "title": "Multi-Stage Progressive Image Restoration",
+   "arxiv_id": "",
+   "slug": "",
+   "title_key": "multistageprogressiveimagerestoration"
+  },
+  {
+   "source": "v3.2",
+   "title": "HINet: Half Instance Normalization Network for Image Restoration",
+   "arxiv_id": "",
+   "slug": "",
+   "title_key": "hinethalfinstancenormalizationnetworkforimagerestoration"
+  },
+  {
+   "source": "v3.2",
+   "title": "Deep Generalized Unfolding Networks for Image Restoration",
+   "arxiv_id": "",
+   "slug": "",
+   "title_key": "deepgeneralizedunfoldingnetworksforimagerestoration"
+  },
+  {
+   "source": "v3.2",
+   "title": "FFA-Net: Feature Fusion Attention Network for Single Image Dehazing",
+   "arxiv_id": "",
+   "slug": "",
+   "title_key": "ffanetfeaturefusionattentionnetworkforsingleimagedehazing"
+  },
+  {
+   "source": "v3.2",
+   "title": "CycleISP: Real Image Restoration via Improved Data Synthesis",
+   "arxiv_id": "",
+   "slug": "",
+   "title_key": "cycleisprealimagerestorationviaimproveddatasynthesis"
+  }
+ ],
+ "advisory": [
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Restormer: Efficient Transformer for High-Resolution Image Restoration",
+   "title_key": "restormerefficienttransformerforhighresolutionimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration",
+   "title_key": "uformerageneralushapedtransformerforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration",
+   "title_key": "promptirpromptingforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_heldout_v2",
+   "title": "Simple Baselines for Image Restoration",
+   "title_key": "simplebaselinesforimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+   "title_key": "anyimagerestorationviaefficientspatialfrequencydegradationadaptation",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+   "title_key": "transweathertransformerbasedrestorationofimagesdegradedbyadverseweatherconditions",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+   "title_key": "anyimagerestorationviaefficientspatialfrequencydegradationadaptation",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+   "title_key": "anyimagerestorationviaefficientspatialfrequencydegradationadaptation",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+   "title_key": "transweathertransformerbasedrestorationofimagesdegradedbyadverseweatherconditions",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+   "title_key": "anyimagerestorationviaefficientspatialfrequencydegradationadaptation",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+   "title_key": "anyimagerestorationviaefficientspatialfrequencydegradationadaptation",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+   "title_key": "transweathertransformerbasedrestorationofimagesdegradedbyadverseweatherconditions",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+   "title_key": "transweathertransformerbasedrestorationofimagesdegradedbyadverseweatherconditions",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+   "title_key": "learningenrichedfeaturesforrealimagerestorationandenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+   "title_key": "learningenrichedfeaturesforrealimagerestorationandenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+   "title_key": "learningenrichedfeaturesforrealimagerestorationandenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+   "title_key": "learningenrichedfeaturesforrealimagerestorationandenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+   "title_key": "learningenrichedfeaturesforrealimagerestorationandenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+   "title_key": "transweathertransformerbasedrestorationofimagesdegradedbyadverseweatherconditions",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+   "title_key": "anyimagerestorationviaefficientspatialfrequencydegradationadaptation",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+   "title_key": "anyimagerestorationviaefficientspatialfrequencydegradationadaptation",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+   "title_key": "anyimagerestorationviaefficientspatialfrequencydegradationadaptation",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+   "title_key": "anyimagerestorationviaefficientspatialfrequencydegradationadaptation",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+   "title_key": "anyimagerestorationviaefficientspatialfrequencydegradationadaptation",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+   "title_key": "transweathertransformerbasedrestorationofimagesdegradedbyadverseweatherconditions",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+   "title_key": "transweathertransformerbasedrestorationofimagesdegradedbyadverseweatherconditions",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "SASFormer: Stage-Aware Selective Attention Transformer for All-in-One Blind Image Restoration",
+   "title_key": "sasformerstageawareselectiveattentiontransformerforallinoneblindimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+   "title_key": "learningenrichedfeaturesforrealimagerestorationandenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+   "title_key": "learningenrichedfeaturesforrealimagerestorationandenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+   "title_key": "learningenrichedfeaturesforrealimagerestorationandenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Learning Enriched Features for Real Image Restoration and Enhancement",
+   "title_key": "learningenrichedfeaturesforrealimagerestorationandenhancement",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+   "title_key": "transweathertransformerbasedrestorationofimagesdegradedbyadverseweatherconditions",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+   "title_key": "anyimagerestorationviaefficientspatialfrequencydegradationadaptation",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+   "title_key": "transweathertransformerbasedrestorationofimagesdegradedbyadverseweatherconditions",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation",
+   "title_key": "anyimagerestorationviaefficientspatialfrequencydegradationadaptation",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+   "title_key": "transweathertransformerbasedrestorationofimagesdegradedbyadverseweatherconditions",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions",
+   "title_key": "transweathertransformerbasedrestorationofimagesdegradedbyadverseweatherconditions",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "All-in-one Weather-degraded Image Restoration via Adaptive Degradation-aware Self-prompting Model",
+   "title_key": "allinoneweatherdegradedimagerestorationviaadaptivedegradationawareselfpromptingmodel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "p3c_expand",
+   "title": "UniUIR: Considering Underwater Image Restoration as An All-in-One Learner",
+   "title_key": "uniuirconsideringunderwaterimagerestorationasanallinonelearner",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration",
+   "title_key": "journaloflatexclassfilesvol14no8august20211uniuirconsideringunderwaterimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration",
+   "title_key": "journaloflatexclassfilesvol14no8august20211uniuirconsideringunderwaterimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS FOR VIDEO TECHNOLOGY 1 SASFormer: Stage-Aware Selective Attention",
+   "title_key": "ieeetransactionsoncircuitsandsystemsforvideotechnology1sasformerstageawareselectiveattention",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "TransWeather: Transformer-based Restoration of Images Degraded by Adverse Weather Conditions Jeya Maria Jose Valanarasu, Rajeev Yasarla, and Vishal M. Patel",
+   "title_key": "transweathertransformerbasedrestorationofimagesdegradedbyadverseweatherconditionsjeyamariajosevalanarasurajeevyasarlaandvishalmpatel",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "Simple Baselines for Image Restoration Liangyu Chen⋆, Xiaojie Chu⋆, Xiangyu Zhang, and Jian Sun MEGVII Technology, Beijing, CN",
+   "title_key": "simplebaselinesforimagerestorationliangyuchenxiaojiechuxiangyuzhangandjiansunmegviitechnologybeijingcn",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "Learning Enriched Features for Real Image Restoration and Enhancement Syed Waqas Zamir1, Aditya Arora1, Salman Khan1,2, Munawar Hayat1,2,",
+   "title_key": "learningenrichedfeaturesforrealimagerestorationandenhancementsyedwaqaszamir1adityaarora1salmankhan12munawarhayat12",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "SCIENCE CHINA Information Sciences . REVIEW .",
+   "title_key": "sciencechinainformationsciencesreview",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2021 1 UniUIR: Considering Underwater Image Restoration",
+   "title_key": "journaloflatexclassfilesvol14no8august20211uniuirconsideringunderwaterimagerestoration",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "PromptIR: Prompting for All-in-One Blind Image Restoration Vaishnav Potlapalli⋆, Syed Waqas Zamir†, Salman Khan⋆, Fahad Shahbaz Khan⋆",
+   "title_key": "promptirpromptingforallinoneblindimagerestorationvaishnavpotlapallisyedwaqaszamirsalmankhanfahadshahbazkhan",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement Yuanhao Cai 1, Hao Bian 1, Jing Lin 1,",
+   "title_key": "retinexformeronestageretinexbasedtransformerforlowlightimageenhancementyuanhaocai1haobian1jinglin1",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "Uformer: A General U-Shaped Transformer for Image Restoration Zhendong Wang1, Xiaodong Cun2*, Jianmin Bao, Wengang Zhou1, Jianzhuang Liu3, Houqiang Li1 1 Univer",
+   "title_key": "uformerageneralushapedtransformerforimagerestorationzhendongwang1xiaodongcun2jianminbaowengangzhou1jianzhuangliu3houqiangli11univer",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "Restormer: Efﬁcient Transformer for High-Resolution Image Restoration Syed Waqas Zamir1 Aditya Arora1",
+   "title_key": "restormerefcienttransformerforhighresolutionimagerestorationsyedwaqaszamir1adityaarora1",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "CycleISP: Real Image Restoration via Improved Data Synthesis Syed Waqas Zamir1 Aditya Arora1",
+   "title_key": "cycleisprealimagerestorationviaimproveddatasynthesissyedwaqaszamir1adityaarora1",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "JOURNAL OF LATEX CLASS FILES, VOL. 18, NO. 9, SEPTEMBER 2020 1 Vision Transformers for Single Image Dehazing",
+   "title_key": "journaloflatexclassfilesvol18no9september20201visiontransformersforsingleimagedehazing",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "Deep Generalized Unfolding Networks for Image Restoration Chong Mou†, Qian Wang†, Jian Zhang†,‡ †Peking University Shenzhen Graduate School, Shenzhen, China",
+   "title_key": "deepgeneralizedunfoldingnetworksforimagerestorationchongmouqianwangjianzhangpekinguniversityshenzhengraduateschoolshenzhenchina",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "DiffBIR: Towards Blind Image Restoration with Generative Diffusion Prior Xinqi Lin1,* Jingwen He2,3,∗",
+   "title_key": "diffbirtowardsblindimagerestorationwithgenerativediffusionpriorxinqilin1jingwenhe23",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "FFA-Net: Feature Fusion Attention Network for Single Image Dehazing Xu Qin1* Zhilin Wang 2∗Yuanchao Bai 1 Xiaodong Xie1† Huizhu Jia 1 1School of Electronics Eng",
+   "title_key": "ffanetfeaturefusionattentionnetworkforsingleimagedehazingxuqin1zhilinwang2yuanchaobai1xiaodongxie1huizhujia11schoolofelectronicseng",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "HINet: Half Instance Normalization Network for Image Restoration Liangyu Chen1 * Xin Lu1 *",
+   "title_key": "hinethalfinstancenormalizationnetworkforimagerestorationliangyuchen1xinlu1",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "MAXIM: Multi-Axis MLP for Image Processing Zhengzhong Tu1,2* Hossein Talebi1",
+   "title_key": "maximmultiaxismlpforimageprocessingzhengzhongtu12hosseintalebi1",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "Complexity Experts are Task-Discriminative Learners for Any Image Restoration Eduard Zamfir1 Zongwei Wu1*",
+   "title_key": "complexityexpertsaretaskdiscriminativelearnersforanyimagerestorationeduardzamfir1zongweiwu1",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "Multi-Stage Progressive Image Restoration Syed Waqas Zamir* 1 Aditya Arora* 1",
+   "title_key": "multistageprogressiveimagerestorationsyedwaqaszamir1adityaarora1",
+   "arxiv_id": ""
+  },
+  {
+   "source": "local-pdfs",
+   "title": "SwinIR: Image Restoration Using Swin Transformer Jingyun Liang1 Jiezhang Cao1 Guolei Sun1 Kai Zhang1,* Luc Van Gool1,2 Radu Timofte1 1Computer Vision Lab, ETH Z",
+   "title_key": "swinirimagerestorationusingswintransformerjingyunliang1jiezhangcao1guoleisun1kaizhang1lucvangool12radutimofte11computervisionlabethz",
+   "arxiv_id": ""
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2305.16291"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2310.18293"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2311.15209"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2403.08282"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2403.14614"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2404.12495"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2405.15414"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2405.17424"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2406.11247"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2407.11087"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2409.19479"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2410.07484"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2411.06736"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2411.12977"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2501.19318"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2503.17915"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2504.09377"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2504.14249"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2504.17950"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2505.12321"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2505.24157"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2506.22736"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2507.03293"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2507.22498"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2508.18722"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2511.05873"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2601.05215"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2602.00749"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2604.05629"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2605.06127"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2605.27762"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2606.12852"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2606.19097"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2606.22801"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2607.28526"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2608.06832"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2608.06939"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2608.22055"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2609.02839"
+  },
+  {
+   "source": "holdout-cache",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2609.16578"
+  },
+  {
+   "source": "v33-backup",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2211.15664"
+  },
+  {
+   "source": "v33-backup",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2305.16291"
+  },
+  {
+   "source": "v33-backup",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2211.09800"
+  },
+  {
+   "source": "v33-backup",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2211.14730"
+  },
+  {
+   "source": "v33-backup",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "1710.10903"
+  },
+  {
+   "source": "v33-backup",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2003.08934"
+  },
+  {
+   "source": "v33-backup",
+   "title": "",
+   "title_key": "",
+   "arxiv_id": "2004.02349"
+  }
+ ]
+}

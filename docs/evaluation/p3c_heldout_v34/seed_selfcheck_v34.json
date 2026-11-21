@@ -1,0 +1,1212 @@
+{
+ "schema": "p3c-v34-selfcheck",
+ "seeds": 12,
+ "hard_excluded": 22,
+ "passed": true,
+ "failures": [],
+ "warnings": [],
+ "domains": {
+  "computer vision": [
+   "detr-end-to-end-detection",
+   "segformer-semantic-segmentation",
+   "hrnet-high-resolution-pose",
+   "efficientnet-model-scaling"
+  ],
+  "speech synthesis": [
+   "vits-end-to-end-tts"
+  ],
+  "robotics": [
+   "diffusion-policy-visuomotor"
+  ],
+  "recommender systems": [
+   "lightgcn-graph-rec"
+  ],
+  "industrial anomaly detection": [
+   "patchcore-industrial-anomaly"
+  ],
+  "graph machine learning": [
+   "gin-powerful-gnn"
+  ],
+  "large language models": [
+   "chinchilla-compute-optimal-llm"
+  ],
+  "video understanding": [
+   "slowfast-video-recognition"
+  ],
+  "natural language processing": [
+   "roberta-robust-pretraining"
+  ]
+ },
+ "checks": [
+  {
+   "check": "seed_count_12",
+   "pass": true,
+   "detail": "seeds=12"
+  },
+  {
+   "check": "slug_unique",
+   "pass": true,
+   "detail": "['detr-end-to-end-detection', 'segformer-semantic-segmentation', 'vits-end-to-end-tts', 'diffusion-policy-visuomotor', 'lightgcn-graph-rec', 'patchcore-industrial-anomaly', 'hrnet-high-resolution-pose', 'efficientnet-model-scaling', 'gin-powerful-gnn', 'chinchilla-compute-optimal-llm', 'slowfast-video-recognition', 'roberta-robust-pretraining']"
+  },
+  {
+   "check": "title_unique",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "url_unique",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_sha256:detr-end-to-end-detection",
+   "pass": true,
+   "detail": "bytes=7634041 expected=7634041"
+  },
+  {
+   "check": "pdf_bytes:detr-end-to-end-detection",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:detr-end-to-end-detection",
+   "pass": true,
+   "detail": "chars=66271 expected=66271"
+  },
+  {
+   "check": "text_sha256:detr-end-to-end-detection",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:detr-end-to-end-detection",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:detr-end-to-end-detection",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:detr-end-to-end-detection",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:detr-end-to-end-detection",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_has_digit:detr-end-to-end-detection",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_two_numeric:detr-end-to-end-detection",
+   "pass": true,
+   "detail": "numeric=4"
+  },
+  {
+   "check": "bucket_count:detr-end-to-end-detection/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "bucket_count:detr-end-to-end-detection/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:detr-end-to-end-detection/scope_statements",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:detr-end-to-end-detection/own_name_sentences",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "own_name_no_abbrev:detr-end-to-end-detection",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:detr-end-to-end-detection",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_title:detr-end-to-end-detection",
+   "pass": true,
+   "detail": "End-to-End Object Detection with Transformers"
+  },
+  {
+   "check": "overlap_id:detr-end-to-end-detection",
+   "pass": true,
+   "detail": "2005.12872"
+  },
+  {
+   "check": "oa_url:detr-end-to-end-detection",
+   "pass": true,
+   "detail": "https://arxiv.org/abs/2005.12872"
+  },
+  {
+   "check": "pdf_sha256:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": "bytes=5780677 expected=5780677"
+  },
+  {
+   "check": "pdf_bytes:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": "chars=54826 expected=54826"
+  },
+  {
+   "check": "text_sha256:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_has_digit:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_two_numeric:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": "numeric=5"
+  },
+  {
+   "check": "bucket_count:segformer-semantic-segmentation/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "bucket_count:segformer-semantic-segmentation/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:segformer-semantic-segmentation/scope_statements",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:segformer-semantic-segmentation/own_name_sentences",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "own_name_no_abbrev:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_title:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers"
+  },
+  {
+   "check": "overlap_id:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": "2105.15203"
+  },
+  {
+   "check": "oa_url:segformer-semantic-segmentation",
+   "pass": true,
+   "detail": "https://arxiv.org/abs/2105.15203"
+  },
+  {
+   "check": "pdf_sha256:vits-end-to-end-tts",
+   "pass": true,
+   "detail": "bytes=1973458 expected=1973458"
+  },
+  {
+   "check": "pdf_bytes:vits-end-to-end-tts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:vits-end-to-end-tts",
+   "pass": true,
+   "detail": "chars=53473 expected=53473"
+  },
+  {
+   "check": "text_sha256:vits-end-to-end-tts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:vits-end-to-end-tts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:vits-end-to-end-tts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:vits-end-to-end-tts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:vits-end-to-end-tts",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_has_digit:vits-end-to-end-tts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_two_numeric:vits-end-to-end-tts",
+   "pass": true,
+   "detail": "numeric=5"
+  },
+  {
+   "check": "bucket_count:vits-end-to-end-tts/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "bucket_count:vits-end-to-end-tts/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:vits-end-to-end-tts/scope_statements",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:vits-end-to-end-tts/own_name_sentences",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "own_name_no_abbrev:vits-end-to-end-tts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:vits-end-to-end-tts",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_title:vits-end-to-end-tts",
+   "pass": true,
+   "detail": "Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech"
+  },
+  {
+   "check": "overlap_id:vits-end-to-end-tts",
+   "pass": true,
+   "detail": "2106.06103"
+  },
+  {
+   "check": "oa_url:vits-end-to-end-tts",
+   "pass": true,
+   "detail": "https://arxiv.org/abs/2106.06103"
+  },
+  {
+   "check": "pdf_sha256:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": "bytes=6192199 expected=6192199"
+  },
+  {
+   "check": "pdf_bytes:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": "chars=93383 expected=93383"
+  },
+  {
+   "check": "text_sha256:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_has_digit:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_two_numeric:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": "numeric=5"
+  },
+  {
+   "check": "bucket_count:diffusion-policy-visuomotor/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "bucket_count:diffusion-policy-visuomotor/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:diffusion-policy-visuomotor/scope_statements",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:diffusion-policy-visuomotor/own_name_sentences",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "own_name_no_abbrev:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_title:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion"
+  },
+  {
+   "check": "overlap_id:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": "2303.04137"
+  },
+  {
+   "check": "oa_url:diffusion-policy-visuomotor",
+   "pass": true,
+   "detail": "https://arxiv.org/abs/2303.04137"
+  },
+  {
+   "check": "pdf_sha256:lightgcn-graph-rec",
+   "pass": true,
+   "detail": "bytes=1294898 expected=1294898"
+  },
+  {
+   "check": "pdf_bytes:lightgcn-graph-rec",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:lightgcn-graph-rec",
+   "pass": true,
+   "detail": "chars=59114 expected=59114"
+  },
+  {
+   "check": "text_sha256:lightgcn-graph-rec",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:lightgcn-graph-rec",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:lightgcn-graph-rec",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:lightgcn-graph-rec",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:lightgcn-graph-rec",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_has_digit:lightgcn-graph-rec",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_two_numeric:lightgcn-graph-rec",
+   "pass": true,
+   "detail": "numeric=4"
+  },
+  {
+   "check": "bucket_count:lightgcn-graph-rec/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "bucket_count:lightgcn-graph-rec/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:lightgcn-graph-rec/scope_statements",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:lightgcn-graph-rec/own_name_sentences",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "own_name_no_abbrev:lightgcn-graph-rec",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:lightgcn-graph-rec",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_title:lightgcn-graph-rec",
+   "pass": true,
+   "detail": "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation"
+  },
+  {
+   "check": "overlap_id:lightgcn-graph-rec",
+   "pass": true,
+   "detail": "2002.02126"
+  },
+  {
+   "check": "oa_url:lightgcn-graph-rec",
+   "pass": true,
+   "detail": "https://arxiv.org/abs/2002.02126"
+  },
+  {
+   "check": "pdf_sha256:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": "bytes=15850530 expected=15850530"
+  },
+  {
+   "check": "pdf_bytes:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": "chars=63687 expected=63687"
+  },
+  {
+   "check": "text_sha256:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_has_digit:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_two_numeric:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": "numeric=5"
+  },
+  {
+   "check": "bucket_count:patchcore-industrial-anomaly/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "bucket_count:patchcore-industrial-anomaly/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:patchcore-industrial-anomaly/scope_statements",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:patchcore-industrial-anomaly/own_name_sentences",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "own_name_no_abbrev:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_title:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": "Towards Total Recall in Industrial Anomaly Detection"
+  },
+  {
+   "check": "overlap_id:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": "2106.08265"
+  },
+  {
+   "check": "oa_url:patchcore-industrial-anomaly",
+   "pass": true,
+   "detail": "https://arxiv.org/abs/2106.08265"
+  },
+  {
+   "check": "pdf_sha256:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": "bytes=1815326 expected=1815326"
+  },
+  {
+   "check": "pdf_bytes:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": "chars=53409 expected=53409"
+  },
+  {
+   "check": "text_sha256:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_has_digit:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_two_numeric:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": "numeric=5"
+  },
+  {
+   "check": "bucket_count:hrnet-high-resolution-pose/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "bucket_count:hrnet-high-resolution-pose/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:hrnet-high-resolution-pose/scope_statements",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:hrnet-high-resolution-pose/own_name_sentences",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "own_name_no_abbrev:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_title:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": "Deep High-Resolution Representation Learning for Human Pose Estimation"
+  },
+  {
+   "check": "overlap_id:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": "1902.09212"
+  },
+  {
+   "check": "oa_url:hrnet-high-resolution-pose",
+   "pass": true,
+   "detail": "https://arxiv.org/abs/1902.09212"
+  },
+  {
+   "check": "pdf_sha256:efficientnet-model-scaling",
+   "pass": true,
+   "detail": "bytes=933600 expected=933600"
+  },
+  {
+   "check": "pdf_bytes:efficientnet-model-scaling",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:efficientnet-model-scaling",
+   "pass": true,
+   "detail": "chars=44198 expected=44198"
+  },
+  {
+   "check": "text_sha256:efficientnet-model-scaling",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:efficientnet-model-scaling",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:efficientnet-model-scaling",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:efficientnet-model-scaling",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:efficientnet-model-scaling",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_has_digit:efficientnet-model-scaling",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_two_numeric:efficientnet-model-scaling",
+   "pass": true,
+   "detail": "numeric=5"
+  },
+  {
+   "check": "bucket_count:efficientnet-model-scaling/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "bucket_count:efficientnet-model-scaling/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:efficientnet-model-scaling/scope_statements",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:efficientnet-model-scaling/own_name_sentences",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "own_name_no_abbrev:efficientnet-model-scaling",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:efficientnet-model-scaling",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_title:efficientnet-model-scaling",
+   "pass": true,
+   "detail": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks"
+  },
+  {
+   "check": "overlap_id:efficientnet-model-scaling",
+   "pass": true,
+   "detail": "1905.11946"
+  },
+  {
+   "check": "oa_url:efficientnet-model-scaling",
+   "pass": true,
+   "detail": "https://arxiv.org/abs/1905.11946"
+  },
+  {
+   "check": "pdf_sha256:gin-powerful-gnn",
+   "pass": true,
+   "detail": "bytes=819821 expected=819821"
+  },
+  {
+   "check": "pdf_bytes:gin-powerful-gnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:gin-powerful-gnn",
+   "pass": true,
+   "detail": "chars=62838 expected=62838"
+  },
+  {
+   "check": "text_sha256:gin-powerful-gnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:gin-powerful-gnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:gin-powerful-gnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:gin-powerful-gnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:gin-powerful-gnn",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_has_digit:gin-powerful-gnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_two_numeric:gin-powerful-gnn",
+   "pass": true,
+   "detail": "numeric=5"
+  },
+  {
+   "check": "bucket_count:gin-powerful-gnn/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "bucket_count:gin-powerful-gnn/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:gin-powerful-gnn/scope_statements",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:gin-powerful-gnn/own_name_sentences",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "own_name_no_abbrev:gin-powerful-gnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:gin-powerful-gnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_title:gin-powerful-gnn",
+   "pass": true,
+   "detail": "How Powerful are Graph Neural Networks?"
+  },
+  {
+   "check": "overlap_id:gin-powerful-gnn",
+   "pass": true,
+   "detail": "1810.00826"
+  },
+  {
+   "check": "oa_url:gin-powerful-gnn",
+   "pass": true,
+   "detail": "https://arxiv.org/abs/1810.00826"
+  },
+  {
+   "check": "pdf_sha256:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": "bytes=6004349 expected=6004349"
+  },
+  {
+   "check": "pdf_bytes:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": "chars=97355 expected=97355"
+  },
+  {
+   "check": "text_sha256:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_has_digit:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_two_numeric:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": "numeric=5"
+  },
+  {
+   "check": "bucket_count:chinchilla-compute-optimal-llm/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "bucket_count:chinchilla-compute-optimal-llm/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:chinchilla-compute-optimal-llm/scope_statements",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:chinchilla-compute-optimal-llm/own_name_sentences",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "own_name_no_abbrev:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_title:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": "Training Compute-Optimal Large Language Models"
+  },
+  {
+   "check": "overlap_id:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": "2203.15556"
+  },
+  {
+   "check": "oa_url:chinchilla-compute-optimal-llm",
+   "pass": true,
+   "detail": "https://arxiv.org/abs/2203.15556"
+  },
+  {
+   "check": "pdf_sha256:slowfast-video-recognition",
+   "pass": true,
+   "detail": "bytes=1459255 expected=1459255"
+  },
+  {
+   "check": "pdf_bytes:slowfast-video-recognition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:slowfast-video-recognition",
+   "pass": true,
+   "detail": "chars=52103 expected=52103"
+  },
+  {
+   "check": "text_sha256:slowfast-video-recognition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:slowfast-video-recognition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:slowfast-video-recognition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:slowfast-video-recognition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:slowfast-video-recognition",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_has_digit:slowfast-video-recognition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_two_numeric:slowfast-video-recognition",
+   "pass": true,
+   "detail": "numeric=5"
+  },
+  {
+   "check": "bucket_count:slowfast-video-recognition/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "bucket_count:slowfast-video-recognition/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:slowfast-video-recognition/scope_statements",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:slowfast-video-recognition/own_name_sentences",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "own_name_no_abbrev:slowfast-video-recognition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:slowfast-video-recognition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_title:slowfast-video-recognition",
+   "pass": true,
+   "detail": "SlowFast Networks for Video Recognition"
+  },
+  {
+   "check": "overlap_id:slowfast-video-recognition",
+   "pass": true,
+   "detail": "1812.03982"
+  },
+  {
+   "check": "oa_url:slowfast-video-recognition",
+   "pass": true,
+   "detail": "https://arxiv.org/abs/1812.03982"
+  },
+  {
+   "check": "pdf_sha256:roberta-robust-pretraining",
+   "pass": true,
+   "detail": "bytes=209675 expected=209675"
+  },
+  {
+   "check": "pdf_bytes:roberta-robust-pretraining",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:roberta-robust-pretraining",
+   "pass": true,
+   "detail": "chars=48962 expected=48962"
+  },
+  {
+   "check": "text_sha256:roberta-robust-pretraining",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:roberta-robust-pretraining",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:roberta-robust-pretraining",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:roberta-robust-pretraining",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:roberta-robust-pretraining",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_has_digit:roberta-robust-pretraining",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_two_numeric:roberta-robust-pretraining",
+   "pass": true,
+   "detail": "numeric=5"
+  },
+  {
+   "check": "bucket_count:roberta-robust-pretraining/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "bucket_count:roberta-robust-pretraining/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:roberta-robust-pretraining/scope_statements",
+   "pass": true,
+   "detail": "n=2"
+  },
+  {
+   "check": "bucket_count:roberta-robust-pretraining/own_name_sentences",
+   "pass": true,
+   "detail": "n=3"
+  },
+  {
+   "check": "own_name_no_abbrev:roberta-robust-pretraining",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:roberta-robust-pretraining",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_title:roberta-robust-pretraining",
+   "pass": true,
+   "detail": "RoBERTa: A Robustly Optimized BERT Pretraining Approach"
+  },
+  {
+   "check": "overlap_id:roberta-robust-pretraining",
+   "pass": true,
+   "detail": "1907.11692"
+  },
+  {
+   "check": "oa_url:roberta-robust-pretraining",
+   "pass": true,
+   "detail": "https://arxiv.org/abs/1907.11692"
+  },
+  {
+   "check": "task_unique_global",
+   "pass": true,
+   "detail": "tasks=12"
+  },
+  {
+   "check": "abbrev_balance",
+   "pass": true,
+   "detail": "title_contains=true:6 false:6"
+  }
+ ]
+}

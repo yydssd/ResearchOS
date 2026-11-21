@@ -1,0 +1,105 @@
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "stats": {
+  "n_claims": 180,
+  "n_figure_table": 6,
+  "layers": {
+   "V": 100,
+   "N": 80
+  },
+  "n_slices": {
+   "natural": 40,
+   "hardcase": 40
+  },
+  "hardcase_types": {
+   "alias_control": 4,
+   "scope_widen": 10,
+   "caption_or_mechanism": 6,
+   "trade_off_or_condition": 6,
+   "alias_swap": 6,
+   "number_swap": 8
+  },
+  "text_files_checked": 12,
+  "claim_overlaps": 0,
+  "evidence_overlaps": 0,
+  "boilerplate_lcs_warnings": 225,
+  "claim_entity_hits": 0,
+  "blind_rows": 80,
+  "seeds": {
+   "total": 12,
+   "with_abbrev": 6,
+   "without_abbrev": 6
+  },
+  "alias_control_pairs": 4,
+  "distinct_claim_openers": 62,
+  "schema": "p3c-report-citation-support-heldout-v3.4",
+  "packet_sha256": "870b42ebc2f3ac6a0194dc8e1118f6e2d029305fa22fadd7ba2a1012a0d35e9b"
+ },
+ "collided_claims": [],
+ "collided_evidence": [],
+ "boilerplate_lcs": [
+  {
+   "claim_id": "v34:v:detr-end-to-end-detection:01",
+   "packet": "heldout_v32",
+   "side": "claim",
+   "frag": "e number of parameters "
+  },
+  {
+   "claim_id": "v34:v:detr-end-to-end-detection:01",
+   "packet": "heldout_v32",
+   "side": "evidence",
+   "frag": "e number of parameters "
+  },
+  {
+   "claim_id": "v34:v:detr-end-to-end-detection:02",
+   "packet": "heldout_v33",
+   "side": "claim",
+   "frag": "es respectively and "
+  },
+  {
+   "claim_id": "v34:v:detr-end-to-end-detection:02",
+   "packet": "heldout_v33",
+   "side": "evidence",
+   "frag": "es respectively and "
+  },
+  {
+   "claim_id": "v34:v:detr-end-to-end-detection:03",
+   "packet": "heldout_v33",
+   "side": "claim",
+   "frag": " achieve comparable "
+  },
+  {
+   "claim_id": "v34:v:detr-end-to-end-detection:03",
+   "packet": "heldout_v33",
+   "side": "evidence",
+   "frag": " achieve comparable "
+  },
+  {
+   "claim_id": "v34:v:detr-end-to-end-detection:05",
+   "packet": "heldout_v32",
+   "side": "claim",
+   "frag": "e number of parameters "
+  },
+  {
+   "claim_id": "v34:v:detr-end-to-end-detection:05",
+   "packet": "heldout_v32",
+   "side": "evidence",
+   "frag": "e number of parameters "
+  },
+  {
+   "claim_id": "v34:v:detr-end-to-end-detection:07",
+   "packet": "heldout_v33",
+   "side": "evidence",
+   "frag": " removing the need for "
+  },
+  {
+   "claim_id": "v34:n:detr-end-to-end-detection:01",
+   "packet": "heldout_v32",
+   "side": "claim",
+   "frag": "e number of parameters "
+  }
+ ],
+ "entity_hits": []
+}

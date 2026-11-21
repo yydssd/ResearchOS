@@ -1,0 +1,108 @@
+{
+ "schema": "p3c-heldout-v3.4-build",
+ "packet_sha256": "870b42ebc2f3ac6a0194dc8e1118f6e2d029305fa22fadd7ba2a1012a0d35e9b",
+ "selected": {
+  "V": 100,
+  "N": 80,
+  "N_natural": 40,
+  "N_hardcase": 40,
+  "seeds": 12,
+  "figure_table": 6
+ },
+ "hardcase_types": {
+  "alias_control": 4,
+  "scope_widen": 10,
+  "caption_or_mechanism": 6,
+  "trade_off_or_condition": 6,
+  "alias_swap": 6,
+  "number_swap": 8
+ },
+ "per_slug": {
+  "detr-end-to-end-detection": {
+   "all": 16,
+   "V": 9,
+   "N": 7
+  },
+  "segformer-semantic-segmentation": {
+   "all": 16,
+   "V": 9,
+   "N": 7
+  },
+  "vits-end-to-end-tts": {
+   "all": 15,
+   "V": 8,
+   "N": 7
+  },
+  "diffusion-policy-visuomotor": {
+   "all": 15,
+   "V": 8,
+   "N": 7
+  },
+  "lightgcn-graph-rec": {
+   "all": 15,
+   "V": 8,
+   "N": 7
+  },
+  "patchcore-industrial-anomaly": {
+   "all": 15,
+   "V": 8,
+   "N": 7
+  },
+  "hrnet-high-resolution-pose": {
+   "all": 14,
+   "V": 8,
+   "N": 6
+  },
+  "efficientnet-model-scaling": {
+   "all": 16,
+   "V": 9,
+   "N": 7
+  },
+  "gin-powerful-gnn": {
+   "all": 14,
+   "V": 8,
+   "N": 6
+  },
+  "chinchilla-compute-optimal-llm": {
+   "all": 14,
+   "V": 8,
+   "N": 6
+  },
+  "slowfast-video-recognition": {
+   "all": 15,
+   "V": 8,
+   "N": 7
+  },
+  "roberta-robust-pretraining": {
+   "all": 15,
+   "V": 9,
+   "N": 6
+  }
+ },
+ "dedup": {
+  "checked_against": [
+   "dev83",
+   "heldout_v2",
+   "heldout_v32",
+   "heldout_v33"
+  ],
+  "claim_overlaps": 0,
+  "evidence_overlaps": 0,
+  "boilerplate_lcs_warnings": 225,
+  "claim_entity_hits": 0,
+  "rule": "normalized exact equality fail; LCS>=20 with digit fail; LCS>=20 boilerplate-only warning; old-seed entity whole-word match in claim_text fail"
+ },
+ "blind_sheet": {
+  "rows": 80,
+  "shuffle_seed": 20261121,
+  "sha256": "d0027996a5aabf6c4f681ebc6e845c44b5654106eb0528d7774d04dac349163c"
+ },
+ "checks": {
+  "quota": "exact",
+  "unique_claim_id": true,
+  "unique_evidence_id": true,
+  "cross_packet_zero_overlap": true,
+  "blind_sheet_empty_labels": true,
+  "validator_ok": true
+ }
+}
