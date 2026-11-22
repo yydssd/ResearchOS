@@ -167,7 +167,7 @@
 | P3 标注 | **完成**：A/B 一致 74/80；6 条 C 裁决；gold 44/23/13；满足最小类计数 35/20/10 | `labels_ai_consensus_v35.json`、`PACKET_QA_V35.md` |
 | P4 判官 | **完成**：A_v6 7 请求 / 73,309 tokens；A_v2 7 请求 / 68,120 tokens；A_v6 75/80、κ 0.8952、BA 0.9191；A_v2 失败 unsupported_recall + BA | `judge_A_v6_v35_packet.json`、`judge_A_v2_v35_packet.json`、`score_v35.json` |
 | P5 门禁 | **完成**：`overall_status=PASS`；A_v6 五项全过；class counts 44/23/13；coverage/hash/secret 全过 | `gate_eval_v35.json` |
-| P6 报告 | **完成**：gate PASS accepted；human-reviewed AI gold，不可与 v3.3 等价；`effective=true`；两条 StarCoder 回指歧义单列 addendum；人工盲标复核方案与 88 行去标识盲表已补 | `PROVISIONAL_RESULT_V35.md`、`GOLD_AUDIT_ADDENDUM_V35.md`、`HUMAN_BLIND_REVIEW_PLAN_V35.md`、`human_blind_sheet_v35.csv` |
+| P6 报告 | **完成**：gate PASS accepted；human-reviewed AI gold，不可与 v3.3 等价；`effective=true`；两条 StarCoder 回指歧义单列 addendum；人工盲标复核方案与 88 行去标识盲表已补；T7/T8 验收记录已落 | `PROVISIONAL_RESULT_V35.md`、`GOLD_AUDIT_ADDENDUM_V35.md`、`HUMAN_BLIND_REVIEW_PLAN_V35.md`、`human_blind_sheet_v35.csv`、`docs/evaluation/2026-11-22-p8-p3c-v35-acceptance.md` |
 | 用户验收 | **完成（2026-11-22）**：用户审验 80 条 AI 标注并确认正确，明确确认 `effective=true`；gold 仅改 metadata，标签 44/23/13 与 items 未改 | `USER_REVIEW_V35.json`、`gate_eval_v35.json` acceptance |
 
 ---

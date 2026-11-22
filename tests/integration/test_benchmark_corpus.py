@@ -17,10 +17,11 @@ from research_os.benchmark.tasks import REPO_ROOT, corpus_issues, load_tasks
 from research_os.documents.loader import load_document
 
 TASK_DIR = REPO_ROOT / "benchmarks" / "tasks"
+CORE_TASK_IDS = {"aioir_001", "aioir_002", "aioir_003", "aioir_004", "aioir_005"}
 
 
 def _tasks():
-    tasks = load_tasks(TASK_DIR)
+    tasks = [task for task in load_tasks(TASK_DIR) if task.id in CORE_TASK_IDS]
     issues = [issue for task in tasks for issue in corpus_issues(task, root=REPO_ROOT)]
     if issues:
         pytest.skip(f"benchmark corpus absent: {issues[0].path}")

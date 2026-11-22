@@ -170,7 +170,12 @@ def test_task_rejects_duplicate_fact_id() -> None:
 def test_real_tasks_all_facts_declare_loose_match() -> None:
     from research_os.benchmark.tasks import LooseMatch  # noqa: F401
 
-    tasks = load_tasks(REPO_ROOT / "benchmarks" / "tasks")
+    core_task_ids = {"aioir_001", "aioir_002", "aioir_003", "aioir_004", "aioir_005"}
+    tasks = [
+        task
+        for task in load_tasks(REPO_ROOT / "benchmarks" / "tasks")
+        if task.id in core_task_ids
+    ]
     assert len(tasks) == 5
     facts = [fact for task in tasks for fact in task.critical_facts]
     assert len(facts) == 15

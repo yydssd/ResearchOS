@@ -350,3 +350,16 @@
 - **边界**：P8 仍 **PARTIAL**，`report_citation_support` 仍 `SCREENING_ONLY`；A=0.0 会挡住 human gate，需先修 judge A 的 prompt；30–50 条真人标签仍未做；hard-negative 不是真值。
 - **影响**：新增 `src/research_os/reporting/display_clean.py`、`scripts/build_annotation_views.py`、`p3c/annotation_{pack_clean.json,sheet_clean.csv,review.md}`、`p3c/hard_negative_sample_review.json`、`docs/evaluation/2026-11-19-p8-p3c-review-decisions.md`；改 `score_annotator_labels.py`、`build_report_hard_negatives.py`、`recompute_report_coverage.py` 及对应测试；未改冻结 packet / P3 原件。
 
+### HD-030 P3c v3.5：v6 单口径、用户验收 effective 与人工盲标方案（2026-11-22）
+
+- **背景**：v3.4 的 15 条 unsupported 经审计均属 A 类构造缺陷；v3.5 以“禁止在关键句内变异”重建 180 条 fresh packet（V100 + N80），用 v6 单口径校准 report-level citation-support 判官。
+- **决策**：
+  1. **路线 1（v6 单口径）**：A_v6 为主判，A_v2 只作配对诊断，不参与 gate；不改冻结 prompt、阈值、packet 或标签。
+  2. **用户审验 AI 标注**：用户确认 80 条 AI 标注正确，随后明确确认 `effective=true`；gold 仅改 metadata，items sha 不变，状态 `HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`，标签仍 **44 supported / 23 partial / 13 unsupported**。
+  3. **两条 StarCoder 回指歧义**：`v35:n:starcoder:01`、`v35:n:starcoder:03` 的指标主体是 StarEncoder，claim 写 StarCoder；用户已审验按 supported 计入，addendum 保留技术记录，不触发 v3.6、不回写标签。
+  4. **人工盲标方案**：新增 `HUMAN_BLIND_REVIEW_PLAN_V35.md` 与 88 行去标识盲表，状态 `PLANNED / NOT_EXECUTED`；通过后也只能声明 `HUMAN_BLIND_N80_V100_DETERMINISTIC`，不把本批说成 180 条全人工 blind gold。
+  5. **边界不升级**：`report_citation_support` 仍 `SCREENING_ONLY`，P8 仍 `PARTIAL`；`HUMAN_REVIEWED_AI_GOLD` 不可与 v3.3 人工 gold 等价。
+- **实测**：A_v6 **75/80、κ 0.8952、BA 0.9191、specificity 36/36、unsupported 11/13**；A_v2 62/80（仅诊断）；gate `PASS` accepted；成本 P3+P4 最终轮 260,040 tokens；全量 pytest **887 passed / 2 skipped / 889 collected / 1 warning**（修复 20 个 task 注册后“5 个 core task”测试过滤与 coverage 脚本按 packet 取 task）。
+- **边界**：v3.5 PASS 只证明 A_v6 与 v6 规则一致，不证明 v6 边界有效；`GATE_POLICY_V35` 仍是 provisional 预注册原文，本次 effective 是 post-registration acceptance；`cost_usd`、`contradiction_recall`、citation-level 真人校准仍未收口。
+- **影响**：`docs/evaluation/p3c_heldout_v35/`（packet/gold/report/USER_REVIEW/addendum/blind plan）；验收 `docs/evaluation/2026-11-22-p8-p3c-v35-acceptance.md`；同步 `README.md`、`architect.md`、`docs/evaluation/2026-11-17-p8-closeout-status.md`、`docs/evaluation/p3c_heldout/P3C_HANDOFF.md`；提交 `6eab5eb`（effective）、`719a55c`（盲标方案），本次验收收口另行提交。
+

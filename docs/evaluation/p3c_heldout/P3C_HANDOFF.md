@@ -118,7 +118,7 @@ P3c 的目标是校准 report-level 判官：在冻结的 claim/evidence 包上�
 | **P5 门禁（已完成）** | `gate_eval_v35.json`：`overall_status=PASS`、`primary_judge=A_v6`、`reasons=[]`、`provisional=false`；V 100/100；class counts 44/23/13 全过 35/20/10；hardcase supported 4/40；gold/judge coverage 80/80、180/180；hash/prompt/secret 全过；含用户验收块 | `gate_eval_v35.json`、`gate_eval_v35.md` |
 | **P6 报告（验收版）** | `PROVISIONAL_RESULT_V35.md`：gate PASS accepted；gold 为 human-reviewed AI gold，不可与 v3.3 人工 gold 等价；`effective=true`；§7 与 `HUMAN_BLIND_REVIEW_PLAN_V35.md` 补齐人工盲标复核方案（`PLANNED / NOT_EXECUTED`） | `PROVISIONAL_RESULT_V35.md`、`USER_REVIEW_V35.json`、`HUMAN_BLIND_REVIEW_PLAN_V35.md` |
 | **post-hoc gold addendum** | 两条 StarCoder natural 被 A_v6 判 unsupported；回看原文存在实体回指歧义（evidence 为 **StarEncoder**）；用户已审验并确认 AI 标注正确，按 `supported` 计入；gold 仅升级 metadata，标签 items 未改；addendum 仅作 provenance | `GOLD_AUDIT_ADDENDUM_V35.md`；`USER_REVIEW_V35.json`；`score_v35.json` |
-| **本轮状态** | P1–P6 已完成；用户 2026-11-22 审验 AI 标注并确认 `effective=true`；`USER_REVIEW_V35.json` 已落档；P6 人工盲标方案与 88 行去标识盲表已生成但未执行；本轮已提交 | `effective=true`；`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`；非独立人工 blind gold |
+| **本轮状态** | P1–P6 已完成；用户 2026-11-22 审验 AI 标注并确认 `effective=true`；`USER_REVIEW_V35.json` 已落档；P6 人工盲标方案与 88 行去标识盲表已生成但未执行；T7/T8 验收已落 `docs/evaluation/2026-11-22-p8-p3c-v35-acceptance.md`；全量 pytest 887 passed / 2 skipped / 889 collected；本轮已提交 | `effective=true`；`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`；非独立人工 blind gold |
 
 ---
 
@@ -172,6 +172,7 @@ P3c 的目标是校准 report-level 判官：在冻结的 claim/evidence 包上�
 | P4 分数 | `work/judge/score_v35.json`；`score_v35.md` | `7bc1cfdf0764bd554ce7efa6f9a73509d12fead1650a6d3eebf4cd0a01a4bc00` | A_v6 75/80 = 0.9375、κ 0.8952、BA 0.9191；A_v2 62/80、BA 0.6665；provenance 已指向 effective gold |
 | P5 门禁 | `work/judge/gate_eval_v35.json`；`gate_eval_v35.md` | `ccb811c865a2c0686856a5f37b2e5ff630f687fb280e2f299714b304e59b4f29` | `PASS`；A_v6 五项全过；class counts 44/23/13；coverage/hash/secret 全过；`provisional=false`，含验收块 |
 | P6 报告 | `PROVISIONAL_RESULT_V35.md` | `00b4f45ab2f707cd52d90f0eeaf0209cc2d8223ce5d18b8d13552c0f614cc009` | gate PASS accepted；human-reviewed AI gold；`effective=true`；§7 补人工盲标方案 |
+| v3.5 验收 | `docs/evaluation/2026-11-22-p8-p3c-v35-acceptance.md` | `0e2682ac01039cd7a832daa4350400280c7d19d47a6fbbf1dce3fef369bc3054` | 原计划 T7/T8 口径；16 项验收；全量 pytest 887 passed / 2 skipped / 889 collected |
 | 人工盲标方案 | `HUMAN_BLIND_REVIEW_PLAN_V35.md` | `306ca2760ffdfc125cb3861a9fde844a9c15dea6b35cb9dbe54e9319cb16b022` | P6 补充；`PLANNED / NOT_EXECUTED`；两名人工、80 N + 8 重复、κ/agreement 验收；不改变当前 gold |
 | 人工盲表 | `human_blind_sheet_v35.csv` | `ac4d012c0e0284c6ba3e58e41fc1a265997cce6c3242ecfaa49f38de20a926e0` | 88 行 = 80 N + 8 隐藏重复；`HB-001…HB-088`；无原始 id/layer/gold |
 | 人工盲表清单 | `human_blind_manifest_v35.json` | `86c2a9efc3f503cd2d5ce75fb1d261092d73da0517fd8ffb88165b7c2d9bda08` | packet sha、88 行、种子 20261123、分层计数、表 sha；不含映射 |

@@ -75,14 +75,22 @@ def _retrieved_chunks(task, bodies: dict[str, str], top_k: int) -> list[dict]:
     return chunks
 
 
-def evaluate(tasks_dir: str, ks: tuple[int, ...] = DEFAULT_KS) -> dict:
+def evaluate(
+    tasks_dir: str,
+    ks: tuple[int, ...] = DEFAULT_KS,
+    task_ids: set[str] | None = None,
+) -> dict:
     """Evaluate retrieval-layer fact recovery and source coverage per task.
 
     Tasks are read from ``tasks_dir`` and ordered by ``task_id``. For every k in
     ``ks`` the bundle retrieves its top-k chunks; per-task and pooled totals are
-    returned alongside the raw retrieved character counts.
+    returned alongside the raw retrieved character counts. ``task_ids`` is an
+    optional filter for callers that need the original five-task P8 slice rather
+    than the full benchmark registry.
     """
     tasks = sorted(load_tasks(tasks_dir, root=REPO_ROOT), key=lambda task: task.id)
+    if task_ids is not None:
+        tasks = [task for task in tasks if task.id in task_ids]
 
     report_tasks: dict[str, dict] = {}
     totals_hits: dict[str, int] = {str(k): 0 for k in ks}

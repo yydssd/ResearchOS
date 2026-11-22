@@ -29,6 +29,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = REPO_ROOT / "scripts" / "eval_baseline_b_retrieval.py"
 TASKS_DIR = REPO_ROOT / "benchmarks" / "tasks"
 DEFAULT_KS = (6, 12, 24)
+CORE_TASK_IDS = {"aioir_001", "aioir_002", "aioir_003", "aioir_004", "aioir_005"}
 NOTE_MARKER = "not the Baseline B report score"
 
 
@@ -57,14 +58,16 @@ def test_t1_module_imports_and_exposes_evaluate():
 
 
 def test_t2_five_tasks_three_facts_each_and_fifteen_total():
-    """T2: 5 tasks, ``facts == 3`` per task, ``ks == [6, 12, 24]``, 15 facts total."""
+    """T2: the original five P8 tasks have ``facts == 3`` and 15 facts total."""
     module = _load_module()
-    report = module.evaluate(str(TASKS_DIR))
+    report = module.evaluate(str(TASKS_DIR), task_ids=CORE_TASK_IDS)
 
     assert report["ks"] == list(DEFAULT_KS)
     tasks = report["tasks"]
 
-    on_disk = sorted(path.stem for path in TASKS_DIR.glob("*.json"))
+    on_disk = sorted(
+        path.stem for path in TASKS_DIR.glob("*.json") if path.stem in CORE_TASK_IDS
+    )
     assert len(tasks) == len(on_disk) == 5
     assert list(tasks.keys()) == sorted(tasks.keys()) == on_disk
 

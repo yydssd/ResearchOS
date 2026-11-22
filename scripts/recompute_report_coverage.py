@@ -85,9 +85,11 @@ def recompute(
     exact_total = 0
     loose_total = 0
 
-    for task_id in sorted(tasks):
-        task = tasks[task_id]
-        claims = claims_by_task.get(task_id, [])
+    for task_id in sorted(claims_by_task):
+        task = tasks.get(task_id)
+        if task is None:
+            raise KeyError(f"packet task {task_id!r} not found in {tasks_dir}")
+        claims = claims_by_task[task_id]
         total_claims += len(claims)
         fact_entries: list[dict[str, Any]] = []
         for fact in task.critical_facts:
