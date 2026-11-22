@@ -19,7 +19,7 @@ P3c 的目标是校准 report-level 判官：在冻结的 claim/evidence 包上�
 | v3.4 provisional AI gold | `docs/evaluation/p3c_heldout_v34/` | 第二轮 fresh 复验；AI 共识 provisional gold；门禁 provisional `PASS`，未升 effective |
 | repair pilot（P/U 拆分） | `docs/evaluation/p3c_heldout_v34/work/repair_pilot/` | 130 条隔离包；确立 P 类 / U 类负样本拆分 |
 | U pilot | `docs/evaluation/p3c_heldout_v34/work/repair_pilot/u_pilot/` | 8 条 central absent number；v6 单侧 primary-stable，跨 profile 预期不一致 |
-| v3.5 执行（P1–P6 + 用户验收） | **P1 种子 + P2 建包 + P3 AI 共识 gold + P4 双判官 + P5 gate PASS + 用户验收 effective（2026-11-22）** | `docs/evaluation/p3c_heldout_v35/`：`packet.json`（180 条）、`labels_ai_consensus_v35.json`（44/23/13，`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`，`effective=true`）、`gate_eval_v35.json`（A_v6 全过，PASS，`provisional=false`）、`PROVISIONAL_RESULT_V35.md`、`USER_REVIEW_V35.json` |
+| v3.5 执行（P1–P6 + 用户验收） | **P1 种子 + P2 建包 + P3 AI 共识 gold + P4 双判官 + P5 gate PASS + P6 报告与盲标方案 + 用户验收 effective（2026-11-22）** | `docs/evaluation/p3c_heldout_v35/`：`packet.json`（180 条）、`labels_ai_consensus_v35.json`（44/23/13，`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`，`effective=true`）、`gate_eval_v35.json`（A_v6 全过，PASS，`provisional=false`）、`PROVISIONAL_RESULT_V35.md`、`USER_REVIEW_V35.json`、`HUMAN_BLIND_REVIEW_PLAN_V35.md`、`human_blind_sheet_v35.csv` |
 
 ---
 
@@ -116,9 +116,9 @@ P3c 的目标是校准 report-level 判官：在冻结的 claim/evidence 包上�
 | **构造修订记录** | 首轮语义复核发现 5 条 P 方向反转、9 条 U 落 partial；经两轮改写 P/U 关键句外措辞并重跑 A/B，最终 U12 全部 unsupported、P23 partial + 1 unsupported（`v35:h:cql:06`）；分布由设计期望 44/24/12 变为 44/23/13，属于构造措辞与模型边界交互，不是改阈值 | `PACKET_QA_V35.md` §构造修订；`labels_ai_consensus_v35.json` |
 | **P4 判官（已完成）** | A_v6 7 请求 / 73,309 tokens；A_v2 7 请求 / 68,120 tokens；A_v6 精确一致 75/80 = 0.9375、κ 0.8952、BA 0.9191、specificity 36/36、partial recall 22/23、unsupported recall 11/13；A_v2 失败 unsupported_recall 与 BA（配对诊断，不进门禁） | `work/judge/judge_A_v6_v35_packet.json`、`judge_A_v2_v35_packet.json`、`cost_A_v6_packet.json`、`cost_A_v2_packet.json`、`score_v35.json` |
 | **P5 门禁（已完成）** | `gate_eval_v35.json`：`overall_status=PASS`、`primary_judge=A_v6`、`reasons=[]`、`provisional=false`；V 100/100；class counts 44/23/13 全过 35/20/10；hardcase supported 4/40；gold/judge coverage 80/80、180/180；hash/prompt/secret 全过；含用户验收块 | `gate_eval_v35.json`、`gate_eval_v35.md` |
-| **P6 报告（验收版）** | `PROVISIONAL_RESULT_V35.md`：gate PASS accepted；gold 为 human-reviewed AI gold，不可与 v3.3 人工 gold 等价；`effective=true` | `PROVISIONAL_RESULT_V35.md`、`USER_REVIEW_V35.json` |
+| **P6 报告（验收版）** | `PROVISIONAL_RESULT_V35.md`：gate PASS accepted；gold 为 human-reviewed AI gold，不可与 v3.3 人工 gold 等价；`effective=true`；§7 与 `HUMAN_BLIND_REVIEW_PLAN_V35.md` 补齐人工盲标复核方案（`PLANNED / NOT_EXECUTED`） | `PROVISIONAL_RESULT_V35.md`、`USER_REVIEW_V35.json`、`HUMAN_BLIND_REVIEW_PLAN_V35.md` |
 | **post-hoc gold addendum** | 两条 StarCoder natural 被 A_v6 判 unsupported；回看原文存在实体回指歧义（evidence 为 **StarEncoder**）；用户已审验并确认 AI 标注正确，按 `supported` 计入；gold 仅升级 metadata，标签 items 未改；addendum 仅作 provenance | `GOLD_AUDIT_ADDENDUM_V35.md`；`USER_REVIEW_V35.json`；`score_v35.json` |
-| **本轮状态** | P1–P6 已完成；用户 2026-11-22 审验 AI 标注并确认 `effective=true`；`USER_REVIEW_V35.json` 已落档；本轮已提交 | `effective=true`；`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`；非独立人工 blind gold |
+| **本轮状态** | P1–P6 已完成；用户 2026-11-22 审验 AI 标注并确认 `effective=true`；`USER_REVIEW_V35.json` 已落档；P6 人工盲标方案与 88 行去标识盲表已生成但未执行；本轮已提交 | `effective=true`；`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`；非独立人工 blind gold |
 
 ---
 
@@ -171,10 +171,14 @@ P3c 的目标是校准 report-level 判官：在冻结的 claim/evidence 包上�
 | P4 判官标签 | `work/judge/judge_A_v6_v35_packet.json`；`judge_A_v2_v35_packet.json` | `a7892c8c333aee1364c7b8c2a721a007dfbe30115428a2a5d92d1922ec26b9e8`；`4e2e2f8adb562b42392d8926751d4097264adf8b6bc4d7004e3b122a94d7a9e3` | 各 180/180；A_v6 7 请求 / 73,309 tokens；A_v2 7 请求 / 68,120 tokens |
 | P4 分数 | `work/judge/score_v35.json`；`score_v35.md` | `7bc1cfdf0764bd554ce7efa6f9a73509d12fead1650a6d3eebf4cd0a01a4bc00` | A_v6 75/80 = 0.9375、κ 0.8952、BA 0.9191；A_v2 62/80、BA 0.6665；provenance 已指向 effective gold |
 | P5 门禁 | `work/judge/gate_eval_v35.json`；`gate_eval_v35.md` | `ccb811c865a2c0686856a5f37b2e5ff630f687fb280e2f299714b304e59b4f29` | `PASS`；A_v6 五项全过；class counts 44/23/13；coverage/hash/secret 全过；`provisional=false`，含验收块 |
-| P6 报告 | `PROVISIONAL_RESULT_V35.md` | `7592e984078d3762761af8513c6fb9fddf58e3532008c01403959562966a8c15` | gate PASS accepted；human-reviewed AI gold；`effective=true` |
+| P6 报告 | `PROVISIONAL_RESULT_V35.md` | `00b4f45ab2f707cd52d90f0eeaf0209cc2d8223ce5d18b8d13552c0f614cc009` | gate PASS accepted；human-reviewed AI gold；`effective=true`；§7 补人工盲标方案 |
+| 人工盲标方案 | `HUMAN_BLIND_REVIEW_PLAN_V35.md` | `306ca2760ffdfc125cb3861a9fde844a9c15dea6b35cb9dbe54e9319cb16b022` | P6 补充；`PLANNED / NOT_EXECUTED`；两名人工、80 N + 8 重复、κ/agreement 验收；不改变当前 gold |
+| 人工盲表 | `human_blind_sheet_v35.csv` | `ac4d012c0e0284c6ba3e58e41fc1a265997cce6c3242ecfaa49f38de20a926e0` | 88 行 = 80 N + 8 隐藏重复；`HB-001…HB-088`；无原始 id/layer/gold |
+| 人工盲表清单 | `human_blind_manifest_v35.json` | `86c2a9efc3f503cd2d5ce75fb1d261092d73da0517fd8ffb88165b7c2d9bda08` | packet sha、88 行、种子 20261123、分层计数、表 sha；不含映射 |
+| 盲表构建器 | `work/human_blind/build_human_blind_sheet_v35.py` | `6d2ea0fe3f45761df0feeba8e04ea1b00a162dca99bf008f02519e9694f859a8` | 可重建；`--check` 已过；`--write-mapping` 仅协调人 |
 | 用户审验记录 | `USER_REVIEW_V35.json` | `80d372fed62c29a887a2b59da7a30e36fd1b86094842c7e2e55999887c861931` | 用户 2026-11-22 审验 80 条 AI 标注并确认正确；明确确认 effective 升级；gold items 未改 |
 | gold addendum | `GOLD_AUDIT_ADDENDUM_V35.md` | `efd3d09947db374ebc74024d27931eecb5eb3bc776070c648fe15d35c74f5c32` | 两条 StarCoder natural 的实体回指审计；用户审验确认正确，按 supported 计入；不阻塞 |
-| 盲表 | `annotation_sheet_n_v35.csv` | `5adbb35a9d716fa7f28eb38f490aae62cb40dc60aa17f3f69300fc467b700eff` | 80 行；shuffle seed 20261122 |
+| P3 旧盲表 | `annotation_sheet_n_v35.csv` | `5adbb35a9d716fa7f28eb38f490aae62cb40dc60aa17f3f69300fc467b700eff` | 80 行；含原始 `claim_id`，会泄露 n/h 层；仅作 P3 历史材料 |
 | P1 自检 | `seed_selfcheck_v35.json` | `9bcd334895993c3cc2721e23feef79a8194a426e9e9d94a11db26b096e9cfe62` | 286 checks；`passed=true`；`failures=[]`；29,482 bytes |
 | 姊妹篇人工复核 | `SISTER_REVIEW_V35.md` | `1c5d85c1b0b0e603f2ee8a0dbe56cbe63f6186b9463720e6e0912e5aa235cab1` | 12/12 PASS；3,464 bytes |
 | 姊妹篇机器辅助 | `work/sister_review_v35.json` | `15c5be5c1d05d3b28bffedddd051adb80bc6a0c10e7eefd391e26cace7b44f3e` | 12 条；max Jaccard 全部 0.00 |
@@ -216,6 +220,7 @@ P3c 的目标是校准 report-level 判官：在冻结的 claim/evidence 包上�
 5. **v3.5 判官 API 授权（2026-11-22 已授权并执行）**：P4 已跑 A_v6 主判与 A_v2 配对；A_v6 五项全过，`gate_eval_v35.json` = `PASS`。P4 只使用 `--api-key-file D:\whale.txt`，未读/未打印密钥。
 6. **v3.5 gold addendum（已由用户审验，不阻塞）**：两条 StarCoder natural 的实体回指歧义已在 `GOLD_AUDIT_ADDENDUM_V35.md` 单列；用户 2026-11-22 审验 AI 标注并确认正确，按 gold 的 `supported` 计入；标签 items 保持 44/23/13，不做 v3.6 返工，除非用户另行要求。
 7. **v3.5 用户验收（2026-11-22 已定）**：用户审验 80 条 AI 标注并确认正确，随后明确确认 `effective=true`；`USER_REVIEW_V35.json` 落档。gold 仅改 metadata，标签 items 未改；`HUMAN_REVIEWED_AI_GOLD` 不是独立人工 blind gold，不能与 v3.3 等价比较，也不把本次审验记作 blind label。
+8. **v3.5 人工盲标复核是否启动（2026-11-22 方案已落地，未执行）**：`HUMAN_BLIND_REVIEW_PLAN_V35.md` 与 88 行去标识盲表 `human_blind_sheet_v35.csv` 已生成；需另行决定是否组织两名独立人工标注者。不启动则维持当前 `HUMAN_REVIEWED_AI_GOLD` / `effective=true`；启动后也只形成 `HUMAN_BLIND_N80_V100_DETERMINISTIC` 新 gold，不覆盖本批 AI gold。
 
 ---
 
@@ -329,7 +334,7 @@ cd "D:\ResearchOS\docs\evaluation\p3c_heldout_v35\work\labeling"
    - **未采用：路线 2（双判一致 / AI 双标共识）** — 需先做 profile 对齐评审；当前不启动。
 2. **按路线 1 的已预注册结构建包**（见 `docs/evaluation/p3c_heldout_v35/`）：180 = V100 + natural 40 + hardcase 40（P 24：scope_widen 8 / mechanism_as_result 6 / condition_or_cost_omitted 5 / cross_dataset_generalization 5；U 12：U1/U2/U3 各 4；alias_control 4）。用 fresh 新种子，不复用 v3.4 论文素材；不设 15 条「重建控制」进门禁（理由见计划 §3.2）。
 3. **预注册门禁**：开跑前锁定主判 / 配对角色、阈值、分层指标（N 层 specificity ≥0.95、partial recall ≥0.60、unsupported recall ≥0.80、BA ≥0.85、unclear ≤0.10；V 层 supported rate =1.0、agreement ≥0.98；minority ≥20、hardcase supported ≤0.20）；v3.5 另加三类最小计数 35/20/10 与 `CLASS_EMPTY` 显式失败。
-4. **P3/P4/P5/P6 已完成并验收**：A_v6 主判 + A_v2 配对已跑，`score_v35.json` / `gate_eval_v35.json` 落档，`gate_eval_v35.json` = `PASS`，报告 `PROVISIONAL_RESULT_V35.md` 已出；用户 2026-11-22 审验 AI 标注并确认正确，随后明确确认 `effective=true`（`USER_REVIEW_V35.json`）。gold 仅改 metadata，标签 44/23/13 与 items 未改；仍不可与 v3.3 人工 gold 等价。两条 StarCoder natural 回指歧义已单列 addendum，按 `supported` 计入，不触发 v3.6。
+4. **P3/P4/P5/P6 已完成并验收**：A_v6 主判 + A_v2 配对已跑，`score_v35.json` / `gate_eval_v35.json` 落档，`gate_eval_v35.json` = `PASS`，报告 `PROVISIONAL_RESULT_V35.md` 已出；用户 2026-11-22 审验 AI 标注并确认正确，随后明确确认 `effective=true`（`USER_REVIEW_V35.json`）。gold 仅改 metadata，标签 44/23/13 与 items 未改；仍不可与 v3.3 人工 gold 等价。两条 StarCoder natural 回指歧义已单列 addendum，按 `supported` 计入，不触发 v3.6。P6 要求的人工盲标复核方案已补 `HUMAN_BLIND_REVIEW_PLAN_V35.md` 与 88 行去标识盲表，状态 `PLANNED / NOT_EXECUTED`，不改变本轮结论。
 5. **路线 2（未采用）**：双判一致 / AI 双标共识；若未来重启，须先完成 profile 对齐评审，未对齐前不扩 U 类规模、不建正式包。
 6. **边界**：不为跨判官一致去改构造或改 prompt；重建条目若再次改写 claim，必须重跑判官，旧 labels / reason / cost 不得复用。
 
@@ -348,6 +353,6 @@ cd "D:\ResearchOS\docs\evaluation\p3c_heldout_v35\work\labeling"
 6. v3.4 复验：`docs/evaluation/p3c_heldout_v34/work/judge/PROVISIONAL_RESULT_V34.md`、`work/judge/gate_eval_v34.json`、`CONSTRUCTION_DEFECT_AUDIT_V34.md`、`README.md`
 7. repair pilot：`docs/evaluation/p3c_heldout_v34/work/repair_pilot/PILOT_REPORT_V34.md`
 8. U pilot：`docs/evaluation/p3c_heldout_v34/work/repair_pilot/u_pilot/U_PILOT_REPORT_V34.md`
-9. **v3.5 执行入口**：`docs/evaluation/p3c_heldout_v35/P3C_PLAN_V35.md`、`GATE_POLICY_V35.json`、`packet.json`、`labels_ai_consensus_v35.json`、`PACKET_QA_V35.md`、`PROVISIONAL_RESULT_V35.md`、`GOLD_AUDIT_ADDENDUM_V35.md`、`work/judge/gate_eval_v35.json`
+9. **v3.5 执行入口**：`docs/evaluation/p3c_heldout_v35/P3C_PLAN_V35.md`、`GATE_POLICY_V35.json`、`packet.json`、`labels_ai_consensus_v35.json`、`PACKET_QA_V35.md`、`PROVISIONAL_RESULT_V35.md`、`GOLD_AUDIT_ADDENDUM_V35.md`、`HUMAN_BLIND_REVIEW_PLAN_V35.md`、`human_blind_sheet_v35.csv`、`work/judge/gate_eval_v35.json`
 10. v3.2 诊断：`docs/evaluation/p3c_heldout_v3/CALIBRATION_REPORT_V32.md`、`probe_v32/gate_eval_v32.json`
 11. 交接参照体例：`docs/evaluation/2026-11-19-p8-p3b-handoff.md`

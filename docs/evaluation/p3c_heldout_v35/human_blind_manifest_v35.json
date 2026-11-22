@@ -1,0 +1,46 @@
+{
+  "schema": "p3c_v35_human_blind_sheet_manifest_v1",
+  "created_at": "2026-11-22",
+  "source_packet": "docs/evaluation/p3c_heldout_v35/packet.json",
+  "source_packet_sha256": "b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9",
+  "source_packet_claims": 180,
+  "n_layer_unique": 80,
+  "duplicates": 8,
+  "total_rows": 88,
+  "seed": 20261123,
+  "sheet": "docs/evaluation/p3c_heldout_v35/human_blind_sheet_v35.csv",
+  "sheet_sha256": "ac4d012c0e0284c6ba3e58e41fc1a265997cce6c3242ecfaa49f38de20a926e0",
+  "columns": [
+    "blind_id",
+    "claim_text",
+    "evidence_text",
+    "source_title",
+    "section",
+    "source_excerpt",
+    "label",
+    "notes"
+  ],
+  "strata_counts_with_duplicates": {
+    "hardcase": 45,
+    "natural": 43
+  },
+  "hardcase_type_counts_with_duplicates": {
+    "alias_control": 5,
+    "condition_or_cost_omitted": 6,
+    "cross_dataset_generalization": 5,
+    "mechanism_as_result": 8,
+    "scope_widen": 8,
+    "u_absent_number": 13
+  },
+  "mapping_included": false,
+  "mapping_note": "Original ids are omitted from the sheet. Regenerate the mapping with --write-mapping to a coordinator-only path outside the repository; never give it to raters.",
+  "label_fields": [
+    "label",
+    "notes"
+  ],
+  "allowed_labels": [
+    "supported",
+    "partial",
+    "unsupported"
+  ]
+}

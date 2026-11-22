@@ -83,6 +83,7 @@
 - gold 仅改 metadata：`status=HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`、`human_confirmed=true`、`effective=true`、`evidence_class=HUMAN_REVIEWED_AI_GOLD`；现 sha256 `a94c252bae81d3661e439ada3849c2bdb18bc3f73406e0be0b4b28533e58cea5`。
 - 标签仍为 44/23/13，items canonical sha `423da177…caff`；第 6 节为建包时的 provisional 状态，保留作历史。
 - `HUMAN_REVIEWED_AI_GOLD` 不是独立人工盲标；与 v3.3 人工 gold 仍不可等价比较。
+- P6 补充的独立人工盲标复核方案见 `HUMAN_BLIND_REVIEW_PLAN_V35.md`；88 行去标识盲表为 `human_blind_sheet_v35.csv`。状态 `PLANNED / NOT_EXECUTED`，不改变上述 gold 状态。
 
 ## 7. 复现
 

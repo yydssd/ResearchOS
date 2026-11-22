@@ -6,6 +6,7 @@
 - 验收：用户 2026-11-22 审验 80 条 AI 标注并确认正确，随后明确确认 `effective` 升级；记录见 `USER_REVIEW_V35.json`
 - 状态：`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`，`effective=true`、`human_confirmed=true`；本次仅改 metadata，标签仍为 44/23/13，items canonical sha `423da177…caff`
 - 重要限制：human-reviewed AI gold，**不是独立人工盲标**；**不可与 v3.3 人工 gold 等价比较**。PASS 只证明判官实现与 v6 规则一致，不证明 v6 边界本身有效。
+- P6 补充：独立人工盲标复核方案已落盘，见 §7 与 `HUMAN_BLIND_REVIEW_PLAN_V35.md`；状态 `PLANNED / NOT_EXECUTED`，不改变本报告结论。
 
 ## 1. 输入与冻结口径
 
@@ -104,3 +105,17 @@ A_v6 的 5 条不一致：
 4. 用户已于 2026-11-22 审验 P3 AI 标注并确认正确，随后明确确认 `effective=true`；gold 仅改 metadata，标签 44/23/13 与 items 内容未变。记录见 `USER_REVIEW_V35.json`。
 5. 本轮已按用户验收提交；本次 effective 升级为 metadata-only，不改标签、不改阈值、不重跑判官。
 6. 预注册 `GATE_POLICY_V35` 的产物契约仍是 provisional；本次 `effective=true` 是用户验收后的 post-registration acceptance，已在 `USER_REVIEW_V35.json` 与 `gate_eval_v35.json` 的 `acceptance` 块落档。
+
+## 7. 人工盲标复核方案（P6 补充）
+
+`P3C_PLAN_V35.md` §7-P6 要求“人工盲标复核方案”。本方案已作为独立文件 `HUMAN_BLIND_REVIEW_PLAN_V35.md` 落盘，状态为 **`PLANNED / NOT_EXECUTED`**，不改变本报告的门禁结论或 gold 状态。
+
+已生成的盲化材料：
+
+- `human_blind_sheet_v35.csv`：88 行 = 80 条唯一 N claim + 8 条隐藏重复；`blind_id` 为 `HB-001…HB-088`，不含原始 `claim_id`、层标签、构造类型或 gold；sha `ac4d012c…a926e0`。
+- `human_blind_manifest_v35.json`：记录 packet sha `b93ae5…f151d9`、88 行、种子 `20261123`、分层计数与表 sha；不含映射。
+- `work/human_blind/build_human_blind_sheet_v35.py`：可从 frozen packet 重建盲表，`--check` 已通过；`--write-mapping` 仅协调人使用，映射不得交给标注者。
+
+方案要求两名独立人工标注者各完成 88/88，隐藏重复自身一致性每人 ≥7/8，两人 observed agreement ≥0.85 且 3 类 κ ≥0.60；否则只能记为 `ADJUDICATED_HUMAN_GOLD`。通过后也只能声明 **`HUMAN_BLIND_N80_V100_DETERMINISTIC`**：N 层 80 条人工盲标，V 层 100 条确定性复核 + 20 条抽检，不能声称 180 条全部人工盲标。
+
+该方案不把 `report_citation_support` 升为 `MEASURED`，也不与 v3.3 人工 gold 做等价比较；若要把人工 gold 用于新门禁，必须另建预注册 policy。
