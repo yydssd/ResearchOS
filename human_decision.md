@@ -360,6 +360,18 @@
   4. **人工盲标方案**：新增 `HUMAN_BLIND_REVIEW_PLAN_V35.md` 与 88 行去标识盲表，状态 `PLANNED / NOT_EXECUTED`；通过后也只能声明 `HUMAN_BLIND_N80_V100_DETERMINISTIC`，不把本批说成 180 条全人工 blind gold。
   5. **边界不升级**：`report_citation_support` 仍 `SCREENING_ONLY`，P8 仍 `PARTIAL`；`HUMAN_REVIEWED_AI_GOLD` 不可与 v3.3 人工 gold 等价。
 - **实测**：A_v6 **75/80、κ 0.8952、BA 0.9191、specificity 36/36、unsupported 11/13**；A_v2 62/80（仅诊断）；gate `PASS` accepted；成本 P3+P4 最终轮 260,040 tokens；全量 pytest **887 passed / 2 skipped / 889 collected / 1 warning**（修复 20 个 task 注册后“5 个 core task”测试过滤与 coverage 脚本按 packet 取 task）。
-- **边界**：v3.5 PASS 只证明 A_v6 与 v6 规则一致，不证明 v6 边界有效；`GATE_POLICY_V35` 仍是 provisional 预注册原文，本次 effective 是 post-registration acceptance；`cost_usd`、`contradiction_recall`、citation-level 真人校准仍未收口。
+- **边界**：v3.5 PASS 只证明 A_v6 与 v6 规则一致，不证明 v6 边界有效；`GATE_POLICY_V35` 仍是 provisional 预注册原文，本次 effective 是 post-registration acceptance；`cost_usd` 已由 HD-031 于同日收口为 list-price 估算，`contradiction_recall`、citation-level 真人校准仍未收口。
 - **影响**：`docs/evaluation/p3c_heldout_v35/`（packet/gold/report/USER_REVIEW/addendum/blind plan）；验收 `docs/evaluation/2026-11-22-p8-p3c-v35-acceptance.md`；同步 `README.md`、`architect.md`、`docs/evaluation/2026-11-17-p8-closeout-status.md`、`docs/evaluation/p3c_heldout/P3C_HANDOFF.md`；提交 `6eab5eb`（effective）、`719a55c`（盲标方案），本次验收收口另行提交。
+
+### HD-031 P8 `cost_usd` 实价口径：官方 list price 估算，不回写原始 evidence（2026-11-22）
+
+- **背景**：round4 `evidence.json` 的 `cost_usd=0.0` / `cost_usd_status=MEASURED` 是未配 `price_per_million` 的历史占位；P2 已把重算值改为 `None / NOT_APPLICABLE`，但 P8 仍没有可复现的美元成本。
+- **决策**：
+  1. **价格是配置，不是常量**：新增 `config/pricing/deepseek_2026-09-10.json`，保存官方 DeepSeek USD list price（`deepseek-flash` 峰时/闲时、cache-hit/cache-miss），来源与生效日期可追溯。
+  2. **显式假设，不自动推断**：重算脚本要求显式 `--model` / `--tier` / `--cache`；本批 round4 记录时间 2026-11-18 20:46（北京时间，周三）落在闲时，cache-hit 比例未知，采用保守 `cache_miss`；不用当前时钟推断历史时段。
+  3. **独立产物，不改原始证据**：`reports/p8-closeout-cost/cost.{json,md}` 逐 task 映射 run id、token、单价与成本；原始 `evidence.json`、`scorecard.json`、`bench.db` 均不修改。
+  4. **口径标记**：成本状态为 `MEASURED_ESTIMATE`，明确写 “list-price estimate, not invoice”；不冒充厂商账单或真实结算金额。
+- **实测**：round4 5 个 run、33,525 input / 104,925 output / 138,450 tokens，**$0.067984**；区间 **$0.063056–$0.135968**（off-peak/cache-hit 至 peak/cache-miss）。定向 `test_pricing.py` 13 passed；全量 pytest **921 passed / 2 skipped / 923 collected / 1 warning**。
+- **边界**：cache-hit 比例未知、法定节假日边界未处理、账户折扣与真实路由未纳入；P8 仍 **PARTIAL**，成本项收口不等于 citation/method/contradiction 收口。
+- **影响**：新增 `config/pricing/`、`src/research_os/pricing.py`、`scripts/recompute_cost_usd.py`、`tests/unit/test_pricing.py`；同步 `README.md`、`architect.md`、`docs/evaluation/2026-11-17-p8-closeout-status.md`、`docs/evaluation/p3c_heldout/P3C_HANDOFF.md`、`docs/evaluation/2026-11-22-p8-cost-usd.md`。
 

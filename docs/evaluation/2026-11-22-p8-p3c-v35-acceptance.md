@@ -166,7 +166,7 @@ P6 要求的人工盲标复核方案已补：
 - `HUMAN_REVIEWED_AI_GOLD` **不是独立人工盲标**，不能与 v3.3 人工 gold 等价比较。
 - v3.5 的 gate PASS 只证明 A_v6 与当前 v6 规则一致，不证明 v6 边界本身有效。
 - `report_citation_support` 仍 **`SCREENING_ONLY`**，不因本次 effective 升级而升 `MEASURED`。
-- P8 仍 **`PARTIAL`**；`cost_usd`、`contradiction_recall`、citation-level 真人校准仍未收口。
+- P8 仍 **`PARTIAL`**；`cost_usd` 已于 2026-11-22 后续成本批次收口为官方 list-price 估算（$0.067984，非账单，见 `docs/evaluation/2026-11-22-p8-cost-usd.md`）；`contradiction_recall`、citation-level 真人校准仍未收口。
 - `GATE_POLICY_V35` 仍是 provisional 预注册原文；`provisional=false` 与 acceptance 块是 post-registration 记录。
 
 ---

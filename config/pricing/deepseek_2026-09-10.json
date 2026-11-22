@@ -1,0 +1,51 @@
+{
+  "schema": "researchos-price-table-v1",
+  "provider": "DeepSeek",
+  "currency": "USD",
+  "unit": "per_million_tokens",
+  "effective_date": "2026-09-10",
+  "effective_at": "2026-09-10T12:00:00+08:00",
+  "fetched_at": "2026-11-22",
+  "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "announcement_url": "https://api-docs.deepseek.com/zh-cn/news/news260910/",
+  "peak_windows_utc": [
+    "01:00-04:00",
+    "06:00-10:00"
+  ],
+  "peak_days": "Monday-Friday, excluding Chinese public holidays",
+  "notes": [
+    "Official DeepSeek list prices, expressed in USD per 1M tokens.",
+    "Peak hours are 01:00-04:00 and 06:00-10:00 UTC, Monday-Friday, excluding Chinese public holidays; all other hours are off-peak.",
+    "Cache-hit input prices are included for lower-bound checks; cache-miss input is the conservative default when cache telemetry is absent.",
+    "This is a price table, not an invoice. A historical estimate must state its tier and cache assumption explicitly."
+  ],
+  "models": {
+    "deepseek-flash": {
+      "model_version": "DeepSeek-V4.1-Flash-1017",
+      "peak": {
+        "cache_hit_input": 0.006,
+        "cache_miss_input": 0.3,
+        "output": 1.2
+      },
+      "off_peak": {
+        "cache_hit_input": 0.003,
+        "cache_miss_input": 0.15,
+        "output": 0.6
+      }
+    },
+    "deepseek-v4-pro": {
+      "model_version": "DeepSeek-V4-Pro-0813",
+      "peak": {
+        "cache_hit_input": 0.044,
+        "cache_miss_input": 1.32,
+        "output": 3.96
+      },
+      "off_peak": {
+        "cache_hit_input": 0.022,
+        "cache_miss_input": 0.66,
+        "output": 1.98
+      },
+      "routing_note": "After 2026-09-14 12:00 Asia/Shanghai, requests to deepseek-v4-pro are routed to DeepSeek-V4.1-Flash and billed at Flash rates. The V4-Pro values are list rates for identity, not a post-route invoice."
+    }
+  }
+}
