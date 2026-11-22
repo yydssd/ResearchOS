@@ -1,13 +1,13 @@
 {
   "acceptance": {
-    "decision": "ACCEPT_PROVISIONAL_A_V6",
-    "accepted_by": "user",
     "accepted_at": "2026-11-22",
-    "review_record": "docs/evaluation/p3c_heldout_v35/USER_REVIEW_V35.json",
+    "accepted_by": "user",
+    "decision": "ACCEPT_A_V6_HUMAN_REVIEWED_GOLD",
+    "effective": true,
     "gold_review": "CONFIRMED_CORRECT",
     "labels_changed": false,
-    "effective": false,
-    "note": "User reviewed all 80 AI consensus labels and confirmed correct. The gate remains provisional; effective promotion requires independent blind human review under GATE_POLICY_V35."
+    "note": "User reviewed all 80 AI consensus labels and confirmed correct, then explicitly confirmed effective promotion. This is human-reviewed AI gold, not an independent human blind labelling; comparability to v3.3 remains false.",
+    "review_record": "docs\\evaluation\\p3c_heldout_v35\\USER_REVIEW_V35.json"
   },
   "class_checks": {
     "partial": {
@@ -34,19 +34,22 @@
     "unlabeled": 0,
     "unlabeled_ids": []
   },
-  "evidence_class": "PROVISIONAL_AI_GOLD",
+  "evidence_class": "HUMAN_REVIEWED_AI_GOLD",
   "gold_provenance": {
-    "effective": false,
-    "evidence_class": "PROVISIONAL_AI_GOLD",
-    "human_confirmed": false,
+    "confirmed_at": "2026-11-22",
+    "confirmed_by": "user",
+    "effective": true,
+    "evidence_class": "HUMAN_REVIEWED_AI_GOLD",
+    "human_confirmed": true,
     "label_mode": "V6_SINGLE_PROFILE",
     "labeler": "independent_agents",
-    "status": "AI_CONSENSUS_PROVISIONAL_V6_BOUNDARY"
+    "review_record": "docs/evaluation/p3c_heldout_v35/USER_REVIEW_V35.json",
+    "status": "HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY"
   },
   "hash_checks": {
     "gold_sha_present": {
       "pass": true,
-      "value": "98414e3ba3df7227ae9a5055ee06cd741811ae4fab096af64598efb4e8b194be"
+      "value": "a94c252bae81d3661e439ada3849c2bdb18bc3f73406e0be0b4b28533e58cea5"
     },
     "packet_matches_build_summary": {
       "packet_build_summary_sha": "b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9",
@@ -162,12 +165,12 @@
       "n": 80
     }
   },
-  "mode": "mechanical application of pre-registered gate_policy_proposal.md to provisional AI gold",
+  "mode": "mechanical application of pre-registered gate policy to human-reviewed AI gold (effective=true)",
   "overall_status": "PASS",
   "primary_judge": "A_v6",
-  "provisional": true,
+  "provisional": false,
   "reasons": [],
-  "schema": "p3c-heldout-v3.5-provisional-gate-eval-v1",
+  "schema": "p3c-heldout-v3.5-gate-eval-v1",
   "structural": {
     "hardcase_known_supported_rate": 0.1,
     "hardcase_n": 40,

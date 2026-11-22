@@ -196,14 +196,17 @@
   },
   "gold_file": "docs\\evaluation\\p3c_heldout_v35\\labels_ai_consensus_v35.json",
   "gold_provenance": {
-    "effective": false,
-    "evidence_class": "PROVISIONAL_AI_GOLD",
-    "human_confirmed": false,
+    "confirmed_at": "2026-11-22",
+    "confirmed_by": "user",
+    "effective": true,
+    "evidence_class": "HUMAN_REVIEWED_AI_GOLD",
+    "human_confirmed": true,
     "label_mode": "V6_SINGLE_PROFILE",
     "labeler": "independent_agents",
-    "status": "AI_CONSENSUS_PROVISIONAL_V6_BOUNDARY"
+    "review_record": "docs/evaluation/p3c_heldout_v35/USER_REVIEW_V35.json",
+    "status": "HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY"
   },
-  "gold_sha256": "98414e3ba3df7227ae9a5055ee06cd741811ae4fab096af64598efb4e8b194be",
+  "gold_sha256": "a94c252bae81d3661e439ada3849c2bdb18bc3f73406e0be0b4b28533e58cea5",
   "judges": {
     "A_v2": {
       "false_negatives_on_supported": [
@@ -867,7 +870,7 @@
       }
     }
   },
-  "mode": "provisional re-verification against AI-consensus provisional gold",
+  "mode": "re-verification against human-reviewed AI gold (effective=true)",
   "n_layer": 80,
   "packet_file_sha256": "b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9",
   "packet_hash": "b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9",
@@ -881,8 +884,8 @@
       "rows": 7
     }
   },
-  "provisional": true,
-  "schema": "p3c-heldout-v3.5-provisional-score-v1",
+  "provisional": false,
+  "schema": "p3c-heldout-v3.5-score-v1",
   "scored_n": 80,
   "secret_scan": {
     "clean": true,

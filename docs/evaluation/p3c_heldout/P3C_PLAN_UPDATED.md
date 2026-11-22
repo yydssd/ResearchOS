@@ -156,7 +156,7 @@
 | 待决策 | U gold 口径：v6 单口径 vs 双判一致/AI 双标共识（后者需先做 profile 对齐评审） | **已定：路线 1 / v6 单口径** |
 | 待规划 | 规模：U 类 10–12、是否补 40 natural、N 是否维持 80；新种子须 fresh held-out，pilot 素材只作模板不复用 | **已定并执行：180 = V100 + N80** |
 | 待确认 | v3.4 provisional gold 是否升 effective（等用户一次性人工复核）；v2 unsupported 边界是否进对齐评审 | **v3.4 仍 provisional；v2 不进对齐评审** |
-| 路径 | 定口径 → 新种子建候选包 → 预注册门禁 → 双路 AI 标注/裁决 → 跑 v6+v2 → provisional 报告 | **P1–P6 完成；用户验收 provisional PASS**；见 §2.9 |
+| 路径 | 定口径 → 新种子建候选包 → 预注册门禁 → 双路 AI 标注/裁决 → 跑 v6+v2 → gate 报告 → 用户验收 | **P1–P6 完成；用户验收 + `effective=true`**；见 §2.9 |
 
 ### 2.9 v3.5 执行（P1–P6 完成）
 
@@ -167,8 +167,8 @@
 | P3 标注 | **完成**：A/B 一致 74/80；6 条 C 裁决；gold 44/23/13；满足最小类计数 35/20/10 | `labels_ai_consensus_v35.json`、`PACKET_QA_V35.md` |
 | P4 判官 | **完成**：A_v6 7 请求 / 73,309 tokens；A_v2 7 请求 / 68,120 tokens；A_v6 75/80、κ 0.8952、BA 0.9191；A_v2 失败 unsupported_recall + BA | `judge_A_v6_v35_packet.json`、`judge_A_v2_v35_packet.json`、`score_v35.json` |
 | P5 门禁 | **完成**：`overall_status=PASS`；A_v6 五项全过；class counts 44/23/13；coverage/hash/secret 全过 | `gate_eval_v35.json` |
-| P6 报告 | **完成**：provisional PASS；明确 AI gold 非人工、不可与 v3.3 等价、`effective=false`；两条 StarCoder 回指歧义单列 addendum | `PROVISIONAL_RESULT_V35.md`、`GOLD_AUDIT_ADDENDUM_V35.md` |
-| 用户验收 | **完成（2026-11-22）**：用户审验 80 条 AI 标注并确认正确，接受 A_v6 provisional PASS；gold 字节未改；`effective=false` 仍按 policy | `USER_REVIEW_V35.json`、`gate_eval_v35.json` acceptance |
+| P6 报告 | **完成**：gate PASS accepted；human-reviewed AI gold，不可与 v3.3 等价；`effective=true`；两条 StarCoder 回指歧义单列 addendum | `PROVISIONAL_RESULT_V35.md`、`GOLD_AUDIT_ADDENDUM_V35.md` |
+| 用户验收 | **完成（2026-11-22）**：用户审验 80 条 AI 标注并确认正确，明确确认 `effective=true`；gold 仅改 metadata，标签 44/23/13 与 items 未改 | `USER_REVIEW_V35.json`、`gate_eval_v35.json` acceptance |
 
 ---
 
@@ -186,6 +186,6 @@
 | 8 | v3.4 provisional AI gold 批次 | 已完成 / provisional PASS | `p3c_heldout_v34/`：`labels_ai_consensus_v34.json`（45/20/15）、`gate_eval_v34.json`、`PROVISIONAL_RESULT_V34.md`、`CONSTRUCTION_DEFECT_AUDIT_V34.md` |
 | 9 | repair pilot（P/U 拆分） | 已完成 / PILOT_ONLY | `work/repair_pilot/`：`pilot_packet.json`（130）、`PILOT_REPORT_V34.md`、`pilot_score.json` |
 | 10 | U pilot（central absent number） | 已完成 / PILOT_ONLY；v6 单侧 primary-stable | `work/repair_pilot/u_pilot/`：`u_pilot_packet.json`（8）、`U_PILOT_REPORT_V34.md`、`u_score.json` |
-| 11 | v3.5 执行 | **P1–P6 完成；provisional PASS** | `docs/evaluation/p3c_heldout_v35/`：`packet.json`（sha `b93ae5…f151d9`）、`labels_ai_consensus_v35.json`（44/23/13）、`gate_eval_v35.json`（A_v6 全过）、`PROVISIONAL_RESULT_V35.md`；`GOLD_AUDIT_ADDENDUM_V35.md` 单列两条 StarCoder entity swap |
+| 11 | v3.5 执行 | **P1–P6 完成；gate PASS accepted，effective=true** | `docs/evaluation/p3c_heldout_v35/`：`packet.json`（sha `b93ae5…f151d9`）、`labels_ai_consensus_v35.json`（44/23/13，`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`）、`gate_eval_v35.json`（A_v6 全过）、`PROVISIONAL_RESULT_V35.md`、`USER_REVIEW_V35.json`；`GOLD_AUDIT_ADDENDUM_V35.md` 单列两条 StarCoder 回指歧义 |
 
-> 备注：表中「已完成」指该阶段产物与结论已落档冻结；不代表对应门禁已通过。v3.3 为 `PROBE_ONLY` 收口，v3.4 为 provisional `PASS`（非人工 gold 验收），两者均不构成 `report_citation_support` 升级为 `MEASURED` 的最终结论。
+> 备注：表中「已完成」指该阶段产物与结论已落档冻结；不代表对应门禁已通过。v3.3 为 `PROBE_ONLY` 收口，v3.4 为 provisional `PASS`（非人工 gold 验收），v3.5 为用户验收的 `effective=true`（human-reviewed AI gold）；三者均不构成 `report_citation_support` 升级为 `MEASURED` 的最终结论。

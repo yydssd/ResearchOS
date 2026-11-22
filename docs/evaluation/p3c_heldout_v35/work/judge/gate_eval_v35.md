@@ -1,15 +1,15 @@
-# P3c v3.5 — Provisional Gate Evaluation
+# P3c v3.5 — Gate Evaluation (Human-Reviewed AI Gold)
 
 **Overall: `PASS`** (primary judge: A_v6)
 
-- Gold: provisional AI-consensus (`PROVISIONAL_AI_GOLD`, human_confirmed=false, effective=false); NOT a human blind label.
+- Gold: human-reviewed AI consensus (`HUMAN_REVIEWED_AI_GOLD`, human_confirmed=true, effective=true); NOT an independent human blind label.
 - Figures are **not equivalently comparable** to the v3.3 human-gold gate.
 
 ## User review acceptance
 
-- 2026-11-22: user reviewed all 80 AI consensus labels and confirmed correct; accepted A_v6 provisional `PASS`.
-- `labels_ai_consensus_v35.json` bytes unchanged (`98414e3b…b194be`); no v3.6 rerun.
-- `effective=false`: this is user review of AI labels, not independent human blind labeling; the gate remains provisional.
+- 2026-11-22: user reviewed all 80 AI consensus labels and confirmed correct; accepted A_v6 `PASS`.
+- `labels_ai_consensus_v35.json` changed metadata only; labels remain 44/23/13; gold sha `a94c252bae81d3661e439ada3849c2bdb18bc3f73406e0be0b4b28533e58cea5`.
+- `effective=true`; comparability to v3.3 remains **false** (human-reviewed AI gold, not independent blind human labeling).
 
 Reasons:
 
@@ -42,7 +42,7 @@ Reasons:
 | Check | Value | Pass |
 |---|---|---|
 | packet_matches_build_summary | True | True |
-| gold_sha_present | 98414e3ba3df7227ae9a5055ee06cd741811ae4fab096af64598efb4e8b194be | True |
+| gold_sha_present | a94c252bae81d3661e439ada3849c2bdb18bc3f73406e0be0b4b28533e58cea5 | True |
 | v6_prompt_sha | True | True |
 | v2_prompt_sha | True | True |
 | judge A_v2 labeled 180/180 | 180 | True |

@@ -1,11 +1,11 @@
-# PROVISIONAL_RESULT_V35 — v3.5 判官校准结果
+# PROVISIONAL_RESULT_V35 — v3.5 判官校准结果（验收版）
 
 - 日期：2026-11-22
-- 批次：`docs/evaluation/p3c_heldout_v35/`
-- 结论：**provisional gate PASS**（A_v6 主判；A_v2 配对诊断）
-- 验收：用户 2026-11-22 审验 80 条 AI 标注并确认正确；接受 A_v6 provisional `PASS`，记录见 `USER_REVIEW_V35.json`
-- 状态：gold 字节冻结为 `AI_CONSENSUS_PROVISIONAL_V6_BOUNDARY`，`effective=false`、`human_confirmed=false`（字段未改；用户审验单列）
-- 重要限制：AI 共识 gold，非人工盲标；**不可与 v3.3 人工 gold 等价比较**。PASS 只证明判官实现与 v6 规则一致，不证明 v6 边界本身有效。`effective` 升级仍需独立人工盲标复核。
+- 批次：`docs/evaluation/p3c_heldout_v35/`（文件名保留 provisional 历史，内容已更新为验收状态）
+- 结论：**gate PASS accepted**（A_v6 主判；A_v2 配对诊断）
+- 验收：用户 2026-11-22 审验 80 条 AI 标注并确认正确，随后明确确认 `effective` 升级；记录见 `USER_REVIEW_V35.json`
+- 状态：`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`，`effective=true`、`human_confirmed=true`；本次仅改 metadata，标签仍为 44/23/13，items canonical sha `423da177…caff`
+- 重要限制：human-reviewed AI gold，**不是独立人工盲标**；**不可与 v3.3 人工 gold 等价比较**。PASS 只证明判官实现与 v6 规则一致，不证明 v6 边界本身有效。
 
 ## 1. 输入与冻结口径
 
@@ -13,8 +13,8 @@
 |---|---|
 | packet | 180 claims = V100 + N80（natural 40 + hardcase 40：P24 + U12 + alias 4） |
 | packet sha256 | `b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9` |
-| gold | `labels_ai_consensus_v35.json`：44 supported / 23 partial / 13 unsupported；minority 36；hardcase supported 4/40 = 0.10 |
-| gold sha256 | `98414e3ba3df7227ae9a5055ee06cd741811ae4fab096af64598efb4e8b194be` |
+| gold | `labels_ai_consensus_v35.json`：44 supported / 23 partial / 13 unsupported；minority 36；hardcase supported 4/40 = 0.10；`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`，`effective=true` |
+| gold sha256 | `a94c252bae81d3661e439ada3849c2bdb18bc3f73406e0be0b4b28533e58cea5`（metadata-only 升级；items canonical sha `423da177167e22c55480502df95c00f39ea263ed793e8cf078e2e27d4f72caff`） |
 | A_v6 prompt | `strict-a-v6`，prompt sha `0a99be2280d534a19ef779b835fe87f631022b9630d4ca94e7637d93c60db46c` |
 | A_v2 prompt | `strict-a-v2`，prompt sha `687e7af86dbeeddc417ffad9e1c248ae317848856ea84d4065595be40584b64b` |
 | V 层 | 100/100 逐字短路 supported，0 failure |
@@ -96,10 +96,11 @@ A_v6 的 5 条不一致：
 
 ## 6. 结论边界
 
-这是一个 **provisional** 内部信号，不是 `report_citation_support` 升级为 `MEASURED` 的证据：
+这是一个 **human-reviewed AI gold accepted gate PASS**，不是 `report_citation_support` 升级为 `MEASURED` 的证据：
 
-1. gold 由两路 AI 标注 + 第三路 AI 裁决产生，不是人工 blind label。
+1. gold 由两路 AI 标注 + 第三路 AI 裁决产生，用户审验确认，但不是独立人工 blind label。
 2. gold 与 A_v6 共用 v6 边界，属 rule-aligned independent labeling；PASS 只说明实现与规则一致。
 3. 两条 natural 实体回指歧义已单列 addendum；用户已审验 AI 标注并确认正确，按 `supported` 计入，addendum 仅作 provenance，不触发 v3.6。
-4. 用户已于 2026-11-22 审验 P3 AI 标注并确认正确，接受 A_v6 provisional `PASS`；记录见 `USER_REVIEW_V35.json`。gold 字节未改，`effective=false` 保持不变——按 `GATE_POLICY_V35`，effective 升级仍需独立人工盲标复核。
-5. 本轮已按用户验收提交；工作树状态见 `P3C_HANDOFF.md` §5。
+4. 用户已于 2026-11-22 审验 P3 AI 标注并确认正确，随后明确确认 `effective=true`；gold 仅改 metadata，标签 44/23/13 与 items 内容未变。记录见 `USER_REVIEW_V35.json`。
+5. 本轮已按用户验收提交；本次 effective 升级为 metadata-only，不改标签、不改阈值、不重跑判官。
+6. 预注册 `GATE_POLICY_V35` 的产物契约仍是 provisional；本次 `effective=true` 是用户验收后的 post-registration acceptance，已在 `USER_REVIEW_V35.json` 与 `gate_eval_v35.json` 的 `acceptance` 块落档。

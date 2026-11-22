@@ -3,7 +3,8 @@
 - 日期：2026-11-22
 - 批次：`docs/evaluation/p3c_heldout_v35/`
 - 最终 packet：`packet.json`，sha256 `b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9`
-- 最终 gold：`labels_ai_consensus_v35.json`，sha256 `98414e3ba3df7227ae9a5055ee06cd741811ae4fab096af64598efb4e8b194be`
+- 最终 gold（建包/P3 冻结时）：`labels_ai_consensus_v35.json`，sha256 `98414e3ba3df7227ae9a5055ee06cd741811ae4fab096af64598efb4e8b194be`
+- 2026-11-22 验收后：同一 gold 仅升级 metadata 为 `HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY` / `effective=true`，现 sha256 `a94c252bae81d3661e439ada3849c2bdb18bc3f73406e0be0b4b28533e58cea5`；标签 items 未改（canonical sha `423da177…caff`）。
 
 ## 1. 机械 QA 结论
 
@@ -67,7 +68,7 @@
 - unsupported 13 ≥ 10
 - hardcase supported 4/40 = 0.10 ≤ 0.20
 
-因此 P4 可以进入判官评分。P4 已在用户授权后完成：A_v6 7 请求 / 73,309 tokens，A_v2 7 请求 / 68,120 tokens；`gate_eval_v35.json` 机械结论为 **PASS**，A_v6 五项指标全过。两条 StarCoder natural 的实体问题单列 `GOLD_AUDIT_ADDENDUM_V35.md`，不回写冻结 gold。
+因此 P4 可以进入判官评分。P4 已在用户授权后完成：A_v6 7 请求 / 73,309 tokens，A_v2 7 请求 / 68,120 tokens；`gate_eval_v35.json` 机械结论为 **PASS**，A_v6 五项指标全过。两条 StarCoder natural 的实体问题单列 `GOLD_AUDIT_ADDENDUM_V35.md`，不回写标签；验收后 gold 仅升级 metadata，见 §6.1。
 
 ## 6. 解释边界
 
@@ -75,6 +76,13 @@
 - 这是两路独立 AI 标注 + 第三路 AI 裁决，不是人工盲标；不得与 v3.3 人工 gold 等价比较。
 - gold 与 A_v6 同边界，属 rule-aligned independent labeling；后续若门禁 PASS，只证明判官实现与 v6 边界一致，不证明 v6 边界本身有效。
 - A_v2 只作诊断配对，不参与 gold 或门禁。
+
+## 6.1 验收后状态（2026-11-22）
+
+- 用户审验 80 条 AI 标注并确认正确，随后明确确认 `effective=true`；见 `USER_REVIEW_V35.json`。
+- gold 仅改 metadata：`status=HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`、`human_confirmed=true`、`effective=true`、`evidence_class=HUMAN_REVIEWED_AI_GOLD`；现 sha256 `a94c252bae81d3661e439ada3849c2bdb18bc3f73406e0be0b4b28533e58cea5`。
+- 标签仍为 44/23/13，items canonical sha `423da177…caff`；第 6 节为建包时的 provisional 状态，保留作历史。
+- `HUMAN_REVIEWED_AI_GOLD` 不是独立人工盲标；与 v3.3 人工 gold 仍不可等价比较。
 
 ## 7. 复现
 

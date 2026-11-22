@@ -41,6 +41,11 @@ THRESHOLDS = {
 
 PRIMARY_JUDGE = "A_v6"
 EXPECTED_GOLD_STATUS = "AI_CONSENSUS_PROVISIONAL_V6_BOUNDARY"
+REVIEWED_GOLD_STATUS = "HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY"
+VALID_GOLD_PROVENANCE = {
+    (EXPECTED_GOLD_STATUS, "PROVISIONAL_AI_GOLD"),
+    (REVIEWED_GOLD_STATUS, "HUMAN_REVIEWED_AI_GOLD"),
+}
 
 
 def _read(path: Path) -> Any:
@@ -57,16 +62,13 @@ def main() -> int:
     v_layer = _read(V_LAYER_FILE)
 
     gold_provenance = score.get("gold_provenance", {})
-    if gold_provenance.get("evidence_class") != "PROVISIONAL_AI_GOLD":
+    gold_key = (gold_provenance.get("status"), gold_provenance.get("evidence_class"))
+    if gold_key not in VALID_GOLD_PROVENANCE:
         raise SystemExit(
-            f"MISMATCH_GOLD: score provenance evidence_class="
-            f"{gold_provenance.get('evidence_class')!r}; refusing gate evaluation."
+            f"MISMATCH_GOLD: score provenance status={gold_provenance.get('status')!r}, "
+            f"evidence_class={gold_provenance.get('evidence_class')!r}; refusing gate evaluation."
         )
-    if gold_provenance.get("status") != EXPECTED_GOLD_STATUS:
-        raise SystemExit(
-            f"MISMATCH_GOLD: score provenance status={gold_provenance.get('status')!r}; "
-            f"expected {EXPECTED_GOLD_STATUS!r}."
-        )
+    effective_gold = gold_provenance.get("effective") is True
 
     hash_checks = {
         "packet_matches_build_summary": {
@@ -227,12 +229,36 @@ def main() -> int:
 
     overall = "PASS" if not reasons else "PROBE_ONLY"
 
+    acceptance = None
+    if effective_gold:
+        review_record = PACKET_DIR / "USER_REVIEW_V35.json"
+        if review_record.exists():
+            review = _read(review_record)
+            acceptance = {
+                "decision": "ACCEPT_A_V6_HUMAN_REVIEWED_GOLD",
+                "accepted_by": review.get("reviewed_by", "user"),
+                "accepted_at": review.get("reviewed_at"),
+                "review_record": str(review_record.relative_to(REPO)),
+                "gold_review": review.get("outcome"),
+                "effective": review.get("effective") is True,
+                "labels_changed": review.get("labels_changed"),
+                "note": (
+                    "User reviewed all 80 AI consensus labels and confirmed correct, then explicitly "
+                    "confirmed effective promotion. This is human-reviewed AI gold, not an independent "
+                    "human blind labelling; comparability to v3.3 remains false."
+                ),
+            }
+
     report = {
-        "schema": "p3c-heldout-v3.5-provisional-gate-eval-v1",
-        "mode": "mechanical application of pre-registered gate_policy_proposal.md to provisional AI gold",
+        "schema": "p3c-heldout-v3.5-gate-eval-v1",
+        "mode": (
+            "mechanical application of pre-registered gate policy to human-reviewed AI gold (effective=true)"
+            if effective_gold else
+            "mechanical application of pre-registered gate policy to provisional AI gold"
+        ),
         "primary_judge": PRIMARY_JUDGE,
-        "provisional": True,
-        "evidence_class": "PROVISIONAL_AI_GOLD",
+        "provisional": not effective_gold,
+        "evidence_class": gold_provenance.get("evidence_class"),
         "comparable_to_v33_human_gold": False,
         "gold_provenance": gold_provenance,
         "overall_status": overall,
@@ -246,21 +272,42 @@ def main() -> int:
         "structural": structural,
         "judges": judges,
     }
+    if acceptance:
+        report["acceptance"] = acceptance
     (JUDGE_DIR / "gate_eval_v35.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
+    title = (
+        "# P3c v3.5 — Gate Evaluation (Human-Reviewed AI Gold)"
+        if effective_gold else
+        "# P3c v3.5 — Provisional Gate Evaluation"
+    )
+    gold_line = (
+        "- Gold: human-reviewed AI consensus (`HUMAN_REVIEWED_AI_GOLD`, human_confirmed=true, "
+        "effective=true); NOT an independent human blind label."
+        if effective_gold else
+        "- Gold: provisional AI-consensus (`PROVISIONAL_AI_GOLD`, human_confirmed=false, "
+        "effective=false); NOT a human blind label."
+    )
     lines = [
-        "# P3c v3.5 — Provisional Gate Evaluation",
+        title,
         "",
         f"**Overall: `{overall}`** (primary judge: {PRIMARY_JUDGE})",
         "",
-        "- Gold: provisional AI-consensus (`PROVISIONAL_AI_GOLD`, human_confirmed=false, "
-        "effective=false); NOT a human blind label.",
+        gold_line,
         "- Figures are **not equivalently comparable** to the v3.3 human-gold gate.",
         "",
-        "Reasons:",
-        "",
     ]
+    if acceptance:
+        lines += [
+            "## User review acceptance",
+            "",
+            f"- {acceptance['accepted_at']}: user reviewed all 80 AI consensus labels and confirmed correct; accepted A_v6 `{overall}`.",
+            f"- `labels_ai_consensus_v35.json` changed metadata only; labels remain 44/23/13; gold sha `{gold_provenance.get('gold_sha256', score.get('gold_sha256'))}`.",
+            "- `effective=true`; comparability to v3.3 remains **false** (human-reviewed AI gold, not independent blind human labeling).",
+            "",
+        ]
+    lines += ["Reasons:", ""]
     lines += [f"- {r}" for r in reasons] or ["- none"]
     lines += ["", "## V layer", "",
               "| Check | Value | Threshold | Pass |", "|---|---:|---:|---|"]

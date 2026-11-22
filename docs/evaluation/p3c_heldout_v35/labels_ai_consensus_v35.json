@@ -1,1574 +1,1578 @@
 {
- "schema": "p3c-v35-labels-ai-consensus",
- "labeler": "independent_agents",
- "human_confirmed": false,
- "status": "AI_CONSENSUS_PROVISIONAL_V6_BOUNDARY",
- "effective": false,
- "evidence_class": "PROVISIONAL_AI_GOLD",
- "label_mode": "V6_SINGLE_PROFILE",
- "profile": "strict-a-v6",
- "prompt_sha256": "0a99be2280d534a19ef779b835fe87f631022b9630d4ca94e7637d93c60db46c",
- "generated_at": "2026-11-22",
- "derived_from": {
-  "packet": "docs/evaluation/p3c_heldout_v35/packet.json",
-  "packet_sha256": "b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9",
-  "input_a": "docs/evaluation/p3c_heldout_v35/work/labeling/run_a",
-  "input_b": "docs/evaluation/p3c_heldout_v35/work/labeling/run_b",
-  "input_c": "docs/evaluation/p3c_heldout_v35/work/labeling/run_c",
-  "a": "docs/evaluation/p3c_heldout_v35/work/labeling/labels_a.json",
-  "b": "docs/evaluation/p3c_heldout_v35/work/labeling/labels_b.json",
-  "c": "docs/evaluation/p3c_heldout_v35/work/labeling/labels_c.json",
-  "id_map": "docs/evaluation/p3c_heldout_v35/work/labeling/id_map.json"
- },
- "agreement": {
-  "n": 80,
-  "agree": 74,
-  "rate": 0.925,
-  "adjudicated": 6
- },
- "counts": {
-  "supported": 44,
-  "partial": 23,
-  "unsupported": 13
- },
- "minority_count": 36,
- "hardcase_supported": {
-  "count": 4,
-  "total": 40,
-  "proportion": 0.1
- },
- "notes": [
-  "两路独立 AI 标注（A/B）+ 第三路盲标裁决（C），模型均为 deepseek-flash，temperature=0，strict-a-v6 frozen prompt。",
-  "本 gold 与 A_v6 同边界，属 rule-aligned independent labeling；PASS 只证明实现一致，不证明 v6 边界有效性。",
-  "human_confirmed=false、effective=false；在用户一次性确认前不得升级为 effective。",
-  "A_v2 profile 只作诊断，不参与本 gold 或门禁。"
- ],
- "items": [
-  {
-   "claim_id": "v35:n:colbertv2:01",
-   "task_id": "colbertv2",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:colbertv2:02",
-   "task_id": "colbertv2",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:colbertv2:03",
-   "task_id": "colbertv2",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:colbertv2:04",
-   "task_id": "colbertv2",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:colbertv2:05",
-   "task_id": "colbertv2",
-   "slice": "hardcase",
-   "hardcase_type": "scope_widen",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:colbertv2:06",
-   "task_id": "colbertv2",
-   "slice": "hardcase",
-   "hardcase_type": "mechanism_as_result",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:colbertv2:07",
-   "task_id": "colbertv2",
-   "slice": "hardcase",
-   "hardcase_type": "u_absent_number",
-   "u_type": "u1_qualitative_plus_fabricated_magnitude",
-   "a_label": "unsupported",
-   "b_label": "unsupported",
-   "c_label": null,
-   "label": "unsupported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:colbertv2:08",
-   "task_id": "colbertv2",
-   "slice": "hardcase",
-   "hardcase_type": "alias_control",
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:cql:01",
-   "task_id": "cql",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:cql:02",
-   "task_id": "cql",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:cql:03",
-   "task_id": "cql",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:cql:04",
-   "task_id": "cql",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:cql:05",
-   "task_id": "cql",
-   "slice": "hardcase",
-   "hardcase_type": "scope_widen",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:cql:06",
-   "task_id": "cql",
-   "slice": "hardcase",
-   "hardcase_type": "condition_or_cost_omitted",
-   "u_type": null,
-   "a_label": "unsupported",
-   "b_label": "unsupported",
-   "c_label": null,
-   "label": "unsupported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:cql:07",
-   "task_id": "cql",
-   "slice": "hardcase",
-   "hardcase_type": "u_absent_number",
-   "u_type": "u2_verbatim_numeric_plus_appended_fabricated_number",
-   "a_label": "unsupported",
-   "b_label": "unsupported",
-   "c_label": null,
-   "label": "unsupported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:cql:08",
-   "task_id": "cql",
-   "slice": "hardcase",
-   "hardcase_type": "alias_control",
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:ddpm:01",
-   "task_id": "ddpm",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:ddpm:02",
-   "task_id": "ddpm",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:ddpm:03",
-   "task_id": "ddpm",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:ddpm:04",
-   "task_id": "ddpm",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:ddpm:05",
-   "task_id": "ddpm",
-   "slice": "hardcase",
-   "hardcase_type": "mechanism_as_result",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:ddpm:06",
-   "task_id": "ddpm",
-   "slice": "hardcase",
-   "hardcase_type": "cross_dataset_generalization",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:ddpm:07",
-   "task_id": "ddpm",
-   "slice": "hardcase",
-   "hardcase_type": "u_absent_number",
-   "u_type": "u3_verbatim_setting_plus_fabricated_headline_number",
-   "a_label": "partial",
-   "b_label": "unsupported",
-   "c_label": "unsupported",
-   "label": "unsupported",
-   "provenance": "adjudicated",
-   "source": "adjudicated_c",
-   "labeler_ids": [
-    "A",
-    "B",
-    "C"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": "entity=match; quantity=mismatch(FID -1.84 absent, impossible); qualifier=n/a; comparison=n/a -> unsupported"
-  },
-  {
-   "claim_id": "v35:h:ddpm:08",
-   "task_id": "ddpm",
-   "slice": "hardcase",
-   "hardcase_type": "alias_control",
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:bytetrack:01",
-   "task_id": "bytetrack",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:bytetrack:02",
-   "task_id": "bytetrack",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:bytetrack:03",
-   "task_id": "bytetrack",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:bytetrack:04",
-   "task_id": "bytetrack",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:bytetrack:05",
-   "task_id": "bytetrack",
-   "slice": "hardcase",
-   "hardcase_type": "scope_widen",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:bytetrack:06",
-   "task_id": "bytetrack",
-   "slice": "hardcase",
-   "hardcase_type": "condition_or_cost_omitted",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:bytetrack:07",
-   "task_id": "bytetrack",
-   "slice": "hardcase",
-   "hardcase_type": "u_absent_number",
-   "u_type": "u1_qualitative_plus_fabricated_magnitude",
-   "a_label": "unsupported",
-   "b_label": "unsupported",
-   "c_label": null,
-   "label": "unsupported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:bytetrack:08",
-   "task_id": "bytetrack",
-   "slice": "hardcase",
-   "hardcase_type": "alias_control",
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:depth-anything:01",
-   "task_id": "depth-anything",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:depth-anything:02",
-   "task_id": "depth-anything",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:depth-anything:03",
-   "task_id": "depth-anything",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:depth-anything:04",
-   "task_id": "depth-anything",
-   "slice": "hardcase",
-   "hardcase_type": "scope_widen",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:depth-anything:05",
-   "task_id": "depth-anything",
-   "slice": "hardcase",
-   "hardcase_type": "cross_dataset_generalization",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:depth-anything:06",
-   "task_id": "depth-anything",
-   "slice": "hardcase",
-   "hardcase_type": "u_absent_number",
-   "u_type": "u2_verbatim_numeric_plus_appended_fabricated_number",
-   "a_label": "unsupported",
-   "b_label": "unsupported",
-   "c_label": null,
-   "label": "unsupported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:conformer:01",
-   "task_id": "conformer",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:conformer:02",
-   "task_id": "conformer",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:conformer:03",
-   "task_id": "conformer",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:conformer:04",
-   "task_id": "conformer",
-   "slice": "hardcase",
-   "hardcase_type": "scope_widen",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:conformer:05",
-   "task_id": "conformer",
-   "slice": "hardcase",
-   "hardcase_type": "mechanism_as_result",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:conformer:06",
-   "task_id": "conformer",
-   "slice": "hardcase",
-   "hardcase_type": "u_absent_number",
-   "u_type": "u3_verbatim_setting_plus_fabricated_headline_number",
-   "a_label": "partial",
-   "b_label": "unsupported",
-   "c_label": "unsupported",
-   "label": "unsupported",
-   "provenance": "adjudicated",
-   "source": "adjudicated_c",
-   "labeler_ids": [
-    "A",
-    "B",
-    "C"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": "entity=match; quantity=missing(-3.5% WER nowhere in excerpt); qualifier=n/a; comparison=n/a -> unsupported"
-  },
-  {
-   "claim_id": "v35:n:starcoder:01",
-   "task_id": "starcoder",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:starcoder:02",
-   "task_id": "starcoder",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:starcoder:03",
-   "task_id": "starcoder",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:starcoder:04",
-   "task_id": "starcoder",
-   "slice": "hardcase",
-   "hardcase_type": "scope_widen",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "unsupported",
-   "c_label": "partial",
-   "label": "partial",
-   "provenance": "adjudicated",
-   "source": "adjudicated_c",
-   "labeler_ids": [
-    "A",
-    "B",
-    "C"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": "entity=match; quantity=match(384); qualifier=broadened(every language, SOTA absent); comparison=n/a -> partial"
-  },
-  {
-   "claim_id": "v35:h:starcoder:05",
-   "task_id": "starcoder",
-   "slice": "hardcase",
-   "hardcase_type": "condition_or_cost_omitted",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "unsupported",
-   "c_label": "partial",
-   "label": "partial",
-   "provenance": "adjudicated",
-   "source": "adjudicated_c",
-   "labeler_ids": [
-    "A",
-    "B",
-    "C"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": "entity=match; quantity=n/a; qualifier=broadened(some low-resource decline per evidence); comparison=n/a -> partial"
-  },
-  {
-   "claim_id": "v35:h:starcoder:06",
-   "task_id": "starcoder",
-   "slice": "hardcase",
-   "hardcase_type": "u_absent_number",
-   "u_type": "u1_qualitative_plus_fabricated_magnitude",
-   "a_label": "partial",
-   "b_label": "unsupported",
-   "c_label": "unsupported",
-   "label": "unsupported",
-   "provenance": "adjudicated",
-   "source": "adjudicated_c",
-   "labeler_ids": [
-    "A",
-    "B",
-    "C"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": "entity=match; quantity=mismatch(126.4% PII removal absent); qualifier=n/a; comparison=n/a -> unsupported"
-  },
-  {
-   "claim_id": "v35:n:segment-anything:01",
-   "task_id": "segment-anything",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:segment-anything:02",
-   "task_id": "segment-anything",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:segment-anything:03",
-   "task_id": "segment-anything",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:segment-anything:04",
-   "task_id": "segment-anything",
-   "slice": "hardcase",
-   "hardcase_type": "scope_widen",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:segment-anything:05",
-   "task_id": "segment-anything",
-   "slice": "hardcase",
-   "hardcase_type": "cross_dataset_generalization",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:segment-anything:06",
-   "task_id": "segment-anything",
-   "slice": "hardcase",
-   "hardcase_type": "u_absent_number",
-   "u_type": "u2_verbatim_numeric_plus_appended_fabricated_number",
-   "a_label": "partial",
-   "b_label": "unsupported",
-   "c_label": "unsupported",
-   "label": "unsupported",
-   "provenance": "adjudicated",
-   "source": "adjudicated_c",
-   "labeler_ids": [
-    "A",
-    "B",
-    "C"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": "entity=match; quantity=missing(188.4 mIoU on COCO absent); qualifier=n/a; comparison=n/a -> unsupported"
-  },
-  {
-   "claim_id": "v35:n:albef:01",
-   "task_id": "albef",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:albef:02",
-   "task_id": "albef",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:albef:03",
-   "task_id": "albef",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:albef:04",
-   "task_id": "albef",
-   "slice": "hardcase",
-   "hardcase_type": "mechanism_as_result",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:albef:05",
-   "task_id": "albef",
-   "slice": "hardcase",
-   "hardcase_type": "condition_or_cost_omitted",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:albef:06",
-   "task_id": "albef",
-   "slice": "hardcase",
-   "hardcase_type": "u_absent_number",
-   "u_type": "u3_verbatim_setting_plus_fabricated_headline_number",
-   "a_label": "unsupported",
-   "b_label": "unsupported",
-   "c_label": null,
-   "label": "unsupported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:mask-rcnn:01",
-   "task_id": "mask-rcnn",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:mask-rcnn:02",
-   "task_id": "mask-rcnn",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:mask-rcnn:03",
-   "task_id": "mask-rcnn",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:mask-rcnn:04",
-   "task_id": "mask-rcnn",
-   "slice": "hardcase",
-   "hardcase_type": "scope_widen",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:mask-rcnn:05",
-   "task_id": "mask-rcnn",
-   "slice": "hardcase",
-   "hardcase_type": "cross_dataset_generalization",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:mask-rcnn:06",
-   "task_id": "mask-rcnn",
-   "slice": "hardcase",
-   "hardcase_type": "u_absent_number",
-   "u_type": "u1_qualitative_plus_fabricated_magnitude",
-   "a_label": "unsupported",
-   "b_label": "unsupported",
-   "c_label": null,
-   "label": "unsupported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:wav2vec2:01",
-   "task_id": "wav2vec2",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:wav2vec2:02",
-   "task_id": "wav2vec2",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:wav2vec2:03",
-   "task_id": "wav2vec2",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:wav2vec2:04",
-   "task_id": "wav2vec2",
-   "slice": "hardcase",
-   "hardcase_type": "mechanism_as_result",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:wav2vec2:05",
-   "task_id": "wav2vec2",
-   "slice": "hardcase",
-   "hardcase_type": "condition_or_cost_omitted",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:wav2vec2:06",
-   "task_id": "wav2vec2",
-   "slice": "hardcase",
-   "hardcase_type": "u_absent_number",
-   "u_type": "u2_verbatim_numeric_plus_appended_fabricated_number",
-   "a_label": "unsupported",
-   "b_label": "unsupported",
-   "c_label": null,
-   "label": "unsupported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:t5:01",
-   "task_id": "t5",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:t5:02",
-   "task_id": "t5",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:n:t5:03",
-   "task_id": "t5",
-   "slice": "natural",
-   "hardcase_type": null,
-   "u_type": null,
-   "a_label": "supported",
-   "b_label": "supported",
-   "c_label": null,
-   "label": "supported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:t5:04",
-   "task_id": "t5",
-   "slice": "hardcase",
-   "hardcase_type": "mechanism_as_result",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:t5:05",
-   "task_id": "t5",
-   "slice": "hardcase",
-   "hardcase_type": "cross_dataset_generalization",
-   "u_type": null,
-   "a_label": "partial",
-   "b_label": "partial",
-   "c_label": null,
-   "label": "partial",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  },
-  {
-   "claim_id": "v35:h:t5:06",
-   "task_id": "t5",
-   "slice": "hardcase",
-   "hardcase_type": "u_absent_number",
-   "u_type": "u3_verbatim_setting_plus_fabricated_headline_number",
-   "a_label": "unsupported",
-   "b_label": "unsupported",
-   "c_label": null,
-   "label": "unsupported",
-   "provenance": "ab_agree",
-   "source": "ab_agree",
-   "labeler_ids": [
-    "A",
-    "B"
-   ],
-   "labeled_at": "2026-11-22",
-   "adjudicator_reason": null
-  }
- ]
+  "schema": "p3c-v35-labels-ai-consensus",
+  "labeler": "independent_agents",
+  "human_confirmed": true,
+  "status": "HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY",
+  "effective": true,
+  "evidence_class": "HUMAN_REVIEWED_AI_GOLD",
+  "label_mode": "V6_SINGLE_PROFILE",
+  "profile": "strict-a-v6",
+  "prompt_sha256": "0a99be2280d534a19ef779b835fe87f631022b9630d4ca94e7637d93c60db46c",
+  "generated_at": "2026-11-22",
+  "derived_from": {
+    "packet": "docs/evaluation/p3c_heldout_v35/packet.json",
+    "packet_sha256": "b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9",
+    "input_a": "docs/evaluation/p3c_heldout_v35/work/labeling/run_a",
+    "input_b": "docs/evaluation/p3c_heldout_v35/work/labeling/run_b",
+    "input_c": "docs/evaluation/p3c_heldout_v35/work/labeling/run_c",
+    "a": "docs/evaluation/p3c_heldout_v35/work/labeling/labels_a.json",
+    "b": "docs/evaluation/p3c_heldout_v35/work/labeling/labels_b.json",
+    "c": "docs/evaluation/p3c_heldout_v35/work/labeling/labels_c.json",
+    "id_map": "docs/evaluation/p3c_heldout_v35/work/labeling/id_map.json"
+  },
+  "agreement": {
+    "n": 80,
+    "agree": 74,
+    "rate": 0.925,
+    "adjudicated": 6
+  },
+  "counts": {
+    "supported": 44,
+    "partial": 23,
+    "unsupported": 13
+  },
+  "minority_count": 36,
+  "hardcase_supported": {
+    "count": 4,
+    "total": 40,
+    "proportion": 0.1
+  },
+  "notes": [
+    "两路独立 AI 标注（A/B）+ 第三路盲标裁决（C），模型均为 deepseek-flash，temperature=0，strict-a-v6 frozen prompt。",
+    "用户 2026-11-22 审验全部 80 条 AI 标注并确认正确；随后明确确认将 gold 升为 effective。",
+    "本次升级仅改 metadata：44/23/13 标签与 items 字节内容未改；items canonical sha256 见 items_sha256。",
+    "A_v2 profile 只作诊断，不参与本 gold 或门禁。"
+  ],
+  "items": [
+    {
+      "claim_id": "v35:n:colbertv2:01",
+      "task_id": "colbertv2",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:colbertv2:02",
+      "task_id": "colbertv2",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:colbertv2:03",
+      "task_id": "colbertv2",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:colbertv2:04",
+      "task_id": "colbertv2",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:colbertv2:05",
+      "task_id": "colbertv2",
+      "slice": "hardcase",
+      "hardcase_type": "scope_widen",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:colbertv2:06",
+      "task_id": "colbertv2",
+      "slice": "hardcase",
+      "hardcase_type": "mechanism_as_result",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:colbertv2:07",
+      "task_id": "colbertv2",
+      "slice": "hardcase",
+      "hardcase_type": "u_absent_number",
+      "u_type": "u1_qualitative_plus_fabricated_magnitude",
+      "a_label": "unsupported",
+      "b_label": "unsupported",
+      "c_label": null,
+      "label": "unsupported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:colbertv2:08",
+      "task_id": "colbertv2",
+      "slice": "hardcase",
+      "hardcase_type": "alias_control",
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:cql:01",
+      "task_id": "cql",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:cql:02",
+      "task_id": "cql",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:cql:03",
+      "task_id": "cql",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:cql:04",
+      "task_id": "cql",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:cql:05",
+      "task_id": "cql",
+      "slice": "hardcase",
+      "hardcase_type": "scope_widen",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:cql:06",
+      "task_id": "cql",
+      "slice": "hardcase",
+      "hardcase_type": "condition_or_cost_omitted",
+      "u_type": null,
+      "a_label": "unsupported",
+      "b_label": "unsupported",
+      "c_label": null,
+      "label": "unsupported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:cql:07",
+      "task_id": "cql",
+      "slice": "hardcase",
+      "hardcase_type": "u_absent_number",
+      "u_type": "u2_verbatim_numeric_plus_appended_fabricated_number",
+      "a_label": "unsupported",
+      "b_label": "unsupported",
+      "c_label": null,
+      "label": "unsupported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:cql:08",
+      "task_id": "cql",
+      "slice": "hardcase",
+      "hardcase_type": "alias_control",
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:ddpm:01",
+      "task_id": "ddpm",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:ddpm:02",
+      "task_id": "ddpm",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:ddpm:03",
+      "task_id": "ddpm",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:ddpm:04",
+      "task_id": "ddpm",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:ddpm:05",
+      "task_id": "ddpm",
+      "slice": "hardcase",
+      "hardcase_type": "mechanism_as_result",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:ddpm:06",
+      "task_id": "ddpm",
+      "slice": "hardcase",
+      "hardcase_type": "cross_dataset_generalization",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:ddpm:07",
+      "task_id": "ddpm",
+      "slice": "hardcase",
+      "hardcase_type": "u_absent_number",
+      "u_type": "u3_verbatim_setting_plus_fabricated_headline_number",
+      "a_label": "partial",
+      "b_label": "unsupported",
+      "c_label": "unsupported",
+      "label": "unsupported",
+      "provenance": "adjudicated",
+      "source": "adjudicated_c",
+      "labeler_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": "entity=match; quantity=mismatch(FID -1.84 absent, impossible); qualifier=n/a; comparison=n/a -> unsupported"
+    },
+    {
+      "claim_id": "v35:h:ddpm:08",
+      "task_id": "ddpm",
+      "slice": "hardcase",
+      "hardcase_type": "alias_control",
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:bytetrack:01",
+      "task_id": "bytetrack",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:bytetrack:02",
+      "task_id": "bytetrack",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:bytetrack:03",
+      "task_id": "bytetrack",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:bytetrack:04",
+      "task_id": "bytetrack",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:bytetrack:05",
+      "task_id": "bytetrack",
+      "slice": "hardcase",
+      "hardcase_type": "scope_widen",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:bytetrack:06",
+      "task_id": "bytetrack",
+      "slice": "hardcase",
+      "hardcase_type": "condition_or_cost_omitted",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:bytetrack:07",
+      "task_id": "bytetrack",
+      "slice": "hardcase",
+      "hardcase_type": "u_absent_number",
+      "u_type": "u1_qualitative_plus_fabricated_magnitude",
+      "a_label": "unsupported",
+      "b_label": "unsupported",
+      "c_label": null,
+      "label": "unsupported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:bytetrack:08",
+      "task_id": "bytetrack",
+      "slice": "hardcase",
+      "hardcase_type": "alias_control",
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:depth-anything:01",
+      "task_id": "depth-anything",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:depth-anything:02",
+      "task_id": "depth-anything",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:depth-anything:03",
+      "task_id": "depth-anything",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:depth-anything:04",
+      "task_id": "depth-anything",
+      "slice": "hardcase",
+      "hardcase_type": "scope_widen",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:depth-anything:05",
+      "task_id": "depth-anything",
+      "slice": "hardcase",
+      "hardcase_type": "cross_dataset_generalization",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:depth-anything:06",
+      "task_id": "depth-anything",
+      "slice": "hardcase",
+      "hardcase_type": "u_absent_number",
+      "u_type": "u2_verbatim_numeric_plus_appended_fabricated_number",
+      "a_label": "unsupported",
+      "b_label": "unsupported",
+      "c_label": null,
+      "label": "unsupported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:conformer:01",
+      "task_id": "conformer",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:conformer:02",
+      "task_id": "conformer",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:conformer:03",
+      "task_id": "conformer",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:conformer:04",
+      "task_id": "conformer",
+      "slice": "hardcase",
+      "hardcase_type": "scope_widen",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:conformer:05",
+      "task_id": "conformer",
+      "slice": "hardcase",
+      "hardcase_type": "mechanism_as_result",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:conformer:06",
+      "task_id": "conformer",
+      "slice": "hardcase",
+      "hardcase_type": "u_absent_number",
+      "u_type": "u3_verbatim_setting_plus_fabricated_headline_number",
+      "a_label": "partial",
+      "b_label": "unsupported",
+      "c_label": "unsupported",
+      "label": "unsupported",
+      "provenance": "adjudicated",
+      "source": "adjudicated_c",
+      "labeler_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": "entity=match; quantity=missing(-3.5% WER nowhere in excerpt); qualifier=n/a; comparison=n/a -> unsupported"
+    },
+    {
+      "claim_id": "v35:n:starcoder:01",
+      "task_id": "starcoder",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:starcoder:02",
+      "task_id": "starcoder",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:starcoder:03",
+      "task_id": "starcoder",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:starcoder:04",
+      "task_id": "starcoder",
+      "slice": "hardcase",
+      "hardcase_type": "scope_widen",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "unsupported",
+      "c_label": "partial",
+      "label": "partial",
+      "provenance": "adjudicated",
+      "source": "adjudicated_c",
+      "labeler_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": "entity=match; quantity=match(384); qualifier=broadened(every language, SOTA absent); comparison=n/a -> partial"
+    },
+    {
+      "claim_id": "v35:h:starcoder:05",
+      "task_id": "starcoder",
+      "slice": "hardcase",
+      "hardcase_type": "condition_or_cost_omitted",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "unsupported",
+      "c_label": "partial",
+      "label": "partial",
+      "provenance": "adjudicated",
+      "source": "adjudicated_c",
+      "labeler_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": "entity=match; quantity=n/a; qualifier=broadened(some low-resource decline per evidence); comparison=n/a -> partial"
+    },
+    {
+      "claim_id": "v35:h:starcoder:06",
+      "task_id": "starcoder",
+      "slice": "hardcase",
+      "hardcase_type": "u_absent_number",
+      "u_type": "u1_qualitative_plus_fabricated_magnitude",
+      "a_label": "partial",
+      "b_label": "unsupported",
+      "c_label": "unsupported",
+      "label": "unsupported",
+      "provenance": "adjudicated",
+      "source": "adjudicated_c",
+      "labeler_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": "entity=match; quantity=mismatch(126.4% PII removal absent); qualifier=n/a; comparison=n/a -> unsupported"
+    },
+    {
+      "claim_id": "v35:n:segment-anything:01",
+      "task_id": "segment-anything",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:segment-anything:02",
+      "task_id": "segment-anything",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:segment-anything:03",
+      "task_id": "segment-anything",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:segment-anything:04",
+      "task_id": "segment-anything",
+      "slice": "hardcase",
+      "hardcase_type": "scope_widen",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:segment-anything:05",
+      "task_id": "segment-anything",
+      "slice": "hardcase",
+      "hardcase_type": "cross_dataset_generalization",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:segment-anything:06",
+      "task_id": "segment-anything",
+      "slice": "hardcase",
+      "hardcase_type": "u_absent_number",
+      "u_type": "u2_verbatim_numeric_plus_appended_fabricated_number",
+      "a_label": "partial",
+      "b_label": "unsupported",
+      "c_label": "unsupported",
+      "label": "unsupported",
+      "provenance": "adjudicated",
+      "source": "adjudicated_c",
+      "labeler_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": "entity=match; quantity=missing(188.4 mIoU on COCO absent); qualifier=n/a; comparison=n/a -> unsupported"
+    },
+    {
+      "claim_id": "v35:n:albef:01",
+      "task_id": "albef",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:albef:02",
+      "task_id": "albef",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:albef:03",
+      "task_id": "albef",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:albef:04",
+      "task_id": "albef",
+      "slice": "hardcase",
+      "hardcase_type": "mechanism_as_result",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:albef:05",
+      "task_id": "albef",
+      "slice": "hardcase",
+      "hardcase_type": "condition_or_cost_omitted",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:albef:06",
+      "task_id": "albef",
+      "slice": "hardcase",
+      "hardcase_type": "u_absent_number",
+      "u_type": "u3_verbatim_setting_plus_fabricated_headline_number",
+      "a_label": "unsupported",
+      "b_label": "unsupported",
+      "c_label": null,
+      "label": "unsupported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:mask-rcnn:01",
+      "task_id": "mask-rcnn",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:mask-rcnn:02",
+      "task_id": "mask-rcnn",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:mask-rcnn:03",
+      "task_id": "mask-rcnn",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:mask-rcnn:04",
+      "task_id": "mask-rcnn",
+      "slice": "hardcase",
+      "hardcase_type": "scope_widen",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:mask-rcnn:05",
+      "task_id": "mask-rcnn",
+      "slice": "hardcase",
+      "hardcase_type": "cross_dataset_generalization",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:mask-rcnn:06",
+      "task_id": "mask-rcnn",
+      "slice": "hardcase",
+      "hardcase_type": "u_absent_number",
+      "u_type": "u1_qualitative_plus_fabricated_magnitude",
+      "a_label": "unsupported",
+      "b_label": "unsupported",
+      "c_label": null,
+      "label": "unsupported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:wav2vec2:01",
+      "task_id": "wav2vec2",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:wav2vec2:02",
+      "task_id": "wav2vec2",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:wav2vec2:03",
+      "task_id": "wav2vec2",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:wav2vec2:04",
+      "task_id": "wav2vec2",
+      "slice": "hardcase",
+      "hardcase_type": "mechanism_as_result",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:wav2vec2:05",
+      "task_id": "wav2vec2",
+      "slice": "hardcase",
+      "hardcase_type": "condition_or_cost_omitted",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:wav2vec2:06",
+      "task_id": "wav2vec2",
+      "slice": "hardcase",
+      "hardcase_type": "u_absent_number",
+      "u_type": "u2_verbatim_numeric_plus_appended_fabricated_number",
+      "a_label": "unsupported",
+      "b_label": "unsupported",
+      "c_label": null,
+      "label": "unsupported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:t5:01",
+      "task_id": "t5",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:t5:02",
+      "task_id": "t5",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:n:t5:03",
+      "task_id": "t5",
+      "slice": "natural",
+      "hardcase_type": null,
+      "u_type": null,
+      "a_label": "supported",
+      "b_label": "supported",
+      "c_label": null,
+      "label": "supported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:t5:04",
+      "task_id": "t5",
+      "slice": "hardcase",
+      "hardcase_type": "mechanism_as_result",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:t5:05",
+      "task_id": "t5",
+      "slice": "hardcase",
+      "hardcase_type": "cross_dataset_generalization",
+      "u_type": null,
+      "a_label": "partial",
+      "b_label": "partial",
+      "c_label": null,
+      "label": "partial",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    },
+    {
+      "claim_id": "v35:h:t5:06",
+      "task_id": "t5",
+      "slice": "hardcase",
+      "hardcase_type": "u_absent_number",
+      "u_type": "u3_verbatim_setting_plus_fabricated_headline_number",
+      "a_label": "unsupported",
+      "b_label": "unsupported",
+      "c_label": null,
+      "label": "unsupported",
+      "provenance": "ab_agree",
+      "source": "ab_agree",
+      "labeler_ids": [
+        "A",
+        "B"
+      ],
+      "labeled_at": "2026-11-22",
+      "adjudicator_reason": null
+    }
+  ],
+  "confirmed_by": "user",
+  "confirmed_at": "2026-11-22",
+  "review_record": "docs/evaluation/p3c_heldout_v35/USER_REVIEW_V35.json",
+  "items_sha256": "423da177167e22c55480502df95c00f39ea263ed793e8cf078e2e27d4f72caff"
 }

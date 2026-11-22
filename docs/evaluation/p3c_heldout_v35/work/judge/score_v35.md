@@ -1,8 +1,8 @@
-# P3c Held-out v3.5 — Provisional Judge Score
+# P3c Held-out v3.5 — Judge Score (Human-Reviewed AI Gold)
 
-**Gold:** `docs\evaluation\p3c_heldout_v35\labels_ai_consensus_v35.json` (status AI_CONSENSUS_PROVISIONAL_V6_BOUNDARY, evidence_class PROVISIONAL_AI_GOLD, human_confirmed=False, effective=False).
+**Gold:** `docs\evaluation\p3c_heldout_v35\labels_ai_consensus_v35.json` (status HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY, evidence_class HUMAN_REVIEWED_AI_GOLD, human_confirmed=True, effective=True).
 
-> Provisional AI-consensus gold, NOT a human blind label. These figures are not equivalently comparable to the v3.3 human-gold results.
+> Human-reviewed AI-consensus gold, NOT an independent human blind label. These figures are not equivalently comparable to the v3.3 human-gold results.
 
 80 of 80 N claims scored; unlabeled: none. V=100 handled by the deterministic verbatim short-circuit.
 

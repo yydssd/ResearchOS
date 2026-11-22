@@ -1,9 +1,9 @@
 # GOLD_AUDIT_ADDENDUM_V35 — post-freeze entity audit
 
-> **2026-11-22 user review**：用户已人工审验 P3 AI 标注并确认标注正确。按该审验结论，本文件两条 StarCoder natural 仍按 gold 的 `supported` 计入；本 addendum 仅保留为实体回指的审计记录，不作为缺陷阻塞，不修改冻结 gold 字节，也不触发 v3.6。
+> **2026-11-22 user review**：用户已人工审验 P3 AI 标注并确认标注正确，随后确认 `effective` 升级。按该审验结论，本文件两条 StarCoder natural 仍按 gold 的 `supported` 计入；本 addendum 仅保留为实体回指的审计记录，不作为缺陷阻塞，不触发 v3.6。gold 仅升级 metadata，标签 items 未改。
 
 - 日期：2026-11-22
-- 对象：`labels_ai_consensus_v35.json`（冻结字节不改）
+- 对象：`labels_ai_consensus_v35.json`（items 不改；metadata 按用户验收升级为 `effective=true`）
 - 触发：P4 A_v6 在两条 natural supported 上判 unsupported，人工回看原文后发现 **claim entity 与 evidence 的实体不一致**。
 
 ## 1. 两条可疑项
@@ -34,5 +34,6 @@
 
 ## 4. 对结论的约束
 
-- `labels_ai_consensus_v35.json` 仍是 `AI_CONSENSUS_PROVISIONAL_V6_BOUNDARY` / `effective=false`；本 addendum 不把它升级为人工 gold。
-- 若要把这两条计入正式门禁，必须在 v3.6 预注册中先修正 natural 构造，再重跑 P3/P4；禁止把本 addendum 的结果事后写入 v3.5 gold。
+- `labels_ai_consensus_v35.json` 已按用户 2026-11-22 的确认升级为 `HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY` / `effective=true`；本次只改 metadata，标签仍为 44/23/13，items canonical sha `423da177…caff`。
+- 这仍是 human-reviewed AI gold，不是独立人工 blind gold；不把 addendum 当作人工金标，也不触发 v3.6。
+- 若未来要把这两条改判 unsupported，必须在新的预注册批次中先修正 natural 构造，再重跑；禁止事后回写本批标签。

@@ -1,13 +1,16 @@
-"""Score the P3c held-out v3.5 provisional judge outputs against the AI-consensus gold.
+"""Score the P3c held-out v3.5 judge outputs against the frozen/human-reviewed gold.
 
 N-layer metrics only (V=100 is the deterministic verbatim short-circuit, checked
 by ``check_v_v35.py``).  The sole gold source is
 ``docs/evaluation/p3c_heldout_v35/labels_ai_consensus_v35.json``.  This guard
-accepts ONLY a provisional AI-consensus gold:
-``status == "AI_CONSENSUS_PROVISIONAL"`` and
-``evidence_class == "PROVISIONAL_AI_GOLD"``, with ``human_confirmed=false`` and
-``effective=false``.  Any other status, evidence class, or effective flag makes
-the script exit with an explicit error; it never falls back to another gold.
+accepts either the pre-registered provisional AI-consensus gold
+(``status == "AI_CONSENSUS_PROVISIONAL_V6_BOUNDARY"``,
+``evidence_class == "PROVISIONAL_AI_GOLD"``, ``human_confirmed=false``,
+``effective=false``) or the post-review human-reviewed AI gold
+(``status == "HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY"``,
+``evidence_class == "HUMAN_REVIEWED_AI_GOLD"``, ``human_confirmed=true``,
+``effective=true``).  Any other combination makes the script exit with an
+explicit error; it never falls back to another gold.
 
 Read-only over the packet and judge outputs; no network access.
 Writes ``work/judge/score_v35.json`` and ``score_v35.md``.
@@ -51,6 +54,8 @@ SECRET_PATTERNS = (
 
 EXPECTED_STATUS = "AI_CONSENSUS_PROVISIONAL_V6_BOUNDARY"
 EXPECTED_EVIDENCE_CLASS = "PROVISIONAL_AI_GOLD"
+REVIEWED_STATUS = "HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY"
+REVIEWED_EVIDENCE_CLASS = "HUMAN_REVIEWED_AI_GOLD"
 
 
 def _read_json(path: Path) -> Any:
@@ -138,24 +143,15 @@ def _read_provisional_gold() -> tuple[dict[str, str], dict[str, Any]]:
     human_confirmed = doc.get("human_confirmed")
     effective = doc.get("effective")
 
-    if status != EXPECTED_STATUS:
+    allowed = (
+        (EXPECTED_STATUS, EXPECTED_EVIDENCE_CLASS, False, False),
+        (REVIEWED_STATUS, REVIEWED_EVIDENCE_CLASS, True, True),
+    )
+    if (status, evidence_class, human_confirmed, effective) not in allowed:
         raise SystemExit(
-            f"NO_GOLD: {GOLD_FILE} status={status!r}; only {EXPECTED_STATUS} is accepted."
-        )
-    if evidence_class != EXPECTED_EVIDENCE_CLASS:
-        raise SystemExit(
-            f"NO_GOLD: {GOLD_FILE} evidence_class={evidence_class!r}; "
-            f"only {EXPECTED_EVIDENCE_CLASS} is accepted."
-        )
-    if human_confirmed is not False:
-        raise SystemExit(
-            f"NO_GOLD: {GOLD_FILE} human_confirmed={human_confirmed!r}; "
-            "provisional AI gold must carry human_confirmed=false."
-        )
-    if effective is not False:
-        raise SystemExit(
-            f"NO_GOLD: {GOLD_FILE} effective={effective!r}; "
-            "provisional AI gold must carry effective=false; refusing to score."
+            f"NO_GOLD: {GOLD_FILE} has unsupported provenance "
+            f"status={status!r}, evidence_class={evidence_class!r}, "
+            f"human_confirmed={human_confirmed!r}, effective={effective!r}; refusing to score."
         )
 
     labels: dict[str, str] = {}
@@ -284,9 +280,14 @@ def main() -> int:
 
     packet_file_sha = hashlib.sha256(PACKET_FILE.read_bytes()).hexdigest()
     gold_file_sha = hashlib.sha256(GOLD_FILE.read_bytes()).hexdigest()
+    effective_gold = gold_doc.get("effective") is True
     score = {
-        "schema": "p3c-heldout-v3.5-provisional-score-v1",
-        "mode": "provisional re-verification against AI-consensus provisional gold",
+        "schema": "p3c-heldout-v3.5-score-v1",
+        "mode": (
+            "re-verification against human-reviewed AI gold (effective=true)"
+            if effective_gold else
+            "provisional re-verification against AI-consensus provisional gold"
+        ),
         "gold_file": str(GOLD_FILE.relative_to(REPO)),
         "gold_sha256": gold_file_sha,
         "gold_provenance": {
@@ -296,8 +297,11 @@ def main() -> int:
             "status": gold_doc.get("status"),
             "effective": gold_doc.get("effective"),
             "evidence_class": gold_doc.get("evidence_class"),
+            "confirmed_by": gold_doc.get("confirmed_by"),
+            "confirmed_at": gold_doc.get("confirmed_at"),
+            "review_record": gold_doc.get("review_record"),
         },
-        "provisional": True,
+        "provisional": not effective_gold,
         "comparable_to_v33_human_gold": False,
         "packet_hash": packet_hash,
         "packet_file_sha256": packet_file_sha,
@@ -317,16 +321,27 @@ def main() -> int:
     (JUDGE_DIR / "score_v35.json").write_text(
         json.dumps(score, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
+    title = (
+        "# P3c Held-out v3.5 — Judge Score (Human-Reviewed AI Gold)"
+        if effective_gold else
+        "# P3c Held-out v3.5 — Provisional Judge Score"
+    )
+    gold_note = (
+        "> Human-reviewed AI-consensus gold, NOT an independent human blind label. These figures "
+        "are not equivalently comparable to the v3.3 human-gold results."
+        if effective_gold else
+        "> Provisional AI-consensus gold, NOT a human blind label. These figures are not "
+        "equivalently comparable to the v3.3 human-gold results."
+    )
     lines = [
-        "# P3c Held-out v3.5 — Provisional Judge Score",
+        title,
         "",
         f"**Gold:** `{score['gold_file']}` (status {score['gold_provenance']['status']}, "
         f"evidence_class {score['gold_provenance']['evidence_class']}, "
         f"human_confirmed={score['gold_provenance']['human_confirmed']}, "
         f"effective={score['gold_provenance']['effective']}).",
         "",
-        "> Provisional AI-consensus gold, NOT a human blind label. These figures are not "
-        "equivalently comparable to the v3.3 human-gold results.",
+        gold_note,
         "",
         f"{score['scored_n']} of {score['n_layer']} N claims scored; unlabeled: "
         f"{', '.join(score['unlabeled_ids']) or 'none'}. V=100 handled by the "
