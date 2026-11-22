@@ -1,0 +1,135 @@
+# patchtst | A Time Series is Worth 64 Words: Long-term Forecasting with Transformers | 89078 chars | 24 pages
+# abbrev='PatchTST'  choose 5 result / 3 mechanism / 2 tradeoff / 3 scope / 2 own-name
+
+## result_sentences (top 30)
+[ 1] p.14   52523- 52670 score= 8.0 | For very small datasets (ILI, ETTh1, ETTh2), a reduced size of parameters is used (H = 4, D = 16 and F = 128) to mitigate the possible overfitting.
+[ 2] p.22   87555- 87745 score= 8.0 | PatchTST/42 is placed on the left for easy reference to other CI-based models. ’-’ denotes running out of GPU memory even with batch size 1, or exceeding the maximum running time (12 hours).
+[ 3] p.2     6060-  6202 score= 5.0 | By setting patch length P = 16 and stride S = 8 with L = 336, the training time is significantly reduced as much as 22 time on large datasets.
+[ 4] p.2     6916-  7156 score= 5.0 | The model achieves better MSE score (0.447) than using the data sequence containing the most recent 96 time steps (0.518), indicating that longer look-back window conveys more important information even with the same number of input tokens.
+[ 5] p.6    22480- 22645 score= 5.0 | Thus, we could use PatchTST/42 as a fair comparison to DLinear and other Transformer-based models, and PatchTST/64 to explore even better results on larger datasets.
+[ 6] p.6    22827- 23085 score= 5.0 | Quantitatively, compared with the best results that Transformer-based models can offer, PatchTST/64 achieves an overall 21.0% reduction on MSE and 16.7% reduction on MAE, while PatchTST/42 attains an overall 20.2% reduction on MSE and 16.4% reduction on MAE.
+[ 7] p.8    32779- 32945 score= 5.0 | IMP. denotes the improvement on best results of PatchTST compared to that of baselines, which is in the range of 34.5% to 48.8% on various prediction lengths. models.
+[ 8] p.13   49762- 49930 score= 5.0 | (2022) shows that by simply repeating the last value in the look-back window, the MSE loss on exchange-rate dataset can outperform or be comparable to the best results.
+[ 9] p.13   50778- 51123 score= 5.0 | The ILI dataset is much smaller than the other datasets, so a different set of parameters is applied (the default look-back windows of Transformer-based models and DLinear are L = 36 and L = 104 respectively; we run FEDformer, Autoformer and Informer for six different look-back window L ∈{24, 36, 48, 60, 104, 144} and choose the best results).
+[10] p.16   61512- 61774 score= 5.0 | Note that the default number of maximum epochs for Electricity and Traffic datasets are reduced from 100 to 20 for ablation experiments due to the huge space and time complexity of the original time series Transformer and channel independent model (no patching).
+[11] p.19   76497- 76571 score= 5.0 | In total, there are 6 different sets of model hyper-parameters to examine.
+[12] p.20   79627- 79737 score= 5.0 | For Traffic and Electricity datasets, we reduce the maximum number of epochs to 50 to save computational time.
+[13] p.5    20136- 20217 score= 4.0 | (2021) has shown that BatchNorm outperforms LayerNorm in time series Transformer.
+[14] p.2     6456-  6746 score= 3.0 | Since time series often carries heavily temporal redundant information, some previous work tried to ignore parts of data points by using downsampling or a carefully designed sparse connection of attention (Li et al., 2019) and the model still yields sufficient information to forecast well.
+[15] p.1     1594-  1784 score= 2.0 | With the rapid growth of deep learning models, the number of research works has increased significantly on this topic (Bryan & Stefan, 2021; Torres et al., 2021; Lara-Ben´ıtez et al., 2021).
+[16] p.2     6206-  6367 score= 2.0 | Capability of learning from longer look-back window: Table 1 shows that by increasing look- back window L from 96 to 336, MSE can be reduced from 0.518 to 0.397.
+[17] p.2     7474-  7573 score= 2.0 | As evident in Table 1, MSE score is further reduced from 0.397 to 0.367 with patching when L = 336.
+[18] p.3     9698-  9849 score= 2.0 | LogTrans (Li et al., 2019) uses convolutional self-attention layers with LogSparse design to capture local information and reduce the space complexity.
+[19] p.3    10988- 11238 score= 2.0 | Triformer (Cirstea et al., 2022) proposes patch attention, but the purpose is to reduce complexity by using a pseudo timestamp as the query within a patch, thus it neither treats a patch as a input unit, nor reveals the semantic importance behind it.
+[20] p.6    21151- 21444 score= 2.0 | We choose the SOTA Transformer-based models, includ- ing FEDformer (Zhou et al., 2022), Autoformer (Wu et al., 2021), Informer (Zhou et al., 2021), Pyraformer (Liu et al., 2022), LogTrans (Li et al., 2019), and a recent non-Transformer-based model DLinear (Zeng et al., 2022) as our baselines.
+[21] p.6    24269- 24420 score= 2.0 | It was proven that a two-step strategy with linear probing followed by fine-tuning can outperform only doing fine-tuning directly (Kumar et al., 2022).
+[22] p.7    30510- 30660 score= 2.0 | We observe from Table 5 that overall the fine-tuning MSE is lightly worse than pre-training and fine- tuning on the same dataset, which is reasonable.
+[23] p.8    33239- 33498 score= 2.0 | We compare our self-supervised model with BTSF (Yang & Hong, 2022), TS2Vec (Yue et al., 2022), TNC (Tonekaboni et al., 2021), and TS- TCC (Eldele et al., 2021) which are among the state-of-the-art contrastive learning representation methods for time series 2.
+[24] p.8    34293- 34474 score= 2.0 | The moti- vation of patching is natural; furthermore this technique improves the running time and memory con- sumption as shown in Table 1 due to shorter Transformer sequence input.
+[25] p.16   62355- 62543 score= 2.0 | A.4.4 INSTANCE NORMALIZATION Normalization is a technology used in many time series model to improve the forecasting perfor- mance (Kim et al., 2022; Chen et al., 2022; Zeng et al., 2022).
+[26] p.16   62770- 62879 score= 2.0 | As indicated in Table 11, instance normalization improves the forecasting performance slightly on two models.
+[27] p.1     2719-  3036 score= 1.0 | Unfortunately, regardless of the complicated design of Transformer-based models, it is shown in the recent paper (Zeng et al., 2022) that a very simple linear model can outperform all of the previous models on a variety of common benchmarks and it challenges the usefulness of Transformer for time series forecasting.
+[28] p.2     8156-  8214 score=-2.0 | Our PatchTST has achieved the best MSE (0.349) in Table 1.
+
+## mechanism_or_caption (top 30)
+[ 1] p.1      781-  1038 score= 5.0 | Patching design naturally has three-fold benefit: local semantic information is retained in the embedding; computation and memory usage of the attention maps are quadratically reduced given the same look-back window; and the model can attend longer history.
+[ 2] p.2     4870-  4981 score= 5.0 | Depending on the design of input tokens, different variants of the Transformer architecture have been proposed.
+[ 3] p.3    10359- 10572 score= 5.0 | Most of these models focus on designing novel mechanisms to reduce the complexity of original attention mechanism, thus achieving better performance on forecasting, especially when the pre- diction length is long.
+[ 4] p.3    10573- 10667 score= 5.0 | However, most of the models use point-wise attention, which ignores the importance of patches.
+[ 5] p.4    14674- 14801 score= 5.0 | This implies the memory usage and computational complexity of the attention map are quadrati- cally decreased by a factor of S.
+[ 6] p.4    15038- 15136 score= 5.0 | We use a vanilla Transformer encoder that maps the observed signals to the latent representations.
+[ 7] p.5    16400- 16556 score= 5.0 | The loss in each channel is gathered and averaged over M time series to get the overall objective loss: L = Ex 1 M PM i=1 ∥ˆx(i) L+1:L+T −x(i) L+1:L+T ∥2 2.
+[ 8] p.5    19960- 20119 score= 5.0 | This design can allow the pre-training data to contain different number of time series than the downstream data, which may not be feasible by other approaches.
+[ 9] p.6    24037- 24268 score= 5.0 | With (a), we only train the model head for 20 epochs while freezing the rest of the network; With (b), we apply linear probing for 10 epochs to update the model head and then end-to-end fine-tuning the entire network for 20 epochs.
+[10] p.7    29832- 29977 score= 5.0 | As shown in the table, on large datasets our pre-training procedure contributes a clear improvement compared to supervised training from scratch.
+[11] p.7    29978- 30153 score= 5.0 | By just fine-tuning the model head (linear probing), the fore- casting performance is already comparable with training the entire network from scratch and better than DLinear.
+[12] p.8    34096- 34292 score= 5.0 | By com- paring results with and without the design of patching / channel-independence accordingly, one can observe that both of them are important factors in improving the forecasting performance.
+[13] p.9    37211- 37420 score= 5.0 | 5 CONCLUSION AND FUTURE WORK This paper proposes an effective design of Transformer-based models for time series forecasting tasks by introducing two key components: patching and channel-independent structure.
+[14] p.11   44610- 44711 score= 5.0 | Pyraformer: Low-complexity pyramidal attention for long-range time series modeling and fore- casting.
+[15] p.14   52255- 52522 score= 5.0 | The feed forward network in Transformer encoder block consists of 2 linear layers with GELU (Hendrycks & Gimpel, 2016) activation function: one projecting the hidden representation D = 128 to a new dimension F = 256, and another layer that project it back to D = 128.
+[16] p.14   53582- 53723 score= 5.0 | Note that if the embedding layers are designed differently for each group of time series, the reshaping step will be applied after embedding.
+[17] p.19   76335- 76496 score= 5.0 | We vary the number of Transformer layers L = {3, 4, 5} and select the model dimension D = {128, 256} while the inner-layer of the feed forward network is F = 2D.
+[18] p.21   80775- 80974 score= 5.0 | In contrast, with the channel mixing approach, all the series share the same attention patterns, which may be harmful if the underlying multivariate time series carries series of different behaviors.
+[19] p.21   83615- 83740 score= 5.0 | We can further alleviate the noise by introducing smaller weights to the objective losses that associate with noisy channels.
+[20] p.21   84143- 84418 score= 5.0 | Although they are still not able to outperform PatchTST which is based on vanilla attention mechanism, we believe that more performance boost and computational reduction can be obtained with more advanced attention designs incorporating the channel-independence architecture.
+[21] p.23   87930- 88039 score= 5.0 | Attention map is calculated by averaging the attention matrices over all the heads and across all the layers.
+[22] p.23   88215- 88400 score= 5.0 | Channel-independence design allow each series to learn its own attention map for forecasting in which the pattern can be more similar for more correlated series and different otherwise.
+[23] p.1      148-   469 score= 4.0 | Nguyen2 ∗, Phanwadee Sinthong2, Jayant Kalagnanam2 1Princeton University 2IBM Research ynie@princeton.edu, nnguyen@us.ibm.com, Gift.Sinthong@ibm.com, jayant@us.ibm.com ABSTRACT We propose an efficient design of Transformer-based models for multivariate time series forecasting and self-supervised representation learning.
+[24] p.5    18660- 18739 score= 4.0 | Second, the design of the output layer for forecasting task can be troublesome.
+[25] p.10   39516- 39597 score= 4.0 | Spectral temporal graph neural network for multivariate time- series forecasting.
+[26] p.12   47392- 47475 score= 4.0 | A transformer-based framework for multivariate time series representation learning.
+[27] p.23   88040- 88117 score= 4.0 | For each time series, we show the attention map and the prediction in orange.
+[28] p.1     1039-  1222 score= 3.0 | Our channel-independent patch time series Transformer (PatchTST) can improve the long-term forecasting accuracy significantly when compared with that of SOTA Transformer-based models.
+[29] p.1     1223-  1388 score= 3.0 | We also apply our model to self-supervised pre- training tasks and attain excellent fine-tuning performance, which outperforms supervised training on large datasets.
+[30] p.1     1389-  1506 score= 3.0 | Transferring of masked pre-trained repre- sentation on one dataset to others also produces SOTA forecasting accuracy.
+
+## tradeoff_or_condition (top 30)
+[ 1] p.9    36703- 36835 score= 5.5 | PatchTST means supervised PatchTST/42. ’-’ in table means the model runs out of GPU memory (NVIDIA A40 48GB) even with batch size 1.
+[ 2] p.17   65691- 65814 score= 5.5 | The best results are in bold. ’-’ in table means the model runs out of GPU memory (NVIDIA A40 48GB) even with batch size 1.
+[ 3] p.22   87555- 87745 score= 5.5 | PatchTST/42 is placed on the left for easy reference to other CI-based models. ’-’ denotes running out of GPU memory even with batch size 1, or exceeding the maximum running time (12 hours).
+[ 4] p.1      781-  1038 score= 4.5 | Patching design naturally has three-fold benefit: local semantic information is retained in the embedding; computation and memory usage of the attention maps are quadratically reduced given the same look-back window; and the model can attend longer history.
+[ 5] p.1     3319-  3492 score= 4.5 | However, a single time step does not have semantic meaning like a word in a sentence, thus extracting local semantic information is essential in analyzing their connections.
+[ 6] p.2     5737-  5894 score= 4.5 | Without pre-processing, N will have the same value as input sequence length L, which becomes a primary bottleneck of computation time and memory in practice.
+[ 7] p.3    10573- 10667 score= 4.5 | However, most of the models use point-wise attention, which ignores the importance of patches.
+[ 8] p.4    14674- 14801 score= 4.5 | This implies the memory usage and computational complexity of the attention map are quadrati- cally decreased by a factor of S.
+[ 9] p.5    18086- 18205 score= 4.5 | However, there are two potential issues with this setting: First, masking is applied at the level of single time steps.
+[10] p.5    18740- 18985 score= 4.5 | Given the repre- sentation vectors zt ∈RD corresponding to all L time steps, mapping these vectors to the output containing M variables each with prediction horizon T via a linear map requires a parameter matrix W of dimension (L · D) × (M · T).
+[11] p.11   44249- 44349 score= 4.5 | Enhancing the locality and breaking the memory bottleneck of transformer on time series forecasting.
+[12] p.13   49379- 49526 score= 4.5 | However, financial datasets generally have different prop- erties compared to time series datasets in other fields, for example the predictability.
+[13] p.14   52785- 53018 score= 4.5 | A.1.5 IMPLEMENTATION DETAILS Although PatchTST processes channels in parallel which has to make multiple copies of the Trans- former’s weights, the computation can be implemented efficiently and does not require any special operator.
+[14] p.16   62880- 63012 score= 4.5 | However, even without instance normalization operator, PatchTST still outperforms other Transformer methods on most of the datasets.
+[15] p.18   69126- 69360 score= 4.5 | Although the models perform slightly better with instance normalization, compared to other Transformer models, the proposed approach achieve significantly better forecasting on most of the datasets even without instance normalization.
+[16] p.19   76149- 76334 score= 4.5 | A.6.2 RESULTS WITH DIFFERENT MODEL PARAMETERS To see whether PatchTST is sensitive to the choice of Transformer settings, we perform another ex- periments with varying model parameters.
+[17] p.21   84143- 84418 score= 4.5 | Although they are still not able to outperform PatchTST which is based on vanilla attention mechanism, we believe that more performance boost and computational reduction can be obtained with more advanced attention designs incorporating the channel-independence architecture.
+[18] p.2     6368-  6455 score= 3.5 | However, simply extending L comes at the cost of larger memory and computational usage.
+[19] p.13   50388- 50460 score= 3.5 | However, this can possibly lead to an under-estimation of the baselines.
+[20] p.3    11799- 12009 score= 2.5 | However, although people have made attempts on Transformer-based models like time series Transformer (TST) (Zerveas et al., 2021) and TS-TCC (Eldele et al., 2021), the potential is still not fully realized yet.
+[21] p.8    34293- 34474 score= 2.5 | The moti- vation of patching is natural; furthermore this technique improves the running time and memory con- sumption as shown in Table 1 due to shorter Transformer sequence input.
+[22] p.8    34936- 35056 score= 2.5 | However, as argued in (Zeng et al., 2022), this phenomenon hasn’t been observed in most of the Transformer-based models.
+[23] p.13   51570- 51766 score= 2.5 | However, they are demonstrated to be not as effective as Transformer- based models in long-term forecasting tasks (Zhou et al., 2021; Wu et al., 2021), thus we don’t include them in our baselines.
+[24] p.4    14802- 15016 score= 1.5 | Thus constrained on the training time and GPU memory, patch design can allow the model to see the longer historical sequence, which can significantly improve the forecasting performance, as demonstrated in Table 1.
+[25] p.20   80020- 80071 score= 0.5 | However, this is contrast to what we have observed.
+[26] p.21   82800- 83205 score=-1.5 | Furthermore, we would like to comment on a few additional technical advantages of channel- independence: (1) Possibility of learning spatial correlations across series: Although we haven’t focused on this research in our paper, the channel-independence design can be naturally extended to learn cross-channel relationships by using methods like graph neural networks (Cao et al., 2020; Chen et al., 2021).
+
+## scope_statements (top 30)
+[ 1] p.2     6060-  6202 score= 5.0 | By setting patch length P = 16 and stride S = 8 with L = 336, the training time is significantly reduced as much as 22 time on large datasets.
+[ 2] p.2     6747-  6915 score= 5.0 | We study the case when L = 380 and the time series is sampled every 4 steps with the last point added to sequence, resulting in the number of input tokens being N = 96.
+[ 3] p.6    20338- 20507 score= 5.0 | We evaluate the performance of our proposed PatchTST on 8 popular datasets, including Weather, Traffic, Electricity, ILI and 4 ETT datasets (ETTh1, ETTh2, ETTm1, ETTm2).
+[ 4] p.6    21445- 21636 score= 5.0 | All of the models are following the same experimental setup with prediction length T ∈{24, 36, 48, 60} for ILI dataset and T ∈{96, 192, 336, 720} for other datasets as in the original papers.
+[ 5] p.6    22480- 22645 score= 5.0 | Thus, we could use PatchTST/42 as a fair comparison to DLinear and other Transformer-based models, and PatchTST/64 to explore even better results on larger datasets.
+[ 6] p.6    23334- 23485 score= 5.0 | 4.2 REPRESENTATION LEARNING In this section, we conduct experiments with masked self-supervised learning where we set the patches to be non-overlapped.
+[ 7] p.6    23486- 23654 score= 5.0 | Otherwise stated, across all representation learning experiments the input sequence length is chosen to be 512 and patch size is set to 12, which results in 42 patches.
+[ 8] p.6    23740- 23840 score= 5.0 | We first apply self-supervised pre-training on the datasets mentioned in Section 4.1 for 100 epochs.
+[ 9] p.7    28062- 28166 score= 5.0 | We use prediction lengths T ∈{24, 36, 48, 60} for ILI dataset and T ∈{96, 192, 336, 720} for the others.
+[10] p.8    32520- 32717 score= 5.0 | Column name transferred implies pre- training PatchTST on Traffic dataset and transferring the representation to ETTh1, while self- supervised implies both pre-training and linear probing on ETTh1.
+[11] p.8    32779- 32945 score= 5.0 | IMP. denotes the improvement on best results of PatchTST compared to that of baselines, which is in the range of 34.5% to 48.8% on various prediction lengths. models.
+[12] p.8    33499- 33700 score= 5.0 | We test the forecasting performance on ETTh1 dataset, where we only apply linear probing after the learned representation is obtained (only fine-tune the last linear layer) to make the comparison fair.
+[13] p.9    37110- 37210 score= 5.0 | We use supervised PatchTST/42 and other open-source Transformer-based baselines for this experiment.
+[14] p.13   48545- 48649 score= 5.0 | Weather3 dataset collects 21 meteorological indicators in Germany, such as humidity and air temperature.
+[15] p.13   48650- 48749 score= 5.0 | Traffic4 dataset records the road occupancy rates from different sensors on San Francisco freeways.
+[16] p.13   48840- 48940 score= 5.0 | ILI6 dataset collects the number of patients and influenza-like illness ratio in a weekly frequency.
+[17] p.13   48941- 49165 score= 5.0 | ETT7 (Electricity Transformer Temperature) datasets are collected from two different electric transformers labeled with 1 and 2, and each of them contains 2 different resolutions (15 minutes and 1 hour) denoted with m and h.
+[18] p.13   49237- 49378 score= 5.0 | There is an additional Exchange-rate8 dataset mentioned in the original paper, which is the daily exchange-rate of eight different countries.
+[19] p.13   49634- 49743 score= 5.0 | Rossi (2013) argues that the toughest benchmark for exchange-rate forecasting is a random walk without drift.
+[20] p.13   49762- 49930 score= 5.0 | (2022) shows that by simply repeating the last value in the look-back window, the MSE loss on exchange-rate dataset can outperform or be comparable to the best results.
+[21] p.14   52523- 52670 score= 5.0 | For very small datasets (ILI, ETTh1, ETTh2), a reduced size of parameters is used (H = 4, D = 16 and F = 128) to mitigate the possible overfitting.
+[22] p.14   54146- 54248 score= 5.0 | Here, we predict 192 steps ahead on Weather and Eletricity datasets and 60 steps ahead on ILI dataset.
+[23] p.15   57353- 57458 score= 5.0 | The ideal patch length may depend on the dataset, but P between {8, 16} seems to be general good numbers.
+[24] p.16   61512- 61774 score= 5.0 | Note that the default number of maximum epochs for Electricity and Traffic datasets are reduced from 100 to 20 for ablation experiments due to the huge space and time complexity of the original time series Transformer and channel independent model (no patching).
+[25] p.20   79627- 79737 score= 5.0 | For Traffic and Electricity datasets, we reduce the maximum number of epochs to 50 to save computational time.
+[26] p.1     1223-  1388 score= 4.0 | We also apply our model to self-supervised pre- training tasks and attain excellent fine-tuning performance, which outperforms supervised training on large datasets.
+[27] p.1     1389-  1506 score= 4.0 | Transferring of masked pre-trained repre- sentation on one dataset to others also produces SOTA forecasting accuracy.
+[28] p.1     1785-  2074 score= 4.0 | Deep models have shown excellent performance not only on forecasting tasks, but also on representation learning where abstract rep- resentation can be extracted and transferred to various downstream tasks such as classification and anomaly detection to attain state-of-the-art performance.
+[29] p.2     4314-  4381 score= 4.0 | Down-sampled means sampling every 4 step and adding the last value.
+[30] p.2     4382-  4499 score= 4.0 | All the results are from supervised training except the best result which uses self-supervised learning. from series.
+
+## own_name_sentences (top 30)
+[ 1] p.1     1223-  1388 score= 4.5 | We also apply our model to self-supervised pre- training tasks and attain excellent fine-tuning performance, which outperforms supervised training on large datasets.
+[ 2] p.9    37540- 37729 score= 4.5 | We not only show that our model outperforms other baselines in supervised learning, but also prove its promising capability in self-supervised representation learning and transfer learning.
+[ 3] p.9    37730- 37894 score= 4.5 | Our model exhibits the potential to be the based model for future work of Transformer-based fore- casting and be a building block for time series foundation models.
+[ 4] p.15   57800- 57988 score= 4.5 | Generally speaking, our model gains performance improvement with increasing look-back window, which show the effectiveness of our model in learning information from longer receptive field.
+[ 5] p.16   62544- 62641 score= 4.5 | In this experiment, we perform analysis on the effect of the instance normalization in our model.
+[ 6] p.18   69126- 69360 score= 4.5 | Although the models perform slightly better with instance normalization, compared to other Transformer models, the proposed approach achieve significantly better forecasting on most of the datasets even without instance normalization.
+[ 7] p.18   70273- 70402 score= 4.5 | It is clear that the variances are considerably small which indicates the robustness against choice of random seeds of our model.
+[ 8] p.15   57033- 57219 score= 2.5 | One observation from Figure 4 is that MSE scores don’t vary significantly with different choices of P, which indicate the robustness of our model against the patch length hyperparameter.
+[ 9] p.6    22773- 22826 score= 0.5 | Overall, our model outper- form all baseline methods.

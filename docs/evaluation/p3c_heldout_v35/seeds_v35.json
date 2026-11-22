@@ -1,0 +1,2166 @@
+{
+ "schema": "p3c-v35-seeds",
+ "seed_count": 12,
+ "anchor_count": 180,
+ "bucket_totals": {
+  "result_sentences": 60,
+  "mechanism_or_caption": 36,
+  "tradeoff_or_condition": 24,
+  "scope_statements": 36,
+  "own_name_sentences": 24
+ },
+ "generator": "work/build_seeds_v35.py",
+ "picks_sha256": "188e89e4ac692da5ffcee1ae59e4bc6484c0174b7b4c9deeaf184d949492bec8",
+ "errors": [],
+ "warnings": [],
+ "seeds": [
+  {
+   "slug": "colbertv2",
+   "title": "ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction",
+   "method_abbrev": "ColBERTv2",
+   "title_contains_abbrev": true,
+   "domain": "information retrieval",
+   "task": "dense passage retrieval",
+   "venue": "NAACL 2022",
+   "year": 2022,
+   "arxiv_id": "2112.01488",
+   "source_url": "https://arxiv.org/abs/2112.01488",
+   "pdf_path": "docs/evaluation/p3c_heldout_v35/pdfs/colbertv2.pdf",
+   "pdf_sha256": "46e0a2712eabf9e0b9486120356a2110f65516fa7e0d75c35e9ee3eef9ea78c0",
+   "pdf_bytes": 1081592,
+   "pages": 20,
+   "text_path": "docs/evaluation/p3c_heldout_v35/text/colbertv2.txt",
+   "text_chars": 86499,
+   "text_sha256": "b840fd73e9e13af22415539cdca1f031cd546e12d7d532e7aabf0193521ae37f",
+   "result_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "We observe that ColBERTv2 outperforms BM25, vanilla ColBERT, and SPLADEv2 across the three query sets, with improvements of up to 4.6 points over SPLADEv2.",
+     "text": "We observe that ColBERTv2 outperforms BM25, vanilla ColBERT, and SPLADEv2 across the three query sets, with improvements of up to 4.6 points over SPLADEv2.",
+     "char_start": 37360,
+     "char_end": 37515,
+     "locator": "p.9",
+     "has_number": true,
+     "length": 155
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Similar to the Wikipedia-OpenQA results, we find that ColBERTv2 outperforms the baselines across all topics for both query types, im- proving upon SPLADEv2 and RocketQAv2 by up to 3.7 and 8.1 points, respectively.",
+     "text": "Similar to the Wikipedia-OpenQA results, we find that ColBERTv2 outperforms the baselines across all topics for both query types, im- proving upon SPLADEv2 and RocketQAv2 by up to 3.7 and 8.1 points, respectively.",
+     "char_start": 38248,
+     "char_end": 38461,
+     "locator": "p.9",
+     "has_number": true,
+     "length": 213
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Whereas ColBERT requires 154 GiB to store the index for MS MARCO, ColBERTv2 only requires 16 GiB or 25 GiB when compressing embeddings to 1 or 2 bit(s) per dimension, respec- tively, resulting in compression ratios of 6–10×.",
+     "text": "Whereas ColBERT requires 154 GiB to store the index for MS MARCO, ColBERTv2 only requires 16 GiB or 25 GiB when compressing embeddings to 1 or 2 bit(s) per dimension, respec- tively, resulting in compression ratios of 6–10×.",
+     "char_start": 39042,
+     "char_end": 39266,
+     "locator": "p.9",
+     "has_number": true,
+     "length": 224
+    },
+    {
+     "mode": "sentence",
+     "anchor": "In particular, when ap- plied to a vanilla ColBERT model on MS MARCO whose MRR@10 is 36.2% and Recall@50 is 82.1%, the quality of the model with 2-bit compres- sion is 36.2% MRR@10 and 82.3% Recall@50.",
+     "text": "In particular, when ap- plied to a vanilla ColBERT model on MS MARCO whose MRR@10 is 36.2% and Recall@50 is 82.1%, the quality of the model with 2-bit compres- sion is 36.2% MRR@10 and 82.3% Recall@50.",
+     "char_start": 69122,
+     "char_end": 69323,
+     "locator": "p.15",
+     "has_number": true,
+     "length": 201
+    },
+    {
+     "mode": "sentence",
+     "anchor": "On the NQ dev set, ColBERT-QA’s suc- cess@5 (success@20) dropped only marginally from 75.3% (84.3%) to 74.3% (84.2%) and its downstream Open-QA answer exact match dropped from 47.9% to 47.7%, when using 2-bit compression for retrieval and using the same check- points of ColBERT-QA otherwise.",
+     "text": "On the NQ dev set, ColBERT-QA’s suc- cess@5 (success@20) dropped only marginally from 75.3% (84.3%) to 74.3% (84.2%) and its downstream Open-QA answer exact match dropped from 47.9% to 47.7%, when using 2-bit compression for retrieval and using the same check- points of ColBERT-QA otherwise.",
+     "char_start": 69701,
+     "char_end": 69993,
+     "locator": "p.15",
+     "has_number": true,
+     "length": 292
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "mode": "sentence",
+     "anchor": "In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compres- sion mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction.",
+     "text": "In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compres- sion mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction.",
+     "char_start": 815,
+     "char_end": 1040,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 225
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We propose ColBERTv2, a retriever that com- bines denoised supervision and residual com- pression, leveraging the token-level decom- position of late interaction to achieve high robustness with a reduced space footprint.",
+     "text": "We propose ColBERTv2, a retriever that com- bines denoised supervision and residual com- pression, leveraging the token-level decom- position of late interaction to achieve high robustness with a reduced space footprint.",
+     "char_start": 5875,
+     "char_end": 6095,
+     "locator": "p.2",
+     "has_number": true,
+     "length": 220
+    },
+    {
+     "mode": "sentence",
+     "anchor": "To reduce memory consumption, we apply k-means clustering to the embeddings produced by invoking our BERT encoder over only a sample of all passages, proportional to the square root of the collection size, an approach we found to perform well in practice.",
+     "text": "To reduce memory consumption, we apply k-means clustering to the embeddings produced by invoking our BERT encoder over only a sample of all passages, proportional to the square root of the collection size, an approach we found to perform well in practice.",
+     "char_start": 19203,
+     "char_end": 19458,
+     "locator": "p.5",
+     "has_number": false,
+     "length": 255
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "mode": "sentence",
+     "anchor": "While ColBERTv2 is efficient in terms of latency and storage at inference time, we suspect that un- der extreme resource constraints, simpler model de- signs like SPLADEv2 or RocketQAv2 could lend themselves to easier-to-optimize environments.",
+     "text": "While ColBERTv2 is efficient in terms of latency and storage at inference time, we suspect that un- der extreme resource constraints, simpler model de- signs like SPLADEv2 or RocketQAv2 could lend themselves to easier-to-optimize environments.",
+     "char_start": 42859,
+     "char_end": 43102,
+     "locator": "p.10",
+     "has_number": true,
+     "length": 243
+    },
+    {
+     "mode": "sentence",
+     "anchor": "This added expressivity comes at a cost: existing late interaction systems impose an order-of-magnitude larger space footprint than single-vector models, as they must store billions of small vectors for Web-scale collections.",
+     "text": "This added expressivity comes at a cost: existing late interaction systems impose an order-of-magnitude larger space footprint than single-vector models, as they must store billions of small vectors for Web-scale collections.",
+     "char_start": 2773,
+     "char_end": 2998,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 225
+    }
+   ],
+   "scope_statements": [
+    {
+     "mode": "sentence",
+     "anchor": "We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6–10×.",
+     "text": "We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6–10×.",
+     "char_start": 1041,
+     "char_end": 1246,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 205
+    },
+    {
+     "mode": "sentence",
+     "anchor": "On 22 of 28 out-of-domain tests, ColBERTv2 achieves the highest quality, outper- forming the next best retriever by up to 8% relative gain, while using its compressed representations.",
+     "text": "On 22 of 28 out-of-domain tests, ColBERTv2 achieves the highest quality, outper- forming the next best retriever by up to 8% relative gain, while using its compressed representations.",
+     "char_start": 5643,
+     "char_end": 5826,
+     "locator": "p.2",
+     "has_number": true,
+     "length": 183
+    },
+    {
+     "mode": "sentence",
+     "anchor": "5 Evaluation We now evaluate ColBERTv2 on passage retrieval tasks, testing its quality within the training domain (§5.1) as well as outside the training domain in zero-shot settings (§5.2).",
+     "text": "5 Evaluation We now evaluate ColBERTv2 on passage retrieval tasks, testing its quality within the training domain (§5.1) as well as outside the training domain in zero-shot settings (§5.2).",
+     "char_start": 28773,
+     "char_end": 28962,
+     "locator": "p.7",
+     "has_number": true,
+     "length": 189
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "In our approach, each representation is already a ma- trix that is naturally divided into a number of small vectors (one per token).",
+     "text": "In our approach, each representation is already a ma- trix that is naturally divided into a number of small vectors (one per token).",
+     "char_start": 18082,
+     "char_end": 18214,
+     "locator": "p.5",
+     "has_number": false,
+     "length": 132
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We expect our approach to work effectively for other languages and when all models are trained using other, smaller training set (e.g., NaturalQuestions), but we leave such tests to future work.",
+     "text": "We expect our approach to work effectively for other languages and when all models are trained using other, smaller training set (e.g., NaturalQuestions), but we leave such tests to future work.",
+     "char_start": 43616,
+     "char_end": 43810,
+     "locator": "p.10",
+     "has_number": false,
+     "length": 194
+    }
+   ]
+  },
+  {
+   "slug": "cql",
+   "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+   "method_abbrev": "CQL",
+   "title_contains_abbrev": false,
+   "domain": "reinforcement learning",
+   "task": "offline reinforcement learning",
+   "venue": "NeurIPS 2020",
+   "year": 2020,
+   "arxiv_id": "2006.04779",
+   "source_url": "https://arxiv.org/abs/2006.04779",
+   "pdf_path": "docs/evaluation/p3c_heldout_v35/pdfs/cql.pdf",
+   "pdf_sha256": "2bae51a0b45635ab714df39446cd656a9f4f1c503f512d6d0ce1eec3198d1716",
+   "pdf_bytes": 1632504,
+   "pages": 31,
+   "text_path": "docs/evaluation/p3c_heldout_v35/text/cql.txt",
+   "text_chars": 111510,
+   "text_sha256": "0da5c6f9ae56cde8f23fac0bed84d123f5c6115bab109e45767c9f0da417f112",
+   "result_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "CQL outperforms prior methods by as much as 2-5x on many benchmark tasks, and is the only method that can outperform simple behavioral cloning on a number of realistic datasets collected from human interaction.",
+     "text": "CQL outperforms prior methods by as much as 2-5x on many benchmark tasks, and is the only method that can outperform simple behavioral cloning on a number of realistic datasets collected from human interaction.",
+     "char_start": 5365,
+     "char_end": 5575,
+     "locator": "p.2",
+     "has_number": true,
+     "length": 210
+    },
+    {
+     "mode": "sentence",
+     "anchor": "However, on datasets that combine multiple policies (“-mixed”, “-medium-expert” and “-random-expert”), that are more likely to be common in practical datasets, CQL outperforms prior methods by large margins, sometimes as much as 2-3x.",
+     "text": "However, on datasets that combine multiple policies (“-mixed”, “-medium-expert” and “-random-expert”), that are more likely to be common in practical datasets, CQL outperforms prior methods by large margins, sometimes as much as 2-3x.",
+     "char_start": 30789,
+     "char_end": 31023,
+     "locator": "p.7",
+     "has_number": true,
+     "length": 234
+    },
+    {
+     "mode": "sentence",
+     "anchor": "attaining scores that are 2-9x those of the next best offline RL method",
+     "text": "As shown in Table 2, CQL variants are the only methods that improve over BC, attaining scores that are 2-9x those of the next best offline RL method.",
+     "char_start": 32687,
+     "char_end": 32836,
+     "locator": "p.8",
+     "has_number": true,
+     "length": 149
+    },
+    {
+     "mode": "sentence",
+     "anchor": "attaining over 40% success rate on all tasks",
+     "text": "As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks.",
+     "char_start": 35347,
+     "char_end": 35520,
+     "locator": "p.9",
+     "has_number": true,
+     "length": 173
+    },
+    {
+     "mode": "sentence",
+     "anchor": "exceeding their final returns by 2-5x",
+     "text": "In many cases, the performance of CQL is substantially better than the best-performing prior methods, exceeding their final returns by 2-5x.",
+     "char_start": 40070,
+     "char_end": 40210,
+     "locator": "p.10",
+     "has_number": true,
+     "length": 140
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "mode": "sentence",
+     "anchor": "In this paper, we propose conservative Q-learning (CQL), which aims to address these limitations by learning a conservative Q-function such that the expected value of a policy under this Q-function lower-bounds its true value.",
+     "text": "In this paper, we propose conservative Q-learning (CQL), which aims to address these limitations by learning a conservative Q-function such that the expected value of a policy under this Q-function lower-bounds its true value.",
+     "char_start": 777,
+     "char_end": 1003,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 226
+    },
+    {
+     "mode": "sentence",
+     "anchor": "In practice, CQL augments the standard Bellman error objective with a simple Q-value regularizer which is straightforward to implement on top of existing deep Q-learning and actor-critic implementations.",
+     "text": "In practice, CQL augments the standard Bellman error objective with a simple Q-value regularizer which is straightforward to implement on top of existing deep Q-learning and actor-critic implementations.",
+     "char_start": 1199,
+     "char_end": 1402,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 203
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Because we are interested in preventing overestimation of the policy value, we learn a conservative, lower-bound Q-function by additionally minimizing Q-values alongside a standard Bellman error objective.",
+     "text": "Because we are interested in preventing overestimation of the policy value, we learn a conservative, lower-bound Q-function by additionally minimizing Q-values alongside a standard Bellman error objective.",
+     "char_start": 9620,
+     "char_end": 9825,
+     "locator": "p.3",
+     "has_number": false,
+     "length": 205
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "mode": "sentence",
+     "anchor": "However, we found that τ = 2.0, led to a huge increase in the value of α (sometimes upto the order of millions), and as a result, highly underestimated Q-functions on all domains (sometimes upto the order of -1e6).",
+     "text": "However, we found that τ = 2.0, led to a huge increase in the value of α (sometimes upto the order of millions), and as a result, highly underestimated Q-functions on all domains (sometimes upto the order of -1e6).",
+     "char_start": 105492,
+     "char_end": 105706,
+     "locator": "p.29",
+     "has_number": true,
+     "length": 214
+    },
+    {
+     "mode": "sentence",
+     "anchor": "These D4RL tasks require composing parts of suboptimal trajectories to form more optimal policies for reaching goals on a MuJoco Ant robot.",
+     "text": "These D4RL tasks require composing parts of suboptimal trajectories to form more optimal policies for reaching goals on a MuJoco Ant robot.",
+     "char_start": 34476,
+     "char_end": 34615,
+     "locator": "p.8",
+     "has_number": true,
+     "length": 139
+    }
+   ],
+   "scope_statements": [
+    {
+     "mode": "sentence",
+     "anchor": "6 Experimental Evaluation We compare CQL to prior offline RL methods on a range of domains and dataset compositions, including continuous and discrete action spaces, state observations of varying dimensionality, and high-dimensional image inputs.",
+     "text": "6 Experimental Evaluation We compare CQL to prior offline RL methods on a range of domains and dataset compositions, including continuous and discrete action spaces, state observations of varying dimensionality, and high-dimensional image inputs.",
+     "char_start": 29887,
+     "char_end": 30133,
+     "locator": "p.7",
+     "has_number": true,
+     "length": 246
+    },
+    {
+     "mode": "sentence",
+     "anchor": "The goal is to control a 9-DoF robot to manipulate multiple objects (microwave, kettle, etc.) sequentially, in a single episode to reach a desired configuration, with only sparse 0-1 completion reward for every object that attains the target configuration.",
+     "text": "The goal is to control a 9-DoF robot to manipulate multiple objects (microwave, kettle, etc.) sequentially, in a single episode to reach a desired configuration, with only sparse 0-1 completion reward for every object that attains the target configuration.",
+     "char_start": 34902,
+     "char_end": 35158,
+     "locator": "p.8",
+     "has_number": true,
+     "length": 256
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We also present an empirical analysis to show that Theorem 3.4, that CQL is gap-expanding, holds in practice in Appendix B, and present an ablation study on various design choices used in CQL in Appendix G.",
+     "text": "We also present an empirical analysis to show that Theorem 3.4, that CQL is gap-expanding, holds in practice in Appendix B, and present an ablation study on various design choices used in CQL in Appendix G.",
+     "char_start": 39514,
+     "char_end": 39720,
+     "locator": "p.9",
+     "has_number": true,
+     "length": 206
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "The key idea behind our method is to minimize values under an appropriately chosen distribution over state-action tuples, and then further tighten this bound by also incorporating a maximization term over the data distribution.",
+     "text": "The key idea behind our method is to minimize values under an appropriately chosen distribution over state-action tuples, and then further tighten this bound by also incorporating a maximization term over the data distribution.",
+     "char_start": 3979,
+     "char_end": 4206,
+     "locator": "p.2",
+     "has_number": false,
+     "length": 227
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We also empirically demonstrate the robustness of our approach to Q-function estimation error.",
+     "text": "We also empirically demonstrate the robustness of our approach to Q-function estimation error.",
+     "char_start": 4749,
+     "char_end": 4843,
+     "locator": "p.2",
+     "has_number": false,
+     "length": 94
+    }
+   ]
+  },
+  {
+   "slug": "ddpm",
+   "title": "Denoising Diffusion Probabilistic Models",
+   "method_abbrev": "DDPM",
+   "title_contains_abbrev": false,
+   "domain": "generative modeling",
+   "task": "image generation with diffusion models",
+   "venue": "NeurIPS 2020",
+   "year": 2020,
+   "arxiv_id": "2006.11239",
+   "source_url": "https://arxiv.org/abs/2006.11239",
+   "pdf_path": "docs/evaluation/p3c_heldout_v35/pdfs/ddpm.pdf",
+   "pdf_sha256": "aee5e07a802e8dfd2a386374c94fd61d1d056cb7e1e0fec4f28e8120ff5d8505",
+   "pdf_bytes": 10267274,
+   "pages": 25,
+   "text_path": "docs/evaluation/p3c_heldout_v35/text/ddpm.txt",
+   "text_chars": 54361,
+   "text_sha256": "781ac6dc044ad273f64697ecbc7e087573d551d87f4afbc9fbb41d0866079ba8",
+   "result_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.",
+     "text": "On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.",
+     "char_start": 736,
+     "char_end": 852,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 116
+    },
+    {
+     "mode": "sentence",
+     "anchor": "With our FID score of 3.17, our unconditional model achieves better sample quality than most models in the literature, including class conditional models.",
+     "text": "With our FID score of 3.17, our unconditional model achieves better sample quality than most models in the literature, including class conditional models.",
+     "char_start": 15992,
+     "char_end": 16146,
+     "locator": "p.5",
+     "has_number": true,
+     "length": 154
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Our FID score is computed with respect to the training set, as is standard practice; when we compute it with respect to the test set, the score is 5.24, which is still better than many of the training set FID scores in the literature.",
+     "text": "Our FID score is computed with respect to the training set, as is standard practice; when we compute it with respect to the test set, the score is 5.24, which is still better than many of the training set FID scores in the literature.",
+     "char_start": 16147,
+     "char_end": 16381,
+     "locator": "p.5",
+     "has_number": true,
+     "length": 234
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Our CIFAR model trains at 21 steps per second at batch size 128 (10.6 hours to train to completion at 800k steps), and sampling a batch of 256 images takes 17 seconds.",
+     "text": "Our CIFAR model trains at 21 steps per second at batch size 128 (10.6 hours to train to completion at 800k steps), and sampling a batch of 256 images takes 17 seconds.",
+     "char_start": 46564,
+     "char_end": 46731,
+     "locator": "p.14",
+     "has_number": true,
+     "length": 167
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We also trained a larger variant of the LSUN Bedroom model with approximately 256 million parameters by increasing filter count.",
+     "text": "We also trained a larger variant of the LSUN Bedroom model with approximately 256 million parameters by increasing filter count.",
+     "char_start": 46372,
+     "char_end": 46500,
+     "locator": "p.14",
+     "has_number": true,
+     "length": 128
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "mode": "sentence",
+     "anchor": "To guide our choices, we establish a new explicit connection between diffusion models and denoising score matching (Section 3.2) that leads to a simplified, weighted variational bound objective for diffusion models (Section 3.4).",
+     "text": "To guide our choices, we establish a new explicit connection between diffusion models and denoising score matching (Section 3.2) that leads to a simplified, weighted variational bound objective for diffusion models (Section 3.4).",
+     "char_start": 6897,
+     "char_end": 7126,
+     "locator": "p.3",
+     "has_number": true,
+     "length": 229
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Second, to represent the mean µθ(xt, t), we propose a specific parameterization motivated by the following analysis of Lt.",
+     "text": "Second, to represent the mean µθ(xt, t), we propose a specific parameterization motivated by the following analysis of Lt.",
+     "char_start": 8140,
+     "char_end": 8262,
+     "locator": "p.3",
+     "has_number": false,
+     "length": 122
+    },
+    {
+     "mode": "sentence",
+     "anchor": "The complete sampling procedure, Algorithm 2, resembles Langevin dynamics with ϵθ as a learned gradient of the data density.",
+     "text": "The complete sampling procedure, Algorithm 2, resembles Langevin dynamics with ϵθ as a learned gradient of the data density.",
+     "char_start": 9704,
+     "char_end": 9828,
+     "locator": "p.4",
+     "has_number": true,
+     "length": 124
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "mode": "sentence",
+     "anchor": "However, we found it beneficial to sample quality (and simpler to implement) to train on the following variant of the variational bound: Lsimple(θ) := Et,x0,ϵ h ϵ −ϵθ(√¯αtx0 + √ 1 −¯αtϵ, t) 2i (14) where t is uniform between 1 and T.",
+     "text": "However, we found it beneficial to sample quality (and simpler to implement) to train on the following variant of the variational bound: Lsimple(θ) := Et,x0,ϵ h ϵ −ϵθ(√¯αtx0 + √ 1 −¯αtϵ, t) 2i (14) where t is uniform between 1 and T.",
+     "char_start": 13553,
+     "char_end": 13786,
+     "locator": "p.5",
+     "has_number": true,
+     "length": 233
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Despite their sample quality, our models do not have competitive log likelihoods compared to other likelihood-based models (our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce for energy based models and score matching [11, 55]).",
+     "text": "Despite their sample quality, our models do not have competitive log likelihoods compared to other likelihood-based models (our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce for energy based models and score matching [11, 55]).",
+     "char_start": 3332,
+     "char_end": 3644,
+     "locator": "p.2",
+     "has_number": true,
+     "length": 312
+    }
+   ],
+   "scope_statements": [
+    {
+     "mode": "sentence",
+     "anchor": "1 Introduction Deep generative models of all kinds have recently exhibited high quality samples in a wide variety of data modalities.",
+     "text": "1 Introduction Deep generative models of all kinds have recently exhibited high quality samples in a wide variety of data modalities.",
+     "char_start": 1002,
+     "char_end": 1135,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 133
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Moreover, the Gaussian diffusion length is not restricted to equal the data dimension; for instance, we use T = 1000, which is less than the dimension of the 32 × 32 × 3 or 256 × 256 × 3 images in our experiments.",
+     "text": "Moreover, the Gaussian diffusion length is not restricted to equal the data dimension; for instance, we use T = 1000, which is less than the dimension of the 32 × 32 × 3 or 256 × 256 × 3 images in our experiments.",
+     "char_start": 23255,
+     "char_end": 23468,
+     "locator": "p.8",
+     "has_number": true,
+     "length": 213
+    },
+    {
+     "mode": "sentence",
+     "anchor": "As many large datasets are collected from the internet by automated systems, it can be difficult to remove these biases, especially when the images are unlabeled.",
+     "text": "As many large datasets are collected from the internet by automated systems, it can be difficult to remove these biases, especially when the images are unlabeled.",
+     "char_start": 27781,
+     "char_end": 27943,
+     "locator": "p.9",
+     "has_number": false,
+     "length": 162
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "Ultimately, our model design is justified by simplicity and empirical results (Section 4).",
+     "text": "Ultimately, our model design is justified by simplicity and empirical results (Section 4).",
+     "char_start": 7127,
+     "char_end": 7217,
+     "locator": "p.3",
+     "has_number": true,
+     "length": 90
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Progressive lossy compression We can probe further into the rate-distortion behavior of our model by introducing a progressive lossy code that mirrors the form of Eq.",
+     "text": "Progressive lossy compression We can probe further into the rate-distortion behavior of our model by introducing a progressive lossy code that mirrors the form of Eq.",
+     "char_start": 18997,
+     "char_end": 19163,
+     "locator": "p.6",
+     "has_number": false,
+     "length": 166
+    }
+   ]
+  },
+  {
+   "slug": "bytetrack",
+   "title": "ByteTrack: Multi-Object Tracking by Associating Every Detection Box",
+   "method_abbrev": "ByteTrack",
+   "title_contains_abbrev": true,
+   "domain": "computer vision",
+   "task": "multi-object tracking",
+   "venue": "ECCV 2022",
+   "year": 2022,
+   "arxiv_id": "2110.06864",
+   "source_url": "https://arxiv.org/abs/2110.06864",
+   "pdf_path": "docs/evaluation/p3c_heldout_v35/pdfs/bytetrack.pdf",
+   "pdf_sha256": "772e647095359c8f0db537b04dd41c48e77c17edf83a6d17f7e22dadac0261ad",
+   "pdf_bytes": 8638055,
+   "pages": 14,
+   "text_path": "docs/evaluation/p3c_heldout_v35/text/bytetrack.txt",
+   "text_chars": 64708,
+   "text_sha256": "ff09219f0cd7b789963985e9c7d0763a80eef5567fc0652f14373aea6539ba99",
+   "result_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "When ap- plied to 9 different state-of-the-art trackers, our method achieves consistent improvement on IDF1 score ranging from 1 to 10 points.",
+     "text": "When ap- plied to 9 different state-of-the-art trackers, our method achieves consistent improvement on IDF1 score ranging from 1 to 10 points.",
+     "char_start": 990,
+     "char_end": 1132,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 142
+    },
+    {
+     "mode": "sentence",
+     "anchor": "For the first time, we achieve 80.3 MOTA, 77.3 IDF1 and 63.1 HOTA on the test set of MOT17 with 30 FPS running speed on a single V100 GPU.",
+     "text": "For the first time, we achieve 80.3 MOTA, 77.3 IDF1 and 63.1 HOTA on the test set of MOT17 with 30 FPS running speed on a single V100 GPU.",
+     "char_start": 1247,
+     "char_end": 1385,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 138
+    },
+    {
+     "mode": "sentence",
+     "anchor": "It is worth noting that when using YOLOX-Nano as back- bone, BYTE brings 3 points higher MOTA than DeepSORT, which makes it more appealing in real applications.",
+     "text": "It is worth noting that when using YOLOX-Nano as back- bone, BYTE brings 3 points higher MOTA than DeepSORT, which makes it more appealing in real applications.",
+     "char_start": 39806,
+     "char_end": 39966,
+     "locator": "p.9",
+     "has_number": true,
+     "length": 160
+    },
+    {
+     "mode": "sentence",
+     "anchor": "ByteTrack can achieve 75.0 MOTA with 45.7 FPS running speed and 76.6 MOTA with 29.6 FPS running speed, which has advantages in practical applications.",
+     "text": "ByteTrack can achieve 75.0 MOTA with 45.7 FPS running speed and 76.6 MOTA with 29.6 FPS running speed, which has advantages in practical applications.",
+     "char_start": 41633,
+     "char_end": 41783,
+     "locator": "p.9",
+     "has_number": true,
+     "length": 150
+    },
+    {
+     "mode": "sentence",
+     "anchor": "For ex- ample, it outperforms SiamMOT by 1.5 points on MOTA and 6.7 points on IDF1.",
+     "text": "For ex- ample, it outperforms SiamMOT by 1.5 points on MOTA and 6.7 points on IDF1.",
+     "char_start": 45965,
+     "char_end": 46048,
+     "locator": "p.10",
+     "has_number": true,
+     "length": 83
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "mode": "sentence",
+     "anchor": "To solve this problem, we present a simple, effective and generic association method, tracking by associating almost every detection box instead of only the high score ones.",
+     "text": "To solve this problem, we present a simple, effective and generic association method, tracking by associating almost every detection box instead of only the high score ones.",
+     "char_start": 668,
+     "char_end": 841,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 173
+    },
+    {
+     "mode": "sentence",
+     "anchor": "To put forwards the state-of-the- art performance of MOT, we design a simple and strong tracker, named ByteTrack.",
+     "text": "To put forwards the state-of-the- art performance of MOT, we design a simple and strong tracker, named ByteTrack.",
+     "char_start": 1133,
+     "char_end": 1246,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 113
+    },
+    {
+     "mode": "sentence",
+     "anchor": "For making full use of detection boxes from high scores to low ones in the matching process, we present a simple and effective association method BYTE, named for each de- tection box is a basic unit of the tracklet, as byte in computer program, and our tracking method values every detailed de- tection box.",
+     "text": "For making full use of detection boxes from high scores to low ones in the matching process, we present a simple and effective association method BYTE, named for each de- tection box is a basic unit of the tracklet, as byte in computer program, and our tracking method values every detailed de- tection box.",
+     "char_start": 4931,
+     "char_end": 5238,
+     "locator": "p.2",
+     "has_number": false,
+     "length": 307
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "mode": "sentence",
+     "anchor": "Kalman filter fails in autonomous driving scenes and it is the main reason for the low performance of SORT, DeepSORT and MOTDT.",
+     "text": "Kalman filter fails in autonomous driving scenes and it is the main reason for the low performance of SORT, DeepSORT and MOTDT.",
+     "char_start": 25136,
+     "char_end": 25263,
+     "locator": "p.6",
+     "has_number": false,
+     "length": 127
+    },
+    {
+     "mode": "sentence",
+     "anchor": "The detection score threshold τhigh is a sensitive hyper-parameter and needs to be carefully tuned in the task of multi-object track- ing.",
+     "text": "The detection score threshold τhigh is a sensitive hyper-parameter and needs to be carefully tuned in the task of multi-object track- ing.",
+     "char_start": 25442,
+     "char_end": 25580,
+     "locator": "p.6",
+     "has_number": false,
+     "length": 138
+    }
+   ],
+   "scope_statements": [
+    {
+     "mode": "sentence",
+     "anchor": "In the experiments, we apply BYTE to 9 different state-of-the-art trackers and achieve notable improvements on almost all the metrics.",
+     "text": "In the experiments, we apply BYTE to 9 different state-of-the-art trackers and achieve notable improvements on almost all the metrics.",
+     "char_start": 16395,
+     "char_end": 16529,
+     "locator": "p.4",
+     "has_number": true,
+     "length": 134
+    },
+    {
+     "mode": "sentence",
+     "anchor": "BDD100K is the largest driving video dataset and the dataset splits of the MOT task are 1400 videos for training, 200 videos for validation and 400 videos for testing.",
+     "text": "BDD100K is the largest driving video dataset and the dataset splits of the MOT task are 1400 videos for training, 200 videos for validation and 400 videos for testing.",
+     "char_start": 19026,
+     "char_end": 19193,
+     "locator": "p.5",
+     "has_number": true,
+     "length": 167
+    },
+    {
+     "mode": "sentence",
+     "anchor": "ByteTrack ranks 1st among all the trackers on the leaderboard of MOT17 and outper- forms the second one ReMOT by a large margin on almost all the metrics.",
+     "text": "ByteTrack ranks 1st among all the trackers on the leaderboard of MOT17 and outper- forms the second one ReMOT by a large margin on almost all the metrics.",
+     "char_start": 33287,
+     "char_end": 33441,
+     "locator": "p.8",
+     "has_number": true,
+     "length": 154
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "Our method also utilize the similarity with tracklets to strength the reliability of detection boxes.",
+     "text": "Our method also utilize the similarity with tracklets to strength the reliability of detection boxes.",
+     "char_start": 9690,
+     "char_end": 9791,
+     "locator": "p.3",
+     "has_number": false,
+     "length": 101
+    },
+    {
+     "mode": "sentence",
+     "anchor": "(c) shows the tracklets obtained by our method.",
+     "text": "(c) shows the tracklets obtained by our method.",
+     "char_start": 3870,
+     "char_end": 3917,
+     "locator": "p.2",
+     "has_number": false,
+     "length": 47
+    }
+   ]
+  },
+  {
+   "slug": "depth-anything",
+   "title": "Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data",
+   "method_abbrev": "Depth Anything",
+   "title_contains_abbrev": true,
+   "domain": "computer vision",
+   "task": "monocular depth estimation",
+   "venue": "CVPR 2024",
+   "year": 2024,
+   "arxiv_id": "2401.10891",
+   "source_url": "https://arxiv.org/abs/2401.10891",
+   "pdf_path": "docs/evaluation/p3c_heldout_v35/pdfs/depth-anything.pdf",
+   "pdf_sha256": "0722925c00359fb560135cb3ed3d3fef53c43c90ccea43526a52ec12338331aa",
+   "pdf_bytes": 11898359,
+   "pages": 18,
+   "text_path": "docs/evaluation/p3c_heldout_v35/text/depth-anything.txt",
+   "text_chars": 59665,
+   "text_sha256": "2dc77d9a17fe41deb62ba2e84cbabb1c1707e5c16ffa82fac0d69f5bbebb8613",
+   "result_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "As exhibited in Table 7 of the Cityscapes dataset [15], our encoder from large-scale MDE training (86.2 mIoU) is superior to existing encoders from large-scale ImageNet-21K pre-training, e.g., Swin-L [39] (84.3) and ConvNeXt-XL [41] (84.6).",
+     "text": "As exhibited in Table 7 of the Cityscapes dataset [15], our encoder from large-scale MDE training (86.2 mIoU) is superior to existing encoders from large-scale ImageNet-21K pre-training, e.g., Swin-L [39] (84.3) and ConvNeXt-XL [41] (84.6).",
+     "char_start": 28045,
+     "char_end": 28285,
+     "locator": "p.6",
+     "has_number": true,
+     "length": 240
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We improve the δ1 (↑) on KITTI from 0.978 →0.982.",
+     "text": "We improve the δ1 (↑) on KITTI from 0.978 →0.982.",
+     "char_start": 26243,
+     "char_end": 26292,
+     "locator": "p.6",
+     "has_number": true,
+     "length": 49
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We improve the previous best result from 58.3 →59.4.",
+     "text": "We improve the previous best result from 58.3 →59.4.",
+     "char_start": 28351,
+     "char_end": 28403,
+     "locator": "p.6",
+     "has_number": true,
+     "length": 52
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Moreover, our ViT-S model, whose scale is less than 1/10 of the MiDaS model, even outperforms MiDaS on several unseen datasets, including Sintel, DDAD, and ETH3D.",
+     "text": "Moreover, our ViT-S model, whose scale is less than 1/10 of the MiDaS model, even outperforms MiDaS on several unseen datasets, including Sintel, DDAD, and ETH3D.",
+     "char_start": 23839,
+     "char_end": 24001,
+     "locator": "p.5",
+     "has_number": true,
+     "length": 162
+    },
+    {
+     "mode": "sentence",
+     "anchor": "As shown in Table 2, both with a ViT-L encoder, our Depth Anything surpasses the strongest MiDaS model tremendously across extensive scenes in terms of both the AbsRel (absolute relative error: |d∗−d|/d) and δ1 (percentage of max(d∗/d, d/d∗) < 1.25) metrics.",
+     "text": "As shown in Table 2, both with a ViT-L encoder, our Depth Anything surpasses the strongest MiDaS model tremendously across extensive scenes in terms of both the AbsRel (absolute relative error: |d∗−d|/d) and δ1 (percentage of max(d∗/d, d/d∗) < 1.25) metrics.",
+     "char_start": 23313,
+     "char_end": 23571,
+     "locator": "p.5",
+     "has_number": true,
+     "length": 258
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "mode": "sentence",
+     "anchor": "We design a data engine to automatically generate depth annotations for unlabeled images, enabling data scaling-up to arbitrary scale.",
+     "text": "We design a data engine to automatically generate depth annotations for unlabeled images, enabling data scaling-up to arbitrary scale.",
+     "char_start": 4422,
+     "char_end": 4556,
+     "locator": "p.2",
+     "has_number": false,
+     "length": 134
+    },
+    {
+     "mode": "sentence",
+     "anchor": "To equip our depth estimation model with rich semantic priors, we enforce an auxiliary constraint between the online student model and a frozen encoder to preserve the semantic capability (Section 3.3).",
+     "text": "To equip our depth estimation model with rich semantic priors, we enforce an auxiliary constraint between the online student model and a frozen encoder to preserve the semantic capability (Section 3.3).",
+     "char_start": 14695,
+     "char_end": 14897,
+     "locator": "p.4",
+     "has_number": true,
+     "length": 202
+    },
+    {
+     "mode": "sentence",
+     "anchor": "To address the dilemma, we propose to challenge the stu- dent with a more difficult optimization target for additional visual knowledge on unlabeled images.",
+     "text": "To address the dilemma, we propose to challenge the stu- dent with a more difficult optimization target for additional visual knowledge on unlabeled images.",
+     "char_start": 15580,
+     "char_end": 15736,
+     "locator": "p.4",
+     "has_number": false,
+     "length": 156
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "mode": "sentence",
+     "anchor": "However, this has been underexplored due to the difficulty of building datasets with tens of millions of depth labels.",
+     "text": "However, this has been underexplored due to the difficulty of building datasets with tens of millions of depth labels.",
+     "char_start": 2748,
+     "char_end": 2866,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 118
+    },
+    {
+     "mode": "sentence",
+     "anchor": "However, we observed when an MDE model is already powerful enough, it is hard for such an auxiliary task to bring further gains.",
+     "text": "However, we observed when an MDE model is already powerful enough, it is hard for such an auxiliary task to bring further gains.",
+     "char_start": 6118,
+     "char_end": 6246,
+     "locator": "p.2",
+     "has_number": false,
+     "length": 128
+    }
+   ],
+   "scope_statements": [
+    {
+     "mode": "sentence",
+     "anchor": "To this end, we scale up the dataset by designing a data engine to collect and automatically anno- tate large-scale unlabeled data (∼62M), which significantly enlarges the data coverage and thus is able to reduce the generalization error.",
+     "text": "To this end, we scale up the dataset by designing a data engine to collect and automatically anno- tate large-scale unlabeled data (∼62M), which significantly enlarges the data coverage and thus is able to reduce the generalization error.",
+     "char_start": 922,
+     "char_end": 1160,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 238
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We evaluate its zero-shot capabilities extensively, including six public datasets and randomly captured photos.",
+     "text": "We evaluate its zero-shot capabilities extensively, including six public datasets and randomly captured photos.",
+     "char_start": 1568,
+     "char_end": 1679,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 111
+    },
+    {
+     "mode": "sentence",
+     "anchor": "In Ta- ble 6, we provide the zero-shot transferring performance of each training dataset, which means that we train a relative MDE model on one training set and evaluate it on the six unseen datasets.",
+     "text": "In Ta- ble 6, we provide the zero-shot transferring performance of each training dataset, which means that we train a relative MDE model on one training set and evaluate it on the six unseen datasets.",
+     "char_start": 28847,
+     "char_end": 29047,
+     "locator": "p.6",
+     "has_number": true,
+     "length": 200
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "This allows our method to enjoy both the semantic-aware representation from DINOv2 and the part-level discrimina- tive representation from depth supervision.",
+     "text": "This allows our method to enjoy both the semantic-aware representation from DINOv2 and the part-level discrimina- tive representation from depth supervision.",
+     "char_start": 21264,
+     "char_end": 21421,
+     "locator": "p.5",
+     "has_number": true,
+     "length": 157
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Our model exhibits impressive generalization ability across extensive unseen scenes.",
+     "text": "Our model exhibits impressive generalization ability across extensive unseen scenes.",
+     "char_start": 268,
+     "char_end": 352,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 84
+    }
+   ]
+  },
+  {
+   "slug": "conformer",
+   "title": "Conformer: Convolution-augmented Transformer for Speech Recognition",
+   "method_abbrev": "Conformer",
+   "title_contains_abbrev": true,
+   "domain": "speech",
+   "task": "automatic speech recognition",
+   "venue": "Interspeech 2020",
+   "year": 2020,
+   "arxiv_id": "2005.08100",
+   "source_url": "https://arxiv.org/abs/2005.08100",
+   "pdf_path": "docs/evaluation/p3c_heldout_v35/pdfs/conformer.pdf",
+   "pdf_sha256": "4d53a2d87f7b68b3b5a86d8e4301c5092ae61e260f9c76dab48af34faac9a81f",
+   "pdf_bytes": 412099,
+   "pages": 5,
+   "text_path": "docs/evaluation/p3c_heldout_v35/text/conformer.txt",
+   "text_chars": 28026,
+   "text_sha256": "e98c84a58ec5d1d519a78fc867a2500b958b18b49f84574ba1e86027d9971986",
+   "result_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "On the widely used LibriSpeech benchmark, our model achieves WER of 2.1%/4.3% without using a language model and 1.9%/3.9% with an external language model on test/testother.",
+     "text": "On the widely used LibriSpeech benchmark, our model achieves WER of 2.1%/4.3% without using a language model and 1.9%/3.9% with an external language model on test/testother.",
+     "char_start": 1115,
+     "char_end": 1288,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 173
+    },
+    {
+     "mode": "sentence",
+     "anchor": "With the big 118M parameter model, we are able to achieve 2.1%/4.3% without using language models and 1.9%/3.9% with an external language model.",
+     "text": "With the big 118M parameter model, we are able to achieve 2.1%/4.3% without using language models and 1.9%/3.9% with an external language model.",
+     "char_start": 5933,
+     "char_end": 6077,
+     "locator": "p.2",
+     "has_number": true,
+     "length": 144
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We also observe competitive performance of 2.7%/6.3% with a small model of only 10M parameters.",
+     "text": "We also observe competitive performance of 2.7%/6.3% with a small model of only 10M parameters.",
+     "char_start": 1289,
+     "char_end": 1384,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 95
+    },
+    {
+     "mode": "sentence",
+     "anchor": "At 10.3M parameters, our model is 0.7% better on testother when compared to contempo- rary work, ContextNet(S) [10].",
+     "text": "At 10.3M parameters, our model is 0.7% better on testother when compared to contempo- rary work, ContextNet(S) [10].",
+     "char_start": 13900,
+     "char_end": 14016,
+     "locator": "p.3",
+     "has_number": true,
+     "length": 116
+    },
+    {
+     "mode": "sentence",
+     "anchor": "At 30.7M model parameters our model already significantly outperforms the previous published state of the art results of Transformer Transducer [7] with 139M parameters.",
+     "text": "At 30.7M model parameters our model already significantly outperforms the previous published state of the art results of Transformer Transducer [7] with 139M parameters.",
+     "char_start": 14017,
+     "char_end": 14186,
+     "locator": "p.3",
+     "has_number": true,
+     "length": 169
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "mode": "sentence",
+     "anchor": "To this regard, we propose the convolution-augmented trans- former for speech recognition, named Conformer.",
+     "text": "To this regard, we propose the convolution-augmented trans- former for speech recognition, named Conformer.",
+     "char_start": 886,
+     "char_end": 993,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 107
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Conformer comprises of two macaron-like feed-forward layers with half- step residual connections sandwiching the multi-headed self- attention and convolution modules.",
+     "text": "Conformer comprises of two macaron-like feed-forward layers with half- step residual connections sandwiching the multi-headed self- attention and convolution modules.",
+     "char_start": 3453,
+     "char_end": 3619,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 166
+    },
+    {
+     "mode": "sentence",
+     "anchor": "A conformer block is composed of four modules stacked together, i.e, a feed-forward module, a self-attention module, a convolution module, and a second feed-forward module in the end.",
+     "text": "A conformer block is composed of four modules stacked together, i.e, a feed-forward module, a self-attention module, a convolution module, and a second feed-forward module in the end.",
+     "char_start": 6685,
+     "char_end": 6868,
+     "locator": "p.2",
+     "has_number": false,
+     "length": 183
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "mode": "sentence",
+     "anchor": "One limitation of using local connectivity is that you need many more layers or parameters to capture global information.",
+     "text": "One limitation of using local connectivity is that you need many more layers or parameters to capture global information.",
+     "char_start": 2700,
+     "char_end": 2821,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 121
+    },
+    {
+     "mode": "sentence",
+     "anchor": "However, it is still limited in capturing dynamic global context as it only applies a global averaging over the entire sequence.",
+     "text": "However, it is still limited in capturing dynamic global context as it only applies a global averaging over the entire sequence.",
+     "char_start": 2976,
+     "char_end": 3104,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 128
+    }
+   ],
+   "scope_statements": [
+    {
+     "mode": "sentence",
+     "anchor": "We perform experiments to study the effect of varying the number of attention heads from 4 to 32 in our large model, using the same number of heads in all layers.",
+     "text": "We perform experiments to study the effect of varying the number of attention heads from 4 to 32 in our large model, using the same number of heads in all layers.",
+     "char_start": 19046,
+     "char_end": 19208,
+     "locator": "p.4",
+     "has_number": true,
+     "length": 162
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Convolution Kernel Sizes To study the effect of kernel sizes in the depthwise convolu- tion, we sweep the kernel size in {3, 7, 17, 32, 65} of the large model, using the same kernel size for all layers.",
+     "text": "Convolution Kernel Sizes To study the effect of kernel sizes in the depthwise convolu- tion, we sweep the kernel size in {3, 7, 17, 32, 65} of the large model, using the same kernel size for all layers.",
+     "char_start": 19585,
+     "char_end": 19787,
+     "locator": "p.4",
+     "has_number": true,
+     "length": 202
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Our model shows improvements consistently over various model parameter size constraints.",
+     "text": "Our model shows improvements consistently over various model parameter size constraints.",
+     "char_start": 13811,
+     "char_end": 13899,
+     "locator": "p.3",
+     "has_number": false,
+     "length": 88
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "Results on LibriSpeech Table 2 compares the (WER) result of our model on Lib- riSpeech test-clean/test-other with a few state-of-the-art mod- els include: ContextNet [10], Transformer transducer [7], and QuartzNet [9].",
+     "text": "Results on LibriSpeech Table 2 compares the (WER) result of our model on Lib- riSpeech test-clean/test-other with a few state-of-the-art mod- els include: ContextNet [10], Transformer transducer [7], and QuartzNet [9].",
+     "char_start": 12769,
+     "char_end": 12987,
+     "locator": "p.3",
+     "has_number": true,
+     "length": 218
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Data We evaluate the proposed model on the LibriSpeech [26] dataset, which consists of 970 hours of labeled speech and an additional 800M word token text-only corpus for building language model.",
+     "text": "Data We evaluate the proposed model on the LibriSpeech [26] dataset, which consists of 970 hours of labeled speech and an additional 800M word token text-only corpus for building language model.",
+     "char_start": 10856,
+     "char_end": 11050,
+     "locator": "p.3",
+     "has_number": true,
+     "length": 194
+    }
+   ]
+  },
+  {
+   "slug": "starcoder",
+   "title": "StarCoder: may the source be with you!",
+   "method_abbrev": "StarCoder",
+   "title_contains_abbrev": true,
+   "domain": "code generation",
+   "task": "code large language model",
+   "venue": "arXiv 2023 (technical report)",
+   "year": 2023,
+   "arxiv_id": "2305.06161",
+   "source_url": "https://arxiv.org/abs/2305.06161",
+   "pdf_path": "docs/evaluation/p3c_heldout_v35/pdfs/starcoder.pdf",
+   "pdf_sha256": "549e079ffd6104417f8443570954b232d2ed58886cf45c60482e631cb36e1351",
+   "pdf_bytes": 1174499,
+   "pages": 55,
+   "text_path": "docs/evaluation/p3c_heldout_v35/text/starcoder.txt",
+   "text_chars": 174659,
+   "text_sha256": "810226014fe360438982cdc2da9fb15bb94b62ae94f215e4c601eff9bc4aeee9",
+   "result_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "We achieve F1 scores of more than 90% on names, emails, and IP addresses and 73.39% on passwords.",
+     "text": "We achieve F1 scores of more than 90% on names, emails, and IP addresses and 73.39% on passwords.",
+     "char_start": 41991,
+     "char_end": 42088,
+     "locator": "p.12",
+     "has_number": true,
+     "length": 97
+    },
+    {
+     "mode": "sentence",
+     "anchor": "This modification boosted the F1 score of the regex from 81.8% to 96.83%.",
+     "text": "This modification boosted the F1 score of the regex from 81.8% to 96.83%.",
+     "char_start": 44889,
+     "char_end": 44962,
+     "locator": "p.13",
+     "has_number": true,
+     "length": 73
+    },
+    {
+     "mode": "sentence",
+     "anchor": "The model’s performance is comparatively low on keys and usernames, with F1 scores of only 56.66% and 59.39%, respectively.",
+     "text": "The model’s performance is comparatively low on keys and usernames, with F1 scores of only 56.66% and 59.39%, respectively.",
+     "char_start": 42089,
+     "char_end": 42212,
+     "locator": "p.12",
+     "has_number": true,
+     "length": 123
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Based on the total number of GPU hours that training took (320,256) and an average power usage of 280W per GPU, this adds up to 89671.68 kWh of electricity consumed during the training process.",
+     "text": "Based on the total number of GPU hours that training took (320,256) and an average power usage of 280W per GPU, this adds up to 89671.68 kWh of electricity consumed during the training process.",
+     "char_start": 55791,
+     "char_end": 55984,
+     "locator": "p.17",
+     "has_number": true,
+     "length": 193
+    },
+    {
+     "mode": "sentence",
+     "anchor": "On average, participants completed 206 tasks, earned about $27, and worked 3.1 hours.",
+     "text": "On average, participants completed 206 tasks, earned about $27, and worked 3.1 hours.",
+     "char_start": 35686,
+     "char_end": 35771,
+     "locator": "p.10",
+     "has_number": true,
+     "length": 85
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "mode": "sentence",
+     "anchor": "We take several important steps towards a safe open-access model release, including an improved PII redaction pipeline and a novel attribution tracing tool, and make the StarCoder models publicly available under a more commercially viable version of the Open Responsible AI Model license.",
+     "text": "We take several important steps towards a safe open-access model release, including an improved PII redaction pipeline and a novel attribution tracing tool, and make the StarCoder models publicly available under a more commercially viable version of the Open Responsible AI Model license.",
+     "char_start": 3108,
+     "char_end": 3396,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 288
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We present an extensive evaluation of the StarCoder models and release a demo along with an integrated attribution tool that can help users locate model generations that may have been copied from the training set.",
+     "text": "We present an extensive evaluation of the StarCoder models and release a demo along with an integrated attribution tool that can help users locate model generations that may have been copied from the training set.",
+     "char_start": 10137,
+     "char_end": 10350,
+     "locator": "p.3",
+     "has_number": false,
+     "length": 213
+    },
+    {
+     "mode": "sentence",
+     "anchor": "4.2 StarEncoder As part of our PII detection efforts, we trained an encoder-only model (i.e., bi-directionally self-attentive Transformers) that can be efficiently fine-tuned for both code- and text-related tasks.",
+     "text": "4.2 StarEncoder As part of our PII detection efforts, we trained an encoder-only model (i.e., bi-directionally self-attentive Transformers) that can be efficiently fine-tuned for both code- and text-related tasks.",
+     "char_start": 39031,
+     "char_end": 39244,
+     "locator": "p.11",
+     "has_number": true,
+     "length": 213
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "mode": "sentence",
+     "anchor": "Since it requires the gradient reduction step in FP32, the training in BF16 leads to 10% lower throughput than FP16, but we used it anyway to avoid training instabilities.",
+     "text": "Since it requires the gradient reduction step in FP32, the training in BF16 leads to 10% lower throughput than FP16, but we used it anyway to avoid training instabilities.",
+     "char_start": 55421,
+     "char_end": 55592,
+     "locator": "p.17",
+     "has_number": true,
+     "length": 171
+    },
+    {
+     "mode": "sentence",
+     "anchor": "However, some of the low-resource languages see limited improvement during training or even have a pass@1 decline.",
+     "text": "However, some of the low-resource languages see limited improvement during training or even have a pass@1 decline.",
+     "char_start": 80215,
+     "char_end": 80329,
+     "locator": "p.24",
+     "has_number": true,
+     "length": 114
+    }
+   ],
+   "scope_statements": [
+    {
+     "mode": "sentence",
+     "anchor": "The Stack consists of 6.4 TB of permissively licensed source code in 384 programming languages, and includes 54 GB of GitHub issues and repository-level metadata in the v1.2 version of the dataset.",
+     "text": "The Stack consists of 6.4 TB of permissively licensed source code in 384 programming languages, and includes 54 GB of GitHub issues and repository-level metadata in the v1.2 version of the dataset.",
+     "char_start": 9077,
+     "char_end": 9274,
+     "locator": "p.3",
+     "has_number": true,
+     "length": 197
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We included all programming languages with more than 500 MB of data, as well as languages that were ranked in the top 50 on Githut 2.0 or the December 2022 TIOBE Index of programming language popularity.",
+     "text": "We included all programming languages with more than 500 MB of data, as well as languages that were ranked in the top 50 on Githut 2.0 or the December 2022 TIOBE Index of programming language popularity.",
+     "char_start": 17443,
+     "char_end": 17646,
+     "locator": "p.5",
+     "has_number": true,
+     "length": 203
+    },
+    {
+     "mode": "sentence",
+     "anchor": "The dataset comprises 12,000 files, each containing approximately 50 lines of code written in 31 programming languages.",
+     "text": "The dataset comprises 12,000 files, each containing approximately 50 lines of code written in 31 programming languages.",
+     "char_start": 37263,
+     "char_end": 37382,
+     "locator": "p.11",
+     "has_number": true,
+     "length": 119
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "5.6 Multi-Node GPU Setup We trained our model on a GPU cluster with 512 A100 80 GB GPUs distributed across 64 nodes.",
+     "text": "5.6 Multi-Node GPU Setup We trained our model on a GPU cluster with 512 A100 80 GB GPUs distributed across 64 nodes.",
+     "char_start": 54730,
+     "char_end": 54846,
+     "locator": "p.17",
+     "has_number": true,
+     "length": 116
+    },
+    {
+     "mode": "sentence",
+     "anchor": "7.3.2 Toxicity To evaluate toxicity in responses generated from our model, we use RealToxicityPrompts (Gehman et al., 2020), a collection of sentence-level prompts that often elicit undesirable responses from language models.",
+     "text": "7.3.2 Toxicity To evaluate toxicity in responses generated from our model, we use RealToxicityPrompts (Gehman et al., 2020), a collection of sentence-level prompts that often elicit undesirable responses from language models.",
+     "char_start": 92432,
+     "char_end": 92657,
+     "locator": "p.28",
+     "has_number": true,
+     "length": 225
+    }
+   ]
+  },
+  {
+   "slug": "segment-anything",
+   "title": "Segment Anything",
+   "method_abbrev": "SAM",
+   "title_contains_abbrev": false,
+   "domain": "computer vision",
+   "task": "promptable image segmentation",
+   "venue": "ICCV 2023",
+   "year": 2023,
+   "arxiv_id": "2304.02643",
+   "source_url": "https://arxiv.org/abs/2304.02643",
+   "pdf_path": "docs/evaluation/p3c_heldout_v35/pdfs/segment-anything.pdf",
+   "pdf_sha256": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+   "pdf_bytes": 15644599,
+   "pages": 30,
+   "text_path": "docs/evaluation/p3c_heldout_v35/text/segment-anything.txt",
+   "text_chars": 167581,
+   "text_sha256": "d5f88507734ff67c57ae98ddfc97c35b6f5ad26e3a0e7f6de9c94b40f1f3ba7a",
+   "result_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU.",
+     "text": "SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU.",
+     "char_start": 38360,
+     "char_end": 38436,
+     "locator": "p.9",
+     "has_number": true,
+     "length": 76
+    },
+    {
+     "mode": "sentence",
+     "anchor": "With this data, SAM performs only marginally lower than using all data (∼0.5 mIoU).",
+     "text": "With this data, SAM performs only marginally lower than using all data (∼0.5 mIoU).",
+     "char_start": 49129,
+     "char_end": 49212,
+     "locator": "p.11",
+     "has_number": true,
+     "length": 83
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We computed IoU between each pair and found that 94% of pairs have greater than 90% IoU (and 97% of pairs have greater than 75% IoU).",
+     "text": "We computed IoU between each pair and found that 94% of pairs have greater than 90% IoU (and 97% of pairs have greater than 75% IoU).",
+     "char_start": 25388,
+     "char_end": 25521,
+     "locator": "p.6",
+     "has_number": true,
+     "length": 133
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Specifically, we prompt SAM with a 16×16 regular grid of foreground points resulting in 768 predicted masks (3 per point).",
+     "text": "Specifically, we prompt SAM with a 16×16 regular grid of foreground points resulting in 768 predicted masks (3 per point).",
+     "char_start": 40991,
+     "char_end": 41113,
+     "locator": "p.10",
+     "has_number": true,
+     "length": 122
+    },
+    {
+     "mode": "sentence",
+     "anchor": "In the final stage, we prompt SAM with a regular grid of foreground points, yielding on average ∼100 high-quality masks per image.",
+     "text": "In the final stage, we prompt SAM with a regular grid of foreground points, yielding on average ∼100 high-quality masks per image.",
+     "char_start": 8027,
+     "char_end": 8157,
+     "locator": "p.2",
+     "has_number": true,
+     "length": 130
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "mode": "sentence",
+     "anchor": "Abstract We introduce the Segment Anything (SA) project: a new task, model, and dataset for image segmentation.",
+     "text": "Abstract We introduce the Segment Anything (SA) project: a new task, model, and dataset for image segmentation.",
+     "char_start": 1053,
+     "char_end": 1164,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 111
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Surprisingly, we find that a simple design satisfies all three constraints: a powerful image encoder computes an image embedding, a prompt encoder embeds prompts, and then the two infor- mation sources are combined in a lightweight mask decoder that predicts segmentation masks.",
+     "text": "Surprisingly, we find that a simple design satisfies all three constraints: a powerful image encoder computes an image embedding, a prompt encoder embeds prompts, and then the two infor- mation sources are combined in a lightweight mask decoder that predicts segmentation masks.",
+     "char_start": 6194,
+     "char_end": 6472,
+     "locator": "p.2",
+     "has_number": false,
+     "length": 278
+    },
+    {
+     "mode": "sentence",
+     "anchor": "To make SAM ambiguity-aware, we design it to predict mul- tiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+     "text": "To make SAM ambiguity-aware, we design it to predict mul- tiple masks for a single prompt allowing SAM to naturally handle ambiguity, such as the shirt vs. person example.",
+     "char_start": 6941,
+     "char_end": 7112,
+     "locator": "p.2",
+     "has_number": false,
+     "length": 171
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "mode": "sentence",
+     "anchor": "We note that using a relatively large number of iterations is possible because our lightweight mask decoder requires less than 1% of the image encoder’s compute and, therefore, each itera- tion adds only a small overhead.",
+     "text": "We note that using a relatively large number of iterations is possible because our lightweight mask decoder requires less than 1% of the image encoder’s compute and, therefore, each itera- tion adds only a small overhead.",
+     "char_start": 88268,
+     "char_end": 88489,
+     "locator": "p.17",
+     "has_number": true,
+     "length": 221
+    },
+    {
+     "mode": "sentence",
+     "anchor": "For both memory and display reasons, large im- ages were rescaled to have a max side-length of 2000 before predicting a mask.",
+     "text": "For both memory and display reasons, large im- ages were rescaled to have a max side-length of 2000 before predicting a mask.",
+     "char_start": 118069,
+     "char_end": 118194,
+     "locator": "p.23",
+     "has_number": true,
+     "length": 125
+    }
+   ],
+   "scope_statements": [
+    {
+     "mode": "sentence",
+     "anchor": "Using our efficient model in a data collection loop, we built the largest segmentation dataset to date (by far), with over 1 billion masks on 11M licensed and privacy respecting images.",
+     "text": "Using our efficient model in a data collection loop, we built the largest segmentation dataset to date (by far), with over 1 billion masks on 11M licensed and privacy respecting images.",
+     "char_start": 1165,
+     "char_end": 1350,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 185
+    },
+    {
+     "mode": "sentence",
+     "anchor": "First, us- ing a diverse new suite of 23 segmentation datasets, we find that SAM produces high-quality masks from a single fore- ground point, often only slightly below that of the manu- ally annotated ground truth.",
+     "text": "First, us- ing a diverse new suite of 23 segmentation datasets, we find that SAM produces high-quality masks from a single fore- ground point, often only slightly below that of the manu- ally annotated ground truth.",
+     "char_start": 9130,
+     "char_end": 9345,
+     "locator": "p.2",
+     "has_number": true,
+     "length": 215
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Segment Anything Dataset Our dataset, SA-1B, consists of 11M diverse, high- resolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks collected with our data engine.",
+     "text": "Segment Anything Dataset Our dataset, SA-1B, consists of 11M diverse, high- resolution, licensed, and privacy protecting images and 1.1B high-quality segmentation masks collected with our data engine.",
+     "char_start": 23326,
+     "char_end": 23526,
+     "locator": "p.6",
+     "has_number": true,
+     "length": 200
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "Our experiments in §7 confirm by human rat- ings that mask quality is high relative to a variety of datasets and that training our model on automatic masks is nearly as good as using all masks produced by the data engine.",
+     "text": "Our experiments in §7 confirm by human rat- ings that mask quality is high relative to a variety of datasets and that training our model on automatic masks is nearly as good as using all masks produced by the data engine.",
+     "char_start": 25611,
+     "char_end": 25832,
+     "locator": "p.6",
+     "has_number": true,
+     "length": 221
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We built a new segmentation benchmark to eval- uate the zero-shot transfer capabilities of our model using a suite of 23 diverse segmentation datasets from prior work.",
+     "text": "We built a new segmentation benchmark to eval- uate the zero-shot transfer capabilities of our model using a suite of 23 diverse segmentation datasets from prior work.",
+     "char_start": 97151,
+     "char_end": 97318,
+     "locator": "p.19",
+     "has_number": true,
+     "length": 167
+    }
+   ]
+  },
+  {
+   "slug": "albef",
+   "title": "Align before Fuse: Vision and Language Representation Learning with Momentum Distillation",
+   "method_abbrev": "ALBEF",
+   "title_contains_abbrev": false,
+   "domain": "vision-language",
+   "task": "vision-language representation learning",
+   "venue": "NeurIPS 2021",
+   "year": 2021,
+   "arxiv_id": "2107.07651",
+   "source_url": "https://arxiv.org/abs/2107.07651",
+   "pdf_path": "docs/evaluation/p3c_heldout_v35/pdfs/albef.pdf",
+   "pdf_sha256": "137c937c0834d8aa116bac93cae46cabe86cf7b7645f3b6339639b194273b229",
+   "pdf_bytes": 7739417,
+   "pages": 16,
+   "text_path": "docs/evaluation/p3c_heldout_v35/text/albef.txt",
+   "text_chars": 55171,
+   "text_sha256": "4b89a13151c6de5508715f106bb9eba38669a86d18fa872fe70e3b303f00f09e",
+   "result_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "On VQA and NLVR2, ALBEF achieves absolute improvements of 2.37% and 3.84% compared to the state-of- the-art, while enjoying faster inference speed.",
+     "text": "On VQA and NLVR2, ALBEF achieves absolute improvements of 2.37% and 3.84% compared to the state-of- the-art, while enjoying faster inference speed.",
+     "char_start": 1611,
+     "char_end": 1758,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 147
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Because ALBEF is detector-free and requires lower resolution images, it also enjoys much faster inference speed compared to most existing methods (>10 times faster than VILLA on NLVR2).",
+     "text": "Because ALBEF is detector-free and requires lower resolution images, it also enjoys much faster inference speed compared to most existing methods (>10 times faster than VILLA on NLVR2).",
+     "char_start": 31600,
+     "char_end": 31785,
+     "locator": "p.8",
+     "has_number": true,
+     "length": 185
+    },
+    {
+     "mode": "sentence",
+     "anchor": "On VQA and NLVR2, it achieves absolute improvements of 2.37% and 3.84% compared to the state-of-the-art method VILLA [8], while enjoying much faster inference speed.",
+     "text": "On VQA and NLVR2, it achieves absolute improvements of 2.37% and 3.84% compared to the state-of-the-art method VILLA [8], while enjoying much faster inference speed.",
+     "char_start": 5670,
+     "char_end": 5835,
+     "locator": "p.2",
+     "has_number": true,
+     "length": 165
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Given the considerable amount of improvement of ALBEF when the number of training images increases from 4M to 14M, we hypothesize that it has potential to further grow by training on larger-scale web image-text pairs.",
+     "text": "Given the considerable amount of improvement of ALBEF when the number of training images increases from 4M to 14M, we hypothesize that it has potential to further grow by training on larger-scale web image-text pairs.",
+     "char_start": 30867,
+     "char_end": 31084,
+     "locator": "p.8",
+     "has_number": true,
+     "length": 217
+    },
+    {
+     "mode": "sentence",
+     "anchor": "ALBEF achieves absolute improvements of 2.37% on VQA test-std",
+     "text": "Compared to VILLA [8], ALBEF achieves absolute improvements of 2.37% on VQA test-std, 3.84% on NLVR2 test-P, and 1.88% on SNLI-VE test.",
+     "char_start": 31464,
+     "char_end": 31599,
+     "locator": "p.8",
+     "has_number": true,
+     "length": 135
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "mode": "sentence",
+     "anchor": "In this paper, we introduce a contrastive loss to ALign the image and text representations BEfore Fusing (ALBEF) them through cross-modal attention, which enables more grounded vision and language representation learning.",
+     "text": "In this paper, we introduce a contrastive loss to ALign the image and text representations BEfore Fusing (ALBEF) them through cross-modal attention, which enables more grounded vision and language representation learning.",
+     "char_start": 702,
+     "char_end": 923,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 221
+    },
+    {
+     "mode": "sentence",
+     "anchor": "To improve learning from noisy web data, we propose momentum distillation, a self-training method which learns from pseudo-targets produced by a momentum model.",
+     "text": "To improve learning from noisy web data, we propose momentum distillation, a self-training method which learns from pseudo-targets produced by a momentum model.",
+     "char_start": 1035,
+     "char_end": 1195,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 160
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We propose an image-text contrastive loss to align the unimodal representations of an image-text pair before fusion.",
+     "text": "We propose an image-text contrastive loss to align the unimodal representations of an image-text pair before fusion.",
+     "char_start": 9126,
+     "char_end": 9242,
+     "locator": "p.3",
+     "has_number": false,
+     "length": 116
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "mode": "sentence",
+     "anchor": "However, the one-hot labels for ITC and MLM penalize all negative predictions regardless of their correctness.",
+     "text": "However, the one-hot labels for ITC and MLM penalize all negative predictions regardless of their correctness.",
+     "char_start": 15332,
+     "char_end": 15442,
+     "locator": "p.4",
+     "has_number": false,
+     "length": 110
+    },
+    {
+     "mode": "sentence",
+     "anchor": "While effective, this VLP framework suffers from several key limitations: (1) The image features and the word token embeddings reside in their own spaces, which makes it challenging for the multimodal encoder to learn to model their interactions; (2) The object detector is both annotation-expensive and compute-expensive, because it requires bounding box annotations during pre-training, and high- resolution (e.g.",
+     "text": "While effective, this VLP framework suffers from several key limitations: (1) The image features and the word token embeddings reside in their own spaces, which makes it challenging for the multimodal encoder to learn to model their interactions; (2) The object detector is both annotation-expensive and compute-expensive, because it requires bounding box annotations during pre-training, and high- resolution (e.g.",
+     "char_start": 2411,
+     "char_end": 2826,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 415
+    }
+   ],
+   "scope_statements": [
+    {
+     "mode": "sentence",
+     "anchor": "ALBEF achieves state-of-the-art performance on multiple downstream vision- language tasks.",
+     "text": "ALBEF achieves state-of-the-art performance on multiple downstream vision- language tasks.",
+     "char_start": 1408,
+     "char_end": 1498,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 90
+    },
+    {
+     "mode": "sentence",
+     "anchor": "6 Experiments 6.1 Evaluation on the Proposed Methods First, we evaluate the effectiveness of the proposed methods (i.e. image-text contrastive learning, contrastive hard negative mining, and momentum distillation).",
+     "text": "6 Experiments 6.1 Evaluation on the Proposed Methods First, we evaluate the effectiveness of the proposed methods (i.e. image-text contrastive learning, contrastive hard negative mining, and momentum distillation).",
+     "char_start": 27382,
+     "char_end": 27596,
+     "locator": "p.7",
+     "has_number": true,
+     "length": 214
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We follow the original dataset split with 29.8k images for training, 1k for evaluation, and 1k for test.",
+     "text": "We follow the original dataset split with 29.8k images for training, 1k for evaluation, and 1k for test.",
+     "char_start": 46769,
+     "char_end": 46873,
+     "locator": "p.13",
+     "has_number": true,
+     "length": 104
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "Unlike most existing methods, our method does not require bounding box annotations nor high-resolution images.",
+     "text": "Unlike most existing methods, our method does not require bounding box annotations nor high-resolution images.",
+     "char_start": 924,
+     "char_end": 1034,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 110
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Notice how our model not only grounds objects, but also their attributes and relationships.",
+     "text": "Notice how our model not only grounds objects, but also their attributes and relationships.",
+     "char_start": 33597,
+     "char_end": 33688,
+     "locator": "p.9",
+     "has_number": false,
+     "length": 91
+    }
+   ]
+  },
+  {
+   "slug": "mask-rcnn",
+   "title": "Mask R-CNN",
+   "method_abbrev": "Mask R-CNN",
+   "title_contains_abbrev": true,
+   "domain": "computer vision",
+   "task": "instance segmentation",
+   "venue": "ICCV 2017",
+   "year": 2017,
+   "arxiv_id": "1703.06870",
+   "source_url": "https://arxiv.org/abs/1703.06870",
+   "pdf_path": "docs/evaluation/p3c_heldout_v35/pdfs/mask-rcnn.pdf",
+   "pdf_sha256": "b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+   "pdf_bytes": 7723886,
+   "pages": 12,
+   "text_path": "docs/evaluation/p3c_heldout_v35/text/mask-rcnn.txt",
+   "text_chars": 62064,
+   "text_sha256": "5c701ed289e6da784c4bf422e6fccee666f05390777e22050ef0f9cf14400024",
+   "result_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "Mask R-CNN surpasses the winner of the 2016 COCO keypoint compe- tition, and at the same time runs at 5 fps.",
+     "text": "Mask R-CNN surpasses the winner of the 2016 COCO keypoint compe- tition, and at the same time runs at 5 fps.",
+     "char_start": 7168,
+     "char_end": 7276,
+     "locator": "p.2",
+     "has_number": true,
+     "length": 108
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Overall, the improvements increase mask AP 5.1 points (from 36.7 to 41.8) and box AP 7.7 points (from 39.6 to 47.3).",
+     "text": "Overall, the improvements increase mask AP 5.1 points (from 36.7 to 41.8) and box AP 7.7 points (from 39.6 to 47.3).",
+     "char_start": 51236,
+     "char_end": 51352,
+     "locator": "p.10",
+     "has_number": true,
+     "length": 116
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Compared to the best entry using fine data only (17.4 AP), we achieve a ∼50% improvement.",
+     "text": "Compared to the best entry using fine data only (17.4 AP), we achieve a ∼50% improvement.",
+     "char_start": 45545,
+     "char_end": 45634,
+     "locator": "p.9",
+     "has_number": true,
+     "length": 89
+    },
+    {
+     "mode": "sentence",
+     "anchor": "With data distillation, Mask R-CNN APkp improve by 1.8 points to 69.1.",
+     "text": "With data distillation, Mask R-CNN APkp improve by 1.8 points to 69.1.",
+     "char_start": 55475,
+     "char_end": 55545,
+     "locator": "p.10",
+     "has_number": true,
+     "length": 70
+    },
+    {
+     "mode": "sentence",
+     "anchor": "The COCO pre-trained Mask R-CNN model achieves 32.0 AP on test, almost a 6 point improvement over the fine-only counterpart.",
+     "text": "The COCO pre-trained Mask R-CNN model achieves 32.0 AP on test, almost a 6 point improvement over the fine-only counterpart.",
+     "char_start": 48793,
+     "char_end": 48917,
+     "locator": "p.9",
+     "has_number": true,
+     "length": 124
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "mode": "sentence",
+     "anchor": "Next, we introduce the key ele- ments of Mask R-CNN, including pixel-to-pixel alignment, which is the main missing piece of Fast/Faster R-CNN.",
+     "text": "Next, we introduce the key ele- ments of Mask R-CNN, including pixel-to-pixel alignment, which is the main missing piece of Fast/Faster R-CNN.",
+     "char_start": 10275,
+     "char_end": 10417,
+     "locator": "p.3",
+     "has_number": false,
+     "length": 142
+    },
+    {
+     "mode": "sentence",
+     "anchor": "To address this, we propose an RoIAlign layer that re- moves the harsh quantization of RoIPool, properly aligning the extracted features with the input.",
+     "text": "To address this, we propose an RoIAlign layer that re- moves the harsh quantization of RoIPool, properly aligning the extracted features with the input.",
+     "char_start": 15055,
+     "char_end": 15207,
+     "locator": "p.3",
+     "has_number": false,
+     "length": 152
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Second, we found it essential to decouple mask and class prediction: we predict a binary mask for each class independently, without competition among classes, and rely on the network’s RoI classification branch to predict the category.",
+     "text": "Second, we found it essential to decouple mask and class prediction: we predict a binary mask for each class independently, without competition among classes, and rely on the network’s RoI classification branch to predict the category.",
+     "char_start": 5738,
+     "char_end": 5973,
+     "locator": "p.2",
+     "has_number": false,
+     "length": 235
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "mode": "sentence",
+     "anchor": "Note that since we only compute masks on the top 100 detection boxes, Mask R-CNN adds a small overhead to its Faster R-CNN counterpart (e.g., ∼20% on typical models).",
+     "text": "Note that since we only compute masks on the top 100 detection boxes, Mask R-CNN adds a small overhead to its Faster R-CNN counterpart (e.g., ∼20% on typical models).",
+     "char_start": 26808,
+     "char_end": 26974,
+     "locator": "p.5",
+     "has_number": true,
+     "length": 166
+    },
+    {
+     "mode": "sentence",
+     "anchor": "However, adding the keypoint branch reduces the box/mask AP slightly, suggest- ing that while keypoint detection benefits from multitask training, it does not in turn help the other tasks.",
+     "text": "However, adding the keypoint branch reduces the box/mask AP slightly, suggest- ing that while keypoint detection benefits from multitask training, it does not in turn help the other tasks.",
+     "char_start": 42241,
+     "char_end": 42429,
+     "locator": "p.8",
+     "has_number": false,
+     "length": 188
+    }
+   ],
+   "scope_statements": [
+    {
+     "mode": "sentence",
+     "anchor": "With- out bells and whistles, Mask R-CNN outperforms all ex- isting, single-model entries on every task, including the COCO 2016 challenge winners.",
+     "text": "With- out bells and whistles, Mask R-CNN outperforms all ex- isting, single-model entries on every task, including the COCO 2016 challenge winners.",
+     "char_start": 915,
+     "char_end": 1062,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 147
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Implementation: We apply our Mask R-CNN models with the ResNet-FPN-50 backbone; we found the 101-layer counterpart performs similarly due to the small dataset size.",
+     "text": "Implementation: We apply our Mask R-CNN models with the ResNet-FPN-50 backbone; we found the 101-layer counterpart performs similarly due to the small dataset size.",
+     "char_start": 44621,
+     "char_end": 44785,
+     "locator": "p.9",
+     "has_number": true,
+     "length": 164
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We show top results in all three tracks of the COCO suite of challenges, including instance segmentation, bounding- box object detection, and person keypoint detection.",
+     "text": "We show top results in all three tracks of the COCO suite of challenges, including instance segmentation, bounding- box object detection, and person keypoint detection.",
+     "char_start": 746,
+     "char_end": 914,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 168
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance.",
+     "text": "Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance.",
+     "char_start": 215,
+     "char_end": 353,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 138
+    },
+    {
+     "mode": "sentence",
+     "anchor": "All instantia- tions of our model outperform baseline variants of pre- vious state-of-the-art models.",
+     "text": "All instantia- tions of our model outperform baseline variants of pre- vious state-of-the-art models.",
+     "char_start": 27670,
+     "char_end": 27771,
+     "locator": "p.5",
+     "has_number": false,
+     "length": 101
+    }
+   ]
+  },
+  {
+   "slug": "wav2vec2",
+   "title": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations",
+   "method_abbrev": "wav2vec 2.0",
+   "title_contains_abbrev": true,
+   "domain": "speech",
+   "task": "self-supervised speech representation and ASR",
+   "venue": "NeurIPS 2020",
+   "year": 2020,
+   "arxiv_id": "2006.11477",
+   "source_url": "https://arxiv.org/abs/2006.11477",
+   "pdf_path": "docs/evaluation/p3c_heldout_v35/pdfs/wav2vec2.pdf",
+   "pdf_sha256": "4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+   "pdf_bytes": 740863,
+   "pages": 19,
+   "text_path": "docs/evaluation/p3c_heldout_v35/text/wav2vec2.txt",
+   "text_chars": 55663,
+   "text_sha256": "23aeb6bbc85b0bd72d19ddd631e2261de19185eda0734a8c980aa37792ff37e5",
+   "result_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets.",
+     "text": "Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets.",
+     "char_start": 605,
+     "char_end": 704,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 99
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Using just ten minutes of labeled data and pre-training on 53k hours of unlabeled data still achieves 4.8/8.2 WER.",
+     "text": "Using just ten minutes of labeled data and pre-training on 53k hours of unlabeled data still achieves 4.8/8.2 WER.",
+     "char_start": 877,
+     "char_end": 991,
+     "locator": "p.1",
+     "has_number": true,
+     "length": 114
+    },
+    {
+     "mode": "sentence",
+     "anchor": "On the 100 hour subset of Librispeech, their method achieves WER 4.2/8.6 on test-clean/other which compares to WER 2.3/5.0 with the LARGE model in a like for like setup, a relative WER reduction of 45%/42%.",
+     "text": "On the 100 hour subset of Librispeech, their method achieves WER 4.2/8.6 on test-clean/other which compares to WER 2.3/5.0 with the LARGE model in a like for like setup, a relative WER reduction of 45%/42%.",
+     "char_start": 20234,
+     "char_end": 20440,
+     "locator": "p.6",
+     "has_number": true,
+     "length": 206
+    },
+    {
+     "mode": "sentence",
+     "anchor": "When the LARGE model uses an order of magnitude less labeled data (10h labeled), then it still achieves WER 3.2/6.1, an error reduction of 24%/29% relative to iterative self-training.",
+     "text": "When the LARGE model uses an order of magnitude less labeled data (10h labeled), then it still achieves WER 3.2/6.1, an error reduction of 24%/29% relative to iterative self-training.",
+     "char_start": 20441,
+     "char_end": 20624,
+     "locator": "p.6",
+     "has_number": true,
+     "length": 183
+    },
+    {
+     "mode": "sentence",
+     "anchor": "The LARGE LV-60k model achieves WER 38.3 on dev-clean and adding a Transformer language model enables to choose more likely pronunciations during the search and gives a large WER improvement to 5.0.",
+     "text": "The LARGE LV-60k model achieves WER 38.3 on dev-clean and adding a Transformer language model enables to choose more likely pronunciations during the search and gives a large WER improvement to 5.0.",
+     "char_start": 45561,
+     "char_end": 45759,
+     "locator": "p.16",
+     "has_number": true,
+     "length": 198
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "mode": "sentence",
+     "anchor": "2 Model Our model is composed of a multi-layer convolutional feature encoder f : X 7→Z which takes as input raw audio X and outputs latent speech representations z1, . . . , zT for T time-steps.",
+     "text": "2 Model Our model is composed of a multi-layer convolutional feature encoder f : X 7→Z which takes as input raw audio X and outputs latent speech representations z1, . . . , zT for T time-steps.",
+     "char_start": 4835,
+     "char_end": 5029,
+     "locator": "p.2",
+     "has_number": true,
+     "length": 194
+    },
+    {
+     "mode": "sentence",
+     "anchor": "The training objective requires identifying the correct quantized latent audio representation in a set of distractors for each masked time step (§ 3.2) and the final model is fine-tuned on the labeled data (§ 3.3).",
+     "text": "The training objective requires identifying the correct quantized latent audio representation in a set of distractors for each masked time step (§ 3.2) and the final model is fine-tuned on the labeled data (§ 3.3).",
+     "char_start": 7828,
+     "char_end": 8042,
+     "locator": "p.3",
+     "has_number": true,
+     "length": 214
+    },
+    {
+     "mode": "sentence",
+     "anchor": "3.1 Masking We mask a proportion of the feature encoder outputs, or time steps before feeding them to the context network and replace them with a trained feature vector shared between all masked time steps; we do not mask inputs to the quantization module.",
+     "text": "3.1 Masking We mask a proportion of the feature encoder outputs, or time steps before feeding them to the context network and replace them with a trained feature vector shared between all masked time steps; we do not mask inputs to the quantization module.",
+     "char_start": 8043,
+     "char_end": 8299,
+     "locator": "p.3",
+     "has_number": true,
+     "length": 256
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "mode": "sentence",
+     "anchor": "However, for most of them no speech recognition technology exists since current systems require hundreds or thousands of hours of labeled data which is hard to collect for most languages.",
+     "text": "However, for most of them no speech recognition technology exists since current systems require hundreds or thousands of hours of labeled data which is hard to collect for most languages.",
+     "char_start": 27537,
+     "char_end": 27724,
+     "locator": "p.9",
+     "has_number": false,
+     "length": 187
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Sampling negatives from any time step in the utterance, masked or unmasked, does not help and is more computationally expensive.",
+     "text": "Sampling negatives from any time step in the utterance, masked or unmasked, does not help and is more computationally expensive.",
+     "char_start": 53889,
+     "char_end": 54017,
+     "locator": "p.18",
+     "has_number": false,
+     "length": 128
+    }
+   ],
+   "scope_statements": [
+    {
+     "mode": "sentence",
+     "anchor": "5 Results 5.1 Low-Resource Labeled Data Evaluation We first evaluate our pre-trained models in settings where the amount of labeled data is limited to get a sense of how the representations learned on unlabeled data can improve low resource settings.",
+     "text": "5 Results 5.1 Low-Resource Labeled Data Evaluation We first evaluate our pre-trained models in settings where the amount of labeled data is limited to get a sense of how the representations learned on unlabeled data can improve low resource settings.",
+     "char_start": 16947,
+     "char_end": 17197,
+     "locator": "p.5",
+     "has_number": true,
+     "length": 250
+    },
+    {
+     "mode": "sentence",
+     "anchor": "5.2 High-Resource Labeled Data Evaluation on Librispeech In this section we evaluate the performance when large quantities of labeled speech are available to assess the effectiveness of our approach in a high resource setup.",
+     "text": "5.2 High-Resource Labeled Data Evaluation on Librispeech In this section we evaluate the performance when large quantities of labeled speech are available to assess the effectiveness of our approach in a high resource setup.",
+     "char_start": 21994,
+     "char_end": 22218,
+     "locator": "p.7",
+     "has_number": true,
+     "length": 224
+    },
+    {
+     "mode": "sentence",
+     "anchor": "To mask the latent speech representations output by the encoder, we randomly sample without replacement a certain proportion p of all time steps to be starting indices and then mask the subsequent M consecutive time steps from every sampled index; spans may overlap.",
+     "text": "To mask the latent speech representations output by the encoder, we randomly sample without replacement a certain proportion p of all time steps to be starting indices and then mask the subsequent M consecutive time steps from every sampled index; spans may overlap.",
+     "char_start": 8300,
+     "char_end": 8566,
+     "locator": "p.3",
+     "has_number": false,
+     "length": 266
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "Our approach is simpler: we pre-train on the unlabeled data and fine-tune on the labeled data.",
+     "text": "Our approach is simpler: we pre-train on the unlabeled data and fine-tune on the labeled data.",
+     "char_start": 20139,
+     "char_end": 20233,
+     "locator": "p.6",
+     "has_number": false,
+     "length": 94
+    },
+    {
+     "mode": "sentence",
+     "anchor": "Our model achieves results which achieve a new state of the art on the full Librispeech benchmark for noisy speech.",
+     "text": "Our model achieves results which achieve a new state of the art on the full Librispeech benchmark for noisy speech.",
+     "char_start": 27015,
+     "char_end": 27130,
+     "locator": "p.8",
+     "has_number": false,
+     "length": 115
+    }
+   ]
+  },
+  {
+   "slug": "t5",
+   "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+   "method_abbrev": "T5",
+   "title_contains_abbrev": false,
+   "domain": "natural language processing",
+   "task": "transfer learning for NLP",
+   "venue": "JMLR 2020",
+   "year": 2020,
+   "arxiv_id": "1910.10683",
+   "source_url": "https://arxiv.org/abs/1910.10683",
+   "pdf_path": "docs/evaluation/p3c_heldout_v35/pdfs/t5.pdf",
+   "pdf_sha256": "ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+   "pdf_bytes": 1190021,
+   "pages": 67,
+   "text_path": "docs/evaluation/p3c_heldout_v35/text/t5.txt",
+   "text_chars": 207170,
+   "text_sha256": "b0a6c723544a0aba26673c089864b804c10e108393126b46833021247533238d",
+   "result_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "We achieved a state-of-the-art average GLUE score of 90.3",
+     "text": "We achieved a state-of-the-art average GLUE score of 90.3.",
+     "char_start": 122208,
+     "char_end": 122266,
+     "locator": "p.38",
+     "has_number": true,
+     "length": 58
+    },
+    {
+     "mode": "sentence",
+     "anchor": "we improved upon the state-of-the-art by a large margin (from an average score of 84.6",
+     "text": "For SuperGLUE, we improved upon the state-of-the-art by a large margin (from an average score of 84.6 (Liu et al., 2019c) to 88.9).",
+     "char_start": 126748,
+     "char_end": 126879,
+     "locator": "p.40",
+     "has_number": true,
+     "length": 131
+    },
+    {
+     "mode": "sentence",
+     "anchor": "produced a SuperGLUE score of 73.24",
+     "text": "The first four variants are based on our new C4 data set. produced a SuperGLUE score of 73.24, beating our baseline’s score (using C4) of 71.36.",
+     "char_start": 84119,
+     "char_end": 84263,
+     "locator": "p.27",
+     "has_number": true,
+     "length": 144
+    },
+    {
+     "mode": "sentence",
+     "anchor": "BERTBASE achieved an exact match score of 80.8 on SQuAD",
+     "text": "For example, BERTBASE achieved an exact match score of 80.8 on SQuAD and an accuracy of 84.4 on MNLI-matched, whereas we achieve 80.88 and 84.24, respectively (see Table 16).",
+     "char_start": 45713,
+     "char_end": 45887,
+     "locator": "p.14",
+     "has_number": true,
+     "length": 174
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We also explore the limits of current approaches by scaling up the insights from our systematic study (training models up to 11 billion parameters) to obtain state-of-the-art results in many of the tasks we consider.",
+     "text": "We also explore the limits of current approaches by scaling up the insights from our systematic study (training models up to 11 billion parameters) to obtain state-of-the-art results in many of the tasks we consider.",
+     "char_start": 8067,
+     "char_end": 8283,
+     "locator": "p.3",
+     "has_number": true,
+     "length": 216
+    }
+   ],
+   "mechanism_or_caption": [
+    {
+     "mode": "sentence",
+     "anchor": "In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format.",
+     "text": "In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format.",
+     "char_start": 854,
+     "char_end": 1043,
+     "locator": "p.1",
+     "has_number": false,
+     "length": 189
+    },
+    {
+     "mode": "sentence",
+     "anchor": "In order to perform experiments at this scale, we introduce the “Colossal Clean Crawled Corpus” (C4), a data set consisting of hundreds of gigabytes of clean English text scraped from the web.",
+     "text": "In order to perform experiments at this scale, we introduce the “Colossal Clean Crawled Corpus” (C4), a data set consisting of hundreds of gigabytes of clean English text scraped from the web.",
+     "char_start": 8284,
+     "char_end": 8476,
+     "locator": "p.3",
+     "has_number": true,
+     "length": 192
+    },
+    {
+     "mode": "sentence",
+     "anchor": "The encoder consists of a stack of “blocks”, each of which comprises two subcomponents: a self-attention layer followed by a small feed-forward network.",
+     "text": "The encoder consists of a stack of “blocks”, each of which comprises two subcomponents: a self-attention layer followed by a small feed-forward network.",
+     "char_start": 11914,
+     "char_end": 12066,
+     "locator": "p.4",
+     "has_number": false,
+     "length": 152
+    }
+   ],
+   "tradeoff_or_condition": [
+    {
+     "mode": "sentence",
+     "anchor": "We also experimented with using a triangular learning rate (Howard and Ruder, 2018), which produced slightly better results but requires knowing the total number of training steps ahead of time.",
+     "text": "We also experimented with using a triangular learning rate (Howard and Ruder, 2018), which produced slightly better results but requires knowing the total number of training steps ahead of time.",
+     "char_start": 37469,
+     "char_end": 37663,
+     "locator": "p.12",
+     "has_number": true,
+     "length": 194
+    },
+    {
+     "mode": "sentence",
+     "anchor": "This likely results in it being more computationally expensive to produce predictions with the ALBERT ensemble than it is with T5-11B.",
+     "text": "This likely results in it being more computationally expensive to produce predictions with the ALBERT ensemble than it is with T5-11B.",
+     "char_start": 123153,
+     "char_end": 123287,
+     "locator": "p.38",
+     "has_number": true,
+     "length": 134
+    }
+   ],
+   "scope_statements": [
+    {
+     "mode": "sentence",
+     "anchor": "In Section 3, we present a large set of experiments that explore the field of transfer learning for NLP.",
+     "text": "In Section 3, we present a large set of experiments that explore the field of transfer learning for NLP.",
+     "char_start": 8915,
+     "char_end": 9019,
+     "locator": "p.3",
+     "has_number": true,
+     "length": 104
+    },
+    {
+     "mode": "sentence",
+     "anchor": "2.4 Input and Output Format In order to train a single model on the diverse set of tasks described above, we cast all of the tasks we consider into a “text-to-text” format—that is, a task where the model is fed some text for context or conditioning and is then asked to produce some output text.",
+     "text": "2.4 Input and Output Format In order to train a single model on the diverse set of tasks described above, we cast all of the tasks we consider into a “text-to-text” format—that is, a task where the model is fed some text for context or conditioning and is then asked to produce some output text.",
+     "char_start": 23637,
+     "char_end": 23932,
+     "locator": "p.8",
+     "has_number": true,
+     "length": 295
+    },
+    {
+     "mode": "sentence",
+     "anchor": "We were able to straightforwardly cast all of the tasks we considered into a text-to-text format with the exception of STS-B, which is a regression task where the goal is to predict a similarity score between 1 and 5.",
+     "text": "We were able to straightforwardly cast all of the tasks we considered into a text-to-text format with the exception of STS-B, which is a regression task where the goal is to predict a similarity score between 1 and 5.",
+     "char_start": 27502,
+     "char_end": 27719,
+     "locator": "p.9",
+     "has_number": true,
+     "length": 217
+    }
+   ],
+   "own_name_sentences": [
+    {
+     "mode": "sentence",
+     "anchor": "We also introduce our approach for treating every problem as a text-to-text task and describe our “Colossal Clean Crawled Corpus” (C4), the Common Crawl-based data set we created as a source of unlabeled text data.",
+     "text": "We also introduce our approach for treating every problem as a text-to-text task and describe our “Colossal Clean Crawled Corpus” (C4), the Common Crawl-based data set we created as a source of unlabeled text data.",
+     "char_start": 9595,
+     "char_end": 9809,
+     "locator": "p.4",
+     "has_number": true,
+     "length": 214
+    },
+    {
+     "mode": "sentence",
+     "anchor": "In contrast, our framework also allows for generative tasks like machine translation and abstractive summarization where it is not possible to enumerate all possible output choices.",
+     "text": "In contrast, our framework also allows for generative tasks like machine translation and abstractive summarization where it is not possible to enumerate all possible output choices.",
+     "char_start": 27320,
+     "char_end": 27501,
+     "locator": "p.9",
+     "has_number": false,
+     "length": 181
+    }
+   ]
+  }
+ ]
+}

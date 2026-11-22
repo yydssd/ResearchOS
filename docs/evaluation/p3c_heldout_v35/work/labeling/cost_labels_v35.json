@@ -1,0 +1,94 @@
+{
+ "schema": "p3c-v35-labeling-cost",
+ "model": "deepseek-flash",
+ "temperature": 0,
+ "prompt_profile": "strict-a-v6",
+ "prompt_sha256": "0a99be2280d534a19ef779b835fe87f631022b9630d4ca94e7637d93c60db46c",
+ "run": "final freeze (after P/U rewrite)",
+ "annotators": {
+  "A": {
+   "requests": 4,
+   "prompt_tokens": 39969,
+   "completion_tokens": 19432,
+   "total_tokens": 59401,
+   "items": 80,
+   "calls": [
+    {
+     "completion_tokens": 3267,
+     "group": 1,
+     "model_returned": "deepseek-flash",
+     "n": 20,
+     "prompt_tokens": 10459
+    },
+    {
+     "completion_tokens": 4522,
+     "group": 2,
+     "model_returned": "deepseek-flash",
+     "n": 20,
+     "prompt_tokens": 9836
+    },
+    {
+     "completion_tokens": 6358,
+     "group": 3,
+     "model_returned": "deepseek-flash",
+     "n": 20,
+     "prompt_tokens": 9829
+    },
+    {
+     "completion_tokens": 5285,
+     "group": 4,
+     "model_returned": "deepseek-flash",
+     "n": 20,
+     "prompt_tokens": 9845
+    }
+   ]
+  },
+  "B": {
+   "requests": 2,
+   "prompt_tokens": 32199,
+   "completion_tokens": 19936,
+   "total_tokens": 52135,
+   "items": 80,
+   "calls": [
+    {
+     "completion_tokens": 13147,
+     "group": 1,
+     "model_returned": "deepseek-flash",
+     "n": 40,
+     "prompt_tokens": 15917
+    },
+    {
+     "completion_tokens": 6789,
+     "group": 2,
+     "model_returned": "deepseek-flash",
+     "n": 40,
+     "prompt_tokens": 16282
+    }
+   ]
+  },
+  "C": {
+   "requests": 1,
+   "prompt_tokens": 5835,
+   "completion_tokens": 1240,
+   "total_tokens": 7075,
+   "items": 6,
+   "calls": [
+    {
+     "completion_tokens": 1240,
+     "group": 1,
+     "model_returned": "deepseek-flash",
+     "n": 6,
+     "prompt_tokens": 5835
+    }
+   ]
+  }
+ },
+ "total": {
+  "requests": 7,
+  "prompt_tokens": 78003,
+  "completion_tokens": 40608,
+  "total_tokens": 118611,
+  "items": 166
+ },
+ "note": "仅统计最终冻结轮；此前两轮探索性标注已被覆盖，不纳入本文件。"
+}

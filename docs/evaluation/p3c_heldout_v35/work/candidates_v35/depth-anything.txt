@@ -1,0 +1,127 @@
+# depth-anything | Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data | 59665 chars | 18 pages
+# abbrev='Depth Anything'  choose 5 result / 3 mechanism / 2 tradeoff / 3 scope / 2 own-name
+
+## result_sentences (top 30)
+[ 1] p.3    10660- 10790 score= 6.0 | Concretely, the depth value is first transformed into the disparity space by d = 1/t and then normalized to 0∼1 on each depth map.
+[ 2] p.9    41558- 41684 score= 6.0 | Furthermore, to facilitate real-world ap- plications, we believe the widely adopted 512×512 training resolution is not enough.
+[ 3] p.1      922-  1160 score= 5.0 | To this end, we scale up the dataset by designing a data engine to collect and automatically anno- tate large-scale unlabeled data (∼62M), which significantly enlarges the data coverage and thus is able to reduce the generalization error.
+[ 4] p.1     1742-  1844 score= 5.0 | Further, through fine-tuning it with metric depth information from NYUv2 and KITTI, new SOTAs are set.
+[ 5] p.5    23839- 24001 score= 5.0 | Moreover, our ViT-S model, whose scale is less than 1/10 of the MiDaS model, even outperforms MiDaS on several unseen datasets, including Sintel, DDAD, and ETH3D.
+[ 6] p.8    35076- 35244 score= 5.0 | It can be observed that our encoder performs better than the original DINOv2 encoder in both the downstream metric depth estimation task and semantic segmentation task.
+[ 7] p.2     7929-  8175 score= 3.5 | Following this, many works consistently improve the depth estimation accuracy by carefully design- ing the regression task as a classification task [3, 34], in- troducing more priors [32, 54, 76, 83], and better objective functions [68, 78], etc.
+[ 8] p.8    34338- 34497 score= 3.5 | Better performance: AbsRel ↓, δ1 ↑, mIoU ↑. compare our trained encoder with MiDaS v3.1 [5] trained encoder in terms of the downstream fine-tuning performance.
+[ 9] p.8    34065- 34220 score= 3.0 | Method NYUv2 KITTI Cityscapes ADE20K AbsRel δ1 AbsRel δ1 mIoU mIoU MiDaS 0.077 0.951 0.054 0.971 82.1 52.4 Ours 0.056 0.984 0.046 0.982 84.8 59.4 Table 10.
+[10] p.8    35587- 35730 score= 3.0 | Encoder NYUv2 KITTI ADE20K AbsRel (↓) δ1 (↑) AbsRel δ1 mIoU (↑) DINOv2 0.066 0.973 0.058 0.971 58.8 Ours 0.056 0.984 0.046 0.982 59.4 Table 11.
+[11] p.5    23313- 23571 score= 2.0 | As shown in Table 2, both with a ViT-L encoder, our Depth Anything surpasses the strongest MiDaS model tremendously across extensive scenes in terms of both the AbsRel (absolute relative error: |d∗−d|/d) and δ1 (percentage of max(d∗/d, d/d∗) < 1.25) metrics.
+[12] p.6    27503- 27704 score= 2.0 | As shown in Table 5, across a wide range of unseen datasets of indoor and outdoor scenes, our Depth Anything results in a better metric depth estimation model than the original ZoeDepth based on MiDaS.
+[13] p.8    34498- 34684 score= 2.0 | As demonstrated in Table 10, on both the downstream depth estimation task and semantic segmentation task, our pro- duced encoder outperforms the MiDaS encoder remarkably, e.g., 0.951 vs.
+[14] p.2     8439-  8615 score= 1.5 | Some pioneering works [10, 67] explored this direction by collecting more training images, but their supervision is very sparse and is only enforced on limited pairs of points.
+[15] p.6    28045- 28285 score= 1.5 | As exhibited in Table 7 of the Cityscapes dataset [15], our encoder from large-scale MDE training (86.2 mIoU) is superior to existing encoders from large-scale ImageNet-21K pre-training, e.g., Swin-L [39] (84.3) and ConvNeXt-XL [41] (84.6).
+[16] p.6    26243- 26292 score= 1.0 | We improve the δ1 (↑) on KITTI from 0.978 →0.982.
+[17] p.6    28351- 28403 score= 1.0 | We improve the previous best result from 58.3 →59.4.
+[18] p.4    14898- 15001 score= 0.5 | Following prior works [74], instead of fine-tuning S from T, we re-initialize S for better performance.
+[19] p.4    15002- 15198 score= 0.5 | Unfortunately, in our pilot studies, we failed to gain im- provements with such a self-training pipeline, which indeed contradicts the observations when there are only a few la- beled images [56].
+[20] p.4    17428- 17570 score= 0.5 | Semantic-Assisted Perception There exist some works [9, 21, 28, 72] improving depth es- timation with an auxiliary semantic segmentation task.
+[21] p.5    23572- 23742 score= 0.5 | For example, when tested on the well-known au- tonomous driving dataset DDAD [20], we improve the Ab- sRel (↓) from 0.251 →0.230 and improve the δ1 (↑) from 0.766 →0.789.
+[22] p.6    25950- 26167 score= 0.5 | 4.3.1 In-Domain Metric Depth Estimation As shown in Table 3 of NYUv2 [55], our model outperforms the previous best method VPD [87] remarkably, improving the δ1 (↑) from 0.964 →0.984 and AbsRel (↓) from 0.069 to 0.056.
+[23] p.2     6923-  7291 score=-0.5 | Instead of learning raw unlabeled images directly, we challenge the model with a harder optimization target for extra knowledge. • We propose to inherit rich semantic priors from pre- trained encoders for better scene understanding, rather than using an auxiliary semantic segmentation task. • Our model exhibits stronger zero-shot capability than MiDaS-BEiTL-512 [5].
+[24] p.2     7292-  7373 score=-0.5 | Further, fine-tuned with metric depth, it outperforms ZoeDepth [4] significantly.
+[25] p.6    26168- 26242 score=-0.5 | Similar improvements can be observed in Table 4 of the KITTI dataset [18].
+[26] p.7    32163- 32557 score=-0.5 | As shown in Table 9, simply adding unlabeled images with pseudo labels does not necessarily bring gains to our model, Method Encoder mIoU Segmenter [58] ViT-L [16] 51.8 SegFormer [70] MiT-B5 [70] 51.0 Mask2Former [12] Swin-L [39] 56.4 UperNet [69] BEiT-L [2] 56.3 ViT-Adapter [11] BEiT-L [2] 58.3 OneFormer [24] Swin-L [39] 57.4 OneFormer [24] ConNeXt-XL [41] 57.4 Ours ViT-L [16] 59.4 Table 8.
+
+## mechanism_or_caption (top 30)
+[ 1] p.2     4422-  4556 score= 5.0 | We design a data engine to automatically generate depth annotations for unlabeled images, enabling data scaling-up to arbitrary scale.
+[ 2] p.2     6368-  6547 score= 5.0 | Therefore, considering the excellent performance of DINOv2 in semantic-related tasks, we propose to maintain the rich semantic priors from it with a simple feature alignment loss.
+[ 3] p.2     6548-  6683 score= 5.0 | This not only enhances the MDE performance, but also yields a multi-task encoder for both middle-level and high-level perception tasks.
+[ 4] p.4    14695- 14897 score= 5.0 | To equip our depth estimation model with rich semantic priors, we enforce an auxiliary constraint between the online student model and a frozen encoder to preserve the semantic capability (Section 3.3).
+[ 5] p.4    15356- 15579 score= 5.0 | Especially considering the teacher and student share the same pre-training and architecture, they tend to make similar correct or false predictions on the unlabeled set Du, even without the explicit self-training procedure.
+[ 6] p.4    15580- 15736 score= 5.0 | To address the dilemma, we propose to challenge the stu- dent with a more difficult optimization target for additional visual knowledge on unlabeled images.
+[ 7] p.4    18131- 18285 score= 5.0 | In the joint-training stage, the model is enforced to produce both depth and segmenta- tion predictions with a shared encoder and two individual decoders.
+[ 8] p.5    20955- 21081 score= 5.0 | Thus, it is not beneficial to exhaustively enforce our depth model to produce exactly the same features as the frozen encoder.
+[ 9] p.5    21422- 21581 score= 5.0 | As a side effect, our produced encoder not only performs well in downstream MDE datasets, but also achieves strong results in the seman- tic segmentation task.
+[10] p.5    21582- 21726 score= 5.0 | It also indicates the potential of our encoder to serve as a universal multi-task encoder for both middle-level and high-level perception tasks.
+[11] p.5    22256- 22346 score= 5.0 | The unlabeled images are annotated by a best-performed teacher model with a ViT-L encoder.
+[12] p.5    22418- 22571 score= 5.0 | In both stages, the base learning rate of the pre-trained encoder is set as 5e-6, while the randomly initialized decoder uses a 10× larger learning rate.
+[13] p.6    25356- 25492 score= 5.0 | We initialize the encoder of down- stream MDE models with our pre-trained encoder parameters and leave the decoder randomly initialized.
+[14] p.6    26293- 26502 score= 5.0 | It is worth noting that we adopt the ZoeDepth framework for this scenario with a relatively ba- sic depth model, and we believe our results can be further enhanced if equipped with more advanced architectures.
+[15] p.6    27374- 27502 score= 5.0 | There- fore, we simply replace the MiDaS encoder with our bet- ter Depth Anything encoder, leaving other components un- changed.
+[16] p.6    27710- 27892 score= 5.0 | Fine-tuned to Semantic Segmentation In our method, we design our MDE model to inherit the rich semantic priors from a pre-trained encoder via a sim- ple feature alignment constraint.
+[17] p.6    27954- 28044 score= 5.0 | Specifically, we fine-tune our MDE encoder to downstream semantic segmen- tation datasets.
+[18] p.6    28404- 28691 score= 5.0 | We hope to highlight that, witnessing the superiority of our pre-trained encoder on both monocular depth estimation and semantic segmentation tasks, we believe it has great potential to serve as a generic multi-task encoder for both middle-level and high-level visual perception systems.
+[19] p.6    28697- 28797 score= 5.0 | Ablation Studies Unless otherwise specified, we use the ViT-L encoder for our ablation studies here.
+[20] p.7    33155- 33368 score= 5.0 | More importantly, as emphasized in Section 4.4, this auxiliary constraint also enables our trained encoder to serve as a key component in a multi-task visual system for both middle-level and high-level perception.
+[21] p.8    34810- 34906 score= 5.0 | We have demonstrated the superiority of our trained encoder when fine-tuned to downstream tasks.
+[22] p.8    35076- 35244 score= 5.0 | It can be observed that our encoder performs better than the original DINOv2 encoder in both the downstream metric depth estimation task and semantic segmentation task.
+[23] p.8    35731- 35844 score= 5.0 | Comparison between the original DINOv2 and our pro- duced encoder in terms of downstream fine-tuning performance.
+[24] p.8    36567- 36684 score= 5.0 | Conclusion In this work, we present Depth Anything, a highly practical solution to robust monocular depth estimation.
+[25] p.8    36785- 37012 score= 5.0 | We design two simple yet highly effective strategies to fully exploit their value: 1) posing a more challenging optimization target when learning unlabeled images, and 2) preserving rich semantic priors from pre-trained models.
+[26] p.9    38136- 38268 score= 5.0 | We merely replace the original MiDaS-based encoder with our stronger Depth Anything encoder, with a few hyper-parameters mod- ified.
+[27] p.9    38396- 38591 score= 5.0 | The encoder learning rate is set as 1/50 of the learning rate of the randomly initialized decoder, which is much smaller than the 1/10 adopted for MiDaS encoder, due to our strong initialization.
+[28] p.1     3585-  3661 score= 4.0 | We instead, for the first time, pay attention to large-scale unlabeled data.
+[29] p.5    20151- 20460 score= 4.0 | The feature alignment loss is formulated as: \ma t h c a l {L } _{f eat} = 1 - \frac {1}{HW}\sum _{i=1}^{HW}\cos (f_i, f'_i), (9) where cos(·, ·) measures the cosine similarity between two feature vectors. f is the feature extracted by the depth model S, while f ′ is the feature from a frozen DINOv2 encoder.
+[30] p.6    27893- 27953 score= 4.0 | Here, we examine the semantic capability of our MDE encoder.
+
+## tradeoff_or_condition (top 30)
+[ 1] p.8    35245- 35437 score= 5.5 | Although the DINOv2 weight has provided a very strong initialization, our large- scale and high-quality MDE training can further enhance it impressively in downstream transferring performance.
+[ 2] p.1     2748-  2866 score= 4.5 | However, this has been underexplored due to the difficulty of building datasets with tens of millions of depth labels.
+[ 3] p.2     6118-  6246 score= 4.5 | However, we observed when an MDE model is already powerful enough, it is hard for such an auxiliary task to bring further gains.
+[ 4] p.5    20847- 20954 score= 4.5 | In depth estimation, however, different parts or even pixels within the same part, can be of varying depth.
+[ 5] p.6    24731- 25061 score= 4.5 | We highlight best, second best results, as well as most discriminative metrics. ∗: Reproduced by us. benchmarks KITTI and NYUv2, although MiDaS v3.1 uses the corresponding training images (not zero-shot anymore), our Depth Anything is still evidently superior to it without training with any KITTI or NYUv2 images, e.g., 0.127 vs.
+[ 6] p.7    32719- 32914 score= 4.5 | However, with strong perturbations (S) applied to unlabeled images during re-training, the student model is challenged to seek additional visual knowledge and learn more robust repre- sentations.
+[ 7] p.3    10589- 10659 score= 3.5 | However, since MiDaS did not release its code, we first reproduced it.
+[ 8] p.1     2496-  2747 score= 1.0 | Monocular Depth Estimation (MDE), which is a fundamental problem with broad applications in robotics [66], autonomous driv- ing [64, 80], virtual reality [48], etc., also requires a foun- dation model to estimate depth information from a single image.
+[ 9] p.1     3371-  3584 score= 1.0 | Tradition- ally, depth datasets are created mainly by acquiring depth data from sensors [18, 55], stereo matching [15], or SfM [33], which is costly, time-consuming, or even intractable in partic- ular situations.
+[10] p.2     8949-  9083 score= 1.0 | However, in our practice, we observe such methods exhibit poorer generalization ability than MiDaS, especially its latest version [5].
+[11] p.7    31707- 31864 score= 1.0 | Some labeled datasets may not perform very well, e.g., MegaDepth [33], however, it has its own preferences that are not reflected in these six test datasets.
+
+## scope_statements (top 30)
+[ 1] p.1      922-  1160 score= 5.0 | To this end, we scale up the dataset by designing a data engine to collect and automatically anno- tate large-scale unlabeled data (∼62M), which significantly enlarges the data coverage and thus is able to reduce the generalization error.
+[ 2] p.2     4763-  4930 score= 5.0 | Then, in or- der to provide a reliable annotation tool for our unlabeled images, we collect 1.5M labeled images from six public datasets to train an initial MDE model.
+[ 3] p.3    10791- 11065 score= 5.0 | To enable multi-dataset joint training, we adopt the affine-invariant loss to ignore the unknown scale and shift of each sample: \ m at hc a l { L}_l = \frac {1}{HW}\sum _{i=1}^{HW}\rho (d_i^*, d_i), (1) where d∗ i and di are the prediction and ground truth, respec- tively.
+[ 4] p.3    11527- 11638 score= 5.0 | (3) To obtain a robust monocular depth estimation model, we collect 1.5M labeled images from 6 public datasets.
+[ 5] p.5    19697- 19821 score= 5.0 | Note that MiDaS does not strictly follow the zero-shot evaluation on KITTI and NYUv2, because it uses their training images.
+[ 6] p.5    23839- 24001 score= 5.0 | Moreover, our ViT-S model, whose scale is less than 1/10 of the MiDaS model, even outperforms MiDaS on several unseen datasets, including Sintel, DDAD, and ETH3D.
+[ 7] p.6    28847- 29047 score= 5.0 | In Ta- ble 6, we provide the zero-shot transferring performance of each training dataset, which means that we train a relative MDE model on one training set and evaluate it on the six unseen datasets.
+[ 8] p.7    29603- 29744 score= 5.0 | Following ZoeDepth, we use the model trained on NYUv2 for indoor generalization, while use the model trained on KITTI for outdoor evaluation.
+[ 9] p.9    37494- 37605 score= 5.0 | More Implementation Details We resize the shorter side of all images to 518 and keep the original aspect ratio.
+[10] p.16   48446- 48567 score= 5.0 | The open im- ages dataset v4: Unified image classification, object detection, and visual relationship detection at scale.
+[11] p.18   55173- 55270 score= 5.0 | Google landmarks dataset v2-a large-scale benchmark for instance-level recognition and retrieval.
+[12] p.1     1568-  1679 score= 4.0 | We evaluate its zero-shot capabilities extensively, including six public datasets and randomly captured photos.
+[13] p.1     2748-  2866 score= 4.0 | However, this has been underexplored due to the difficulty of building datasets with tens of millions of depth labels.
+[14] p.2     3991-  4133 score= 4.0 | (ii) (diverse) Monocular images can cover a broader range of scenes, which are critical to the model generaliza- tion ability and scalability.
+[15] p.2     5711-  5873 score= 4.0 | The student model is enforced to seek extra visual knowledge and learn robust representations under various strong pertur- bations to better handle unseen images.
+[16] p.3    13171- 13329 score= 4.0 | Distinguished from prior works that laboriously construct diverse labeled datasets, we highlight the value of unlabeled images in enhancing the data coverage.
+[17] p.3    13330- 13459 score= 4.0 | Nowadays, we can practically build a diverse and large-scale unlabeled set from the Internet or public datasets of various tasks.
+[18] p.3    13738- 13832 score= 4.0 | We select eight large-scale public datasets as our unlabeled sources for their diverse scenes.
+[19] p.5    21422- 21581 score= 4.0 | As a side effect, our produced encoder not only performs well in downstream MDE datasets, but also achieves strong results in the seman- tic segmentation task.
+[20] p.5    22141- 22255 score= 4.0 | In the second stage of joint training, we train a student model to sweep across all unlabeled images for one time.
+[21] p.6    27954- 28044 score= 4.0 | Specifically, we fine-tune our MDE encoder to downstream semantic segmen- tation datasets.
+[22] p.7    30672- 30784 score= 4.0 | Examine the zero-shot transferring performance of each labeled training set (left) to six unseen datasets (top).
+[23] p.7    30821- 30942 score= 4.0 | We highlight the best, second, and third best results for each test dataset in bold, underline, and italic, respectively.
+[24] p.8    33952- 34064 score= 4.0 | Limited by space, we only report the AbsRel (↓) metric, and shorten the dataset name with its first two letters.
+[25] p.16   45352- 45486 score= 4.0 | MMSegmenta- tion: Openmmlab semantic segmentation toolbox and benchmark. https : / / github . com / open - mmlab/mmsegmentation, 2020.
+[26] p.17   51458- 51554 score= 4.0 | Towards robust monocular depth estimation: Mixing datasets for zero-shot cross-dataset transfer.
+[27] p.17   52838- 52907 score= 4.0 | Objects365: A large-scale, high-quality dataset for object detection.
+[28] p.17   54523- 54645 score= 4.0 | Irs: A large naturalistic indoor robotics stereo dataset to train deep models for disparity and surface normal estimation.
+[29] p.18   58216- 58288 score= 4.0 | Bdd100k: A diverse driving dataset for heterogeneous multitask learning.
+[30] p.1      268-   352 score= 3.0 | Our model exhibits impressive generalization ability across extensive unseen scenes.
+
+## own_name_sentences (top 30)
+[ 1] p.1      471-   661 score= 5.5 | Our model works robustly in low-light environments (1st and 3rd column), complex scenes (2nd and 5th column), foggy weather (5th column), and ultra-remote distance (5th and 6th column), etc.
+[ 2] p.5    21264- 21421 score= 5.5 | This allows our method to enjoy both the semantic-aware representation from DINOv2 and the part-level discrimina- tive representation from depth supervision.
+[ 3] p.2     6002-  6117 score= 4.5 | We also follow this research line, aiming to equip our model with better high-level scene understanding capability.
+[ 4] p.6    27710- 27892 score= 4.5 | Fine-tuned to Semantic Segmentation In our method, we design our MDE model to inherit the rich semantic priors from a pre-trained encoder via a sim- ple feature alignment constraint.
+[ 5] p.8    36164- 36262 score= 4.5 | Our model produces more accurate depth estimation than MiDaS, as well as better synthesis results.
+[ 6] p.9    40989- 41150 score= 4.5 | Therefore, introducing the auxiliary constraint to unlabeled data can combat the noise in pseudo depth labels, as well as arm our model with semantic capability.
+[ 7] p.9    41685- 41760 score= 4.5 | We plan to re-train our model on a larger resolution of 700+ or even 1000+.
+[ 8] p.1      268-   352 score= 3.5 | Our model exhibits impressive generalization ability across extensive unseen scenes.
+[ 9] p.4    15943- 16014 score= 3.5 | These advantages help our model deal with the open world more robustly.
+[10] p.9    42123- 42199 score= 3.5 | Our model exhibits higher depth estimation accuracy and stronger robustness.
+[11] p.8    35850- 35944 score= 1.5 | Qualitative Results We visualize our model predictions on the six unseen datasets in Figure 3.
+[12] p.6    25950- 26167 score= 1.0 | 4.3.1 In-Domain Metric Depth Estimation As shown in Table 3 of NYUv2 [55], our model outperforms the previous best method VPD [87] remarkably, improving the δ1 (↑) from 0.964 →0.984 and AbsRel (↓) from 0.069 to 0.056.
+[13] p.7    31440- 31585 score= 1.0 | Among the six training datasets, HRWSI [68] fuels our model with the strongest generalization ability, even though it only contains 20K im- ages.
+[14] p.8    35945- 36001 score= 0.5 | Our model is robust to test images from various domains.
+[15] p.2     6923-  7291 score= 0.0 | Instead of learning raw unlabeled images directly, we challenge the model with a harder optimization target for extra knowledge. • We propose to inherit rich semantic priors from pre- trained encoders for better scene understanding, rather than using an auxiliary semantic segmentation task. • Our model exhibits stronger zero-shot capability than MiDaS-BEiTL-512 [5].
+[16] p.9    42045- 42122 score= 0.0 | We compare our model with the strongest MiDaS model [5], i.e., DPT-BEiTL-512.
+[17] p.8    36002- 36059 score=-2.5 | In addition, we compare our model with MiDaS in Figure 4.
+[18] p.7    32163- 32557 score=-3.0 | As shown in Table 9, simply adding unlabeled images with pseudo labels does not necessarily bring gains to our model, Method Encoder mIoU Segmenter [58] ViT-L [16] 51.8 SegFormer [70] MiT-B5 [70] 51.0 Mask2Former [12] Swin-L [39] 56.4 UperNet [69] BEiT-L [2] 56.3 ViT-Adapter [11] BEiT-L [2] 58.3 OneFormer [24] Swin-L [39] 57.4 OneFormer [24] ConNeXt-XL [41] 57.4 Ours ViT-L [16] 59.4 Table 8.

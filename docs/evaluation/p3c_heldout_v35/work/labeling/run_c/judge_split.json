@@ -1,0 +1,11 @@
+{
+ "double": [
+  "v35:h:conformer:06",
+  "v35:h:ddpm:07",
+  "v35:h:segment-anything:06",
+  "v35:h:starcoder:04",
+  "v35:h:starcoder:05",
+  "v35:h:starcoder:06"
+ ],
+ "single": []
+}

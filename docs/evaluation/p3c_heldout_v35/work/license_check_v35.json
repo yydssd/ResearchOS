@@ -1,0 +1,161 @@
+{
+ "schema": "p3c-v35-license-check",
+ "records": [
+  {
+   "slug": "colbertv2",
+   "arxiv_id": "2112.01488",
+   "url": "https://arxiv.org/abs/2112.01488",
+   "http_status": 200,
+   "license_block": "view license",
+   "license_hrefs": [
+    "http://creativecommons.org/licenses/by/4.0/"
+   ],
+   "cc_by_4_0": true,
+   "cc_match": "creativecommons.org/licenses/by/4.0",
+   "arxiv_non_exclusive": false
+  },
+  {
+   "slug": "cql",
+   "arxiv_id": "2006.04779",
+   "url": "https://arxiv.org/abs/2006.04779",
+   "http_status": 200,
+   "license_block": "view license",
+   "license_hrefs": [
+    "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   ],
+   "cc_by_4_0": false,
+   "cc_match": "",
+   "arxiv_non_exclusive": false
+  },
+  {
+   "slug": "ddpm",
+   "arxiv_id": "2006.11239",
+   "url": "https://arxiv.org/abs/2006.11239",
+   "http_status": 200,
+   "license_block": "view license",
+   "license_hrefs": [
+    "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   ],
+   "cc_by_4_0": false,
+   "cc_match": "",
+   "arxiv_non_exclusive": false
+  },
+  {
+   "slug": "bytetrack",
+   "arxiv_id": "2110.06864",
+   "url": "https://arxiv.org/abs/2110.06864",
+   "http_status": 200,
+   "license_block": "view license",
+   "license_hrefs": [
+    "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   ],
+   "cc_by_4_0": false,
+   "cc_match": "",
+   "arxiv_non_exclusive": false
+  },
+  {
+   "slug": "depth-anything",
+   "arxiv_id": "2401.10891",
+   "url": "https://arxiv.org/abs/2401.10891",
+   "http_status": 200,
+   "license_block": "view license",
+   "license_hrefs": [
+    "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   ],
+   "cc_by_4_0": false,
+   "cc_match": "",
+   "arxiv_non_exclusive": false
+  },
+  {
+   "slug": "conformer",
+   "arxiv_id": "2005.08100",
+   "url": "https://arxiv.org/abs/2005.08100",
+   "http_status": 200,
+   "license_block": "view license",
+   "license_hrefs": [
+    "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   ],
+   "cc_by_4_0": false,
+   "cc_match": "",
+   "arxiv_non_exclusive": false
+  },
+  {
+   "slug": "starcoder",
+   "arxiv_id": "2305.06161",
+   "url": "https://arxiv.org/abs/2305.06161",
+   "http_status": 200,
+   "license_block": "view license",
+   "license_hrefs": [
+    "http://creativecommons.org/licenses/by-sa/4.0/"
+   ],
+   "cc_by_4_0": true,
+   "cc_match": "creativecommons.org/licenses/by-sa/4.0",
+   "arxiv_non_exclusive": false
+  },
+  {
+   "slug": "segment-anything",
+   "arxiv_id": "2304.02643",
+   "url": "https://arxiv.org/abs/2304.02643",
+   "http_status": 200,
+   "license_block": "view license",
+   "license_hrefs": [
+    "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   ],
+   "cc_by_4_0": false,
+   "cc_match": "",
+   "arxiv_non_exclusive": false
+  },
+  {
+   "slug": "albef",
+   "arxiv_id": "2107.07651",
+   "url": "https://arxiv.org/abs/2107.07651",
+   "http_status": 200,
+   "license_block": "view license",
+   "license_hrefs": [
+    "http://creativecommons.org/licenses/by/4.0/"
+   ],
+   "cc_by_4_0": true,
+   "cc_match": "creativecommons.org/licenses/by/4.0",
+   "arxiv_non_exclusive": false
+  },
+  {
+   "slug": "mask-rcnn",
+   "arxiv_id": "1703.06870",
+   "url": "https://arxiv.org/abs/1703.06870",
+   "http_status": 200,
+   "license_block": "view license",
+   "license_hrefs": [
+    "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   ],
+   "cc_by_4_0": false,
+   "cc_match": "",
+   "arxiv_non_exclusive": false
+  },
+  {
+   "slug": "wav2vec2",
+   "arxiv_id": "2006.11477",
+   "url": "https://arxiv.org/abs/2006.11477",
+   "http_status": 200,
+   "license_block": "view license",
+   "license_hrefs": [
+    "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   ],
+   "cc_by_4_0": false,
+   "cc_match": "",
+   "arxiv_non_exclusive": false
+  },
+  {
+   "slug": "t5",
+   "arxiv_id": "1910.10683",
+   "url": "https://arxiv.org/abs/1910.10683",
+   "http_status": 200,
+   "license_block": "view license",
+   "license_hrefs": [
+    "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   ],
+   "cc_by_4_0": false,
+   "cc_match": "",
+   "arxiv_non_exclusive": false
+  }
+ ]
+}

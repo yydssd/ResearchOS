@@ -1,0 +1,16 @@
+{
+  "schema": "p3c-v35-user-gold-review-v1",
+  "reviewed_by": "user",
+  "reviewed_at": "2026-11-22",
+  "gold_file": "docs/evaluation/p3c_heldout_v35/labels_ai_consensus_v35.json",
+  "gold_sha256": "98414e3ba3df7227ae9a5055ee06cd741811ae4fab096af64598efb4e8b194be",
+  "review_scope": "P3 AI consensus labels, all 80 N claims (44 supported / 23 partial / 13 unsupported)",
+  "user_statement": "我审验过那份AI标注，是正确的",
+  "outcome": "CONFIRMED_CORRECT",
+  "labels_changed": false,
+  "human_review_confirmed": true,
+  "effective": false,
+  "effective_reason": "User reviewed the AI consensus labels; this is not an independent human blind labeling. GATE_POLICY_V35 reserves effective promotion for blind human review. The v3.5 gate therefore remains provisional and non-equivalent to v3.3 human gold.",
+  "gate_consequence": "A_v6 provisional PASS remains valid; no v3.6 rerun required for the accepted labels.",
+  "note": "Two StarCoder natural entity-reference ambiguities were reviewed and accepted as supported under the user's confirmation. The frozen gold bytes are unchanged."
+}

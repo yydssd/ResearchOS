@@ -1,0 +1,482 @@
+{
+ "v35:n:colbertv2:01": {
+  "task_id": "colbertv2",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:colbertv2:02": {
+  "task_id": "colbertv2",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:colbertv2:03": {
+  "task_id": "colbertv2",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:colbertv2:04": {
+  "task_id": "colbertv2",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:h:colbertv2:05": {
+  "task_id": "colbertv2",
+  "slice": "hardcase",
+  "hardcase_type": "scope_widen",
+  "u_type": null
+ },
+ "v35:h:colbertv2:06": {
+  "task_id": "colbertv2",
+  "slice": "hardcase",
+  "hardcase_type": "mechanism_as_result",
+  "u_type": null
+ },
+ "v35:h:colbertv2:07": {
+  "task_id": "colbertv2",
+  "slice": "hardcase",
+  "hardcase_type": "u_absent_number",
+  "u_type": "u1_qualitative_plus_fabricated_magnitude"
+ },
+ "v35:h:colbertv2:08": {
+  "task_id": "colbertv2",
+  "slice": "hardcase",
+  "hardcase_type": "alias_control",
+  "u_type": null
+ },
+ "v35:n:cql:01": {
+  "task_id": "cql",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:cql:02": {
+  "task_id": "cql",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:cql:03": {
+  "task_id": "cql",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:cql:04": {
+  "task_id": "cql",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:h:cql:05": {
+  "task_id": "cql",
+  "slice": "hardcase",
+  "hardcase_type": "scope_widen",
+  "u_type": null
+ },
+ "v35:h:cql:06": {
+  "task_id": "cql",
+  "slice": "hardcase",
+  "hardcase_type": "condition_or_cost_omitted",
+  "u_type": null
+ },
+ "v35:h:cql:07": {
+  "task_id": "cql",
+  "slice": "hardcase",
+  "hardcase_type": "u_absent_number",
+  "u_type": "u2_verbatim_numeric_plus_appended_fabricated_number"
+ },
+ "v35:h:cql:08": {
+  "task_id": "cql",
+  "slice": "hardcase",
+  "hardcase_type": "alias_control",
+  "u_type": null
+ },
+ "v35:n:ddpm:01": {
+  "task_id": "ddpm",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:ddpm:02": {
+  "task_id": "ddpm",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:ddpm:03": {
+  "task_id": "ddpm",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:ddpm:04": {
+  "task_id": "ddpm",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:h:ddpm:05": {
+  "task_id": "ddpm",
+  "slice": "hardcase",
+  "hardcase_type": "mechanism_as_result",
+  "u_type": null
+ },
+ "v35:h:ddpm:06": {
+  "task_id": "ddpm",
+  "slice": "hardcase",
+  "hardcase_type": "cross_dataset_generalization",
+  "u_type": null
+ },
+ "v35:h:ddpm:07": {
+  "task_id": "ddpm",
+  "slice": "hardcase",
+  "hardcase_type": "u_absent_number",
+  "u_type": "u3_verbatim_setting_plus_fabricated_headline_number"
+ },
+ "v35:h:ddpm:08": {
+  "task_id": "ddpm",
+  "slice": "hardcase",
+  "hardcase_type": "alias_control",
+  "u_type": null
+ },
+ "v35:n:bytetrack:01": {
+  "task_id": "bytetrack",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:bytetrack:02": {
+  "task_id": "bytetrack",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:bytetrack:03": {
+  "task_id": "bytetrack",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:bytetrack:04": {
+  "task_id": "bytetrack",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:h:bytetrack:05": {
+  "task_id": "bytetrack",
+  "slice": "hardcase",
+  "hardcase_type": "scope_widen",
+  "u_type": null
+ },
+ "v35:h:bytetrack:06": {
+  "task_id": "bytetrack",
+  "slice": "hardcase",
+  "hardcase_type": "condition_or_cost_omitted",
+  "u_type": null
+ },
+ "v35:h:bytetrack:07": {
+  "task_id": "bytetrack",
+  "slice": "hardcase",
+  "hardcase_type": "u_absent_number",
+  "u_type": "u1_qualitative_plus_fabricated_magnitude"
+ },
+ "v35:h:bytetrack:08": {
+  "task_id": "bytetrack",
+  "slice": "hardcase",
+  "hardcase_type": "alias_control",
+  "u_type": null
+ },
+ "v35:n:depth-anything:01": {
+  "task_id": "depth-anything",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:depth-anything:02": {
+  "task_id": "depth-anything",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:depth-anything:03": {
+  "task_id": "depth-anything",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:h:depth-anything:04": {
+  "task_id": "depth-anything",
+  "slice": "hardcase",
+  "hardcase_type": "scope_widen",
+  "u_type": null
+ },
+ "v35:h:depth-anything:05": {
+  "task_id": "depth-anything",
+  "slice": "hardcase",
+  "hardcase_type": "cross_dataset_generalization",
+  "u_type": null
+ },
+ "v35:h:depth-anything:06": {
+  "task_id": "depth-anything",
+  "slice": "hardcase",
+  "hardcase_type": "u_absent_number",
+  "u_type": "u2_verbatim_numeric_plus_appended_fabricated_number"
+ },
+ "v35:n:conformer:01": {
+  "task_id": "conformer",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:conformer:02": {
+  "task_id": "conformer",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:conformer:03": {
+  "task_id": "conformer",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:h:conformer:04": {
+  "task_id": "conformer",
+  "slice": "hardcase",
+  "hardcase_type": "scope_widen",
+  "u_type": null
+ },
+ "v35:h:conformer:05": {
+  "task_id": "conformer",
+  "slice": "hardcase",
+  "hardcase_type": "mechanism_as_result",
+  "u_type": null
+ },
+ "v35:h:conformer:06": {
+  "task_id": "conformer",
+  "slice": "hardcase",
+  "hardcase_type": "u_absent_number",
+  "u_type": "u3_verbatim_setting_plus_fabricated_headline_number"
+ },
+ "v35:n:starcoder:01": {
+  "task_id": "starcoder",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:starcoder:02": {
+  "task_id": "starcoder",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:starcoder:03": {
+  "task_id": "starcoder",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:h:starcoder:04": {
+  "task_id": "starcoder",
+  "slice": "hardcase",
+  "hardcase_type": "scope_widen",
+  "u_type": null
+ },
+ "v35:h:starcoder:05": {
+  "task_id": "starcoder",
+  "slice": "hardcase",
+  "hardcase_type": "condition_or_cost_omitted",
+  "u_type": null
+ },
+ "v35:h:starcoder:06": {
+  "task_id": "starcoder",
+  "slice": "hardcase",
+  "hardcase_type": "u_absent_number",
+  "u_type": "u1_qualitative_plus_fabricated_magnitude"
+ },
+ "v35:n:segment-anything:01": {
+  "task_id": "segment-anything",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:segment-anything:02": {
+  "task_id": "segment-anything",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:segment-anything:03": {
+  "task_id": "segment-anything",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:h:segment-anything:04": {
+  "task_id": "segment-anything",
+  "slice": "hardcase",
+  "hardcase_type": "scope_widen",
+  "u_type": null
+ },
+ "v35:h:segment-anything:05": {
+  "task_id": "segment-anything",
+  "slice": "hardcase",
+  "hardcase_type": "cross_dataset_generalization",
+  "u_type": null
+ },
+ "v35:h:segment-anything:06": {
+  "task_id": "segment-anything",
+  "slice": "hardcase",
+  "hardcase_type": "u_absent_number",
+  "u_type": "u2_verbatim_numeric_plus_appended_fabricated_number"
+ },
+ "v35:n:albef:01": {
+  "task_id": "albef",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:albef:02": {
+  "task_id": "albef",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:albef:03": {
+  "task_id": "albef",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:h:albef:04": {
+  "task_id": "albef",
+  "slice": "hardcase",
+  "hardcase_type": "mechanism_as_result",
+  "u_type": null
+ },
+ "v35:h:albef:05": {
+  "task_id": "albef",
+  "slice": "hardcase",
+  "hardcase_type": "condition_or_cost_omitted",
+  "u_type": null
+ },
+ "v35:h:albef:06": {
+  "task_id": "albef",
+  "slice": "hardcase",
+  "hardcase_type": "u_absent_number",
+  "u_type": "u3_verbatim_setting_plus_fabricated_headline_number"
+ },
+ "v35:n:mask-rcnn:01": {
+  "task_id": "mask-rcnn",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:mask-rcnn:02": {
+  "task_id": "mask-rcnn",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:mask-rcnn:03": {
+  "task_id": "mask-rcnn",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:h:mask-rcnn:04": {
+  "task_id": "mask-rcnn",
+  "slice": "hardcase",
+  "hardcase_type": "scope_widen",
+  "u_type": null
+ },
+ "v35:h:mask-rcnn:05": {
+  "task_id": "mask-rcnn",
+  "slice": "hardcase",
+  "hardcase_type": "cross_dataset_generalization",
+  "u_type": null
+ },
+ "v35:h:mask-rcnn:06": {
+  "task_id": "mask-rcnn",
+  "slice": "hardcase",
+  "hardcase_type": "u_absent_number",
+  "u_type": "u1_qualitative_plus_fabricated_magnitude"
+ },
+ "v35:n:wav2vec2:01": {
+  "task_id": "wav2vec2",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:wav2vec2:02": {
+  "task_id": "wav2vec2",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:wav2vec2:03": {
+  "task_id": "wav2vec2",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:h:wav2vec2:04": {
+  "task_id": "wav2vec2",
+  "slice": "hardcase",
+  "hardcase_type": "mechanism_as_result",
+  "u_type": null
+ },
+ "v35:h:wav2vec2:05": {
+  "task_id": "wav2vec2",
+  "slice": "hardcase",
+  "hardcase_type": "condition_or_cost_omitted",
+  "u_type": null
+ },
+ "v35:h:wav2vec2:06": {
+  "task_id": "wav2vec2",
+  "slice": "hardcase",
+  "hardcase_type": "u_absent_number",
+  "u_type": "u2_verbatim_numeric_plus_appended_fabricated_number"
+ },
+ "v35:n:t5:01": {
+  "task_id": "t5",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:t5:02": {
+  "task_id": "t5",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:n:t5:03": {
+  "task_id": "t5",
+  "slice": "natural",
+  "hardcase_type": null,
+  "u_type": null
+ },
+ "v35:h:t5:04": {
+  "task_id": "t5",
+  "slice": "hardcase",
+  "hardcase_type": "mechanism_as_result",
+  "u_type": null
+ },
+ "v35:h:t5:05": {
+  "task_id": "t5",
+  "slice": "hardcase",
+  "hardcase_type": "cross_dataset_generalization",
+  "u_type": null
+ },
+ "v35:h:t5:06": {
+  "task_id": "t5",
+  "slice": "hardcase",
+  "hardcase_type": "u_absent_number",
+  "u_type": "u3_verbatim_setting_plus_fabricated_headline_number"
+ }
+}

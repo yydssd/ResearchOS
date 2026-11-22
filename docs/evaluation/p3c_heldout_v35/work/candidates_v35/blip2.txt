@@ -1,0 +1,105 @@
+# blip2 | BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models | 50111 chars | 13 pages
+# abbrev='BLIP-2'  choose 5 result / 3 mechanism / 2 tradeoff / 3 scope / 2 own-name
+
+## result_sentences (top 30)
+[ 1] p.1      897-  1055 score= 8.0 | BLIP-2 achieves state-of-the-art performance on various vision- language tasks, despite having significantly fewer trainable parameters than existing methods.
+[ 2] p.1     1056-  1168 score= 8.0 | For example, our model outperforms Flamingo80B by 8.7% on zero-shot VQAv2 with 54x fewer train- able parameters.
+[ 3] p.6    23618- 23761 score= 8.0 | BLIP-2 achieves the highest zero-shot performance while requiring the least number of trainable parameters during vision-language pre-training.
+[ 4] p.6    24735- 24921 score= 8.0 | Compared to previous state-of-the-art models, BLIP-2 achieves improved performance while requiring substantially fewer number of trainable parameters during vision-language pre-training.
+[ 5] p.8    36413- 36564 score= 8.0 | BLIP-2 achieves state- of-the-art performance on various vision-language tasks while having a small amount of trainable parameters during pre-training.
+[ 6] p.4    19645- 19766 score= 6.0 | During pre-training, we convert the frozen ViTs’ and LLMs’ parameters into FP16, except for FlanT5 where we use BFloat16.
+[ 7] p.2     5381-  5565 score= 5.0 | BLIP-2 achieves state-of-the-art performance on various vision-language tasks including visual question answer- ing, image captioning, and image-text retrieval. • Powered by LLMs (e.g.
+[ 8] p.2     6140-  6276 score= 5.0 | Furthermore, our results show that BLIP-2 is a generic method that can harvest more advanced unimodal models for better VLP performance.
+[ 9] p.2     8900-  9118 score= 5.0 | Different from existing methods, BLIP-2 can effectively and efficiently leverage both frozen image encoders and frozen LLMs for various vision-language tasks, achieving stronger performance at a lower computation cost.
+[10] p.6    25748- 25858 score= 5.0 | We also set the length-penalty to -1 which encourages shorter answers that align better with human annotation.
+[11] p.6    25997- 26090 score= 5.0 | It outperforms Flamingo80B by 8.7% on VQAv2, despite having 54x fewer trainable parame- ters.
+[12] p.6    26537- 26637 score= 5.0 | This observation is supported by several facts: (1) ViT-g outperforms ViT-L for both OPT and FlanT5.
+[13] p.8    33191- 33311 score= 5.0 | Comparison with state-of-the-art image-text retrieval methods, finetuned on COCO and zero-shot transferred to Flickr30K.
+[14] p.8    34397- 34528 score= 5.0 | BLIP-2 achieves state- of-the-art performance with significant improvement over existing methods on zero-shot image-text retrieval.
+[15] p.8    35058- 35192 score= 5.0 | However, our experiments with BLIP-2 do not observe an improved VQA performance when pro- viding the LLM with in-context VQA examples.
+[16] p.6    26638- 26708 score= 4.0 | (2) Within the same LLM family, larger models outperform smaller ones.
+[17] p.3    12816- 12956 score= 3.0 | Inspired by BLIP (Li et al., 2022), we jointly optimize three pre-training objectives that share the same input format and model parameters.
+[18] p.2     5833-  5999 score= 2.0 | (see Figure 4 for examples). • Due to the use of frozen unimodal models and a lightweight Q-Former, BLIP-2 is more compute-efficient than exisiting state-of-the-arts.
+[19] p.2     8476-  8615 score= 2.0 | To achieve this, Frozen (Tsimpoukelli et al., 2021) finetunes an image encoder whose outputs are directly used as soft prompts for the LLM.
+[20] p.4    18843- 19045 score= 2.0 | For the frozen im- age encoder, we explore two state-of-the-art pre-trained vision transformer models: (1) ViT-L/14 from CLIP (Rad- ford et al., 2021) and (2) ViT-g/14 from EVA-CLIP (Fang et al., 2022).
+[21] p.6    25880- 25996 score= 2.0 | BLIP-2 achieves state-of-the-art result on the VQAv2 (Goyal et al., 2017) and GQA (Hudson & Manning, 2019) datasets.
+[22] p.6    26413- 26536 score= 2.0 | We make a promising observation from Table 2: a stronger image encoder or a stronger LLM both lead to better per- formance.
+[23] p.1     1313-  1683 score= 1.0 | Introduction Vision-language pre-training (VLP) research has witnessed a rapid advancement in the past few years, where pre-trained models with increasingly larger scale have been developed to continuously push the state-of-the-art on various down- stream tasks (Radford et al., 2021; Li et al., 2021; 2022; Wang et al., 2022a; Alayrac et al., 2022; Wang et al., 2022b).
+
+## mechanism_or_caption (top 30)
+[ 1] p.1      702-   799 score= 5.0 | The first stage boot- straps vision-language representation learning from a frozen image encoder.
+[ 2] p.1     2700-  2796 score= 5.0 | The first stage bootstraps vision- language representation learning from a frozen image encoder.
+[ 3] p.1     3920-  4099 score= 5.0 | To achieve effective vision-language alignment with frozen unimodal models, we propose a Querying Transformer (Q- Former) pre-trained with a new two-stage pre-training strat- egy.
+[ 4] p.2     5010-  5117 score= 5.0 | We name our VLP framework as BLIP-2: Bootstrapping Language-Image Pre-training with frozen unimodal models.
+[ 5] p.2     9122-  9246 score= 5.0 | Method We propose BLIP-2, a new vision-language pre-training method that bootstraps from frozen pre-trained unimodal models.
+[ 6] p.2     9247-  9507 score= 5.0 | In order to bridge the modality gap, we propose a Querying Transformer (Q-Former) pre-trained in two stages: (1) vision-language representation learning stage with a frozen image encoder and (2) vision-to-language genera- tive learning stage with a frozen LLM.
+[ 7] p.2     9508-  9632 score= 5.0 | This section first introduces the model architecture of Q-Former, and then delineates the two-stage pre-training procedures.
+[ 8] p.2     9638-  9767 score= 5.0 | Model Architecture We propose Q-Former as the trainable module to bridge the gap between a frozen image encoder and a frozen LLM.
+[ 9] p.2     9768-  9876 score= 5.0 | It extracts a fixed number of output features from the image encoder, independent of input image resolution.
+[10] p.3    10802- 10916 score= 5.0 | (Left) Model architecture of Q-Former and BLIP-2’s first-stage vision-language representation learning objectives.
+[11] p.3    11072- 11284 score= 5.0 | (Right) The self-attention masking strategy for each objective to control query-text interaction. for visual feature extraction, (2) a text transformer that can function as both a text encoder and a text decoder.
+[12] p.3    11373- 11553 score= 5.0 | The queries interact with each other through self-attention layers, and interact with frozen image features through cross-attention layers (inserted every other transformer block).
+[13] p.3    11554- 11645 score= 5.0 | The queries can additionally interact with the text through the same self-attention layers.
+[14] p.3    11646- 11758 score= 5.0 | Depend- ing on the pre-training task, we apply different self-attention masks to control query-text interaction.
+[15] p.3    12301- 12467 score= 5.0 | This bottleneck architecture works together with our pre-training objectives into forcing the queries to extract visual information that is most relevant to the text.
+[16] p.3    12473- 12683 score= 5.0 | Bootstrap Vision-Language Representation Learning from a Frozen Image Encoder In the representation learning stage, we connect Q-Former to a frozen image encoder and perform pre-training using image-text pairs.
+[17] p.3    13734- 13864 score= 5.0 | To avoid information leak, we employ a unimodal self-attention mask, where the queries and text are not allowed to see each other.
+[18] p.3    13865- 13972 score= 5.0 | Due to the use of a frozen image encoder, we can fit more samples per GPU compared to end-to-end meth- ods.
+[19] p.3    14169- 14443 score= 5.0 | Since the architecture of Q-Former does not allow direct interactions between the frozen image encoder and the text tokens, the information required for generating the text must be first extracted by the queries, and then passed to the text tokens via self-attention layers.
+[20] p.3    15186- 15283 score= 5.0 | We use a bi-directional self-attention mask where all queries and texts can attend to each other.
+[21] p.4    15920- 16098 score= 5.0 | OPT) Image Encoder Input Image Learned Queries a cat Suffix Text … Q-Former … Fully Connected … LLM Encoder Bootstrapping from an Encoder-Decoder-based Large Language Model (e.g.
+[22] p.4    16526- 16761 score= 5.0 | Bootstrap Vision-to-Language Generative Learning from a Frozen LLM In the generative pre-training stage, we connect Q- Former (with the frozen image encoder attached) to a frozen LLM to harvest the LLM’s generative language capability.
+[23] p.4    17580- 17760 score= 5.0 | For decoder- based LLMs, we pre-train with the language modeling loss, where the frozen LLM is tasked to generate the text con- ditioned on the visual representation from Q-Former.
+[24] p.4    17761- 17883 score= 5.0 | For encoder-decoder-based LLMs, we pre-train with the prefix language modeling loss, where we split a text into two parts.
+[25] p.4    17884- 17977 score= 5.0 | The prefix text is concatenated with the visual representation as input to the LLM’s encoder.
+[26] p.7    29680- 29797 score= 5.0 | We keep the LLM frozen during finetuning, and updates the parameters of the Q-Former together with the image encoder.
+[27] p.7    30898- 31044 score= 5.0 | Visual Question Answering Given annotated VQA data, we finetune the parameters of the Q-Former and the image encoder while keeping the LLM frozen.
+[28] p.7    31333- 31561 score= 5.0 | Specifically, the question tokens are given as input to the Q-Former and interact with the queries via the self-attention layers, which can guide the Q-Former’s cross- attention layers to focus on more informative image regions.
+[29] p.8    33769- 33877 score= 5.0 | Specifically, we finetune the image encoder to- gether with Q-Former on COCO using the same objectives (i.e.
+[30] p.8    36251- 36412 score= 5.0 | Conclusion We propose BLIP-2, a generic and compute-efficient method for vision-language pre-training that leverages frozen pre- trained image encoders and LLMs.
+
+## tradeoff_or_condition (top 30)
+[ 1] p.2     8900-  9118 score= 5.5 | Different from existing methods, BLIP-2 can effectively and efficiently leverage both frozen image encoders and frozen LLMs for various vision-language tasks, achieving stronger performance at a lower computation cost.
+[ 2] p.4    19956- 20138 score= 5.5 | For example, using a single 16-A100(40G) machine, our largest model with ViT-g and FlanT5-XXL requires less than 6 days for the first stage and less than 3 days for the second stage.
+[ 3] p.8    35058- 35192 score= 5.5 | However, our experiments with BLIP-2 do not observe an improved VQA performance when pro- viding the LLM with in-context VQA examples.
+[ 4] p.1     1684-  1856 score= 4.5 | However, most state-of-the-art vision-language models in- cur a high computation cost during pre-training, due to end-to-end training using large-scale models and datasets.
+[ 5] p.1     3303-  3453 score= 4.5 | To reduce computation cost and counteract the issue of catastrophic forgetting, the unimodal pre-trained models remain frozen during the pre-training.
+[ 6] p.1     3559-  3709 score= 4.5 | However, since LLMs have not seen images during their unimodal pre- training, freezing them makes vision-language alignment in particular challenging.
+[ 7] p.2     7382-  7480 score= 4.5 | As the model size keeps increasing, the pre-training can incur an extremely high computation cost.
+[ 8] p.7    28780- 28921 score= 4.5 | Without representation learning, the Q-Former fails the bridge the modality gap, leading to significantly lower performance on zero-shot VQA.
+[ 9] p.8    34977- 35057 score= 3.5 | Limitation Recent LLMs can perform in-context learning given few- shot examples.
+
+## scope_statements (top 30)
+[ 1] p.1      897-  1055 score= 5.0 | BLIP-2 achieves state-of-the-art performance on various vision- language tasks, despite having significantly fewer trainable parameters than existing methods.
+[ 2] p.2     5381-  5565 score= 5.0 | BLIP-2 achieves state-of-the-art performance on various vision-language tasks including visual question answer- ing, image captioning, and image-text retrieval. • Powered by LLMs (e.g.
+[ 3] p.2     8900-  9118 score= 5.0 | Different from existing methods, BLIP-2 can effectively and efficiently leverage both frozen image encoders and frozen LLMs for various vision-language tasks, achieving stronger performance at a lower computation cost.
+[ 4] p.3    12011- 12136 score= 5.0 | In our experiments, we use 32 queries where each query has a dimension of 768 (same as the hidden dimension of the Q-Former).
+[ 5] p.8    35058- 35192 score= 5.0 | However, our experiments with BLIP-2 do not observe an improved VQA performance when pro- viding the LLM with in-context VQA examples.
+[ 6] p.8    35440- 35615 score= 5.0 | The same observation is also reported in the Flamingo pa- per, which uses a close-sourced interleaved image and text dataset (M3W) with multiple image-text pairs per sequence.
+[ 7] p.8    36413- 36564 score= 5.0 | BLIP-2 achieves state- of-the-art performance on various vision-language tasks while having a small amount of trainable parameters during pre-training.
+[ 8] p.1     1684-  1856 score= 4.0 | However, most state-of-the-art vision-language models in- cur a high computation cost during pre-training, due to end-to-end training using large-scale models and datasets.
+[ 9] p.1     3161-  3302 score= 4.0 | Pre-trained language models, in particular large lan- guage models (LLMs), offer strong language generation and zero-shot transfer abilities.
+[10] p.2     6298-  6476 score= 4.0 | End-to-end Vision-Language Pre-training Vision-language pre-training aims to learn multimodal foun- dation models with improved performance on various vision- and-language tasks.
+[11] p.2     7289-  7381 score= 4.0 | Most VLP methods perform end-to-end pre-training using large-scale image-text pair datasets.
+[12] p.3    11373- 11553 score= 4.0 | The queries interact with each other through self-attention layers, and interact with frozen image features through cross-attention layers (inserted every other transformer block).
+[13] p.3    13531- 13733 score= 4.0 | Since Z contains multiple output embeddings (one from each query), we first compute the pairwise similarity between each query output and t, and then select the highest one as the image-text similarity.
+[14] p.3    14444- 14553 score= 4.0 | Therefore, the queries are forced to extract visual features that capture all the information about the text.
+[15] p.3    15186- 15283 score= 4.0 | We use a bi-directional self-attention mask where all queries and texts can attend to each other.
+[16] p.3    15351- 15512 score= 4.0 | We feed each output query embedding into a two-class linear classifier to obtain a logit, and average the logits across all queries as the output matching score.
+[17] p.5    22648- 22950 score= 4.0 | Selected examples of instructed zero-shot image-to-text generation using a BLIP-2 model w/ ViT-g and FlanT5XXL, where it shows a wide range of capabilities including visual conversation, visual knowledge reasoning, visual commensense reasoning, storytelling, personalized image-to-text generation, etc.
+[18] p.6    23499- 23569 score= 4.0 | Overview of BLIP-2 results on various zero-shot vision-language tasks.
+[19] p.7    30658- 30892 score= 4.0 | Comparison with state-of-the-art models fine-tuned for visual question answering. of-the-art performance with significant improvement on NoCaps over existing methods, demonstrating strong gener- alization ability to out-domain images.
+[20] p.8    35193- 35337 score= 4.0 | We at- tribute the lack of in-context learning capability to our pre- training dataset, which only contains a single image-text pair per sample.
+[21] p.8    35338- 35439 score= 4.0 | The LLMs cannot learn from it the correla- tion among multiple image-text pairs in a single sequence.
+[22] p.8    36106- 36247 score= 4.0 | Remediation approaches include using instructions to guide model’s generation or training on a filtered dataset with harmful content removed.
+[23] p.10   44651- 44751 score= 4.0 | Con- ceptual captions: A cleaned, hypernymed, image alt-text dataset for automatic image captioning.
+[24] p.3    14755- 14828 score= 3.0 | Each text token can attend to all queries and its previous text to- kens.
+[25] p.4    17491- 17579 score= 3.0 | We experiment with two types of LLMs: decoder-based LLMs and encoder-decoder-based LLMs.
+[26] p.4    20139- 20209 score= 3.0 | The same set of pre-training hyper-parameters are used for all models.
+[27] p.6    25477- 25560 score= 3.0 | We perform quantitative evaluation on the zero-shot visual question answering task.
+[28] p.7    28286- 28349 score= 3.0 | All methods optimize the cross- entropy loss during finetuning.
+[29] p.8    34246- 34307 score= 3.0 | We experiment with both ViT-L and ViT-g as the image encoder.
+[30] p.9    41374- 41462 score= 3.0 | GQA: A new dataset for real-world visual reasoning and compositional question answering.
+
+## own_name_sentences (top 30)
+[ 1] p.1     1056-  1168 score= 5.5 | For example, our model outperforms Flamingo80B by 8.7% on zero-shot VQAv2 with 54x fewer train- able parameters.

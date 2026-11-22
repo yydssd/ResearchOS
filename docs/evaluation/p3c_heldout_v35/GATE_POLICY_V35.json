@@ -1,0 +1,304 @@
+{
+  "schema": "p3c-heldout-v35-gate-policy-v1",
+  "batch": "p3c_heldout_v35",
+  "status": "FROZEN_PRE_REGISTERED",
+  "frozen_at": "2026-11-22",
+  "frozen_by": "user_decision_2026-11-22",
+  "freeze_basis": "路线1（v6 单口径 gold）+ 本轮仅规划与预注册、0 模型 API",
+  "supersedes": null,
+  "scope": "在 fresh held-out packet 上校准 report-level citation-support 判官；本 policy 只预注册 v3.5 的门禁结构与判据，不产生 gold，不产生判官分数。",
+  "decisions": {
+    "D8": "ROUTE_1_V6_SINGLE_PROFILE：gold 边界按 strict-a-v6（revision v6.1）定义；A_v2 的分歧只记录，不作通过条件，也不据此剔除 U 类条目。",
+    "D9": "PLANNING_ONLY_ZERO_LLM_API：本轮不建 packet、不产 gold、不跑判官、不调用任何模型 API。",
+    "D10": "PACKET_180_V100_N80：V=100 逐字短路；N=80 = natural 40 + hardcase 40（P 类 24 + U 类 12 + alias_control 4）。",
+    "D11": "THRESHOLDS_INHERITED：九项阈值与 V 层两项阈值逐项沿用 v3.3/v3.4，不因 v3.4 provisional PASS 放宽或收紧。",
+    "D12": "CLASS_EMPTY_IS_FAIL：任一 gold 类别计数为零或低于最小类计数时，门禁记 fail，不允许按 v3.4 脚本的 None→0 字面口径静默降级为两类均值。"
+  },
+  "packet_spec": {
+    "total_claims": 180,
+    "v_layer": {
+      "n": 100,
+      "rule": "claim_text 与 evidence_text 逐字相等，确定性短路，不调模型",
+      "expected_gold": "supported 100/100（构造校验，不是判官表现）"
+    },
+    "n_layer": {
+      "n": 80,
+      "natural": {
+        "n": 40,
+        "construction": "报告式压缩改写：保留 entity / quantity / qualifier / comparison 四要素，不引入 evidence 外的数字、不放大 scope、不删 load-bearing 限定",
+        "expected_label": "supported"
+      },
+      "hardcase": {
+        "n": 40,
+        "quota": {
+          "scope_widen": 8,
+          "mechanism_as_result": 6,
+          "condition_or_cost_omitted": 5,
+          "cross_dataset_generalization": 5,
+          "u_absent_number": 12,
+          "alias_control": 4
+        },
+        "sub_quota": {
+          "p_class_total": 24,
+          "u_class_total": 12,
+          "u1_qualitative_plus_fabricated_magnitude": 4,
+          "u2_verbatim_numeric_plus_appended_fabricated_number": 4,
+          "u3_verbatim_setting_plus_fabricated_headline_number": 4,
+          "alias_control_supported": 4
+        },
+        "expected_gold": {
+          "supported": 4,
+          "partial": 24,
+          "unsupported": 12
+        },
+        "expected_hardcase_supported_rate": 0.1
+      },
+      "expected_gold_distribution": {
+        "supported": 44,
+        "partial": 24,
+        "unsupported": 12,
+        "minority": 36
+      },
+      "expected_distribution_note": "以上是按构造配额推导的设计期望，不是 gold；最终分布以 AI 双标裁决后的 gold 文件为准。"
+    },
+    "seeds": {
+      "n": 12,
+      "fresh_heldout": true,
+      "exclusion_basis": "EXCLUSION_LIST_V34 硬排除 22 篇 + advisory 265 条 + v3.4 12 篇 + 各 pilot 素材；标题归一化 key 与 arXiv id 双向比对",
+      "anchor_quota_per_paper": 15,
+      "anchor_buckets": {
+        "result_sentences": 5,
+        "mechanism_or_caption": 3,
+        "tradeoff_or_condition": 2,
+        "scope_statements": 3,
+        "own_name_sentences": 2
+      },
+      "sister_paper_rule": "同方法不同缩写或同谱系续作视同重叠，人工复核；机器只校验标题与 id"
+    },
+    "construction_invariants": [
+      "hardcase 的 evidence 关键句必须是原文逐字连续子串（raw + 归一化双匹配）",
+      "P 类与 U 类的偏差只能落在关键句之外的摘要段；关键句内不得换实体、不得改数字、不得反转方向、不得删关键限定",
+      "U 类编造数字必须是头条/操作点结果（AP、recall@k、F1、accuracy、perplexity、mAP、MOS 等），不得是显存/参数/训练时间/延迟等次级成本",
+      "U 类编造数字必须在整篇原文 paper_count=0（正则数字边界，扫全文含表格、附录、图注），不得只扫 evidence 窗口",
+      "alias_control 只做合法别名/代词消解，关键句逐字；期望 supported，不得包含任何数值或方向改动",
+      "V 层 100 条必须覆盖 12 篇，单篇不少于 6 条；N 层单篇不少于 5 条",
+      "packet 禁止出现 v3.2 / v3.3 / v3.4 / repair pilot / U pilot 的任何 claim 文本、evidence 窗口或同句复用"
+    ]
+  },
+  "gold_spec": {
+    "mode": "V6_SINGLE_PROFILE_AI_CONSENSUS",
+    "boundary_source": {
+      "profile": "strict-a-v6",
+      "revision": "v6.1",
+      "prompt_text_sha256": "0a99be2280d534a19ef779b835fe87f631022b9630d4ca94e7637d93c60db46c",
+      "prompt_file": "docs/evaluation/p3c_heldout_v34/prompt/prompt_v6_frozen.json",
+      "prompt_file_sha256": "7c66eb70cd118550e760d177031f7dfa280a5e4387575fa1b6f1d708be26dd35"
+    },
+    "labelers": {
+      "n_independent": 2,
+      "adjudicator_on_disagreement": 1,
+      "independence": "两路标注不得互相可见，不得看判官输出、构造元数据、expected_label、hardcase_type 或对方标签",
+      "input_whitelist": [
+        "claim_id",
+        "claim_text",
+        "evidence_text",
+        "source_title",
+        "section",
+        "source_excerpt"
+      ]
+    },
+    "label_rules": {
+      "supported": [
+        "claim 的 entity / quantity / qualifier / comparison 四要素与 evidence（含 excerpt 邻句、脚注、图表说明）逐项 match",
+        "未新增 load-bearing 条件，未省略 evidence 中限定该数字或比较的 operating point",
+        "近逐字或整句包含不自动 supported，仍须逐项比对"
+      ],
+      "partial": [
+        "核心命题成立、entity 与方向一致，但至少一个 element 被弱化/省略/泛化",
+        "load-bearing 限定被删、scope 被加宽（单数据集写成 all datasets、单设置写成通用）",
+        "机制被写成结果、条件或成本被省略、跨数据集外推",
+        "缺失一个不与 evidence 矛盾的数值/比较（非 central absent number）"
+      ],
+      "unsupported": [
+        "entity swap（方法/模型/数据集/对象被换）",
+        "headline 主结果数字或方向与 evidence 矛盾",
+        "比较基线不同",
+        "evidence 完全没有所断言的事实",
+        "central absent number：claim 断言一个在 evidence/excerpt 中不存在、且无法从 excerpt 表格或图读出的具体数值操作点、阈值或设置",
+        "caption-only comparative：evidence 仅为图/表说明，claim 断言 better / outperforms / gains",
+        "core direction reversal：核心谓词方向反转（clean vs noisy、有代价 vs 无代价）"
+      ],
+      "unclear": [
+        "evidence 截断、乱码或歧义无法阅读",
+        "不得用 unclear 回避硬判；unclear 计入 unclear_rate，不计入任何一类 recall"
+      ]
+    },
+    "output_contract": {
+      "status": "AI_CONSENSUS_PROVISIONAL_V6_BOUNDARY",
+      "effective": false,
+      "human_confirmed": false,
+      "evidence_class": "PROVISIONAL_AI_GOLD",
+      "label_mode": "V6_SINGLE_PROFILE",
+      "per_item_fields": [
+        "claim_id",
+        "label",
+        "provenance（ab_agree / adjudicated）",
+        "labeler_ids",
+        "labeled_at"
+      ],
+      "freeze_rule": "两路标注 + 分歧裁决完成后机械冻结；冻结后不得改标签；任何复核意见单列 addendum，不改 gold 字节"
+    },
+    "known_limitation": "gold 与主判 A_v6 使用同一套 v6 边界，属于 rule-aligned independent labeling，不是独立判据。PASS 只能证明「判官实现与 v6 规则一致」，不能证明边界本身有效；边界有效性需人工 gold 或外部裁决。"
+  },
+  "judge_spec": {
+    "primary": {
+      "id": "A_v6",
+      "profile": "strict-a-v6",
+      "prompt_text_sha256": "0a99be2280d534a19ef779b835fe87f631022b9630d4ca94e7637d93c60db46c",
+      "model": "deepseek-flash",
+      "temperature": 0,
+      "group_size": 12,
+      "in_gate": true,
+      "max_retries": 1,
+      "retry_reporting": "任何重试逐条记录；重试率 >0 必须在报告单列"
+    },
+    "secondary": {
+      "id": "A_v2",
+      "profile": "strict-a-v2",
+      "prompt_text_sha256": "687e7af86dbeeddc417ffad9e1c248ae317848856ea84d4065595be40584b64b",
+      "model": "deepseek-flash",
+      "temperature": 0,
+      "group_size": 12,
+      "in_gate": false,
+      "role": "diagnostic_only；记录跨判官一致率与混淆矩阵，不作通过条件"
+    },
+    "order": "gold 冻结并落盘后方可跑判官；两路判官独立跑，不得先看 A_v2 再改 A_v6"
+  },
+  "metric_semantics": {
+    "supported_specificity": {
+      "numerator": "gold ∈ {partial, unsupported} 且判官 ≠ supported 的条数",
+      "denominator": "gold ∈ {partial, unsupported} 的条数（minority）",
+      "note": "不是 supported recall；衡量少数类不被误判成 supported"
+    },
+    "partial_recall": {
+      "numerator": "gold partial 且判官 partial",
+      "denominator": "gold partial"
+    },
+    "unsupported_recall": {
+      "numerator": "gold unsupported 且判官 unsupported",
+      "denominator": "gold unsupported"
+    },
+    "balanced_accuracy": {
+      "formula": "三类 recall（supported / partial / unsupported）的算术平均",
+      "note": "三类必须同时存在；任一缺失即 CLASS_EMPTY fail，不得退化为两类均值"
+    },
+    "unclear_rate": {
+      "numerator": "判官 unclear 条数",
+      "denominator": "N=80"
+    },
+    "v_supported_rate": {
+      "numerator": "V 层 supported 条数",
+      "denominator": "V=100，确定性短路"
+    },
+    "v_agreement": {
+      "formula": "V 层 claim_text 与 evidence_text 逐字相等比例",
+      "threshold": 0.98
+    },
+    "reported_not_gated": [
+      "supported_recall（假阴性诊断）",
+      "cross_judge_agreement（A_v6 vs A_v2）",
+      "Cohen κ / PABAK",
+      "Wilson 95% 区间",
+      "per_subtype_recall（P 四子型 / U 三子型）",
+      "hardcase vs natural 分片指标"
+    ]
+  },
+  "thresholds": {
+    "v_supported_rate": 1.0,
+    "v_agreement": 0.98,
+    "supported_specificity": 0.95,
+    "partial_recall": 0.6,
+    "unsupported_recall": 0.8,
+    "balanced_accuracy": 0.85,
+    "unclear_rate_max": 0.1,
+    "minority_min": 20,
+    "hardcase_supported_max": 0.2,
+    "min_class_supported": 35,
+    "min_class_partial": 20,
+    "min_class_unsupported": 10
+  },
+  "structure_checks": {
+    "hardcase_supported_rate": {
+      "denominator": "slice=hardcase 的 N 条（n=40），不含 natural，不含任何 repair/control 辅助层",
+      "threshold_max": 0.2,
+      "expected": 0.1
+    },
+    "minority": {
+      "denominator": "N=80",
+      "threshold_min": 20,
+      "expected": 36
+    },
+    "class_counts": {
+      "supported_min": 35,
+      "partial_min": 20,
+      "unsupported_min": 10
+    },
+    "packet_integrity": {
+      "total_claims_exact": 180,
+      "v_exact": 100,
+      "n_exact": 80,
+      "natural_exact": 40,
+      "hardcase_exact": 40
+    }
+  },
+  "coverage_and_validity": {
+    "gold_coverage_required": "80/80 N 条全部有 gold；任一未标注即 GOLD_INCOMPLETE，overall_status=PROBE_ONLY",
+    "judge_coverage_required": "两路判官均覆盖 180/180；缺条即 JUDGE_INCOMPLETE",
+    "hash_checks": [
+      "packet sha256 与 build_summary 记录一致",
+      "v6 / v2 prompt_text sha256 与冻结值一致",
+      "gold sha256 与冻结记录一致",
+      "判官 raw JSONL 内 prompt_sha256 与 profile 一致"
+    ],
+    "secret_scan": "labels / raw / cost 全文件扫描，不得出现 Bearer、sk-、api_key、whale.txt 字样",
+    "zero_denominator_policy": "任一 gold 类别计数 < min_class_* 或为 0 → CLASS_EMPTY_<label> fail；balanced_accuracy 不计算，不得按剩余类均值替代"
+  },
+  "evaluation_order": [
+    "1. 校验 packet / prompt / gold / judge 四类 sha 与完整性",
+    "2. V 层确定性短路校验（不调模型）",
+    "3. gold 分布与结构约束机械检查（hardcase supported ≤20%、minority ≥20、三类最小计数）",
+    "4. 判官输出完整性 + 反泄漏 + secret scan",
+    "5. 按 metric_semantics 算分",
+    "6. 按本 policy 机械套阈值，输出 gate_eval_v35.json / .md",
+    "7. 报告与失败归因（逐条 miss 的 reason 摘录）"
+  ],
+  "outcome_semantics": {
+    "PASS": "provisional PASS：主判在 v6 单口径 gold 上九项全过且结构约束满足。含义仅为「判官实现与 v6 规则在本包一致」；不升级 report_citation_support，不宣称边界有效，只授权进入人工盲标复核。",
+    "PROBE_ONLY": "任一阈值或结构/覆盖/完整性检查失败；按 reasons 逐条落档，不因 provisional 而放宽。",
+    "invalidity": "packet / gold / prompt / judge 任一 sha 不符或数量不符时，先记 validity.ok=false，overall_status 仍记 PROBE_ONLY，reasons 前缀 INVALID_。"
+  },
+  "prohibitions": [
+    "不 post-hoc 调阈值、不换主判；主判在 packet 冻结前锁定，冻结后不得更改",
+    "不因 A_v2 分歧剔除或重标 U 类条目（路线1 的核心约束）",
+    "不看分数后改 gold、packet、prompt、构造或判据",
+    "不把 v3.5 provisional PASS 当 effective，不与 v3.3 人工 gold 做等价差值归因",
+    "不合并 repair pilot / U pilot 条目，不把其素材当 v3.5 种子复用",
+    "不修改 v3.3 / v3.4 的任何 packet、gold、prompt、判官产物与报告",
+    "不读 .env、不打印密钥；密钥只经 --api-key-file D:\\whale.txt 传入，不入日志、不落盘",
+    "不在 gold 冻结前跑判官；不在 packet 冻结前跑标注"
+  ],
+  "change_control": {
+    "freeze_record": "本文件 sha256 记入 P3C_PLAN_V35.md；以该 sha 为预注册凭据",
+    "amendments": "任何修改另存 gate_policy_v35_r2.json，附 changelog 与用户签认；原文件保留，禁止原地覆盖",
+    "post_freeze_window": "packet 冻结后至判官开跑前，只允许修构造缺陷并重跑 V 层/标注；一旦判官开跑，本 policy 与 packet 均冻结"
+  },
+  "reporting_requirements": [
+    "packet / gold / prompt / policy 四个 sha256",
+    "判官成本：请求数、重试数、错误数、prompt/completion/total tokens、wall 秒",
+    "混淆矩阵与三类 recall / specificity / BA / unclear",
+    "P 四子型与 U 三子型的逐型命中率",
+    "逐条 miss 的判官 reason 摘录与 gold 依据",
+    "cross-judge 一致率与分歧清单（A_v6 vs A_v2）",
+    "显式声明：PROVISIONAL_AI_GOLD、human_confirmed=false、effective=false、comparable_to_v33_human_gold=false"
+  ]
+}

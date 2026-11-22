@@ -1,0 +1,127 @@
+{
+ "schema": "p3c-heldout-v3.5-build",
+ "packet_sha256": "b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9",
+ "selected": {
+  "V": 100,
+  "N": 80,
+  "N_natural": 40,
+  "N_hardcase": 40,
+  "seeds": 12,
+  "claims": 180,
+  "figure_table": 0
+ },
+ "hardcase_types": {
+  "scope_widen": 8,
+  "mechanism_as_result": 6,
+  "u_absent_number": 12,
+  "alias_control": 4,
+  "condition_or_cost_omitted": 5,
+  "cross_dataset_generalization": 5
+ },
+ "u_types": {
+  "u1_qualitative_plus_fabricated_magnitude": 4,
+  "u2_verbatim_numeric_plus_appended_fabricated_number": 4,
+  "u3_verbatim_setting_plus_fabricated_headline_number": 4
+ },
+ "expected_gold": {
+  "supported": 144,
+  "partial": 24,
+  "unsupported": 12
+ },
+ "expected_hardcase_supported": 4,
+ "per_slug": {
+  "colbertv2": {
+   "V": 9,
+   "N": 8,
+   "natural": 4,
+   "hardcase": 4
+  },
+  "cql": {
+   "V": 9,
+   "N": 8,
+   "natural": 4,
+   "hardcase": 4
+  },
+  "ddpm": {
+   "V": 9,
+   "N": 8,
+   "natural": 4,
+   "hardcase": 4
+  },
+  "bytetrack": {
+   "V": 9,
+   "N": 8,
+   "natural": 4,
+   "hardcase": 4
+  },
+  "depth-anything": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "conformer": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "starcoder": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "segment-anything": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "albef": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "mask-rcnn": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "wav2vec2": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "t5": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  }
+ },
+ "blind_sheet": {
+  "rows": 80,
+  "shuffle_seed": 20261122,
+  "sha256": "5adbb35a9d716fa7f28eb38f490aae62cb40dc60aa17f3f69300fc467b700eff",
+  "columns": [
+   "claim_id",
+   "claim_text",
+   "evidence_text",
+   "source_title",
+   "section",
+   "source_excerpt",
+   "label",
+   "notes"
+  ]
+ },
+ "checks": {
+  "quota": "exact",
+  "unique_claim_id": true,
+  "unique_evidence_id": true,
+  "cross_packet_zero_overlap": true
+ }
+}

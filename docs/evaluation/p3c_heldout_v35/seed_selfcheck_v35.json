@@ -1,0 +1,1489 @@
+{
+ "schema": "p3c-v35-seed-selfcheck",
+ "seeds": 12,
+ "anchors": 180,
+ "passed": true,
+ "failures": [],
+ "warnings": [],
+ "domains": {
+  "information retrieval": [
+   "colbertv2"
+  ],
+  "reinforcement learning": [
+   "cql"
+  ],
+  "generative modeling": [
+   "ddpm"
+  ],
+  "computer vision": [
+   "bytetrack",
+   "depth-anything",
+   "segment-anything",
+   "mask-rcnn"
+  ],
+  "speech": [
+   "conformer",
+   "wav2vec2"
+  ],
+  "code generation": [
+   "starcoder"
+  ],
+  "vision-language": [
+   "albef"
+  ],
+  "natural language processing": [
+   "t5"
+  ]
+ },
+ "headline_numeric": {
+  "colbertv2": "In particular, when ap- plied to a vanilla ColBERT model on MS MARCO whose MRR@10 is 36.2%",
+  "cql": "As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method",
+  "ddpm": "On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-",
+  "bytetrack": "When ap- plied to 9 different state-of-the-art trackers, our method achieves consistent im",
+  "depth-anything": "As exhibited in Table 7 of the Cityscapes dataset [15], our encoder from large-scale MDE t",
+  "conformer": "On the widely used LibriSpeech benchmark, our model achieves WER of 2.1%/4.3% without usin",
+  "starcoder": "We achieve F1 scores of more than 90% on names, emails, and IP addresses and 73.39% on pas",
+  "segment-anything": "SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU.",
+  "albef": "Because ALBEF is detector-free and requires lower resolution images, it also enjoys much f",
+  "mask-rcnn": "Overall, the improvements increase mask AP 5.1 points (from 36.7 to 41.8) and box AP 7.7 p",
+  "wav2vec2": "Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other t",
+  "t5": "We achieved a state-of-the-art average GLUE score of 90.3."
+ },
+ "pending_packet_level": [
+  "V layer >= 6 verbatim claims per paper",
+  "N layer >= 5 claims per paper",
+  "U-class fabricated numbers paper_count=0"
+ ],
+ "checks": [
+  {
+   "check": "seed_count_12",
+   "pass": true,
+   "detail": "seeds=12"
+  },
+  {
+   "check": "anchor_count_180",
+   "pass": true,
+   "detail": "180"
+  },
+  {
+   "check": "slug_unique",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "title_unique",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "arxiv_unique",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_exists:colbertv2",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/pdfs/colbertv2.pdf"
+  },
+  {
+   "check": "text_exists:colbertv2",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/text/colbertv2.txt"
+  },
+  {
+   "check": "pdf_sha:colbertv2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_bytes:colbertv2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:colbertv2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_sha:colbertv2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:colbertv2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:colbertv2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:colbertv2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:colbertv2",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_all_numeric:colbertv2",
+   "pass": true,
+   "detail": "numeric=5/5"
+  },
+  {
+   "check": "bucket_min:colbertv2/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:colbertv2/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "bucket_min:colbertv2/scope_statements",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:colbertv2/own_name_sentences",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "own_no_abbrev:colbertv2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:colbertv2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "headline_numeric:colbertv2",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "overlap_hard_title:colbertv2",
+   "pass": true,
+   "detail": "ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction"
+  },
+  {
+   "check": "overlap_hard_id:colbertv2",
+   "pass": true,
+   "detail": "2112.01488"
+  },
+  {
+   "check": "overlap_v34_title:colbertv2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_v34_id:colbertv2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oa_url:colbertv2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_exists:cql",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/pdfs/cql.pdf"
+  },
+  {
+   "check": "text_exists:cql",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/text/cql.txt"
+  },
+  {
+   "check": "pdf_sha:cql",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_bytes:cql",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:cql",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_sha:cql",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:cql",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:cql",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:cql",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:cql",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_all_numeric:cql",
+   "pass": true,
+   "detail": "numeric=5/5"
+  },
+  {
+   "check": "bucket_min:cql/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:cql/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "bucket_min:cql/scope_statements",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:cql/own_name_sentences",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "own_no_abbrev:cql",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:cql",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "headline_numeric:cql",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "overlap_hard_title:cql",
+   "pass": true,
+   "detail": "Conservative Q-Learning for Offline Reinforcement Learning"
+  },
+  {
+   "check": "overlap_hard_id:cql",
+   "pass": true,
+   "detail": "2006.04779"
+  },
+  {
+   "check": "overlap_v34_title:cql",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_v34_id:cql",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oa_url:cql",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_exists:ddpm",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/pdfs/ddpm.pdf"
+  },
+  {
+   "check": "text_exists:ddpm",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/text/ddpm.txt"
+  },
+  {
+   "check": "pdf_sha:ddpm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_bytes:ddpm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:ddpm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_sha:ddpm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:ddpm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:ddpm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:ddpm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:ddpm",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_all_numeric:ddpm",
+   "pass": true,
+   "detail": "numeric=5/5"
+  },
+  {
+   "check": "bucket_min:ddpm/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:ddpm/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "bucket_min:ddpm/scope_statements",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:ddpm/own_name_sentences",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "own_no_abbrev:ddpm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:ddpm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "headline_numeric:ddpm",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "overlap_hard_title:ddpm",
+   "pass": true,
+   "detail": "Denoising Diffusion Probabilistic Models"
+  },
+  {
+   "check": "overlap_hard_id:ddpm",
+   "pass": true,
+   "detail": "2006.11239"
+  },
+  {
+   "check": "overlap_v34_title:ddpm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_v34_id:ddpm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oa_url:ddpm",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_exists:bytetrack",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/pdfs/bytetrack.pdf"
+  },
+  {
+   "check": "text_exists:bytetrack",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/text/bytetrack.txt"
+  },
+  {
+   "check": "pdf_sha:bytetrack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_bytes:bytetrack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:bytetrack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_sha:bytetrack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:bytetrack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:bytetrack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:bytetrack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:bytetrack",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_all_numeric:bytetrack",
+   "pass": true,
+   "detail": "numeric=5/5"
+  },
+  {
+   "check": "bucket_min:bytetrack/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:bytetrack/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "bucket_min:bytetrack/scope_statements",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:bytetrack/own_name_sentences",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "own_no_abbrev:bytetrack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:bytetrack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "headline_numeric:bytetrack",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "overlap_hard_title:bytetrack",
+   "pass": true,
+   "detail": "ByteTrack: Multi-Object Tracking by Associating Every Detection Box"
+  },
+  {
+   "check": "overlap_hard_id:bytetrack",
+   "pass": true,
+   "detail": "2110.06864"
+  },
+  {
+   "check": "overlap_v34_title:bytetrack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_v34_id:bytetrack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oa_url:bytetrack",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_exists:depth-anything",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/pdfs/depth-anything.pdf"
+  },
+  {
+   "check": "text_exists:depth-anything",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/text/depth-anything.txt"
+  },
+  {
+   "check": "pdf_sha:depth-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_bytes:depth-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:depth-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_sha:depth-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:depth-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:depth-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:depth-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:depth-anything",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_all_numeric:depth-anything",
+   "pass": true,
+   "detail": "numeric=5/5"
+  },
+  {
+   "check": "bucket_min:depth-anything/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:depth-anything/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "bucket_min:depth-anything/scope_statements",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:depth-anything/own_name_sentences",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "own_no_abbrev:depth-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:depth-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "headline_numeric:depth-anything",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "overlap_hard_title:depth-anything",
+   "pass": true,
+   "detail": "Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data"
+  },
+  {
+   "check": "overlap_hard_id:depth-anything",
+   "pass": true,
+   "detail": "2401.10891"
+  },
+  {
+   "check": "overlap_v34_title:depth-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_v34_id:depth-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oa_url:depth-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_exists:conformer",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/pdfs/conformer.pdf"
+  },
+  {
+   "check": "text_exists:conformer",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/text/conformer.txt"
+  },
+  {
+   "check": "pdf_sha:conformer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_bytes:conformer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:conformer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_sha:conformer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:conformer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:conformer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:conformer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:conformer",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_all_numeric:conformer",
+   "pass": true,
+   "detail": "numeric=5/5"
+  },
+  {
+   "check": "bucket_min:conformer/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:conformer/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "bucket_min:conformer/scope_statements",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:conformer/own_name_sentences",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "own_no_abbrev:conformer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:conformer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "headline_numeric:conformer",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "overlap_hard_title:conformer",
+   "pass": true,
+   "detail": "Conformer: Convolution-augmented Transformer for Speech Recognition"
+  },
+  {
+   "check": "overlap_hard_id:conformer",
+   "pass": true,
+   "detail": "2005.08100"
+  },
+  {
+   "check": "overlap_v34_title:conformer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_v34_id:conformer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oa_url:conformer",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_exists:starcoder",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/pdfs/starcoder.pdf"
+  },
+  {
+   "check": "text_exists:starcoder",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/text/starcoder.txt"
+  },
+  {
+   "check": "pdf_sha:starcoder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_bytes:starcoder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:starcoder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_sha:starcoder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:starcoder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:starcoder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:starcoder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:starcoder",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_all_numeric:starcoder",
+   "pass": true,
+   "detail": "numeric=5/5"
+  },
+  {
+   "check": "bucket_min:starcoder/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:starcoder/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "bucket_min:starcoder/scope_statements",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:starcoder/own_name_sentences",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "own_no_abbrev:starcoder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:starcoder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "headline_numeric:starcoder",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "overlap_hard_title:starcoder",
+   "pass": true,
+   "detail": "StarCoder: may the source be with you!"
+  },
+  {
+   "check": "overlap_hard_id:starcoder",
+   "pass": true,
+   "detail": "2305.06161"
+  },
+  {
+   "check": "overlap_v34_title:starcoder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_v34_id:starcoder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oa_url:starcoder",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_exists:segment-anything",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/pdfs/segment-anything.pdf"
+  },
+  {
+   "check": "text_exists:segment-anything",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/text/segment-anything.txt"
+  },
+  {
+   "check": "pdf_sha:segment-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_bytes:segment-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:segment-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_sha:segment-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:segment-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:segment-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:segment-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:segment-anything",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_all_numeric:segment-anything",
+   "pass": true,
+   "detail": "numeric=5/5"
+  },
+  {
+   "check": "bucket_min:segment-anything/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:segment-anything/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "bucket_min:segment-anything/scope_statements",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:segment-anything/own_name_sentences",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "own_no_abbrev:segment-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:segment-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "headline_numeric:segment-anything",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "overlap_hard_title:segment-anything",
+   "pass": true,
+   "detail": "Segment Anything"
+  },
+  {
+   "check": "overlap_hard_id:segment-anything",
+   "pass": true,
+   "detail": "2304.02643"
+  },
+  {
+   "check": "overlap_v34_title:segment-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_v34_id:segment-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oa_url:segment-anything",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_exists:albef",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/pdfs/albef.pdf"
+  },
+  {
+   "check": "text_exists:albef",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/text/albef.txt"
+  },
+  {
+   "check": "pdf_sha:albef",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_bytes:albef",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:albef",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_sha:albef",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:albef",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:albef",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:albef",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:albef",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_all_numeric:albef",
+   "pass": true,
+   "detail": "numeric=5/5"
+  },
+  {
+   "check": "bucket_min:albef/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:albef/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "bucket_min:albef/scope_statements",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:albef/own_name_sentences",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "own_no_abbrev:albef",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:albef",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "headline_numeric:albef",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "overlap_hard_title:albef",
+   "pass": true,
+   "detail": "Align before Fuse: Vision and Language Representation Learning with Momentum Distillation"
+  },
+  {
+   "check": "overlap_hard_id:albef",
+   "pass": true,
+   "detail": "2107.07651"
+  },
+  {
+   "check": "overlap_v34_title:albef",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_v34_id:albef",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oa_url:albef",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_exists:mask-rcnn",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/pdfs/mask-rcnn.pdf"
+  },
+  {
+   "check": "text_exists:mask-rcnn",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/text/mask-rcnn.txt"
+  },
+  {
+   "check": "pdf_sha:mask-rcnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_bytes:mask-rcnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:mask-rcnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_sha:mask-rcnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:mask-rcnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:mask-rcnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:mask-rcnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:mask-rcnn",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_all_numeric:mask-rcnn",
+   "pass": true,
+   "detail": "numeric=5/5"
+  },
+  {
+   "check": "bucket_min:mask-rcnn/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:mask-rcnn/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "bucket_min:mask-rcnn/scope_statements",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:mask-rcnn/own_name_sentences",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "own_no_abbrev:mask-rcnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:mask-rcnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "headline_numeric:mask-rcnn",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "overlap_hard_title:mask-rcnn",
+   "pass": true,
+   "detail": "Mask R-CNN"
+  },
+  {
+   "check": "overlap_hard_id:mask-rcnn",
+   "pass": true,
+   "detail": "1703.06870"
+  },
+  {
+   "check": "overlap_v34_title:mask-rcnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_v34_id:mask-rcnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oa_url:mask-rcnn",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_exists:wav2vec2",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/pdfs/wav2vec2.pdf"
+  },
+  {
+   "check": "text_exists:wav2vec2",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/text/wav2vec2.txt"
+  },
+  {
+   "check": "pdf_sha:wav2vec2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_bytes:wav2vec2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:wav2vec2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_sha:wav2vec2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:wav2vec2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:wav2vec2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:wav2vec2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:wav2vec2",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_all_numeric:wav2vec2",
+   "pass": true,
+   "detail": "numeric=5/5"
+  },
+  {
+   "check": "bucket_min:wav2vec2/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:wav2vec2/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "bucket_min:wav2vec2/scope_statements",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:wav2vec2/own_name_sentences",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "own_no_abbrev:wav2vec2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:wav2vec2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "headline_numeric:wav2vec2",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "overlap_hard_title:wav2vec2",
+   "pass": true,
+   "detail": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations"
+  },
+  {
+   "check": "overlap_hard_id:wav2vec2",
+   "pass": true,
+   "detail": "2006.11477"
+  },
+  {
+   "check": "overlap_v34_title:wav2vec2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_v34_id:wav2vec2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oa_url:wav2vec2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_exists:t5",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/pdfs/t5.pdf"
+  },
+  {
+   "check": "text_exists:t5",
+   "pass": true,
+   "detail": "docs/evaluation/p3c_heldout_v35/text/t5.txt"
+  },
+  {
+   "check": "pdf_sha:t5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "pdf_bytes:t5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_chars:t5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "text_sha:t5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "verbatim:t5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_page_marker:t5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "locator:t5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "result_count:t5",
+   "pass": true,
+   "detail": "n=5"
+  },
+  {
+   "check": "result_all_numeric:t5",
+   "pass": true,
+   "detail": "numeric=5/5"
+  },
+  {
+   "check": "bucket_min:t5/mechanism_or_caption",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:t5/tradeoff_or_condition",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "bucket_min:t5/scope_statements",
+   "pass": true,
+   "detail": "n=3 min=3"
+  },
+  {
+   "check": "bucket_min:t5/own_name_sentences",
+   "pass": true,
+   "detail": "n=2 min=2"
+  },
+  {
+   "check": "own_no_abbrev:t5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_dup:t5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "headline_numeric:t5",
+   "pass": true,
+   "detail": "none"
+  },
+  {
+   "check": "overlap_hard_title:t5",
+   "pass": true,
+   "detail": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer"
+  },
+  {
+   "check": "overlap_hard_id:t5",
+   "pass": true,
+   "detail": "1910.10683"
+  },
+  {
+   "check": "overlap_v34_title:t5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overlap_v34_id:t5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "oa_url:t5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "task_unique_global",
+   "pass": true,
+   "detail": "tasks=12"
+  },
+  {
+   "check": "abbrev_balance",
+   "pass": true,
+   "detail": "true=7 false=5"
+  },
+  {
+   "check": "license_records_12",
+   "pass": true,
+   "detail": "12"
+  },
+  {
+   "check": "license_http_and_href",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "sister_review_12_pass",
+   "pass": true,
+   "detail": "PASS lines=13"
+  }
+ ]
+}

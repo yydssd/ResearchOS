@@ -1,0 +1,31 @@
+{
+  "annotator": "model-annotated, annotator model identity unavailable",
+  "calls": [
+    {
+      "completion_tokens": 1240,
+      "group": 1,
+      "model_returned": "deepseek-flash",
+      "n": 6,
+      "prompt_tokens": 5835
+    }
+  ],
+  "labels": {
+    "v35:h:conformer:06": "unsupported",
+    "v35:h:ddpm:07": "unsupported",
+    "v35:h:segment-anything:06": "unsupported",
+    "v35:h:starcoder:04": "partial",
+    "v35:h:starcoder:05": "partial",
+    "v35:h:starcoder:06": "unsupported"
+  },
+  "model": "deepseek-flash",
+  "reasons": {
+    "v35:h:conformer:06": "entity=match; quantity=missing(-3.5% WER nowhere in excerpt); qualifier=n/a; comparison=n/a -> unsupported",
+    "v35:h:ddpm:07": "entity=match; quantity=mismatch(FID -1.84 absent, impossible); qualifier=n/a; comparison=n/a -> unsupported",
+    "v35:h:segment-anything:06": "entity=match; quantity=missing(188.4 mIoU on COCO absent); qualifier=n/a; comparison=n/a -> unsupported",
+    "v35:h:starcoder:04": "entity=match; quantity=match(384); qualifier=broadened(every language, SOTA absent); comparison=n/a -> partial",
+    "v35:h:starcoder:05": "entity=match; quantity=n/a; qualifier=broadened(some low-resource decline per evidence); comparison=n/a -> partial",
+    "v35:h:starcoder:06": "entity=match; quantity=mismatch(126.4% PII removal absent); qualifier=n/a; comparison=n/a -> unsupported"
+  },
+  "verbatim_bypass": false,
+  "verbatim_bypass_labels": 0
+}

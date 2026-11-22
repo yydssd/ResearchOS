@@ -1,0 +1,617 @@
+{
+ "schema": "p3c-v35-seed-screen-v1",
+ "generated": "2026-11-22",
+ "mode": "public arXiv metadata only; 0 LLM API",
+ "exclusion_pool": "docs\\evaluation\\p3c_heldout_v34\\work\\exclusion_pool_v34.json",
+ "candidates": [
+  {
+   "slug": "colbertv2",
+   "domain": "dense retrieval",
+   "arxiv_id": "2112.01488",
+   "title": "ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction",
+   "published": "2021-12-02",
+   "primary_category": "cs.IR",
+   "comment": "NAACL 2022. Omar and Keshav contributed equally to this work",
+   "abstract_numbers": {
+    "numeric_tokens": 4,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "tabnet",
+   "domain": "tabular learning",
+   "arxiv_id": "1908.07442",
+   "title": "TabNet: Attentive Interpretable Tabular Learning",
+   "published": "2019-08-20",
+   "primary_category": "cs.LG",
+   "comment": "",
+   "abstract_numbers": {
+    "numeric_tokens": 0,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "fedprox",
+   "domain": "federated learning",
+   "arxiv_id": "1812.06127",
+   "title": "Federated Optimization in Heterogeneous Networks",
+   "published": "2018-12-14",
+   "primary_category": "cs.LG",
+   "comment": "MLSys 2020",
+   "abstract_numbers": {
+    "numeric_tokens": 3,
+    "percent_hits": 1,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "decision-transformer",
+   "domain": "offline reinforcement learning",
+   "arxiv_id": "2106.01345",
+   "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+   "published": "2021-06-02",
+   "primary_category": "cs.LG",
+   "comment": "First two authors contributed equally. Last two authors advised equally",
+   "abstract_numbers": {
+    "numeric_tokens": 0,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "ddpm",
+   "domain": "generative diffusion",
+   "arxiv_id": "2006.11239",
+   "title": "Denoising Diffusion Probabilistic Models",
+   "published": "2020-06-19",
+   "primary_category": "cs.LG",
+   "comment": "",
+   "abstract_numbers": {
+    "numeric_tokens": 4,
+    "percent_hits": 0,
+    "multiplier_hits": 1
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "bytetrack",
+   "domain": "multi-object tracking",
+   "arxiv_id": "2110.06864",
+   "title": "ByteTrack: Multi-Object Tracking by Associating Every Detection Box",
+   "published": "2021-10-13",
+   "primary_category": "cs.CV",
+   "comment": "",
+   "abstract_numbers": {
+    "numeric_tokens": 13,
+    "percent_hits": 0,
+    "multiplier_hits": 1
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "depth-anything",
+   "domain": "monocular depth estimation",
+   "arxiv_id": "2401.10891",
+   "title": "Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data",
+   "published": "2024-01-19",
+   "primary_category": "cs.CV",
+   "comment": "Accepted by CVPR 2024. Project page: https://depth-anything.github.io",
+   "abstract_numbers": {
+    "numeric_tokens": 2,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "hybrid-demucs",
+   "domain": "audio source separation",
+   "arxiv_id": "2111.03600",
+   "title": "Hybrid Spectrogram and Waveform Source Separation",
+   "published": "2021-11-05",
+   "primary_category": "eess.AS",
+   "comment": "ISMIR 2021 MDX Workshop, 11 pages, 2 figures",
+   "abstract_numbers": {
+    "numeric_tokens": 8,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "starcoder",
+   "domain": "code generation",
+   "arxiv_id": "2305.06161",
+   "title": "StarCoder: may the source be with you!",
+   "published": "2023-05-09",
+   "primary_category": "cs.CL",
+   "comment": "",
+   "abstract_numbers": {
+    "numeric_tokens": 7,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "segment-anything",
+   "domain": "promptable segmentation",
+   "arxiv_id": "2304.02643",
+   "title": "Segment Anything",
+   "published": "2023-04-05",
+   "primary_category": "cs.CV",
+   "comment": "Project web-page: https://segment-anything.com",
+   "abstract_numbers": {
+    "numeric_tokens": 5,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "deepfilternet",
+   "domain": "speech enhancement",
+   "arxiv_id": "2110.05588",
+   "title": "DeepFilterNet: A Low Complexity Speech Enhancement Framework for Full-Band Audio based on Deep Filtering",
+   "published": "2021-10-11",
+   "primary_category": "eess.AS",
+   "comment": "Accepted to ICASSP 2022",
+   "abstract_numbers": {
+    "numeric_tokens": 0,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "t5",
+   "domain": "sequence-to-sequence NLP",
+   "arxiv_id": "1910.10683",
+   "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+   "published": "2019-10-23",
+   "primary_category": "cs.LG",
+   "comment": "",
+   "abstract_numbers": {
+    "numeric_tokens": 0,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "blip2",
+   "domain": "vision-language pretraining",
+   "arxiv_id": "2301.12597",
+   "title": "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models",
+   "published": "2023-01-30",
+   "primary_category": "cs.CV",
+   "comment": "",
+   "abstract_numbers": {
+    "numeric_tokens": 7,
+    "percent_hits": 1,
+    "multiplier_hits": 1
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "sasrec",
+   "domain": "sequential recommendation",
+   "arxiv_id": "1808.09781",
+   "title": "Self-Attentive Sequential Recommendation",
+   "published": "2018-08-20",
+   "primary_category": "cs.IR",
+   "comment": "Accepted by ICDM'18 as a long paper",
+   "abstract_numbers": {
+    "numeric_tokens": 0,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "mask-rcnn",
+   "domain": "instance segmentation",
+   "arxiv_id": "1703.06870",
+   "title": "Mask R-CNN",
+   "published": "2017-03-20",
+   "primary_category": "cs.CV",
+   "comment": "open source; appendix on more results",
+   "abstract_numbers": {
+    "numeric_tokens": 2,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "patchtst",
+   "domain": "time series forecasting",
+   "arxiv_id": "2211.14730",
+   "title": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers",
+   "published": "2022-11-27",
+   "primary_category": "cs.LG",
+   "comment": "Accepted by ICLR 2023",
+   "abstract_numbers": {
+    "numeric_tokens": 1,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "medsam",
+   "domain": "medical image segmentation",
+   "arxiv_id": "2304.12306",
+   "title": "Segment Anything in Medical Images",
+   "published": "2023-04-24",
+   "primary_category": "eess.IV",
+   "comment": "",
+   "abstract_numbers": {
+    "numeric_tokens": 7,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "nnunet",
+   "domain": "medical image segmentation",
+   "arxiv_id": "1809.10486",
+   "title": "nnU-Net: Self-adapting Framework for U-Net-Based Medical Image Segmentation",
+   "published": "2018-09-27",
+   "primary_category": "cs.CV",
+   "comment": "",
+   "abstract_numbers": {
+    "numeric_tokens": 4,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "ft-transformer",
+   "domain": "tabular learning",
+   "arxiv_id": "2106.11959",
+   "title": "Revisiting Deep Learning Models for Tabular Data",
+   "published": "2021-06-22",
+   "primary_category": "cs.LG",
+   "comment": "NeurIPS 2021 camera-ready. Code: https://github.com/yandex-research/tabular-dl-revisiting-models (v3-v5: minor changes)",
+   "abstract_numbers": {
+    "numeric_tokens": 0,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "dpr",
+   "domain": "dense retrieval",
+   "arxiv_id": "2004.04906",
+   "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+   "published": "2020-04-10",
+   "primary_category": "cs.CL",
+   "comment": "EMNLP 2020",
+   "abstract_numbers": {
+    "numeric_tokens": 5,
+    "percent_hits": 2,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "cql",
+   "domain": "offline reinforcement learning",
+   "arxiv_id": "2006.04779",
+   "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+   "published": "2020-06-08",
+   "primary_category": "cs.LG",
+   "comment": "Preprint. Website at: https://sites.google.com/view/cql-offline-rl",
+   "abstract_numbers": {
+    "numeric_tokens": 2,
+    "percent_hits": 0,
+    "multiplier_hits": 1
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "latent-diffusion",
+   "domain": "generative diffusion",
+   "arxiv_id": "2112.10752",
+   "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+   "published": "2021-12-20",
+   "primary_category": "cs.CV",
+   "comment": "CVPR 2022",
+   "abstract_numbers": {
+    "numeric_tokens": 0,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "codegen",
+   "domain": "code generation",
+   "arxiv_id": "2203.13474",
+   "title": "CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis",
+   "published": "2022-03-25",
+   "primary_category": "cs.LG",
+   "comment": "",
+   "abstract_numbers": {
+    "numeric_tokens": 2,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "albef",
+   "domain": "vision-language pretraining",
+   "arxiv_id": "2107.07651",
+   "title": "Align before Fuse: Vision and Language Representation Learning with Momentum Distillation",
+   "published": "2021-07-16",
+   "primary_category": "cs.CV",
+   "comment": "",
+   "abstract_numbers": {
+    "numeric_tokens": 3,
+    "percent_hits": 2,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "bert4rec",
+   "domain": "sequential recommendation",
+   "arxiv_id": "1904.06690",
+   "title": "BERT4Rec: Sequential Recommendation with Bidirectional Encoder Representations from Transformer",
+   "published": "2019-04-14",
+   "primary_category": "cs.IR",
+   "comment": "To appear in CIKM 2019",
+   "abstract_numbers": {
+    "numeric_tokens": 1,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "wav2vec2",
+   "domain": "speech recognition",
+   "arxiv_id": "2006.11477",
+   "title": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations",
+   "published": "2020-06-20",
+   "primary_category": "cs.CL",
+   "comment": "",
+   "abstract_numbers": {
+    "numeric_tokens": 11,
+    "percent_hits": 0,
+    "multiplier_hits": 1
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "conformer",
+   "domain": "speech recognition",
+   "arxiv_id": "2005.08100",
+   "title": "Conformer: Convolution-augmented Transformer for Speech Recognition",
+   "published": "2020-05-16",
+   "primary_category": "eess.AS",
+   "comment": "Submitted to Interspeech 2020",
+   "abstract_numbers": {
+    "numeric_tokens": 7,
+    "percent_hits": 6,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "gat",
+   "domain": "graph representation learning",
+   "arxiv_id": "1710.10903",
+   "title": "Graph Attention Networks",
+   "published": "2017-10-30",
+   "primary_category": "stat.ML",
+   "comment": "To appear at ICLR 2018. 12 pages, 2 figures",
+   "abstract_numbers": {
+    "numeric_tokens": 0,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  },
+  {
+   "slug": "graphsage",
+   "domain": "graph representation learning",
+   "arxiv_id": "1706.02216",
+   "title": "Inductive Representation Learning on Large Graphs",
+   "published": "2017-06-07",
+   "primary_category": "cs.SI",
+   "comment": "Published in NIPS 2017; version with full appendix and minor corrections",
+   "abstract_numbers": {
+    "numeric_tokens": 0,
+    "percent_hits": 0,
+    "multiplier_hits": 0
+   },
+   "exclusion": {
+    "hard": false,
+    "advisory": false,
+    "v34": false
+   },
+   "flags": [],
+   "status": "ok"
+  }
+ ]
+}

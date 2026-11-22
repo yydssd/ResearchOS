@@ -1,0 +1,115 @@
+# albef | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation | 55171 chars | 16 pages
+# abbrev='ALBEF'  choose 5 result / 3 mechanism / 2 tradeoff / 3 scope / 2 own-name
+
+## result_sentences (top 30)
+[ 1] p.3    10911- 11156 score= 6.5 | It learns a similarity function s = gv(vcls)⊤gw(wcls), such that parallel image-text pairs have higher similarity scores. gv and gw are linear transformations that map the [CLS] embeddings to normalized lower-dimensional (256-d) representations.
+[ 2] p.5    17465- 17585 score= 6.0 | 3.5 Implementation Details Our model consists of a BERTbase with 123.7M parameters and a ViT-B/16 with 85.8M parameters.
+[ 3] p.9    34675- 34824 score= 6.0 | We examine three strategies: (1) the two mutimodal blocks share all parameters, (2) only the cross- attention (CA) layers are shared, (3) no sharing.
+[ 4] p.1     1611-  1758 score= 5.0 | On VQA and NLVR2, ALBEF achieves absolute improvements of 2.37% and 3.84% compared to the state-of- the-art, while enjoying faster inference speed.
+[ 5] p.1     1829-  2018 score= 5.0 | 1 Introduction Vision-and-Language Pre-training (VLP) aims to learn multimodal representations from large-scale image-text pairs that can improve downstream Vision-and-Language (V+L) tasks.
+[ 6] p.5    18345- 18577 score= 5.0 | 4 A Mutual Information Maximization Perspective In this section, we provide an alternative perspective of ALBEF and show that it maximizes a lower bound on the mutual information (MI) between different “views” of an image-text pair.
+[ 7] p.8    30331- 30462 score= 5.0 | Furthermore, adding momentum distillation improves learning for both ITC (row 4), MLM (row 5), and on all downstream tasks (row 6).
+[ 8] p.8    30867- 31084 score= 5.0 | Given the considerable amount of improvement of ALBEF when the number of training images increases from 4M to 14M, we hypothesize that it has potential to further grow by training on larger-scale web image-text pairs.
+[ 9] p.8    31600- 31785 score= 5.0 | Because ALBEF is detector-free and requires lower resolution images, it also enjoys much faster inference speed compared to most existing methods (>10 times faster than VILLA on NLVR2).
+[10] p.8    31208- 31289 score= 4.0 | With 4M pre-training images, ALBEF already achieves state-of-the-art performance.
+[11] p.13   49560- 49705 score= 3.0 | In Figure 8, we report the grounding accuracy for each cross-attention layer and each individual attention head within the best-performing layer.
+[12] p.2     5536-  5669 score= 0.5 | On image-text retrieval, it outperforms methods that are pre-trained on orders of magnitude larger datasets (CLIP [6] and ALIGN [7]).
+[13] p.2     5670-  5835 score= 0.5 | On VQA and NLVR2, it achieves absolute improvements of 2.37% and 3.84% compared to the state-of-the-art method VILLA [8], while enjoying much faster inference speed.
+[14] p.2     6598-  6710 score= 0.5 | A recent method [21] improves inference speed by removing the object detector, but results in lower performance.
+[15] p.2     6997-  7168 score= 0.5 | They achieve remarkable performance on image-text retrieval tasks, but lack the ability to model more complex interactions between image and text for other V+L tasks [21].
+[16] p.2     7455-  7671 score= 0.5 | 2.2 Knowledge Distillation Knowledge distillation [28] aims to improve a student model’s performance by distilling knowledge from a teacher model, usually through matching the student’s prediction with the teacher’s.
+[17] p.5    17264- 17439 score= 0.5 | To show that our method is scalable with larger-scale web data, we also include the much noisier Conceptual 12M dataset [43], increasing the total number of images to 14.1M 3.
+[18] p.5    17967- 18105 score= 0.5 | During fine-tuning, we increase the image resolution to 384 × 384 and interpolate the positional encoding of image patches following [38].
+[19] p.8    30723- 30866 score= 0.5 | Our ALBEF achieves state-of-the-art performance, outperforming CLIP [6] and ALIGN [7] which are trained on orders of magnitude larger datasets.
+[20] p.8    31290- 31463 score= 0.5 | With 14M pre-training images, ALBEF substantially outperforms existing methods, including methods that additionally use object tags [3] or adversarial data augmentation [8].
+[21] p.8    31464- 31599 score= 0.5 | Compared to VILLA [8], ALBEF achieves absolute improvements of 2.37% on VQA test-std, 3.84% on NLVR2 test-P, and 1.88% on SNLI-VE test.
+[22] p.8    31786- 31965 score= 0.5 | 6.4 Weakly-supervised Visual Grounding Table 5 shows the results on RefCOCO+, where ALBEF substantially outperforms existing meth- ods [57, 58] (which use weaker text embeddings).
+[23] p.5    19106- 19458 score=-0.5 | In practice, we maximize a lower bound on MI(a, b) by minimizing the InfoNCE loss [47] defined as: LNCE = −Ep(a,b) " log exp(s(a, b)) P ˆb∈ˆ B exp(s(a,ˆb)) # (8) where s(a, b) is a scoring function (e.g., a dot product between two representations), and ˆB contains the positive sample b and | ˆB| −1 negative samples drawn from a proposal distribution.
+
+## mechanism_or_caption (top 30)
+[ 1] p.1      420-   565 score= 5.0 | Most existing methods employ a transformer-based multimodal encoder to jointly model visual tokens (region-based image features) and word tokens.
+[ 2] p.1      566-   701 score= 5.0 | Because the visual tokens and word tokens are unaligned, it is challenging for the multimodal encoder to learn image-text interactions.
+[ 3] p.1      702-   923 score= 5.0 | In this paper, we introduce a contrastive loss to ALign the image and text representations BEfore Fusing (ALBEF) them through cross-modal attention, which enables more grounded vision and language representation learning.
+[ 4] p.1     1035-  1195 score= 5.0 | To improve learning from noisy web data, we propose momentum distillation, a self-training method which learns from pseudo-targets produced by a momentum model.
+[ 5] p.1     2240-  2410 score= 5.0 | The multimodal encoder is trained to solve tasks that require joint understanding of image and text, such as masked language modeling (MLM) and image-text matching (ITM).
+[ 6] p.1     3181-  3284 score= 5.0 | We first encode the image and text independently with a detector-free image encoder and a text encoder.
+[ 7] p.1     3285-  3399 score= 5.0 | Then we use a multimodal encoder to fuse the image features with the text features through cross- modal attention.
+[ 8] p.2     4113-  4281 score= 5.0 | To improve learning under noisy supervision, we propose Momentum Distillation (MoD), a simple method which enables the model to leverage a larger uncurated web dataset.
+[ 9] p.2     8179-  8371 score= 5.0 | Different from existing studies, we theoretically and experimentally show that momentum distillation is a generic learning algorithm that can improve the model’s performance on many V+L tasks.
+[10] p.2     8372-  8466 score= 5.0 | 3 ALBEF Pre-training In this section, we first introduce the model architecture (Section 3.1).
+[11] p.3     9126-  9242 score= 5.0 | We propose an image-text contrastive loss to align the unimodal representations of an image-text pair before fusion.
+[12] p.3    10283- 10417 score= 5.0 | The text encoder transforms an input text T into a sequence of embeddings {wcls, w1, ..., wN}, which is fed to the multimodal encoder.
+[13] p.3    10418- 10534 score= 5.0 | The image features are fused with the text features through cross attention at each layer of the multimodal encoder.
+[14] p.3    10535- 10756 score= 5.0 | 3.2 Pre-training Objectives We pre-train ALBEF with three objectives: image-text contrastive learning (ITC) on the unimodal encoders, masked language modeling (MLM) and image-text matching (ITM) on the multimodal encoder.
+[15] p.4    14192- 14289 score= 5.0 | We propose a strategy to sample hard negatives for the ITM task with zero computational overhead.
+[16] p.4    14754- 14955 score= 5.0 | The full pre-training objective of ALBEF is: L = Litc + Lmlm + Litm (5) 3.3 Momentum Distillation The image-text pairs used for pre-training are mostly collected from the web and they tend to be noisy.
+[17] p.4    15533- 15681 score= 5.0 | The momentum model is a continuously-evolving teacher which consists of exponential-moving-average versions of the unimodal and multimodal encoders.
+[18] p.5    17465- 17585 score= 5.0 | 3.5 Implementation Details Our model consists of a BERTbase with 123.7M parameters and a ViT-B/16 with 85.8M parameters.
+[19] p.7    25075- 25180 score= 5.0 | For VQA, we append an auto-regressive decoder to generate the answer given the image-question embeddings.
+[20] p.7    25181- 25303 score= 5.0 | For NLVR2, we replicate the transformer block within each layer of multimodal encoder to enable reasoning over two images.
+[21] p.7    25304- 25453 score= 5.0 | The answer decoder is initialized using the pre-trained weights from the multimodal encoder, and finetuned with a conditional language-modeling loss.
+[22] p.7    26025- 26210 score= 5.0 | The two blocks within each layer are initialized using the same pre-trained weights, and the two cross-attention layers share the same linear projection weights for the keys and values.
+[23] p.7    26392- 26511 score= 5.0 | For NLVR2, we perform an additional pre-training step to prepare the new multimodal encoder for encoding an image-pair.
+[24] p.7    26512- 26693 score= 5.0 | We design a text-assignment (TA) task as follows: given a pair of images and a text, the model needs to assign the text to either the first image, the second image, or none of them.
+[25] p.9    33033- 33270 score= 5.0 | The ALBEFitm variant computes Grad-CAM on the cross-attention maps in the 3rd layer of the multimodal encoder (which is a layer specialized in grounding), where the gradients are acquired by maximizing the image-text matching score sitm.
+[26] p.9    34675- 34824 score= 5.0 | We examine three strategies: (1) the two mutimodal blocks share all parameters, (2) only the cross- attention (CA) layers are shared, (3) no sharing.
+[27] p.9    34975- 35094 score= 5.0 | 7 Conclusion and Social Impacts This paper proposes ALBEF, a new framework for vision-language representation learning.
+[28] p.9    35095- 35217 score= 5.0 | ALBEF first aligns the unimodal image representation and text representation before fusing them with a multimodal encoder.
+[29] p.11   40249- 40367 score= 5.0 | Paying more attention to attention: Improving the performance of convolutional neural networks via attention transfer.
+[30] p.12   45737- 45836 score= 5.0 | Human Attention in Visual Question Answering: Do Humans and Deep Networks Look at the Same Regions?
+
+## tradeoff_or_condition (top 30)
+[ 1] p.8    31600- 31785 score= 5.5 | Because ALBEF is detector-free and requires lower resolution images, it also enjoys much faster inference speed compared to most existing methods (>10 times faster than VILLA on NLVR2).
+[ 2] p.1      924-  1034 score= 4.5 | Unlike most existing methods, our method does not require bounding box annotations nor high-resolution images.
+[ 3] p.1     2240-  2410 score= 4.5 | The multimodal encoder is trained to solve tasks that require joint understanding of image and text, such as masked language modeling (MLM) and image-text matching (ITM).
+[ 4] p.2     6352-  6486 score= 4.5 | Methods in this category achieve superior performance on downstream V+L tasks that require complex reasoning over image and text (e.g.
+[ 5] p.4    14192- 14289 score= 4.5 | We propose a strategy to sample hard negatives for the ITM task with zero computational overhead.
+[ 6] p.4    15332- 15442 score= 4.5 | However, the one-hot labels for ITC and MLM penalize all negative predictions regardless of their correctness.
+[ 7] p.9    34232- 34313 score= 3.5 | In general, the ranking result acquired by sitm is not sensitive to changes in k.
+[ 8] p.1     2411-  2826 score= 1.5 | While effective, this VLP framework suffers from several key limitations: (1) The image features and the word token embeddings reside in their own spaces, which makes it challenging for the multimodal encoder to learn to model their interactions; (2) The object detector is both annotation-expensive and compute-expensive, because it requires bounding box annotations during pre-training, and high- resolution (e.g.
+[ 9] p.2     6487-  6597 score= 1.0 | NLVR2 [19], VQA [20]), but most of them require high-resolution input images and pre-trained object detectors.
+[10] p.2     7326-  7454 score= 1.0 | Furthermore, ALBEF does not require object detectors, a major computation bottleneck for many existing methods [1, 2, 3, 8, 17].
+[11] p.6    23368- 23527 score= 1.0 | Because k can be set to be very small, our inference speed is much faster than methods that require computing the ITM score for all image-text pairs [2, 3, 8].
+[12] p.6    23920- 24027 score= 1.0 | Visual Question Answering (VQA [52]) requires the model to predict an answer given an image and a question.
+[13] p.7    25597- 25720 score= 1.0 | Natural Language for Visual Reasoning (NLVR2 [19]) requires the model to predict whether a text describes a pair of images.
+
+## scope_statements (top 30)
+[ 1] p.2     8591-  8691 score= 5.0 | Lastly we describe the pre-training datasets (Section 3.4) and implementation details (Section 3.5).
+[ 2] p.6    22969- 23190 score= 5.0 | Since the downstream datasets contain multiple texts for each image, we change the ground-truth label of ITC to consider multiple positives in the queue, where each positive has a ground-truth probability of 1/#positives.
+[ 3] p.7    27382- 27596 score= 5.0 | 6 Experiments 6.1 Evaluation on the Proposed Methods First, we evaluate the effectiveness of the proposed methods (i.e. image-text contrastive learning, contrastive hard negative mining, and momentum distillation).
+[ 4] p.8    30331- 30462 score= 5.0 | Furthermore, adding momentum distillation improves learning for both ITC (row 4), MLM (row 5), and on all downstream tasks (row 6).
+[ 5] p.9    34675- 34824 score= 5.0 | We examine three strategies: (1) the two mutimodal blocks share all parameters, (2) only the cross- attention (CA) layers are shared, (3) no sharing.
+[ 6] p.13   46769- 46873 score= 5.0 | We follow the original dataset split with 29.8k images for training, 1k for evaluation, and 1k for test.
+[ 7] p.13   48037- 48135 score= 5.0 | We pre-train for 1 epoch on the 4M dataset, using a batch size of 256 and a learning rate of 2e−5.
+[ 8] p.13   49138- 49316 score= 5.0 | For ITM, we compute Grad-CAM on the cross-attention maps in the 3rd layer of the multimodal encoder, and average them scores across all attention heads and all input text tokens.
+[ 9] p.1      198-   419 score= 4.0 | Hoi Salesforce Research {junnan.li,rselvaraju,akhilesh.gotmare,sjoty,shoi}@salesforce.com Abstract Large-scale vision and language representation learning has shown promising improvements on various vision-language tasks.
+[10] p.1     1408-  1498 score= 4.0 | ALBEF achieves state-of-the-art performance on multiple downstream vision- language tasks.
+[11] p.1     1499-  1610 score= 4.0 | On image-text retrieval, ALBEF outperforms methods that are pre-trained on orders of magnitude larger datasets.
+[12] p.2     4113-  4281 score= 4.0 | To improve learning under noisy supervision, we propose Momentum Distillation (MoD), a simple method which enables the model to leverage a larger uncurated web dataset.
+[13] p.2     5246-  5455 score= 4.0 | We demonstrate the effectiveness of ALBEF on various downstream V+L tasks including image-text retrieval, visual question answering, visual reasoning, visual entailment, and weakly-supervised visual grounding.
+[14] p.4    15332- 15442 score= 4.0 | However, the one-hot labels for ITC and MLM penalize all negative predictions regardless of their correctness.
+[15] p.5    16877- 16963 score= 4.0 | For simplicity, we set the weight α = 0.4 for all pre-training and downstream tasks 2.
+[16] p.6    22603- 22687 score= 4.0 | For zero-shot retrieval on Flickr30K, we evaluate with the model fine-tuned on COCO.
+[17] p.6    23191- 23285 score= 4.0 | During inference, we first compute the feature similarity score sitc for all image-text pairs.
+[18] p.10   35368- 35490 score= 4.0 | Compared to existing methods, ALBEF offers better performance and faster inference speed on multiple downstream V+L tasks.
+[19] p.10   36329- 36427 score= 4.0 | Conceptual captions: A cleaned, hypernymed, image alt-text dataset for automatic image captioning.
+[20] p.11   40249- 40367 score= 4.0 | Paying more attention to attention: Improving the performance of convolutional neural networks via attention transfer.
+[21] p.13   45967- 46128 score= 4.0 | For all downstream tasks, we use the same RandAugment, AdamW optimizer, cosine learning rate decay, weight decay, and distillation weight as during pre-training.
+[22] p.13   46129- 46195 score= 4.0 | All downstream tasks receive input images of resolution 384 × 384.
+[23] p.13   47381- 47535 score= 4.0 | Because many questions in the VQA dataset contains multiple answers, we weight the loss for each answer by its percentage of occurrence among all answers.
+[24] p.6    22279- 22351 score= 3.0 | Details of the datasets and fine-tuning hyperparameters are in Appendix.
+[25] p.7    27004- 27092 score= 3.0 | We study the weakly-supervised setting, where no bounding box annotations are available.
+[26] p.14   50168- 50235 score= 3.0 | (a) varying cross-attention layers where each layer uses all heads.
+[27] p.13   48951- 49137 score= 2.5 | For ITC, we compute Grad-CAM visualizations on the self-attention maps w.r.t the [CLS] token in the last layer of the visual encoder, and average the heatmaps across all attention heads.
+[28] p.8    30585- 30722 score= 2.0 | 6.2 Evaluation on Image-Text Retrieval Table 2 and Table 3 report results on fine-tuned and zero-shot image-text retrieval, respectively.
+[29] p.8    31085- 31207 score= 2.0 | 6.3 Evaluation on VQA, NLVR, and VE Table 4 reports the comparison with existing methods on other V+L understanding tasks.
+[30] p.9    34386- 34577 score= 2.0 | NLVR2 w/ TA w/o TA share all share CA no share share all share CA no share dev 82.13 82.55 81.93 80.52 80.28 77.84 test-P 82.36 83.14 82.85 81.29 80.45 77.58 Table 7: Ablation study on NLVR2.
+
+## own_name_sentences (top 30)
+[ 1] p.5    17465- 17585 score= 5.5 | 3.5 Implementation Details Our model consists of a BERTbase with 123.7M parameters and a ViT-B/16 with 85.8M parameters.
+[ 2] p.1      924-  1034 score= 4.5 | Unlike most existing methods, our method does not require bounding box annotations nor high-resolution images.
+[ 3] p.9    33597- 33688 score= 4.5 | Notice how our model not only grounds objects, but also their attributes and relationships.
+[ 4] p.13   48337- 48481 score= 4.5 | Strictly speaking, our model is not allowed to see the val/test images of RefCOCO+, but it has been exposed to those images during pre-training.
+[ 5] p.7    27597- 27689 score= 2.5 | Table 1 shows the performance of the downstream tasks with different variants of our method.
+[ 6] p.14   50759- 50977 score= 2.5 | B Additional Per-word Visualizations In Figure 9, we show more visualizations of per-word Grad-CAM to demonstrate the ability of our model to perform visual grounding of objects, actions, attributes, and relationships.
+[ 7] p.5    17264- 17439 score= 1.0 | To show that our method is scalable with larger-scale web data, we also include the much noisier Conceptual 12M dataset [43], increasing the total number of images to 14.1M 3.

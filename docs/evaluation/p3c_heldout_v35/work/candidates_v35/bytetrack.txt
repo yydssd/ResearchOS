@@ -1,0 +1,121 @@
+# bytetrack | ByteTrack: Multi-Object Tracking by Associating Every Detection Box | 64708 chars | 14 pages
+# abbrev='ByteTrack'  choose 5 result / 3 mechanism / 2 tradeoff / 3 scope / 2 own-name
+
+## result_sentences (top 30)
+[ 1] p.1      990-  1132 score= 8.0 | When ap- plied to 9 different state-of-the-art trackers, our method achieves consistent improvement on IDF1 score ranging from 1 to 10 points.
+[ 2] p.1     1247-  1385 score= 8.0 | For the first time, we achieve 80.3 MOTA, 77.3 IDF1 and 63.1 HOTA on the test set of MOT17 with 30 FPS running speed on a single V100 GPU.
+[ 3] p.1     2347-  2472 score= 8.0 | Our ByteTrack achieves 80.3 MOTA, 77.3 IDF1 on MOT17 test set with 30 FPS running speed, outperforming all previous trackers.
+[ 4] p.8    36903- 37082 score= 8.0 | We also propose a strong tracker ByteTrack, which achieves 80.3 MOTA, 77.3 IDF1 and 63.1 HOTA on MOT17 test set with 30 FPS, ranking 1st among all the trackers on the leaderboard.
+[ 5] p.9    39806- 39966 score= 8.0 | It is worth noting that when using YOLOX-Nano as back- bone, BYTE brings 3 points higher MOTA than DeepSORT, which makes it more appealing in real applications.
+[ 6] p.9    41633- 41783 score= 8.0 | ByteTrack can achieve 75.0 MOTA with 45.7 FPS running speed and 76.6 MOTA with 29.6 FPS running speed, which has advantages in practical applications.
+[ 7] p.5    21808- 21891 score= 7.0 | On BDD100K, Re-ID achieves much better results than IoU in the first as- sociation.
+[ 8] p.10   45965- 46048 score= 7.0 | For ex- ample, it outperforms SiamMOT by 1.5 points on MOTA and 6.7 points on IDF1.
+[ 9] p.4    15817- 15967 score= 6.0 | Similarity#1 can be computed by either by the IoU or the Re-ID feature distances between the detection boxes Dhigh and the predicted box of tracks T .
+[10] p.4    16841- 17055 score= 6.0 | We find it important to use IoU alone as the Similarity#2 in the second associa- tion because the low score detection boxes usually contains severe occlusion or motion blur and appearance features are not reliable.
+[11] p.5    20091- 20189 score= 6.0 | For the benchmark evaluation of MOT17, MOT20 and HiEve, we only use IoU as the similarity metrics.
+[12] p.5    20190- 20334 score= 6.0 | In the linear as- signment step, if the IoU between the detection box and the tracklet box is smaller than 0.2, the matching will be re- jected.
+[13] p.5    22025- 22247 score= 6.0 | It is important to utilize IoU as Similarity#2 in the second association on both datasets because the low score detection boxes usually con- tains severe occlusion or motion blur and thus Re-ID fea- tures are not reliable.
+[14] p.9    41498- 41632 score= 6.0 | The best results are shown in bold. time of the detector ranges from 17.9 ms to 30.0 ms and the association time is all around 4.0 ms.
+[15] p.1     1386-  1487 score= 5.0 | ByteTrack also achieves state-of-the-art performance on MOT20, HiEve and BDD100K tracking benchmarks.
+[16] p.1     2168-  2241 score= 5.0 | MOTA-IDF1-FPS comparisons of different trackers on the test set of MOT17.
+[17] p.1     3055-  3148 score= 5.0 | In frame t1, we initialize three different tracklets as their scores are all higher than 0.5.
+[18] p.1     3149-  3272 score= 5.0 | However, in frame t2 and frame t3 when occlusion happens, red tracklet’s corresponding de- tection score becomes lower i.e.
+[19] p.4    15334- 15471 score= 5.0 | For the detection boxes whose scores are lower than τ, we put them into the low score detection boxes Dlow (line 3 to 13 in Algorithm 1).
+[20] p.4    16395- 16529 score= 5.0 | In the experiments, we apply BYTE to 9 different state-of-the-art trackers and achieve notable improvements on almost all the metrics.
+[21] p.5    21657- 21740 score= 5.0 | We can see that either IoU or Re-ID can be a good choice for Similarity#1 on MOT17.
+[22] p.5    22248- 22436 score= 5.0 | From Table 1 we can find that using IoU as Similarity#2 increases about 1.0 MOTA com- pared to Re-ID, which indicates that Re-ID features of the low score detection boxes are not reliable.
+[23] p.5    22785- 22916 score= 5.0 | We can find that BYTE improves the MOTA metric of SORT from 74.6 to 76.6, IDF1 from 76.9 to 79.3 and decreases IDs from 291 to 159.
+[24] p.5    23215- 23368 score= 5.0 | This sug- gests a simple Kalman filter can perform long-range asso- ciation and achieve better IDF1 and IDs when the detection boxes are accurate enough.
+[25] p.6    25310- 25400 score= 5.0 | Additional off-the-shelf Re- ID models greatly improve the performance of BYTE on BDD100K.
+[26] p.7    28779- 28902 score= 5.0 | We can see that in both modes, BYTE can bring stable improvements over almost all the metrics including MOTA, IDF1 and IDs.
+[27] p.7    28903- 29047 score= 5.0 | For example, BYTE increases CenterTrack by 1.3 MOTA and 9.8 IDF1, Chained-Tracker by 1.9 MOTA and 5.8 IDF1, TransTrack by 1.2 MOTA and 4.1 IDF1.
+[28] p.7    30517- 30611 score= 5.0 | Results of applying BYTE to 9 different state-of-the-art trackers on the MOT17 validation set.
+[29] p.7    30960- 31047 score= 5.0 | 80.3 MOTA, 77.3 IDF1 and 63.1 HOTA), but also runs with highest running speed (30 FPS).
+[30] p.8    33065- 33164 score= 5.0 | Comparison of the state-of-the-art methods under the “private detector” protocol on MOT17 test set.
+
+## mechanism_or_caption (top 30)
+[ 1] p.1      668-   841 score= 5.0 | To solve this problem, we present a simple, effective and generic association method, tracking by associating almost every detection box instead of only the high score ones.
+[ 2] p.1     1133-  1246 score= 5.0 | To put forwards the state-of-the- art performance of MOT, we design a simple and strong tracker, named ByteTrack.
+[ 3] p.2     6020-  6227 score= 5.0 | As the integrating topic of object detection and asso- ciation, a desirable solution to MOT is never a detector and the following association; besides, well-designed of their junction area is also important.
+[ 4] p.2     6893-  7017 score= 5.0 | Towards pushing forwards the state-of-the-art perfor- mance of MOT, we propose a simple and strong tracker, named ByteTrack.
+[ 5] p.3    12589- 12697 score= 5.0 | The matching is implicitly performed in the attention interaction process without using Hungarian Algorithm.
+[ 6] p.4    15334- 15471 score= 5.0 | For the detection boxes whose scores are lower than τ, we put them into the low score detection boxes Dlow (line 3 to 13 in Algorithm 1).
+[ 7] p.4    15472- 15680 score= 5.0 | After separating the low score detection boxes and the high score detection boxes, we adopt Kalman filter to pre- dict the new locations in the current frame of each track in T (line 14 to 16 in Algorithm 1).
+[ 8] p.4    16056- 16167 score= 5.0 | We keep the unmatched detections in Dremain and the unmatched tracks in Tremain (line 17 to 19 in Algorithm 1).
+[ 9] p.4    17673- 17864 score= 5.0 | Otherwise, we remain the lost tracks Tlost in T (line 22 in Algorithm 1).Finally, we initialize new tracks from the unmatched high score detection boxes Dremain af- ter the first association.
+[10] p.4    17865- 18006 score= 5.0 | (line 23 to 27 in Algorithm 1).The output of each individual frame is the bounding boxes and identities of the tracks T in the current frame.
+[11] p.8    36713- 36813 score= 5.0 | Conclusion We present a simple yet effective data association method BYTE for multi-object tracking.
+[12] p.2     4931-  5238 score= 4.0 | For making full use of detection boxes from high scores to low ones in the matching process, we present a simple and effective association method BYTE, named for each de- tection box is a basic unit of the tracklet, as byte in computer program, and our tracking method values every detailed de- tection box.
+[13] p.3    12698- 12768 score= 4.0 | All these methods focus on how to design better associ- ation methods.
+[14] p.3    12991- 13071 score= 4.0 | BYTE We propose a simple, effective and generic data asso- ciation method, BYTE.
+[15] p.4    14684- 14763 score= 4.0 | In green is the key of our method. pseudo-code of BYTE is shown in Algorithm 1.
+[16] p.7    27604- 27686 score= 4.0 | TransTrack and MOTR adopt the attention mechanism to propagate boxes among frames.
+[17] p.14   64379- 64446 score= 4.0 | Online multi-object tracking with dual matching attention networks.
+[18] p.1      289-   398 score= 3.0 | Abstract Multi-object tracking (MOT) aims at estimating bound- ing boxes and identities of objects in videos.
+[19] p.1      399-   504 score= 3.0 | Most meth- ods obtain identities by associating detection boxes whose scores are higher than a threshold.
+[20] p.1      505-   667 score= 3.0 | The objects with low detection scores, e.g. occluded objects, are simply thrown away, which brings non-negligible true object missing and fragmented trajectories.
+[21] p.1      842-   989 score= 3.0 | For the low score detection boxes, we utilize their similarities with tracklets to recover true ob- jects and filter out the background detections.
+[22] p.1     1646-  1746 score= 3.0 | Introduction Was vern¨unftig ist, das ist wirklich; und was wirklich ist, das ist vern¨unftig. —— G.
+[23] p.1     1753-  1855 score= 3.0 | Hegel Tracking-by-detection is the most effective paradigm for multi-object tracking (MOT) in current.
+[24] p.1     1856-  1950 score= 3.0 | Due to the com- plex scenarios in videos, detectors are prone to make im- perfect predictions.
+[25] p.1     2242-  2346 score= 3.0 | The horizontal axis is FPS (running speed), the vertical axis is MOTA, and the radius of circle is IDF1.
+[26] p.1     2678-  2876 score= 3.0 | Our answer is NO: as Hegel said “What is reasonable is real; that which is real is reasonable.” Low confidence detection boxes sometimes indicate the existence of objects, e.g. the occluded objects.
+[27] p.1     2877-  3014 score= 3.0 | Filtering out these objects causes irre- versible errors for MOT and brings non-negligible missing detection and fragmented trajectories.
+[28] p.2     3683-  3815 score= 3.0 | (b) shows the tracklets obtained by previous methods which associates detection boxes whose scores are higher than a threshold, i.e.
+[29] p.2     3918-  4009 score= 3.0 | The dashed boxes represent the predicted box of the previous tracklets using Kalman Filter.
+[30] p.2     4010-  4117 score= 3.0 | The two low score detection boxes are correctly matched to the previ- ous tracklets based on the large IoU.
+
+## tradeoff_or_condition (top 30)
+[ 1] p.1     3149-  3272 score= 5.5 | However, in frame t2 and frame t3 when occlusion happens, red tracklet’s corresponding de- tection score becomes lower i.e.
+[ 2] p.5    21892- 22024 score= 5.5 | This is because BDD100K contains large camera motion and the annotations are in low frame rate, which causes failure of motion cues.
+[ 3] p.3    10127- 10222 score= 4.5 | However, we observe that many occluded objects can be correctly de- tected but have low scores.
+[ 4] p.3    12769- 12987 score= 4.5 | However, we argue that the way detection boxes are utilized determines the upper bound of data asso- ciation and we focus on how to make full use of detection boxes from high scores to low ones in the matching process.
+[ 5] p.6    25136- 25263 score= 4.5 | Kalman filter fails in autonomous driving scenes and it is the main reason for the low performance of SORT, DeepSORT and MOTDT.
+[ 6] p.6    25442- 25580 score= 4.5 | The detection score threshold τhigh is a sensitive hyper-parameter and needs to be carefully tuned in the task of multi-object track- ing.
+[ 7] p.9    38463- 38560 score= 4.5 | However, the default implemen- tation of YOLOX clips the detection boxes inside the im- age area.
+[ 8] p.1     2600-  2677 score= 3.5 | However, is it the right way to eliminate all low confidence detection boxes?
+[ 9] p.13   54726- 54800 score= 3.5 | Detect or track: To- wards cost-effective video object detection/tracking.
+[10] p.14   60188- 60293 score= 2.5 | Do different tracking tasks require different ap- pearance models? arXiv preprint arXiv:2107.02156, 2021.
+[11] p.1     2473-  2599 score= 1.0 | Details are given in Table 4. false positive trade-off in detection boxes to eliminate low confidence detection boxes [4, 40].
+[12] p.3     8724-  8940 score= 1.0 | However, the number of missing detections and very low scoring detections begin to increase when occlusion or mo- tion blur happens in the video sequence, as is pointed out by video object detection methods [41, 62].
+[13] p.9    38298- 38462 score= 1.0 | Bounding box annotations We note MOT17 [44] requires the bounding boxes [89] covering the whole body, even though the object is occluded or partly out of the image.
+[14] p.10   42848- 43038 score= 1.0 | This is a big advantage for real applica- tions, comparing with previous methods [33,34,65,85] that require more than 7 data sources [19, 21, 44, 55, 73, 82, 88] to achieve high performance.
+
+## scope_statements (top 30)
+[ 1] p.1     2347-  2472 score= 5.0 | Our ByteTrack achieves 80.3 MOTA, 77.3 IDF1 on MOT17 test set with 30 FPS running speed, outperforming all previous trackers.
+[ 2] p.1     3055-  3148 score= 5.0 | In frame t1, we initialize three different tracklets as their scores are all higher than 0.5.
+[ 3] p.4    16395- 16529 score= 5.0 | In the experiments, we apply BYTE to 9 different state-of-the-art trackers and achieve notable improvements on almost all the metrics.
+[ 4] p.5    19026- 19193 score= 5.0 | BDD100K is the largest driving video dataset and the dataset splits of the MOT task are 1400 videos for training, 200 videos for validation and 400 videos for testing.
+[ 5] p.5    19825- 19980 score= 5.0 | For BDD100K dataset, there are some multi-class metrics such as mMOTA and mIDF1. mMOTA / mIDF1 is computed by averaging the MOTA / IDF1 of all the classes.
+[ 6] p.5    20091- 20189 score= 5.0 | For the benchmark evaluation of MOT17, MOT20 and HiEve, we only use IoU as the similarity metrics.
+[ 7] p.5    22025- 22247 score= 5.0 | It is important to utilize IoU as Similarity#2 in the second association on both datasets because the low score detection boxes usually con- tains severe occlusion or motion blur and thus Re-ID fea- tures are not reliable.
+[ 8] p.5    23215- 23368 score= 5.0 | This sug- gests a simple Kalman filter can perform long-range asso- ciation and achieve better IDF1 and IDs when the detection boxes are accurate enough.
+[ 9] p.6    26322- 26437 score= 5.0 | We use the half training set of MOT17 and CrowdHuman for training and evaluate on the half validation set of MOT17.
+[10] p.7    28779- 28902 score= 5.0 | We can see that in both modes, BYTE can bring stable improvements over almost all the metrics including MOTA, IDF1 and IDs.
+[11] p.8    33287- 33441 score= 5.0 | ByteTrack ranks 1st among all the trackers on the leaderboard of MOT17 and outper- forms the second one ReMOT by a large margin on almost all the metrics.
+[12] p.8    34337- 34485 score= 5.0 | ByteTrack ranks 1st among all the track- ers on the leaderboard of MOT20 and outperforms the second one SOTMOT by a large margin on all the metrics.
+[13] p.8    34486- 34644 score= 5.0 | It also has the highest running speed among all trackers. the leaderboard of MOT20 and outperforms other trackers by a large margin on almost all the metrics.
+[14] p.8    35421- 35693 score= 5.0 | ByteTrack ranks 1st among all the trackers on the leader- board of HiEve and outperforms the second one CenterTrack by a large margin on all the metrics. tity switches, which further indicates that associating every detection boxes is very effective under occlusion cases.
+[15] p.8    35880- 36024 score= 5.0 | ByteTrack also ranks 1st among all the trackers on the leaderboard of HiEve and outperforms other state-of-the-art trackers by a large mar- gin.
+[16] p.8    36903- 37082 score= 5.0 | We also propose a strong tracker ByteTrack, which achieves 80.3 MOTA, 77.3 IDF1 and 63.1 HOTA on MOT17 test set with 30 FPS, ranking 1st among all the trackers on the leaderboard.
+[17] p.9    38148- 38294 score= 5.0 | ByteTrack ranks 1st among all the trackers on the leaderboard of BDD100K and outperforms the second one QDTrack by a large margin on most metrics.
+[18] p.9    41498- 41632 score= 5.0 | The best results are shown in bold. time of the detector ranges from 17.9 ms to 30.0 ms and the association time is all around 4.0 ms.
+[19] p.9    41799- 41905 score= 5.0 | We evaluate ByteTrack on the half valida- tion set of MOT17 using different combinations of training data.
+[20] p.10   42531- 42771 score= 5.0 | The big improvement of IDF1 arises from that the CrowdHuman dataset can boost the de- tector to recognize occluded person, therefore, making the Kalman Filter generate smoother predictions and enhance the association ability of the tracker.
+[21] p.1      668-   841 score= 4.0 | To solve this problem, we present a simple, effective and generic association method, tracking by associating almost every detection box instead of only the high score ones.
+[22] p.3    10223- 10363 score= 4.0 | To reduce missing detections and keep the persistence of trajectories, we keep all the de- tection boxes and associate across every of them.
+[23] p.4    15109- 15222 score= 4.0 | We separate all the detection boxes into two parts Dhigh and Dlow accord- ing to the detection score threshold τ.
+[24] p.4    15681- 15816 score= 4.0 | The first association is performed between the high score detection boxes Dhigh and all the tracks T (including the lost tracks Tlost).
+[25] p.4    16671- 16808 score= 4.0 | We keep the unmatched tracks in Tre−remain and just delete all the unmatched low score detection boxes, since we view them as background.
+[26] p.4    17353- 17453 score= 4.0 | Ac- tually, it is necessary for the long-range association to pre- serve the identity of the tracks.
+[27] p.6    25641- 25763 score= 4.0 | Comparison of the number of TPs and FPs in all low score detection boxes and the low score tracked boxes obtained by BYTE.
+[28] p.6    25979- 26166 score= 4.0 | This is because the second association in BYTE recovers the ob- jects whose scores are lower than τhigh, and thus consid- ers almost every detection box regardless of the change of τhigh.
+[29] p.6    26438- 26587 score= 4.0 | First, we keep all the low score detection boxes whose scores range from τlow to τhigh and classify the TPs and FPs us- ing ground truth annotations.
+[30] p.7    30712- 30831 score= 4.0 | All the results are directly obtained from the official MOT Challenge evaluation server and the Human in Events server.
+
+## own_name_sentences (top 30)
+[ 1] p.1      990-  1132 score= 5.5 | When ap- plied to 9 different state-of-the-art trackers, our method achieves consistent improvement on IDF1 score ranging from 1 to 10 points.
+[ 2] p.3     9690-  9791 score= 4.5 | Our method also utilize the similarity with tracklets to strength the reliability of detection boxes.
+[ 3] p.2     3567-  3629 score= 3.5 | Examples of our method which associates every detec- tion box.
+[ 4] p.4    14684- 14763 score= 3.5 | In green is the key of our method. pseudo-code of BYTE is shown in Algorithm 1.
+[ 5] p.2     3870-  3917 score= 0.5 | (c) shows the tracklets obtained by our method.

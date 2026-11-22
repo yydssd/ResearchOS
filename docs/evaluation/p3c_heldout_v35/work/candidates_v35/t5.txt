@@ -1,0 +1,150 @@
+# t5 | Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer | 207170 chars | 67 pages
+# abbrev='T5'  choose 5 result / 3 mechanism / 2 tradeoff / 3 scope / 2 own-name
+
+## result_sentences (top 30)
+[ 1] p.3     8067-  8283 score= 8.0 | We also explore the limits of current approaches by scaling up the insights from our systematic study (training models up to 11 billion parameters) to obtain state-of-the-art results in many of the tasks we consider.
+[ 2] p.38  121949-122149 score= 8.0 | Our T5-3B model variant did beat the previous state of the art in a few tasks, but scaling the model size to 11 billion parameters was the most important ingredient for achieving our best performance.
+[ 3] p.40  127352-127481 score= 8.0 | On the other hand, humans achieve 100% accuracy on both COPA and WSC, which is significantly better than our model’s performance.
+[ 4] p.42  135502-135702 score= 8.0 | Pushing the limits We combined our above insights and trained substantially larger models (up to 11 billion parameters) to achieve state-of-the-art results across many of the benchmarks we considered.
+[ 5] p.14   44895- 45044 score= 6.0 | Similarly, for SQuAD we find the performance of the “exact match” and “F1” scores to be highly correlated so we report the “exact match” score alone.
+[ 6] p.18   57913- 58101 score= 6.0 | To see why, first note an encoder-decoder model with L layers in the encoder and L layers in the decoder has approximately the same number of parameters as a language model with 2L layers.
+[ 7] p.19   58964- 59258 score= 6.0 | Further, for the model sizes we consider, the number of parameters in the encoder-decoder attention layers is about 10% of the total parameter count, so we make the simplifying assumption that an L + L-layer encoder-decoder model has the same number of parameters as an 2L-layer language model.
+[ 8] p.20   62722- 62903 score= 6.0 | We use P to refer to the number of parameters in a 12-layer base Transformer layer stack and M to refer to the FLOPs required to process a sequence using the encoder- decoder model.
+[ 9] p.24   75354- 75461 score= 6.0 | In all cases, we corrupt 15% of the original text sequence. randomly to satisfy these specified parameters.
+[10] p.28   87802- 87908 score= 6.0 | Recall that we pre-train our baseline model on 235 ≈34B tokens (a small fraction of the total size of C4).
+[11] p.28   89303- 89490 score= 6.0 | 3.5 Training Strategy So far we have considered the setting where all parameters of a model are pre-trained on an unsupervised task before being fine-tuned on individual supervised tasks.
+[12] p.30   93590- 93707 score= 6.0 | Recall that our baseline model consists of 12 layers each in the encoder and decoder and is fine-tuned for 218 steps.
+[13] p.31   98777- 99036 score= 6.0 | Specifically, if the number of examples in each of our N task’s data sets is en, n ∈{1, . . . , N} then we set probability of sampling an example from the mth task during training to rm = min(em, K)/ P min(en, K) where K is the artificial data set size limit.
+[14] p.34  108430-108583 score= 6.0 | How should you use it?” We start with our baseline model, which has 220M parameters and is pre-trained and fine-tuned for 219 and 218 steps respectively.
+[15] p.34  108828-108986 score= 6.0 | We then generate two variants with 16 and 32 layers each in the encoder and decoder, producing models with 2× and 4× as many parameters as our original model.
+[16] p.37  116723-116919 score= 6.0 | Specifically, this variant uses dmodel = 1,024, dff = 4,096, dkv = 64, 16-headed attention, and 24 layers each in the encoder and decoder, resulting in around 770 million parameters. • 3B and 11B.
+[17] p.37  117123-117346 score= 6.0 | For the “3B” variant, we use dff = 16,384 with 32-headed attention, which results in around 2.8 billion parameters; for “11B” we use dff = 65,536 with 128-headed attention producing a model with about 11 billion parameters.
+[18] p.37  119835-119978 score= 6.0 | We also save checkpoints every 1,000 steps rather than every 5,000 steps to ensure we have access to the model’s parameters before it overfits.
+[19] p.39  125466-125622 score= 6.0 | Small, Base, Large, 3B, and 11B refer to model configurations with 60 million, 220 million, 770 million, 3 billion, and 11 billion parameters, respectively.
+[20] p.3     9020-  9174 score= 5.0 | At the end of the section (Section 3.7), we combine insights from our systematic study to obtain state-of-the-art results on a wide variety of benchmarks.
+[21] p.5    14426- 14624 score= 5.0 | In this work, we use 32 embeddings for all of our models with ranges that increase in size logarithmically up to an offset of 128 beyond which we assign all relative positions to the same embedding.
+[22] p.11   33685- 33842 score= 5.0 | At the culmination of this section, we combine insights from our study with scale to obtain state-of-the-art results in many tasks we consider (Section 3.7).
+[23] p.11   35455- 35523 score= 5.0 | In total, this results in a model with about 220 million parameters.
+[24] p.12   37469- 37663 score= 5.0 | We also experimented with using a triangular learning rate (Howard and Ruder, 2018), which produced slightly better results but requires knowing the total number of training steps ahead of time.
+[25] p.14   45713- 45887 score= 5.0 | For example, BERTBASE achieved an exact match score of 80.8 on SQuAD and an accuracy of 84.4 on MNLI-matched, whereas we achieve 80.88 and 84.24, respectively (see Table 16).
+[26] p.20   63143- 63340 score= 5.0 | Concurrent work (Lan et al., 2019) also found that sharing parameters across Transformer blocks can be an effective means of lowering the total parameter count without sacrificing much performance.
+[27] p.20   64044- 64248 score= 5.0 | 3.3 Unsupervised Objectives The choice of unsupervised objective is of central importance as it provides the mechanism through which the model gains general-purpose knowledge to apply to downstream tasks.
+[28] p.24   76273- 76436 score= 5.0 | We also find in particular that using an average span length of 3 slightly (but significantly) outperforms the i.i.d. objective on most non-translation benchmarks.
+[29] p.26   81746- 81818 score= 5.0 | Recall that C4 was created based on a single month of Common Crawl data.
+[30] p.26   83297- 83430 score= 5.0 | Beyond this, we found that in some cases a pre-training data set with a more constrained domain outperformed the diverse C4 data set.
+
+## mechanism_or_caption (top 30)
+[ 1] p.1      854-  1043 score= 5.0 | In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format.
+[ 2] p.1     1450-  1682 score= 5.0 | To facilitate future work on transfer learning for NLP, we release our data set, pre-trained models, and code.1 Keywords: transfer learning, natural language processing, multi-task learning, attention- based models, deep learning 1.
+[ 3] p.2     6179-  6339 score= 5.0 | Crucially, the text-to-text framework allows us to directly apply the same model, objective, training procedure, and decoding process to every task we consider.
+[ 4] p.3     7957-  8066 score= 5.0 | As such, our work primarily comprises a survey, exploration, and empirical comparison of existing techniques.
+[ 5] p.3     8284-  8476 score= 5.0 | In order to perform experiments at this scale, we introduce the “Colossal Clean Crawled Corpus” (C4), a data set consisting of hundreds of gigabytes of clean English text scraped from the web.
+[ 6] p.3     8915-  9019 score= 5.0 | In Section 3, we present a large set of experiments that explore the field of transfer learning for NLP.
+[ 7] p.4     9357-  9594 score= 5.0 | Setup Before presenting the results from our large-scale empirical study, we review the necessary background topics required to understand our results, including the Transformer model architecture and the downstream tasks we evaluate on.
+[ 8] p.4    10376- 10477 score= 5.0 | Due to its increasing ubiquity, all of the models we study are based on the Transformer architecture.
+[ 9] p.4    10478- 10639 score= 5.0 | Apart from the details mentioned below and the variants we explore in Section 3.2, we do not deviate significantly from this architecture as originally proposed.
+[10] p.4    11801- 11913 score= 5.0 | First, an input sequence of tokens is mapped to a sequence of embeddings, which is then passed into the encoder.
+[11] p.4    11914- 12066 score= 5.0 | The encoder consists of a stack of “blocks”, each of which comprises two subcomponents: a self-attention layer followed by a small feed-forward network.
+[12] p.5    12917- 13077 score= 5.0 | The self-attention mechanism in the decoder also uses a form of autoregressive or causal self- attention, which only allows the model to attend to past outputs.
+[13] p.5    13078- 13222 score= 5.0 | The output of the final decoder block is fed into a dense layer with a softmax output, whose weights are shared with the input embedding matrix.
+[14] p.5    13223- 13367 score= 5.0 | All attention mechanisms in the Transformer are split up into independent “heads” whose outputs are concatenated before being further processed.
+[15] p.5    13368- 13516 score= 5.0 | Since self-attention is order-independent (i.e. it is an operation on sets), it is common to provide an explicit position signal to the Transformer.
+[16] p.5    13727- 13949 score= 5.0 | Instead of using a fixed embedding for each position, relative position embeddings produce a different learned embedding according to the offset between the “key” and “query” being compared in the self-attention mechanism.
+[17] p.5    13950- 14122 score= 5.0 | We use a simplified form of position embeddings where each “embedding” is simply a scalar that is added to the corresponding logit used for computing the attention weights.
+[18] p.5    14123- 14311 score= 5.0 | For efficiency, we also share the position embedding parameters across all layers in our model, though within a given layer each attention head uses a different learned position embedding.
+[19] p.6    17253- 17360 score= 5.0 | Instead, it largely comprises gibberish or boiler-plate text like menus, error messages, or duplicate text.
+[20] p.7    20164- 20361 score= 5.0 | This produces a collection of text that is not only orders of magnitude larger than most data sets used for pre-training (about 750 GB) but also comprises reasonably clean and natural English text.
+[21] p.8    23933- 24027 score= 5.0 | This framework provides a consistent training objective both for pre-training and fine-tuning.
+[22] p.8    24028- 24176 score= 5.0 | Specifically, the model is trained with a maximum likelihood objective (using “teacher forcing” (Williams and Zipser, 1989)) regardless of the task.
+[23] p.9    26887- 27079 score= 5.0 | We mainly consider models that explicitly process an input with an encoder before generating an output with a separate decoder and we focus on transfer learning rather than zero-shot learning.
+[24] p.9    27320- 27501 score= 5.0 | In contrast, our framework also allows for generative tasks like machine translation and abstractive summarization where it is not possible to enumerate all possible output choices.
+[25] p.9    28280- 28482 score= 5.0 | Separately, we also convert the Winograd tasks (WNLI from GLUE, WSC from Super- GLUE, and the DPR data set we add to SuperGLUE) into a simpler format that is more amenable to the text-to-text framework.
+[26] p.9    28483- 28643 score= 5.0 | Examples from the Winograd tasks consist of a text passage containing an ambiguous pronoun that could refer to more than one of the noun phrases in the passage.
+[27] p.10   31833- 31983 score= 5.0 | For example, in Section 3.3 we measure the performance of different unsupervised objectives while keeping the rest of our experimental pipeline fixed.
+[28] p.10   31984- 32274 score= 5.0 | This “coordinate ascent” approach might miss second-order effects (for example, some particular unsupervised objective may work best on a model larger than our baseline setting), but performing a combinatorial exploration of all of the factors in our study would be prohibitively expensive.
+[29] p.10   32943- 33058 score= 5.0 | As such, none of the model architectures we consider are identical to BERT or consist of an encoder-only structure.
+[30] p.11   33922- 34082 score= 5.0 | We pre-train a standard Transformer (described in Section 2.1) using a simple denoising objective and then separately fine-tune on each of our downstream tasks.
+
+## tradeoff_or_condition (top 30)
+[ 1] p.12   37469- 37663 score= 5.5 | We also experimented with using a triangular learning rate (Howard and Ruder, 2018), which produced slightly better results but requires knowing the total number of training steps ahead of time.
+[ 2] p.19   61528- 61649 score= 5.5 | This variant has the highest parameter count (2P) but the same computational cost as the P-parameter decoder-only models.
+[ 3] p.26   81455- 81745 score= 5.5 | To generate a comparable data set, we first tried removing all content from C4 that did not originate from a URL that appeared in the list prepared by the OpenWebText effort.12 However, this resulted in comparatively little content—only about 2 GB—because most pages never appear on Reddit.
+[ 4] p.27   86085- 86252 score= 5.5 | Note, however, that in our baseline setup we only pre-train on 235 ≈34B tokens, which is only about 8 times larger than the smallest pre-training data set we consider.
+[ 5] p.28   88913- 89136 score= 5.5 | However, given that additional pre-training can be beneficial (as we will show in Section 3.6) and that obtaining additional unlabeled data is cheap and easy, we suggest using large pre-training data sets whenever possible.
+[ 6] p.30   93955- 94211 score= 5.5 | However, since our supervised data sets vary so much in size and since some of our downstream tasks are actually mixtures of many tasks (GLUE and SuperGLUE), we instead adopt the simpler strategy of fine-tuning an additional layer after every 218/12 steps.
+[ 7] p.36  115544-115699 score= 5.5 | However, these data set variants are sufficiently small that they would be repeated hundreds of times over the course of pre-training on 1 trillion tokens.
+[ 8] p.38  120747-120941 score= 5.5 | For GLUE and SuperGLUE, we used the benchmark evaluation servers to compute official test set scores.15,16 For SQuAD, evaluating on the test set requires running inference on a benchmark server.
+[ 9] p.38  123153-123287 score= 5.5 | This likely results in it being more computationally expensive to produce predictions with the ALBERT ensemble than it is with T5-11B.
+[10] p.1     1683-  1877 score= 4.5 | Introduction Training a machine learning model to perform natural language processing (NLP) tasks often requires that the model can process text in a way that is amenable to downstream learning.
+[11] p.5    15440- 15566 score= 4.5 | Training large models can be non-trivial since they might not fit on a single machine and require a great deal of computation.
+[12] p.10   31984- 32274 score= 4.5 | This “coordinate ascent” approach might miss second-order effects (for example, some particular unsupervised objective may work best on a model larger than our baseline setting), but performing a combinatorial exploration of all of the factors in our study would be prohibitively expensive.
+[13] p.12   37868- 38081 score= 4.5 | This value was chosen as a trade-off between the high-resource tasks (i.e. those with large data sets), which benefit from additional fine-tuning, and low-resource tasks (smaller data sets), which overfit quickly.
+[14] p.12   38831- 38998 score= 4.5 | Since we ultimately fine-tune our model on English to German, French, and Romanian translation, we also require that our vocabulary covers these non-English languages.
+[15] p.13   41862- 42005 score= 4.5 | Our choices to mask consecutive spans of tokens and only predict dropped-out tokens were made to reduce the computational cost of pre-training.
+[16] p.16   51977- 52085 score= 4.5 | However, they can also be used in the text-to-text framework simply by concatenating the inputs and targets.
+[17] p.17   54026- 54262 score= 4.5 | A fundamental and frequently cited drawback of using a language model in the text- to-text setting is that causal masking forces the model’s representation of the ith entry of the input sequence to only depend on the entries up until i.
+[18] p.18   57508- 57715 score= 4.5 | We might say that two models are equivalent if they either have the same number of parameters or they require roughly the same amount of computation to process a given (input-sequence, target-sequence) pair.
+[19] p.18   58102- 58239 score= 4.5 | However, the same L + L encoder-decoder model will have approximately the same computational cost as a language model with only L layers.
+[20] p.22   70458- 70634 score= 4.5 | Second, we were interested to see if it was possible to avoid predicting the entire uncorrupted text span since this requires self-attention over long sequences in the decoder.
+[21] p.23   72351- 72457 score= 4.5 | However, dropping tokens completely performed worse than replacing them with sentinel tokens on SuperGLUE.
+[22] p.23   72458- 72703 score= 4.5 | The two variants that do not require predicting the full original sequence (“replace corrupted spans” and “drop corrupted spans”) are both potentially attractive since they make the target sequences shorter and consequently make training faster.
+[23] p.24   77012- 77153 score= 4.5 | However, different objectives (or parameterizations of objectives) can lead to different sequence lengths and thus different training speeds.
+[24] p.24   77154- 77291 score= 4.5 | This implies that choosing among the denoising objectives we considered here should mainly be done according to their computational cost.
+[25] p.26   82538- 82711 score= 4.5 | Wikipedia + Toronto Books Corpus A drawback of using pre-training data from Wikipedia is that it represents only one possible domain of natural text (encyclopedia articles).
+[26] p.27   85715- 85830 score= 4.5 | A drawback to only pre-training on a single domain is that the resulting data sets are often substantially smaller.
+[27] p.30   94817- 95069 score= 4.5 | Note that in our case we treat GLUE and SuperGLUE each as a single “task” by concatenating their constituent data sets, so although they comprise some low-resource data sets the combined data set is large enough that it necessitates a large value of d.
+[28] p.31   98174- 98325 score= 4.5 | Note, however, that we are including our unsupervised denoising task, which uses a data set that is orders of magnitude larger than every other task’s.
+[29] p.34  108161-108299 score= 4.5 | However, there are a variety of possible ways to scale, including using a bigger model, training the model for more steps, and ensembling.
+[30] p.34  108987-109059 score= 4.5 | These two variants also have a roughly 2× and 4× the computational cost.
+
+## scope_statements (top 30)
+[ 1] p.1      458-   742 score= 5.0 | Liu peterjliu@google.com Google, Mountain View, CA 94043, USA Editor: Ivan Titov Abstract Transfer learning, where a model is first pre-trained on a data-rich task before being fine- tuned on a downstream task, has emerged as a powerful technique in natural language processing (NLP).
+[ 2] p.3     7403-  7542 score= 5.0 | “T5” refers to our model, which we dub the “Text-to-Text Transfer Transformer”. summarization, and sentiment classification, to name a few.
+[ 3] p.3     8284-  8476 score= 5.0 | In order to perform experiments at this scale, we introduce the “Colossal Clean Crawled Corpus” (C4), a data set consisting of hundreds of gigabytes of clean English text scraped from the web.
+[ 4] p.3     8915-  9019 score= 5.0 | In Section 3, we present a large set of experiments that explore the field of transfer learning for NLP.
+[ 5] p.4     9595-  9809 score= 5.0 | We also introduce our approach for treating every problem as a text-to-text task and describe our “Colossal Clean Crawled Corpus” (C4), the Common Crawl-based data set we created as a source of unlabeled text data.
+[ 6] p.5    14426- 14624 score= 5.0 | In this work, we use 32 embeddings for all of our models with ranges that increase in size logarithmically up to an offset of 128 beyond which we assign all relative positions to the same embedding.
+[ 7] p.5    15998- 16156 score= 5.0 | 2.2 The Colossal Clean Crawled Corpus Much of the previous work on transfer learning for NLP makes use of large unlabeled data sets for unsupervised learning.
+[ 8] p.7    20362- 20578 score= 5.0 | We dub this data set the “Colossal Clean Crawled Corpus” (or C4 for short) and release it as part of TensorFlow Datasets.8 We consider the impact of using various alternative versions of this data set in Section 3.4.
+[ 9] p.8    23637- 23932 score= 5.0 | 2.4 Input and Output Format In order to train a single model on the diverse set of tasks described above, we cast all of the tasks we consider into a “text-to-text” format—that is, a task where the model is fed some text for context or conditioning and is then asked to produce some output text.
+[10] p.9    26045- 26184 score= 5.0 | (2018) propose the “Natural Language Decathlon”, a benchmark that uses a consistent question-answering format for a suite of ten NLP tasks.
+[11] p.9    26501- 26664 score= 5.0 | (2019) evaluate the zero-shot learning capabilities of language models by feeding some input to the model as a prefix and then autoregressively sampling an output.
+[12] p.9    27502- 27719 score= 5.0 | We were able to straightforwardly cast all of the tasks we considered into a text-to-text format with the exception of STS-B, which is a regression task where the goal is to predict a similarity score between 1 and 5.
+[13] p.10   30673- 30851 score= 5.0 | As such, we do not include WNLI in the average GLUE score whenever we report on the validation set (all sections except Section 3.7 where results are presented on the test sets).
+[14] p.11   33394- 33684 score= 5.0 | After outlining our baseline experimental setup in the following subsection, we undertake an empirical comparison of model architectures (Section 3.2), unsupervised objectives (Section 3.3), pre-training data sets (Section 3.4), transfer approaches (Section 3.5), and scaling (Section 3.6).
+[15] p.11   35236- 35379 score= 5.0 | The “key” and “value” matrices of all attention mechanisms have an inner dimensionality of dkv = 64 and all attention mechanisms have 12 heads.
+[16] p.11   35750- 35841 score= 5.0 | 3.1.2 Training As described in Section 2.4, all tasks are formulated as text-to-text tasks.
+[17] p.12   37118- 37328 score= 5.0 | During pre-training, we use an “inverse square root” learning rate schedule: 1 p max(n, k) where n is the current training iteration and k is the number of warm-up steps (set to 104 in all of our experiments).
+[18] p.12   38246- 38380 score= 5.0 | We save a checkpoint every 5,000 steps and report results on the model checkpoint corresponding to the highest validation performance.
+[19] p.12   38481- 38629 score= 5.0 | For all of the experiments except those in Section 3.7, we report results in the validation set to avoid performing model selection on the test set.
+[20] p.14   43833- 43999 score= 5.0 | Separately, we also measure the performance of training our model for 218 steps (the same number we use for fine-tuning) on all downstream tasks without pre-training.
+[21] p.15   46829- 46967 score= 5.0 | As for inter-run variance, we find that for most tasks the standard deviation across runs is smaller than 1% of the task’s baseline score.
+[22] p.15   47584- 47765 score= 5.0 | 3.2 Architectures While the Transformer was originally introduced with an encoder-decoder architecture, much modern work on transfer learning for NLP uses alternative architectures.
+[23] p.24   75354- 75461 score= 5.0 | In all cases, we corrupt 15% of the original text sequence. randomly to satisfy these specified parameters.
+[24] p.24   76000- 76102 score= 5.0 | We use a corruption rate of 15% in all cases and compare using average span lengths of 2, 3, 5 and 10.
+[25] p.24   77562- 77711 score= 5.0 | 3.4 Pre-training Data set Like the unsupervised objective, the pre-training data set itself is a crucial component of the transfer learning pipeline.
+[26] p.25   79248- 79498 score= 5.0 | We release all of the C4 data set variants we consider as part of TensorFlow Datasets.11 3.4.1 Unlabeled Data Sets In creating C4, we developed various heuristics to filter the web-extracted text from Common Crawl (see Section 2.2 for a description).
+[27] p.26   81455- 81745 score= 5.0 | To generate a comparable data set, we first tried removing all content from C4 that did not originate from a URL that appeared in the list prepared by the OpenWebText effort.12 However, this resulted in comparatively little content—only about 2 GB—because most pages never appear on Reddit.
+[28] p.26   82407- 82537 score= 5.0 | We use the English Wikipedia text data from TensorFlow Datasets,13 which omits any markup or reference sections from the articles.
+[29] p.26   83126- 83296 score= 5.0 | A first obvious takeaway is that removing the heuristic filtering from C4 uniformly degrades performance and makes the unfiltered variant perform the worst in every task.
+[30] p.26   83297- 83430 score= 5.0 | Beyond this, we found that in some cases a pre-training data set with a more constrained domain outperformed the diverse C4 data set.
+
+## own_name_sentences (top 30)
+[ 1] p.4     9595-  9809 score= 5.5 | We also introduce our approach for treating every problem as a text-to-text task and describe our “Colossal Clean Crawled Corpus” (C4), the Common Crawl-based data set we created as a source of unlabeled text data.
+[ 2] p.14   43833- 43999 score= 5.5 | Separately, we also measure the performance of training our model for 218 steps (the same number we use for fine-tuning) on all downstream tasks without pre-training.
+[ 3] p.38  121832-121948 score= 5.5 | As expected, our largest (11 billion parameter) model performed best among our model size variants across all tasks.
+[ 4] p.40  127352-127481 score= 5.5 | On the other hand, humans achieve 100% accuracy on both COPA and WSC, which is significantly better than our model’s performance.
+[ 5] p.3     7035-  7208 score= 4.5 | Every task we consider—including translation, question answering, and classification—is cast as feeding our model text as input and training it to generate some target text.
+[ 6] p.5    14123- 14311 score= 4.5 | For efficiency, we also share the position embedding parameters across all layers in our model, though within a given layer each attention head uses a different learned position embedding.
+[ 7] p.8    25047- 25321 score= 4.5 | Note that an issue arises if our model outputs text on a text classification task that does not correspond to any of the possible labels (for example if the model outputs “hamburger” when the only possible labels for a task were “entailment”, “neutral”, or “contradiction”).
+[ 8] p.9    27320- 27501 score= 4.5 | In contrast, our framework also allows for generative tasks like machine translation and abstractive summarization where it is not possible to enumerate all possible output choices.
+[ 9] p.12   38831- 38998 score= 4.5 | Since we ultimately fine-tune our model on English to German, French, and Romanian translation, we also require that our vocabulary covers these non-English languages.
+[10] p.12   39335- 39444 score= 4.5 | Note that our vocabulary makes it so that our model can only process a predetermined, fixed set of languages.
+[11] p.14   44000- 44090 score= 4.5 | This gives us an idea of how much pre-training benefits our model in the baseline setting.
+[12] p.18   56853- 57007 score= 4.5 | So, our model would have full visibility over the entire input, and then would be tasked with making a classification by outputting the word “entailment”.
+[13] p.30   95301- 95469 score= 4.5 | 3.5.2 Multi-task Learning So far, we have been pre-training our model on a single unsupervised learning task before fine-tuning it individually on each downstream task.
+[14] p.40  127482-127612 score= 4.5 | This suggests that there remain linguistic tasks that are hard for our model to perfect, particularly in the low-resource setting.
+[15] p.45  144535-144763 score= 4.5 | For the candidate noun (which is compared to our model’s prediction to obtain a True or False label), we remove the matching substring from the hypothesis and optionally make it non-possessive (resulting in “the demonstrators”).
+[16] p.12   39261- 39334 score= 3.5 | This vocabulary was shared across both the input and output of our model.
+[17] p.5    14821- 14921 score= 1.5 | To summarize, our model is roughly equivalent to the original Transformer proposed by Vaswani et al.
+[18] p.11   34164- 34266 score= 1.5 | 3.1.1 Model For our model, we use a standard encoder-decoder Transformer as proposed by Vaswani et al.

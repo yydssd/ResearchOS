@@ -1,0 +1,120 @@
+# ft-transformer | Revisiting Deep Learning Models for Tabular Data | 74199 chars | 25 pages
+# abbrev='FT-Transformer'  choose 5 result / 3 mechanism / 2 tradeoff / 3 scope / 2 own-name
+
+## result_sentences (top 30)
+[ 1] p.14   46436- 46682 score= 6.0 | Note that we add noise from N(0, 1e −3) to train numerical features for calculating the parameters (quantiles) of the quantile preprocessing as a workaround for features with few distinct values (see the source code for the exact implementation).
+[ 2] p.16   53753- 53974 score= 6.0 | For each of the considered time budgets (15 minutes, 30 minutes, 1 hour, 2 hours, 3 hours, 4 hours, 5 hours, 6 hours), we pick the best model identified by Optuna on the validation set using no more than this time budget.
+[ 3] p.2     6145-  6391 score= 5.0 | 2 Related work The “shallow” state-of-the-art for problems with tabular data is currently ensembles of decision trees, such as GBDT (Gradient Boosting Decision Tree) (Friedman, 2001), which are typically the top-choice in various ML competitions.
+[ 4] p.6    22188- 22341 score= 5.0 | We continue training until there are patience + 1 consecutive epochs without improvements on the validation set; we set patience = 16 for all algorithms.
+[ 5] p.13   44234- 44361 score= 5.0 | Dcn v2: Improved deep & cross network and practical lessons for web-scale learning to rank systems. arXiv, 2008.13535v2, 2020a.
+[ 6] p.13   44972- 45072 score= 5.0 | Huggingface’s transformers: State-of-the-art natural language processing. arXiv, 1910.03771v5, 2020.
+[ 7] p.21   66030- 66364 score= 5.0 | For the Helena and ALOI datasets there was no tuning since NODE does not scale to classification problems with a large number of classes (for example, the minimal non-default configuration of NODE contains 600M+ parameters on the Helena dataset), so the reported results for these datasets are obtained with the default configuration.
+[ 8] p.21   67078- 67198 score= 5.0 | We use no more than 40 small MLPs, each MLP has 2 hidden layers, boosting rate is learned – as suggested by the authors.
+[ 9] p.4    14739- 14853 score= 4.5 | (2019)) is appended to T and L Transformer layers F1, . . . , FL are applied: T0 = stack [[CLS], T] Ti = Fi(Ti−1).
+[10] p.10   33675- 33972 score= 4.5 | Then, the obtained individual distributions are averaged into one distribution p that represents the feature importances: p = 1 nsamples X i pi pi = 1 nheads × L X h,l pihl. where pihl is the h-th head’s attention map for the [CLS] token from the forward pass of the l-th layer on the i-th sample.
+[11] p.10   36546- 36616 score= 4.0 | Gradient boosting neural networks: Grownet. arXiv, 2002.07971v2, 2020.
+[12] p.12   42451- 42511 score= 4.0 | Glu variants improve transformer. arXiv, 2002.05202v1, 2020.
+[13] p.1     1885-  2183 score= 3.0 | In these problems, data points are represented as vectors of heterogeneous features, which is typical for industrial applications and ML competitions, where neural networks have a strong non-deep competitor in the form of GBDT (Chen and Guestrin, 2016; Ke et al., 2017; Prokhorenkova et al., 2018).
+[14] p.2     7698-  7850 score= 2.0 | While the methods of this family can outperform GBDT on some tasks (Popov et al., 2020), in our experiments, they do not consistently outperform ResNet.
+[15] p.3     8278-  8466 score= 2.0 | Nevertheless, we identify an effective way to apply the Transformer architecture (Vaswani et al., 2017) to tabular data: the resulting architecture outperforms ResNet on most of the tasks.
+[16] p.3    11024- 11258 score= 2.0 | However, given ResNet’s success story in computer vision (He et al., 2015b) and its recent achievements on NLP tasks (Sun and Iyyer, 2021), we give it a second try and construct a simple variation of ResNet as described in Equation 2.
+[17] p.8    27591- 27763 score= 2.0 | Table 4 demonstrates that the ensemble of FT-Transformers mostly outperforms the ensembles of GBDT, which is not the case for only two datasets (California Housing, Adult).
+[18] p.9    31657- 31933 score= 2.0 | Additionally, the fact that these functions are based on decision trees correlates with the observations in section 4.6 and the results in Table 4, where FT-Transformer shows the most convincing improvements over ResNet exactly on those datasets where GBDT outperforms ResNet.
+[19] p.17   57469- 57670 score= 2.0 | The PreNorm variant is known for better optimization properties as opposed to the original Transformer, which is a PostNorm-Transformer (Liu et al., 2020; Nguyen and Salazar, 2019; Wang et al., 2019b).
+[20] p.17   57671- 57953 score= 2.0 | The latter one may produce better models in terms of target metrics (Liu et al., 2020), but it usually requires additional modifications to the model and/or the training process, such as learning rate warmup or complex initialization schemes (Huang et al., 2020b; Liu et al., 2020).
+[21] p.19   61493- 61670 score= 2.0 | We found the block design inspired by Transformer (Vaswani et al., 2017) to perform better or on par with the one inspired by the ResNet from computer vision (He et al., 2015b).
+[22] p.7    25560- 25974 score= 1.0 | CA ↓ AD ↑ HE ↑ JA ↑ HI ↑ AL ↑ EP ↑ YE ↓ CO ↑ YA ↓ MI ↓ NODE 0.461 0.860 0.361 0.730 0.727 0.921 0.8970 8.716 0.965 0.750 0.744 ResNet 0.478 0.857 0.398 0.734 0.731 0.966 0.8976 8.770 0.967 0.751 0.745 FT-Transformer 0.448 0.860 0.398 0.739 0.731 0.967 0.8984 8.751 0.973 0.747 0.743 4.5 Comparing DL models and GBDT In this section, our goal is to check whether DL models are conceptually ready to outperform GBDT.
+[23] p.8    29846- 29903 score= 1.0 | 5 Analysis 5.1 When FT-Transformer is better than ResNet?
+[24] p.10   35188- 35570 score= 1.0 | CA HE JA HI AL YE CO MI AM 0.81 (0.05) 0.77 (0.03) 0.78 (0.05) 0.91 (0.03) 0.84 (0.01) 0.92 (0.01) 0.84 (0.04) 0.86 (0.02) IG 0.84 (0.08) 0.74 (0.03) 0.75 (0.04) 0.72 (0.03) 0.89 (0.01) 0.50 (0.03) 0.90 (0.02) 0.56 (0.02) 6 Conclusion In this work, we have investigated the status quo in the field of deep learning for tabular data and improved the state of baselines in tabular DL.
+
+## mechanism_or_caption (top 30)
+[ 1] p.1     1006-  1128 score= 5.0 | The first one is a ResNet- like architecture which turns out to be a strong baseline that is often missing in prior works.
+[ 2] p.1     1129-  1269 score= 5.0 | The second model is our simple adaptation of the Transformer architecture for tabular data, which outperforms other solutions on most tasks.
+[ 3] p.2     4107-  4270 score= 5.0 | We start with a hypothesis that well-studied DL architecture blocks may be underexplored in the context of tabular data and may be used to design better baselines.
+[ 4] p.2     5054-  5247 score= 5.0 | Interestingly, FT-Transformer turns out to be a more universal architecture for tabular data: it performs well on a wider range of tasks than the more “conventional” ResNet and other DL models.
+[ 5] p.2     5547-  5686 score= 5.0 | We demonstrate that a simple ResNet-like architecture is an effective baseline for tabular DL, which was overlooked by existing literature.
+[ 6] p.2     5782-  5932 score= 5.0 | We introduce FT-Transformer — a simple adaptation of the Transformer architecture for tabular data that becomes a new powerful solution for the field.
+[ 7] p.2     5933-  6050 score= 5.0 | We observe that it is a more universal architecture: it performs well on a wider range of tasks than other DL models.
+[ 8] p.3    11259- 11447 score= 5.0 | The main building block is simplified compared to the original architecture, and there is an almost clear path from the input to output which we find to be beneficial for the optimization.
+[ 9] p.3    11448- 11556 score= 5.0 | Overall, we expect this architecture to outperform MLP on tasks where deeper representations can be helpful.
+[10] p.5    17173- 17318 score= 5.0 | Transforms features to embeddings and applies a series of attention-based transformations to the embeddings. • XGBoost (Chen and Guestrin, 2016).
+[11] p.9    32134- 32225 score= 5.0 | AutoInt also converts all features to embeddings and applies self-attention on top of them.
+[12] p.10   34669- 34940 score= 5.0 | Given that IG can be orders of magnitude slower and the “baseline” in the form of PT requires (nfeatures + 1) forward passes (versus one for the proposed method), we conclude that the simple averaging of attention maps can be a good choice in terms of cost-effectiveness.
+[13] p.10   35571- 35673 score= 5.0 | First, we have demonstrated that a simple ResNet-like architecture can serve as an effective baseline.
+[14] p.10   35674- 35825 score= 5.0 | Second, we have proposed FT-Transformer — a simple adaptation of the Transformer architecture that outperforms other DL solutions on most of the tasks.
+[15] p.13   44234- 44361 score= 5.0 | Dcn v2: Improved deep & cross network and practical lessons for web-scale learning to rank systems. arXiv, 2008.13535v2, 2020a.
+[16] p.16   53604- 53714 score= 5.0 | On each dataset, for each algorithm, we run five independent (five random seeds) hyperparameter optimizations.
+[17] p.17   57081- 57222 score= 5.0 | We observed that the attention dropout is always beneficial and FFN-dropout is also usually set by the tuning process to some non-zero value.
+[18] p.18   59149- 59269 score= 5.0 | We also designed a heuristic scaling rule to produce “default” configurations with the number of layers from one to six.
+[19] p.9    31934- 32016 score= 4.0 | 5.2 Ablation study In this section, we test some design choices of FT-Transformer.
+[20] p.10   36205- 36269 score= 4.0 | Optuna: A next-generation hyperparameter optimization framework.
+[21] p.12   41513- 41588 score= 4.0 | Transformers without tears: Improving the normalization of self- attention.
+[22] p.13   44412- 44489 score= 4.0 | Linformer: Self-attention with linear complexity. arXiv, 2006.04768v3, 2020b.
+[23] p.13   44537- 44624 score= 4.0 | Which transformer architecture fits my data? a vocabulary bottleneck in self-attention.
+[24] p.23   70522- 70598 score= 4.0 | The construction of one random decision tree is demonstrated in algorithm 1.
+[25] p.4    12493- 12624 score= 3.5 | The embeddings are then processed by the Transformer module and the final representation of the [CLS] token is used for prediction.
+[26] p.10   33559- 33674 score= 3.5 | For the i-th sample, we calculate the average attention map pi for the [CLS] token from Transformer’s forward pass.
+[27] p.10   33675- 33972 score= 3.5 | Then, the obtained individual distributions are averaged into one distribution p that represents the feature importances: p = 1 nsamples X i pi pi = 1 nheads × L X h,l pihl. where pihl is the h-th head’s attention map for the [CLS] token from the forward pass of the l-th layer on the i-th sample.
+[28] p.1      405-   557 score= 3.0 | However, the proposed models are usually not properly compared to each other and existing works often use different benchmarks and experiment protocols.
+[29] p.1      558-   649 score= 3.0 | As a result, it is unclear for both researchers and practitioners what models perform best.
+[30] p.1      650-   802 score= 3.0 | Additionally, the field still lacks effective baselines, that is, the easy-to-use models that provide competitive performance across different problems.
+
+## tradeoff_or_condition (top 30)
+[ 1] p.10   34669- 34940 score= 5.5 | Given that IG can be orders of magnitude slower and the “baseline” in the form of PT requires (nfeatures + 1) forward passes (versus one for the proposed method), we conclude that the simple averaging of attention maps can be a good choice in terms of cost-effectiveness.
+[ 2] p.16   52129- 52412 score= 5.5 | CA AD HE JA HI AL EP YE CO YA MI ResNet 72 144 363 163 91 933 704 777 4026 923 1243 FT-Transformer 187 128 536 576 257 2864 934 1776 5050 12712 2857 Overhead 2.6x 0.9x 1.5x 3.5x 2.8x 3.1x 1.3x 2.3x 1.3x 13.8x 2.3x For most experiments, training times can be found in the source code.
+[ 3] p.1      405-   557 score= 4.5 | However, the proposed models are usually not properly compared to each other and existing works often use different benchmarks and experiment protocols.
+[ 4] p.2     3684-  3860 score= 4.5 | In that regard, Multilayer Perceptron (MLP) remains the main simple baseline for the field, however, it does not always represent a significant challenge for other competitors.
+[ 5] p.3     8923-  9023 score= 4.5 | In our experiments, however, we do not find such methods to be superior to properly tuned baselines.
+[ 6] p.3     9852-  9971 score= 4.5 | We hope this approach will result in conceptually familiar models that require less effort to achieve good performance.
+[ 7] p.5    15498- 15754 score= 4.5 | FT-Transformer requires more resources (both hardware and time) for training than simple models such as ResNet and may not be easily scaled to datasets when the number of features is “too large” (it is determined by the available hardware and time budget).
+[ 8] p.7    24510- 24653 score= 4.5 | However, it is still inferior to ResNet on six datasets (Helena, Jannis, Higgs, ALOI, Epsilon, Covertype), while being a more complex solution.
+[ 9] p.9    31340- 31448 score= 4.5 | However, the ResNet’s relative performance drops signif- icantly when the target becomes more GBDT friendly.
+[10] p.10   33973- 34092 score= 4.5 | The main advantage of the described heuristic technique is its efficiency: it requires a single forward for one sample.
+[11] p.16   53318- 53535 score= 4.5 | We consider four algorithms: XGBoost (as a fast GBDT implementation), MLP (as the fastest and simplest DL model), ResNet (as a stronger but slower DL model), FT-Transformer (as the strongest and the slowest DL model).
+[12] p.17   56969- 57065 score= 4.5 | However, we did not observe strong difference between ReGLU and ReLU in preliminary experiments.
+[13] p.18   59609- 59781 score= 4.5 | For Epsilon, however, we iterated over several “default” configurations using a heuristic scaling rule, since the full tuning procedure turned out to be too time consuming.
+[14] p.3    11024- 11258 score= 2.5 | However, given ResNet’s success story in computer vision (He et al., 2015b) and its recent achievements on NLP tasks (Sun and Iyyer, 2021), we give it a second try and construct a simple variation of ResNet as described in Equation 2.
+[15] p.5    16075- 16173 score= 2.5 | However, the issue can be alleviated by using efficient approximations of MHSA (Tay et al., 2020).
+[16] p.16   52413- 52600 score= 2.5 | In Table 10, we provide the comparison between ResNet and FT-Transformer in order to “visualize” the overhead introduced by FT-Transformer compared to the main “conventional” DL baseline.
+[17] p.17   57671- 57953 score= 2.5 | The latter one may produce better models in terms of target metrics (Liu et al., 2020), but it usually requires additional modifications to the model and/or the training process, such as learning rate warmup or complex initialization schemes (Huang et al., 2020b; Liu et al., 2020).
+[18] p.23   68991- 69179 score= 2.5 | We mostly follow the original paper (Song et al., 2019), however, it turns out to be necessary to introduce some modifications such as normalization in order to make the model competitive.
+[19] p.18   59370- 59464 score= 1.5 | However, we did not dig into the topic and our scaling rule may be suboptimal, see Wies et al.
+[20] p.9    32226- 32500 score= 1.0 | However, in its details, AutoInt significantly differs from FT-Transformer: its embedding layer does not include feature biases, its backbone significantly differs from the vanilla Transformer (Vaswani et al., 2017), and the inference mechanism does not use the [CLS] token.
+
+## scope_statements (top 30)
+[ 1] p.2     6145-  6391 score= 5.0 | 2 Related work The “shallow” state-of-the-art for problems with tabular data is currently ensembles of decision trees, such as GBDT (Gradient Boosting Decision Tree) (Friedman, 2001), which are typically the top-choice in various ML competitions.
+[ 2] p.3    10132- 10332 score= 5.0 | D={(xi, yi)}n i=1 denotes a dataset, where xi=(x(num) i , x(cat) i ) ∈X represents numerical x(num) ij and categorical x(cat) ij features of an object and yi ∈Y denotes the corresponding object label.
+[ 3] p.5    17649- 17805 score= 5.0 | In supplementary, we provide: (1) the results for all models on all datasets; (2) information on hardware; (3) training times for ResNet and FT-Transformer.
+[ 4] p.5    17806- 18105 score= 5.0 | 4.1 Scope of the comparison In our work, we focus on the relative performance of different architectures and do not employ various model-agnostic DL practices, such as pretraining, additional loss functions, data augmentation, distillation, learning rate warmup, learning rate decay and many others.
+[ 5] p.5    18270- 18379 score= 5.0 | 4.2 Datasets We use a diverse set of eleven public datasets (see supplementary for the detailed description).
+[ 6] p.6    21221- 21344 score= 5.0 | For each tuned configuration, we run 15 experiments with different random seeds and report the performance on the test set.
+[ 7] p.6    21465- 21660 score= 5.0 | For each model, on each dataset, we obtain three ensembles by splitting the 15 single models into three disjoint groups of equal size and averaging predictions of single models within each group.
+[ 8] p.6    22188- 22341 score= 5.0 | We continue training until there are patience + 1 consecutive epochs without improvements on the validation set; we set patience = 16 for all algorithms.
+[ 9] p.10   35934- 36139 score= 5.0 | The code and all the details of the study are open-sourced 1, and we hope that our evaluation and two simple models (ResNet and FT-Transformer) will serve as a basis for further developments on tabular DL.
+[10] p.12   41378- 41483 score= 5.0 | Do transformer modifications transfer across implementations and applications? arXiv, 2102.11972v1, 2021.
+[11] p.14   46858- 47047 score= 5.0 | C Results for all algorithms on all datasets To measure statistical significance in the main text and in the tables in this section, we use the one-sided Wilcoxon (1945) test with p = 0.01.
+[12] p.16   52129- 52412 score= 5.0 | CA AD HE JA HI AL EP YE CO YA MI ResNet 72 144 363 163 91 933 704 777 4026 923 1243 FT-Transformer 187 128 536 576 257 2864 934 1776 5050 12712 2857 Overhead 2.6x 0.9x 1.5x 3.5x 2.8x 3.1x 1.3x 2.3x 1.3x 13.8x 2.3x For most experiments, training times can be found in the source code.
+[13] p.16   52601- 52699 score= 5.0 | The big difference on the Yahoo dataset is expected because of the large number of features (700).
+[14] p.1      405-   557 score= 4.0 | However, the proposed models are usually not properly compared to each other and existing works often use different benchmarks and experiment protocols.
+[15] p.1      650-   802 score= 4.0 | Additionally, the field still lacks effective baselines, that is, the easy-to-use models that provide competitive performance across different problems.
+[16] p.1     2455-  2545 score= 4.0 | Such pipelines can then be trained end-to-end by gradient optimization for all modalities.
+[17] p.2     5054-  5247 score= 4.0 | Interestingly, FT-Transformer turns out to be a more universal architecture for tabular data: it performs well on a wider range of tasks than the more “conventional” ResNet and other DL models.
+[18] p.2     5421-  5543 score= 4.0 | We thoroughly evaluate the main models for tabular DL on a diverse set of tasks to investigate their relative performance.
+[19] p.2     5933-  6050 score= 4.0 | We observe that it is a more universal architecture: it performs well on a wider range of tasks than other DL models.
+[20] p.3     8923-  9023 score= 4.0 | In our experiments, however, we do not find such methods to be superior to properly tuned baselines.
+[21] p.3     9972- 10065 score= 4.0 | Additional discussion and technical details for all the models are provided in supplementary.
+[22] p.3    10379- 10591 score= 4.0 | The dataset is split into three disjoint subsets: D = Dtrain ∪Dval ∪Dtest, where Dtrain is used for training, Dval is used for early stopping and hyperparameter tuning, and Dtest is used for the final evaluation.
+[23] p.4    12020- 12173 score= 4.0 | In a nutshell, our model transforms all features (categorical and numerical) to embeddings and applies a stack of Transformer layers to the em- beddings.
+[24] p.5    14954- 15106 score= 4.0 | In the PreNorm setting, we also found it to be necessary to remove the first normalization from the first Transformer layer to achieve good performance.
+[25] p.5    15498- 15754 score= 4.0 | FT-Transformer requires more resources (both hardware and time) for training than simple models such as ResNet and may not be easily scaled to datasets when the number of features is “too large” (it is determined by the available hardware and time budget).
+[26] p.5    17503- 17588 score= 4.0 | 4 Experiments In this section, we compare DL models to each other as well as to GBDT.
+[27] p.5    18106- 18269 score= 4.0 | While these practices can potentially improve the performance, our goal is to evaluate the impact of inductive biases imposed by the different model architectures.
+[28] p.5    18380- 18486 score= 4.0 | For each dataset, there is exactly one train-validation-test split, so all algorithms use the same splits.
+[29] p.6    19900- 19992 score= 4.0 | For each dataset, the same preprocessing was used for all deep models for a fair comparison.
+[30] p.6    20274- 20414 score= 4.0 | On the Epsilon dataset, we observed preprocessing to be detrimental to deep models’ performance, so we use the raw features on this dataset.
+
+## own_name_sentences (top 30)
+[ 1] p.10   34669- 34940 score= 5.5 | Given that IG can be orders of magnitude slower and the “baseline” in the form of PT requires (nfeatures + 1) forward passes (versus one for the proposed method), we conclude that the simple averaging of attention maps can be a good choice in terms of cost-effectiveness.
+[ 2] p.4    12020- 12173 score= 4.5 | In a nutshell, our model transforms all features (categorical and numerical) to embeddings and applies a stack of Transformer layers to the em- beddings.
+[ 3] p.10   34495- 34668 score= 4.5 | Interestingly, the proposed method yields reasonable feature importances and performs similarly to IG (note that this does not imply similarity to IG’s feature importances).
+[ 4] p.10   34093- 34192 score= 1.5 | In order to evaluate our approach, we compare it with Integrated Gradients (IG, Sundararajan et al.

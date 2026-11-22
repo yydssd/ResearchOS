@@ -1,0 +1,107 @@
+# ddpm | Denoising Diffusion Probabilistic Models | 54361 chars | 25 pages
+# abbrev='DDPM'  choose 5 result / 3 mechanism / 2 tradeoff / 3 scope / 2 own-name
+
+## result_sentences (top 30)
+[ 1] p.1      736-   852 score= 8.0 | On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.
+[ 2] p.5    15992- 16146 score= 8.0 | With our FID score of 3.17, our unconditional model achieves better sample quality than most models in the literature, including class conditional models.
+[ 3] p.5    16147- 16381 score= 8.0 | Our FID score is computed with respect to the training set, as is standard practice; when we compute it with respect to the test set, the score is 5.24, which is still better than many of the training set FID scores in the literature.
+[ 4] p.14   46372- 46500 score= 8.0 | We also trained a larger variant of the LSUN Bedroom model with approximately 256 million parameters by increasing filter count.
+[ 5] p.5    13293- 13552 score= 6.0 | Objective IS FID ˜µ prediction (baseline) L, learned diagonal Σ 7.28±0.10 23.69 L, fixed isotropic Σ 8.06±0.09 13.22 ∥˜µ −˜µθ∥2 – – ϵ prediction (ours) L, learned diagonal Σ – – L, fixed isotropic Σ 7.67±0.13 13.51 ∥˜ϵ −ϵθ∥2 (Lsimple) 9.46±0.11 3.17 training.
+[ 6] p.14   45878- 45983 score= 6.0 | Our 32 × 32 models use four feature map resolutions (32 × 32 to 4 × 4), and our 256 × 256 models use six.
+[ 7] p.14   46262- 46371 score= 6.0 | Our CIFAR10 model has 35.7 million parameters, and our LSUN and CelebA-HQ models have 114 million parameters.
+[ 8] p.14   46564- 46731 score= 6.0 | Our CIFAR model trains at 21 steps per second at batch size 128 (10.6 hours to train to completion at 800k steps), and sampling a batch of 256 images takes 17 seconds.
+[ 9] p.2     2748-  2927 score= 5.0 | We show that diffusion models actually are capable of generating high quality samples, sometimes better than the published results on other types of generative models (Section 4).
+[10] p.3     5770-  5993 score= 5.0 | Further improvements come from variance reduction by rewriting L (3) as: Eq  DKL(q(xT |x0) ∥p(xT )) | {z } LT + X t>1 DKL(q(xt−1|xt, x0) ∥pθ(xt−1|xt)) | {z } Lt−1 −log pθ(x0|x1) | {z } L0  (5) (See Appendix A for details.
+[11] p.5    15092- 15190 score= 5.0 | We set the forward process variances to constants increasing linearly from β1 = 10−4 to βT = 0.02.
+[12] p.14   47759- 47988 score= 5.0 | We set dropout rate on the other datasets to zero without sweeping. • We used random horizontal flips during training for CIFAR10; we tried training both with and without flips, and found flips to improve sample quality slightly.
+[13] p.14   48219- 48395 score= 5.0 | We set the learning rate to 2 × 10−4 without any sweeping, and we lowered it to 2 × 10−5 for the 256 × 256 images, which seemed unstable to train with the larger learning rate.
+[14] p.4    10516- 10839 score= 4.0 | (There is also the possibility of predicting x0, but we found this to lead to worse sample quality early in our experiments.) We have shown that the ϵ-prediction parameterization both resembles Langevin dynamics and simplifies the diffusion model’s variational bound to an objective that resembles denoising score matching.
+[15] p.13   44530- 44595 score= 4.0 | (5), the reduced variance variational bound for diffusion models.
+[16] p.5    15865- 15991 score= 3.0 | 4.1 Sample quality Table 1 shows Inception scores, FID scores, and negative log likelihoods (lossless codelengths) on CIFAR10.
+[17] p.12   40189- 40291 score= 2.0 | Improved techniques for training score-based generative models. arXiv preprint arXiv:2006.09011, 2020.
+[18] p.5    15641- 15767 score= 1.5 | Parameters are shared across time, which is specified to the network using the Transformer sinusoidal position embedding [60].
+[19] p.8    24474- 24721 score= 1.5 | 5 Related Work While diffusion models might resemble flows [9, 46, 10, 32, 5, 16, 23] and VAEs [33, 47, 37], diffusion models are designed so that q has no parameters and the top-level latent xT has nearly zero mutual information with the data x0.
+[20] p.15   48813- 48967 score= 1.5 | On CIFAR10, we calculated Inception and FID scores on 50000 samples using the original code from the OpenAI [51] and TTUR [21] repositories, respectively.
+[21] p.15   48968- 49065 score= 1.5 | On LSUN, we calculated FID scores on 50000 samples using code from the StyleGAN2 [30] repository.
+[22] p.3     7990-  8139 score= 0.5 | These are the two extreme choices corresponding to upper and lower bounds on reverse process entropy for data with coordinatewise unit variance [53].
+[23] p.5    15768- 15837 score= 0.5 | We use self-attention at the 16 × 16 feature map resolution [63, 60].
+[24] p.6    18242- 18493 score= 0.5 | Still, while our lossless codelengths are better than the large estimates reported for energy based models and score matching using annealed importance sampling [11], they are not competitive with other types of likelihood-based generative models [7].
+[25] p.9    27539- 27695 score= 0.5 | Fortunately, CNN-generated images currently have subtle flaws that allow detection [62], but improvements in generative models may make this more difficult.
+[26] p.15   49399- 49691 score= 0.5 | C Discussion on related work Our model architecture, forward process definition, and prior differ from NCSN [55, 56] in subtle but important ways that improve sample quality, and, notably, we directly train our sampler as a latent variable model rather than adding it after training post-hoc.
+[27] p.2     3332-  3644 score=-0.5 | Despite their sample quality, our models do not have competitive log likelihoods compared to other likelihood-based models (our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce for energy based models and score matching [11, 55]).
+
+## mechanism_or_caption (top 30)
+[ 1] p.2     2336-  2552 score= 5.0 | When the diffusion consists of small amounts of Gaussian noise, it is sufficient to set the sampling chain transitions to conditional Gaussians too, allowing for a particularly simple neural network parameterization.
+[ 2] p.3     6747-  6896 score= 5.0 | One must choose the variances βt of the forward process and the model architecture and Gaussian distribution parameterization of the reverse process.
+[ 3] p.3     6897-  7126 score= 5.0 | To guide our choices, we establish a new explicit connection between diffusion models and denoising score matching (Section 3.2) that leads to a simplified, weighted variational bound objective for diffusion models (Section 3.4).
+[ 4] p.3     7127-  7217 score= 5.0 | Ultimately, our model design is justified by simplicity and empirical results (Section 4).
+[ 5] p.3     8140-  8262 score= 5.0 | Second, to represent the mean µθ(xt, t), we propose a specific parameterization motivated by the following analysis of Lt.
+[ 6] p.4     9704-  9828 score= 5.0 | The complete sampling procedure, Algorithm 2, resembles Langevin dynamics with ϵθ as a learned gradient of the data density.
+[ 7] p.4    10059- 10354 score= 5.0 | (12) is equal to (one term of) the variational bound for the Langevin-like reverse process (11), we see that optimizing an objective resembling denoising score matching is equivalent to using variational inference to fit the finite-time marginal of a sampling chain resembling Langevin dynamics.
+[ 8] p.4    11166- 11305 score= 5.0 | This ensures that the neural network reverse process operates on consistently scaled inputs starting from the standard normal prior p(xT ).
+[ 9] p.4    12256- 12402 score= 5.0 | 3.4 Simplified training objective With the reverse process and decoder defined above, the variational bound, consisting of terms derived from Eqs.
+[10] p.5    13293- 13552 score= 5.0 | Objective IS FID ˜µ prediction (baseline) L, learned diagonal Σ 7.28±0.10 23.69 L, fixed isotropic Σ 8.06±0.09 13.22 ∥˜µ −˜µθ∥2 – – ϵ prediction (ours) L, learned diagonal Σ – – L, fixed isotropic Σ 7.67±0.13 13.51 ∥˜ϵ −ϵθ∥2 (Lsimple) 9.46±0.11 3.17 training.
+[11] p.5    13787- 13988 score= 5.0 | The t = 1 case corresponds to L0 with the integral in the discrete decoder definition (13) approximated by the Gaussian probability density function times the bin width, ignoring σ2 1 and edge effects.
+[12] p.5    14140- 14297 score= 5.0 | (LT does not appear because the forward process variances βt are fixed.) Algorithm 1 displays the complete training procedure with this simplified objective.
+[13] p.5    14510- 14649 score= 5.0 | In particular, our diffusion process setup in Section 4 causes the simplified objective to down-weight loss terms corresponding to small t.
+[14] p.5    14650- 14852 score= 5.0 | These terms train the network to denoise data with very small amounts of noise, so it is beneficial to down-weight them so that the network can focus on more difficult denoising tasks at larger t terms.
+[15] p.6    17304- 17489 score= 5.0 | We find that the baseline option of predicting ˜µ works well only when trained on the true variational bound instead of unweighted mean squared error, a simplified objective akin to Eq.
+[16] p.6    17708- 17905 score= 5.0 | Predicting ϵ, as we proposed, performs approximately as well as predicting ˜µ when trained on the variational bound with fixed variances, but much better when trained with our simplified objective.
+[17] p.7    20862- 20987 score= 5.0 | In other words, we predict the result of the reverse process, ˆx0, while sampling from the reverse process using Algorithm 2.
+[18] p.8    23563- 23825 score= 5.0 | 4.4 Interpolation We can interpolate source images x0, x′ 0 ∼q(x0) in latent space using q as a stochastic encoder, xt, x′ t ∼q(xt|x0), then decoding the linearly interpolated latent ¯xt = (1 −λ)x0 + λx′ 0 into image space by the reverse process, ¯x0 ∼p(x0|¯xt).
+[19] p.8    24933- 25141 score= 5.0 | Diffusion models, however, admit straightforward log likelihood evaluation, and the training procedure explicitly trains the Langevin dynamics sampler using variational inference (see Appendix C for details).
+[20] p.10   33540- 33643 score= 5.0 | Flow++: Improving flow-based generative models with variational dequantization and architecture design.
+[21] p.15   50712- 50892 score= 5.0 | Thus, our training procedure directly trains our sampler to match the data distribution after T steps: it trains the sampler as a latent variable model using variational inference.
+[22] p.15   50893- 51062 score= 5.0 | In contrast, NCSN’s sampler coefficients are set by hand post-hoc, and their training procedure is not guaranteed to directly optimize a quality metric of their sampler.
+[23] p.1      383-   735 score= 4.0 | Our best results are obtained by training on a weighted variational bound designed according to a novel connection between diffusion probabilistic models and denoising score matching with Langevin dynamics, and our models nat- urally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding.
+[24] p.2     3775-  4098 score= 4.0 | We present a more refined analysis of this phenomenon in the language of lossy compression, and we show that the sampling procedure of diffusion models is a type of progressive decoding that resembles autoregressive decoding along a bit ordering that vastly generalizes what is normally possible with autoregressive models.
+[25] p.4    10516- 10839 score= 4.0 | (There is also the possibility of predicting x0, but we found this to lead to worse sample quality early in our experiments.) We have shown that the ϵ-prediction parameterization both resembles Langevin dynamics and simplifies the diffusion model’s variational bound to an objective that resembles denoising score matching.
+[26] p.5    14298- 14363 score= 4.0 | Since our simplified objective (14) discards the weighting in Eq.
+[27] p.10   34637- 34710 score= 4.0 | A style-based generator architecture for generative adversarial networks.
+[28] p.11   37710- 37773 score= 4.0 | WaveGlow: A flow-based generative network for speech synthesis.
+[29] p.15   49714- 49798 score= 4.0 | We use a U-Net with self-attention; NCSN uses a RefineNet with dilated convolutions.
+[30] p.4    11018- 11165 score= 3.5 | 3.3 Data scaling, reverse process decoder, and L0 We assume that image data consists of integers in {0, 1, . . . , 255} scaled linearly to [−1, 1].
+
+## tradeoff_or_condition (top 30)
+[ 1] p.5    13553- 13786 score= 5.5 | However, we found it beneficial to sample quality (and simpler to implement) to train on the following variant of the variational bound: Lsimple(θ) := Et,x0,ϵ h ϵ −ϵθ(√¯αtx0 + √ 1 −¯αtϵ, t) 2i (14) where t is uniform between 1 and T.
+[ 2] p.8    24933- 25141 score= 4.5 | Diffusion models, however, admit straightforward log likelihood evaluation, and the training procedure explicitly trains the Langevin dynamics sampler using variational inference (see Appendix C for details).
+[ 3] p.15   51905- 52065 score= 4.5 | However, when the chain is split after more steps, samples share high-level attributes like gender, hair color, eyewear, saturation, pose and facial expression.
+[ 4] p.14   47052- 47438 score= 1.5 | Apart from an initial choice of hyperparameters early on to make network size fit within memory constraints, we performed the majority of our hyperparameter search to optimize for CIFAR10 sample quality, then transferred the resulting settings over to the other datasets: • We chose the βt schedule from a set of constant, linear, and quadratic schedules, all constrained so that LT ≈0.
+[ 5] p.2     3332-  3644 score= 0.0 | Despite their sample quality, our models do not have competitive log likelihoods compared to other likelihood-based models (our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce for energy based models and score matching [11, 55]).
+
+## scope_statements (top 30)
+[ 1] p.1      736-   852 score= 5.0 | On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.
+[ 2] p.1     1002-  1135 score= 5.0 | 1 Introduction Deep generative models of all kinds have recently exhibited high quality samples in a wide variety of data modalities.
+[ 3] p.8    23255- 23468 score= 5.0 | Moreover, the Gaussian diffusion length is not restricted to equal the data dimension; for instance, we use T = 1000, which is less than the dimension of the 32 × 32 × 3 or 256 × 256 × 3 images in our experiments.
+[ 4] p.14   47759- 47988 score= 5.0 | We set dropout rate on the other datasets to zero without sweeping. • We used random horizontal flips during training for CIFAR10; we tried training both with and without flips, and found flips to improve sample quality slightly.
+[ 5] p.15   49799- 49965 score= 5.0 | We condition all layers on t by adding in the Transformer sinusoidal position embedding, rather than only in normalization layers (NCSNv1) or only at the output (v2).
+[ 6] p.15   51358- 51524 score= 5.0 | To understand the significance of the second source of noise, we sampled multiple images conditioned on the same intermediate latent for the CelebA 256 × 256 dataset.
+[ 7] p.3     5994-  6374 score= 4.0 | The labels on the terms are used in Section 3.) Equation (5) uses KL divergence to directly compare pθ(xt−1|xt) against forward process posteriors, which are tractable when conditioned on x0: q(xt−1|xt, x0) = N(xt−1; ˜µt(xt, x0), ˜βtI), (6) where ˜µt(xt, x0) := √¯αt−1βt 1 −¯αt x0 + √αt(1 −¯αt−1) 1 −¯αt xt and ˜βt := 1 −¯αt−1 1 −¯αt βt (7) Consequently, all KL divergences in Eq.
+[ 8] p.4    10516- 10839 score= 4.0 | (There is also the possibility of predicting x0, but we found this to lead to worse sample quality early in our experiments.) We have shown that the ϵ-prediction parameterization both resembles Langevin dynamics and simplifies the diffusion model’s variational bound to an objective that resembles denoising score matching.
+[ 9] p.5    13202- 13292 score= 4.0 | Blank entries were unstable to train and generated poor samples with out-of- range scores.
+[10] p.7    21233- 21347 score= 4.0 | When t is small, all but fine details are preserved, and when t is large, only large scale features are preserved.
+[11] p.8    24933- 25141 score= 4.0 | Diffusion models, however, admit straightforward log likelihood evaluation, and the training procedure explicitly trains the Langevin dynamics sampler using variational inference (see Appendix C for details).
+[12] p.9    27781- 27943 score= 4.0 | As many large datasets are collected from the internet by automated systems, it can be difficult to remove these biases, especially when the images are unlabeled.
+[13] p.9    27944- 28091 score= 4.0 | If samples from generative models trained on these datasets proliferate throughout the internet, then these biases will only be reinforced further.
+[14] p.9    28323- 28585 score= 4.0 | Our work might contribute to representation learning on unlabeled raw data for a large range of downstream tasks, from image classification to reinforcement learning, and diffusion models might also become viable for creative uses in art, photography, and music.
+[15] p.14   46501- 46563 score= 4.0 | We used TPU v3-8 (similar to 8 V100 GPUs) for all experiments.
+[16] p.15   49222- 49345 score= 4.0 | Dataset splits (or lack thereof) are standard from the papers that introduced their usage in a generative modeling context.
+[17] p.5    14853- 14937 score= 3.0 | We will see in our experiments that this reweighting leads to better sample quality.
+[18] p.9    27696- 27780 score= 3.0 | Generative models also reflect the biases in the datasets on which they are trained.
+[19] p.15   48615- 48704 score= 3.0 | Final experiments were trained once and evaluated throughout training for sample quality.
+[20] p.15   51736- 51812 score= 3.0 | At the intermediate timesteps, the chain is split to sample multiple images.
+[21] p.5    15191- 15497 score= 2.5 | These constants were chosen to be small relative to data scaled to [−1, 1], ensuring that reverse and forward processes have approximately the same functional form while keeping the signal-to-noise ratio at xT as small as possible (LT = DKL(q(xT |x0) ∥N(0, I)) ≈10−5 bits per dimension in our experiments).
+[22] p.7    19760- 19981 score= 2.0 | (A stochastic reconstruction x0 ∼pθ(x0|xt) is also valid, but we do not consider it here because it makes distortion more difficult to evaluate.) Figure 5 shows the resulting rate- distortion plot on the CIFAR10 test set.
+[23] p.12   43023- 43156 score= 2.0 | LSUN: Construction of a large-scale image dataset using deep learning with humans in the loop. arXiv preprint arXiv:1506.03365, 2015.
+[24] p.15   49066- 49221 score= 2.0 | CIFAR10 and CelebA-HQ were loaded as provided by TensorFlow Datasets (https://www.tensorflow.org/datasets), and LSUN was prepared using code from StyleGAN.
+[25] p.15   51063- 51223 score= 2.0 | D Samples Additional samples Figure 11, 13, 16, 17, 18, and 19 show uncurated samples from the diffusion models trained on CelebA-HQ, CIFAR10 and LSUN datasets.
+[26] p.15   51525- 51648 score= 2.0 | Figure 7 shows multiple draws from the reverse process x0 ∼pθ(x0|xt) that share the latent xt for t ∈{1000, 750, 500, 250}.
+[27] p.7    21151- 21232 score= 1.0 | Figure 7 shows stochastic predictions x0 ∼pθ(x0|xt) with xt frozen for various t.
+[28] p.14   47052- 47438 score= 1.0 | Apart from an initial choice of hyperparameters early on to make network size fit within memory constraints, we performed the majority of our hyperparameter search to optimize for CIFAR10 sample quality, then transferred the resulting settings over to the other datasets: • We chose the βt schedule from a set of constant, linear, and quadratic schedules, all constrained so that LT ≈0.
+[29] p.2     2928-  3172 score= 0.5 | In addition, we show that a certain parameterization of diffusion models reveals an equivalence with denoising score matching over multiple noise levels during training and with annealed Langevin dynamics during sampling (Section 3.2) [55, 61].
+[30] p.4     9878- 10051 score= 0.5 | (10) simplifies to: Ex0,ϵ  β2 t 2σ2 t αt(1 −¯αt) ϵ −ϵθ(√¯αtx0 + √ 1 −¯αtϵ, t) 2 (12) which resembles denoising score matching over multiple noise scales indexed by t [55].
+
+## own_name_sentences (top 30)
+[ 1] p.3     7127-  7217 score= 5.5 | Ultimately, our model design is justified by simplicity and empirical results (Section 4).
+[ 2] p.6    18997- 19163 score= 4.5 | Progressive lossy compression We can probe further into the rate-distortion behavior of our model by introducing a progressive lossy code that mirrors the form of Eq.
+[ 3] p.15   49399- 49691 score= 1.0 | C Discussion on related work Our model architecture, forward process definition, and prior differ from NCSN [55, 56] in subtle but important ways that improve sample quality, and, notably, we directly train our sampler as a latent variable model rather than adding it after training post-hoc.

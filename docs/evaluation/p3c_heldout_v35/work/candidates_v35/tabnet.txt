@@ -1,0 +1,110 @@
+# tabnet | TabNet: Attentive Interpretable Tabular Learning | 54690 chars | 13 pages
+# abbrev='TabNet'  choose 5 result / 3 mechanism / 2 tradeoff / 3 scope / 2 own-name
+
+## result_sentences (top 30)
+[ 1] p.6    24007- 24186 score= 6.0 | All other methods utilize a predictive model with 43k parameters, and the total number of parameters is 101k for INVASE due to the two other models in the actor- critic framework.
+[ 2] p.6    24431- 24650 score= 6.0 | Model Test accuracy (%) XGBoost 89.34 LightGBM 89.28 CatBoost 85.14 AutoML Tables 94.95 TabNet 96.99 Forest Cover Type (Dua and Graff 2017): The task is clas- sification of forest cover type from cartographic variables.
+[ 3] p.6    25156- 25418 score= 6.0 | Model Test accuracy (%) DT 50.0 MLP 50.0 Deep neural DT 65.1 XGBoost 71.1 LightGBM 70.0 CatBoost 66.6 TabNet 99.2 Rule-based 100.0 Poker Hand (Dua and Graff 2017): The task is classifica- tion of the poker hand from the raw suit and rank attributes of the cards.
+[ 4] p.6    25419- 25511 score= 6.0 | The input-output relationship is deterministic and hand-crafted rules can get 100% accuracy.
+[ 5] p.7    29270- 29438 score= 6.0 | It is indeed known (Dua and Graff 2017) that “Odor” is the most discrim- inative feature – with “Odor” only, a model can get > 98.5% test accuracy (Dua and Graff 2017).
+[ 6] p.9    33952- 34083 score= 6.0 | Mean and std. of accuracy (over 15 runs) on Forest Cover Type, varying the size of the training dataset for supervised fine-tuning.
+[ 7] p.9    36472- 36640 score= 6.0 | Poker Hands: We split 6k samples for validation from the training dataset, and after optimization of the hyper- parameters, we retrain with the entire training dataset.
+[ 8] p.1     2472-  2620 score= 5.0 | One obvious motivation is expected performance improve- Copyright © 2021, Association for the Advancement of Artificial Intelligence (www.aaai.org).
+[ 9] p.2     8044-  8185 score= 5.0 | Their prominent strength is efficient picking of global features with the most statistical information gain (Grabczewski and Jankowski 2005).
+[10] p.3     9330-  9575 score= 5.0 | As C1 and C2 get larger, the decision boundary gets sharper. for various datasets show that tree-based models can be out- performed when the representation capacity is improved with deep learning while retaining their feature selecting property.
+[11] p.3    10166- 10336 score= 5.0 | 2019) proposes a DNN architecture by explicitly leveraging expressive feature combinations, however, learning is based on transferring knowledge from gradient-boosted DT.
+[12] p.5    20370- 20688 score= 5.0 | For all datasets, categorical inputs are mapped to a single-dimensional trainable scalar with a learnable em- bedding3 and numerical columns are input without and pre- processing.4 We use standard classification (softmax cross entropy) and regression (mean squared error) loss functions and we train until convergence.
+[13] p.5    21700- 21853 score= 5.0 | 3In some cases, higher dimensional embeddings may slightly im- prove the performance, but interpretation of individual dimensions may become challenging.
+[14] p.5    21854- 22050 score= 5.0 | 4Specially-designed feature engineering, e.g. logarithmic trans- formation of variables highly-skewed distributions, may further improve the results but we leave it out of the scope of this paper.
+[15] p.6    23904- 24006 score= 5.0 | For Syn4-Syn6, eliminating instance-wise redundant features, TabNet improves global feature selection.
+[16] p.7    27218- 27324 score= 5.0 | Due to its much larger size (10.5M instances), DNNs outperform DT variants even with very large ensembles.
+[17] p.9    32370- 32744 score= 5.0 | Model Test accuracy (%) Appetency Churn Upselling Census XGBoost 98.2 92.7 95.1 95.8 CatBoost 98.2 92.8 95.1 95.7 TabNet 98.2 92.7 95.0 95.5 Appetency, Churn and Upselling datasets are classifica- tion tasks for customer relationship management, and KDD Census Income (Dua and Graff 2017) dataset is for income prediction from demographic and employment related vari- ables.
+[18] p.10   38575- 38748 score= 5.0 | For gradient boosted trees (Ten- sorflow 2019), we tune the learning rate and depth – the gradient boosted tree-S, -M, and -L models use 50, 300 and 3000 trees respectively.
+[19] p.5    18543- 18679 score= 4.5 | We simply propose ηb[i] = PNd c=1 ReLU(db,c[i]) to denote the aggregate decision con- tribution at ith decision step for the bth sample.
+[20] p.5    18680- 18799 score= 4.5 | Intuitively, if db,c[i] < 0, then all features at ith decision step should have 0 contribution to the overall decision.
+[21] p.2     5883-  5949 score= 4.0 | Age Cap. gain Education Occupation Gender Relationship 53 200000 ?
+[22] p.2     7054-  7363 score= 4.0 | Unsupervised representation learning by masked self-supervised learning results in an improved encoder model for the supervised learning task. ward selection and Lasso regularization (Guyon and Elisseeff 2003) attribute feature importance based on the entire training data, and are referred as global methods.
+[23] p.6    26102- 26427 score= 4.0 | Model Test MSE Model size Random forest 2.39 16.7K Stochastic DT 2.11 28K MLP 2.13 0.14M Adaptive neural tree 1.23 0.60M Gradient boosted tree 1.44 0.99M TabNet-S 1.25 6.3K TabNet-M 0.28 0.59M TabNet-L 0.14 1.75M Sarcos (Vijayakumar and Schaal 2000): The task is re- gressing inverse dynamics of an anthropomorphic robot arm.
+[24] p.7    26895- 27217 score= 4.0 | (%) Model size Sparse evolutionary MLP 78.47 81K Gradient boosted tree-S 74.22 0.12M Gradient boosted tree-M 75.97 0.69M MLP 78.44 2.04M Gradient boosted tree-L 76.98 6.96M TabNet-S 78.25 81K TabNet-M 78.84 0.66M Higgs Boson (Dua and Graff 2017): The task is distinguish- ing between a Higgs bosons process vs. background.
+[25] p.7    29216- 29269 score= 4.0 | Tab- Net achieves 100% test accuracy on this dataset.
+[26] p.7    30259- 30630 score= 4.0 | Training Test accuracy (%) dataset size Supervised With pre-training 1k 57.47 ± 1.78 61.37 ± 0.88 10k 66.66 ± 0.88 68.06 ± 0.39 100k 72.92 ± 0.21 73.19 ± 0.15 Table 7 shows that unsupervised pre-training significantly improves performance on the supervised classification task, especially in the regime where the unlabeled dataset is much larger than the labeled dataset.
+[27] p.7    30085- 30258 score= 3.0 | Self-supervised learning Table 7: Mean and std. of accuracy (over 15 runs) on Higgs with Tabnet-M model, varying the size of the training dataset for supervised fine-tuning.
+[28] p.6    23565- 23700 score= 2.0 | Table 1 shows that TabNet outperforms others (Tree Ensembles (Geurts, Ernst, and Wehenkel 2006), LASSO regularization, L2X (Chen et al.
+[29] p.6    24651- 24780 score= 2.0 | Table 2 shows that TabNet outperforms ensemble tree based approaches that are known to achieve solid performance (Mitchell et al.
+[30] p.6    24788- 24949 score= 2.0 | We also consider AutoML Tables (AutoML 2019), an automated search framework based on ensemble of models including DNN, gradient boosted DT, AdaNet (Cortes et al.
+
+## mechanism_or_caption (top 30)
+[ 1] p.1       71-   283 score= 5.0 | Arık, Tomas Pfister Google Cloud AI Sunnyvale, CA soarik@google.com, tpfister@google.com Abstract We propose a novel high-performance and interpretable canon- ical deep tabular data learning architecture, TabNet.
+[ 2] p.1      284-   497 score= 5.0 | TabNet uses sequential attention to choose which features to reason from at each decision step, enabling interpretability and more efficient learning as the learning capacity is used for the most salient features.
+[ 3] p.1     1123-  1216 score= 5.0 | One data type that has yet to see such success with a canonical architecture is tabular data.
+[ 4] p.1     4089-  4226 score= 5.0 | 2018) or (Yoon, Jordon, and van der Schaar 2019), TabNet employs a single deep learning architecture for feature selection and reasoning.
+[ 5] p.2     7478-  7733 score= 5.0 | 2018) with an explainer model to maximize the mutual information between the selected features and the response variable, and in (Yoon, Jordon, and van der Schaar 2019) by using an actor-critic framework to mimic a baseline while optimizing the selection.
+[ 6] p.3    10166- 10336 score= 5.0 | 2019) proposes a DNN architecture by explicitly leveraging expressive feature combinations, however, learning is based on transferring knowledge from gradient-boosted DT.
+[ 7] p.3    10351- 10506 score= 5.0 | 2018) proposes a DNN architecture by adaptively grow- ing from primitive blocks while representation learning into edges, routing functions and leaf nodes.
+[ 8] p.3    10507- 10621 score= 5.0 | TabNet differs from these as it embeds soft feature selection with controllable sparsity via sequential attention.
+[ 9] p.3    10803- 11015 score= 5.0 | 2018) and image (Trinh, Luong, and Le 2019) data has shown significant advances – driven by the judicious choice of the unsupervised learning objective (masked input prediction) and attention-based deep learning.
+[10] p.3    11235- 11462 score= 5.0 | In such a design, individual feature selec- tion is key to obtain decision boundaries in hyperplane form, which can be generalized to a linear combination of features where coefficients determine the proportion of each feature.
+[11] p.4    15071- 15218 score= 5.0 | (c) A feature transformer block example – 4-layer network is shown, where 2 are shared across all decision steps and 2 are decision step-dependent.
+[12] p.5    16682- 16941 score= 5.0 | For parameter-efficient and robust learning with high capacity, a feature transformer should comprise layers that are shared across all decision steps (as the same features are input across different decision steps), as well as decision step-dependent layers.
+[13] p.5    19310- 19405 score= 5.0 | The decoder is composed of feature transformers, followed by FC layers at each deci- sion step.
+[14] p.5    19586- 19683 score= 5.0 | The TabNet encoder inputs (1 −S) · ˆf and the decoder outputs the reconstructed features, S · ˆf.
+[15] p.5    21132- 21384 score= 5.0 | Adam optimization algorithm (Kingma and Ba 2014) and Glorot uniform initialization are used for training of all models.5 Instance-wise feature selection Selection of the salient features is crucial for high perfor- mance, especially for small datasets.
+[16] p.5    21854- 22050 score= 5.0 | 4Specially-designed feature engineering, e.g. logarithmic trans- formation of variables highly-skewed distributions, may further improve the results but we leave it out of the scope of this paper.
+[17] p.6    24007- 24186 score= 5.0 | All other methods utilize a predictive model with 43k parameters, and the total number of parameters is 101k for INVASE due to the two other models in the actor- critic framework.
+[18] p.7    30904- 31037 score= 5.0 | TabNet uses a sequential attention mechanism to choose a subset of semantically meaningful features to process at each decision step.
+[19] p.9    36272- 36378 score= 5.0 | For unsu- pervised pre-training, the decoder model uses Nd=Na=64, B=16384, BV =512, mB=0.7, and Nsteps=10.
+[20] p.10   39403- 39507 score= 5.0 | For unsupervised pre-training, the decoder model uses Nd=Na=128, B=8192, BV =256, mB=0.9, and Nsteps=20.
+[21] p.10   42744- 42928 score= 5.0 | Replacing the feature trans- former block with a simpler alternative, such as a single shared layer, can still give strong performance while yielding a very compact model architecture.
+[22] p.10   42929- 43038 score= 5.0 | This shows the impor- tance of the inductive bias introduced with feature selection and sequential attention.
+[23] p.11   45864- 46007 score= 5.0 | Lastly, given the fixed model architecture, we show the benefit of large-batch training, enabled by ghost BN (Hoffer, Hubara, and Soudry 2017).
+[24] p.11   46537- 46741 score= 5.0 | On the other hand, increasing it beyond some value may adversely affect train- ing dynamics as some paths in the network becomes deeper and there are more potentially-problematic ill-conditioned matrices.
+[25] p.13   51958- 52070 score= 5.0 | Scalable training of artificial neural net- works with adaptive sparse connectivity inspired by network science.
+[26] p.13   53949- 54068 score= 5.0 | Locally Weighted Projection Regression: An O(n) Algorithm for Incremental Real Time Learning in High Dimensional Space.
+[27] p.1     3418-  3487 score= 4.0 | We propose a new canonical DNN architecture for tabular data, TabNet.
+[28] p.2     7054-  7363 score= 4.0 | Unsupervised representation learning by masked self-supervised learning results in an improved encoder model for the supervised learning task. ward selection and Lasso regularization (Guyon and Elisseeff 2003) attribute feature importance based on the entire training data, and are referred as global methods.
+[29] p.3    11948- 12008 score= 4.0 | 4 shows the TabNet architecture for encoding tabu- lar data.
+[30] p.4    14997- 15070 score= 4.0 | (b) TabNet decoder, composed of a feature transformer block at each step.
+
+## tradeoff_or_condition (top 30)
+[ 1] p.3    10166- 10336 score= 5.5 | 2019) proposes a DNN architecture by explicitly leveraging expressive feature combinations, however, learning is based on transferring knowledge from gradient-boosted DT.
+[ 2] p.12   47157- 47358 score= 5.5 | Typically a larger Nsteps value favors for a larger γ. • A large batch size is beneficial – if the memory constraints permit, as large as 1-10 % of the total training dataset size can help performance.
+[ 3] p.5    18214- 18322 score= 4.5 | Although each decision step employs non-linear processing, their outputs are combined later in a linear way.
+[ 4] p.5    18412- 18542 score= 4.5 | Combining the masks at different steps requires a coefficient that can weigh the relative importance of each step in the decision.
+[ 5] p.5    20786- 20894 score= 4.5 | TabNet performance is not very sensitive to most hyperparameters as shown with ablation studies in Appendix.
+[ 6] p.12   48469- 48542 score= 4.5 | Good Semi-supervised Learning that Requires a Bad GAN. arxiv:1705.09783 .
+[ 7] p.3     9925-  9996 score= 3.5 | However, losing automatic feature selection often degrades performance.
+[ 8] p.1     2021-  2409 score=-1.5 | Second, because previously-proposed DNN architectures are not well-suited for tabular data: e.g. stacked convolutional layers or multi-layer perceptrons (MLPs) are vastly overparametrized – the lack of appropriate inductive bias often causes them to fail to find optimal solutions for tab- ular decision manifolds (Goodfellow, Bengio, and Courville 2016; Shavitt and Segal 2018; Xu et al.
+
+## scope_statements (top 30)
+[ 1] p.3     9330-  9575 score= 5.0 | As C1 and C2 get larger, the decision boundary gets sharper. for various datasets show that tree-based models can be out- performed when the representation capacity is improved with deep learning while retaining their feature selecting property.
+[ 2] p.3     9997- 10154 score= 5.0 | In (Yang, Morillo, and Hospedales 2018), a soft binning function is proposed to simulate DTs in DNNs, by inefficiently enumerating of all possible decisions.
+[ 3] p.4    15071- 15218 score= 5.0 | (c) A feature transformer block example – 4-layer network is shown, where 2 are shared across all decision steps and 2 are decision step-dependent.
+[ 4] p.5    21132- 21384 score= 5.0 | Adam optimization algorithm (Kingma and Ba 2014) and Glorot uniform initialization are used for training of all models.5 Instance-wise feature selection Selection of the salient features is crucial for high perfor- mance, especially for small datasets.
+[ 5] p.5    21575- 21699 score= 5.0 | For Syn1- Syn3, salient features are same for all instances (e.g., the 2Normalization is used to ensure PD j=1 Magg−b,j = 1.
+[ 6] p.6    24007- 24186 score= 5.0 | All other methods utilize a predictive model with 43k parameters, and the total number of parameters is 101k for INVASE due to the two other models in the actor- critic framework.
+[ 7] p.7    28895- 29105 score= 5.0 | TabNet yields accurate instance-wise feature selection – it allocates a mask to focus on the indi- cator X11, and assigns almost all-zero weights to irrelevant features (the ones other than two feature groups).
+[ 8] p.7    29106- 29215 score= 5.0 | Real-world datasets: We first consider the simple task of mushroom edibility prediction (Dua and Graff 2017).
+[ 9] p.9    33952- 34083 score= 5.0 | Mean and std. of accuracy (over 15 runs) on Forest Cover Type, varying the size of the training dataset for supervised fine-tuning.
+[10] p.9    35270- 35398 score= 5.0 | All models use Adam with a learning rate of 0.02 (decayed 0.7 every 200 iterations with an exponential decay) for 4k iterations.
+[11] p.9    35564- 35687 score= 5.0 | Adam is used with a learning rate of 0.02 (decayed 0.9 every 2k it- erations with an exponential decay) for 15k iterations.
+[12] p.9    36144- 36271 score= 5.0 | Adam is used with a learning rate of 0.02 (decayed 0.95 every 0.5k itera- tions with an exponential decay) for 130k iterations.
+[13] p.9    36472- 36640 score= 5.0 | Poker Hands: We split 6k samples for validation from the training dataset, and after optimization of the hyper- parameters, we retrain with the entire training dataset.
+[14] p.10   37021- 37144 score= 5.0 | Adam is used with a learning rate of 0.01 (decayed 0.95 every 500 iterations with an exponential decay) for 50k iterations.
+[15] p.10   37145- 37310 score= 5.0 | Sarcos: We split 4.5k samples for validation from the train- ing dataset, and after optimization of the hyperparameters, we retrain with the entire training dataset.
+[16] p.10   37594- 37719 score= 5.0 | Adam is used with a learning rate of 0.01 (decayed 0.95 every 8k iterations with an exponential decay) for 600k itera- tions.
+[17] p.10   37917- 38040 score= 5.0 | Adam is used with a learning rate of 0.01 (decayed 0.95 every 8k iterations with an exponential decay) for 600k iterations.
+[18] p.10   38243- 38367 score= 5.0 | Adam is used with a learning rate of 0.02 (decayed 0.9 every 8k itera- tions with an exponential decay) for 600k iterations.
+[19] p.10   38368- 38532 score= 5.0 | Higgs: We split 500k samples for validation from the train- ing dataset, and after optimization of the hyperparameters, we retrain with the entire training dataset.
+[20] p.10   38950- 39075 score= 5.0 | Adam is used with a learning rate of 0.02 (decayed 0.9 every 20k iterations with an exponential de- cay) for 870k iterations.
+[21] p.10   39276- 39402 score= 5.0 | Adam is used with a learning rate of 0.025 (de- cayed 0.9 every 10k iterations with an exponential decay) for 370k iterations.
+[22] p.10   39763- 39920 score= 5.0 | We split 100k samples for validation from the training dataset, and after op- timization of the hyperparameters, we retrain with the entire training dataset.
+[23] p.10   40393- 40518 score= 5.0 | Adam is used with a learning rate of 0.002 (decayed 0.95 every 2000 iterations with an exponential decay) for 15k iterations.
+[24] p.10   40933- 41058 score= 5.0 | Adam is used with a learn- ing rate of 0.01 (decayed 0.9 every 1000 iterations with an exponential decay) for 10k iterations.
+[25] p.10   41339- 41461 score= 5.0 | Adam is used with a learning rate of 0.02 (decayed 0.7 every 2000 iterations with an exponential decay) for 4k iterations.
+[26] p.10   41672- 41794 score= 5.0 | Adam is used with a learning rate of 0.01 (decayed 0.8 every 400 iterations with an exponential decay) for 10k iterations.
+[27] p.10   42008- 42132 score= 5.0 | Adam is used with a learning rate of 0.02 (decayed 0.4 every 2.5k iterations with an exponential decay) for 7.7k iterations.
+[28] p.11   46155- 46285 score= 5.0 | Guidelines for hyperparameters We consider datasets ranging from ∼10K to ∼10M samples, with varying degrees of fitting difficulty.
+[29] p.12   47157- 47358 score= 5.0 | Typically a larger Nsteps value favors for a larger γ. • A large batch size is beneficial – if the memory constraints permit, as large as 1-10 % of the total training dataset size can help performance.
+[30] p.1      498-   699 score= 4.0 | We demonstrate that TabNet outperforms other variants on a wide range of non-performance-saturated tabular datasets and yields interpretable feature attributions plus insights into its global behavior.
+
+## own_name_sentences (top 30)

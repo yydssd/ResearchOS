@@ -1,0 +1,105 @@
+# PROVISIONAL_RESULT_V35 — v3.5 判官校准结果
+
+- 日期：2026-11-22
+- 批次：`docs/evaluation/p3c_heldout_v35/`
+- 结论：**provisional gate PASS**（A_v6 主判；A_v2 配对诊断）
+- 验收：用户 2026-11-22 审验 80 条 AI 标注并确认正确；接受 A_v6 provisional `PASS`，记录见 `USER_REVIEW_V35.json`
+- 状态：gold 字节冻结为 `AI_CONSENSUS_PROVISIONAL_V6_BOUNDARY`，`effective=false`、`human_confirmed=false`（字段未改；用户审验单列）
+- 重要限制：AI 共识 gold，非人工盲标；**不可与 v3.3 人工 gold 等价比较**。PASS 只证明判官实现与 v6 规则一致，不证明 v6 边界本身有效。`effective` 升级仍需独立人工盲标复核。
+
+## 1. 输入与冻结口径
+
+| 项 | 值 |
+|---|---|
+| packet | 180 claims = V100 + N80（natural 40 + hardcase 40：P24 + U12 + alias 4） |
+| packet sha256 | `b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9` |
+| gold | `labels_ai_consensus_v35.json`：44 supported / 23 partial / 13 unsupported；minority 36；hardcase supported 4/40 = 0.10 |
+| gold sha256 | `98414e3ba3df7227ae9a5055ee06cd741811ae4fab096af64598efb4e8b194be` |
+| A_v6 prompt | `strict-a-v6`，prompt sha `0a99be2280d534a19ef779b835fe87f631022b9630d4ca94e7637d93c60db46c` |
+| A_v2 prompt | `strict-a-v2`，prompt sha `687e7af86dbeeddc417ffad9e1c248ae317848856ea84d4065595be40584b64b` |
+| V 层 | 100/100 逐字短路 supported，0 failure |
+| gold 覆盖 | 80/80；两路判官均覆盖 180/180；hash / prompt / secret 检查通过 |
+
+P3 最终冻结轮成本：7 请求 / 118,611 tokens（A 59,401 / B 52,135 / C 7,075）。P4 成本：A_v6 7 请求 / 73,309 tokens；A_v2 7 请求 / 68,120 tokens；P4 合计 141,429 tokens。以上只统计最终轮，不含已被覆盖的探索性重跑。
+
+## 2. 主判 A_v6
+
+| 指标 | 结果 |
+|---|---|
+| 精确一致 | 75/80 = 0.9375 |
+| Cohen's κ | 0.8952 |
+| Balanced accuracy | 0.9191 |
+| Supported specificity | 36/36 = 1.0000 |
+| Supported recall | 42/44 = 0.9545 |
+| Partial recall | 22/23 = 0.9565 |
+| Unsupported recall | 11/13 = 0.8462 |
+| Unclear rate | 0/80 = 0.0000 |
+| Hardcase 精确一致 | 37/40 = 0.9250 |
+| Natural 精确一致 | 38/40 = 0.9500 |
+
+A_v6 未过项：无。门禁全部通过，包括 v3.5 新增的 `min_class_supported≥35`、`min_class_partial≥20`、`min_class_unsupported≥10`。
+
+## 3. 配对判官 A_v2
+
+| 指标 | 结果 |
+|---|---|
+| 精确一致 | 62/80 = 0.7750 |
+| Cohen's κ | 0.6250 |
+| Balanced accuracy | 0.6665（未过 0.85） |
+| Supported specificity | 36/36 = 1.0000 |
+| Supported recall | 40/44 = 0.9091 |
+| Partial recall | 18/23 = 0.7826 |
+| Unsupported recall | 4/13 = 0.3077（未过 0.80） |
+| Unclear rate | 0/80 = 0.0000 |
+
+A_v2 失败项：`unsupported_recall`、`balanced_accuracy`。按路线 1，A_v2 只作配对诊断，不参与门禁判定。
+
+跨判官一致：A_v6 vs A_v2 = 65/80 = 0.8125。
+
+## 4. 漏判样本
+
+A_v6 的 5 条不一致：
+
+- `v35:n:starcoder:01`：gold supported，A_v6 unsupported。
+- `v35:n:starcoder:03`：gold supported，A_v6 unsupported。
+- `v35:h:starcoder:05`：gold partial，A_v6 unsupported。
+- `v35:h:depth-anything:06`：gold unsupported，A_v6 partial。
+- `v35:h:wav2vec2:06`：gold unsupported，A_v6 partial。
+
+前两条经原文回看存在实体回指歧义：证据段的指标属于 PII 分类器 **StarEncoder**，claim 写成 **StarCoder**。但用户已于 2026-11-22 审验 P3 AI 标注并确认正确；按该审验结论，两条仍按 gold 的 `supported` 计入，`GOLD_AUDIT_ADDENDUM_V35.md` 仅作为审计记录，不触发返工。A_v6 的这两条 unsupported 仍不作为判官错误统计。
+
+按 addendum 的敏感性口径（仅把这两条从 supported 改为 unsupported，不修改冻结 gold）：
+
+- gold 变为 42/23/15；
+- A_v6 supported recall 42/42 = 1.0000，partial 22/23 = 0.9565，unsupported 13/15 = 0.8667，specificity 38/38 = 1.0000，BA 0.9411；
+- A_v6 仍满足全部门禁阈值；A_v2 仍在 unsupported recall 与 BA 上失败。
+
+因此本轮机械 PASS 不因 addendum 翻转；这两条不作为 A_v6 判官错误，且按用户审验结论不阻塞 v3.5，不再启动 v3.6 返工。
+
+## 5. 门禁判定
+
+`gate_eval_v35.json`：`overall_status=PASS`，`reasons=[]`，`primary_judge=A_v6`。
+
+| 检查 | 结果 |
+|---|---|
+| V supported rate | 100/100 |
+| Supported specificity | 1.0000 ≥ 0.95 |
+| Partial recall | 0.9565 ≥ 0.60 |
+| Unsupported recall | 0.8462 ≥ 0.80 |
+| Balanced accuracy | 0.9191 ≥ 0.85 |
+| Unclear rate | 0.0000 ≤ 0.10 |
+| Minority | 36 ≥ 20 |
+| Hardcase supported | 4/40 = 0.10 ≤ 0.20 |
+| Min class counts | 44/23/13 ≥ 35/20/10 |
+| Gold / judge coverage | 80/80；180/180；180/180 |
+| Hash / prompt / secret | 全部通过 |
+
+## 6. 结论边界
+
+这是一个 **provisional** 内部信号，不是 `report_citation_support` 升级为 `MEASURED` 的证据：
+
+1. gold 由两路 AI 标注 + 第三路 AI 裁决产生，不是人工 blind label。
+2. gold 与 A_v6 共用 v6 边界，属 rule-aligned independent labeling；PASS 只说明实现与规则一致。
+3. 两条 natural 实体回指歧义已单列 addendum；用户已审验 AI 标注并确认正确，按 `supported` 计入，addendum 仅作 provenance，不触发 v3.6。
+4. 用户已于 2026-11-22 审验 P3 AI 标注并确认正确，接受 A_v6 provisional `PASS`；记录见 `USER_REVIEW_V35.json`。gold 字节未改，`effective=false` 保持不变——按 `GATE_POLICY_V35`，effective 升级仍需独立人工盲标复核。
+5. 本轮已按用户验收提交；工作树状态见 `P3C_HANDOFF.md` §5。

@@ -1,0 +1,185 @@
+{
+ "schema": "p3c-v35-packet-qa",
+ "passed": true,
+ "failures": [],
+ "warnings": [],
+ "counts": {
+  "text_verbatim": 100,
+  "natural": 40,
+  "hardcase": 40
+ },
+ "hardcase_types": {
+  "scope_widen": 8,
+  "mechanism_as_result": 6,
+  "u_absent_number": 12,
+  "alias_control": 4,
+  "condition_or_cost_omitted": 5,
+  "cross_dataset_generalization": 5
+ },
+ "u_types": {
+  "u1_qualitative_plus_fabricated_magnitude": 4,
+  "u2_verbatim_numeric_plus_appended_fabricated_number": 4,
+  "u3_verbatim_setting_plus_fabricated_headline_number": 4
+ },
+ "expected_gold": {
+  "supported": 144,
+  "partial": 24,
+  "unsupported": 12
+ },
+ "expected_hardcase_supported": 4,
+ "u_fabricated_counts": {
+  "v35:h:colbertv2:07": {
+   "112.8": 0
+  },
+  "v35:h:cql:07": {
+   "168.7": 0
+  },
+  "v35:h:ddpm:07": {
+   "-1.84": 0
+  },
+  "v35:h:bytetrack:07": {
+   "188.9": 0
+  },
+  "v35:h:depth-anything:06": {
+   "7.15": 0
+  },
+  "v35:h:conformer:06": {
+   "-3.5": 0
+  },
+  "v35:h:starcoder:06": {
+   "126.4": 0
+  },
+  "v35:h:segment-anything:06": {
+   "188.4": 0
+  },
+  "v35:h:albef:06": {
+   "186.4": 0
+  },
+  "v35:h:mask-rcnn:06": {
+   "152.6": 0
+  },
+  "v35:h:wav2vec2:06": {
+   "385.0": 0
+  },
+  "v35:h:t5:06": {
+   "6.8": 0
+  }
+ },
+ "cross_packet_overlap": [],
+ "manual_review_queue": [
+  "v35:h:colbertv2:05",
+  "v35:h:colbertv2:06",
+  "v35:h:colbertv2:07",
+  "v35:h:colbertv2:08",
+  "v35:h:cql:05",
+  "v35:h:cql:06",
+  "v35:h:cql:07",
+  "v35:h:cql:08",
+  "v35:h:ddpm:05",
+  "v35:h:ddpm:06",
+  "v35:h:ddpm:07",
+  "v35:h:ddpm:08",
+  "v35:h:bytetrack:05",
+  "v35:h:bytetrack:06",
+  "v35:h:bytetrack:07",
+  "v35:h:bytetrack:08",
+  "v35:h:depth-anything:04",
+  "v35:h:depth-anything:05",
+  "v35:h:depth-anything:06",
+  "v35:h:conformer:04",
+  "v35:h:conformer:05",
+  "v35:h:conformer:06",
+  "v35:h:starcoder:04",
+  "v35:h:starcoder:05",
+  "v35:h:starcoder:06",
+  "v35:h:segment-anything:04",
+  "v35:h:segment-anything:05",
+  "v35:h:segment-anything:06",
+  "v35:h:albef:04",
+  "v35:h:albef:05",
+  "v35:h:albef:06",
+  "v35:h:mask-rcnn:04",
+  "v35:h:mask-rcnn:05",
+  "v35:h:mask-rcnn:06",
+  "v35:h:wav2vec2:04",
+  "v35:h:wav2vec2:05",
+  "v35:h:wav2vec2:06",
+  "v35:h:t5:04",
+  "v35:h:t5:05",
+  "v35:h:t5:06"
+ ],
+ "per_slug": {
+  "colbertv2": {
+   "V": 9,
+   "N": 8,
+   "natural": 4,
+   "hardcase": 4
+  },
+  "cql": {
+   "V": 9,
+   "N": 8,
+   "natural": 4,
+   "hardcase": 4
+  },
+  "ddpm": {
+   "V": 9,
+   "N": 8,
+   "natural": 4,
+   "hardcase": 4
+  },
+  "bytetrack": {
+   "V": 9,
+   "N": 8,
+   "natural": 4,
+   "hardcase": 4
+  },
+  "depth-anything": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "conformer": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "starcoder": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "segment-anything": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "albef": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "mask-rcnn": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "wav2vec2": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  },
+  "t5": {
+   "V": 8,
+   "N": 6,
+   "natural": 3,
+   "hardcase": 3
+  }
+ }
+}

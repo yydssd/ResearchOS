@@ -1,0 +1,116 @@
+# hybrid-demucs | Hybrid Spectrogram and Waveform Source Separation | 41297 chars | 13 pages
+# abbrev='Hybrid Demucs'  choose 5 result / 3 mechanism / 2 tradeoff / 3 scope / 2 own-name
+
+## result_sentences (top 30)
+[ 1] p.2     6510-  6708 score= 8.0 | For the first time, waveform domain methods surpassed spectrogram ones when considering the overall SDR (6.3 dB on MusDB), although its performance is still inferior on the other and vocals sources.
+[ 2] p.10   32527- 32645 score= 8.0 | We can first oberve the effect of fine tuning on a set of realistic remixes, which improves by 0.3 dB the SDR overall.
+[ 3] p.10   32767- 32948 score= 8.0 | The effect of the SVD penalty is more contrasted, with on overall gain of 0.1dB, mainly due to the improved vocals (+0.7 dB), but with a deterioration on the drums source (-0.4 dB).
+[ 4] p.10   31228- 31315 score= 7.0 | We reach an overall SDR of 7.64 dB, just 0.04 dB of the model submitted to MDX Track A.
+[ 5] p.10   32692- 32766 score= 7.0 | Using Exponential Moving Average on the weights improves the SDR by 0.2dB.
+[ 6] p.2     4781-  4919 score= 6.0 | Hybrid Demucs ranked 1st at the MDX competition when trained only on MusDB, with 7.32 dB of SDR, and 2nd with extra training data allowed.
+[ 7] p.2     5484-  5599 score= 6.0 | It was before the competition the best performing spectrogram architecture, with an average SDR of 6.0 dB on MusDB.
+[ 8] p.2     6075-  6186 score= 6.0 | However, those methods were lagging in term of quality, almost 2 dB behind their spectrogram based competitors.
+[ 9] p.7    22813- 22992 score= 6.0 | The new definition is simply defined as SDR = 10 log10 P n∥s(n)∥2 + ϵ P n∥s(n) −ˆs(n)∥2 + ϵ, (1) where s is the ground truth source, ˆs the estimated source, and n the time index.
+[10] p.3     9211-  9309 score= 5.0 | It contains 5 layers, which are going to reduce the number of time steps by a factor of 45 = 1024.
+[11] p.3     9817-  9937 score= 5.0 | Each layer reduces by a factor of 4 the number of frequencies, except for the 5th layer, which reduces by a factor of 8.
+[12] p.3    10113- 10302 score= 5.0 | The temporal and spectral representations are then summed before going through a shared encoder/decoder layer which further reduces by 2 the number of time steps (using a kernel size of 4).
+[13] p.4    13236- 13364 score= 5.0 | The input of the 5th layer has 8 frequency bins, which we reduce to 1 with a convolution with a kernel size of 8 and no padding.
+[14] p.6    18572- 18737 score= 5.0 | Stabilizing training We observed that Demucs training could be unstable, especially as we added more layers and increased the training set size with 150 extra songs.
+[15] p.7    21368- 21542 score= 5.0 | Realistic remix of tracks We achieved further gains, by fine tuning the models on a specifically crafted dataset, and with longer training samples (30 seconds instead of 10).
+[16] p.11   34492- 34719 score= 5.0 | Those changes allowed to achieve the first rank at the 2021 Sony Music DemiXing challenge, and translated into strong improvements of the overall quality and absence of bleeding between sources as measured by human evaluations.
+[17] p.2     6908-  6963 score= 4.0 | (2019), but suffered from more artifacts and lower SDR.
+[18] p.11   34185- 34237 score= 4.0 | On the MusDB HQ benchark, the gain is around 1.4 dB.
+[19] p.8    26115- 26351 score= 3.0 | Method All Drums Bass Other Vocals Hybrid Demucs 8.11 8.85 8.86 5.98 8.76 KUIELAB-MDX-Net 7.37 7.55 7.50 5.53 8.89 AudioShake 8.33 8.66 8.34 6.51 9.79 Results on MusDB We show on Table 3 the SDR metrics as measured on the MusDB dataset.
+[20] p.9    27882- 27978 score= 3.0 | Table 3: Comparison on the MusDB (HQ for Hybrid Demucs) test set, using the original SDR metric.
+[21] p.10   31889- 32061 score= 3.0 | Table 6: Comparison on the MusDB HQ test set, using the original SDR metric of different bags of models, as well as with the original Demucs v2 model retrained on MusDB HQ.
+[22] p.2     4404-  4651 score= 2.0 | We bring other improvements to the architecture, namely compressed residual branches comprising dilated convolutions (Yu and Koltun, 2016), LSTM (Hochreiter and Schmidhuber, 1997) and attention (Vaswani et al., 2017) with a focus on local content.
+[23] p.6    19739- 19926 score= 2.0 | While previous work used the power method iterative procedure, we obtained better and faster approximations of the largest singular value using a low rank SVD method (Halko et al., 2011).
+[24] p.8    26615- 26793 score= 2.0 | Interestingly, the best performance on the Vocals source is also achieved by ResUNetDecouple+ (Kong et al., 2021), which uses a novel complex modulation of the input spectrogram.
+[25] p.10   30930- 31060 score= 2.0 | For fairness, we evaluate each model twice with a random shift, which is known to improve the performance (Défossez et al., 2019).
+[26] p.12   36537- 36702 score= 2.0 | Poconet: Better speech enhancement with frequency-positional embeddings, semi-supervised conversational data, and biased loss. arXiv preprint arXiv:2008.04470, 2020.
+[27] p.13   40982- 41102 score= 2.0 | Spectral norm regularization for improving the generalizability of deep learning. arXiv preprint arXiv:1705.10941, 2017.
+[28] p.1      801-  1238 score= 1.0 | Overall, a 1.4 dB improvement of the Signal-To-Distortion (SDR) was observed across all sources as measured on the MusDB HQ dataset (Rafii et al., 2019), an improvement confirmed by human subjective evaluation, with an overall quality rated at 2.83 out of 5 (2.36 for the non hybrid Demucs), and absence of contamination at 3.04 (against 2.37 for the non hybrid Demucs and 2.44 for the second ranking model submitted at the competition).
+[29] p.2     5097-  5179 score= 1.0 | It uses multi-channel Wiener filtering (Nugraha et al., 2016) to reduce artifacts.
+
+## mechanism_or_caption (top 30)
+[ 1] p.1      654-   800 score= 5.0 | This architecture also comes with additional improvements, such as compressed residual branches, local attention or singular value regularization.
+[ 2] p.2     5352-  5483 score= 5.0 | D3Net (Takahashi and Mitsufuji, 2020) is another architecture, based on dilated convolutions connected with dense skip connections.
+[ 3] p.2     5484-  5599 score= 5.0 | It was before the competition the best performing spectrogram architecture, with an average SDR of 6.0 dB on MusDB.
+[ 4] p.2     7189-  7344 score= 5.0 | Architecture In this Section we present the structure of Hybrid Demucs, as well as the other additions that were added to the original Demucs architecture.
+[ 5] p.3     7755-  7955 score= 5.0 | Each encoder layer is composed of a convolution with a kernel size of 8, stride of 4 and doubling the number of channels (except for the first layer, which sets it to a fix value, typically 48 or 64).
+[ 6] p.3     8702-  8903 score= 5.0 | In order to limit the impact of aliasing from the outermost layers, the input audio is upsampled by a factor of 2 before entering the encoder, and downsampled by a factor of 2 when leaving the decoder.
+[ 7] p.3     8904-  9042 score= 5.0 | Hybrid Demucs Overall architecture Hybrid Demucs extends the original architecture with multi-domain analysis and prediction capabilities.
+[ 8] p.3     9310-  9452 score= 5.0 | Compared with the original architecture, all ReLU activations are replaced by Gaussian Error Linear Units (GELU) (Hendrycks and Gimpel, 2016).
+[ 9] p.3     9565-  9679 score= 5.0 | Notice that the number of time steps immediately matches that of the output of the encoder of the temporal branch.
+[10] p.3     9938- 10112 score= 5.0 | After being processed by the spectral encoder, the signal has only one “frequency” left, and the same number of channels and sample rate as the output of the temporal branch.
+[11] p.3    10113- 10302 score= 5.0 | The temporal and spectral representations are then summed before going through a shared encoder/decoder layer which further reduces by 2 the number of time steps (using a kernel size of 4).
+[12] p.3    10642- 10863 score= 5.0 | Due to this overall design, the model is free to use whichever representation is most conveniant for different parts of the signal, even within one source, and can freely share information between the two representations.
+[13] p.4    12586- 12709 score= 5.0 | The input waveform is processed both through a temporal encoder, and first through the STFT followed by a spectral encoder.
+[14] p.5    14957- 15169 score= 5.0 | Compressed residual branches The original Demucs encoder layer is composed of a convolution with kernel size of 8 and stride of 4, followed by a ReLU, and of a convolution with kernel size of 1 followed by a GLU.
+[15] p.5    15170- 15360 score= 5.0 | Between those two convolutions, we introduce two compressed residual branches, composed of dilated convolutions, and for the innermost layers, a biLSTM with limited span and local attention.
+[16] p.5    16069- 16301 score= 5.0 | For the 5th and 6th encoder layers, long range context is processed through a local attention layer (see definition hereafter) as well as a biLSTM with 2 layers, inserted with a skip connection, and with a maximum span of 200 steps.
+[17] p.5    17151- 17316 score= 5.0 | Formally, the attention weights from position i to position j is given by wi,j = softmax(QT i Kj − 4 X k=1 kβi,k|i −j|) where Qi are the queries and Kj are the keys.
+[18] p.5    17435- 17586 score= 5.0 | Having multiple βi,k with different weights k allows the network to efficiently reduce its receptive field without requiring βi,k to take large values.
+[19] p.6    18738- 18898 score= 5.0 | Loading the model just before its divergence point, we realized that the weights for the innermost encoder and decoder layers would get very large eigen values.
+[20] p.6    18899- 19057 score= 5.0 | A first solution is to use group normalization (with 4 groups) just after the non residual convolutions for the layers 5 and 6 of the encoder and the decoder.
+[21] p.8    24102- 24235 score= 5.0 | For details on the exact architecture and hyper-parameter used, we refer the reader to our Github repository facebookresearch/demucs.
+[22] p.8    25224- 25363 score= 5.0 | We also report for track A the metrics for the Demucs architecture improved with the residual branches, but without the spectrogram branch.
+[23] p.8    25568- 25729 score= 5.0 | On Track B, we notice again that the Hybrid Demucs architecture is very strong on the Drums and Bass source, while lagging behind on the Other and Vocals source.
+[24] p.9    27788- 27881 score= 5.0 | The Hybrid Demucs architecture however reduces by a large amount bleeding across all sources.
+[25] p.10   32414- 32526 score= 5.0 | We start from a time only improved Demucs, e.g. trained with residual branches, local attention and svd penalty.
+[26] p.10   32949- 33061 score= 5.0 | Finally, removing the LSTM or the local attention in the residual branches lead to a strong decrease of the SDR.
+[27] p.10   33062- 33164 score= 5.0 | Interestingly, the local attention is the most important, despite the absence of positional embedding.
+[28] p.11   33483- 33586 score= 5.0 | The base model is a time only improved Demucs, with local attention, residual branches and svd penalty.
+[29] p.11   34238- 34491 score= 5.0 | Those changes include compressed residual branches with local attention and chunked biLSTM, and most importantly, a novel hybrid spectrogram/temporal domain U-Net structure, with parallel temporal and spectrogram branches, that merge into a common core.
+[30] p.11   34720- 34927 score= 5.0 | For all its gain, one limitation of our approach is the increased complexity of the U-Net encoder/decoder, requiring careful alignmement of the temporal and spectral signals through well shaped convolutions.
+
+## tradeoff_or_condition (top 30)
+[ 1] p.2     6075-  6186 score= 5.5 | However, those methods were lagging in term of quality, almost 2 dB behind their spectrogram based competitors.
+[ 2] p.2     6510-  6708 score= 5.5 | For the first time, waveform domain methods surpassed spectrogram ones when considering the overall SDR (6.3 dB on MusDB), although its performance is still inferior on the other and vocals sources.
+[ 3] p.7    22460- 22594 score= 5.5 | In order to limit artifacts, we only allow two stems to blend if they require less than 3 semi-tones of shift and 15% of tempo change.
+[ 4] p.1     3099-  3193 score= 4.5 | However, this would only hold true in the limit of having an infinite amount of training data.
+[ 5] p.2     5784-  5921 score= 4.5 | It is also single-target, however its weights are shared across targets, using a weight modulation mechanism to select a specific source.
+[ 6] p.2     6964-  7188 score= 4.5 | To the best of our knowledge, no other work has studied true end-to-end hybrid source separation, although other teams in the MDX competition used model blending from different domains as a simpler post-training alternative.
+[ 7] p.8    23953- 24101 score= 4.5 | Note that a mix of Hybrid models using CaC or real masking were used, mostly because it was too costly to reevaluate all models for the competition.
+[ 8] p.9    27552- 27689 score= 4.5 | We observe strong improvements over the original Demucs, although we observe some regression on the bass source when considering quality.
+[ 9] p.9    27788- 27881 score= 4.5 | The Hybrid Demucs architecture however reduces by a large amount bleeding across all sources.
+[10] p.10   31736- 31888 score= 4.5 | Note however that when training with extra training data, e.g. for the MDX Track B models, the hybrid models were always better than the time only ones.
+[11] p.11   34720- 34927 score= 4.5 | For all its gain, one limitation of our approach is the increased complexity of the U-Net encoder/decoder, requiring careful alignmement of the temporal and spectral signals through well shaped convolutions.
+[12] p.1     2607-  2884 score= 2.5 | Most of those methods will perform some kind of learnt time-frequency analysis in its first layers through convolutions, such as Demucs and Conv-TasNet (Luo and Mesgarani, 2019), although some will not rely at all on convolutional layers, like Dual-Path RNN (Luo et al., 2020).
+[13] p.5    17655- 17810 score= 2.5 | Interestingly, a similar idea has been developed in NLP (Press et al., 2021), although with a fixed penalty rather than a dynamic and learnt one done here.
+[14] p.4    13980- 14038 score= 0.5 | This however turned out more complex for a similar result.
+
+## scope_statements (top 30)
+[ 1] p.1     3194-  3296 score= 5.0 | With a constrained dataset, such as the 100 songs of MusDB, inductive bias can play an important role.
+[ 2] p.2     6510-  6708 score= 5.0 | For the first time, waveform domain methods surpassed spectrogram ones when considering the overall SDR (6.3 dB on MusDB), although its performance is still inferior on the other and vocals sources.
+[ 3] p.3     9310-  9452 score= 5.0 | Compared with the original architecture, all ReLU activations are replaced by Gaussian Error Linear Units (GELU) (Hendrycks and Gimpel, 2016).
+[ 4] p.4    13004- 13152 score= 5.0 | Frequency-wise convolutions In the spectral branch, we use frequency-wise convolutions, dividing the number of frequency bins by 4 with every layer.
+[ 5] p.5    16069- 16301 score= 5.0 | For the 5th and 6th encoder layers, long range context is processed through a local attention layer (see definition hereafter) as well as a biLSTM with 2 layers, inserted with a skip connection, and with a maximum span of 200 steps.
+[ 6] p.5    16540- 16709 score= 5.0 | Finally, and for all layers, a final convolution with a kernel size of 1 outputs twice as many channels as the input dimension of the residual branch, followed by a GLU.
+[ 7] p.7    21085- 21279 score= 5.0 | For Track B, we additionally trained using 150 tracks for an internal dataset, and repurpose the test set of MusDB as training data, keeping only the original validation set for model selection.
+[ 8] p.7    21368- 21542 score= 5.0 | Realistic remix of tracks We achieved further gains, by fine tuning the models on a specifically crafted dataset, and with longer training samples (30 seconds instead of 10).
+[ 9] p.7    23226- 23365 score= 5.0 | The evaluation on the MusDB test set follows the traditional median across the songs of the median over all 1 second segments of each song.
+[10] p.10   30420- 30533 score= 5.0 | All four models were trained for 600 epochs, using the SVD penalty and exponential moving average on the weights.
+[11] p.1      244-   348 score= 4.0 | In partnership with Abstract Source separation models either work on the spectrogram or waveform domain.
+[12] p.1      349-   517 score= 4.0 | In this work, we show how to perform end-to-end hybrid source separation, letting the model decide which domain is best suited for each source, and even combining both.
+[13] p.2     4652-  4780 score= 4.0 | We measure the impact of those changes on the MusDB benchmark and on the MDX hidden test set, as well as subjective evaluations.
+[14] p.2     5784-  5921 score= 4.0 | It is also single-target, however its weights are shared across targets, using a weight modulation mechanism to select a specific source.
+[15] p.2     6964-  7188 score= 4.0 | To the best of our knowledge, no other work has studied true end-to-end hybrid source separation, although other teams in the MDX competition used model blending from different domains as a simpler post-training alternative.
+[16] p.3     8904-  9042 score= 4.0 | Hybrid Demucs Overall architecture Hybrid Demucs extends the original architecture with multi-domain analysis and prediction capabilities.
+[17] p.5    14778- 14956 score= 4.0 | In all cases, we differentiably transform the spectrogram branch output to a waveform, summed to the waveform branch output, and the final loss is applied in the waveform domain.
+[18] p.5    15617- 15754 score= 4.0 | Inside a residual branch, all convolutions are with respect to the time dimension, and different frequency bins are processed separately.
+[19] p.5    17435- 17586 score= 4.0 | Having multiple βi,k with different weights k allows the network to efficiently reduce its receptive field without requiring βi,k to take large values.
+[20] p.6    19058- 19216 score= 4.0 | Using normalization on all layers deteriorates performance, but using it only on the innermost layers seems to stabilize training without hurting performance.
+[21] p.7    21543- 21700 score= 4.0 | This dataset was built by combining stems from separate tracks, while respecting a number of conditions, in particular beat matching and pitch compatibility.
+[22] p.7    21701- 21918 score= 4.0 | Note that training from scratch on this dataset led to worse performance, likely because the model could rely too much on melodic structure, while random remixing forces the model to separate without this information.
+[23] p.7    23124- 23225 score= 4.0 | Note that when using nSDR on the MDX test set, the metric is defined as the average across all songs.
+[24] p.8    23953- 24101 score= 4.0 | Note that a mix of Hybrid models using CaC or real masking were used, mostly because it was too costly to reevaluate all models for the competition.
+[25] p.9    27370- 27477 score= 4.0 | All subjects have a strong experience with music (amateur and professional musicians, sound engineers etc).
+[26] p.9    27788- 27881 score= 4.0 | The Hybrid Demucs architecture however reduces by a large amount bleeding across all sources.
+[27] p.10   29991- 30205 score= 4.0 | The training grids for all the models presented in this section can be found on GitHub repository facebookresearch/demucs, in the file demucs/grids/repro.py, and demucs/grids/repro_ ft.py for the fine tuned models.
+[28] p.10   30682- 30793 score= 4.0 | The predictions of the four models are averaged into the final prediction, with equal weights over all sources.
+[29] p.10   30794- 30929 score= 4.0 | As a first ablation, we also form one bag composed of the two time domain only models, and another bag with the two hybrid models only.
+[30] p.10   31441- 31537 score= 4.0 | We still decided to use the same weights over all sources for each type of model for simplicity.
+
+## own_name_sentences (top 30)
+[ 1] p.11   34720- 34927 score= 4.5 | For all its gain, one limitation of our approach is the increased complexity of the U-Net encoder/decoder, requiring careful alignmement of the temporal and spectral signals through well shaped convolutions.

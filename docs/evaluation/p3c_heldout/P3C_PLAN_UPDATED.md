@@ -147,14 +147,28 @@
 | 定性 | **v6 单侧 primary-stable；cross-profile-unstable（预期）**：v2 冻结定义没有 central absent number 规则，落 partial 是规则缺失导致的预期差异，不是构造失败，也不是判官误判 | `U_PILOT_REPORT_V34.md` §7.2、§10 |
 | 边界 | 不凭 v6 单侧扩量；不改 v6/v2 冻结 prompt；不并入 provisional gold；U 类规模不预设凑满 15 | `U_PILOT_REPORT_V34.md` §8 |
 
-### 2.8 v3.5 规划（未开始）
+### 2.8 v3.5 规划（2026-11-22 已预注册，本节转为历史记录）
+
+> **更新**：路线 1（v6 单口径）已定；正式结构与门禁见 `docs/evaluation/p3c_heldout_v35/P3C_PLAN_V35.md`、`GATE_POLICY_V35.json`。实际结构为 **180 = V100 + N80（natural 40 + hardcase 40：P 24 / U 12 / alias_control 4）**，不设 15 条重建控制进门禁。下表保留 2026-11-22 之前的规划记录，不再作为执行口径；实际执行见 §2.9。
 
 | 项 | 内容 | 状态 |
 |---|---|---|
-| 待决策 | U gold 口径：v6 单口径 vs 双判一致/AI 双标共识（后者需先做 profile 对齐评审） | **未开始** |
-| 待规划 | 规模：U 类 10–12、是否补 40 natural、N 是否维持 80；新种子须 fresh held-out，pilot 素材只作模板不复用 | **未开始** |
-| 待确认 | v3.4 provisional gold 是否升 effective（等用户一次性人工复核）；v2 unsupported 边界是否进对齐评审 | **未开始** |
-| 路径 | 定口径 → 新种子建候选包（100 V + 15 P + 15 重建 + 10–12 U + 40 natural 配额待评审）→ 预注册门禁 → 双路 AI 标注/裁决 → 跑 v6+v2 → provisional 报告 | **未开始**；决策树见 `P3C_HANDOFF.md` §8 |
+| 待决策 | U gold 口径：v6 单口径 vs 双判一致/AI 双标共识（后者需先做 profile 对齐评审） | **已定：路线 1 / v6 单口径** |
+| 待规划 | 规模：U 类 10–12、是否补 40 natural、N 是否维持 80；新种子须 fresh held-out，pilot 素材只作模板不复用 | **已定并执行：180 = V100 + N80** |
+| 待确认 | v3.4 provisional gold 是否升 effective（等用户一次性人工复核）；v2 unsupported 边界是否进对齐评审 | **v3.4 仍 provisional；v2 不进对齐评审** |
+| 路径 | 定口径 → 新种子建候选包 → 预注册门禁 → 双路 AI 标注/裁决 → 跑 v6+v2 → provisional 报告 | **P1–P6 完成；用户验收 provisional PASS**；见 §2.9 |
+
+### 2.9 v3.5 执行（P1–P6 完成）
+
+| 阶段 | 状态 | 证据 |
+|---|---|---|
+| P1 种子 | **完成**：12 篇 / 180 锚点；286 checks / 0 fail；许可 12/12；姊妹篇 12/12 | `seeds_v35.json`、`seed_selfcheck_v35.json`、`SISTER_REVIEW_V35.md` |
+| P2 建包 | **完成**：180 = V100 + N80；机械 QA `passed=true`；U 编造数字 12/12 `paper_count=0` | `packet.json`（sha `b93ae5…f151d9`）、`qa_report_v35.json` |
+| P3 标注 | **完成**：A/B 一致 74/80；6 条 C 裁决；gold 44/23/13；满足最小类计数 35/20/10 | `labels_ai_consensus_v35.json`、`PACKET_QA_V35.md` |
+| P4 判官 | **完成**：A_v6 7 请求 / 73,309 tokens；A_v2 7 请求 / 68,120 tokens；A_v6 75/80、κ 0.8952、BA 0.9191；A_v2 失败 unsupported_recall + BA | `judge_A_v6_v35_packet.json`、`judge_A_v2_v35_packet.json`、`score_v35.json` |
+| P5 门禁 | **完成**：`overall_status=PASS`；A_v6 五项全过；class counts 44/23/13；coverage/hash/secret 全过 | `gate_eval_v35.json` |
+| P6 报告 | **完成**：provisional PASS；明确 AI gold 非人工、不可与 v3.3 等价、`effective=false`；两条 StarCoder 回指歧义单列 addendum | `PROVISIONAL_RESULT_V35.md`、`GOLD_AUDIT_ADDENDUM_V35.md` |
+| 用户验收 | **完成（2026-11-22）**：用户审验 80 条 AI 标注并确认正确，接受 A_v6 provisional PASS；gold 字节未改；`effective=false` 仍按 policy | `USER_REVIEW_V35.json`、`gate_eval_v35.json` acceptance |
 
 ---
 
@@ -172,6 +186,6 @@
 | 8 | v3.4 provisional AI gold 批次 | 已完成 / provisional PASS | `p3c_heldout_v34/`：`labels_ai_consensus_v34.json`（45/20/15）、`gate_eval_v34.json`、`PROVISIONAL_RESULT_V34.md`、`CONSTRUCTION_DEFECT_AUDIT_V34.md` |
 | 9 | repair pilot（P/U 拆分） | 已完成 / PILOT_ONLY | `work/repair_pilot/`：`pilot_packet.json`（130）、`PILOT_REPORT_V34.md`、`pilot_score.json` |
 | 10 | U pilot（central absent number） | 已完成 / PILOT_ONLY；v6 单侧 primary-stable | `work/repair_pilot/u_pilot/`：`u_pilot_packet.json`（8）、`U_PILOT_REPORT_V34.md`、`u_score.json` |
-| 11 | v3.5 规划 | 未开始 | 待决策 U gold 口径、规模种子、effective 升级、profile 对齐评审；决策树见 `P3C_HANDOFF.md` §8 |
+| 11 | v3.5 执行 | **P1–P6 完成；provisional PASS** | `docs/evaluation/p3c_heldout_v35/`：`packet.json`（sha `b93ae5…f151d9`）、`labels_ai_consensus_v35.json`（44/23/13）、`gate_eval_v35.json`（A_v6 全过）、`PROVISIONAL_RESULT_V35.md`；`GOLD_AUDIT_ADDENDUM_V35.md` 单列两条 StarCoder entity swap |
 
 > 备注：表中「已完成」指该阶段产物与结论已落档冻结；不代表对应门禁已通过。v3.3 为 `PROBE_ONLY` 收口，v3.4 为 provisional `PASS`（非人工 gold 验收），两者均不构成 `report_citation_support` 升级为 `MEASURED` 的最终结论。

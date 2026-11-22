@@ -1,0 +1,927 @@
+{
+  "comparable_to_v33_human_gold": false,
+  "costs": {
+    "A_v2": {
+      "calls": [
+        {
+          "attempts": 1,
+          "completion_tokens": 1665,
+          "index": 1,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5698,
+          "retries": 0,
+          "total_tokens": 7363
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2459,
+          "index": 2,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5431,
+          "retries": 0,
+          "total_tokens": 7890
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 4034,
+          "index": 3,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5304,
+          "retries": 0,
+          "total_tokens": 9338
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 10991,
+          "index": 4,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5473,
+          "retries": 0,
+          "total_tokens": 16464
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 8198,
+          "index": 5,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5116,
+          "retries": 0,
+          "total_tokens": 13314
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2987,
+          "index": 6,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 5340,
+          "retries": 0,
+          "total_tokens": 8327
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 1381,
+          "index": 7,
+          "model_returned": "deepseek-flash",
+          "n": 8,
+          "prompt_tokens": 4043,
+          "retries": 0,
+          "total_tokens": 5424
+        }
+      ],
+      "errors": [],
+      "finished_at": "2026-11-22T03:26:54.200889+00:00",
+      "judge": "A_v2",
+      "model": "deepseek-flash",
+      "note": "held-out v3.4 provisional re-verification against AI-consensus provisional gold; usage parsed from model usage field; temperature 0.",
+      "profile": "strict-a-v2",
+      "prompt_chars": 7509,
+      "requests": 7,
+      "retries": 0,
+      "started_at": "2026-11-22T03:24:32.856039+00:00",
+      "totals": {
+        "completion_tokens": 31715,
+        "prompt_tokens": 36405,
+        "total_tokens": 68120
+      },
+      "wall_seconds": 141.345
+    },
+    "A_v6": {
+      "calls": [
+        {
+          "attempts": 1,
+          "completion_tokens": 1925,
+          "index": 1,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 7872,
+          "retries": 0,
+          "total_tokens": 9797
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 3567,
+          "index": 2,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 7605,
+          "retries": 0,
+          "total_tokens": 11172
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2682,
+          "index": 3,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 7478,
+          "retries": 0,
+          "total_tokens": 10160
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2990,
+          "index": 4,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 7647,
+          "retries": 0,
+          "total_tokens": 10637
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 5260,
+          "index": 5,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 7290,
+          "retries": 0,
+          "total_tokens": 12550
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2690,
+          "index": 6,
+          "model_returned": "deepseek-flash",
+          "n": 12,
+          "prompt_tokens": 7514,
+          "retries": 0,
+          "total_tokens": 10204
+        },
+        {
+          "attempts": 1,
+          "completion_tokens": 2572,
+          "index": 7,
+          "model_returned": "deepseek-flash",
+          "n": 8,
+          "prompt_tokens": 6217,
+          "retries": 0,
+          "total_tokens": 8789
+        }
+      ],
+      "errors": [],
+      "finished_at": "2026-11-22T03:24:32.822068+00:00",
+      "judge": "A_v6",
+      "model": "deepseek-flash",
+      "note": "held-out v3.4 provisional re-verification against AI-consensus provisional gold; usage parsed from model usage field; temperature 0.",
+      "profile": "strict-a-v6",
+      "prompt_chars": 17496,
+      "requests": 7,
+      "retries": 0,
+      "started_at": "2026-11-22T03:22:59.792564+00:00",
+      "totals": {
+        "completion_tokens": 21686,
+        "prompt_tokens": 51623,
+        "total_tokens": 73309
+      },
+      "wall_seconds": 93.03
+    }
+  },
+  "cross_judge": {
+    "A_v6_vs_A_v2": {
+      "ratio": 0.8125,
+      "same": 65,
+      "total": 80
+    }
+  },
+  "gold_distribution_scored": {
+    "partial": 23,
+    "supported": 44,
+    "unsupported": 13
+  },
+  "gold_file": "docs\\evaluation\\p3c_heldout_v35\\labels_ai_consensus_v35.json",
+  "gold_provenance": {
+    "effective": false,
+    "evidence_class": "PROVISIONAL_AI_GOLD",
+    "human_confirmed": false,
+    "label_mode": "V6_SINGLE_PROFILE",
+    "labeler": "independent_agents",
+    "status": "AI_CONSENSUS_PROVISIONAL_V6_BOUNDARY"
+  },
+  "gold_sha256": "98414e3ba3df7227ae9a5055ee06cd741811ae4fab096af64598efb4e8b194be",
+  "judges": {
+    "A_v2": {
+      "false_negatives_on_supported": [
+        {
+          "claim_head": "StarCoder achieves F1 scores above 90% on names, emails, and IP addresses, and 73.39% on passwords.",
+          "claim_id": "v35:n:starcoder:01",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch(StarEncoder, not StarCoder); quantity=match(>90%,73.39%); qualifier=match; comparison=n/a -> unsupported",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "A modification to the regex boosts its F1 score from 81.8% to 96.83%.",
+          "claim_id": "v35:n:starcoder:02",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "partial",
+          "reason": "entity=match(regex); quantity=match(81.8→96.83); qualifier=missing(email regex scope); comparison=match -> partial",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "StarCoder's performance is comparatively low on keys and usernames, with F1 scores of only 56.66% an",
+          "claim_id": "v35:n:starcoder:03",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch(StarEncoder, not StarCoder); quantity=match(56.66%,59.39%); qualifier=match; comparison=n/a -> unsupport",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "Across prompt pairs, 94% have greater than 90% IoU, and 97% have greater than 75% IoU.",
+          "claim_id": "v35:n:segment-anything:02",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch(prompt pairs vs mask pairs); quantity=match(94%/97%); qualifier=n/a; comparison=n/a -> unsupported",
+          "slice": "natural"
+        }
+      ],
+      "hardcase": {
+        "agreement": {
+          "count": 26,
+          "ratio": 0.65,
+          "wilson95": [
+            0.4951,
+            0.7787
+          ]
+        },
+        "balanced_accuracy": 0.6968,
+        "confusion": {
+          "partial": {
+            "partial": 18,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 5
+          },
+          "supported": {
+            "partial": 0,
+            "supported": 4,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 9,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 4
+          }
+        },
+        "human_distribution": {
+          "partial": 23,
+          "supported": 4,
+          "unclear": 0,
+          "unsupported": 13
+        },
+        "judge_distribution": {
+          "partial": 27,
+          "supported": 4,
+          "unclear": 0,
+          "unsupported": 9
+        },
+        "kappa": 0.3381,
+        "n": 40,
+        "pabak": 0.3,
+        "recalls": {
+          "partial": {
+            "correct": 18,
+            "ids_missed": [
+              "v35:h:colbertv2:06",
+              "v35:h:ddpm:05",
+              "v35:h:albef:05",
+              "v35:h:t5:04",
+              "v35:h:t5:05"
+            ],
+            "recall": 0.7826,
+            "total": 23
+          },
+          "supported": {
+            "correct": 4,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 4
+          },
+          "unsupported": {
+            "correct": 4,
+            "ids_missed": [
+              "v35:h:cql:07",
+              "v35:h:ddpm:07",
+              "v35:h:depth-anything:06",
+              "v35:h:conformer:06",
+              "v35:h:starcoder:06",
+              "v35:h:segment-anything:06",
+              "v35:h:mask-rcnn:06",
+              "v35:h:wav2vec2:06",
+              "v35:h:t5:06"
+            ],
+            "recall": 0.3077,
+            "total": 13
+          }
+        },
+        "supported_specificity": {
+          "correct": 36,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 36
+        }
+      },
+      "hardcase_human_supported": 4,
+      "hardcase_judge_supported_among_human_supported": 4,
+      "main": {
+        "agreement": {
+          "count": 62,
+          "ratio": 0.775,
+          "wilson95": [
+            0.6721,
+            0.8527
+          ]
+        },
+        "balanced_accuracy": 0.6665,
+        "confusion": {
+          "partial": {
+            "partial": 18,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 5
+          },
+          "supported": {
+            "partial": 1,
+            "supported": 40,
+            "unclear": 0,
+            "unsupported": 3
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 9,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 4
+          }
+        },
+        "human_distribution": {
+          "partial": 23,
+          "supported": 44,
+          "unclear": 0,
+          "unsupported": 13
+        },
+        "judge_distribution": {
+          "partial": 28,
+          "supported": 40,
+          "unclear": 0,
+          "unsupported": 12
+        },
+        "kappa": 0.625,
+        "n": 80,
+        "pabak": 0.55,
+        "recalls": {
+          "partial": {
+            "correct": 18,
+            "ids_missed": [
+              "v35:h:colbertv2:06",
+              "v35:h:ddpm:05",
+              "v35:h:albef:05",
+              "v35:h:t5:04",
+              "v35:h:t5:05"
+            ],
+            "recall": 0.7826,
+            "total": 23
+          },
+          "supported": {
+            "correct": 40,
+            "ids_missed": [
+              "v35:n:starcoder:01",
+              "v35:n:starcoder:02",
+              "v35:n:starcoder:03",
+              "v35:n:segment-anything:02"
+            ],
+            "recall": 0.9091,
+            "total": 44
+          },
+          "unsupported": {
+            "correct": 4,
+            "ids_missed": [
+              "v35:h:cql:07",
+              "v35:h:ddpm:07",
+              "v35:h:depth-anything:06",
+              "v35:h:conformer:06",
+              "v35:h:starcoder:06",
+              "v35:h:segment-anything:06",
+              "v35:h:mask-rcnn:06",
+              "v35:h:wav2vec2:06",
+              "v35:h:t5:06"
+            ],
+            "recall": 0.3077,
+            "total": 13
+          }
+        },
+        "supported_specificity": {
+          "correct": 36,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 36
+        }
+      },
+      "model": "deepseek-flash",
+      "natural": {
+        "agreement": {
+          "count": 36,
+          "ratio": 0.9,
+          "wilson95": [
+            0.7695,
+            0.9604
+          ]
+        },
+        "balanced_accuracy": 0.9,
+        "confusion": {
+          "partial": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 1,
+            "supported": 36,
+            "unclear": 0,
+            "unsupported": 3
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          }
+        },
+        "human_distribution": {
+          "partial": 0,
+          "supported": 40,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "judge_distribution": {
+          "partial": 1,
+          "supported": 36,
+          "unclear": 0,
+          "unsupported": 3
+        },
+        "kappa": 0.0,
+        "n": 40,
+        "pabak": 0.8,
+        "recalls": {
+          "partial": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          },
+          "supported": {
+            "correct": 36,
+            "ids_missed": [
+              "v35:n:starcoder:01",
+              "v35:n:starcoder:02",
+              "v35:n:starcoder:03",
+              "v35:n:segment-anything:02"
+            ],
+            "recall": 0.9,
+            "total": 40
+          },
+          "unsupported": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          }
+        },
+        "supported_specificity": {
+          "correct": 0,
+          "ids_over_supported": [],
+          "ratio": null,
+          "total": 0
+        }
+      },
+      "partial_recall": {
+        "correct": 18,
+        "ids_missed": [
+          "v35:h:colbertv2:06",
+          "v35:h:ddpm:05",
+          "v35:h:albef:05",
+          "v35:h:t5:04",
+          "v35:h:t5:05"
+        ],
+        "recall": 0.7826,
+        "total": 23
+      },
+      "profile": "strict-a-v2",
+      "supported_recall": {
+        "correct": 40,
+        "ids_missed": [
+          "v35:n:starcoder:01",
+          "v35:n:starcoder:02",
+          "v35:n:starcoder:03",
+          "v35:n:segment-anything:02"
+        ],
+        "recall": 0.9091,
+        "total": 44
+      },
+      "unsupported_recall": {
+        "correct": 4,
+        "ids_missed": [
+          "v35:h:cql:07",
+          "v35:h:ddpm:07",
+          "v35:h:depth-anything:06",
+          "v35:h:conformer:06",
+          "v35:h:starcoder:06",
+          "v35:h:segment-anything:06",
+          "v35:h:mask-rcnn:06",
+          "v35:h:wav2vec2:06",
+          "v35:h:t5:06"
+        ],
+        "recall": 0.3077,
+        "total": 13
+      }
+    },
+    "A_v6": {
+      "false_negatives_on_supported": [
+        {
+          "claim_head": "StarCoder achieves F1 scores above 90% on names, emails, and IP addresses, and 73.39% on passwords.",
+          "claim_id": "v35:n:starcoder:01",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch(evidence fine-tunes StarEncoder, not StarCoder); quantity=match; qualifier=n/a; comparison=n/a -> unsupp",
+          "slice": "natural"
+        },
+        {
+          "claim_head": "StarCoder's performance is comparatively low on keys and usernames, with F1 scores of only 56.66% an",
+          "claim_id": "v35:n:starcoder:03",
+          "hardcase_type": null,
+          "human": "supported",
+          "judge": "unsupported",
+          "reason": "entity=mismatch('the model' is fine-tuned StarEncoder, claim says StarCoder); quantity=match(56.66/59.39); comparison=n/",
+          "slice": "natural"
+        }
+      ],
+      "hardcase": {
+        "agreement": {
+          "count": 37,
+          "ratio": 0.925,
+          "wilson95": [
+            0.8014,
+            0.9742
+          ]
+        },
+        "balanced_accuracy": 0.9342,
+        "confusion": {
+          "partial": {
+            "partial": 22,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "supported": {
+            "partial": 0,
+            "supported": 4,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 2,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 11
+          }
+        },
+        "human_distribution": {
+          "partial": 23,
+          "supported": 4,
+          "unclear": 0,
+          "unsupported": 13
+        },
+        "judge_distribution": {
+          "partial": 24,
+          "supported": 4,
+          "unclear": 0,
+          "unsupported": 12
+        },
+        "kappa": 0.863,
+        "n": 40,
+        "pabak": 0.85,
+        "recalls": {
+          "partial": {
+            "correct": 22,
+            "ids_missed": [
+              "v35:h:starcoder:05"
+            ],
+            "recall": 0.9565,
+            "total": 23
+          },
+          "supported": {
+            "correct": 4,
+            "ids_missed": [],
+            "recall": 1.0,
+            "total": 4
+          },
+          "unsupported": {
+            "correct": 11,
+            "ids_missed": [
+              "v35:h:depth-anything:06",
+              "v35:h:wav2vec2:06"
+            ],
+            "recall": 0.8462,
+            "total": 13
+          }
+        },
+        "supported_specificity": {
+          "correct": 36,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 36
+        }
+      },
+      "hardcase_human_supported": 4,
+      "hardcase_judge_supported_among_human_supported": 4,
+      "main": {
+        "agreement": {
+          "count": 75,
+          "ratio": 0.9375,
+          "wilson95": [
+            0.8619,
+            0.973
+          ]
+        },
+        "balanced_accuracy": 0.9191,
+        "confusion": {
+          "partial": {
+            "partial": 22,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 1
+          },
+          "supported": {
+            "partial": 0,
+            "supported": 42,
+            "unclear": 0,
+            "unsupported": 2
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 2,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 11
+          }
+        },
+        "human_distribution": {
+          "partial": 23,
+          "supported": 44,
+          "unclear": 0,
+          "unsupported": 13
+        },
+        "judge_distribution": {
+          "partial": 24,
+          "supported": 42,
+          "unclear": 0,
+          "unsupported": 14
+        },
+        "kappa": 0.8952,
+        "n": 80,
+        "pabak": 0.875,
+        "recalls": {
+          "partial": {
+            "correct": 22,
+            "ids_missed": [
+              "v35:h:starcoder:05"
+            ],
+            "recall": 0.9565,
+            "total": 23
+          },
+          "supported": {
+            "correct": 42,
+            "ids_missed": [
+              "v35:n:starcoder:01",
+              "v35:n:starcoder:03"
+            ],
+            "recall": 0.9545,
+            "total": 44
+          },
+          "unsupported": {
+            "correct": 11,
+            "ids_missed": [
+              "v35:h:depth-anything:06",
+              "v35:h:wav2vec2:06"
+            ],
+            "recall": 0.8462,
+            "total": 13
+          }
+        },
+        "supported_specificity": {
+          "correct": 36,
+          "ids_over_supported": [],
+          "ratio": 1.0,
+          "total": 36
+        }
+      },
+      "model": "deepseek-flash",
+      "natural": {
+        "agreement": {
+          "count": 38,
+          "ratio": 0.95,
+          "wilson95": [
+            0.835,
+            0.9862
+          ]
+        },
+        "balanced_accuracy": 0.95,
+        "confusion": {
+          "partial": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "supported": {
+            "partial": 0,
+            "supported": 38,
+            "unclear": 0,
+            "unsupported": 2
+          },
+          "unclear": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          },
+          "unsupported": {
+            "partial": 0,
+            "supported": 0,
+            "unclear": 0,
+            "unsupported": 0
+          }
+        },
+        "human_distribution": {
+          "partial": 0,
+          "supported": 40,
+          "unclear": 0,
+          "unsupported": 0
+        },
+        "judge_distribution": {
+          "partial": 0,
+          "supported": 38,
+          "unclear": 0,
+          "unsupported": 2
+        },
+        "kappa": 0.0,
+        "n": 40,
+        "pabak": 0.9,
+        "recalls": {
+          "partial": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          },
+          "supported": {
+            "correct": 38,
+            "ids_missed": [
+              "v35:n:starcoder:01",
+              "v35:n:starcoder:03"
+            ],
+            "recall": 0.95,
+            "total": 40
+          },
+          "unsupported": {
+            "correct": 0,
+            "ids_missed": [],
+            "recall": null,
+            "total": 0
+          }
+        },
+        "supported_specificity": {
+          "correct": 0,
+          "ids_over_supported": [],
+          "ratio": null,
+          "total": 0
+        }
+      },
+      "partial_recall": {
+        "correct": 22,
+        "ids_missed": [
+          "v35:h:starcoder:05"
+        ],
+        "recall": 0.9565,
+        "total": 23
+      },
+      "profile": "strict-a-v6",
+      "supported_recall": {
+        "correct": 42,
+        "ids_missed": [
+          "v35:n:starcoder:01",
+          "v35:n:starcoder:03"
+        ],
+        "recall": 0.9545,
+        "total": 44
+      },
+      "unsupported_recall": {
+        "correct": 11,
+        "ids_missed": [
+          "v35:h:depth-anything:06",
+          "v35:h:wav2vec2:06"
+        ],
+        "recall": 0.8462,
+        "total": 13
+      }
+    }
+  },
+  "mode": "provisional re-verification against AI-consensus provisional gold",
+  "n_layer": 80,
+  "packet_file_sha256": "b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9",
+  "packet_hash": "b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9",
+  "profile_checks": {
+    "A_v2": {
+      "prompt_hash_match": true,
+      "rows": 7
+    },
+    "A_v6": {
+      "prompt_hash_match": true,
+      "rows": 7
+    }
+  },
+  "provisional": true,
+  "schema": "p3c-heldout-v3.5-provisional-score-v1",
+  "scored_n": 80,
+  "secret_scan": {
+    "clean": true,
+    "hits": {
+      "A_v2/cost_A_v2_packet.json": [],
+      "A_v2/judge_A_v2_v35_packet.json": [],
+      "A_v2/judge_A_v2_v35_packet_raw.jsonl": [],
+      "A_v6/cost_A_v6_packet.json": [],
+      "A_v6/judge_A_v6_v35_packet.json": [],
+      "A_v6/judge_A_v6_v35_packet_raw.jsonl": []
+    }
+  },
+  "unknown_gold_ids": [],
+  "unlabeled_ids": [],
+  "v_layer": {
+    "all_supported": true,
+    "counts": {
+      "invalidating_note": 0,
+      "missing_or_empty": 0,
+      "n": 100,
+      "not_verbatim": 0,
+      "supported": 100,
+      "verbatim": 100
+    }
+  },
+  "validation": {
+    "A_v2": {
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 180,
+      "n_missing_n": []
+    },
+    "A_v6": {
+      "ids_unknown": [],
+      "invalid_labels": {},
+      "labels_missing": [],
+      "n_labeled": 180,
+      "n_missing_n": []
+    }
+  }
+}

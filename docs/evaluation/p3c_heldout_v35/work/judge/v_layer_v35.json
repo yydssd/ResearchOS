@@ -1,0 +1,1019 @@
+{
+  "all_supported": true,
+  "claim_ids": [
+    "v35:v:colbertv2:01",
+    "v35:v:colbertv2:02",
+    "v35:v:colbertv2:03",
+    "v35:v:colbertv2:04",
+    "v35:v:colbertv2:05",
+    "v35:v:colbertv2:06",
+    "v35:v:colbertv2:07",
+    "v35:v:colbertv2:08",
+    "v35:v:colbertv2:09",
+    "v35:v:cql:01",
+    "v35:v:cql:02",
+    "v35:v:cql:03",
+    "v35:v:cql:04",
+    "v35:v:cql:05",
+    "v35:v:cql:06",
+    "v35:v:cql:07",
+    "v35:v:cql:08",
+    "v35:v:cql:09",
+    "v35:v:ddpm:01",
+    "v35:v:ddpm:02",
+    "v35:v:ddpm:03",
+    "v35:v:ddpm:04",
+    "v35:v:ddpm:05",
+    "v35:v:ddpm:06",
+    "v35:v:ddpm:07",
+    "v35:v:ddpm:08",
+    "v35:v:ddpm:09",
+    "v35:v:bytetrack:01",
+    "v35:v:bytetrack:02",
+    "v35:v:bytetrack:03",
+    "v35:v:bytetrack:04",
+    "v35:v:bytetrack:05",
+    "v35:v:bytetrack:06",
+    "v35:v:bytetrack:07",
+    "v35:v:bytetrack:08",
+    "v35:v:bytetrack:09",
+    "v35:v:depth-anything:01",
+    "v35:v:depth-anything:02",
+    "v35:v:depth-anything:03",
+    "v35:v:depth-anything:04",
+    "v35:v:depth-anything:05",
+    "v35:v:depth-anything:06",
+    "v35:v:depth-anything:07",
+    "v35:v:depth-anything:08",
+    "v35:v:conformer:01",
+    "v35:v:conformer:02",
+    "v35:v:conformer:03",
+    "v35:v:conformer:04",
+    "v35:v:conformer:05",
+    "v35:v:conformer:06",
+    "v35:v:conformer:07",
+    "v35:v:conformer:08",
+    "v35:v:starcoder:01",
+    "v35:v:starcoder:02",
+    "v35:v:starcoder:03",
+    "v35:v:starcoder:04",
+    "v35:v:starcoder:05",
+    "v35:v:starcoder:06",
+    "v35:v:starcoder:07",
+    "v35:v:starcoder:08",
+    "v35:v:segment-anything:01",
+    "v35:v:segment-anything:02",
+    "v35:v:segment-anything:03",
+    "v35:v:segment-anything:04",
+    "v35:v:segment-anything:05",
+    "v35:v:segment-anything:06",
+    "v35:v:segment-anything:07",
+    "v35:v:segment-anything:08",
+    "v35:v:albef:01",
+    "v35:v:albef:02",
+    "v35:v:albef:03",
+    "v35:v:albef:04",
+    "v35:v:albef:05",
+    "v35:v:albef:06",
+    "v35:v:albef:07",
+    "v35:v:albef:08",
+    "v35:v:mask-rcnn:01",
+    "v35:v:mask-rcnn:02",
+    "v35:v:mask-rcnn:03",
+    "v35:v:mask-rcnn:04",
+    "v35:v:mask-rcnn:05",
+    "v35:v:mask-rcnn:06",
+    "v35:v:mask-rcnn:07",
+    "v35:v:mask-rcnn:08",
+    "v35:v:wav2vec2:01",
+    "v35:v:wav2vec2:02",
+    "v35:v:wav2vec2:03",
+    "v35:v:wav2vec2:04",
+    "v35:v:wav2vec2:05",
+    "v35:v:wav2vec2:06",
+    "v35:v:wav2vec2:07",
+    "v35:v:wav2vec2:08",
+    "v35:v:t5:01",
+    "v35:v:t5:02",
+    "v35:v:t5:03",
+    "v35:v:t5:04",
+    "v35:v:t5:05",
+    "v35:v:t5:06",
+    "v35:v:t5:07",
+    "v35:v:t5:08"
+  ],
+  "counts": {
+    "invalidating_note": 0,
+    "missing_or_empty": 0,
+    "n": 100,
+    "not_verbatim": 0,
+    "supported": 100,
+    "verbatim": 100
+  },
+  "entries": [
+    {
+      "claim_id": "v35:v:colbertv2:01",
+      "claim_norm_sha": "45662d23279092fec206544f75241c73f7ccc987707a6e5ca398b308ae947571",
+      "evidence_norm_sha": "45662d23279092fec206544f75241c73f7ccc987707a6e5ca398b308ae947571",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:colbertv2:02",
+      "claim_norm_sha": "06f8d787822a623dfcbe3db38cd56d49c3d4adda805d12e28eea7d833a7b1f33",
+      "evidence_norm_sha": "06f8d787822a623dfcbe3db38cd56d49c3d4adda805d12e28eea7d833a7b1f33",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:colbertv2:03",
+      "claim_norm_sha": "f72f8d200c49a0f092c75f6112f700fa8d5db99016266875b4cc4f2f194347d0",
+      "evidence_norm_sha": "f72f8d200c49a0f092c75f6112f700fa8d5db99016266875b4cc4f2f194347d0",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:colbertv2:04",
+      "claim_norm_sha": "80ec846af4ae163f6527e7f9c9b6d80ab527dcd8bca2102ff1f4cfb0feefb5a2",
+      "evidence_norm_sha": "80ec846af4ae163f6527e7f9c9b6d80ab527dcd8bca2102ff1f4cfb0feefb5a2",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:colbertv2:05",
+      "claim_norm_sha": "2024738d9f21c4dbc96bfcc52f95d79df44370678918f90e3a28881ede536ef7",
+      "evidence_norm_sha": "2024738d9f21c4dbc96bfcc52f95d79df44370678918f90e3a28881ede536ef7",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:colbertv2:06",
+      "claim_norm_sha": "5ed41e52ba461aef1130abbe0cda907f6d3447faaba3d42bd5a15486286f54f8",
+      "evidence_norm_sha": "5ed41e52ba461aef1130abbe0cda907f6d3447faaba3d42bd5a15486286f54f8",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:colbertv2:07",
+      "claim_norm_sha": "92ab206695c2f2399230ed939dfb3c0a7f40e1c1596eb7f3d256848cdfd47430",
+      "evidence_norm_sha": "92ab206695c2f2399230ed939dfb3c0a7f40e1c1596eb7f3d256848cdfd47430",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:colbertv2:08",
+      "claim_norm_sha": "69665c56b5e098c6989f4ad71b1bd6e36efa1f4888c5e977e5eac77fc3fe8cfe",
+      "evidence_norm_sha": "69665c56b5e098c6989f4ad71b1bd6e36efa1f4888c5e977e5eac77fc3fe8cfe",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:colbertv2:09",
+      "claim_norm_sha": "b4d15449279ae3f8cb2a5db8bff060a1d01e3236187466aba3448698ceb1a3ff",
+      "evidence_norm_sha": "b4d15449279ae3f8cb2a5db8bff060a1d01e3236187466aba3448698ceb1a3ff",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:cql:01",
+      "claim_norm_sha": "14b7bbd5c517369e23183b1cf76836fcf06b8eacb315a90d3dc690dbfc8cf70f",
+      "evidence_norm_sha": "14b7bbd5c517369e23183b1cf76836fcf06b8eacb315a90d3dc690dbfc8cf70f",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:cql:02",
+      "claim_norm_sha": "34feb3370e35ad0b6fa5a83e591525cacb2c28934bca9f90066fb6b621709cdc",
+      "evidence_norm_sha": "34feb3370e35ad0b6fa5a83e591525cacb2c28934bca9f90066fb6b621709cdc",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:cql:03",
+      "claim_norm_sha": "d7fc81f31d4676a64612a50a9f343af9d46bcf5c71b7817e1de2ed3f8f3c88d9",
+      "evidence_norm_sha": "d7fc81f31d4676a64612a50a9f343af9d46bcf5c71b7817e1de2ed3f8f3c88d9",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:cql:04",
+      "claim_norm_sha": "c24011924769e9ba4ed857fcbaa59a25d08efc11fccd00276792bd793c34e6a6",
+      "evidence_norm_sha": "c24011924769e9ba4ed857fcbaa59a25d08efc11fccd00276792bd793c34e6a6",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:cql:05",
+      "claim_norm_sha": "dd6287d5d7dece60b277911fa80b95a29cbb72f48dc51f13fb05f9ba3ed0b739",
+      "evidence_norm_sha": "dd6287d5d7dece60b277911fa80b95a29cbb72f48dc51f13fb05f9ba3ed0b739",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:cql:06",
+      "claim_norm_sha": "fe061dc1ba9772ff068bcb88bd358c5eb8d00b956ecff8d5e6949a034d623f5f",
+      "evidence_norm_sha": "fe061dc1ba9772ff068bcb88bd358c5eb8d00b956ecff8d5e6949a034d623f5f",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:cql:07",
+      "claim_norm_sha": "5700b9ff4eb895cbee3c46176799c5ab745dec9dbd8be096b8e1937ec4dfb49c",
+      "evidence_norm_sha": "5700b9ff4eb895cbee3c46176799c5ab745dec9dbd8be096b8e1937ec4dfb49c",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:cql:08",
+      "claim_norm_sha": "01e01ae42099ecfc23959b10934f46b1b8121667aabcf1093ee4330a531ac884",
+      "evidence_norm_sha": "01e01ae42099ecfc23959b10934f46b1b8121667aabcf1093ee4330a531ac884",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:cql:09",
+      "claim_norm_sha": "7dd04a61bb707c3a5e7895cd5e0ed16380bcadac977603343d0b340ab3e1194e",
+      "evidence_norm_sha": "7dd04a61bb707c3a5e7895cd5e0ed16380bcadac977603343d0b340ab3e1194e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:ddpm:01",
+      "claim_norm_sha": "cc6ddecbc51c8805b297a0967c0160d99a8d904e6dc0a8dc53b20886285b09e2",
+      "evidence_norm_sha": "cc6ddecbc51c8805b297a0967c0160d99a8d904e6dc0a8dc53b20886285b09e2",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:ddpm:02",
+      "claim_norm_sha": "e7af7208a81aee74c384afe14b9711034add060c21b22e61edbe60d61fc87a69",
+      "evidence_norm_sha": "e7af7208a81aee74c384afe14b9711034add060c21b22e61edbe60d61fc87a69",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:ddpm:03",
+      "claim_norm_sha": "2c9a7ef76f00f04aa582b5d99b4fd67935c247b1964d9438f3f8aa795a374189",
+      "evidence_norm_sha": "2c9a7ef76f00f04aa582b5d99b4fd67935c247b1964d9438f3f8aa795a374189",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:ddpm:04",
+      "claim_norm_sha": "425ab5fa5e9018094628580c3d7af34abede323ca726eeffed2b6019656861c3",
+      "evidence_norm_sha": "425ab5fa5e9018094628580c3d7af34abede323ca726eeffed2b6019656861c3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:ddpm:05",
+      "claim_norm_sha": "61a8db639d1c10a139b3cbae0d6e20fb8db491a220dd13988aae8581366713bc",
+      "evidence_norm_sha": "61a8db639d1c10a139b3cbae0d6e20fb8db491a220dd13988aae8581366713bc",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:ddpm:06",
+      "claim_norm_sha": "f86fc5f393a777d5a75a2a5d2fefbc22f4460b5fb7e7aac8c5915aa27cf8f814",
+      "evidence_norm_sha": "f86fc5f393a777d5a75a2a5d2fefbc22f4460b5fb7e7aac8c5915aa27cf8f814",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:ddpm:07",
+      "claim_norm_sha": "f0a38a67d9015d74cf08314400e62062c24db41eccb883e37706355ea544d1c5",
+      "evidence_norm_sha": "f0a38a67d9015d74cf08314400e62062c24db41eccb883e37706355ea544d1c5",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:ddpm:08",
+      "claim_norm_sha": "0e711df4bf77e9c8d4319a4fa04b7d948475ba5473c59d17c8144fd99b92e0e1",
+      "evidence_norm_sha": "0e711df4bf77e9c8d4319a4fa04b7d948475ba5473c59d17c8144fd99b92e0e1",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:ddpm:09",
+      "claim_norm_sha": "cb89ee4bec81342ee44ae75dde3c5bfe910620ef98979ae9f22d0d9e7df8d99f",
+      "evidence_norm_sha": "cb89ee4bec81342ee44ae75dde3c5bfe910620ef98979ae9f22d0d9e7df8d99f",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:bytetrack:01",
+      "claim_norm_sha": "1289db8b7981f34b7e158e910530884530e4e975edae43e57243f72cb833f8f9",
+      "evidence_norm_sha": "1289db8b7981f34b7e158e910530884530e4e975edae43e57243f72cb833f8f9",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:bytetrack:02",
+      "claim_norm_sha": "f9164a6703ec3d8680195847c2d9265bc473d0a7d47deb5a0e7594cfdd045a31",
+      "evidence_norm_sha": "f9164a6703ec3d8680195847c2d9265bc473d0a7d47deb5a0e7594cfdd045a31",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:bytetrack:03",
+      "claim_norm_sha": "ccfd23715ff1b002a4395e0a5f3e8f83b6984bfc80abff4668cd641e7b937340",
+      "evidence_norm_sha": "ccfd23715ff1b002a4395e0a5f3e8f83b6984bfc80abff4668cd641e7b937340",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:bytetrack:04",
+      "claim_norm_sha": "ac7147392e59079e23872a7368af102857dbddf478755cd65f11371e5dd8571e",
+      "evidence_norm_sha": "ac7147392e59079e23872a7368af102857dbddf478755cd65f11371e5dd8571e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:bytetrack:05",
+      "claim_norm_sha": "ac065924910d932ae7900ebc5558fa3fadf4258eb8f29c20568e8522f8650e35",
+      "evidence_norm_sha": "ac065924910d932ae7900ebc5558fa3fadf4258eb8f29c20568e8522f8650e35",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:bytetrack:06",
+      "claim_norm_sha": "18117cf398a3888a1d39cd223c00644ba9950072eee307a129822d10edf8c58b",
+      "evidence_norm_sha": "18117cf398a3888a1d39cd223c00644ba9950072eee307a129822d10edf8c58b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:bytetrack:07",
+      "claim_norm_sha": "93026757d9787ff93740ff37cf892dcee6b29ea3cff9712237d66af84a36c904",
+      "evidence_norm_sha": "93026757d9787ff93740ff37cf892dcee6b29ea3cff9712237d66af84a36c904",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:bytetrack:08",
+      "claim_norm_sha": "d6fb6c65ce5c6a1cd24244eba4ac76fd80aee920e041714448a6f5f6e7933d17",
+      "evidence_norm_sha": "d6fb6c65ce5c6a1cd24244eba4ac76fd80aee920e041714448a6f5f6e7933d17",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:bytetrack:09",
+      "claim_norm_sha": "b4df59c31c8cd28b2117d5491c16e79d9e9addd65d14ce1a7d7a11dccf063510",
+      "evidence_norm_sha": "b4df59c31c8cd28b2117d5491c16e79d9e9addd65d14ce1a7d7a11dccf063510",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:depth-anything:01",
+      "claim_norm_sha": "c0a1a76728c069bc28a9bda04ac157c83777fe8cf01063d6fdd3fd3a9657ad7e",
+      "evidence_norm_sha": "c0a1a76728c069bc28a9bda04ac157c83777fe8cf01063d6fdd3fd3a9657ad7e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:depth-anything:02",
+      "claim_norm_sha": "d069f298edd117d04357c5e2f22514c95f5feb8c4cc4d5713684cdc6b8d58067",
+      "evidence_norm_sha": "d069f298edd117d04357c5e2f22514c95f5feb8c4cc4d5713684cdc6b8d58067",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:depth-anything:03",
+      "claim_norm_sha": "8dbe34fb90ae4416b19f9272441f6fe93a85bd0a69dc59b121e360d6f1b06660",
+      "evidence_norm_sha": "8dbe34fb90ae4416b19f9272441f6fe93a85bd0a69dc59b121e360d6f1b06660",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:depth-anything:04",
+      "claim_norm_sha": "712ab6fbb349a92c7a15dbfb5ca2e4d89695d1a9086c8b387cf4d24808b32e0b",
+      "evidence_norm_sha": "712ab6fbb349a92c7a15dbfb5ca2e4d89695d1a9086c8b387cf4d24808b32e0b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:depth-anything:05",
+      "claim_norm_sha": "513eaac37c094a571c98083b48c5047a658d11f98454cbcf111ea53d4e5ccfb3",
+      "evidence_norm_sha": "513eaac37c094a571c98083b48c5047a658d11f98454cbcf111ea53d4e5ccfb3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:depth-anything:06",
+      "claim_norm_sha": "20c760e5a22633ffdd97ac690f921af830920133b14931a5ecb86411e17a63c7",
+      "evidence_norm_sha": "20c760e5a22633ffdd97ac690f921af830920133b14931a5ecb86411e17a63c7",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:depth-anything:07",
+      "claim_norm_sha": "f92e0b6f7c4850142054e04bb20e11e9ad237cca60547f67d67947be2bb29ac7",
+      "evidence_norm_sha": "f92e0b6f7c4850142054e04bb20e11e9ad237cca60547f67d67947be2bb29ac7",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:depth-anything:08",
+      "claim_norm_sha": "5ffb6f23e9f4a911d9097c564d1b3f1900731c6a4490f11c4fe49dbd339dcdc2",
+      "evidence_norm_sha": "5ffb6f23e9f4a911d9097c564d1b3f1900731c6a4490f11c4fe49dbd339dcdc2",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:conformer:01",
+      "claim_norm_sha": "f9f433b38df6e0cd7d3c12d77d9ce6d2a2c73d7d2c61491f90fb815ef96b9e38",
+      "evidence_norm_sha": "f9f433b38df6e0cd7d3c12d77d9ce6d2a2c73d7d2c61491f90fb815ef96b9e38",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:conformer:02",
+      "claim_norm_sha": "3018bbf4f9d1d3a7da3e0350f97fa22012fe10440b2dd4c133873e18c29ccddf",
+      "evidence_norm_sha": "3018bbf4f9d1d3a7da3e0350f97fa22012fe10440b2dd4c133873e18c29ccddf",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:conformer:03",
+      "claim_norm_sha": "96ed886a93b84aa75f0fdde7f7ffe16e009c2025d2ce3bb06ca50897d3849676",
+      "evidence_norm_sha": "96ed886a93b84aa75f0fdde7f7ffe16e009c2025d2ce3bb06ca50897d3849676",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:conformer:04",
+      "claim_norm_sha": "00231827789d0cb26de86606202741aacb7c122de812c2258ce287faf2471e05",
+      "evidence_norm_sha": "00231827789d0cb26de86606202741aacb7c122de812c2258ce287faf2471e05",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:conformer:05",
+      "claim_norm_sha": "ae94ab0dd051418dbb5e393f0734049ecc4ca0518b2449558cc791335ce88ff8",
+      "evidence_norm_sha": "ae94ab0dd051418dbb5e393f0734049ecc4ca0518b2449558cc791335ce88ff8",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:conformer:06",
+      "claim_norm_sha": "3f555aa999f2e7ef79badc1bb008e68b3ac68080a3af237f3b192676b3cc2dca",
+      "evidence_norm_sha": "3f555aa999f2e7ef79badc1bb008e68b3ac68080a3af237f3b192676b3cc2dca",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:conformer:07",
+      "claim_norm_sha": "f36a75e4489dbd1cb45a73d995e2108e9caf15a5550d758fefca28a8f04527d3",
+      "evidence_norm_sha": "f36a75e4489dbd1cb45a73d995e2108e9caf15a5550d758fefca28a8f04527d3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:conformer:08",
+      "claim_norm_sha": "80edace2ec238c2b55eecee2cdf3a33ba856316eecb69c1e9a353eb1966ccd19",
+      "evidence_norm_sha": "80edace2ec238c2b55eecee2cdf3a33ba856316eecb69c1e9a353eb1966ccd19",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:starcoder:01",
+      "claim_norm_sha": "15a31f76915d9dd9671ba9f0518919cebfcf8f403be6152b1fa9e9c9d64a3ecc",
+      "evidence_norm_sha": "15a31f76915d9dd9671ba9f0518919cebfcf8f403be6152b1fa9e9c9d64a3ecc",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:starcoder:02",
+      "claim_norm_sha": "19cdf1885c94a829a3cb972834ebfe19c2ca40e3621f9057650d49069b9e82d1",
+      "evidence_norm_sha": "19cdf1885c94a829a3cb972834ebfe19c2ca40e3621f9057650d49069b9e82d1",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:starcoder:03",
+      "claim_norm_sha": "a49f76cdc16f5f42d481ed6e6c5c187ab295fb0ffc0b1880619a498e3a5eb5d7",
+      "evidence_norm_sha": "a49f76cdc16f5f42d481ed6e6c5c187ab295fb0ffc0b1880619a498e3a5eb5d7",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:starcoder:04",
+      "claim_norm_sha": "d754d6ac72622f67a4f8778e85df129777c17c6715424c1aef3000e15dc8f365",
+      "evidence_norm_sha": "d754d6ac72622f67a4f8778e85df129777c17c6715424c1aef3000e15dc8f365",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:starcoder:05",
+      "claim_norm_sha": "dae1aebcf92c9289e81486244d8e10a80f192f69f5ccfc2697b5f26c266e3765",
+      "evidence_norm_sha": "dae1aebcf92c9289e81486244d8e10a80f192f69f5ccfc2697b5f26c266e3765",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:starcoder:06",
+      "claim_norm_sha": "bb9d33734699ff4a97d9c774b19044c4f3b1a81d212052cc0035be0f83e476ff",
+      "evidence_norm_sha": "bb9d33734699ff4a97d9c774b19044c4f3b1a81d212052cc0035be0f83e476ff",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:starcoder:07",
+      "claim_norm_sha": "7442241992bc632de7a2036beedd1e602d4904825eaf33a67bf3e5a1274da03e",
+      "evidence_norm_sha": "7442241992bc632de7a2036beedd1e602d4904825eaf33a67bf3e5a1274da03e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:starcoder:08",
+      "claim_norm_sha": "6d3412f112e6248e71e7945f9a2cf037f4282fefe5d66ed156e8211c42dbee14",
+      "evidence_norm_sha": "6d3412f112e6248e71e7945f9a2cf037f4282fefe5d66ed156e8211c42dbee14",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:segment-anything:01",
+      "claim_norm_sha": "0068ba2e2899337220ce0ad0a6b368740a77f9444f3604b0e78741cb609677b5",
+      "evidence_norm_sha": "0068ba2e2899337220ce0ad0a6b368740a77f9444f3604b0e78741cb609677b5",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:segment-anything:02",
+      "claim_norm_sha": "099b068d573ed86349743e02a3d6e2b19fe60e7c2dd68680e1389e9f56380bcf",
+      "evidence_norm_sha": "099b068d573ed86349743e02a3d6e2b19fe60e7c2dd68680e1389e9f56380bcf",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:segment-anything:03",
+      "claim_norm_sha": "6748bed9598a4e701aa308b62232bfd56de39b83760d03408c70125ea6ffa620",
+      "evidence_norm_sha": "6748bed9598a4e701aa308b62232bfd56de39b83760d03408c70125ea6ffa620",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:segment-anything:04",
+      "claim_norm_sha": "4a30c704ec1dfd0b35b6d15bbec6086120290d71b24f313d2c3687be543d9beb",
+      "evidence_norm_sha": "4a30c704ec1dfd0b35b6d15bbec6086120290d71b24f313d2c3687be543d9beb",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:segment-anything:05",
+      "claim_norm_sha": "a52ff2ff0e08a588245b5553a09993e7bf0e7d9b47c4154cd1aa79752f729e57",
+      "evidence_norm_sha": "a52ff2ff0e08a588245b5553a09993e7bf0e7d9b47c4154cd1aa79752f729e57",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:segment-anything:06",
+      "claim_norm_sha": "42be309584467bd98a32987127ce3084b7140ff085c4c7037a61cf70759d9a77",
+      "evidence_norm_sha": "42be309584467bd98a32987127ce3084b7140ff085c4c7037a61cf70759d9a77",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:segment-anything:07",
+      "claim_norm_sha": "ec952ae4196abe9abd8d1d4420667cc49ee1e2129b38d559fb92b78aa630b469",
+      "evidence_norm_sha": "ec952ae4196abe9abd8d1d4420667cc49ee1e2129b38d559fb92b78aa630b469",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:segment-anything:08",
+      "claim_norm_sha": "91b3c1788bb34d2b3973a59f052e78f6e2ef9306e83d5e5a58b7b18a2ece5690",
+      "evidence_norm_sha": "91b3c1788bb34d2b3973a59f052e78f6e2ef9306e83d5e5a58b7b18a2ece5690",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:albef:01",
+      "claim_norm_sha": "9637cef56a6f2352c4be2c46b1cc81dc30f16bd0168f6acbabe9814b325161ef",
+      "evidence_norm_sha": "9637cef56a6f2352c4be2c46b1cc81dc30f16bd0168f6acbabe9814b325161ef",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:albef:02",
+      "claim_norm_sha": "59e92946323f185b6c7eb19c5328be4f880e43e32b7e5b23e616b121ec251206",
+      "evidence_norm_sha": "59e92946323f185b6c7eb19c5328be4f880e43e32b7e5b23e616b121ec251206",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:albef:03",
+      "claim_norm_sha": "c11bc4ac0f95507ab8bd8ac3ed037fcdf533f01e046a25572a0189ef3654db1c",
+      "evidence_norm_sha": "c11bc4ac0f95507ab8bd8ac3ed037fcdf533f01e046a25572a0189ef3654db1c",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:albef:04",
+      "claim_norm_sha": "3bca796d4ff1d93d57f3dda9b8d12511d0ebcb180e4c0db2230ced15c9562388",
+      "evidence_norm_sha": "3bca796d4ff1d93d57f3dda9b8d12511d0ebcb180e4c0db2230ced15c9562388",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:albef:05",
+      "claim_norm_sha": "dac3245833ca30972e153df701b5698d9a21dafefbf57e7e4be3aea0b1be2076",
+      "evidence_norm_sha": "dac3245833ca30972e153df701b5698d9a21dafefbf57e7e4be3aea0b1be2076",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:albef:06",
+      "claim_norm_sha": "b58017c049d433cbb028b4417978a0ccb681712fef3253e8677377a41dd01226",
+      "evidence_norm_sha": "b58017c049d433cbb028b4417978a0ccb681712fef3253e8677377a41dd01226",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:albef:07",
+      "claim_norm_sha": "04c138f60ca779a421476af7ecd06015dd5730be02eafe77565672c7fca6f31d",
+      "evidence_norm_sha": "04c138f60ca779a421476af7ecd06015dd5730be02eafe77565672c7fca6f31d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:albef:08",
+      "claim_norm_sha": "0fe19783520162d60ffac0c6066ceee63d33fdf00214343e0122fd6248947e39",
+      "evidence_norm_sha": "0fe19783520162d60ffac0c6066ceee63d33fdf00214343e0122fd6248947e39",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:mask-rcnn:01",
+      "claim_norm_sha": "6ab55327767b1ccba06e00cab0ae7de6083315c5e68bb046c3d060320303db4a",
+      "evidence_norm_sha": "6ab55327767b1ccba06e00cab0ae7de6083315c5e68bb046c3d060320303db4a",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:mask-rcnn:02",
+      "claim_norm_sha": "0f630aa60c4cde271207a696e556b7d5dff0a4161e81ebb5c47109184fc37795",
+      "evidence_norm_sha": "0f630aa60c4cde271207a696e556b7d5dff0a4161e81ebb5c47109184fc37795",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:mask-rcnn:03",
+      "claim_norm_sha": "dcca4dadbb3bc0ec3e9dedeedf008522b68db040f9622ea3452808a7d4136ff7",
+      "evidence_norm_sha": "dcca4dadbb3bc0ec3e9dedeedf008522b68db040f9622ea3452808a7d4136ff7",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:mask-rcnn:04",
+      "claim_norm_sha": "f2848ee751fc58958fb0d7604ecc50abe5a9b9dd0059aa3530b4e4b8d63efe4e",
+      "evidence_norm_sha": "f2848ee751fc58958fb0d7604ecc50abe5a9b9dd0059aa3530b4e4b8d63efe4e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:mask-rcnn:05",
+      "claim_norm_sha": "fd26cf7b36ed8d48d68fb758718f87e3ba1c76bbdfe76843ef299756b4ddd91b",
+      "evidence_norm_sha": "fd26cf7b36ed8d48d68fb758718f87e3ba1c76bbdfe76843ef299756b4ddd91b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:mask-rcnn:06",
+      "claim_norm_sha": "5349582e19f7af07a45367f93426b358cac296e6ce4af06839e58787fe06a09d",
+      "evidence_norm_sha": "5349582e19f7af07a45367f93426b358cac296e6ce4af06839e58787fe06a09d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:mask-rcnn:07",
+      "claim_norm_sha": "9cfcefda144c6d1c116799a48349cfd75260c7e6ba22fe6201b9e3d4b1be3027",
+      "evidence_norm_sha": "9cfcefda144c6d1c116799a48349cfd75260c7e6ba22fe6201b9e3d4b1be3027",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:mask-rcnn:08",
+      "claim_norm_sha": "c8225a3007259cb53ddd0efd0de41cffc51336f4223d4b8d778a8f98f8d4ecb0",
+      "evidence_norm_sha": "c8225a3007259cb53ddd0efd0de41cffc51336f4223d4b8d778a8f98f8d4ecb0",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:wav2vec2:01",
+      "claim_norm_sha": "0f5dd2ede0f4b4562508d73f5bce3678ca758783be6a5ff527ac7b8940ff354b",
+      "evidence_norm_sha": "0f5dd2ede0f4b4562508d73f5bce3678ca758783be6a5ff527ac7b8940ff354b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:wav2vec2:02",
+      "claim_norm_sha": "12471419a01f7f3e8779aa54b8d11effd0077bff60c8ddff11ea9852c91fd09a",
+      "evidence_norm_sha": "12471419a01f7f3e8779aa54b8d11effd0077bff60c8ddff11ea9852c91fd09a",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:wav2vec2:03",
+      "claim_norm_sha": "00e6e0769e5e8d3068939e0a1ea2e84e4c1a129d111f7e3747e0633d6679b788",
+      "evidence_norm_sha": "00e6e0769e5e8d3068939e0a1ea2e84e4c1a129d111f7e3747e0633d6679b788",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:wav2vec2:04",
+      "claim_norm_sha": "b6374e845dcca06ef225c3346df8bbd87b0575cc7ae1277f6f2689084ea73f3c",
+      "evidence_norm_sha": "b6374e845dcca06ef225c3346df8bbd87b0575cc7ae1277f6f2689084ea73f3c",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:wav2vec2:05",
+      "claim_norm_sha": "bae33dbb3902066538e2d4afec36c97348eb938b8f53bc196207ccb09597a8fb",
+      "evidence_norm_sha": "bae33dbb3902066538e2d4afec36c97348eb938b8f53bc196207ccb09597a8fb",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:wav2vec2:06",
+      "claim_norm_sha": "a7709d54801f0d78e802772fabb1747e9a1f0278aca920fbfab0f48765ea3b7f",
+      "evidence_norm_sha": "a7709d54801f0d78e802772fabb1747e9a1f0278aca920fbfab0f48765ea3b7f",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:wav2vec2:07",
+      "claim_norm_sha": "2ccd9640cf74bec6ec331d3cffd92fec64c19d6bf88003b4f94f6c561da88305",
+      "evidence_norm_sha": "2ccd9640cf74bec6ec331d3cffd92fec64c19d6bf88003b4f94f6c561da88305",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:wav2vec2:08",
+      "claim_norm_sha": "3b759644f126370466d09240b59bd82e60faf6c5689494dec4c9e02ecb91ee6d",
+      "evidence_norm_sha": "3b759644f126370466d09240b59bd82e60faf6c5689494dec4c9e02ecb91ee6d",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:t5:01",
+      "claim_norm_sha": "4c59c9c961de1999ee71c5a6d3fdb091e45edaf7346615ee284276b5355bc5ec",
+      "evidence_norm_sha": "4c59c9c961de1999ee71c5a6d3fdb091e45edaf7346615ee284276b5355bc5ec",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:t5:02",
+      "claim_norm_sha": "74a147126ca0de92f921668293be46b70b46c8f89c3fb8c36dbe89e6b531dcd3",
+      "evidence_norm_sha": "74a147126ca0de92f921668293be46b70b46c8f89c3fb8c36dbe89e6b531dcd3",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:t5:03",
+      "claim_norm_sha": "69004f6cb74ac1d45daa3327b25f23cf5da5be459f6ada50f7346b152de17ff9",
+      "evidence_norm_sha": "69004f6cb74ac1d45daa3327b25f23cf5da5be459f6ada50f7346b152de17ff9",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:t5:04",
+      "claim_norm_sha": "f793432a652b277036f09aa9d054253f5ac0fbed4820c79a50ddddf862fbb23b",
+      "evidence_norm_sha": "f793432a652b277036f09aa9d054253f5ac0fbed4820c79a50ddddf862fbb23b",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:t5:05",
+      "claim_norm_sha": "7143f0e79f1332c07348f48c17343b3b629357592299c045d6cb237f46a07d89",
+      "evidence_norm_sha": "7143f0e79f1332c07348f48c17343b3b629357592299c045d6cb237f46a07d89",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:t5:06",
+      "claim_norm_sha": "bae78a04b5511aeb75ef19745cf107ac7c6ad3cb98970a3e2fbd5101c4ad691e",
+      "evidence_norm_sha": "bae78a04b5511aeb75ef19745cf107ac7c6ad3cb98970a3e2fbd5101c4ad691e",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:t5:07",
+      "claim_norm_sha": "f9db8fb2f6d8515a889c6ed58bdab0f4ed875ae2046d9bbb1043e296f6e9b9e6",
+      "evidence_norm_sha": "f9db8fb2f6d8515a889c6ed58bdab0f4ed875ae2046d9bbb1043e296f6e9b9e6",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    },
+    {
+      "claim_id": "v35:v:t5:08",
+      "claim_norm_sha": "c9c051eceb928c41194451115ed43a75e291683379bffa0bb157abe481ecab65",
+      "evidence_norm_sha": "c9c051eceb928c41194451115ed43a75e291683379bffa0bb157abe481ecab65",
+      "invalidating_note_field": "",
+      "label": "supported",
+      "reason": "verbatim_identity",
+      "verbatim": true
+    }
+  ],
+  "failures": [],
+  "mode": "deterministic construction check; no model call",
+  "packet_sha256": "b93ae5f4364e85f145e00168fdc93c9d026a16091511a99a42cdad94ebf151d9",
+  "schema": "p3c-heldout-v3.4-v-bypass-check-v1"
+}

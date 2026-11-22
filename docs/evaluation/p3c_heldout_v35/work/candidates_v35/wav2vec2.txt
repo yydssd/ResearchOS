@@ -1,0 +1,123 @@
+# wav2vec2 | wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations | 55663 chars | 19 pages
+# abbrev='wav2vec 2.0'  choose 5 result / 3 mechanism / 2 tradeoff / 3 scope / 2 own-name
+
+## result_sentences (top 30)
+[ 1] p.1      605-   704 score= 8.0 | Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets.
+[ 2] p.1      877-   991 score= 8.0 | Using just ten minutes of labeled data and pre-training on 53k hours of unlabeled data still achieves 4.8/8.2 WER.
+[ 3] p.2     4169-  4387 score= 8.0 | We also demonstrate the feasibility of ultra-low resource speech recognition: when using only 10 minutes of labeled data, our approach achieves word error rate (WER) 4.8/8.2 on the clean/other test sets of Librispeech.
+[ 4] p.2     4727-  4834 score= 8.0 | When we use all 960 hours of labeled data from Librispeech, then our model achieves 1.8/3.3 WER (§ 4, § 5).
+[ 5] p.6    20234- 20440 score= 8.0 | On the 100 hour subset of Librispeech, their method achieves WER 4.2/8.6 on test-clean/other which compares to WER 2.3/5.0 with the LARGE model in a like for like setup, a relative WER reduction of 45%/42%.
+[ 6] p.6    20441- 20624 score= 8.0 | When the LARGE model uses an order of magnitude less labeled data (10h labeled), then it still achieves WER 3.2/6.1, an error reduction of 24%/29% relative to iterative self-training.
+[ 7] p.6    20625- 20811 score= 8.0 | Using only a single hour of labeled data, the same model achieves WER 3.9/7.6 which improves on both test-clean and test-other by 7%/12% - with two orders of magnitude less labeled data.
+[ 8] p.7    21624- 21756 score= 8.0 | 1.6 3.0 1.8 3.3 light data splits contain both clean and noisy data leading to better accuracy on test-other compared to test-clean.
+[ 9] p.8    26155- 26312 score= 8.0 | The training accuracy of identifying the correct latent audio representation increases from 62% to 78.0% when switching from quantized to continuous targets.
+[10] p.8    26755- 27014 score= 8.0 | Our experiments show the large potential of pre-training on unlabeled data for speech processing: when using only 10 minutes of labeled training data, or 48 recordings of 12.5 seconds on average, we achieve a WER of 4.8/8.2 on test-clean/other of Librispeech.
+[11] p.16   45561- 45759 score= 8.0 | The LARGE LV-60k model achieves WER 38.3 on dev-clean and adding a Transformer language model enables to choose more likely pronunciations during the search and gives a large WER improvement to 5.0.
+[12] p.18   52889- 53169 score= 8.0 | First, we tried to improve the continuous input and continuous target model (§ 5.4) by adding an MLP on top of the continuous target representation and we also tried to use a separate set of encoder parameters for the representations used as input and targets (Separate encoders).
+[13] p.4    13562- 13662 score= 6.0 | 2Our implementation maximizes perplexity GV −PG g=1 exp(−PV v=1 pgv log pgv) GV which is equivalent.
+[14] p.5    15159- 15459 score= 6.0 | For Libri-light, we train three seeds with two different learning rates (2e-5 and 3e-5) for all subsets and choose the configuration with lowest WER on dev-other subset decoded with the official 4-gram language model (LM) with beam 50 and fixed model weights (LM weight 2, word insertion penalty -1).
+[15] p.6    18422- 18540 score= 6.0 | Prior work used 860 unlabeled hours (LS-860) but the total with labeled data is 960 hours and comparable to our setup.
+[16] p.7    22219- 22394 score= 6.0 | Specifically, we fine-tune the same models as before on the full 960 hours of labeled Librispeech: BASE and LARGE pre-trained on LS-960 as well as LARGE pre-trained on LV-60k.
+[17] p.7    23392- 23554 score= 6.0 | 5.3 Phoneme Recognition on TIMIT Next, we evaluate accuracy on TIMIT phoneme recognition by fine-tuning the pre-trained models on the labeled TIMIT training data.
+[18] p.16   46395- 46534 score= 6.0 | At 100 hours, person names dominate the most frequent errors: phoebe →phebe, along with incorrect spacing anyone →any one, awhile →a while.
+[19] p.16   46535- 46703 score= 6.0 | Finally at 960 hours the word error rate falls to 2% and top errors are mostly articles, incorrect splits, and some very rare words or names such as deucalion or gryce.
+[20] p.1      705-   876 score= 5.0 | When lowering the amount of labeled data to one hour, wav2vec 2.0 outperforms the previous state of the art on the 100 hour subset while using 100 times less labeled data.
+[21] p.4    11027- 11374 score= 5.0 | We fine-tune on five labeled data settings: 960 hours of transcribed Librispeech, the train-clean-100 subset comprising 100 hours (100 hours labeled), as well as the Libri-light limited resource training subsets originally extracted from Librispeech, these are train-10h (10 hours labeled), train-1h (1 hour labeled), train-10min (10 min labeled).
+[22] p.5    16947- 17197 score= 5.0 | 5 Results 5.1 Low-Resource Labeled Data Evaluation We first evaluate our pre-trained models in settings where the amount of labeled data is limited to get a sense of how the representations learned on unlabeled data can improve low resource settings.
+[23] p.5    17620- 17787 score= 5.0 | The LARGE model pre-trained on LV-60k and fine-tuned on only 10 minutes of labeled data achieves a word error rate of 5.2/8.6 on the Librispeech clean/other test sets.
+[24] p.6    18342- 18421 score= 5.0 | We consider two model sizes: BASE (95m parameters) and LARGE (317m parameters).
+[25] p.7    21859- 21984 score= 5.0 | LARGE both on LS-960) and increasing the amount of unlabeled training data also leads to large improvements (LARGE LS-960 vs.
+[26] p.7    22395- 22502 score= 5.0 | Table 2 shows that our approach achieves WER 1.8/3.3 on test-clean/other on the full Librispeech benchmark.
+[27] p.8    27131- 27261 score= 5.0 | On the clean 100 hour Librispeech setup, wav2vec 2.0 outperforms the previous best result while using 100 times less labeled data.
+[28] p.8    27343- 27438 score= 5.0 | We expect performance gains by switching to a seq2seq architecture and a word piece vocabulary.
+[29] p.10   31999- 32107 score= 5.0 | Improving transformer-based speech recognition using unsupervised pre-training. arXiv, abs/1910.09932, 2019.
+[30] p.10   32541- 32673 score= 5.0 | You do not need more data: Improving end-to-end speech recognition by text-to-speech data augmentation. arXiv, abs/2005.07157, 2020.
+
+## mechanism_or_caption (top 30)
+[ 1] p.1     2018-  2124 score= 5.0 | In this paper, we present a framework for self-supervised learning of representations from raw audio data.
+[ 2] p.2     4835-  5029 score= 5.0 | 2 Model Our model is composed of a multi-layer convolutional feature encoder f : X 7→Z which takes as input raw audio X and outputs latent speech representations z1, . . . , zT for T time-steps.
+[ 3] p.2     5800-  5913 score= 5.0 | The total stride of the encoder determines the number of time-steps T which are input to the Transformer (§ 4.2).
+[ 4] p.3     7226-  7508 score= 5.0 | The feature encoder output z is mapped to l ∈RG×V logits and the probabilities for choosing the v-th codebook entry for group g are pg,v = exp(lg,v + nv)/τ PV k=1 exp(lg,k + nk)/τ , (1) where τ is a non-negative temperature, n = −log(−log(u)) and u are uniform samples from U(0, 1).
+[ 5] p.3     7828-  8042 score= 5.0 | The training objective requires identifying the correct quantized latent audio representation in a set of distractors for each masked time step (§ 3.2) and the final model is fine-tuned on the labeled data (§ 3.3).
+[ 6] p.3     8043-  8299 score= 5.0 | 3.1 Masking We mask a proportion of the feature encoder outputs, or time steps before feeding them to the context network and replace them with a trained feature vector shared between all masked time steps; we do not mask inputs to the quantization module.
+[ 7] p.3     8300-  8566 score= 5.0 | To mask the latent speech representations output by the encoder, we randomly sample without replacement a certain proportion p of all time steps to be starting indices and then mask the subsequent M consecutive time steps from every sampled index; spans may overlap.
+[ 8] p.3     8567-  8802 score= 5.0 | 3.2 Objective During pre-training, we learn representations of speech audio by solving a contrastive task Lm which requires to identify the true quantized latent speech representation for a masked time step within a set of distractors.
+[ 9] p.4    12132- 12300 score= 5.0 | The feature encoder contains seven blocks and the temporal convolutions in each block have 512 channels with strides (5,2,2,2,2,2,2) and kernel widths (10,3,3,3,3,2,2).
+[10] p.4    12301- 12463 score= 5.0 | This results in an encoder output frequency of 49 hz with a stride of about 20ms between each sample, and a receptive field of 400 input samples or 25ms of audio.
+[11] p.4    12563- 12792 score= 5.0 | We experiment with two model configurations which use the same encoder architecture but differ in the Transformer setup: BASE contains 12 transformer blocks, model dimension 768, inner dimension (FFN) 3,072 and 8 attention heads.
+[12] p.4    13025- 13145 score= 5.0 | The LARGE model contains 24 transformer blocks with model dimension 1,024, inner dimension 4,096 and 16 attention heads.
+[13] p.4    13335- 13452 score= 5.0 | We use dropout 0.1 in the Transformer, at the output of the feature encoder and the input to the quantization module.
+[14] p.5    13993- 14118 score= 5.0 | For the quantization module we use G = 2 and V = 320 for both models, resulting in a theoretical maximum of 102.4k codewords.
+[15] p.5    14395- 14606 score= 5.0 | For the smaller Librispeech dataset, we regularize the model by applying an L2 penalty to the activations of the final layer of the feature encoder and scale down the gradients for the encoder by a factor of 10.
+[16] p.5    14607- 14799 score= 5.0 | We also use a slightly different encoder architecture where we do not use layer normalization, and instead of normalizing the raw waveform, the output of the first encoder layer is normalized.
+[17] p.8    24442- 24534 score= 5.0 | We ablate quantizing the context network input and the targets in the contrastive loss. avg.
+[18] p.8    26525- 26754 score= 5.0 | 6 Conclusion We presented wav2vec 2.0, a framework for self-supervised learning of speech representations which masks latent representations of the raw waveform and solves a contrastive task over quantized speech representations.
+[19] p.8    27343- 27438 score= 5.0 | We expect performance gains by switching to a seq2seq architecture and a word piece vocabulary.
+[20] p.9    28778- 28877 score= 5.0 | A simple framework for contrastive learning of visual representations. arXiv, abs/2002.05709, 2020.
+[21] p.18   52889- 53169 score= 5.0 | First, we tried to improve the continuous input and continuous target model (§ 5.4) by adding an MLP on top of the continuous target representation and we also tried to use a separate set of encoder parameters for the representations used as input and targets (Separate encoders).
+[22] p.18   53522- 53650 score= 5.0 | Stopping gradients from the quantizer to the encoder shows that the encoder requires training signal from the quantizer as well.
+[23] p.2     5716-  5799 score= 4.0 | The raw waveform input to the encoder is normalized to zero mean and unit variance.
+[24] p.11   37035- 37096 score= 4.0 | Pay less attention with lightweight and dynamic convolutions.
+[25] p.1     1474-  1686 score= 3.0 | Learning purely from labeled examples does not resemble language acquisition in humans: infants learn language by listening to adults around them - a process that requires learning good representations of speech.
+[26] p.1     1687-  1864 score= 3.0 | In machine learning, self-supervised learning has emerged as a paradigm to learn general data representations from unlabeled examples and to fine-tune the model on labeled data.
+[27] p.2     6264-  6369 score= 3.0 | We add the output of the convolution followed by a GELU to the inputs and then apply layer normalization.
+[28] p.3     6704-  6818 score= 3.0 | Product quantization amounts to choosing quantized representations from multiple codebooks and concatenating them.
+[29] p.3     7509-  7656 score= 3.0 | During the forward pass, codeword i is chosen by i = argmaxjpg,j and in the backward pass, the true gradient of the Gumbel softmax outputs is used.
+[30] p.3     8803-  8918 score= 3.0 | This is augmented by a codebook diversity loss Ld to encourage the model to use the codebook entries equally often.
+
+## tradeoff_or_condition (top 30)
+[ 1] p.3     7828-  8042 score= 5.5 | The training objective requires identifying the correct quantized latent audio representation in a set of distractors for each masked time step (§ 3.2) and the final model is fine-tuned on the labeled data (§ 3.3).
+[ 2] p.3     8567-  8802 score= 5.5 | 3.2 Objective During pre-training, we learn representations of speech audio by solving a contrastive task Lm which requires to identify the true quantized latent speech representation for a masked time step within a set of distractors.
+[ 3] p.1     1474-  1686 score= 4.5 | Learning purely from labeled examples does not resemble language acquisition in humans: infants learn language by listening to adults around them - a process that requires learning good representations of speech.
+[ 4] p.5    17198- 17338 score= 4.5 | If a pre-trained model captures the structure of speech, then it should require few labeled examples to fine-tune it for speech recognition.
+[ 5] p.9    27537- 27724 score= 4.5 | However, for most of them no speech recognition technology exists since current systems require hundreds or thousands of hours of labeled data which is hard to collect for most languages.
+[ 6] p.18   53522- 53650 score= 4.5 | Stopping gradients from the quantizer to the encoder shows that the encoder requires training signal from the quantizer as well.
+[ 7] p.18   53889- 54017 score= 4.5 | Sampling negatives from any time step in the utterance, masked or unmasked, does not help and is more computationally expensive.
+[ 8] p.1     1174-  1473 score= 1.0 | However, in many settings labeled data is much harder to come by than unlabeled data: current speech recognition systems require thousands of hours of transcribed speech to reach acceptable performance which is not available for the vast majority of the nearly 7,000 languages spoken worldwide [31].
+[ 9] p.6    19939- 20138 score= 1.0 | A recent iterative self-training approach [42] represents the state of the art on the clean 100 hour subset of Librispeech but it requires multiple iterations of labeling, filtering, and re-training.
+
+## scope_statements (top 30)
+[ 1] p.1      605-   704 score= 5.0 | Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets.
+[ 2] p.2     4727-  4834 score= 5.0 | When we use all 960 hours of labeled data from Librispeech, then our model achieves 1.8/3.3 WER (§ 4, § 5).
+[ 3] p.3     8043-  8299 score= 5.0 | 3.1 Masking We mask a proportion of the feature encoder outputs, or time steps before feeding them to the context network and replace them with a trained feature vector shared between all masked time steps; we do not mask inputs to the quantization module.
+[ 4] p.4    11862- 11978 score= 5.0 | For masking, we sample p = 0.065 of all time-steps to be starting indices and mask the subsequent M = 10 time-steps.
+[ 5] p.4    11979- 12131 score= 5.0 | This results in approximately 49% of all time steps to be masked with a mean span length of 14.7, or 299ms (see Appendix A for more details on masking).
+[ 6] p.4    12563- 12792 score= 5.0 | We experiment with two model configurations which use the same encoder architecture but differ in the Transformer setup: BASE contains 12 transformer blocks, model dimension 768, inner dimension (FFN) 3,072 and 8 attention heads.
+[ 7] p.5    14183- 14322 score= 5.0 | The Gumbel softmax temperature τ is annealed from 2 to a minimum of 0.5 for BASE and 0.1 for LARGE by a factor of 0.999995 at every update.
+[ 8] p.5    14395- 14606 score= 5.0 | For the smaller Librispeech dataset, we regularize the model by applying an L2 penalty to the activations of the final layer of the feature encoder and scale down the gradients for the encoder by a factor of 10.
+[ 9] p.5    15159- 15459 score= 5.0 | For Libri-light, we train three seeds with two different learning rates (2e-5 and 3e-5) for all subsets and choose the configuration with lowest WER on dev-other subset decoded with the official 4-gram language model (LM) with beam 50 and fixed model weights (LM weight 2, word insertion penalty -1).
+[10] p.5    16947- 17197 score= 5.0 | 5 Results 5.1 Low-Resource Labeled Data Evaluation We first evaluate our pre-trained models in settings where the amount of labeled data is limited to get a sense of how the representations learned on unlabeled data can improve low resource settings.
+[11] p.5    17339- 17619 score= 5.0 | The models are pre-trained on the audio data of either Librispeech (LS-960) or LibriVox (LV-60k) and most results are obtained by decoding with a Transformer language model (Transf.); Appendix C shows results with no language model at all as well as with an n-gram language model.
+[12] p.7    21994- 22218 score= 5.0 | 5.2 High-Resource Labeled Data Evaluation on Librispeech In this section we evaluate the performance when large quantities of labeled speech are available to assess the effectiveness of our approach in a high resource setup.
+[13] p.7    23392- 23554 score= 5.0 | 5.3 Phoneme Recognition on TIMIT Next, we evaluate accuracy on TIMIT phoneme recognition by fine-tuning the pre-trained models on the labeled TIMIT training data.
+[14] p.8    26755- 27014 score= 5.0 | Our experiments show the large potential of pre-training on unlabeled data for speech processing: when using only 10 minutes of labeled training data, or 48 recordings of 12.5 seconds on average, we achieve a WER of 4.8/8.2 on test-clean/other of Librispeech.
+[15] p.12   38017- 38254 score= 5.0 | For a 15 sec long audio sample, the average mask length is 14.7 time-steps, corresponding to 299ms of audio, with a median of 10 time-steps, and a maximum of about 100 time steps; about 49% of all time-steps in the sample will be masked.
+[16] p.3     6704-  6818 score= 4.0 | Product quantization amounts to choosing quantized representations from multiple codebooks and concatenating them.
+[17] p.3     8300-  8566 score= 4.0 | To mask the latent speech representations output by the encoder, we randomly sample without replacement a certain proportion p of all time steps to be starting indices and then mask the subsequent M consecutive time steps from every sampled index; spans may overlap.
+[18] p.4    11027- 11374 score= 4.0 | We fine-tune on five labeled data settings: 960 hours of transcribed Librispeech, the train-clean-100 subset comprising 100 hours (100 hours labeled), as well as the Libri-light limited resource training subsets originally extracted from Librispeech, these are train-10h (10 hours labeled), train-1h (1 hour labeled), train-10min (10 min labeled).
+[19] p.4    11375- 11523 score= 4.0 | We follow the evaluation protocol of Libri-light for these splits and evaluate on the standard Librispech dev-other/clean and test-clean/other sets.
+[20] p.7    21757- 21858 score= 4.0 | Increasing model size reduces WER on all setups with the largest improvements on test-other (BASE vs.
+[21] p.7    23288- 23391 score= 4.0 | Appendix E presents a detailed error analysis of our pre-trained models in various labeled data setups.
+[22] p.8    26313- 26524 score= 4.0 | Continuous inputs and continuous targets perform second best but various attempts to improve it did not lead to better results (see Appendix F for this experiment and other ablations on various hyperparameters).
+[23] p.8    27015- 27130 score= 4.0 | Our model achieves results which achieve a new state of the art on the full Librispeech benchmark for noisy speech.
+[24] p.11   35627- 35713 score= 4.0 | Unsupervised pretraining transfers well across languages. arXiv, abs/2002.02848, 2020.
+[25] p.18   53289- 53392 score= 4.0 | Setting the diversity penalty weight (α) too low results in lower codebook usage and lower performance.
+[26] p.19   55348- 55578 score= 4.0 | Predicting only up to one time step performs poorly because there is little training signal from each utterance and predicting more time steps performs better but does not significantly outperform predicting all masked time steps.
+[27] p.9    28232- 28303 score= 3.0 | Learning representations by maximizing mutual information across views.
+[28] p.10   32128- 32192 score= 3.0 | Libri-light: A benchmark for asr with limited or no supervision.
+[29] p.10   34105- 34167 score= 3.0 | Librispeech: an asr corpus based on public domain audio books.
+[30] p.7    22395- 22502 score= 2.0 | Table 2 shows that our approach achieves WER 1.8/3.3 on test-clean/other on the full Librispeech benchmark.
+
+## own_name_sentences (top 30)
+[ 1] p.2     4169-  4387 score= 5.5 | We also demonstrate the feasibility of ultra-low resource speech recognition: when using only 10 minutes of labeled data, our approach achieves word error rate (WER) 4.8/8.2 on the clean/other test sets of Librispeech.
+[ 2] p.2     4727-  4834 score= 5.5 | When we use all 960 hours of labeled data from Librispeech, then our model achieves 1.8/3.3 WER (§ 4, § 5).
+[ 3] p.2     4835-  5029 score= 5.5 | 2 Model Our model is composed of a multi-layer convolutional feature encoder f : X 7→Z which takes as input raw audio X and outputs latent speech representations z1, . . . , zT for T time-steps.
+[ 4] p.7    21994- 22218 score= 5.5 | 5.2 High-Resource Labeled Data Evaluation on Librispeech In this section we evaluate the performance when large quantities of labeled speech are available to assess the effectiveness of our approach in a high resource setup.
+[ 5] p.6    20139- 20233 score= 4.5 | Our approach is simpler: we pre-train on the unlabeled data and fine-tune on the labeled data.
+[ 6] p.8    27015- 27130 score= 4.5 | Our model achieves results which achieve a new state of the art on the full Librispeech benchmark for noisy speech.
+[ 7] p.7    22395- 22502 score= 2.5 | Table 2 shows that our approach achieves WER 1.8/3.3 on test-clean/other on the full Librispeech benchmark.
+[ 8] p.7    23642- 23808 score= 2.5 | Table 3 shows that our approach can achieve a new state of the art on this dataset, reducing PER by a relative 23%/29% over the next best result on the dev/test sets.
+[ 9] p.1     2125-  2324 score= 1.0 | Our approach encodes speech audio via a multi-layer convolutional neural network and then masks spans of the resulting latent speech representations [26, 56], similar to masked language modeling [9].
+[10] p.2     5339-  5550 score= 1.0 | Compared to vq-wav2vec [5], our model builds context representations over continuous speech representations and self-attention captures dependencies over the entire sequence of latent representations end-to-end.
+[11] p.6    19711- 19938 score= 1.0 | 1.9 4.0 2.0 4.0 Our approach of jointly learning discrete units and contextualized representations clearly improves over previous work which learned quantized audio units in a separate step [4], reducing WER by a about a third.
+[12] p.7    22503- 22735 score= 1.0 | This is despite a weaker baseline architecture: supervised training of our architecture achieves WER 2.1/4.6 (LARGE - from scratch) compared to WER 1.9/4.1 for ContextNet [17], the baseline architecture of the state of the art [42].

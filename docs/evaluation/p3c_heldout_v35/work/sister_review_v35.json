@@ -1,0 +1,89 @@
+{
+ "schema": "p3c-v35-sister-assist",
+ "records": [
+  {
+   "slug": "colbertv2",
+   "title": "ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction",
+   "method_abbrev": "ColBERTv2",
+   "neighbours": [],
+   "max_jaccard": 0.0
+  },
+  {
+   "slug": "cql",
+   "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+   "method_abbrev": "CQL",
+   "neighbours": [],
+   "max_jaccard": 0.0
+  },
+  {
+   "slug": "ddpm",
+   "title": "Denoising Diffusion Probabilistic Models",
+   "method_abbrev": "DDPM",
+   "neighbours": [],
+   "max_jaccard": 0.0
+  },
+  {
+   "slug": "bytetrack",
+   "title": "ByteTrack: Multi-Object Tracking by Associating Every Detection Box",
+   "method_abbrev": "ByteTrack",
+   "neighbours": [],
+   "max_jaccard": 0.0
+  },
+  {
+   "slug": "depth-anything",
+   "title": "Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data",
+   "method_abbrev": "Depth Anything",
+   "neighbours": [],
+   "max_jaccard": 0.0
+  },
+  {
+   "slug": "conformer",
+   "title": "Conformer: Convolution-augmented Transformer for Speech Recognition",
+   "method_abbrev": "Conformer",
+   "neighbours": [],
+   "max_jaccard": 0.0
+  },
+  {
+   "slug": "starcoder",
+   "title": "StarCoder: may the source be with you!",
+   "method_abbrev": "StarCoder",
+   "neighbours": [],
+   "max_jaccard": 0.0
+  },
+  {
+   "slug": "segment-anything",
+   "title": "Segment Anything",
+   "method_abbrev": "SAM",
+   "neighbours": [],
+   "max_jaccard": 0.0
+  },
+  {
+   "slug": "albef",
+   "title": "Align before Fuse: Vision and Language Representation Learning with Momentum Distillation",
+   "method_abbrev": "ALBEF",
+   "neighbours": [],
+   "max_jaccard": 0.0
+  },
+  {
+   "slug": "mask-rcnn",
+   "title": "Mask R-CNN",
+   "method_abbrev": "Mask R-CNN",
+   "neighbours": [],
+   "max_jaccard": 0.0
+  },
+  {
+   "slug": "wav2vec2",
+   "title": "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations",
+   "method_abbrev": "wav2vec 2.0",
+   "neighbours": [],
+   "max_jaccard": 0.0
+  },
+  {
+   "slug": "t5",
+   "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+   "method_abbrev": "T5",
+   "neighbours": [],
+   "max_jaccard": 0.0
+  }
+ ]
+}

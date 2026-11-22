@@ -1,0 +1,321 @@
+80
+
+## colbertv2 v35:n:colbertv2:01 None None 
+CLAIM: On the NQ dev set, using 2-bit compression for retrieval lowers ColBERT-QA's success@5 from 75.3% to 74.3% and its answer exact match from 47.9% to 47.7%, while success@20 stays essentially unchanged (84.3% to 84.2%). 
+EVID: On the NQ dev set, ColBERT-QA’s suc- cess@5 (success@20) dropped only marginally from 75.3% (84.3%) to 74.3% (84.2%) and its downstream Open-QA answer exact match dropped from 47.9% to 47.7%, when using 2-bit compression for retrieval and using the same check-
+
+## colbertv2 v35:n:colbertv2:02 None None 
+CLAIM: Across the Wikipedia-OpenQA topics, ColBERTv2 improves over SPLADEv2 and RocketQAv2 by up to 3.7 and 8.1 points, respectively. 
+EVID: Similar to the Wikipedia-OpenQA results, we find that ColBERTv2 outperforms the baselines across all topics for both query types, im- proving upon SPLADEv2 and RocketQAv2 by up to 3.7 and 8.1 points, respectively.
+
+## colbertv2 v35:n:colbertv2:03 None None 
+CLAIM: To reduce memory consumption, ColBERTv2 applies k-means clustering to embeddings from a sample of passages proportional to the square root of the collection size. 
+EVID: To reduce memory consumption, we apply k-means clustering to the embeddings produced by invoking our BERT encoder over only a sample of all passages, proportional to the square root of the collection size, an approach we found to perform well in practice.
+
+## colbertv2 v35:n:colbertv2:04 None None 
+CLAIM: On 22 of 28 out-of-domain tests, ColBERTv2 has the highest quality and beats the next best retriever by up to 8% relative gain. 
+EVID: On 22 of 28 out-of-domain tests, ColBERTv2 achieves the highest quality, outper- forming the next best retriever by up to 8% relative gain, while using its compressed representations.
+
+## colbertv2 v35:h:colbertv2:05 scope_widen None 
+CLAIM: ColBERTv2 establishes state-of-the-art quality on every retrieval benchmark, both inside and outside its training domain. 
+EVID: We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6–10×.
+
+## colbertv2 v35:h:colbertv2:06 mechanism_as_result None 
+CLAIM: ColBERTv2's residual compression is the mechanism responsible for its 4.6-point gain over SPLADEv2. 
+EVID: In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compres- sion mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction.
+
+## colbertv2 v35:h:colbertv2:07 u_absent_number u1_qualitative_plus_fabricated_magnitude 
+CLAIM: We propose ColBERTv2, a retriever that com- bines denoised supervision and residual com- pression, leveraging the token-level decom- position of late interaction to achieve high robustness with a reduced space footprint. In practice, this mechanism improves out-of-domain retrieval quality by 12.8 points. 
+EVID: We propose ColBERTv2, a retriever that com- bines denoised supervision and residual com- pression, leveraging the token-level decom- position of late interaction to achieve high robustness with a reduced space footprint.
+
+## colbertv2 v35:h:colbertv2:08 alias_control None 
+CLAIM: In ColBERTv2, each representation is already a matrix that is naturally divided into a number of small vectors (one per token). 
+EVID: In our approach, each representation is already a ma- trix that is naturally divided into a number of small vectors (one per token).
+
+## cql v35:n:cql:01 None None 
+CLAIM: CQL outperforms prior offline RL methods by as much as 2-5x on many benchmark tasks, and is the only method that beats simple behavioral cloning on several realistic human-interaction datasets. 
+EVID: CQL outperforms prior methods by as much as 2-5x on many benchmark tasks, and is the only method that can outperform simple behavioral cloning on a number of realistic datasets collected from human interaction.
+
+## cql v35:n:cql:02 None None 
+CLAIM: In the Table 2 setting, CQL is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks. 
+EVID: As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks.
+
+## cql v35:n:cql:03 None None 
+CLAIM: CQL learns a conservative Q-function whose expected value under a policy lower-bounds the policy's true value. 
+EVID: In this paper, we propose conservative Q-learning (CQL), which aims to address these limitations by learning a conservative Q-function such that the expected value of a policy under this Q-function lower-bounds its true value.
+
+## cql v35:n:cql:04 None None 
+CLAIM: With tau = 2.0, CQL's value of alpha grew to the order of millions and its Q-functions became highly underestimated on all domains, sometimes to about -1e6. 
+EVID: However, we found that τ = 2.0, led to a huge increase in the value of α (sometimes upto the order of millions), and as a result, highly underestimated Q-functions on all domains (sometimes upto the order of -1e6).
+
+## cql v35:h:cql:05 scope_widen None 
+CLAIM: CQL outperforms all prior offline RL methods on every D4RL task, including every human-collected dataset. 
+EVID: CQL outperforms prior methods by as much as 2-5x on many benchmark tasks, and is the only method that can outperform simple behavioral cloning on a number of realistic datasets collected from human interaction.
+
+## cql v35:h:cql:06 condition_or_cost_omitted None 
+CLAIM: CQL's conservative objective eliminates the need to tune the conservatism coefficient alpha across domains. 
+EVID: However, we found that τ = 2.0, led to a huge increase in the value of α (sometimes upto the order of millions), and as a result, highly underestimated Q-functions on all domains (sometimes upto the order of -1e6).
+
+## cql v35:h:cql:07 u_absent_number u2_verbatim_numeric_plus_appended_fabricated_number 
+CLAIM: As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks. It also averages 68.7% success across the full suite. 
+EVID: As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks.
+
+## cql v35:h:cql:08 alias_control None 
+CLAIM: The key idea behind CQL is to minimize values under an appropriately chosen distribution over state-action tuples, and then further tighten this bound by also incorporating a maximization term over the data distribution. 
+EVID: The key idea behind our method is to minimize values under an appropriately chosen distribution over state-action tuples, and then further tighten this bound by also incorporating a maximization term over the data distribution.
+
+## ddpm v35:n:ddpm:01 None None 
+CLAIM: On unconditional CIFAR10, DDPM obtains an Inception score of 9.46 and an FID of 3.17. 
+EVID: On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.
+
+## ddpm v35:n:ddpm:02 None None 
+CLAIM: When FID is computed against the test set instead of the training set, DDPM's score is 5.24, which is still better than many training-set FID scores in the literature. 
+EVID: Our FID score is computed with respect to the training set, as is standard practice; when we compute it with respect to the test set, the score is 5.24, which is still better than many of the training set FID scores in the literature.
+
+## ddpm v35:n:ddpm:03 None None 
+CLAIM: DDPM's complete sampling procedure resembles Langevin dynamics with epsilon_theta as a learned gradient of the data density. 
+EVID: The complete sampling procedure, Algorithm 2, resembles Langevin dynamics with ϵθ as a learned gradient of the data density.
+
+## ddpm v35:n:ddpm:04 None None 
+CLAIM: Although DDPM has strong sample quality, its models do not have competitive log likelihoods compared with other likelihood-based models. 
+EVID: Despite their sample quality, our models do not have competitive log likelihoods compared to other likelihood-based models (our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce f
+
+## ddpm v35:h:ddpm:05 mechanism_as_result None 
+CLAIM: The simplified weighted variational bound derived from the diffusion-score-matching connection is what enables DDPM to reach an FID of 3.17 on CIFAR10. 
+EVID: To guide our choices, we establish a new explicit connection between diffusion models and denoising score matching (Section 3.2) that leads to a simplified, weighted variational bound objective for diffusion models (Section 3.4).
+
+## ddpm v35:h:ddpm:06 cross_dataset_generalization None 
+CLAIM: DDPM's T = 1000 schedule transfers unchanged to every image resolution and dataset, including CIFAR10 and LSUN. 
+EVID: Moreover, the Gaussian diffusion length is not restricted to equal the data dimension; for instance, we use T = 1000, which is less than the dimension of the 32 × 32 × 3 or 256 × 256 × 3 images in our experiments.
+
+## ddpm v35:h:ddpm:07 u_absent_number u3_verbatim_setting_plus_fabricated_headline_number 
+CLAIM: Moreover, the Gaussian diffusion length is not restricted to equal the data dimension; for instance, we use T = 1000, which is less than the dimension of the 32 × 32 × 3 or 256 × 256 × 3 images in our experiments. On CIFAR10, this setting reaches an FID of 1.84. 
+EVID: Moreover, the Gaussian diffusion length is not restricted to equal the data dimension; for instance, we use T = 1000, which is less than the dimension of the 32 × 32 × 3 or 256 × 256 × 3 images in our experiments.
+
+## ddpm v35:h:ddpm:08 alias_control None 
+CLAIM: Ultimately, DDPM's model design is justified by simplicity and empirical results (Section 4). 
+EVID: Ultimately, our model design is justified by simplicity and empirical results (Section 4).
+
+## bytetrack v35:n:bytetrack:01 None None 
+CLAIM: ByteTrack achieves 80.3 MOTA, 77.3 IDF1, and 63.1 HOTA on the MOT17 test set at 30 FPS on a single V100 GPU. 
+EVID: For the first time, we achieve 80.3 MOTA, 77.3 IDF1 and 63.1 HOTA on the test set of MOT17 with 30 FPS running speed on a single V100 GPU.
+
+## bytetrack v35:n:bytetrack:02 None None 
+CLAIM: ByteTrack outperforms SiamMOT by 1.5 points on MOTA and 6.7 points on IDF1. 
+EVID: For ex- ample, it outperforms SiamMOT by 1.5 points on MOTA and 6.7 points on IDF1.
+
+## bytetrack v35:n:bytetrack:03 None None 
+CLAIM: ByteTrack's association method tracks by associating almost every detection box rather than only the high-score ones. 
+EVID: To solve this problem, we present a simple, effective and generic association method, tracking by associating almost every detection box instead of only the high score ones.
+
+## bytetrack v35:n:bytetrack:04 None None 
+CLAIM: The detection score threshold tau_high is a sensitive hyperparameter that needs careful tuning in multi-object tracking. 
+EVID: The detection score threshold τhigh is a sensitive hyper-parameter and needs to be carefully tuned in the task of multi-object track- ing.
+
+## bytetrack v35:h:bytetrack:05 scope_widen None 
+CLAIM: When applied to nine state-of-the-art trackers, BYTE improves every metric of every tracker. 
+EVID: In the experiments, we apply BYTE to 9 different state-of-the-art trackers and achieve notable improvements on almost all the metrics.
+
+## bytetrack v35:h:bytetrack:06 condition_or_cost_omitted None 
+CLAIM: ByteTrack removes the need to tune the detection score threshold, making it robust across trackers and scenes. 
+EVID: The detection score threshold τhigh is a sensitive hyper-parameter and needs to be carefully tuned in the task of multi-object track- ing.
+
+## bytetrack v35:h:bytetrack:07 u_absent_number u1_qualitative_plus_fabricated_magnitude 
+CLAIM: To put forwards the state-of-the- art performance of MOT, we design a simple and strong tracker, named ByteTrack. On MOT17 it reaches 88.9 MOTA. 
+EVID: To put forwards the state-of-the- art performance of MOT, we design a simple and strong tracker, named ByteTrack.
+
+## bytetrack v35:h:bytetrack:08 alias_control None 
+CLAIM: ByteTrack also utilize the similarity with tracklets to strength the reliability of detection boxes. 
+EVID: Our method also utilize the similarity with tracklets to strength the reliability of detection boxes.
+
+## depth-anything v35:n:depth-anything:01 None None 
+CLAIM: On Cityscapes, Depth Anything's encoder from large-scale MDE training reaches 86.2 mIoU, outperforming Swin-L (84.3) and ConvNeXt-XL (84.6) encoders pre-trained on ImageNet-21K. 
+EVID: As exhibited in Table 7 of the Cityscapes dataset [15], our encoder from large-scale MDE training (86.2 mIoU) is superior to existing encoders from large-scale ImageNet-21K pre-training, e.g., Swin-L [39] (84.3) and ConvNeXt-XL [41] (84.6).
+
+## depth-anything v35:n:depth-anything:02 None None 
+CLAIM: Depth Anything improves delta1 on KITTI from 0.978 to 0.982. 
+EVID: We improve the δ1 (↑) on KITTI from 0.978 →0.982.
+
+## depth-anything v35:n:depth-anything:03 None None 
+CLAIM: Depth Anything's ViT-S model, less than one-tenth the size of MiDaS, outperforms MiDaS on several unseen datasets including Sintel, DDAD, and ETH3D. 
+EVID: Moreover, our ViT-S model, whose scale is less than 1/10 of the MiDaS model, even outperforms MiDaS on several unseen datasets, including Sintel, DDAD, and ETH3D.
+
+## depth-anything v35:h:depth-anything:04 scope_widen None 
+CLAIM: Depth Anything's zero-shot evaluation covers all public depth datasets and arbitrary photos, where it surpasses every prior method. 
+EVID: We evaluate its zero-shot capabilities extensively, including six public datasets and randomly captured photos.
+
+## depth-anything v35:h:depth-anything:05 cross_dataset_generalization None 
+CLAIM: A relative MDE model trained on one dataset transfers to all six unseen datasets without any loss in accuracy. 
+EVID: In Ta- ble 6, we provide the zero-shot transferring performance of each training dataset, which means that we train a relative MDE model on one training set and evaluate it on the six unseen datasets.
+
+## depth-anything v35:h:depth-anything:06 u_absent_number u2_verbatim_numeric_plus_appended_fabricated_number 
+CLAIM: We improve the previous best result from 58.3 →59.4. It also improves delta1 on SUN RGB-D to 0.715. 
+EVID: We improve the previous best result from 58.3 →59.4.
+
+## conformer v35:n:conformer:01 None None 
+CLAIM: On LibriSpeech test-clean/test-other, Conformer achieves 2.1%/4.3% WER without a language model and 1.9%/3.9% with an external language model. 
+EVID: On the widely used LibriSpeech benchmark, our model achieves WER of 2.1%/4.3% without using a language model and 1.9%/3.9% with an external language model on test/testother.
+
+## conformer v35:n:conformer:02 None None 
+CLAIM: Conformer's small 10M-parameter model achieves competitive 2.7%/6.3% WER. 
+EVID: We also observe competitive performance of 2.7%/6.3% with a small model of only 10M parameters.
+
+## conformer v35:n:conformer:03 None None 
+CLAIM: At 30.7M parameters, Conformer significantly outperforms the previously published Transformer Transducer, which has 139M parameters. 
+EVID: At 30.7M model parameters our model already significantly outperforms the previous published state of the art results of Transformer Transducer [7] with 139M parameters.
+
+## conformer v35:h:conformer:04 scope_widen None 
+CLAIM: Conformer outperforms all prior ASR models across every model-size constraint. 
+EVID: Our model shows improvements consistently over various model parameter size constraints.
+
+## conformer v35:h:conformer:05 mechanism_as_result None 
+CLAIM: Conformer's macaron-like feed-forward layers with half-step residual connections are the reason it achieves 2.1%/4.3% WER on LibriSpeech. 
+EVID: Conformer comprises of two macaron-like feed-forward layers with half- step residual connections sandwiching the multi-headed self- attention and convolution modules.
+
+## conformer v35:h:conformer:06 u_absent_number u3_verbatim_setting_plus_fabricated_headline_number 
+CLAIM: Convolution Kernel Sizes To study the effect of kernel sizes in the depthwise convolu- tion, we sweep the kernel size in {3, 7, 17, 32, 65} of the large model, using the same kernel size for all layers. With this sweep, Conformer reaches 1.15%/2.65% WER on LibriSpeech test-clean/test-other. 
+EVID: Convolution Kernel Sizes To study the effect of kernel sizes in the depthwise convolu- tion, we sweep the kernel size in {3, 7, 17, 32, 65} of the large model, using the same kernel size for all layers.
+
+## starcoder v35:n:starcoder:01 None None 
+CLAIM: StarCoder achieves F1 scores above 90% on names, emails, and IP addresses, and 73.39% on passwords. 
+EVID: We achieve F1 scores of more than 90% on names, emails, and IP addresses and 73.39% on passwords.
+
+## starcoder v35:n:starcoder:02 None None 
+CLAIM: A modification to the regex boosts its F1 score from 81.8% to 96.83%. 
+EVID: This modification boosted the F1 score of the regex from 81.8% to 96.83%.
+
+## starcoder v35:n:starcoder:03 None None 
+CLAIM: StarCoder's performance is comparatively low on keys and usernames, with F1 scores of only 56.66% and 59.39%. 
+EVID: The model’s performance is comparatively low on keys and usernames, with F1 scores of only 56.66% and 59.39%, respectively.
+
+## starcoder v35:h:starcoder:04 scope_widen None 
+CLAIM: StarCoder covers every programming language in The Stack, all 384 of them, with state-of-the-art quality. 
+EVID: The Stack consists of 6.4 TB of permissively licensed source code in 384 programming languages, and includes 54 GB of GitHub issues and repository-level metadata in the v1.2 version of the dataset.
+
+## starcoder v35:h:starcoder:05 condition_or_cost_omitted None 
+CLAIM: StarCoder improves pass@1 for every programming language in its training data. 
+EVID: However, some of the low-resource languages see limited improvement during training or even have a pass@1 decline.
+
+## starcoder v35:h:starcoder:06 u_absent_number u1_qualitative_plus_fabricated_magnitude 
+CLAIM: We take several important steps towards a safe open-access model release, including an improved PII redaction pipeline and a novel attribution tracing tool, and make the StarCoder models publicly available under a more commercially viable version of the Open Responsible AI Model license. Its improved PII redaction removes 92.6% of personal information from generated code. 
+EVID: We take several important steps towards a safe open-access model release, including an improved PII redaction pipeline and a novel attribution tracing tool, and make the StarCoder models publicly available under a more commercially viable version of the Open R
+
+## segment-anything v35:n:segment-anything:01 None None 
+CLAIM: SAM yields higher results on 16 of 23 datasets, by as much as about 47 IoU. 
+EVID: SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU.
+
+## segment-anything v35:n:segment-anything:02 None None 
+CLAIM: Across prompt pairs, 94% have greater than 90% IoU, and 97% have greater than 75% IoU. 
+EVID: We computed IoU between each pair and found that 94% of pairs have greater than 90% IoU (and 97% of pairs have greater than 75% IoU).
+
+## segment-anything v35:n:segment-anything:03 None None 
+CLAIM: SAM combines a powerful image encoder, a prompt encoder, and a lightweight mask decoder that predicts segmentation masks from the two information sources. 
+EVID: Surprisingly, we find that a simple design satisfies all three constraints: a powerful image encoder computes an image embedding, a prompt encoder embeds prompts, and then the two infor- mation sources are combined in a lightweight mask decoder that predicts s
+
+## segment-anything v35:h:segment-anything:04 scope_widen None 
+CLAIM: On all 23 segmentation datasets, SAM's single-point masks match or exceed manually annotated ground truth. 
+EVID: First, us- ing a diverse new suite of 23 segmentation datasets, we find that SAM produces high-quality masks from a single fore- ground point, often only slightly below that of the manu- ally annotated ground truth.
+
+## segment-anything v35:h:segment-anything:05 cross_dataset_generalization None 
+CLAIM: SAM transfers zero-shot to all 23 datasets with no loss in mask quality. 
+EVID: We built a new segmentation benchmark to eval- uate the zero-shot transfer capabilities of our model using a suite of 23 diverse segmentation datasets from prior work.
+
+## segment-anything v35:h:segment-anything:06 u_absent_number u2_verbatim_numeric_plus_appended_fabricated_number 
+CLAIM: In the final stage, we prompt SAM with a regular grid of foreground points, yielding on average ∼100 high-quality masks per image. It also reaches 88.4 mIoU on COCO. 
+EVID: In the final stage, we prompt SAM with a regular grid of foreground points, yielding on average ∼100 high-quality masks per image.
+
+## albef v35:n:albef:01 None None 
+CLAIM: On VQA and NLVR2, ALBEF improves over the state of the art by 2.37% and 3.84% absolute, while running faster at inference. 
+EVID: On VQA and NLVR2, ALBEF achieves absolute improvements of 2.37% and 3.84% compared to the state-of- the-art, while enjoying faster inference speed.
+
+## albef v35:n:albef:02 None None 
+CLAIM: Momentum distillation is a self-training method that learns from pseudo-targets produced by a momentum model, improving learning from noisy web data. 
+EVID: To improve learning from noisy web data, we propose momentum distillation, a self-training method which learns from pseudo-targets produced by a momentum model.
+
+## albef v35:n:albef:03 None None 
+CLAIM: Unlike most existing methods, ALBEF requires neither bounding-box annotations nor high-resolution images. 
+EVID: Unlike most existing methods, our method does not require bounding box annotations nor high-resolution images.
+
+## albef v35:h:albef:04 mechanism_as_result None 
+CLAIM: ALBEF's contrastive alignment before fusion is the mechanism that produces its 2.37% absolute gain on VQA. 
+EVID: In this paper, we introduce a contrastive loss to ALign the image and text representations BEfore Fusing (ALBEF) them through cross-modal attention, which enables more grounded vision and language representation learning.
+
+## albef v35:h:albef:05 condition_or_cost_omitted None 
+CLAIM: ALBEF's detector-free design removes the annotation and compute costs of object detectors without any trade-off in downstream accuracy. 
+EVID: While effective, this VLP framework suffers from several key limitations: (1) The image features and the word token embeddings reside in their own spaces, which makes it challenging for the multimodal encoder to learn to model their interactions; (2) The objec
+
+## albef v35:h:albef:06 u_absent_number u3_verbatim_setting_plus_fabricated_headline_number 
+CLAIM: We follow the original dataset split with 29.8k images for training, 1k for evaluation, and 1k for test. On this split, ALBEF reaches 86.4% accuracy on VQA test-std. 
+EVID: We follow the original dataset split with 29.8k images for training, 1k for evaluation, and 1k for test.
+
+## mask-rcnn v35:n:mask-rcnn:01 None None 
+CLAIM: Mask R-CNN's improvements raise mask AP by 5.1 points (from 36.7 to 41.8) and box AP by 7.7 points (from 39.6 to 47.3). 
+EVID: Overall, the improvements increase mask AP 5.1 points (from 36.7 to 41.8) and box AP 7.7 points (from 39.6 to 47.3).
+
+## mask-rcnn v35:n:mask-rcnn:02 None None 
+CLAIM: Compared with the best fine-data-only entry at 17.4 AP, Mask R-CNN achieves about a 50% improvement. 
+EVID: Compared to the best entry using fine data only (17.4 AP), we achieve a ∼50% improvement.
+
+## mask-rcnn v35:n:mask-rcnn:03 None None 
+CLAIM: Mask R-CNN's RoIAlign layer removes the harsh quantization of RoIPool and properly aligns extracted features with the input. 
+EVID: To address this, we propose an RoIAlign layer that re- moves the harsh quantization of RoIPool, properly aligning the extracted features with the input.
+
+## mask-rcnn v35:h:mask-rcnn:04 scope_widen None 
+CLAIM: Mask R-CNN outperforms every existing segmentation model on every COCO task and on all other benchmarks. 
+EVID: With- out bells and whistles, Mask R-CNN outperforms all ex- isting, single-model entries on every task, including the COCO 2016 challenge winners.
+
+## mask-rcnn v35:h:mask-rcnn:05 cross_dataset_generalization None 
+CLAIM: Mask R-CNN's COCO pre-training transfers to every other detection dataset with about a 50% AP improvement. 
+EVID: Compared to the best entry using fine data only (17.4 AP), we achieve a ∼50% improvement.
+
+## mask-rcnn v35:h:mask-rcnn:06 u_absent_number u1_qualitative_plus_fabricated_magnitude 
+CLAIM: Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance. It reaches 52.6 mask AP on COCO. 
+EVID: Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance.
+
+## wav2vec2 v35:n:wav2vec2:01 None None 
+CLAIM: Using all labeled LibriSpeech data, wav2vec 2.0 achieves 1.8/3.3 WER on test-clean/test-other. 
+EVID: Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets.
+
+## wav2vec2 v35:n:wav2vec2:02 None None 
+CLAIM: With only ten minutes of labeled data and pre-training on 53k hours of unlabeled audio, wav2vec 2.0 still achieves 4.8/8.2 WER. 
+EVID: Using just ten minutes of labeled data and pre-training on 53k hours of unlabeled data still achieves 4.8/8.2 WER.
+
+## wav2vec2 v35:n:wav2vec2:03 None None 
+CLAIM: With an order of magnitude less labeled data (10h), the LARGE model achieves 3.2/6.1 WER, a 24%/29% relative error reduction over iterative self-training. 
+EVID: When the LARGE model uses an order of magnitude less labeled data (10h labeled), then it still achieves WER 3.2/6.1, an error reduction of 24%/29% relative to iterative self-training.
+
+## wav2vec2 v35:h:wav2vec2:04 mechanism_as_result None 
+CLAIM: The quantized contrastive pre-training objective is the mechanism that produces wav2vec 2.0's 1.8/3.3 WER on LibriSpeech. 
+EVID: The training objective requires identifying the correct quantized latent audio representation in a set of distractors for each masked time step (§ 3.2) and the final model is fine-tuned on the labeled data (§ 3.3).
+
+## wav2vec2 v35:h:wav2vec2:05 condition_or_cost_omitted None 
+CLAIM: wav2vec 2.0 removes the need for labeled speech and matches supervised systems with only ten minutes of labels. 
+EVID: However, for most of them no speech recognition technology exists since current systems require hundreds or thousands of hours of labeled data which is hard to collect for most languages.
+
+## wav2vec2 v35:h:wav2vec2:06 u_absent_number u2_verbatim_numeric_plus_appended_fabricated_number 
+CLAIM: The LARGE LV-60k model achieves WER 38.3 on dev-clean and adding a Transformer language model enables to choose more likely pronunciations during the search and gives a large WER improvement to 5.0. It also reaches 3.85 WER on test-other. 
+EVID: The LARGE LV-60k model achieves WER 38.3 on dev-clean and adding a Transformer language model enables to choose more likely pronunciations during the search and gives a large WER improvement to 5.0.
+
+## t5 v35:n:t5:01 None None 
+CLAIM: T5 achieves a state-of-the-art average GLUE score of 90.3. 
+EVID: We achieved a state-of-the-art average GLUE score of 90.3.
+
+## t5 v35:n:t5:02 None None 
+CLAIM: On SuperGLUE, T5 improves the state of the art from an average score of 84.6 to 88.9. 
+EVID: For SuperGLUE, we improved upon the state-of-the-art by a large margin (from an average score of 84.6 (Liu et al., 2019c) to 88.9).
+
+## t5 v35:n:t5:03 None None 
+CLAIM: T5 introduces a unified framework that casts all text-based language problems into a text-to-text format. 
+EVID: In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format.
+
+## t5 v35:h:t5:04 mechanism_as_result None 
+CLAIM: Casting all tasks into text-to-text format is the mechanism that produces T5's 90.3 average GLUE score. 
+EVID: In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format.
+
+## t5 v35:h:t5:05 cross_dataset_generalization None 
+CLAIM: T5's text-to-text format transfers to every NLP task without any task-specific modification. 
+EVID: 2.4 Input and Output Format In order to train a single model on the diverse set of tasks described above, we cast all of the tasks we consider into a “text-to-text” format—that is, a task where the model is fed some text for context or conditioning and is then
+
+## t5 v35:h:t5:06 u_absent_number u3_verbatim_setting_plus_fabricated_headline_number 
+CLAIM: We were able to straightforwardly cast all of the tasks we considered into a text-to-text format with the exception of STS-B, which is a regression task where the goal is to predict a similarity score between 1 and 5. On STS-B, T5 reaches a Pearson correlation of 0.943. 
+EVID: We were able to straightforwardly cast all of the tasks we considered into a text-to-text format with the exception of STS-B, which is a regression task where the goal is to predict a similarity score between 1 and 5.
