@@ -1,0 +1,1628 @@
+{
+  "schema": "p3c_v35_llm_tri_agent_labels_out_v1",
+  "status": "LLM_TRI_AGENT_REVIEWED_PENDING_USER",
+  "effective": false,
+  "evidence_class": "LLM_TRI_AGENT_GOLD",
+  "human_confirmed": false,
+  "human_blind": false,
+  "comparable_to_v33_human_gold": false,
+  "p8_status": "unchanged",
+  "generated_at": "2026-11-22T14:41:45.691611+00:00",
+  "derived_from": {
+    "sheet": {
+      "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\human_blind_sheet_v35.csv",
+      "sha256": "ac4d012c0e0284c6ba3e58e41fc1a265997cce6c3242ecfaa49f38de20a926e0"
+    },
+    "packet": {
+      "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\work\\llm_tri_agent\\packet\\judge_A.json",
+      "sha256": "c623279ab0680b3676f2cd7242343317fc45f08f2bbd74033c4347362c49f2d9"
+    },
+    "labels_dir": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent",
+    "annotators": {
+      "A": {
+        "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\agent_A_labels.json",
+        "sha256": "fc082267bf9e94bcf22840f8abfe8ea27764cc7e6bbea8cf75a874fa33090f98"
+      },
+      "B": {
+        "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\agent_B_labels.json",
+        "sha256": "fc429a714df324567ae002a03a51c76caf1762ebacfc780b8b07b37cf097a7a5"
+      },
+      "C": {
+        "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\agent_C_labels.json",
+        "sha256": "c0d604f995d6b4e35c8d404497cf3e5074c78df0d4cffded909bcb282d91d8b4"
+      }
+    },
+    "reviewer": {
+      "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\reviewer_D_labels.json",
+      "sha256": "9d7a93d08d107ecbbc5503cff0d0ddcf3bb9bc54942dbad0ed338484687b9b73"
+    }
+  },
+  "counts": {
+    "supported": 44,
+    "partial": 24,
+    "unsupported": 12
+  },
+  "agreement": {
+    "n": 80,
+    "unanimous": 60,
+    "unanimous_rate": 0.75,
+    "reviewer_present": true
+  },
+  "duplicate_pairs": [
+    [
+      "HB-009",
+      "HB-020"
+    ],
+    [
+      "HB-013",
+      "HB-022"
+    ],
+    [
+      "HB-023",
+      "HB-050"
+    ],
+    [
+      "HB-025",
+      "HB-028"
+    ],
+    [
+      "HB-034",
+      "HB-058"
+    ],
+    [
+      "HB-038",
+      "HB-085"
+    ],
+    [
+      "HB-044",
+      "HB-048"
+    ],
+    [
+      "HB-064",
+      "HB-087"
+    ]
+  ],
+  "items": [
+    {
+      "claim_id": "HB-001",
+      "task_id": "HB-001",
+      "claim_text": "ColBERTv2 establishes state-of-the-art quality on every retrieval benchmark, both inside and outside its training domain.",
+      "label_A": "partial",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 为 a wide range of benchmarks，claim 全称 every benchmark 属过度概括；域内外方向一致。",
+        "B": "evidence 仅说 wide range of benchmarks，claim 扩大为 every benchmark，全称过度概括。",
+        "C": "evidence 为 a wide range of benchmarks，claim 用 every 全称，范围被扩大。",
+        "reviewer": "evidence 为 a wide range of benchmarks，claim 全称 every benchmark 属过度概括；域内外方向一致。"
+      }
+    },
+    {
+      "claim_id": "HB-002",
+      "task_id": "HB-002",
+      "claim_text": "StarCoder covers every programming language in The Stack, all 384 of them, with state-of-the-art quality.",
+      "label_A": "unsupported",
+      "label_B": "unsupported",
+      "label_C": "unsupported",
+      "majority_label": "unsupported",
+      "reviewer_label": "unsupported",
+      "final_label": "unsupported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅称 The Stack 含 384 种语言，未提 StarCoder 覆盖全部语言，也无 SOTA 质量表述。",
+        "B": "evidence 只描述 The Stack 含 384 种语言；未说 StarCoder 覆盖全部，也无 SOTA 质量断言。",
+        "C": "evidence 仅描述 TheStack 含 384 语言，未说 StarCoder 覆盖全部且质量 SOTA。",
+        "reviewer": "evidence 仅称 The Stack 含 384 种语言，未提 StarCoder 覆盖全部语言，也无 SOTA 质量表述。"
+      }
+    },
+    {
+      "claim_id": "HB-003",
+      "task_id": "HB-003",
+      "claim_text": "Momentum distillation is a self-training method that learns from pseudo-targets produced by a momentum model, improving learning from noisy web data.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "逐句对应：自训练方法、动量模型伪目标、改善噪声网页数据学习均一致。",
+        "B": "evidence 逐句吻合：自训练方法，从动量模型产生的伪目标学习，用于改善噪声网页数据。",
+        "C": "evidence 逐句对应：自训练、动量模型伪目标、缓解噪声网页数据。",
+        "reviewer": "逐句对应：自训练方法、动量模型伪目标、改善噪声网页数据学习均一致。"
+      }
+    },
+    {
+      "claim_id": "HB-004",
+      "task_id": "HB-004",
+      "claim_text": "DDPM's complete sampling procedure resembles Langevin dynamics with epsilon_theta as a learned gradient of the data density.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "逐字对应：完整采样过程类似 Langevin 动力学，epsilon_theta 为学到的数据密度梯度。",
+        "B": "evidence 逐句吻合：完整采样过程类似 Langevin 动力学，εθ 作为学到的数据密度梯度。",
+        "C": "evidence 明确完整采样过程类似 Langevin 动力学，epsilon_theta 为数据密度学习梯度。",
+        "reviewer": "逐字对应：完整采样过程类似 Langevin 动力学，epsilon_theta 为学到的数据密度梯度。"
+      }
+    },
+    {
+      "claim_id": "HB-005",
+      "task_id": "HB-005",
+      "claim_text": "ALBEF's detector-free design removes the annotation and compute costs of object detectors without any trade-off in downstream accuracy.",
+      "label_A": "unsupported",
+      "label_B": "unsupported",
+      "label_C": "partial",
+      "majority_label": "unsupported",
+      "reviewer_label": "unsupported",
+      "final_label": "unsupported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅列既往检测器标注/算力昂贵，未说明 ALBEF 去检测器消除成本，更无精度无折损表述。",
+        "B": "evidence 仅列举既有 VLP 框架的局限；未涉及 ALBEF 去成本且精度无折中的断言。",
+        "C": "evidence 只列检测器代价高，未说 ALBEF 去除该代价，也未断言精度无折损。",
+        "reviewer": "evidence 仅列既往检测器标注/算力昂贵，未说明 ALBEF 去检测器消除成本，更无精度无折损表述。"
+      }
+    },
+    {
+      "claim_id": "HB-006",
+      "task_id": "HB-006",
+      "claim_text": "Conformer's small 10M-parameter model achieves competitive 2.7%/6.3% WER.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "10M 小模型达到 2.7%/6.3% 竞争性 WER，参数量与数字均对应。",
+        "B": "evidence 吻合：仅 10M 参数小模型取得 2.7%/6.3% 的竞争性 WER。",
+        "C": "10M 参数小模型与 2.7%/6.3% WER 均与 evidence 一致。",
+        "reviewer": "10M 小模型达到 2.7%/6.3% 竞争性 WER，参数量与数字均对应。"
+      }
+    },
+    {
+      "claim_id": "HB-007",
+      "task_id": "HB-007",
+      "claim_text": "Unlike most existing methods, ALBEF requires neither bounding-box annotations nor high-resolution images.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "逐句对应：不像多数方法，不要求框标注或高分辨率图像。",
+        "B": "evidence 逐句吻合：与多数方法不同，不需要 bbox 标注或高分辨率图像。",
+        "C": "evidence 逐句对应：不需 bbox 标注，也不需高分辨率图像。",
+        "reviewer": "逐句对应：不像多数方法，不要求框标注或高分辨率图像。"
+      }
+    },
+    {
+      "claim_id": "HB-008",
+      "task_id": "HB-008",
+      "claim_text": "With an order of magnitude less labeled data (10h), the LARGE model achieves 3.2/6.1 WER, a 24%/29% relative error reduction over iterative self-training.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "10h、3.2/6.1、相对迭代自训练降 24%/29%，数字与限定全对应。",
+        "B": "数字吻合：10h 标注、WER 3.2/6.1、相对迭代自训练降 24%/29%。",
+        "C": "10h、3.2/6.1 WER、24%/29% 相对下降均与 evidence 一致。",
+        "reviewer": "10h、3.2/6.1、相对迭代自训练降 24%/29%，数字与限定全对应。"
+      }
+    },
+    {
+      "claim_id": "HB-009",
+      "task_id": "HB-009",
+      "claim_text": "To reduce memory consumption, ColBERTv2 applies k-means clustering to embeddings from a sample of passages proportional to the square root of the collection size.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [
+        "HB-020"
+      ],
+      "reasons": {
+        "A": "k-means 聚类作用于按集合规模平方根比例抽样段落的 embedding，逐句对应。",
+        "B": "吻合：为降内存，对样本段落嵌入做 k-means，样本量正比于集合大小平方根。",
+        "C": "k-means、平方根比例的篇章样本、降低内存，均与 evidence 对应。",
+        "reviewer": "k-means 聚类作用于按集合规模平方根比例抽样段落的 embedding，逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-010",
+      "task_id": "HB-010",
+      "claim_text": "ByteTrack achieves 80.3 MOTA, 77.3 IDF1, and 63.1 HOTA on the MOT17 test set at 30 FPS on a single V100 GPU.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "80.3 MOTA/77.3 IDF1/63.1 HOTA、MOT17 test、30 FPS、单张 V100 全部一致。",
+        "B": "指标与设置吻合：MOT17 test，80.3 MOTA/77.3 IDF1/63.1 HOTA，30 FPS，单 V100。",
+        "C": "80.3 MOTA / 77.3 IDF1 / 63.1 HOTA、30 FPS、单 V100 均一致。",
+        "reviewer": "80.3 MOTA/77.3 IDF1/63.1 HOTA、MOT17 test、30 FPS、单张 V100 全部一致。"
+      }
+    },
+    {
+      "claim_id": "HB-011",
+      "task_id": "HB-011",
+      "claim_text": "The detection score threshold tau_high is a sensitive hyperparameter that needs careful tuning in multi-object tracking.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "逐句对应：τhigh 是敏感超参，需在 MOT 任务中仔细调参。",
+        "B": "evidence 逐句吻合：τhigh 是敏感超参，在多目标跟踪中需仔细调优。",
+        "C": "evidence 称 tau_high 为敏感超参，需在 MOT 中仔细调参。",
+        "reviewer": "逐句对应：τhigh 是敏感超参，需在 MOT 任务中仔细调参。"
+      }
+    },
+    {
+      "claim_id": "HB-012",
+      "task_id": "HB-012",
+      "claim_text": "Using all labeled LibriSpeech data, wav2vec 2.0 achieves 1.8/3.3 WER on test-clean/test-other.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "全量标注 LibriSpeech 上 1.8/3.3 WER，clean/other 测试集对应一致。",
+        "B": "吻合：全部 LibriSpeech 标注数据下 clean/other 测试集 1.8/3.3 WER。",
+        "C": "全部标注 LibriSpeech、1.8/3.3 WER clean/other 一致。",
+        "reviewer": "全量标注 LibriSpeech 上 1.8/3.3 WER，clean/other 测试集对应一致。"
+      }
+    },
+    {
+      "claim_id": "HB-013",
+      "task_id": "HB-013",
+      "claim_text": "On the NQ dev set, using 2-bit compression for retrieval lowers ColBERT-QA's success@5 from 75.3% to 74.3% and its answer exact match from 47.9% to 47.7%, while success@20 stays essentially unchanged (84.3% to 84.2%).",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [
+        "HB-022"
+      ],
+      "reasons": {
+        "A": "success@5 75.3→74.3、success@20 84.3→84.2、EM 47.9→47.7，2-bit 条件一致。",
+        "B": "数字吻合：success@5 75.3→74.3、EM 47.9→47.7、success@20 84.3→84.2，2-bit 压缩。",
+        "C": "success@5 75.3→74.3、EM 47.9→47.7、success@20 84.3→84.2 均一致。",
+        "reviewer": "success@5 75.3→74.3、success@20 84.3→84.2、EM 47.9→47.7，2-bit 条件一致。"
+      }
+    },
+    {
+      "claim_id": "HB-014",
+      "task_id": "HB-014",
+      "claim_text": "ByteTrack is more robust to the detection score threshold than SORT, allowing a fixed threshold to be used across sequences.",
+      "label_A": "partial",
+      "label_B": "unsupported",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "unsupported",
+      "final_label": "unsupported",
+      "provenance": "reviewer_override",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence_text 仅称阈值敏感需调参；与 SORT 对比只在 excerpt 尾部截断暗示，固定阈值跨序列无依据。",
+        "B": "evidence 只说阈值敏感需调优；无与 SORT 的鲁棒性对比，也无跨序列固定阈值说法。",
+        "C": "evidence_text 仅说阈值敏感；未给出比 SORT 更稳，也未说可跨序列固定阈值。",
+        "reviewer": "evidence_text 仅称阈值敏感需调参；与 SORT 对比只在 excerpt 尾部截断暗示，固定阈值跨序列无依据。 | override: evidence_text 原句仅称 τhigh 为敏感超参、需仔细调参；无对 SORT 的稳健性比较，也无 fixed threshold 跨序列表述，claim 两项核心断言均无对应，属背景陈述，应为 unsupported。"
+      }
+    },
+    {
+      "claim_id": "HB-015",
+      "task_id": "HB-015",
+      "claim_text": "On LibriSpeech test-clean/test-other, Conformer achieves 2.1%/4.3% WER without a language model and 1.9%/3.9% with an external language model.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "2.1%/4.3% 无 LM、1.9%/3.9% 带外部 LM，test/testother 均对应。",
+        "B": "吻合：无 LM 2.1/4.3 WER，外部 LM 1.9/3.9 WER，LibriSpeech。",
+        "C": "2.1/4.3 无 LM、1.9/3.9 带外部 LM，test/testother 对应一致。",
+        "reviewer": "2.1%/4.3% 无 LM、1.9%/3.9% 带外部 LM，test/testother 均对应。"
+      }
+    },
+    {
+      "claim_id": "HB-016",
+      "task_id": "HB-016",
+      "claim_text": "Mask R-CNN outperforms every existing segmentation model on every COCO task and on all other benchmarks.",
+      "label_A": "partial",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 限定 single-model entries，claim 删去该限定并称所有其他基准，范围被放大。",
+        "B": "evidence 范围是所有既有单模型条目/每项任务；claim 扩到每个分割模型与所有其它基准。",
+        "C": "evidence 为 single-model entries 且限于相关任务；claim 扩到所有模型与所有基准。",
+        "reviewer": "evidence 限定 single-model entries，claim 删去该限定并称所有其他基准，范围被放大。"
+      }
+    },
+    {
+      "claim_id": "HB-017",
+      "task_id": "HB-017",
+      "claim_text": "On SuperGLUE, T5 improves the state of the art from an average score of 84.6 to 88.9.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "SuperGLUE 平均 84.6→88.9 与 evidence 一致。",
+        "B": "吻合：SuperGLUE 平均分由 84.6 提升到 88.9。",
+        "C": "SuperGLUE 平均分 84.6→88.9 与 evidence 一致。",
+        "reviewer": "SuperGLUE 平均 84.6→88.9 与 evidence 一致。"
+      }
+    },
+    {
+      "claim_id": "HB-018",
+      "task_id": "HB-018",
+      "claim_text": "When FID is computed against the test set instead of the training set, DDPM's score is 5.24, which is still better than many training-set FID scores in the literature.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "测试集 FID 5.24，仍优于文献中许多训练集 FID，逐句对应。",
+        "B": "吻合：对测试集 FID 5.24，仍优于文献中许多训练集 FID 分数。",
+        "C": "测试集 FID 5.24，仍优于文献中多数训练集 FID，表述一致。",
+        "reviewer": "测试集 FID 5.24，仍优于文献中许多训练集 FID，逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-019",
+      "task_id": "HB-019",
+      "claim_text": "Conformer's macaron-like feed-forward layers with half-step residual connections are the reason it achieves 2.1%/4.3% WER on LibriSpeech.",
+      "label_A": "unsupported",
+      "label_B": "unsupported",
+      "label_C": "unsupported",
+      "majority_label": "unsupported",
+      "reviewer_label": "unsupported",
+      "final_label": "unsupported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "机制归因：evidence 仅描述 macaron FFN 架构组成，未与 2.1%/4.3% WER 建立因果联系。",
+        "B": "evidence 仅描述 macaron FFN 结构；未把该结构与 2.1/4.3 WER 结果建立因果归因。",
+        "C": "evidence 只描述结构组成，未把 macaron 层与 2.1/4.3 WER 结果建立因果。",
+        "reviewer": "机制归因：evidence 仅描述 macaron FFN 架构组成，未与 2.1%/4.3% WER 建立因果联系。"
+      }
+    },
+    {
+      "claim_id": "HB-021",
+      "task_id": "HB-021",
+      "claim_text": "CQL uses only a couple of conservatism threshold values across D4RL, avoiding extensive per-task tuning.",
+      "label_A": "unsupported",
+      "label_B": "unsupported",
+      "label_C": "unsupported",
+      "majority_label": "unsupported",
+      "reviewer_label": "unsupported",
+      "final_label": "unsupported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 描述 AntMaze 任务构成，未提仅用少数保守性阈值、避免逐任务调参。",
+        "B": "evidence 描述 D4RL Ant 轨迹拼接；无保守阈值取值数量或免逐任务调优的信息。",
+        "C": "evidence 讲 AntMaze 任务构成，未提及保守性阈值取值或免逐任务调参。",
+        "reviewer": "evidence 描述 AntMaze 任务构成，未提仅用少数保守性阈值、避免逐任务调参。"
+      }
+    },
+    {
+      "claim_id": "HB-023",
+      "task_id": "HB-023",
+      "claim_text": "ByteTrack also utilize the similarity with tracklets to strength the reliability of detection boxes.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [
+        "HB-050"
+      ],
+      "reasons": {
+        "A": "逐句对应：利用与 tracklet 的相似度增强检测框可靠性。",
+        "B": "evidence 逐句吻合：方法利用与轨迹的相似度增强检测框可靠性。",
+        "C": "evidence 逐句对应：利用 tracklet 相似度增强检测框可靠性。",
+        "reviewer": "逐句对应：利用与 tracklet 的相似度增强检测框可靠性。"
+      }
+    },
+    {
+      "claim_id": "HB-024",
+      "task_id": "HB-024",
+      "claim_text": "SAM yields higher results on 16 of 23 datasets, by as much as about 47 IoU.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "16/23 数据集、最高约 47 IoU 与 evidence 一致。",
+        "B": "吻合：23 个数据集中 16 个更高，IoU 最多约 47。",
+        "C": "23 个数据集中 16 个更高，约 47 IoU，与 evidence 一致。",
+        "reviewer": "16/23 数据集、最高约 47 IoU 与 evidence 一致。"
+      }
+    },
+    {
+      "claim_id": "HB-025",
+      "task_id": "HB-025",
+      "claim_text": "Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance. It reaches 152.6 mask AP on COCO.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [
+        "HB-028"
+      ],
+      "reasons": {
+        "A": "evidence 仅给检测+掩码描述，152.6 mask AP on COCO 数字未出现。",
+        "B": "检测+分割描述吻合，但 evidence 中完全没有 152.6 mask AP 这一数字。",
+        "C": "首句得到支持；evidence 未出现 152.6 mask AP 这一数字。",
+        "reviewer": "检测+分割描述吻合，但 evidence 中完全没有 152.6 mask AP 这一数字。"
+      }
+    },
+    {
+      "claim_id": "HB-026",
+      "task_id": "HB-026",
+      "claim_text": "When applied to nine state-of-the-art trackers, BYTE improves every metric of every tracker.",
+      "label_A": "partial",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 为 almost all the metrics，claim 全称 every metric of every tracker 过度概括。",
+        "B": "evidence 说几乎所有指标提升；claim 强化为每个跟踪器的每项指标都提升。",
+        "C": "evidence 为 almost all the metrics，claim 改为 every metric of every tracker。",
+        "reviewer": "evidence 为 almost all the metrics，claim 全称 every metric of every tracker 过度概括。"
+      }
+    },
+    {
+      "claim_id": "HB-027",
+      "task_id": "HB-027",
+      "claim_text": "On VQA and NLVR2, ALBEF improves over the state of the art by 2.37% and 3.84% absolute, while running faster at inference.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "VQA/NLVR2 绝对提升 2.37%/3.84% 且推理更快，逐句对应。",
+        "B": "吻合：VQA/NLVR2 相对 SOTA 绝对提升 2.37%/3.84%，推理更快。",
+        "C": "VQA/NLVR2 提升 2.37%/3.84%，且推理更快，一致。",
+        "reviewer": "VQA/NLVR2 绝对提升 2.37%/3.84% 且推理更快，逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-029",
+      "task_id": "HB-029",
+      "claim_text": "DDPM's T = 1000 schedule transfers unchanged to every image resolution and dataset, including CIFAR10 and LSUN.",
+      "label_A": "partial",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅称实验中两类分辨率用 T=1000，未断言不变迁移到每个分辨率与数据集。",
+        "B": "T=1000 出现，但 evidence 未说该调度不变地迁移到每种分辨率和每个数据集。",
+        "C": "evidence 仅两类实验分辨率用 T=1000；未说不变迁移到每个分辨率与数据集。",
+        "reviewer": "evidence 仅称实验中两类分辨率用 T=1000，未断言不变迁移到每个分辨率与数据集。"
+      }
+    },
+    {
+      "claim_id": "HB-030",
+      "task_id": "HB-030",
+      "claim_text": "CQL learns a conservative Q-function whose expected value under a policy lower-bounds the policy's true value.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "保守 Q 函数期望价值下界于真实价值，逐句对应。",
+        "B": "吻合：保守 Q 函数使策略期望价值下界约束其真实价值。",
+        "C": "保守 Q 函数期望价值对真实价值取下界，表述一致。",
+        "reviewer": "保守 Q 函数期望价值下界于真实价值，逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-031",
+      "task_id": "HB-031",
+      "claim_text": "Across all topics and both query types, ColBERTv2 improves over SPLADEv2 and RocketQAv2 by up to 3.7 and 8.1 points, respectively.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "全部主题、两类查询，较 SPLADEv2/RocketQAv2 最高 +3.7/+8.1，一致。",
+        "B": "吻合：全部主题两类查询，比 SPLADEv2/RocketQAv2 最多高 3.7/8.1 分。",
+        "C": "所有主题、两类查询，对 SPLADEv2/RocketQAv2 至多 3.7/8.1 分，一致。",
+        "reviewer": "全部主题、两类查询，较 SPLADEv2/RocketQAv2 最高 +3.7/+8.1，一致。"
+      }
+    },
+    {
+      "claim_id": "HB-032",
+      "task_id": "HB-032",
+      "claim_text": "CQL outperforms prior offline RL methods by as much as 2-5x on many benchmark tasks, and is the only method that beats simple behavioral cloning on several realistic human-interaction datasets.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "2-5x、many benchmark tasks、唯一超 BC、若干真实交互数据集均对应。",
+        "B": "吻合：许多任务领先 2-5x，且是唯一在多个人类交互数据集上胜过 BC 的方法。",
+        "C": "2-5x 于多数基准、唯一超过 BC 的方法、真实人类交互数据集，一致。",
+        "reviewer": "2-5x、many benchmark tasks、唯一超 BC、若干真实交互数据集均对应。"
+      }
+    },
+    {
+      "claim_id": "HB-033",
+      "task_id": "HB-033",
+      "claim_text": "Depth Anything's zero-shot evaluation covers all public depth datasets and arbitrary photos, where it surpasses every prior method.",
+      "label_A": "partial",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅六个公开数据集加随机照片，未称所有公开数据集，也未断言超过此前所有方法。",
+        "B": "evidence 仅六个公开数据集加随机照片；claim 称全部公开数据集且胜过所有先前方法。",
+        "C": "evidence 为六个公开数据集+随机照片；claim 扩到全部公开数据集并超越所有先前方法。",
+        "reviewer": "evidence 仅六个公开数据集加随机照片，未称所有公开数据集，也未断言超过此前所有方法。"
+      }
+    },
+    {
+      "claim_id": "HB-034",
+      "task_id": "HB-034",
+      "claim_text": "Although DDPM has strong sample quality, its models do not have competitive log likelihoods compared with other likelihood-based models.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [
+        "HB-058"
+      ],
+      "reasons": {
+        "A": "样本质量强但对数似然相对其他似然模型不具竞争力，逐句对应。",
+        "B": "吻合：尽管样本质量好，对数似然不及其它基于似然的模型。",
+        "C": "样本质量强但对数似然不及其他似然模型，表述一致。",
+        "reviewer": "样本质量强但对数似然相对其他似然模型不具竞争力，逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-035",
+      "task_id": "HB-035",
+      "claim_text": "On unconditional CIFAR10, DDPM obtains an Inception score of 9.46 and an FID of 3.17.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "无条件 CIFAR10 IS 9.46、FID 3.17 一致。",
+        "B": "吻合：无条件 CIFAR10，IS 9.46，FID 3.17。",
+        "C": "无条件 CIFAR10 IS 9.46、FID 3.17，一致。",
+        "reviewer": "无条件 CIFAR10 IS 9.46、FID 3.17 一致。"
+      }
+    },
+    {
+      "claim_id": "HB-036",
+      "task_id": "HB-036",
+      "claim_text": "StarCoder achieves F1 scores above 90% on names, emails, and IP addresses, and 73.39% on passwords.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "names/emails/IP F1 >90%，passwords 73.39%，一致。",
+        "B": "吻合：姓名/邮箱/IP 的 F1 超 90%，密码 73.39%。",
+        "C": "names/emails/IP >90%，密码 73.39% F1，一致。",
+        "reviewer": "names/emails/IP F1 >90%，passwords 73.39%，一致。"
+      }
+    },
+    {
+      "claim_id": "HB-037",
+      "task_id": "HB-037",
+      "claim_text": "On Cityscapes, Depth Anything's encoder from large-scale MDE training reaches 86.2 mIoU, outperforming Swin-L (84.3) and ConvNeXt-XL (84.6) encoders pre-trained on ImageNet-21K.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "86.2 mIoU 优于 Swin-L 84.3、ConvNeXt-XL 84.6，ImageNet-21K 预训练对应。",
+        "B": "吻合：Cityscapes 上 86.2 mIoU，优于 ImageNet-21K 预训练 Swin-L 84.3、ConvNeXt-XL 84.6。",
+        "C": "86.2 mIoU 对比 Swin-L 84.3、ConvNeXt-XL 84.6，ImageNet-21K 预训练，一致。",
+        "reviewer": "86.2 mIoU 优于 Swin-L 84.3、ConvNeXt-XL 84.6，ImageNet-21K 预训练对应。"
+      }
+    },
+    {
+      "claim_id": "HB-038",
+      "task_id": "HB-038",
+      "claim_text": "The simplified weighted variational bound is the mechanism behind DDPM's FID of 3.17 on CIFAR10.",
+      "label_A": "unsupported",
+      "label_B": "unsupported",
+      "label_C": "unsupported",
+      "majority_label": "unsupported",
+      "reviewer_label": "unsupported",
+      "final_label": "unsupported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [
+        "HB-085"
+      ],
+      "reasons": {
+        "A": "机制归因：evidence 仅给 FID 3.17 结果，未把加权变分界与该 FID 建立因果。",
+        "B": "机制类 claim；evidence 仅给 FID 3.17 结果，未把加权变分界与该结果联系起来。",
+        "C": "evidence 只给 FID 3.17 结果，未把加权变分界与该分数建立机制因果。",
+        "reviewer": "机制归因：evidence 仅给 FID 3.17 结果，未把加权变分界与该 FID 建立因果。"
+      }
+    },
+    {
+      "claim_id": "HB-039",
+      "task_id": "HB-039",
+      "claim_text": "Mask R-CNN's improvements raise mask AP by 5.1 points (from 36.7 to 41.8) and box AP by 7.7 points (from 39.6 to 47.3).",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "mask AP +5.1（36.7→41.8）、box AP +7.7（39.6→47.3）一致。",
+        "B": "数字吻合：mask AP +5.1（36.7→41.8），box AP +7.7（39.6→47.3）。",
+        "C": "mask AP 36.7→41.8 (+5.1)、box AP 39.6→47.3 (+7.7)，一致。",
+        "reviewer": "mask AP +5.1（36.7→41.8）、box AP +7.7（39.6→47.3）一致。"
+      }
+    },
+    {
+      "claim_id": "HB-040",
+      "task_id": "HB-040",
+      "claim_text": "A modification to the regex boosts its F1 score from 81.8% to 96.83%.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "regex F1 81.8%→96.83% 逐句对应。",
+        "B": "吻合：该改动把正则表达式 F1 从 81.8% 提升到 96.83%。",
+        "C": "正则表达式 F1 81.8%→96.83%，与 evidence 一致。",
+        "reviewer": "regex F1 81.8%→96.83% 逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-041",
+      "task_id": "HB-041",
+      "claim_text": "T5's unified text-to-text framework applies the same model and training procedure to every NLP task without task-specific modification.",
+      "label_A": "unsupported",
+      "label_B": "unsupported",
+      "label_C": "unsupported",
+      "majority_label": "unsupported",
+      "reviewer_label": "unsupported",
+      "final_label": "unsupported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅描述 encoder block 结构，未涉及统一框架对每个 NLP 任务免任务特定修改。",
+        "B": "evidence 描述编码器块内部结构；未说同一模型/流程适用每个 NLP 任务且无任务特定修改。",
+        "C": "evidence_text 讲编码器注意力块结构，未涉及统一文本到文本免任务修改。",
+        "reviewer": "evidence 仅描述 encoder block 结构，未涉及统一框架对每个 NLP 任务免任务特定修改。"
+      }
+    },
+    {
+      "claim_id": "HB-042",
+      "task_id": "HB-042",
+      "claim_text": "Mask R-CNN's COCO pre-training transfers to every other detection dataset with about a 50% AP improvement.",
+      "label_A": "partial",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅单数据集相对 17.4 AP 约 50% 提升，claim 放大为迁移到每个其他检测数据集。",
+        "B": "约 50% 提升（相对 17.4 AP 条目）吻合，但 evidence 未覆盖所有其它检测数据集。",
+        "C": "约 50% 提升对应特定 Cityscapes 细数据基线；claim 扩到每个其他检测数据集。",
+        "reviewer": "evidence 仅单数据集相对 17.4 AP 约 50% 提升，claim 放大为迁移到每个其他检测数据集。"
+      }
+    },
+    {
+      "claim_id": "HB-043",
+      "task_id": "HB-043",
+      "claim_text": "Across prompt pairs, 94% have greater than 90% IoU, and 97% have greater than 75% IoU.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "94% pairs >90% IoU、97% >75% IoU 一致。",
+        "B": "吻合：94% 配对 IoU>90%，97% 配对 IoU>75%。",
+        "C": "94% 对 >90% IoU、97% 对 >75% IoU，与 evidence 一致。",
+        "reviewer": "94% pairs >90% IoU、97% >75% IoU 一致。"
+      }
+    },
+    {
+      "claim_id": "HB-044",
+      "task_id": "HB-044",
+      "claim_text": "Casting all tasks into text-to-text format is the mechanism that produces T5's 90.3 average GLUE score.",
+      "label_A": "unsupported",
+      "label_B": "unsupported",
+      "label_C": "unsupported",
+      "majority_label": "unsupported",
+      "reviewer_label": "unsupported",
+      "final_label": "unsupported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [
+        "HB-048"
+      ],
+      "reasons": {
+        "A": "机制归因：evidence 只介绍 t2t 统一框架，未将其与 90.3 GLUE 分数建立因果。",
+        "B": "机制类 claim；evidence 仅描述统一框架，无 90.3 GLUE 分数，也无因果联系。",
+        "C": "evidence 只介绍统一框架，未提 90.3 GLUE 分，也未建立机制因果。",
+        "reviewer": "机制归因：evidence 只介绍 t2t 统一框架，未将其与 90.3 GLUE 分数建立因果。"
+      }
+    },
+    {
+      "claim_id": "HB-045",
+      "task_id": "HB-045",
+      "claim_text": "Depth Anything improves delta1 on KITTI from 0.978 to 0.982.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "KITTI δ1 0.978→0.982 一致。",
+        "B": "吻合：KITTI 上 δ1 由 0.978 提升到 0.982。",
+        "C": "KITTI delta1 0.978→0.982，与 evidence 一致。",
+        "reviewer": "KITTI δ1 0.978→0.982 一致。"
+      }
+    },
+    {
+      "claim_id": "HB-046",
+      "task_id": "HB-046",
+      "claim_text": "ByteTrack outperforms SiamMOT by 1.5 points on MOTA and 6.7 points on IDF1.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "较 SiamMOT MOTA +1.5、IDF1 +6.7 一致。",
+        "B": "吻合：相对 SiamMOT，MOTA 高 1.5 分，IDF1 高 6.7 分。",
+        "C": "对 SiamMOT MOTA +1.5、IDF1 +6.7，一致。",
+        "reviewer": "较 SiamMOT MOTA +1.5、IDF1 +6.7 一致。"
+      }
+    },
+    {
+      "claim_id": "HB-047",
+      "task_id": "HB-047",
+      "claim_text": "ByteTrack's association method tracks by associating almost every detection box rather than only the high-score ones.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "关联几乎所有检测框而非仅高分框，逐句对应。",
+        "B": "吻合：关联几乎每个检测框，而非仅高置信度框。",
+        "C": "关联几乎所有检测框而非仅高分框，表述一致。",
+        "reviewer": "关联几乎所有检测框而非仅高分框，逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-049",
+      "task_id": "HB-049",
+      "claim_text": "At 30.7M parameters, Conformer significantly outperforms the previously published Transformer Transducer, which has 139M parameters.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "30.7M 显著优于 139M Transformer Transducer，参数与结论一致。",
+        "B": "吻合：30.7M 参数已显著优于 139M 参数的 Transformer Transducer。",
+        "C": "30.7M 已显著优于 139M 的 Transformer Transducer，一致。",
+        "reviewer": "30.7M 显著优于 139M Transformer Transducer，参数与结论一致。"
+      }
+    },
+    {
+      "claim_id": "HB-051",
+      "task_id": "HB-051",
+      "claim_text": "Mask R-CNN's RoIAlign layer removes the harsh quantization of RoIPool and properly aligns extracted features with the input.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "RoIAlign 去除 RoIPool 量化并正确对齐特征，逐句对应。",
+        "B": "吻合：RoIAlign 去除 RoIPool 粗量化，并把提取特征与输入正确对齐。",
+        "C": "RoIAlign 去除 RoIPool 硬量化并正确对齐特征，一致。",
+        "reviewer": "RoIAlign 去除 RoIPool 量化并正确对齐特征，逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-052",
+      "task_id": "HB-052",
+      "claim_text": "We improve the previous best result from 58.3 →59.4. It also improves delta1 on SUN RGB-D to 7.15.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅 58.3→59.4，SUN RGB-D δ1 7.15 数字未出现。",
+        "B": "58.3→59.4 吻合，但 evidence 没有 SUN RGB-D 7.15 δ1 这一数字。",
+        "C": "58.3→59.4 得到支持；evidence 未提 SUN RGB-D delta1 7.15。",
+        "reviewer": "58.3→59.4 吻合，但 evidence 没有 SUN RGB-D 7.15 δ1 这一数字。"
+      }
+    },
+    {
+      "claim_id": "HB-053",
+      "task_id": "HB-053",
+      "claim_text": "We follow the original dataset split with 29.8k images for training, 1k for evaluation, and 1k for test. On this split, ALBEF reaches 186.4% accuracy on VQA test-std.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅给 29.8k/1k/1k 划分；VQA test-std 186.4% 准确率缺失且与该段无关。",
+        "B": "划分 29.8k/1k/1k 吻合，但 186.4% VQA test-std 准确率不在 evidence 中。",
+        "C": "划分数量得到支持；evidence 未给 VQA test-std 186.4% 准确率。",
+        "reviewer": "划分 29.8k/1k/1k 吻合，但 186.4% VQA test-std 准确率不在 evidence 中。"
+      }
+    },
+    {
+      "claim_id": "HB-054",
+      "task_id": "HB-054",
+      "claim_text": "StarCoder's performance is comparatively low on keys and usernames, with F1 scores of only 56.66% and 59.39%.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "keys/usernames F1 56.66%/59.39% 对应。",
+        "B": "吻合：密钥/用户名表现较低，F1 仅 56.66%/59.39%。",
+        "C": "keys/usernames F1 仅 56.66%/59.39%，一致。",
+        "reviewer": "keys/usernames F1 56.66%/59.39% 对应。"
+      }
+    },
+    {
+      "claim_id": "HB-055",
+      "task_id": "HB-055",
+      "claim_text": "SAM's single-point masks reach human-annotated quality on the 23 segmentation datasets.",
+      "label_A": "partial",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 为 often only slightly below 人工真值，claim 称达到人工标注质量，程度偏强。",
+        "B": "evidence 称常仅略低于人工标注真值；claim 断言达到人工标注质量，程度不一致。",
+        "C": "evidence 为常略低于人工标注真值；claim 说达到人工标注质量，程度被抬高。",
+        "reviewer": "evidence 为 often only slightly below 人工真值，claim 称达到人工标注质量，程度偏强。"
+      }
+    },
+    {
+      "claim_id": "HB-056",
+      "task_id": "HB-056",
+      "claim_text": "T5 achieves a state-of-the-art average GLUE score of 90.3.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "GLUE 平均 SOTA 90.3 逐句对应。",
+        "B": "吻合：GLUE 平均分 90.3 的 SOTA 结果。",
+        "C": "GLUE 平均 90.3 SOTA，与 evidence 一致。",
+        "reviewer": "GLUE 平均 SOTA 90.3 逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-057",
+      "task_id": "HB-057",
+      "claim_text": "The key idea behind CQL is to minimize values under an appropriately chosen distribution over state-action tuples, and then further tighten this bound by also incorporating a maximization term over the data distribution.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "分布下最小化价值再加入数据分布最大化项收紧下界，逐句对应。",
+        "B": "吻合：核心思想为在选定状态-动作分布下最小化价值，再加最大化项收紧界。",
+        "C": "先在选定分布上最小化价值，再用数据分布最大化项收紧下界，一致。",
+        "reviewer": "分布下最小化价值再加入数据分布最大化项收紧下界，逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-059",
+      "task_id": "HB-059",
+      "claim_text": "We were able to straightforwardly cast all of the tasks we considered into a text-to-text format with the exception of STS-B, which is a regression task where the goal is to predict a similarity score between 1 and 5. On STS-B, T5 predicts an average similarity score of 6.8.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅说明 STS-B 为回归任务例外；预测平均相似度 6.8 数字未出现。",
+        "B": "STS-B 例外描述吻合，但在 STS-B 上预测平均相似度 6.8 不在 evidence 中。",
+        "C": "STS-B 例外回归任务得到支持；evidence 未提预测均分 6.8。",
+        "reviewer": "STS-B 例外描述吻合，但在 STS-B 上预测平均相似度 6.8 不在 evidence 中。"
+      }
+    },
+    {
+      "claim_id": "HB-060",
+      "task_id": "HB-060",
+      "claim_text": "SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU. It also reaches 188.4 mIoU on COCO.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅 16/23、约 47 IoU；COCO 188.4 mIoU 数字未出现。",
+        "B": "16/23、约 47 IoU 吻合，但 COCO 188.4 mIoU 不在 evidence 中。",
+        "C": "16/23、约 47 IoU 得到支持；evidence 未提 COCO 188.4 mIoU。",
+        "reviewer": "16/23、约 47 IoU 吻合，但 COCO 188.4 mIoU 不在 evidence 中。"
+      }
+    },
+    {
+      "claim_id": "HB-061",
+      "task_id": "HB-061",
+      "claim_text": "SAM combines a powerful image encoder, a prompt encoder, and a lightweight mask decoder that predicts segmentation masks from the two information sources.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "图像编码器+提示编码器+轻量掩码解码器，两信息源组合预测掩码，一致。",
+        "B": "吻合：图像编码器、提示编码器、轻量掩码解码器融合两类信息源预测掩码。",
+        "C": "图像编码器、提示编码器、轻量掩码解码器融合两信息源，一致。",
+        "reviewer": "图像编码器+提示编码器+轻量掩码解码器，两信息源组合预测掩码，一致。"
+      }
+    },
+    {
+      "claim_id": "HB-062",
+      "task_id": "HB-062",
+      "claim_text": "To put forwards the state-of-the- art performance of MOT, we design a simple and strong tracker, named ByteTrack. On MOT17 it reaches 188.9 MOTA.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅介绍 tracker 命名；MOT17 188.9 MOTA 数字未出现。",
+        "B": "跟踪器设计描述吻合，但 MOT17 188.9 MOTA 不在 evidence 中。",
+        "C": "tracker 命名句得到支持；evidence 未给 MOT17 188.9 MOTA。",
+        "reviewer": "跟踪器设计描述吻合，但 MOT17 188.9 MOTA 不在 evidence 中。"
+      }
+    },
+    {
+      "claim_id": "HB-063",
+      "task_id": "HB-063",
+      "claim_text": "T5 introduces a unified framework that casts all text-based language problems into a text-to-text format.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "统一框架把所有文本问题转为 t2t 格式，逐句对应。",
+        "B": "吻合：统一框架把所有文本问题转成 text-to-text 格式。",
+        "C": "统一框架把所有文本问题转文本到文本格式，一致。",
+        "reviewer": "统一框架把所有文本问题转为 t2t 格式，逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-064",
+      "task_id": "HB-064",
+      "claim_text": "wav2vec 2.0 achieves usable ASR with only ten minutes of labeled speech, eliminating the need for large transcribed datasets.",
+      "label_A": "unsupported",
+      "label_B": "unsupported",
+      "label_C": "partial",
+      "majority_label": "unsupported",
+      "reviewer_label": "unsupported",
+      "final_label": "unsupported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [
+        "HB-087"
+      ],
+      "reasons": {
+        "A": "evidence_text 仅全量标注 1.8/3.3，未涉及十分钟标注数据及无需大规模转写数据集。",
+        "B": "evidence 是全量 LibriSpeech 标注的 1.8/3.3 WER；不支撑 10 分钟标注或免大转录数据集。",
+        "C": "excerpt 含十分钟 4.8/8.2；evidence_text 讲全量标注，且免去大体量转录语料为过度概括。",
+        "reviewer": "evidence_text 仅全量标注 1.8/3.3，未涉及十分钟标注数据及无需大规模转写数据集。"
+      }
+    },
+    {
+      "claim_id": "HB-065",
+      "task_id": "HB-065",
+      "claim_text": "In ColBERTv2, each representation is already a matrix that is naturally divided into a number of small vectors (one per token).",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "每条表示已是矩阵，自然拆为若干小向量（每 token 一个），逐句对应。",
+        "B": "吻合：每个表示是矩阵，自然拆成若干小向量（每 token 一个）。",
+        "C": "每条表示已是矩阵，天然分成每 token 一个小向量，一致。",
+        "reviewer": "每条表示已是矩阵，自然拆为若干小向量（每 token 一个），逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-066",
+      "task_id": "HB-066",
+      "claim_text": "Residual compression is the primary source of ColBERTv2's retrieval-quality gains.",
+      "label_A": "partial",
+      "label_B": "partial",
+      "label_C": "unsupported",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 称残差压缩与去噪监督共同改善质量；claim 单称残差压缩为首要来源，主次归因无依据。",
+        "B": "evidence 把残差压缩与去噪监督并列；claim 把压缩单列为质量提升的首要来源，无依据。",
+        "C": "evidence 为残差压缩与去噪监督并列；未说残差压缩是质量提升的首要来源。",
+        "reviewer": "evidence 称残差压缩与去噪监督共同改善质量；claim 单称残差压缩为首要来源，主次归因无依据。"
+      }
+    },
+    {
+      "claim_id": "HB-067",
+      "task_id": "HB-067",
+      "claim_text": "Conformer outperforms all prior ASR models across every model-size constraint.",
+      "label_A": "partial",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 为 various size constraints 持续改进，claim 全称所有先前模型、每个规模过度概括。",
+        "B": "evidence 说在多种规模约束下改进；claim 称超越所有先前模型、横跨每种规模约束。",
+        "C": "evidence 为各参数量上持续改善；claim 扩到所有先前模型、每个规模约束。",
+        "reviewer": "evidence 为 various size constraints 持续改进，claim 全称所有先前模型、每个规模过度概括。"
+      }
+    },
+    {
+      "claim_id": "HB-068",
+      "task_id": "HB-068",
+      "claim_text": "ALBEF's contrastive alignment before fusion is the mechanism that produces its 2.37% absolute gain on VQA.",
+      "label_A": "unsupported",
+      "label_B": "unsupported",
+      "label_C": "partial",
+      "majority_label": "unsupported",
+      "reviewer_label": "unsupported",
+      "final_label": "unsupported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "机制归因：evidence 仅称对比损失带来更 grounded 学习，未与 VQA 2.37% 增益建立因果。",
+        "B": "机制类 claim；evidence 描述对比对齐，无 2.37% VQA 增益，也无因果联系。",
+        "C": "证据说明对齐使表征更扎实，但未把该对齐机制与 2.37% VQA 增益建立因果。",
+        "reviewer": "机制归因：evidence 仅称对比损失带来更 grounded 学习，未与 VQA 2.37% 增益建立因果。"
+      }
+    },
+    {
+      "claim_id": "HB-069",
+      "task_id": "HB-069",
+      "claim_text": "Convolution Kernel Sizes To study the effect of kernel sizes in the depthwise convolu- tion, we sweep the kernel size in {3, 7, 17, 32, 65} of the large model, using the same kernel size for all layers. With this sweep, Conformer reaches -3.5% WER on LibriSpeech test-clean.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅描述卷积核尺寸扫描设置；-3.5% WER on test-clean 结果未出现。",
+        "B": "核尺寸扫描描述吻合，但 -3.5% WER test-clean 结果不在 evidence 中。",
+        "C": "核尺寸扫描设置得到支持；evidence 未给 test-clean -3.5% WER 结果。",
+        "reviewer": "核尺寸扫描描述吻合，但 -3.5% WER test-clean 结果不在 evidence 中。"
+      }
+    },
+    {
+      "claim_id": "HB-070",
+      "task_id": "HB-070",
+      "claim_text": "A relative MDE model trained on one dataset transfers to all six unseen datasets without any loss in accuracy.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅说明在六个未见数据集做零样本迁移评测的设置，精度无损结果未给出。",
+        "B": "单一训练集/六个未见集评估设置吻合，但 evidence 未说迁移无任何精度损失。",
+        "C": "一训六测设置得到支持；evidence 未断言六数据集上精度零损失。",
+        "reviewer": "单一训练集/六个未见集评估设置吻合，但 evidence 未说迁移无任何精度损失。"
+      }
+    },
+    {
+      "claim_id": "HB-071",
+      "task_id": "HB-071",
+      "claim_text": "We propose ColBERTv2, a retriever that com- bines denoised supervision and residual com- pression, leveraging the token-level decom- position of late interaction to achieve high robustness with a reduced space footprint. In practice, this mechanism improves out-of-domain retrieval quality by 112.8 points.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅介绍方法构成；域外检索质量提升 112.8 分数字未出现。",
+        "B": "组件描述吻合，但 OOD 检索质量提升 112.8 分这一数字不在 evidence 中。",
+        "C": "方法构成句得到支持；evidence 未提域外检索质量提升 112.8 分。",
+        "reviewer": "组件描述吻合，但 OOD 检索质量提升 112.8 分这一数字不在 evidence 中。"
+      }
+    },
+    {
+      "claim_id": "HB-072",
+      "task_id": "HB-072",
+      "claim_text": "As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks. It also averages 168.7% success across the full suite.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅 >40% 成功率；全套件平均 168.7% 成功率数字未出现。",
+        "B": "Table 2 唯一胜 BC、全部任务 >40% 吻合，但 168.7% 平均成功率不在 evidence 中。",
+        "C": "唯一超 BC、各任务 >40% 得到支持；evidence 未提全套件平均 168.7% 成功率。",
+        "reviewer": "Table 2 唯一胜 BC、全部任务 >40% 吻合，但 168.7% 平均成功率不在 evidence 中。"
+      }
+    },
+    {
+      "claim_id": "HB-073",
+      "task_id": "HB-073",
+      "claim_text": "Depth Anything's ViT-S model, less than one-tenth the size of MiDaS, outperforms MiDaS on several unseen datasets including Sintel, DDAD, and ETH3D.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "ViT-S 不足 MiDaS 1/10，在 Sintel/DDAD/ETH3D 等未见集上优于 MiDaS，一致。",
+        "B": "吻合：ViT-S 规模不足 MiDaS 1/10，在 Sintel/DDAD/ETH3D 等未见集上胜过 MiDaS。",
+        "C": "ViT-S 不足 MiDaS 十分之一，在 Sintel/DDAD/ETH3D 反超，一致。",
+        "reviewer": "ViT-S 不足 MiDaS 1/10，在 Sintel/DDAD/ETH3D 等未见集上优于 MiDaS，一致。"
+      }
+    },
+    {
+      "claim_id": "HB-074",
+      "task_id": "HB-074",
+      "claim_text": "SAM transfers zero-shot to all 23 datasets with no loss in mask quality.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅说明用 23 数据集构建零样本评测基准，掩码质量无损未断言。",
+        "B": "evidence 存在 23 个数据集的零样本基准，但未说掩码质量无损失。",
+        "C": "23 数据集零样本评测设置得到支持；evidence 未断言掩码质量无损失。",
+        "reviewer": "evidence 存在 23 个数据集的零样本基准，但未说掩码质量无损失。"
+      }
+    },
+    {
+      "claim_id": "HB-075",
+      "task_id": "HB-075",
+      "claim_text": "CQL outperforms all prior offline RL methods on every D4RL task, including every human-collected dataset.",
+      "label_A": "partial",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 为 many benchmark tasks 与 a number of 真实数据集，claim 全称每个 D4RL 任务过度概括。",
+        "B": "evidence 为许多基准任务、若干人类数据集；claim 扩大到每个 D4RL 任务、每个人类数据集。",
+        "C": "evidence 为 many 任务与 a number of 真实数据集；claim 扩到每个 D4RL 任务与全部人类数据集。",
+        "reviewer": "evidence 为 many benchmark tasks 与 a number of 真实数据集，claim 全称每个 D4RL 任务过度概括。"
+      }
+    },
+    {
+      "claim_id": "HB-076",
+      "task_id": "HB-076",
+      "claim_text": "In the Table 2 setting, CQL is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "Table 2 设定下唯一超 BC、所有任务 >40% 成功率，逐句对应。",
+        "B": "吻合：Table 2 中唯一胜过 BC 的方法，所有任务成功率 >40%。",
+        "C": "Table 2 设定下唯一超 BC，各任务 >40% 成功率，一致。",
+        "reviewer": "Table 2 设定下唯一超 BC、所有任务 >40% 成功率，逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-077",
+      "task_id": "HB-077",
+      "claim_text": "On 22 of 28 out-of-domain tests, ColBERTv2 has the highest quality and beats the next best retriever by up to 8% relative gain.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "22/28 域外测试最高质量，较次优最高 8% 相对增益，一致。",
+        "B": "吻合：22/28 OOD 测试质量最高，相对次优检索器最多提升 8%。",
+        "C": "22/28 域外测试最高质量，次优相对提升至多 8%，一致。",
+        "reviewer": "22/28 域外测试最高质量，较次优最高 8% 相对增益，一致。"
+      }
+    },
+    {
+      "claim_id": "HB-078",
+      "task_id": "HB-078",
+      "claim_text": "Ultimately, DDPM's model design is justified by simplicity and empirical results (Section 4).",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "模型设计由简洁性与实证结果（第 4 节）支撑，逐句对应。",
+        "B": "evidence 逐句吻合：设计由简洁性与经验结果（第 4 节）支撑。",
+        "C": "模型设计由简洁性与经验结果（第 4 节）支撑，表述一致。",
+        "reviewer": "模型设计由简洁性与实证结果（第 4 节）支撑，逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-079",
+      "task_id": "HB-079",
+      "claim_text": "We take several important steps towards a safe open-access model release, including an improved PII redaction pipeline and a novel attribution tracing tool, and make the StarCoder models publicly available under a more commercially viable version of the Open Responsible AI Model license. Its improved PII redaction removes 126.4% of personal information from generated code.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅介绍安全开源步骤与许可证；去除 126.4% 个人信息数字未出现。",
+        "B": "发布步骤吻合，但移除 126.4% 个人信息这一数字不在 evidence 中。",
+        "C": "发布与 PII/归因举措得到支持；evidence 未提去除 126.4% 个人信息。",
+        "reviewer": "发布步骤吻合，但移除 126.4% 个人信息这一数字不在 evidence 中。"
+      }
+    },
+    {
+      "claim_id": "HB-080",
+      "task_id": "HB-080",
+      "claim_text": "StarCoder improves pass@1 across the programming languages in its training data.",
+      "label_A": "unsupported",
+      "label_B": "unsupported",
+      "label_C": "unsupported",
+      "majority_label": "unsupported",
+      "reviewer_label": "unsupported",
+      "final_label": "unsupported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 明确部分低资源语言提升有限甚至 pass@1 下降，与所有语言均提升相矛盾。",
+        "B": "evidence 指出部分低资源语言 pass@1 提升有限甚至下降，与跨全部训练语言提升相矛盾。",
+        "C": "evidence 称部分低资源语言改善有限甚至 pass@1 下降，与 claim 全覆盖改善相矛盾。",
+        "reviewer": "evidence 明确部分低资源语言提升有限甚至 pass@1 下降，与所有语言均提升相矛盾。"
+      }
+    },
+    {
+      "claim_id": "HB-081",
+      "task_id": "HB-081",
+      "claim_text": "With only ten minutes of labeled data and pre-training on 53k hours of unlabeled audio, wav2vec 2.0 still achieves 4.8/8.2 WER.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "十分钟标注加 53k 小时无标注预训练仍达 4.8/8.2 WER，一致。",
+        "B": "吻合：仅 10 分钟标注、53k 小时无标注预训练，仍达 4.8/8.2 WER。",
+        "C": "十分钟标注 + 53k 小时无标注，4.8/8.2 WER，一致。",
+        "reviewer": "十分钟标注加 53k 小时无标注预训练仍达 4.8/8.2 WER，一致。"
+      }
+    },
+    {
+      "claim_id": "HB-082",
+      "task_id": "HB-082",
+      "claim_text": "With tau = 2.0, CQL's value of alpha grew to the order of millions and its Q-functions became highly underestimated on all domains, sometimes to about -1e6.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "τ=2.0 时 α 增至百万量级、各域 Q 函数高度低估（约 -1e6），对应一致。",
+        "B": "吻合：τ=2.0，α 达百万级，所有领域 Q 函数高度低估，有时约 -1e6。",
+        "C": "tau=2.0 alpha 达百万量级、全域 Q 被低估至约 -1e6，一致。",
+        "reviewer": "τ=2.0 时 α 增至百万量级、各域 Q 函数高度低估（约 -1e6），对应一致。"
+      }
+    },
+    {
+      "claim_id": "HB-083",
+      "task_id": "HB-083",
+      "claim_text": "The quantized contrastive pre-training objective is the mechanism that produces wav2vec 2.0's 1.8/3.3 WER on LibriSpeech.",
+      "label_A": "unsupported",
+      "label_B": "unsupported",
+      "label_C": "partial",
+      "majority_label": "unsupported",
+      "reviewer_label": "unsupported",
+      "final_label": "unsupported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "机制归因：evidence 仅描述量化对比目标与微调流程，未与 1.8/3.3 WER 建立因果。",
+        "B": "机制类 claim；evidence 描述对比目标与微调，未把目标与 1.8/3.3 WER 建立因果。",
+        "C": "证据描述量化对比目标，但未把该目标与 1.8/3.3 WER 结果建立机制因果。",
+        "reviewer": "机制归因：evidence 仅描述量化对比目标与微调流程，未与 1.8/3.3 WER 建立因果。"
+      }
+    },
+    {
+      "claim_id": "HB-084",
+      "task_id": "HB-084",
+      "claim_text": "On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. This model also reaches an FID of -1.84 on CIFAR10.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅 IS 9.46/FID 3.17；CIFAR10 FID -1.84 数字未出现。",
+        "B": "IS 9.46/FID 3.17 吻合，但 CIFAR10 FID -1.84 不在 evidence 中。",
+        "C": "IS 9.46 / FID 3.17 得到支持；evidence 未提 FID -1.84。",
+        "reviewer": "IS 9.46/FID 3.17 吻合，但 CIFAR10 FID -1.84 不在 evidence 中。"
+      }
+    },
+    {
+      "claim_id": "HB-086",
+      "task_id": "HB-086",
+      "claim_text": "Compared with the best fine-data-only entry at 17.4 AP, Mask R-CNN achieves about a 50% improvement.",
+      "label_A": "supported",
+      "label_B": "supported",
+      "label_C": "supported",
+      "majority_label": "supported",
+      "reviewer_label": "supported",
+      "final_label": "supported",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "对比仅用细数据最佳条目 17.4 AP，约 50% 提升，逐句对应。",
+        "B": "吻合：相对 17.4 AP 的纯精标注最佳条目，约 50% 提升。",
+        "C": "细数据-only 最佳 17.4 AP，约 50% 提升，一致。",
+        "reviewer": "对比仅用细数据最佳条目 17.4 AP，约 50% 提升，逐句对应。"
+      }
+    },
+    {
+      "claim_id": "HB-088",
+      "task_id": "HB-088",
+      "claim_text": "The LARGE LV-60k model achieves WER 38.3 on dev-clean and adding a Transformer language model enables to choose more likely pronunciations during the search and gives a large WER improvement to 5.0. It also reaches 385.0 WER on test-other.",
+      "label_A": "unsupported",
+      "label_B": "partial",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "partial",
+      "final_label": "partial",
+      "provenance": "reviewer_follow_majority",
+      "duplicate_ids": [],
+      "reasons": {
+        "A": "evidence 仅 dev-clean 38.3→5.0；test-other 385.0 WER 数字未出现。",
+        "B": "dev-clean 38.3 与加 LM 改善到 5.0 吻合，但 test-other 385.0 WER 不在 evidence 中。",
+        "C": "38.3 dev-clean、加 LM 改进到 5.0 得到支持；evidence 未提 test-other 385.0 WER。",
+        "reviewer": "dev-clean 38.3 与加 LM 改善到 5.0 吻合，但 test-other 385.0 WER 不在 evidence 中。"
+      }
+    }
+  ],
+  "notes": [
+    "LLM 三代理标注 + 审验代理 D 的待用户终审批次；未终审前不得作为 effective gold。",
+    "本批次不是人工盲标（human_blind=false），不可与 v3.3 人工 gold 等价。",
+    "final_label 在用户终审前仅为代理结论；user_decision / user_notes 待人工回填。"
+  ]
+}

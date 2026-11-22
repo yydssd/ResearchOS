@@ -1,0 +1,2078 @@
+{
+  "schema": "p3c_v35_llm_tri_agent_score_v1",
+  "generated_at": "2026-11-22T14:41:45.691611+00:00",
+  "inputs": {
+    "sheet": {
+      "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\human_blind_sheet_v35.csv",
+      "sha256": "ac4d012c0e0284c6ba3e58e41fc1a265997cce6c3242ecfaa49f38de20a926e0"
+    },
+    "packet": {
+      "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\work\\llm_tri_agent\\packet\\judge_A.json",
+      "sha256": "c623279ab0680b3676f2cd7242343317fc45f08f2bbd74033c4347362c49f2d9"
+    },
+    "labels_dir": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent",
+    "annotators": {
+      "A": {
+        "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\agent_A_labels.json",
+        "sha256": "fc082267bf9e94bcf22840f8abfe8ea27764cc7e6bbea8cf75a874fa33090f98"
+      },
+      "B": {
+        "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\agent_B_labels.json",
+        "sha256": "fc429a714df324567ae002a03a51c76caf1762ebacfc780b8b07b37cf097a7a5"
+      },
+      "C": {
+        "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\agent_C_labels.json",
+        "sha256": "c0d604f995d6b4e35c8d404497cf3e5074c78df0d4cffded909bcb282d91d8b4"
+      }
+    },
+    "reviewer": {
+      "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\reviewer_D_labels.json",
+      "sha256": "9d7a93d08d107ecbbc5503cff0d0ddcf3bb9bc54942dbad0ed338484687b9b73"
+    }
+  },
+  "validation": {
+    "total_rows": 88,
+    "unique_claims": 80,
+    "duplicate_groups": 8,
+    "annotators": [
+      "A",
+      "B",
+      "C"
+    ],
+    "reviewer_present": true
+  },
+  "per_annotator": {
+    "A": {
+      "counts": {
+        "supported": 48,
+        "partial": 11,
+        "unsupported": 29
+      },
+      "total": 88,
+      "unclear_flagged_count": 0,
+      "unclear_flagged": []
+    },
+    "B": {
+      "counts": {
+        "supported": 48,
+        "partial": 25,
+        "unsupported": 15
+      },
+      "total": 88,
+      "unclear_flagged_count": 0,
+      "unclear_flagged": []
+    },
+    "C": {
+      "counts": {
+        "supported": 48,
+        "partial": 30,
+        "unsupported": 10
+      },
+      "total": 88,
+      "unclear_flagged_count": 0,
+      "unclear_flagged": []
+    }
+  },
+  "self_consistency": {
+    "duplicate_groups": 8,
+    "duplicate_rows": 16,
+    "per_annotator": {
+      "A": {
+        "matches": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "B": {
+        "matches": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "C": {
+        "matches": 8,
+        "total": 8,
+        "rate": 1.0
+      }
+    },
+    "details": [
+      {
+        "claim_ids": [
+          "HB-009",
+          "HB-020"
+        ],
+        "annotators": {
+          "A": {
+            "HB-009": "supported",
+            "HB-020": "supported",
+            "match": true
+          },
+          "B": {
+            "HB-009": "supported",
+            "HB-020": "supported",
+            "match": true
+          },
+          "C": {
+            "HB-009": "supported",
+            "HB-020": "supported",
+            "match": true
+          }
+        },
+        "group_all_match": true
+      },
+      {
+        "claim_ids": [
+          "HB-013",
+          "HB-022"
+        ],
+        "annotators": {
+          "A": {
+            "HB-013": "supported",
+            "HB-022": "supported",
+            "match": true
+          },
+          "B": {
+            "HB-013": "supported",
+            "HB-022": "supported",
+            "match": true
+          },
+          "C": {
+            "HB-013": "supported",
+            "HB-022": "supported",
+            "match": true
+          }
+        },
+        "group_all_match": true
+      },
+      {
+        "claim_ids": [
+          "HB-023",
+          "HB-050"
+        ],
+        "annotators": {
+          "A": {
+            "HB-023": "supported",
+            "HB-050": "supported",
+            "match": true
+          },
+          "B": {
+            "HB-023": "supported",
+            "HB-050": "supported",
+            "match": true
+          },
+          "C": {
+            "HB-023": "supported",
+            "HB-050": "supported",
+            "match": true
+          }
+        },
+        "group_all_match": true
+      },
+      {
+        "claim_ids": [
+          "HB-025",
+          "HB-028"
+        ],
+        "annotators": {
+          "A": {
+            "HB-025": "unsupported",
+            "HB-028": "unsupported",
+            "match": true
+          },
+          "B": {
+            "HB-025": "partial",
+            "HB-028": "partial",
+            "match": true
+          },
+          "C": {
+            "HB-025": "partial",
+            "HB-028": "partial",
+            "match": true
+          }
+        },
+        "group_all_match": true
+      },
+      {
+        "claim_ids": [
+          "HB-034",
+          "HB-058"
+        ],
+        "annotators": {
+          "A": {
+            "HB-034": "supported",
+            "HB-058": "supported",
+            "match": true
+          },
+          "B": {
+            "HB-034": "supported",
+            "HB-058": "supported",
+            "match": true
+          },
+          "C": {
+            "HB-034": "supported",
+            "HB-058": "supported",
+            "match": true
+          }
+        },
+        "group_all_match": true
+      },
+      {
+        "claim_ids": [
+          "HB-038",
+          "HB-085"
+        ],
+        "annotators": {
+          "A": {
+            "HB-038": "unsupported",
+            "HB-085": "unsupported",
+            "match": true
+          },
+          "B": {
+            "HB-038": "unsupported",
+            "HB-085": "unsupported",
+            "match": true
+          },
+          "C": {
+            "HB-038": "unsupported",
+            "HB-085": "unsupported",
+            "match": true
+          }
+        },
+        "group_all_match": true
+      },
+      {
+        "claim_ids": [
+          "HB-044",
+          "HB-048"
+        ],
+        "annotators": {
+          "A": {
+            "HB-044": "unsupported",
+            "HB-048": "unsupported",
+            "match": true
+          },
+          "B": {
+            "HB-044": "unsupported",
+            "HB-048": "unsupported",
+            "match": true
+          },
+          "C": {
+            "HB-044": "unsupported",
+            "HB-048": "unsupported",
+            "match": true
+          }
+        },
+        "group_all_match": true
+      },
+      {
+        "claim_ids": [
+          "HB-064",
+          "HB-087"
+        ],
+        "annotators": {
+          "A": {
+            "HB-064": "unsupported",
+            "HB-087": "unsupported",
+            "match": true
+          },
+          "B": {
+            "HB-064": "unsupported",
+            "HB-087": "unsupported",
+            "match": true
+          },
+          "C": {
+            "HB-064": "partial",
+            "HB-087": "partial",
+            "match": true
+          }
+        },
+        "group_all_match": true
+      }
+    ]
+  },
+  "unanimous": {
+    "rows_88": {
+      "agree": 66,
+      "total": 88,
+      "rate": 0.75
+    },
+    "unique_80": {
+      "agree": 60,
+      "total": 80,
+      "rate": 0.75
+    }
+  },
+  "pairwise": {
+    "rows_88": {
+      "A-B": {
+        "pair": [
+          "A",
+          "B"
+        ],
+        "agree": 72,
+        "total": 88,
+        "raw_agreement": 0.8181818181818182,
+        "chance_agreement": 0.38920454545454547,
+        "cohens_kappa": 0.7023255813953488,
+        "pabak": 0.7272727272727273,
+        "confusion": {
+          "supported": {
+            "supported": 48,
+            "partial": 0,
+            "unsupported": 0
+          },
+          "partial": {
+            "supported": 0,
+            "partial": 10,
+            "unsupported": 1
+          },
+          "unsupported": {
+            "supported": 0,
+            "partial": 15,
+            "unsupported": 14
+          }
+        }
+      },
+      "A-C": {
+        "pair": [
+          "A",
+          "C"
+        ],
+        "agree": 67,
+        "total": 88,
+        "raw_agreement": 0.7613636363636364,
+        "chance_agreement": 0.37758264462809915,
+        "cohens_kappa": 0.616597510373444,
+        "pabak": 0.6420454545454546,
+        "confusion": {
+          "supported": {
+            "supported": 48,
+            "partial": 0,
+            "unsupported": 0
+          },
+          "partial": {
+            "supported": 0,
+            "partial": 10,
+            "unsupported": 1
+          },
+          "unsupported": {
+            "supported": 0,
+            "partial": 20,
+            "unsupported": 9
+          }
+        }
+      },
+      "B-C": {
+        "pair": [
+          "B",
+          "C"
+        ],
+        "agree": 81,
+        "total": 88,
+        "raw_agreement": 0.9204545454545454,
+        "chance_agreement": 0.4137396694214876,
+        "cohens_kappa": 0.86431718061674,
+        "pabak": 0.8806818181818181,
+        "confusion": {
+          "supported": {
+            "supported": 48,
+            "partial": 0,
+            "unsupported": 0
+          },
+          "partial": {
+            "supported": 0,
+            "partial": 24,
+            "unsupported": 1
+          },
+          "unsupported": {
+            "supported": 0,
+            "partial": 6,
+            "unsupported": 9
+          }
+        }
+      }
+    },
+    "unique_80": {
+      "A-B": {
+        "pair": [
+          "A",
+          "B"
+        ],
+        "agree": 65,
+        "total": 80,
+        "raw_agreement": 0.8125,
+        "chance_agreement": 0.390625,
+        "cohens_kappa": 0.6923076923076923,
+        "pabak": 0.71875,
+        "confusion": {
+          "supported": {
+            "supported": 44,
+            "partial": 0,
+            "unsupported": 0
+          },
+          "partial": {
+            "supported": 0,
+            "partial": 10,
+            "unsupported": 1
+          },
+          "unsupported": {
+            "supported": 0,
+            "partial": 14,
+            "unsupported": 11
+          }
+        }
+      },
+      "A-C": {
+        "pair": [
+          "A",
+          "C"
+        ],
+        "agree": 61,
+        "total": 80,
+        "raw_agreement": 0.7625,
+        "chance_agreement": 0.381875,
+        "cohens_kappa": 0.6157735085945398,
+        "pabak": 0.6437499999999998,
+        "confusion": {
+          "supported": {
+            "supported": 44,
+            "partial": 0,
+            "unsupported": 0
+          },
+          "partial": {
+            "supported": 0,
+            "partial": 10,
+            "unsupported": 1
+          },
+          "unsupported": {
+            "supported": 0,
+            "partial": 18,
+            "unsupported": 7
+          }
+        }
+      },
+      "B-C": {
+        "pair": [
+          "B",
+          "C"
+        ],
+        "agree": 74,
+        "total": 80,
+        "raw_agreement": 0.925,
+        "chance_agreement": 0.4225,
+        "cohens_kappa": 0.8701298701298702,
+        "pabak": 0.8875000000000002,
+        "confusion": {
+          "supported": {
+            "supported": 44,
+            "partial": 0,
+            "unsupported": 0
+          },
+          "partial": {
+            "supported": 0,
+            "partial": 23,
+            "unsupported": 1
+          },
+          "unsupported": {
+            "supported": 0,
+            "partial": 5,
+            "unsupported": 7
+          }
+        }
+      }
+    }
+  },
+  "majority": {
+    "rows_88": {
+      "total": 88,
+      "counts": {
+        "supported": 48,
+        "partial": 26,
+        "unsupported": 14,
+        "split": 0
+      },
+      "rows": [
+        {
+          "claim_id": "HB-001",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-002",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-003",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-004",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-005",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "partial"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-006",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-007",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-008",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-009",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-010",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-011",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-012",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-013",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-014",
+          "votes": {
+            "A": "partial",
+            "B": "unsupported",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-015",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-016",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-017",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-018",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-019",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-020",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-021",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-022",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-023",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-024",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-025",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-026",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-027",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-028",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-029",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-030",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-031",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-032",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-033",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-034",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-035",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-036",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-037",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-038",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-039",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-040",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-041",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-042",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-043",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-044",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-045",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-046",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-047",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-048",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-049",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-050",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-051",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-052",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-053",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-054",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-055",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-056",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-057",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-058",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-059",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-060",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-061",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-062",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-063",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-064",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "partial"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-065",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-066",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "unsupported"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-067",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-068",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "partial"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-069",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-070",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-071",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-072",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-073",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-074",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-075",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-076",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-077",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-078",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-079",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-080",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-081",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-082",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-083",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "partial"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-084",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-085",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-086",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-087",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "partial"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-088",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        }
+      ]
+    },
+    "unique_80": {
+      "total": 80,
+      "counts": {
+        "supported": 44,
+        "partial": 25,
+        "unsupported": 11,
+        "split": 0
+      },
+      "rows": [
+        {
+          "claim_id": "HB-001",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-002",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-003",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-004",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-005",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "partial"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-006",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-007",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-008",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-009",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-010",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-011",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-012",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-013",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-014",
+          "votes": {
+            "A": "partial",
+            "B": "unsupported",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-015",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-016",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-017",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-018",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-019",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-021",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-023",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-024",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-025",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-026",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-027",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-029",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-030",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-031",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-032",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-033",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-034",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-035",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-036",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-037",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-038",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-039",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-040",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-041",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-042",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-043",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-044",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-045",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-046",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-047",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-049",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-051",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-052",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-053",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-054",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-055",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-056",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-057",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-059",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-060",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-061",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-062",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-063",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-064",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "partial"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-065",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-066",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "unsupported"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-067",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-068",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "partial"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-069",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-070",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-071",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-072",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-073",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-074",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-075",
+          "votes": {
+            "A": "partial",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-076",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-077",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-078",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-079",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-080",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "unsupported"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-081",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-082",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-083",
+          "votes": {
+            "A": "unsupported",
+            "B": "unsupported",
+            "C": "partial"
+          },
+          "majority_label": "unsupported"
+        },
+        {
+          "claim_id": "HB-084",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        },
+        {
+          "claim_id": "HB-086",
+          "votes": {
+            "A": "supported",
+            "B": "supported",
+            "C": "supported"
+          },
+          "majority_label": "supported"
+        },
+        {
+          "claim_id": "HB-088",
+          "votes": {
+            "A": "unsupported",
+            "B": "partial",
+            "C": "partial"
+          },
+          "majority_label": "partial"
+        }
+      ]
+    }
+  },
+  "reviewer": {
+    "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\reviewer_D_labels.json",
+    "sha256": "9d7a93d08d107ecbbc5503cff0d0ddcf3bb9bc54942dbad0ed338484687b9b73",
+    "coverage": {
+      "majority_rows": 88,
+      "split_rows": 0,
+      "total": 88,
+      "coverage_rate": 1.0
+    },
+    "agree_with_majority": {
+      "agree": 87,
+      "total": 88,
+      "rate": 0.9886363636363636
+    },
+    "agree_with_unanimous": {
+      "agree": 66,
+      "total": 66,
+      "rate": 1.0
+    },
+    "override_count": 1,
+    "overrides": [
+      {
+        "claim_id": "HB-014",
+        "majority_label": "partial",
+        "reviewer_label": "unsupported",
+        "reason": "evidence_text 仅称阈值敏感需调参；与 SORT 对比只在 excerpt 尾部截断暗示，固定阈值跨序列无依据。",
+        "override_reason": "evidence_text 原句仅称 τhigh 为敏感超参、需仔细调参；无对 SORT 的稳健性比较，也无 fixed threshold 跨序列表述，claim 两项核心断言均无对应，属背景陈述，应为 unsupported。"
+      }
+    ]
+  },
+  "changes": [
+    {
+      "claim_id": "HB-014",
+      "claim_text": "ByteTrack is more robust to the detection score threshold than SORT, allowing a fixed threshold to be used across sequences.",
+      "evidence_text": "The detection score threshold τhigh is a sensitive hyper-parameter and needs to be carefully tuned in the task of multi-object track- ing.",
+      "source_title": "ByteTrack: Multi-Object Tracking by Associating Every Detection Box",
+      "section": "p.6",
+      "label_A": "partial",
+      "label_B": "unsupported",
+      "label_C": "partial",
+      "majority_label": "partial",
+      "reviewer_label": "unsupported",
+      "change_type": "override_majority",
+      "reviewer_reason": "evidence_text 仅称阈值敏感需调参；与 SORT 对比只在 excerpt 尾部截断暗示，固定阈值跨序列无依据。 | override: evidence_text 原句仅称 τhigh 为敏感超参、需仔细调参；无对 SORT 的稳健性比较，也无 fixed threshold 跨序列表述，claim 两项核心断言均无对应，属背景陈述，应为 unsupported。",
+      "split_pattern": "A:partial;B:unsupported;C:partial"
+    }
+  ],
+  "repro": {
+    "command": "python scripts/score_llm_tri_agent_v35.py --sheet docs\\evaluation\\p3c_heldout_v35\\human_blind_sheet_v35.csv --packet docs\\evaluation\\p3c_heldout_v35\\work\\llm_tri_agent\\packet\\judge_A.json --labels-dir docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent --reviewer docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\reviewer_D_labels.json --out-json docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\scoring_llm_tri_agent_v35.json --out-md docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\scoring_llm_tri_agent_v35.md --reviewer-changes-csv docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\reviewer_changes.csv --user-review-csv docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\user_review.csv --labels-out docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\labels_llm_tri_agent_v35.json"
+  },
+  "guard": {
+    "status": "LLM_TRI_AGENT_REVIEWED_PENDING_USER",
+    "effective": false,
+    "evidence_class": "LLM_TRI_AGENT_GOLD",
+    "human_confirmed": false,
+    "human_blind": false,
+    "comparable_to_v33_human_gold": false,
+    "p8_status": "unchanged"
+  }
+}
