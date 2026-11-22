@@ -149,7 +149,7 @@ P6 要求的人工盲标复核方案已补：
 - `human_blind_manifest_v35.json`，sha `86c2a9efc3f503cd2d5ce75fb1d261092d73da0517fd8ffb88165b7c2d9bda08`
 - 构建器 `work/human_blind/build_human_blind_sheet_v35.py`，`--check` 通过
 
-状态：**`PLANNED / NOT_EXECUTED`**。不改变当前 `HUMAN_REVIEWED_AI_GOLD` / `effective=true`，也不把本批升为独立人工 blind gold。
+状态：**`PLANNED / TOOLING_READY / NOT_EXECUTED`**；评分与裁决工具 `scripts/score_human_blind_v35.py` 已补齐（5 tests passed），但两名标注者尚未回收真实标签。不改变当前 `HUMAN_REVIEWED_AI_GOLD` / `effective=true`，也不把本批升为独立人工 blind gold。
 
 ---
 

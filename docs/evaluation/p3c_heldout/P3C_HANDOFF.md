@@ -118,7 +118,7 @@ P3c 的目标是校准 report-level 判官：在冻结的 claim/evidence 包上�
 | **P5 门禁（已完成）** | `gate_eval_v35.json`：`overall_status=PASS`、`primary_judge=A_v6`、`reasons=[]`、`provisional=false`；V 100/100；class counts 44/23/13 全过 35/20/10；hardcase supported 4/40；gold/judge coverage 80/80、180/180；hash/prompt/secret 全过；含用户验收块 | `gate_eval_v35.json`、`gate_eval_v35.md` |
 | **P6 报告（验收版）** | `PROVISIONAL_RESULT_V35.md`：gate PASS accepted；gold 为 human-reviewed AI gold，不可与 v3.3 人工 gold 等价；`effective=true`；§7 与 `HUMAN_BLIND_REVIEW_PLAN_V35.md` 补齐人工盲标复核方案（`PLANNED / NOT_EXECUTED`） | `PROVISIONAL_RESULT_V35.md`、`USER_REVIEW_V35.json`、`HUMAN_BLIND_REVIEW_PLAN_V35.md` |
 | **post-hoc gold addendum** | 两条 StarCoder natural 被 A_v6 判 unsupported；回看原文存在实体回指歧义（evidence 为 **StarEncoder**）；用户已审验并确认 AI 标注正确，按 `supported` 计入；gold 仅升级 metadata，标签 items 未改；addendum 仅作 provenance | `GOLD_AUDIT_ADDENDUM_V35.md`；`USER_REVIEW_V35.json`；`score_v35.json` |
-| **本轮状态** | P1–P6 已完成；用户 2026-11-22 审验 AI 标注并确认 `effective=true`；`USER_REVIEW_V35.json` 已落档；P6 人工盲标方案与 88 行去标识盲表已生成但未执行；T7/T8 验收已落 `docs/evaluation/2026-11-22-p8-p3c-v35-acceptance.md`；P8 cost_usd 重算后全量 pytest 921 passed / 2 skipped / 923 collected（v3.5 验收时为 887/889）；本轮已提交 | `effective=true`；`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`；非独立人工 blind gold |
+| **本轮状态** | P1–P6 已完成；用户 2026-11-22 审验 AI 标注并确认 `effective=true`；`USER_REVIEW_V35.json` 已落档；P6 人工盲标方案与 88 行去标识盲表已生成但未执行；T7/T8 验收已落 `docs/evaluation/2026-11-22-p8-p3c-v35-acceptance.md`；P8 cost_usd 重算后全量 pytest 921 passed / 2 skipped / 923 collected（v3.5 验收时为 887/889）；人工盲标评分/裁决工具已补齐（`scripts/score_human_blind_v35.py`，5 tests passed），当前全量 **926 passed / 2 skipped / 928 collected**；仍未回收两名标注者的真实标签；本轮已提交 | `effective=true`；`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`；非独立人工 blind gold |
 
 ---
 
@@ -172,11 +172,13 @@ P3c 的目标是校准 report-level 判官：在冻结的 claim/evidence 包上�
 | P4 分数 | `work/judge/score_v35.json`；`score_v35.md` | `7bc1cfdf0764bd554ce7efa6f9a73509d12fead1650a6d3eebf4cd0a01a4bc00` | A_v6 75/80 = 0.9375、κ 0.8952、BA 0.9191；A_v2 62/80、BA 0.6665；provenance 已指向 effective gold |
 | P5 门禁 | `work/judge/gate_eval_v35.json`；`gate_eval_v35.md` | `ccb811c865a2c0686856a5f37b2e5ff630f687fb280e2f299714b304e59b4f29` | `PASS`；A_v6 五项全过；class counts 44/23/13；coverage/hash/secret 全过；`provisional=false`，含验收块 |
 | P6 报告 | `PROVISIONAL_RESULT_V35.md` | `00b4f45ab2f707cd52d90f0eeaf0209cc2d8223ce5d18b8d13552c0f614cc009` | gate PASS accepted；human-reviewed AI gold；`effective=true`；§7 补人工盲标方案 |
-| v3.5 验收 | `docs/evaluation/2026-11-22-p8-p3c-v35-acceptance.md` | `fab1f0fc56f3504fd8d7f4f9084bb109965aa6e508cea4747cacb63a8616891d` | 原计划 T7/T8 口径；16 项验收；v3.5 验收时全量 pytest 887 passed / 2 skipped / 889 collected；文末补 P8 cost 收口指向 |
-| 人工盲标方案 | `HUMAN_BLIND_REVIEW_PLAN_V35.md` | `306ca2760ffdfc125cb3861a9fde844a9c15dea6b35cb9dbe54e9319cb16b022` | P6 补充；`PLANNED / NOT_EXECUTED`；两名人工、80 N + 8 重复、κ/agreement 验收；不改变当前 gold |
+| v3.5 验收 | `docs/evaluation/2026-11-22-p8-p3c-v35-acceptance.md` | `23a269f803e1b7d1bb037f6a2b1a90c9df7a440316a4a6e0195b62734f7018a5` | 原计划 T7/T8 口径；16 项验收；v3.5 验收时全量 pytest 887 passed / 2 skipped / 889 collected；文末补 P8 cost 收口指向；§7 盲标状态补 `TOOLING_READY` |
+| 人工盲标方案 | `HUMAN_BLIND_REVIEW_PLAN_V35.md` | `bfe84603db7a2d77f3e29e4118d4f9aa174e8c03cc1e0563397010a91a535c0d` | P6 补充；`TOOLING_READY / NOT_EXECUTED`；两名人工、80 N + 8 重复、κ/agreement 验收；不改变当前 gold |
 | 人工盲表 | `human_blind_sheet_v35.csv` | `ac4d012c0e0284c6ba3e58e41fc1a265997cce6c3242ecfaa49f38de20a926e0` | 88 行 = 80 N + 8 隐藏重复；`HB-001…HB-088`；无原始 id/layer/gold |
 | 人工盲表清单 | `human_blind_manifest_v35.json` | `86c2a9efc3f503cd2d5ce75fb1d261092d73da0517fd8ffb88165b7c2d9bda08` | packet sha、88 行、种子 20261123、分层计数、表 sha；不含映射 |
 | 盲表构建器 | `work/human_blind/build_human_blind_sheet_v35.py` | `6d2ea0fe3f45761df0feeba8e04ea1b00a162dca99bf008f02519e9694f859a8` | 可重建；`--check` 已过；`--write-mapping` 仅协调人 |
+| 盲标评分器 | `scripts/score_human_blind_v35.py` | `b04794636103745675228dc389d8ebfb138204fc901bb5ef842450400bd990d2` | 88 行校验、8 对重复一致性、80 条 agreement/κ/PABAK/10k bootstrap、裁决模板；不生成标签 |
+| 盲标评分测试 | `tests/unit/test_human_blind_scoring.py` | `630f9efdf56c55a401f6453c044a135fdc9c90112f70fab4a4dcd3f30cee756c` | 5 passed；待裁决/裁决完成/零分歧/非法标签/重复不一致 |
 | 用户审验记录 | `USER_REVIEW_V35.json` | `80d372fed62c29a887a2b59da7a30e36fd1b86094842c7e2e55999887c861931` | 用户 2026-11-22 审验 80 条 AI 标注并确认正确；明确确认 effective 升级；gold items 未改 |
 | gold addendum | `GOLD_AUDIT_ADDENDUM_V35.md` | `efd3d09947db374ebc74024d27931eecb5eb3bc776070c648fe15d35c74f5c32` | 两条 StarCoder natural 的实体回指审计；用户审验确认正确，按 supported 计入；不阻塞 |
 | P3 旧盲表 | `annotation_sheet_n_v35.csv` | `5adbb35a9d716fa7f28eb38f490aae62cb40dc60aa17f3f69300fc467b700eff` | 80 行；含原始 `claim_id`，会泄露 n/h 层；仅作 P3 历史材料 |
@@ -221,7 +223,7 @@ P3c 的目标是校准 report-level 判官：在冻结的 claim/evidence 包上�
 5. **v3.5 判官 API 授权（2026-11-22 已授权并执行）**：P4 已跑 A_v6 主判与 A_v2 配对；A_v6 五项全过，`gate_eval_v35.json` = `PASS`。P4 只使用 `--api-key-file D:\whale.txt`，未读/未打印密钥。
 6. **v3.5 gold addendum（已由用户审验，不阻塞）**：两条 StarCoder natural 的实体回指歧义已在 `GOLD_AUDIT_ADDENDUM_V35.md` 单列；用户 2026-11-22 审验 AI 标注并确认正确，按 gold 的 `supported` 计入；标签 items 保持 44/23/13，不做 v3.6 返工，除非用户另行要求。
 7. **v3.5 用户验收（2026-11-22 已定）**：用户审验 80 条 AI 标注并确认正确，随后明确确认 `effective=true`；`USER_REVIEW_V35.json` 落档。gold 仅改 metadata，标签 items 未改；`HUMAN_REVIEWED_AI_GOLD` 不是独立人工 blind gold，不能与 v3.3 等价比较，也不把本次审验记作 blind label。
-8. **v3.5 人工盲标复核是否启动（2026-11-22 方案已落地，未执行）**：`HUMAN_BLIND_REVIEW_PLAN_V35.md` 与 88 行去标识盲表 `human_blind_sheet_v35.csv` 已生成；需另行决定是否组织两名独立人工标注者。不启动则维持当前 `HUMAN_REVIEWED_AI_GOLD` / `effective=true`；启动后也只形成 `HUMAN_BLIND_N80_V100_DETERMINISTIC` 新 gold，不覆盖本批 AI gold。
+8. **v3.5 人工盲标复核是否启动（2026-11-22 方案与评分工具已就绪，仍未执行）**：`HUMAN_BLIND_REVIEW_PLAN_V35.md`、88 行去标识盲表 `human_blind_sheet_v35.csv` 与 `scripts/score_human_blind_v35.py` 已生成；评分工具覆盖完整性、8 对重复自身一致性、80 条 agreement/κ/PABAK/bootstrap 与裁决模板，5 tests passed；但仍需组织两名独立人工标注者回收真实标签。不启动则维持当前 `HUMAN_REVIEWED_AI_GOLD` / `effective=true`；启动后也只形成 `HUMAN_BLIND_N80_V100_DETERMINISTIC` 新 gold，不覆盖本批 AI gold。
 
 ---
 

@@ -1,7 +1,7 @@
 # v3.5 人工盲标复核方案（P6 补充）
 
 - 日期：2026-11-22
-- 状态：**方案已落地，尚未执行**（`PLANNED / NOT_EXECUTED`）
+- 状态：**方案已落地，评分工具已就绪，尚未执行**（`PLANNED / TOOLING_READY / NOT_EXECUTED`）
 - 适用对象：`docs/evaluation/p3c_heldout_v35/` 的 180 条 gold
 - 目的：补齐 `P3C_PLAN_V35.md` §7-P6 要求的“人工盲标复核方案”，为未来把 `HUMAN_REVIEWED_AI_GOLD` 升级为**独立人工盲标 gold** 提供可复现流程
 - 边界：本方案不改变当前 `effective=true` 的 v3.5 AI gold，不重跑 A_v6 / A_v2，不改任何已冻结标签
@@ -167,8 +167,11 @@ N 层原始分布为 44 supported / 23 partial / 13 unsupported，minority 36；
 | `human_blind_sheet_v35.csv` | 已生成 | 88 行，去标识，sha `ac4d012c…a926e0` |
 | `human_blind_manifest_v35.json` | 已生成 | 计数、种子、packet sha、表 sha；不含映射 |
 | `work/human_blind/build_human_blind_sheet_v35.py` | 已生成 | 可重建盲表；`--check` 自检；`--write-mapping` 仅协调人 |
+| `scripts/score_human_blind_v35.py` | 已生成 | 88 行校验、8 对重复自身一致性、80 条 agreement/κ/PABAK/10k bootstrap、裁决模板；不生成标签 |
+| `tests/unit/test_human_blind_scoring.py` | 已生成 | 5 passed；覆盖待裁决、裁决完成、零分歧、非法标签、重复不一致 |
 | `labels_human_blind_v35.json` | 未生成 | 人工盲标完成后写入 |
 | `human_blind_score_v35.json/.md` | 未生成 | κ、agreement、混淆矩阵、CI |
+| `human_blind_adjudication_template_v35.json` | 未生成 | 评分后为所有分歧生成待填模板 |
 | `human_blind_adjudication_v35.json` | 未生成 | 分歧逐条裁决 |
 | `HUMAN_BLIND_REVIEW_V35.md` | 未生成 | 最终验收记录 |
 
@@ -176,9 +179,42 @@ N 层原始分布为 44 supported / 23 partial / 13 unsupported，minority 36；
 
 ## 11. 禁止事项
 
-- 不把本方案当作“已完成人工盲标”；当前仍是 `PLANNED / NOT_EXECUTED`。
+- 不把本方案当作“已完成人工盲标”；当前仍是 `PLANNED / TOOLING_READY / NOT_EXECUTED`。
 - 不向标注者提供原始 `claim_id`、层标签、gold 分布、AI 标签、判官结果或 addendum。
 - 不在标注完成后改规则、改分母、改阈值；规则修订只能作下一轮新方案。
 - 不覆盖 v3.5 的 frozen packet、AI gold、prompt、score、gate；人工结果只写新文件。
 - 不把 `HUMAN_BLIND_N80` 说成 180 条全人工 blind gold；V 层是确定性复核 + 抽检。
 - 不将人工盲标通过等同于 `report_citation_support` 升 `MEASURED`。
+
+---
+
+## 12. 评分工具用法（2026-11-22 补齐）
+
+两名标注者各自回收 88 行 CSV 后，协调人先在仓库外生成 mapping，再运行评分：
+
+```powershell
+cd D:\ResearchOS
+& D:\Anaconda\python.exe docs\evaluation\p3c_heldout_v35\work\human_blind\build_human_blind_sheet_v35.py `
+  --write-mapping "D:\<coordinator-only>\human_blind_mapping_v35.json"
+
+& D:\Anaconda\python.exe scripts\score_human_blind_v35.py `
+  --mapping "D:\<coordinator-only>\human_blind_mapping_v35.json" `
+  --annotator-a "D:\<coordinator-only>\annotator_a.csv" `
+  --annotator-b "D:\<coordinator-only>\annotator_b.csv" `
+  --out "D:\ResearchOS\reports\p3c-human-blind-v35"
+```
+
+输出：
+
+- `human_blind_score_v35.json/.md`：完整性、8 对重复自身一致性、80 条 observed agreement / 3 类 κ / PABAK / 10,000 次 bootstrap CI、混淆矩阵与门禁状态；
+- `human_blind_adjudication_template_v35.json`：所有分歧逐条列出 claim、evidence、excerpt 与 A/B 标签，`label`/`notes` 留空；
+- 若传入 `--adjudication` 且覆盖全部分歧，额外输出最终 80 条 `final_labels`（仍 `effective=false`）。
+
+状态语义：
+
+- `AWAITING_ADJUDICATION`：两人同意度检查已过，但仍有分歧未裁决；
+- `BLIND_CONSENSUS_CANDIDATE`：κ ≥ 0.60 且全部分歧已裁决；
+- `ADJUDICATED_HUMAN_GOLD_CANDIDATE`：κ < 0.60，但 agreement ≥ 0.85、PABAK ≥ 0.80，且全部分歧已裁决；
+- `BLIND_REVIEW_FAILED`：完整性、重复一致性、agreement 或 unclear 任一门禁失败。
+
+任何 candidate 都仍是 `effective=false`；V 层 100/100 等式与 20/20 抽检、用户验收完成前，不得写成 `HUMAN_BLIND_N80_V100_DETERMINISTIC`。

@@ -50,7 +50,7 @@
 - **口径**：`MEASURED_ESTIMATE`，**list-price estimate, not invoice**；cache-hit 比例未知，`cache_miss` 为保守默认。
 - **未回写**：原始 `evidence.json` 的 `cost_usd=0.0` / `cost_usd_status=MEASURED` 保留为历史占位；权威成本见 `reports/p8-closeout-cost/cost.json`，说明与复现命令见 `docs/evaluation/2026-11-22-p8-cost-usd.md`。
 - **状态**：P8 仍 **PARTIAL**；成本项收口不等于 `citation_support` / `method_acquisition` / `contradiction_recall` 收口。
-- **测试**：全量 pytest **921 passed / 2 skipped / 923 collected / 1 warning**，exit 0；定向 `test_pricing.py` **13 passed**。
+- **测试**：全量 pytest **926 passed / 2 skipped / 928 collected / 1 warning**，exit 0；定向 `test_pricing.py` **13 passed**，人工盲标评分测试 **5 passed**。
 
 ---
 
