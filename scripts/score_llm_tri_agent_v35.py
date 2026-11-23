@@ -34,6 +34,7 @@ REVIEWER_SCHEMA = "p3c_v35_llm_tri_agent_reviewer_v1"
 LABELS_OUT_SCHEMA = "p3c_v35_llm_tri_agent_labels_out_v1"
 
 PENDING_STATUS = "LLM_TRI_AGENT_REVIEWED_PENDING_USER"
+REVIEWED_STATUS = "USER_REVIEWED_LLM_TRI_AGENT_GOLD"
 EVIDENCE_CLASS = "LLM_TRI_AGENT_GOLD"
 
 CHANGE_COLUMNS = [
@@ -51,7 +52,29 @@ CHANGE_COLUMNS = [
     "reviewer_reason",
     "split_pattern",
 ]
-USER_REVIEW_EXTRA = ["user_decision", "user_notes"]
+USER_REVIEW_EXTRA = ["user_decision", "user_final_label", "user_notes"]
+DISAGREEMENT_COLUMNS = [
+    "row_kind",
+    "blind_id",
+    "duplicate_ids",
+    "claim_text",
+    "evidence_text",
+    "source_title",
+    "section",
+    "source_excerpt",
+    "label_A",
+    "reason_A",
+    "label_B",
+    "reason_B",
+    "label_C",
+    "reason_C",
+    "majority_label",
+    "reviewer_label",
+    "reviewer_reason",
+    "reviewer_decision",
+    "user_decision",
+    "user_final_label",
+]
 
 
 class ScoreError(ValueError):
@@ -484,6 +507,39 @@ def build_report(
             "overrides": overrides,
         }
 
+    # Disagreement census: every row where A/B/C are not unanimous.
+    sibling_groups: dict[str, list[str]] = defaultdict(list)
+    for claim in packet_claims:
+        sibling_groups[normalize_text(claim["claim_text"])].append(claim["claim_id"])
+    disagreement_rows: list[dict[str, Any]] = []
+    pattern_counts: Counter = Counter()
+    for cid in all_ids:
+        votes = [labels_by_annotator[a][cid] for a in annotators]
+        if len(set(votes)) == 1:
+            continue
+        maj = majority_label(*votes)
+        minority = next(v for v in votes if v != maj)
+        pattern_counts[f"maj_{maj}/min_{minority}"] += 1
+        siblings = sibling_groups[normalize_text(claims_by_id[cid]["claim_text"])]
+        row_kind = "unique" if cid == siblings[0] else "duplicate_copy"
+        disagreement_rows.append(
+            {
+                "claim_id": cid,
+                "row_kind": row_kind,
+                "duplicate_ids": [s for s in siblings if s != cid],
+                "votes": dict(zip(annotators, votes)),
+                "majority_label": maj,
+                "pattern": f"maj_{maj}/min_{minority}",
+            }
+        )
+    disagreements = {
+        "total_rows": len(disagreement_rows),
+        "unique_claims": sum(1 for row in disagreement_rows if row["row_kind"] == "unique"),
+        "duplicate_copies": sum(1 for row in disagreement_rows if row["row_kind"] == "duplicate_copy"),
+        "pattern_counts": dict(pattern_counts),
+        "rows": disagreement_rows,
+    }
+
     # Change list: reviewer disagreements + three-way splits.
     changes: list[dict[str, Any]] = []
     for cid in all_ids:
@@ -556,6 +612,7 @@ def build_report(
         "majority": majority,
         "reviewer": reviewer,
         "changes": changes,
+        "disagreements": disagreements,
         "repro": {"command": repro_command},
         "guard": {
             "status": PENDING_STATUS,
@@ -588,12 +645,72 @@ def write_reviewer_changes(report: dict[str, Any], path: Path) -> None:
     _write_csv(path, report["changes"], CHANGE_COLUMNS)
 
 
-def write_user_review_csv(report: dict[str, Any], path: Path) -> None:
+def write_user_review_csv(
+    report: dict[str, Any],
+    path: Path,
+    decisions: dict[str, dict[str, str]] | None = None,
+) -> None:
     rows = [dict(row) for row in report["changes"]]
+    decisions = decisions or {}
     for row in rows:
-        row["user_decision"] = ""
-        row["user_notes"] = ""
+        decision = decisions.get(row["claim_id"], {})
+        row["user_decision"] = decision.get("user_decision", "")
+        row["user_final_label"] = decision.get("user_final_label", "")
+        row["user_notes"] = decision.get("user_notes", "")
     _write_csv(path, rows, CHANGE_COLUMNS + USER_REVIEW_EXTRA)
+
+
+def read_user_review_csv(path: Path) -> list[dict[str, str]]:
+    if not path.exists():
+        raise ScoreError(f"user review file not found: {path}")
+    rows = read_csv_rows(path)
+    required = CHANGE_COLUMNS + USER_REVIEW_EXTRA
+    if rows and list(rows[0].keys()) != required:
+        raise ScoreError(
+            f"user review columns mismatch: expected {required}, got {list(rows[0].keys())}"
+        )
+    return rows
+
+
+def validate_user_review(
+    rows: list[dict[str, str]],
+    changes_by_id: dict[str, dict[str, Any]],
+) -> dict[str, dict[str, str]]:
+    """Validate user decisions against reviewer/majority labels; return cleaned map."""
+    decisions: dict[str, dict[str, str]] = {}
+    seen: set[str] = set()
+    for row in rows:
+        cid = (row.get("claim_id") or "").strip()
+        if not cid:
+            raise ScoreError("user review row has empty claim_id")
+        if cid in seen:
+            raise ScoreError(f"user review duplicate claim_id {cid}")
+        seen.add(cid)
+        change = changes_by_id.get(cid)
+        if change is None:
+            raise ScoreError(f"user review claim_id {cid} is not a reviewed change entry")
+        decision = (row.get("user_decision") or "").strip()
+        final_label = (row.get("user_final_label") or "").strip()
+        notes = (row.get("user_notes") or "").strip()
+        if decision not in ("accept", "reject"):
+            raise ScoreError(f"{cid}: user_decision must be accept/reject, got {decision!r}")
+        if final_label not in LABELS:
+            raise ScoreError(f"{cid}: user_final_label must be a valid label, got {final_label!r}")
+        if decision == "accept" and final_label != change["reviewer_label"]:
+            raise ScoreError(
+                f"{cid}: accept requires user_final_label == reviewer_label "
+                f"({change['reviewer_label']}), got {final_label}"
+            )
+        if decision == "reject" and final_label != change["majority_label"]:
+            raise ScoreError(
+                f"{cid}: reject requires user_final_label == majority_label "
+                f"({change['majority_label']}), got {final_label}"
+            )
+        decisions[cid] = {"user_decision": decision, "user_final_label": final_label, "user_notes": notes}
+    missing = set(changes_by_id) - seen
+    if missing:
+        raise ScoreError(f"user review missing decisions for: {sorted(missing)}")
+    return decisions
 
 
 def guard_labels_out(payload: dict[str, Any]) -> None:
@@ -716,8 +833,195 @@ def build_labels_out(
     return payload
 
 
+def guard_promoted_labels_out(payload: dict[str, Any]) -> None:
+    """Hard gate for the user-reviewed gold candidate."""
+    serialized = json.dumps(payload, ensure_ascii=False)
+    if "HUMAN_BLIND" in serialized:
+        raise ScoreError("promoted guard: HUMAN_BLIND marker is forbidden in this bundle")
+    if payload.get("status") != REVIEWED_STATUS:
+        raise ScoreError(f"promoted guard: status must be {REVIEWED_STATUS}")
+    if payload.get("user_confirmed") is not True:
+        raise ScoreError("promoted guard: user_confirmed must be true before effective=true")
+    if payload.get("effective") is not True:
+        raise ScoreError("promoted guard: effective must be true only after user review")
+    if payload.get("evidence_class") != EVIDENCE_CLASS:
+        raise ScoreError("promoted guard: evidence_class must be LLM_TRI_AGENT_GOLD")
+    if payload.get("human_confirmed") is not False:
+        raise ScoreError("promoted guard: human_confirmed stays false (no human annotation)")
+    if payload.get("human_blind") is not False:
+        raise ScoreError("promoted guard: human_blind must be false")
+    if payload.get("comparable_to_v33_human_gold") is not False:
+        raise ScoreError("promoted guard: comparable_to_v33_human_gold must be false")
+    if payload.get("p8_status") != "unchanged":
+        raise ScoreError("promoted guard: p8_status must remain unchanged")
+
+
+def build_promoted_labels_out(
+    pending: dict[str, Any],
+    decisions: dict[str, dict[str, str]],
+    user_review_path: Path,
+    user_review_sha256: str,
+    ai_consensus_gold: dict[str, str] | None,
+) -> dict[str, Any]:
+    accept = sum(1 for d in decisions.values() if d["user_decision"] == "accept")
+    reject = sum(1 for d in decisions.values() if d["user_decision"] == "reject")
+    final_counts: Counter = Counter()
+    for item in pending["items"]:
+        cid = item["claim_id"]
+        if cid in decisions:
+            item["final_label"] = decisions[cid]["user_final_label"]
+            item["provenance"] = (
+                "user_accepted_reviewer" if decisions[cid]["user_decision"] == "accept"
+                else "user_rejected_to_majority"
+            )
+            item["user_decision"] = decisions[cid]["user_decision"]
+            item["user_final_label"] = decisions[cid]["user_final_label"]
+            item["user_notes"] = decisions[cid]["user_notes"]
+        final_counts[item["final_label"]] += 1
+    payload = dict(pending)
+    payload.update(
+        {
+            "status": REVIEWED_STATUS,
+            "user_confirmed": True,
+            "effective": True,
+            "evidence_class": EVIDENCE_CLASS,
+            "human_confirmed": False,
+            "human_blind": False,
+            "comparable_to_v33_human_gold": False,
+            "p8_status": "unchanged",
+            "counts": {label: final_counts.get(label, 0) for label in LABELS},
+            "user_review": {
+                "path": str(user_review_path.resolve()),
+                "sha256": user_review_sha256,
+                "decisions": len(decisions),
+                "accept": accept,
+                "reject": reject,
+            },
+        }
+    )
+    if ai_consensus_gold is not None:
+        payload["ai_consensus_gold"] = ai_consensus_gold
+    guard_promoted_labels_out(payload)
+    return payload
+
+
+def build_disagreement_rows(
+    report: dict[str, Any],
+    packet_claims: list[dict[str, Any]],
+    labels_map: dict[str, dict[str, str]],
+    reasons_map: dict[str, dict[str, str]],
+    reviewer_entries: dict[str, dict[str, Any]],
+    annotators: list[str],
+    decisions: dict[str, dict[str, str]],
+) -> list[dict[str, Any]]:
+    claims_by_id = {claim["claim_id"]: claim for claim in packet_claims}
+    rows: list[dict[str, Any]] = []
+    for entry in report["disagreements"]["rows"]:
+        cid = entry["claim_id"]
+        claim = claims_by_id[cid]
+        reviewer = reviewer_entries.get(cid)
+        decision = decisions.get(cid, {})
+        row = {
+            "row_kind": entry["row_kind"],
+            "blind_id": cid,
+            "duplicate_ids": ";".join(entry["duplicate_ids"]),
+            "claim_text": claim["claim_text"],
+            "evidence_text": claim["evidence_text"],
+            "source_title": claim["source_title"],
+            "section": claim["section"],
+            "source_excerpt": claim["source_excerpt"],
+            "label_A": labels_map[annotators[0]][cid],
+            "reason_A": reasons_map[annotators[0]][cid],
+            "label_B": labels_map[annotators[1]][cid],
+            "reason_B": reasons_map[annotators[1]][cid],
+            "label_C": labels_map[annotators[2]][cid],
+            "reason_C": reasons_map[annotators[2]][cid],
+            "majority_label": entry["majority_label"],
+            "reviewer_label": reviewer["final_label"] if reviewer else "",
+            "reviewer_reason": reviewer["reason"] if reviewer else "",
+            "reviewer_decision": reviewer["decision"] if reviewer else "",
+            "user_decision": decision.get("user_decision", ""),
+            "user_final_label": decision.get("user_final_label", ""),
+        }
+        rows.append(row)
+    unique = sorted((r for r in rows if r["row_kind"] == "unique"), key=lambda r: r["blind_id"])
+    copies = sorted((r for r in rows if r["row_kind"] == "duplicate_copy"), key=lambda r: r["blind_id"])
+    return unique + copies
+
+
+def write_disagreement_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+    _write_csv(path, rows, DISAGREEMENT_COLUMNS)
+
+
+def render_disagreement_md(
+    report: dict[str, Any],
+    rows: list[dict[str, Any]],
+    annotators: list[str],
+) -> str:
+    dis = report["disagreements"]
+    per = report["per_annotator"]
+    una = report["unanimous"]["rows_88"]
+    unique_rows = [r for r in rows if r["row_kind"] == "unique"]
+    copy_rows = [r for r in rows if r["row_kind"] == "duplicate_copy"]
+    pat = dis["pattern_counts"]
+    lines: list[str] = [
+        "# v3.5 held-out 三代理分歧材料（22 行 / 20 唯一 claim）",
+        "",
+        "## 摘要",
+        "",
+        f"- 分歧行共 **{dis['total_rows']}** 行 = **{dis['unique_claims']}** 条唯一 claim + **{dis['duplicate_copies']}** 份重复副本。",
+        f"- 分流：**{pat.get('maj_partial/min_unsupported', 0)}** 行「多数 partial、少数 unsupported」；"
+        f"**{pat.get('maj_unsupported/min_partial', 0)}** 行「多数 unsupported、少数 partial」。",
+        f"- 三人标签计数（88 行）：A {per['A']['counts']['supported']}/{per['A']['counts']['partial']}/{per['A']['counts']['unsupported']}，"
+        f"B {per['B']['counts']['supported']}/{per['B']['counts']['partial']}/{per['B']['counts']['unsupported']}，"
+        f"C {per['C']['counts']['supported']}/{per['C']['counts']['partial']}/{per['C']['counts']['unsupported']}（supported/partial/unsupported）。",
+        f"- 三方完全一致率：**{una['agree']}/{una['total']}**（{_fmt(una['rate'])}）。",
+        "",
+        "正文按 20 条唯一 claim 逐条展开；2 组重复副本在附录对照，两处数字均可对上。",
+        "",
+        "## 唯一 claim 分歧明细",
+        "",
+    ]
+    for index, row in enumerate(unique_rows, start=1):
+        lines.extend(
+            [
+                f"### {index}. {row['blind_id']}",
+                "",
+                f"- **claim**：{row['claim_text']}",
+                f"- **evidence**：{row['evidence_text']}",
+                f"- **来源**：{row['source_title']}（{row['section']}）",
+                f"- **source_excerpt**：{row['source_excerpt']}",
+                f"- 标注 {annotators[0]}：`{row['label_A']}` — {row['reason_A']}",
+                f"- 标注 {annotators[1]}：`{row['label_B']}` — {row['reason_B']}",
+                f"- 标注 {annotators[2]}：`{row['label_C']}` — {row['reason_C']}",
+                f"- **majority**：`{row['majority_label']}`；审验 D：`{row['reviewer_label']}`"
+                + ("（override）" if row["reviewer_decision"] == "override" else "（follow majority）")
+                + f" — {row['reviewer_reason']}",
+            ]
+        )
+        if row["user_decision"]:
+            lines.append(
+                f"- **用户终审**：{row['user_final_label']}（{('接受 D 的 override' if row['user_decision'] == 'accept' else '回落多数标签')}）。"
+            )
+        if row["duplicate_ids"]:
+            lines.append(f"- 同文本副本：{row['duplicate_ids']}")
+        lines.append("")
+
+    lines.extend(["## 附录：重复副本对照", "", "| blind_id | 同文本兄弟 | A | B | C | majority | D | D 决策 |", "|---|---|---|---|---|---|---|---|"])
+    for row in copy_rows:
+        lines.append(
+            f"| {row['blind_id']} | {row['duplicate_ids']} | {row['label_A']} | {row['label_B']} | {row['label_C']} | "
+            f"{row['majority_label']} | {row['reviewer_label']} | {row['reviewer_decision']} |"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
 def write_labels_out(path: Path, payload: dict[str, Any]) -> None:
-    guard_labels_out(payload)
+    if payload.get("effective") is True:
+        guard_promoted_labels_out(payload)
+    else:
+        guard_labels_out(payload)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -753,7 +1057,10 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"D 与 majority 一致 {rev['agree_with_majority']['agree']}/"
             f"{rev['agree_with_majority']['total']}，override {rev['override_count']} 条。"
         )
-    summary += "当前状态 LLM_TRI_AGENT_REVIEWED_PENDING_USER、effective=false，未经用户终审不得作为 gold。"
+    if report.get("user_review"):
+        summary += "本批已经用户终审，状态 USER_REVIEWED_LLM_TRI_AGENT_GOLD、effective=true。"
+    else:
+        summary += "当前状态 LLM_TRI_AGENT_REVIEWED_PENDING_USER、effective=false，未经用户终审不得作为 gold。"
 
     lines: list[str] = [
         "# v3.5 held-out LLM 三代理标注评分报告",
@@ -854,6 +1161,35 @@ def render_markdown(report: dict[str, Any]) -> str:
                     f"| {item['claim_id']} | {item['majority_label']} | {item['reviewer_label']} | {_md_cell(reason)} |"
                 )
 
+    dis = report["disagreements"]
+    pat = dis["pattern_counts"]
+    lines.extend(
+        [
+            "",
+            f"## {dis['total_rows']} 行分歧分流",
+            "",
+            f"- 分歧行 **{dis['total_rows']}** = 唯一 claim **{dis['unique_claims']}** + 重复副本 **{dis['duplicate_copies']}**。",
+            f"- 多数 partial / 少数 unsupported：**{pat.get('maj_partial/min_unsupported', 0)}** 行；"
+            f"多数 unsupported / 少数 partial：**{pat.get('maj_unsupported/min_partial', 0)}** 行。",
+        ]
+    )
+
+    if report.get("user_review"):
+        ur = report["user_review"]
+        fc = ur["final_counts_80"] or {}
+        lines.extend(
+            [
+                "",
+                "## 终审状态与最终 counts",
+                "",
+                f"- 状态：`{ur['status']}`；`user_confirmed={ur['user_confirmed']}`；`effective={ur['effective']}`。",
+                f"- 终审决策：**{ur['source']['decisions']}** 条（accept {ur['source']['accept']} / reject {ur['source']['reject']}）；"
+                f"终审 80 唯一 claim counts：supported {fc.get('supported', 0)} / partial {fc.get('partial', 0)} / unsupported {fc.get('unsupported', 0)}。",
+                f"- `human_confirmed={ur['human_confirmed']}`、`human_blind={ur['human_blind']}`、"
+                f"`comparable_to_v33_human_gold={ur['comparable_to_v33_human_gold']}`、`p8_status={ur['p8_status']}`。",
+            ]
+        )
+
     repro = report.get("repro") or {}
     if repro.get("command"):
         lines.extend(
@@ -869,12 +1205,20 @@ def render_markdown(report: dict[str, Any]) -> str:
             ]
         )
 
+    if report.get("user_review"):
+        ur = report["user_review"]
+        boundary_status = (
+            f"- 状态：`{ur['status']}`；`user_confirmed={ur['user_confirmed']}`；`effective={ur['effective']}`，"
+            "已经用户终审；但本批仍为 LLM 三代理证据类，非人工 blind 标注。"
+        )
+    else:
+        boundary_status = "- 状态：`LLM_TRI_AGENT_REVIEWED_PENDING_USER`；`effective=false`，未终审前不得作为 gold。"
     lines.extend(
         [
             "",
             "## 边界声明",
             "",
-            "- 状态：`LLM_TRI_AGENT_REVIEWED_PENDING_USER`；`effective=false`，未终审前不得作为 gold。",
+            boundary_status,
             "- 本批次 `human_blind=false`，不可与 v3.3 人工 gold 等价（`comparable_to_v33_human_gold=false`）。",
             "- 所有比率均可在 out-json 中回溯到分子 / 分母；PABAK 按三分类公式 (3·Po−1)/2 计算。",
         ]
@@ -885,6 +1229,28 @@ def render_markdown(report: dict[str, Any]) -> str:
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
+
+
+def _load_input_maps(
+    labels_dir: Path,
+    reviewer_path: Path | None,
+    annotators: list[str],
+    expected_ids: set[str],
+    sheet_sha256: str,
+    packet_sha256: str,
+) -> tuple[dict[str, dict[str, str]], dict[str, dict[str, str]], dict[str, dict[str, Any]]]:
+    label_files: dict[str, dict[str, Any]] = {}
+    for annotator in annotators:
+        path = labels_dir / f"agent_{annotator}_labels.json"
+        label_files[annotator] = _load_label_file(
+            path, annotator, expected_ids, sheet_sha256, packet_sha256
+        )
+    labels_map = {a: label_files[a]["labels"] for a in annotators}
+    reasons_map = {a: label_files[a]["reasons"] for a in annotators}
+    reviewer_entries: dict[str, dict[str, Any]] = {}
+    if reviewer_path is not None:
+        reviewer_entries = _load_reviewer(reviewer_path, expected_ids)["entries"]
+    return labels_map, reasons_map, reviewer_entries
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -899,11 +1265,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--reviewer-changes-csv", type=Path, default=None)
     parser.add_argument("--user-review-csv", type=Path, default=None)
     parser.add_argument("--labels-out", type=Path, default=None)
+    parser.add_argument("--promote", action="store_true", help="finalize after user review; requires --user-review-csv")
+    parser.add_argument("--ai-consensus-gold", type=Path, default=None, help="existing AI gold whose hash must stay unchanged")
+    parser.add_argument("--disagreements-md", type=Path, default=None)
+    parser.add_argument("--disagreements-csv", type=Path, default=None)
     args = parser.parse_args(argv)
 
     annotators = [letter.strip() for letter in args.annotators.split(",") if letter.strip()]
     if len(annotators) != 3 or len(set(annotators)) != 3:
         raise ScoreError("--annotators must list three distinct letters")
+    if args.promote and not args.user_review_csv:
+        raise ScoreError("--promote requires --user-review-csv")
 
     argv_parts = ["python", "scripts/score_llm_tri_agent_v35.py"]
     for flag, value in (
@@ -916,9 +1288,14 @@ def main(argv: list[str] | None = None) -> int:
         ("--reviewer-changes-csv", args.reviewer_changes_csv),
         ("--user-review-csv", args.user_review_csv),
         ("--labels-out", args.labels_out),
+        ("--disagreements-md", args.disagreements_md),
+        ("--disagreements-csv", args.disagreements_csv),
+        ("--ai-consensus-gold", args.ai_consensus_gold),
     ):
         if value is not None:
             argv_parts.extend([flag, str(value)])
+    if args.promote:
+        argv_parts.append("--promote")
     repro_command = " ".join(f'"{part}"' if " " in part else part for part in argv_parts)
 
     report = build_report(
@@ -930,6 +1307,69 @@ def main(argv: list[str] | None = None) -> int:
         repro_command=repro_command,
     )
 
+    packet_claims = _validate_packet(args.packet)
+    expected_ids = {claim["claim_id"] for claim in packet_claims}
+    labels_map, reasons_map, reviewer_entries = _load_input_maps(
+        args.labels_dir,
+        args.reviewer,
+        annotators,
+        expected_ids,
+        report["inputs"]["sheet"]["sha256"],
+        report["inputs"]["packet"]["sha256"],
+    )
+
+    changes_by_id = {row["claim_id"]: row for row in report["changes"]}
+    decisions: dict[str, dict[str, str]] = {}
+    ai_consensus_gold: dict[str, str] | None = None
+    if args.ai_consensus_gold is not None:
+        ai_consensus_gold = {
+            "path": str(args.ai_consensus_gold.resolve()),
+            "sha256": sha256_file(args.ai_consensus_gold),
+            "unchanged": True,
+        }
+
+    if args.promote:
+        user_rows = read_user_review_csv(args.user_review_csv)
+        decisions = validate_user_review(user_rows, changes_by_id)
+
+    labels_out: dict[str, Any] | None = None
+    if args.labels_out:
+        pending = build_labels_out(
+            report, packet_claims, labels_map, reasons_map, reviewer_entries, annotators
+        )
+        if args.promote:
+            labels_out = build_promoted_labels_out(
+                pending,
+                decisions,
+                args.user_review_csv,
+                sha256_file(args.user_review_csv),
+                ai_consensus_gold,
+            )
+        else:
+            labels_out = pending
+
+    if args.promote:
+        final_counts = labels_out["counts"] if labels_out else None
+        report["user_review"] = {
+            "status": REVIEWED_STATUS,
+            "user_confirmed": True,
+            "effective": True,
+            "evidence_class": EVIDENCE_CLASS,
+            "human_confirmed": False,
+            "human_blind": False,
+            "comparable_to_v33_human_gold": False,
+            "p8_status": "unchanged",
+            "final_counts_80": final_counts,
+            "source": {
+                "path": str(args.user_review_csv.resolve()),
+                "sha256": sha256_file(args.user_review_csv),
+                "decisions": len(decisions),
+                "accept": sum(1 for d in decisions.values() if d["user_decision"] == "accept"),
+                "reject": sum(1 for d in decisions.values() if d["user_decision"] == "reject"),
+            },
+            "ai_consensus_gold": ai_consensus_gold,
+        }
+
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     args.out_md.parent.mkdir(parents=True, exist_ok=True)
@@ -938,42 +1378,28 @@ def main(argv: list[str] | None = None) -> int:
     if args.reviewer_changes_csv:
         write_reviewer_changes(report, args.reviewer_changes_csv)
     if args.user_review_csv:
-        write_user_review_csv(report, args.user_review_csv)
-    if args.labels_out:
-        packet_claims = _validate_packet(args.packet)
-        # Rebuild label/reason maps from the validated inputs rather than the report.
-        expected_ids = {claim["claim_id"] for claim in packet_claims}
-        label_files: dict[str, dict[str, Any]] = {}
-        for annotator in annotators:
-            path = args.labels_dir / f"agent_{annotator}_labels.json"
-            label_files[annotator] = _load_label_file(
-                path,
-                annotator,
-                expected_ids,
-                report["inputs"]["sheet"]["sha256"],
-                report["inputs"]["packet"]["sha256"],
-            )
-        labels_map = {a: label_files[a]["labels"] for a in annotators}
-        reasons_map = {a: label_files[a]["reasons"] for a in annotators}
-        reviewer_entries: dict[str, dict[str, Any]] = {}
-        if args.reviewer is not None:
-            reviewer_entries = _load_reviewer(args.reviewer, expected_ids)["entries"]
-        labels_out = build_labels_out(
-            report,
-            packet_claims,
-            labels_map,
-            reasons_map,
-            reviewer_entries,
-            annotators,
-        )
+        write_user_review_csv(report, args.user_review_csv, decisions)
+    if args.labels_out and labels_out is not None:
         write_labels_out(args.labels_out, labels_out)
+
+    disagreement_rows = build_disagreement_rows(
+        report, packet_claims, labels_map, reasons_map, reviewer_entries, annotators, decisions
+    )
+    if args.disagreements_csv:
+        write_disagreement_csv(args.disagreements_csv, disagreement_rows)
+    if args.disagreements_md:
+        args.disagreements_md.parent.mkdir(parents=True, exist_ok=True)
+        args.disagreements_md.write_text(
+            render_disagreement_md(report, disagreement_rows, annotators), encoding="utf-8"
+        )
 
     print(
         json.dumps(
             {
-                "status": report["guard"]["status"],
-                "effective": report["guard"]["effective"],
+                "status": report["user_review"]["status"] if report.get("user_review") else report["guard"]["status"],
+                "effective": bool(report.get("user_review")),
                 "unanimous_88": report["unanimous"]["rows_88"],
+                "disagreements": report["disagreements"]["total_rows"],
                 "changes": len(report["changes"]),
                 "out_json": str(args.out_json),
             },

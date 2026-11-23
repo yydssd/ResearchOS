@@ -1,13 +1,13 @@
 {
   "schema": "p3c_v35_llm_tri_agent_labels_out_v1",
-  "status": "LLM_TRI_AGENT_REVIEWED_PENDING_USER",
-  "effective": false,
+  "status": "USER_REVIEWED_LLM_TRI_AGENT_GOLD",
+  "effective": true,
   "evidence_class": "LLM_TRI_AGENT_GOLD",
   "human_confirmed": false,
   "human_blind": false,
   "comparable_to_v33_human_gold": false,
   "p8_status": "unchanged",
-  "generated_at": "2026-11-22T14:41:45.691611+00:00",
+  "generated_at": "2026-11-22T15:31:17.449563+00:00",
   "derived_from": {
     "sheet": {
       "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\human_blind_sheet_v35.csv",
@@ -344,14 +344,17 @@
       "majority_label": "partial",
       "reviewer_label": "unsupported",
       "final_label": "unsupported",
-      "provenance": "reviewer_override",
+      "provenance": "user_accepted_reviewer",
       "duplicate_ids": [],
       "reasons": {
         "A": "evidence_text 仅称阈值敏感需调参；与 SORT 对比只在 excerpt 尾部截断暗示，固定阈值跨序列无依据。",
         "B": "evidence 只说阈值敏感需调优；无与 SORT 的鲁棒性对比，也无跨序列固定阈值说法。",
         "C": "evidence_text 仅说阈值敏感；未给出比 SORT 更稳，也未说可跨序列固定阈值。",
         "reviewer": "evidence_text 仅称阈值敏感需调参；与 SORT 对比只在 excerpt 尾部截断暗示，固定阈值跨序列无依据。 | override: evidence_text 原句仅称 τhigh 为敏感超参、需仔细调参；无对 SORT 的稳健性比较，也无 fixed threshold 跨序列表述，claim 两项核心断言均无对应，属背景陈述，应为 unsupported。"
-      }
+      },
+      "user_decision": "accept",
+      "user_final_label": "unsupported",
+      "user_notes": "接受审验 D 的 override：evidence_text 仅称 τhigh 为敏感超参、需仔细调参，无与 SORT 的稳健性比较，也无 fixed threshold 跨序列表述，claim 两项核心断言均无对应（原因同审验 D）。"
     },
     {
       "claim_id": "HB-015",
@@ -1624,5 +1627,18 @@
     "LLM 三代理标注 + 审验代理 D 的待用户终审批次；未终审前不得作为 effective gold。",
     "本批次不是人工盲标（human_blind=false），不可与 v3.3 人工 gold 等价。",
     "final_label 在用户终审前仅为代理结论；user_decision / user_notes 待人工回填。"
-  ]
+  ],
+  "user_confirmed": true,
+  "user_review": {
+    "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\user_review.csv",
+    "sha256": "9295b648442ce6c11a111422e6f9162d2c99451eed0c5c15f493e9ba1e5e43b7",
+    "decisions": 1,
+    "accept": 1,
+    "reject": 0
+  },
+  "ai_consensus_gold": {
+    "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\labels_ai_consensus_v35.json",
+    "sha256": "a94c252bae81d3661e439ada3849c2bdb18bc3f73406e0be0b4b28533e58cea5",
+    "unchanged": true
+  }
 }

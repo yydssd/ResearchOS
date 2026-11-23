@@ -470,6 +470,7 @@ def test_user_review_csv_columns_and_empty_values(tmp_path: Path) -> None:
     assert rows
     for row in rows:
         assert row["user_decision"] == ""
+        assert row["user_final_label"] == ""
         assert row["user_notes"] == ""
 
 
@@ -553,3 +554,181 @@ def test_cli_main_writes_outputs(tmp_path: Path) -> None:
     saved = json.loads(labels_out.read_text(encoding="utf-8"))
     assert saved["status"] == scorer.PENDING_STATUS
     assert len(saved["items"]) == 80
+
+
+# ---------------------------------------------------------------------------
+# Phase 3: user finalize path and disagreement materials
+# ---------------------------------------------------------------------------
+
+
+def _disagreement_fixture(tmp_path: Path) -> tuple[dict[str, Path], Path]:
+    a = _base_labels()
+    b = _base_labels()
+    c = _base_labels()
+    # HB-001: supported / partial / partial -> majority partial (reviewer overrides to unsupported)
+    b["HB-001"] = "partial"
+    c["HB-001"] = "partial"
+    # HB-002: partial / unsupported / unsupported -> majority unsupported
+    a["HB-002"] = "partial"
+    b["HB-002"] = "unsupported"
+    c["HB-002"] = "unsupported"
+    # HB-003: partial / partial / unsupported -> majority partial
+    a["HB-003"] = "partial"
+    b["HB-003"] = "partial"
+    c["HB-003"] = "unsupported"
+    fixture = _make_fixture(tmp_path, a_labels=a, b_labels=b, c_labels=c)
+    decisions: dict[str, tuple[str, str]] = {}
+    for cid in ALL_IDS:
+        if cid == "HB-001":
+            decisions[cid] = ("unsupported", "override")
+        elif cid == "HB-002":
+            decisions[cid] = ("unsupported", "follow_majority")
+        elif cid == "HB-003":
+            decisions[cid] = ("partial", "follow_majority")
+        else:
+            decisions[cid] = ("supported", "follow_majority")
+    reviewer_path = tmp_path / "reviewer_D_labels.json"
+    _reviewer_file(reviewer_path, decisions, override_reasons={"HB-001": "diverges from majority"})
+    return fixture, reviewer_path
+
+
+def test_promote_happy_path(tmp_path: Path) -> None:
+    fixture, reviewer_path = _disagreement_fixture(tmp_path)
+    report = _score(fixture, reviewer_path)
+    assert report["disagreements"]["total_rows"] == 3
+    assert report["disagreements"]["unique_claims"] == 3
+
+    user_csv = tmp_path / "user_review.csv"
+    decisions = {
+        "HB-001": {
+            "user_decision": "accept",
+            "user_final_label": "unsupported",
+            "user_notes": "接受审验 D 的 override",
+        }
+    }
+    scorer.write_user_review_csv(report, user_csv, decisions)
+
+    out_json = tmp_path / "report.json"
+    out_md = tmp_path / "report.md"
+    labels_out = tmp_path / "labels.json"
+    dis_csv = tmp_path / "disagreements.csv"
+    dis_md = tmp_path / "disagreements.md"
+    exit_code = scorer.main(
+        [
+            "--sheet", str(fixture["sheet"]),
+            "--packet", str(fixture["packet"]),
+            "--labels-dir", str(fixture["labels_dir"]),
+            "--reviewer", str(reviewer_path),
+            "--promote",
+            "--user-review-csv", str(user_csv),
+            "--out-json", str(out_json),
+            "--out-md", str(out_md),
+            "--labels-out", str(labels_out),
+            "--disagreements-csv", str(dis_csv),
+            "--disagreements-md", str(dis_md),
+        ]
+    )
+    assert exit_code == 0
+
+    saved = json.loads(labels_out.read_text(encoding="utf-8"))
+    assert saved["status"] == scorer.REVIEWED_STATUS
+    assert saved["user_confirmed"] is True
+    assert saved["effective"] is True
+    assert saved["evidence_class"] == scorer.EVIDENCE_CLASS
+    assert saved["human_confirmed"] is False
+    assert saved["human_blind"] is False
+    assert saved["comparable_to_v33_human_gold"] is False
+    assert saved["p8_status"] == "unchanged"
+    item014 = next(item for item in saved["items"] if item["claim_id"] == "HB-001")
+    assert item014["final_label"] == "unsupported"
+    assert item014["provenance"] == "user_accepted_reviewer"
+
+    final_report = json.loads(out_json.read_text(encoding="utf-8"))
+    ur = final_report["user_review"]
+    assert ur["status"] == scorer.REVIEWED_STATUS
+    assert ur["source"]["decisions"] == 1
+    assert ur["source"]["accept"] == 1
+    assert ur["source"]["reject"] == 0
+
+    with dis_csv.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        assert reader.fieldnames == scorer.DISAGREEMENT_COLUMNS
+        rows = list(reader)
+    assert len(rows) == 3
+    assert all(row["row_kind"] == "unique" for row in rows)
+    md = dis_md.read_text(encoding="utf-8")
+    assert "HB-001" in md and "HB-002" in md and "HB-003" in md
+    unique_sections = [ln for ln in md.splitlines() if ln.startswith("### ")]
+    assert len(unique_sections) == report["disagreements"]["unique_claims"] == 3
+
+
+def test_promote_requires_user_review(tmp_path: Path) -> None:
+    fixture, reviewer_path = _disagreement_fixture(tmp_path)
+    with pytest.raises(scorer.ScoreError, match="--promote requires"):
+        scorer.main(
+            [
+                "--sheet", str(fixture["sheet"]),
+                "--packet", str(fixture["packet"]),
+                "--labels-dir", str(fixture["labels_dir"]),
+                "--reviewer", str(reviewer_path),
+                "--promote",
+                "--out-json", str(tmp_path / "r.json"),
+                "--out-md", str(tmp_path / "r.md"),
+            ]
+        )
+
+
+def test_accept_mismatch_label_rejected() -> None:
+    changes = {"HB-001": {"reviewer_label": "unsupported", "majority_label": "partial"}}
+    rows = [
+        {"claim_id": "HB-001", "user_decision": "accept", "user_final_label": "partial", "user_notes": ""}
+    ]
+    with pytest.raises(scorer.ScoreError, match="accept requires"):
+        scorer.validate_user_review(rows, changes)
+
+
+def test_reject_mismatch_label_rejected() -> None:
+    changes = {"HB-001": {"reviewer_label": "unsupported", "majority_label": "partial"}}
+    rows = [
+        {"claim_id": "HB-001", "user_decision": "reject", "user_final_label": "unsupported", "user_notes": ""}
+    ]
+    with pytest.raises(scorer.ScoreError, match="reject requires"):
+        scorer.validate_user_review(rows, changes)
+
+
+def test_promoted_guard_rejects_non_reviewed_status() -> None:
+    bad = {
+        "status": scorer.PENDING_STATUS,
+        "user_confirmed": True,
+        "effective": True,
+        "evidence_class": scorer.EVIDENCE_CLASS,
+        "human_confirmed": False,
+        "human_blind": False,
+        "comparable_to_v33_human_gold": False,
+        "p8_status": "unchanged",
+    }
+    with pytest.raises(scorer.ScoreError, match="status must be"):
+        scorer.guard_promoted_labels_out(bad)
+
+
+def test_disagreement_csv_columns_and_basis(tmp_path: Path) -> None:
+    fixture, reviewer_path = _disagreement_fixture(tmp_path)
+    report = _score(fixture, reviewer_path)
+    packet_claims = _packet_claims(_sheet_rows())
+    labels_map, reasons_map, reviewer_entries = scorer._load_input_maps(
+        fixture["labels_dir"],
+        reviewer_path,
+        ["A", "B", "C"],
+        {c["claim_id"] for c in packet_claims},
+        report["inputs"]["sheet"]["sha256"],
+        report["inputs"]["packet"]["sha256"],
+    )
+    rows = scorer.build_disagreement_rows(
+        report, packet_claims, labels_map, reasons_map, reviewer_entries, ["A", "B", "C"], {}
+    )
+    assert len(rows) == report["disagreements"]["total_rows"] == 3
+    assert [r["blind_id"] for r in rows] == ["HB-001", "HB-002", "HB-003"]
+    assert list(rows[0].keys()) == scorer.DISAGREEMENT_COLUMNS
+    by_id = {r["blind_id"]: r for r in rows}
+    assert by_id["HB-002"]["majority_label"] == "unsupported"
+    assert by_id["HB-002"]["reviewer_decision"] == "follow_majority"

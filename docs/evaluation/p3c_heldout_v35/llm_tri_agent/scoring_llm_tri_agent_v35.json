@@ -1,6 +1,6 @@
 {
   "schema": "p3c_v35_llm_tri_agent_score_v1",
-  "generated_at": "2026-11-22T14:41:45.691611+00:00",
+  "generated_at": "2026-11-22T15:31:17.449563+00:00",
   "inputs": {
     "sheet": {
       "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\human_blind_sheet_v35.csv",
@@ -2063,8 +2063,291 @@
       "split_pattern": "A:partial;B:unsupported;C:partial"
     }
   ],
+  "disagreements": {
+    "total_rows": 22,
+    "unique_claims": 20,
+    "duplicate_copies": 2,
+    "pattern_counts": {
+      "maj_unsupported/min_partial": 5,
+      "maj_partial/min_unsupported": 17
+    },
+    "rows": [
+      {
+        "claim_id": "HB-005",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "unsupported",
+          "C": "partial"
+        },
+        "majority_label": "unsupported",
+        "pattern": "maj_unsupported/min_partial"
+      },
+      {
+        "claim_id": "HB-014",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "partial",
+          "B": "unsupported",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-025",
+        "row_kind": "unique",
+        "duplicate_ids": [
+          "HB-028"
+        ],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-028",
+        "row_kind": "duplicate_copy",
+        "duplicate_ids": [
+          "HB-025"
+        ],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-052",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-053",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-059",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-060",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-062",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-064",
+        "row_kind": "unique",
+        "duplicate_ids": [
+          "HB-087"
+        ],
+        "votes": {
+          "A": "unsupported",
+          "B": "unsupported",
+          "C": "partial"
+        },
+        "majority_label": "unsupported",
+        "pattern": "maj_unsupported/min_partial"
+      },
+      {
+        "claim_id": "HB-066",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "partial",
+          "B": "partial",
+          "C": "unsupported"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-068",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "unsupported",
+          "C": "partial"
+        },
+        "majority_label": "unsupported",
+        "pattern": "maj_unsupported/min_partial"
+      },
+      {
+        "claim_id": "HB-069",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-070",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-071",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-072",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-074",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-079",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-083",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "unsupported",
+          "C": "partial"
+        },
+        "majority_label": "unsupported",
+        "pattern": "maj_unsupported/min_partial"
+      },
+      {
+        "claim_id": "HB-084",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      },
+      {
+        "claim_id": "HB-087",
+        "row_kind": "duplicate_copy",
+        "duplicate_ids": [
+          "HB-064"
+        ],
+        "votes": {
+          "A": "unsupported",
+          "B": "unsupported",
+          "C": "partial"
+        },
+        "majority_label": "unsupported",
+        "pattern": "maj_unsupported/min_partial"
+      },
+      {
+        "claim_id": "HB-088",
+        "row_kind": "unique",
+        "duplicate_ids": [],
+        "votes": {
+          "A": "unsupported",
+          "B": "partial",
+          "C": "partial"
+        },
+        "majority_label": "partial",
+        "pattern": "maj_partial/min_unsupported"
+      }
+    ]
+  },
   "repro": {
-    "command": "python scripts/score_llm_tri_agent_v35.py --sheet docs\\evaluation\\p3c_heldout_v35\\human_blind_sheet_v35.csv --packet docs\\evaluation\\p3c_heldout_v35\\work\\llm_tri_agent\\packet\\judge_A.json --labels-dir docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent --reviewer docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\reviewer_D_labels.json --out-json docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\scoring_llm_tri_agent_v35.json --out-md docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\scoring_llm_tri_agent_v35.md --reviewer-changes-csv docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\reviewer_changes.csv --user-review-csv docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\user_review.csv --labels-out docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\labels_llm_tri_agent_v35.json"
+    "command": "python scripts/score_llm_tri_agent_v35.py --sheet docs\\evaluation\\p3c_heldout_v35\\human_blind_sheet_v35.csv --packet docs\\evaluation\\p3c_heldout_v35\\work\\llm_tri_agent\\packet\\judge_A.json --labels-dir docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent --reviewer docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\reviewer_D_labels.json --out-json docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\scoring_llm_tri_agent_v35.json --out-md docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\scoring_llm_tri_agent_v35.md --reviewer-changes-csv docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\reviewer_changes.csv --user-review-csv docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\user_review.csv --labels-out docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\labels_llm_tri_agent_v35.json --disagreements-md docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\disagreements_22.md --disagreements-csv docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\disagreements_22.csv --ai-consensus-gold docs\\evaluation\\p3c_heldout_v35\\labels_ai_consensus_v35.json --promote"
   },
   "guard": {
     "status": "LLM_TRI_AGENT_REVIEWED_PENDING_USER",
@@ -2074,5 +2357,32 @@
     "human_blind": false,
     "comparable_to_v33_human_gold": false,
     "p8_status": "unchanged"
+  },
+  "user_review": {
+    "status": "USER_REVIEWED_LLM_TRI_AGENT_GOLD",
+    "user_confirmed": true,
+    "effective": true,
+    "evidence_class": "LLM_TRI_AGENT_GOLD",
+    "human_confirmed": false,
+    "human_blind": false,
+    "comparable_to_v33_human_gold": false,
+    "p8_status": "unchanged",
+    "final_counts_80": {
+      "supported": 44,
+      "partial": 24,
+      "unsupported": 12
+    },
+    "source": {
+      "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\llm_tri_agent\\user_review.csv",
+      "sha256": "9295b648442ce6c11a111422e6f9162d2c99451eed0c5c15f493e9ba1e5e43b7",
+      "decisions": 1,
+      "accept": 1,
+      "reject": 0
+    },
+    "ai_consensus_gold": {
+      "path": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\labels_ai_consensus_v35.json",
+      "sha256": "a94c252bae81d3661e439ada3849c2bdb18bc3f73406e0be0b4b28533e58cea5",
+      "unchanged": true
+    }
   }
 }

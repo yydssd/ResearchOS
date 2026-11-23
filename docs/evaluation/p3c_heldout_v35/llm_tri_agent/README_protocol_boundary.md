@@ -6,7 +6,8 @@
 
 - 本批次是 **AI 三代理独立标注 + 一名审验代理复核** 的标注流水线，**不是人工盲标（human blind）**。
 - 三名标注代理（A、B、C）各自对 88 条 held-out claim 给出三分类标签（`supported` / `partial` / `unsupported`）与理由；审验代理 D 在三方结果之上做全量复核，可跟随多数（`follow_majority`）或推翻多数（`override`）。
-- 本批次产出的标签包状态为 `LLM_TRI_AGENT_REVIEWED_PENDING_USER`，`effective=false`：在用户完成终审之前，**不得作为 gold 数据集使用**，也不覆盖任何既有 AI gold 或人工 gold。
+- 本批次标签包经历两个状态：用户终审前为 `LLM_TRI_AGENT_REVIEWED_PENDING_USER`、`effective=false`，在用户完成终审之前**不得作为 gold 数据集使用**；本批已由用户完成终审（唯一改动条目 HB-014，accept / unsupported），当前状态为 `USER_REVIEWED_LLM_TRI_AGENT_GOLD`、`effective=true`、`user_confirmed=true`。
+- 即便终审通过，本批仍属 LLM 三代理证据类：`human_confirmed=false`、`human_blind=false`，**不等于 v3.3 人工 gold**，也不覆盖任何既有 AI gold 或人工 gold；P8 状态不因本批升级。
 
 ## 2. 角色与隔离方式
 
@@ -54,16 +55,18 @@
 
 | 字段 | 取值 | 含义 |
 |---|---|---|
-| `status` | `LLM_TRI_AGENT_REVIEWED_PENDING_USER` | 待用户终审，不得改作其它状态 |
-| `effective` | `false` | 未终审前不是生效 gold；脚本硬守卫，拒绝写出 `effective=true` |
+| `status` | 终审前 `LLM_TRI_AGENT_REVIEWED_PENDING_USER`；终审后 `USER_REVIEWED_LLM_TRI_AGENT_GOLD` | 待终审 / 已用户终审，不得改作其它状态 |
+| `effective` | 终审前 `false`；终审后 `true` | 未终审前不是生效 gold；只有 `USER_REVIEWED_LLM_TRI_AGENT_GOLD` 且 `user_confirmed=true` 才允许 `effective=true`，脚本硬守卫拒绝其它组合 |
+| `user_confirmed` | 终审前 `false`；终审后 `true` | 是否经过用户在 `user_review.csv` 中逐条终审验收 |
 | `evidence_class` | `LLM_TRI_AGENT_GOLD` | 证据类别为 LLM 三代理 gold 候选，非人工标注 |
-| `human_confirmed` | `false` | 未经人工逐条确认 |
+| `human_confirmed` | `false` | 未经人工逐条确认；本批无人工标注 |
 | `human_blind` | `false` | 本批次不是人工盲标；标签包内禁止出现 `HUMAN_BLIND` 标记 |
 | `comparable_to_v33_human_gold` | `false` | 不可与 v3.3 人工 gold 等价或混用 |
 | `p8_status` | `unchanged` | P8 不因本批次升级；本批结果不触发任何 P8 状态变更 |
 
-- 脚本在写出标签包前执行硬守卫：`effective=true`、含 `HUMAN_BLIND` 标记、置为 v3.3 等价等情形一律拒绝写出并报错。
-- 只有用户在 `user_review.csv` 中完成终审并显式验收后，才允许另行评估是否升级状态；升级动作不在本批次脚本职责范围内。
+- 脚本在写出标签包前执行硬守卫：未终审即置 `effective=true`、状态与 `user_confirmed` 不匹配、含 `HUMAN_BLIND` 标记、置为 v3.3 等价等情形一律拒绝写出并报错。
+- 终审决策校验：`accept` 时 `user_final_label` 必须等于审验 `reviewer_label`；`reject` 时必须回落等于 `majority_label`；缺决策、重复 id 或非法标签均报错。
+- 用户终审只验收 `user_review.csv` 中列出的改动条目；升级为人工 gold 或并入对外数据集的动作不在本批次脚本职责范围内。
 
 ## 6. 已知限制
 
@@ -75,27 +78,29 @@
 
 ## 7. 用户终审流程
 
-1. 只打开 `user_review.csv`；该表仅列出需要人工过目的改动条目（本批次为审验 D 推翻多数的 1 条）。
+1. 只打开 `user_review.csv`；该表仅列出需要人工过目的改动条目（本批次为审验 D 推翻多数的 1 条：HB-014）。
 2. 逐条核对 `claim_text`、`evidence_text`、三方标签、majority 标签、审验标签与理由。
-3. 在末尾两列回填：
-   - `user_decision`：用户终审后的最终标签（`supported` / `partial` / `unsupported`）或采纳 / 驳回审验意见的结论；
+3. 在末尾三列回填：
+   - `user_decision`：`accept`（采纳审验 D 的结论）或 `reject`（回落多数标签）；
+   - `user_final_label`：终审最终标签（`supported` / `partial` / `unsupported`）；`accept` 时须等于审验标签，`reject` 时须等于多数标签；
    - `user_notes`：终审备注与依据。
 4. 未列入本表的条目默认跟随当前 `majority_label` / 审验结论；如需调整，需在备注中说明。
-5. 终审完成并显式验收前，标签包保持 `effective=false`，不得并入对外数据集或与 v3.3 人工 gold 合并使用。
+5. 本批 HB-014 已终审为 `accept` / `unsupported`；终审完成前标签包保持 `effective=false`，终审通过后由脚本推进为 `USER_REVIEWED_LLM_TRI_AGENT_GOLD`、`effective=true`，但仍不得与 v3.3 人工 gold 合并使用。
 
 ## 8. 文件清单与复核命令
 
 | 文件 | 内容 |
 |---|---|
-| `scoring_llm_tri_agent_v35.json` | 全量指标（双口径）、输入路径与哈希、override 列表、分子 / 分母 |
+| `scoring_llm_tri_agent_v35.json` | 全量指标（双口径）、输入路径与哈希、override 列表、分子 / 分母、终审溯源块 |
 | `scoring_llm_tri_agent_v35.md` | 中文可读报告，数字取自上述 JSON |
 | `reviewer_changes.csv` | 审验改动 / 三方分歧条目（冻结列） |
-| `user_review.csv` | 同表追加 `user_decision`、`user_notes` 两列，留空待填 |
-| `labels_llm_tri_agent_v35.json` | 80 个唯一 claim 的待终审标签包 |
+| `user_review.csv` | 同表追加 `user_decision`、`user_final_label`、`user_notes` 三列；本批 HB-014 已回填 |
+| `labels_llm_tri_agent_v35.json` | 80 个唯一 claim 的用户已审标签包 |
+| `disagreements_22.md` / `disagreements_22.csv` | 22 行分歧可读材料（20 唯一 claim + 2 份重复副本） |
 | `README_protocol_boundary.md` | 本协议与边界说明 |
 
-在仓库根目录可复算全部指标（输入只读）：
+在仓库根目录可复算全部指标并推进已审版（输入只读，不修改任何标注文件）：
 
 ```
-python scripts/score_llm_tri_agent_v35.py --sheet docs/evaluation/p3c_heldout_v35/human_blind_sheet_v35.csv --packet docs/evaluation/p3c_heldout_v35/work/llm_tri_agent/packet/judge_A.json --labels-dir docs/evaluation/p3c_heldout_v35/llm_tri_agent --reviewer docs/evaluation/p3c_heldout_v35/llm_tri_agent/reviewer_D_labels.json --out-json docs/evaluation/p3c_heldout_v35/llm_tri_agent/scoring_llm_tri_agent_v35.json --out-md docs/evaluation/p3c_heldout_v35/llm_tri_agent/scoring_llm_tri_agent_v35.md --reviewer-changes-csv docs/evaluation/p3c_heldout_v35/llm_tri_agent/reviewer_changes.csv --user-review-csv docs/evaluation/p3c_heldout_v35/llm_tri_agent/user_review.csv --labels-out docs/evaluation/p3c_heldout_v35/llm_tri_agent/labels_llm_tri_agent_v35.json
+python scripts/score_llm_tri_agent_v35.py --sheet docs/evaluation/p3c_heldout_v35/human_blind_sheet_v35.csv --packet docs/evaluation/p3c_heldout_v35/work/llm_tri_agent/packet/judge_A.json --labels-dir docs/evaluation/p3c_heldout_v35/llm_tri_agent --reviewer docs/evaluation/p3c_heldout_v35/llm_tri_agent/reviewer_D_labels.json --promote --user-review-csv docs/evaluation/p3c_heldout_v35/llm_tri_agent/user_review.csv --ai-consensus-gold docs/evaluation/p3c_heldout_v35/labels_ai_consensus_v35.json --out-json docs/evaluation/p3c_heldout_v35/llm_tri_agent/scoring_llm_tri_agent_v35.json --out-md docs/evaluation/p3c_heldout_v35/llm_tri_agent/scoring_llm_tri_agent_v35.md --reviewer-changes-csv docs/evaluation/p3c_heldout_v35/llm_tri_agent/reviewer_changes.csv --labels-out docs/evaluation/p3c_heldout_v35/llm_tri_agent/labels_llm_tri_agent_v35.json --disagreements-md docs/evaluation/p3c_heldout_v35/llm_tri_agent/disagreements_22.md --disagreements-csv docs/evaluation/p3c_heldout_v35/llm_tri_agent/disagreements_22.csv
 ```

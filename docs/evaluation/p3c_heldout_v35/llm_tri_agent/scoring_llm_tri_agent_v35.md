@@ -1,12 +1,12 @@
 # v3.5 held-out LLM 三代理标注评分报告
 
-- 生成时间：`2026-11-22T14:41:45.691611+00:00`
+- 生成时间：`2026-11-22T15:31:17.449563+00:00`
 - 标注者：A, B, C；审验代理 D：是
 - 行数：88；唯一 claim：80；重复组：8
 
 ## 执行摘要
 
-本批次共 88 行（80 个唯一 claim，8 组同文本重复），由标注者 A, B, C 独立标注、审验代理 D 复核；三方完全一致 66/88（0.7500）。D 与 majority 一致 87/88，override 1 条。当前状态 LLM_TRI_AGENT_REVIEWED_PENDING_USER、effective=false，未经用户终审不得作为 gold。
+本批次共 88 行（80 个唯一 claim，8 组同文本重复），由标注者 A, B, C 独立标注、审验代理 D 复核；三方完全一致 66/88（0.7500）。D 与 majority 一致 87/88，override 1 条。本批已经用户终审，状态 USER_REVIEWED_LLM_TRI_AGENT_GOLD、effective=true。
 
 ## 输入与哈希
 
@@ -74,16 +74,27 @@
 |---|---|---|---|
 | HB-014 | partial | unsupported | evidence_text 仅称阈值敏感需调参；与 SORT 对比只在 excerpt 尾部截断暗示，固定阈值跨序列无依据。 \| override: evidence_text 原句仅称 τhigh 为敏感超参、需仔细调参；无对 SORT 的稳健性比较，也无 fixed threshold 跨序列表述，claim 两项核心断言均无对应，属背景陈述，应为 unsupported。 |
 
+## 22 行分歧分流
+
+- 分歧行 **22** = 唯一 claim **20** + 重复副本 **2**。
+- 多数 partial / 少数 unsupported：**17** 行；多数 unsupported / 少数 partial：**5** 行。
+
+## 终审状态与最终 counts
+
+- 状态：`USER_REVIEWED_LLM_TRI_AGENT_GOLD`；`user_confirmed=True`；`effective=True`。
+- 终审决策：**1** 条（accept 1 / reject 0）；终审 80 唯一 claim counts：supported 44 / partial 24 / unsupported 12。
+- `human_confirmed=False`、`human_blind=False`、`comparable_to_v33_human_gold=False`、`p8_status=unchanged`。
+
 ## 如何复核
 
 在仓库根目录执行以下完整命令行即可复算全部指标（输入只读，不修改任何标注文件）：
 
 ```
-python scripts/score_llm_tri_agent_v35.py --sheet docs\evaluation\p3c_heldout_v35\human_blind_sheet_v35.csv --packet docs\evaluation\p3c_heldout_v35\work\llm_tri_agent\packet\judge_A.json --labels-dir docs\evaluation\p3c_heldout_v35\llm_tri_agent --reviewer docs\evaluation\p3c_heldout_v35\llm_tri_agent\reviewer_D_labels.json --out-json docs\evaluation\p3c_heldout_v35\llm_tri_agent\scoring_llm_tri_agent_v35.json --out-md docs\evaluation\p3c_heldout_v35\llm_tri_agent\scoring_llm_tri_agent_v35.md --reviewer-changes-csv docs\evaluation\p3c_heldout_v35\llm_tri_agent\reviewer_changes.csv --user-review-csv docs\evaluation\p3c_heldout_v35\llm_tri_agent\user_review.csv --labels-out docs\evaluation\p3c_heldout_v35\llm_tri_agent\labels_llm_tri_agent_v35.json
+python scripts/score_llm_tri_agent_v35.py --sheet docs\evaluation\p3c_heldout_v35\human_blind_sheet_v35.csv --packet docs\evaluation\p3c_heldout_v35\work\llm_tri_agent\packet\judge_A.json --labels-dir docs\evaluation\p3c_heldout_v35\llm_tri_agent --reviewer docs\evaluation\p3c_heldout_v35\llm_tri_agent\reviewer_D_labels.json --out-json docs\evaluation\p3c_heldout_v35\llm_tri_agent\scoring_llm_tri_agent_v35.json --out-md docs\evaluation\p3c_heldout_v35\llm_tri_agent\scoring_llm_tri_agent_v35.md --reviewer-changes-csv docs\evaluation\p3c_heldout_v35\llm_tri_agent\reviewer_changes.csv --user-review-csv docs\evaluation\p3c_heldout_v35\llm_tri_agent\user_review.csv --labels-out docs\evaluation\p3c_heldout_v35\llm_tri_agent\labels_llm_tri_agent_v35.json --disagreements-md docs\evaluation\p3c_heldout_v35\llm_tri_agent\disagreements_22.md --disagreements-csv docs\evaluation\p3c_heldout_v35\llm_tri_agent\disagreements_22.csv --ai-consensus-gold docs\evaluation\p3c_heldout_v35\labels_ai_consensus_v35.json --promote
 ```
 
 ## 边界声明
 
-- 状态：`LLM_TRI_AGENT_REVIEWED_PENDING_USER`；`effective=false`，未终审前不得作为 gold。
+- 状态：`USER_REVIEWED_LLM_TRI_AGENT_GOLD`；`user_confirmed=True`；`effective=True`，已经用户终审；但本批仍为 LLM 三代理证据类，非人工 blind 标注。
 - 本批次 `human_blind=false`，不可与 v3.3 人工 gold 等价（`comparable_to_v33_human_gold=false`）。
 - 所有比率均可在 out-json 中回溯到分子 / 分母；PABAK 按三分类公式 (3·Po−1)/2 计算。
