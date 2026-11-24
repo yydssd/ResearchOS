@@ -46,6 +46,26 @@ def test_sentence_spans_handle_newlines_and_multiple_spaces():
     assert all(text[s:e] == sentence for s, e, sentence in spans)
 
 
+def test_sentence_spans_do_not_split_scholarly_abbreviations():
+    text = (
+        "Further evidence is provided by the SVD and cumulative variance curves in Fig. 11, "
+        "which demonstrate the complementary nature of the two modules. "
+        "Table 6 reports the numbers. "
+        "Use e.g. PSNR and SSIM as metrics. "
+        "Smith et al. report that the method is robust."
+    )
+    spans = sentence_spans(text)
+
+    assert len(spans) == 4
+    assert spans[0][2].startswith("Further evidence")
+    assert "Fig. 11" in spans[0][2]
+    assert spans[1][2] == "Table 6 reports the numbers."
+    assert spans[2][2] == "Use e.g. PSNR and SSIM as metrics."
+    assert spans[3][2] == "Smith et al. report that the method is robust."
+    for start, end, sentence in spans:
+        assert text[start:end] == sentence
+
+
 def test_evidence_offsets_point_at_original_text():
     chunk = DocumentChunk(
         source_version_id="sv_1",

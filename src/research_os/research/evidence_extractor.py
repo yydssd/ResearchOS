@@ -28,8 +28,64 @@ _BOILERPLATE = re.compile(
 _MIN_EVIDENCE_CHARS = 60
 
 # A sentence ends at . ! or ? followed by whitespace. Decimals ("39.18") are safe
-# because the dot there is not followed by whitespace.
+# because the dot there is not followed by whitespace.  A few common scholarly
+# abbreviations also end in a period followed by whitespace ("Fig. 11"), so the
+# boundary finder has to ignore those periods or it emits fragments such as
+# "11, which demonstrate ...".
 _BOUNDARY = re.compile(r"(?<=[.!?])\s+")
+_ABBREVIATIONS = {
+    "fig.",
+    "figs.",
+    "figure.",
+    "figures.",
+    "tab.",
+    "table.",
+    "eq.",
+    "eqs.",
+    "ref.",
+    "refs.",
+    "sec.",
+    "section.",
+    "no.",
+    "vs.",
+    "e.g.",
+    "i.e.",
+    "cf.",
+    "approx.",
+    "resp.",
+    "dr.",
+    "prof.",
+    "mr.",
+    "ms.",
+    "al.",
+}
+
+
+def _is_abbreviation_boundary(text: str, whitespace_start: int) -> bool:
+    """True when the period before this whitespace belongs to an abbreviation.
+
+    The check is deliberately narrow: only a token in ``_ABBREVIATIONS`` is
+    protected.  ``et al.`` is the one exception: merge it with a following
+    lowercase/opening token (citation continuation), but split it before a new
+    capitalized sentence.
+    """
+    dot = whitespace_start - 1
+    if dot < 0 or text[dot] != ".":
+        return False
+    word_start = dot
+    while (
+        word_start > 0
+        and not text[word_start - 1].isspace()
+        and text[word_start - 1] not in "([{"
+    ):
+        word_start -= 1
+    token = text[word_start : dot + 1].lower()
+    if token not in _ABBREVIATIONS:
+        return False
+    if token == "al.":
+        next_char = text[whitespace_start : whitespace_start + 1]
+        return not next_char.isupper()
+    return True
 
 # Evidence must be a *complete* sentence: only a terminated clause can carry a
 # falsifiable claim. Web pages are full of long but unterminated label runs
@@ -59,6 +115,8 @@ def sentence_spans(text: str) -> list[tuple[int, int, str]]:
 
     start = 0
     for match in _BOUNDARY.finditer(text):
+        if _is_abbreviation_boundary(text, match.start()):
+            continue
         _push(text[start : match.start()], start)
         start = match.end()
     _push(text[start:], start)
