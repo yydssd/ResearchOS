@@ -12,7 +12,8 @@
 - Week 2 ✅ P3 Evidence Quality（PDF/Markdown/README/HTML → 分块落库 → 精确偏移证据 → 定量证据）
 - Week 3 ✅ P4 Claim Synthesis（块级 scope 继承 → identity 键 → 按身份合并 → 支撑性标记）
 - Week 3 ✅ P5 Contradiction（四值方向 → 四类条件与章节继承 → 候选配对 → 级联判定 → run 作用域落库）
-- 测试：`pytest` **718 passed / 2 skipped / 720 collected**（2 个 skip 为 opt-in 真实网络测试；reOS 3.12.15 / pytest 9.1.1；2026-11-19 P3c 复核后全量）
+- P1 全文 citation_support 审验：175 条官方分数 A_v6 **167/175（95.4%）** / A_v2 **164/175（93.7%）**；16 条改判人工回填 **14/16 一致**；`report_citation_support` 仍 `NOT_MEASURED`（边界见 P8 段）
+- 测试：`pytest` **951 passed / 2 skipped / 953 collected**（2 个 skip 为 opt-in 真实网络测试；reOS 3.12.15 / pytest 9.1.1；2026-11-24 P1 全文审验与 v2.1 复核后全量）
 - 代码审查：`docs/evaluation/2026-11-13-p5-review.md`（6 项已修，5 类未偿项列为待办）
 - 权威计划：`ResearchOS-Implementation-Plan.md`（v1.1）
 - 架构快照：`architect.md` · 人类决策：`human_decision.md` · 设计与计划：`docs/superpowers/`
@@ -89,6 +90,8 @@ P3 已实现 report synthesis 层与严格引用/数字校验；真实 `deepseek
 **2026-11-22 P3c v3.5 fresh held-out**：12 篇 OA、180 claims（V100 + N80）；gold 44 supported / 23 partial / 13 unsupported、minority 36、hardcase supported 4/40；A_v6 75/80（κ 0.8952、BA 0.9191、specificity 36/36、unsupported 11/13）→ gate `PASS` accepted；gold 为用户审验后的 `HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`、`effective=true`，仍**不是独立人工盲标**，不可与 v3.3 等价。`report_citation_support` 仍 `SCREENING_ONLY`，P8 仍 `PARTIAL`；独立盲标方案、88 行盲表与评分/裁决工具已落盘，但两名标注者尚未执行。验收见 `docs/evaluation/2026-11-22-p8-p3c-v35-acceptance.md`，交接见 `docs/evaluation/p3c_heldout/P3C_HANDOFF.md`。
 
 **2026-11-22 P8 cost_usd**：round4 的 5 个真实 run（138,450 tokens）按官方 DeepSeek `deepseek-flash` list price、记录时间判定的 `off_peak` / `cache_miss` 重算为 **$0.067984**，区间 **$0.063056–$0.135968**，状态 `MEASURED_ESTIMATE`。这是估算不是账单；原始 `evidence.json` 的 `cost_usd=0.0` 仍是历史占位。复现命令、价格表与边界见 `docs/evaluation/2026-11-22-p8-cost-usd.md`。
+
+**2026-11-24 P1 全文 citation_support 复核**：175 条 claim 按 15 组送完整解析论文（ROS 60 / Baseline A 60 / Baseline B 55）。A_v6 strict **167/175（95.4%）**：ROS 57/60（95.0%）、BA 56/60（93.3%）、BB 54/55（98.2%）；A_v2 **164/175（93.7%）**：ROS 53/60（88.3%）、BA 56/60（93.3%）、BB 55/55（100%）。16 条 A_v6 改判全检人工回填 **14/16 一致**：C02 的 `Fig.` 断句被修复后，敏感性为 **168/175（96.0%）**；C08 因脚注 5 明确称 DeepUPE 23.04 为 incorrect，拆为 C08A/C08B。v2 重建 176 条重跑 A_v6/A_v2 均 169/176（96.0%），但 A_v6 在 repeat 校正后为 167/176（94.9%）；v2.1 明确否定规则 refined 后 A_v6 169/176（96.0%）、A_v2 168/176（95.5%）、A/B 一致 173/176（98.3%）、κ 0.793。**v1 官方 175 分与 `report_citation_support=NOT_MEASURED` 均未替换**；完整边界、复现命令与产物见 `docs/evaluation/2026-11-23-p1-fulltext-support.md` 和 `reports/full-paper-test-llm/p1-support-fulltext{,-v2,-v2-1}/`（`reports/` 为本地 git 忽略产物）。
 
 `--db` 可指定独立数据库（默认 `reports/bench/bench.db`）。
 
@@ -310,6 +313,6 @@ P5 只用落库的 `identity_key` 判断，**不再读原文**。五种关系，
   真的是 `our method`，其余是机理描述和图注。flag 让下游能区分，但没减少误判本身。
 - 跨源合并在真实语料上**不触发**：20 篇里 73 个可合并键，跨文档命中 0 组。
   它的验收证据来自构造夹具（`tests/fixtures/claim_merge/`），不是真实论文。
-- 句子切分按 `[.!?]` + 空白，缩写（`et al.`）会造成过切，目前不影响偏移正确性（宁可切碎不可错位）。
+- 句子切分按 `[.!?]` + 空白，但已保护 `Fig.` / `Table` / `Eq.` / `Sec.` / `e.g.` / `i.e.` / `et al.` 等常见缩写后的句点；`et al.` 后接大写新句仍会断，未登记的缩写仍可能过切。过切不影响偏移正确性（宁可切碎不可错位）。
 - 只处理文本层，未做 OCR；扫描版 PDF 无文本则无证据。
 

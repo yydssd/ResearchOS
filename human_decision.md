@@ -375,3 +375,19 @@
 - **边界**：cache-hit 比例未知、法定节假日边界未处理、账户折扣与真实路由未纳入；P8 仍 **PARTIAL**，成本项收口不等于 citation/method/contradiction 收口。
 - **影响**：新增 `config/pricing/`、`src/research_os/pricing.py`、`scripts/recompute_cost_usd.py`、`tests/unit/test_pricing.py`；同步 `README.md`、`architect.md`、`docs/evaluation/2026-11-17-p8-closeout-status.md`、`docs/evaluation/p3c_heldout/P3C_HANDOFF.md`、`docs/evaluation/2026-11-22-p8-cost-usd.md`。
 
+### HD-032 P1 全文引用支持审验：v1 175 分保留，C02/C08 修复与 v2.1 规则只作候选（2026-11-24）
+
+- **背景**：P1 先以 900 字窗口做 5 任务筛查（175 条 claim：ResearchOS 60 / Baseline A 60 / Baseline B 55），23 条异议主要来自上下文截断。用户要求改成每组完整论文全文重判，并对 A_v6 的 16 条改判逐条人工回填；随后要求继续修 C02/C08，并授权在审验完成后 commit。
+- **决策**：
+  1. **全文口径优先，v1 官方 175 分不替换**：15 组各送完整解析论文，A_v6/A_v2 各 15 calls。全文 A_v6 strict **167/175（95.4%）**、A_v2 **164/175（93.7%）**；原 23 条窗口异议在全文下 **23/23 一致**，旧盲表标 `SUPERSEDED_BY_FULLTEXT`。`report_citation_support` 仍 `NOT_MEASURED`，不写“ResearchOS 引用更正确”。
+  2. **16 条改判全检按人工回填记账**：16/16 回填，与 A_v6 **14/16 一致**；不一致两条为 C02（A_v6 `unclear` / 用户 `supported`，根因 `Fig.` 后误断句）与 C08（A_v6 `partial` / 用户 `unsupported`，根因 LERF 脚注 5 明确称 DeepUPE 23.04 为 incorrect）。strict supported 13/16（81.3%）、lenient 14/16；这是改判全检，不是随机抽样，不外推 175 条总体。
+  3. **C02 只修共性断句缺陷**：`sentence_spans` 保护 `Fig.` / `Table` / `Eq.` / `Sec.` / `e.g.` / `i.e.` / `et al.` 等缩写后的句点，`et al.` 后接大写新句仍断；数字残句分类规则不改，避免误伤 “1, an image…” 正常句。影响面 15 组 175 claims：988 处缩写边界、175 条缩写数字残句全部合并，但 claim evidence 只有 C02 受影响；C02-only 敏感性 **168/175（96.0%）**（ROS 58/60），仅作候选。
+  4. **C08 一拆二，修复项不进 175 分母**：C08A（MIRNet 23.73 dB）两边 supported；C08B（优于 DeepUPE 23.04 dB）原始修复跑两边 partial，v2.1 refined 两边 unsupported，严格人工口径 unsupported。修复项不进 v1 175 分母，不改官方分数。
+  5. **v2 176 条是独立修正 packet，不冒充修复效应**：C02 换完整句、C08 一拆二，其余 173 条原样复制。实际 A_v6/A_v2 均 **169/176（96.0%）**，A/B 一致 172/176（97.7%）、κ 0.703；但 174 条共有 claim 中 7 条漂移、5 条在未改 group。3 个漂移 group / 48 条 repeat 后，A_v6 变化 2 条、A_v2 0 条；repeat 校正 A_v6 **167/176（94.9%）**、A_v2 169/176（96.0%）。因此 v2 的 A_v6 96.0% 不稳定，v2 不替换 v1。
+  6. **v2.1 只做任务级规则补丁，不改冻结基础 prompt**：单一核心断言依赖原文明示 `incorrect` 的数值时判 `unsupported`；复合句/多值表格只有部分被否定时仍 `partial`。只重跑 LERF 1 组 / 29 条，其余 147 条沿用 v2；初版过严规则误伤 4 条复合句，已弃用，最终只用 `refined/`。refined A_v6 **169/176（96.0%）**、A_v2 **168/176（95.5%）**、lenient 98.9% / 99.4%、A/B 一致 173/176（98.3%）、κ 0.793。
+  7. **审验完成后才提交**：先做 JSON/标签/HTML 链接校验、全量 pytest 与 `git diff --cached --check`，再提交 `6e6153c`；`reports/` 被 `.gitignore` 忽略，不作为入库产物。
+- **实测**：全量 pytest **951 passed / 2 skipped / 953 collected**，exit 0。v1 官方：A_v6 167/175（95.4%），ROS 57/60、BA 56/60、BB 54/55；A_v2 164/175（93.7%），ROS 53/60、BA 56/60、BB 55/55。v2：176 条，A_v6/A_v2 169/176；fix-only A_v6 169/176、A_v2 165/176（93.75%）。v2.1 refined：A_v6 169/176、A_v2 168/176。修复项：C02-FIX 与 C08A 两边 supported，C08B 严格 unsupported。
+- **边界**：v1/v2/v2.1 的分母不同（175 / 176 / 176），不可混算；v2 的 A_v2 +4 条来自重跑/模型状态偏移，不是修复效应；v2.1 是任务级规则候选，不是正式判官替换；C08B 在原始 `fix_review` 的 `labels_a_v6/v2` 仍是 partial，只有 v2.1 `refined` 是 unsupported；`report_citation_support` 仍 `NOT_MEASURED`，5 任务面板该格不变。全部结论仍是筛查/候选，不是独立人工盲标。
+- **状态**：ACTIVE
+- **影响**：新增/修改 `src/research_os/research/evidence_extractor.py`、`tests/unit/test_evidence_offsets.py`、`scripts/{build,judge,score,repeat}_p1_support_fulltext_v2*.py`、`docs/evaluation/2026-11-23-p1-fulltext-support.md` 等；提交 `6e6153c` 含 31 files / 6,661 insertions / 1 deletion；`reports/full-paper-test-llm/p1-support-fulltext{,-v2,-v2-1}/`、`spotcheck-changes/` 为本地 git 忽略产物。同步 `README.md`、`architect.md` 当前状态与测试计数。
+
