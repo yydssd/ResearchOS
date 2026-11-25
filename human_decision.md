@@ -528,5 +528,5 @@
 - **保留的可引用事实**：a3 28/28 grounded（构造性成立，需注明）；人工抽检 12/12 grounded；4 条位置-only 与 a3 4/4 一致；a3 定向 strong 8/8 被否，`strong` 不可作 gate。
 - **不保留的结论**：a3 strong 24/28、load-bearing 24/28 不作为 v2 的校准结果或 gate 证据；不外推“24/28 全错”，也不机械 overlay 成 16/28。
 - **状态**：`CLOSED_DESCRIPTIVE`；`report_citation_support` 仍 `NOT_MEASURED`、P8 仍 `PARTIAL`。
-- **影响**：更新 `docs/evaluation/2026-11-25-p3-context-evidence-next.md` 顶部状态与收口节、`context_v1_v2_compare.md`、`README.md`、`architect.md`；不新增代码、不改任何 gate。
+- **影响**：更新 `docs/evaluation/2026-11-25-p3-context-evidence-next.md` 顶部状态与收口节、`context_v1_v2_compare.md`、`README.md`、`architect.md`；交接文档 `docs/handover/2026-11-25-p3-context-closeout-handover.md`。不新增代码、不改任何 gate。
 

@@ -3,6 +3,7 @@
 - **状态**：**RENDERED 5/5**（2026-11-25 首次重跑）；context rubric 已收口为 **CLOSED_DESCRIPTIVE**——只保留 `grounded` 与 `context_quality` 描述，`strong`/`load-bearing` 不进 gate（HD-043）。A/B 独立措辞复核不收敛（quality 一致率 44.1%、κ 0.1812），人工抽检 12/12 grounded 但 `load-bearing` 仅 4/12，a3 定向 strong 8/8 被判 no。新 prompt 未提高 exact evidence 命中率，strict 仍未设为默认。
 - **目标**：在 round4 5 个 run 上用同一 `deepseek-flash` 重跑新 `SYSTEM_PROMPT`，与旧 `reports/p8-closeout-p3` 对照，验证 `claim = context + evidence` 是否可稳定产出。
 - **不是**：不是支持判定，不是 `report_citation_support` 升级，也不把结构指标当质量分。
+- **交接**：`docs/handover/2026-11-25-p3-context-closeout-handover.md`（下一 agent 入口：状态、边界、复现命令、未完成项）。
 
 ## 本轮已补的代码
 
