@@ -391,3 +391,142 @@
 - **状态**：ACTIVE
 - **影响**：新增/修改 `src/research_os/research/evidence_extractor.py`、`tests/unit/test_evidence_offsets.py`、`scripts/{build,judge,score,repeat}_p1_support_fulltext_v2*.py`、`docs/evaluation/2026-11-23-p1-fulltext-support.md` 等；提交 `6e6153c` 含 31 files / 6,661 insertions / 1 deletion；`reports/full-paper-test-llm/p1-support-fulltext{,-v2,-v2-1}/`、`spotcheck-changes/` 为本地 git 忽略产物。同步 `README.md`、`architect.md` 当前状态与测试计数。
 
+### HD-033 P1 30 条单审阅者盲标：全 supported，证据句=claim 不作缺陷（2026-11-24）
+
+- **背景**：P1 全文审验后，用户要求用 `claim = context + evidence` 的口径理解引用支持：只要证据句正确、claim 包含必要上下文，证据句与 claim 字面相同不应被当作缺陷。用户直接在对话中给出 30 条盲标结果：**全部 `supported`**，未逐条导出备注。
+- **决策**：
+  1. **接受用户全 supported 结果**：按 30 个匿名 ID 物化为 `p1_human_labels_p1-fulltext-human-30-v1.json`，`reviewer=user`，并写明 provenance 为“用户在对话中口述全 supported，助手原样落盘”；不伪造备注或逐条理由。
+  2. **证据句=claim 不扣分**：11/30 条（全量 175 条中 60 条，34.3%）证据句与 claim 字面相同。按用户口径，claim 可由 context + evidence 构成，字面相同不是缺陷，可直接判 `supported`；评分仍保留“证据句=claim / 独立”描述性分层，但不作扣分或 gate 条件。
+  3. **单一标签下 κ 不解释**：人工 30/30 均为 `supported`，Cohen's κ 公式值 0，但属于 `NOT_INTERPRETABLE_CONSTANT_RATER`；本批只报 exact agreement 与 PABAK，不把 κ 0 当作“判官与人不一致”的证据。
+  4. **不升级、不外推**：A_v6 exact **26/30（86.7%）**、PABAK 0.733；A_v2 25/30（83.3%）、PABAK 0.667；4 条分歧均为 A_v6 `partial`（P19/P26/P29/P30）。样本 0 条 `unsupported`，不能估计 A_v6 的假支持率；仍是单审阅者，不是 human-human gate，`report_citation_support` 保持 `NOT_MEASURED`。
+- **实测**：A_v6 26/30；A_v2 25/30；分系统 A_v6：Baseline A 8/10、Baseline B 9/9、ResearchOS 9/11；证据句=claim 子集 9/11（A_v6）、8/11（A_v2），独立子集 17/19（两边）。定向 `test_p1_human_review.py` 4 passed；全量 **960 passed / 2 skipped / 962 collected**。
+- **边界**：用户全 supported 可能是保守策略，不等于 30 条在严格语义上都无瑕疵；因为标签单一，无法计算有意义的 κ；样本边界富集且无 unsupported，不能估计总体支持率或假支持率。若要升级 gate，仍需第二名独立审阅者/裁决，且最好加入 unsupported/错误证据对照。
+- **状态**：ACTIVE
+- **影响**：新增 `scripts/build_p1_human_review.py`、`scripts/score_p1_human_review.py`、`tests/unit/test_p1_human_review.py`；产物 `reports/full-paper-test-llm/p1-human-review/p1_human_review.html`、`private_key.json`、`private_sample_manifest.json`、`p1_human_labels_p1-fulltext-human-30-v1.json`、`human_review_score.json` / `.md`（`reports/` 本地忽略）。
+
+### HD-034 P3 claim 组成口径：鼓励 `context + evidence`，不强制逐字包含（2026-11-24）
+
+- **背景**：P1 有 60/175 条证据句与 claim 字面相同，来自 P2 抽取式报告；用户希望生成端鼓励 `claim = context + evidence`，保证证据正确的同时补足必要上下文，允许尝试鼓励，也可强制。
+- **决策**：
+  1. **先做“鼓励”，不做硬性逐字强制**：修改 `research_os/reporting/synthesis.py` 的 `SYSTEM_PROMPT`，要求每条 `text` 先写一个由 prompt 支持的 context 从句（setting/dataset/comparison/scope），再写 finding；允许 finding 子句复用被引证据句，但禁止只输出证据句。这样不会把纯逐字复制合法化，也避免强制逐字包含导致大量合法改写被拒。
+  2. **保留原精确逐字拒绝**：`validate_synthesis` 仍拒绝 `text` 完全等于证据句的 draft，原测试语义不变；新增的只是“证据句 + 额外 context”可以存在。
+  3. **新增描述性指标**：`report_context_plus_evidence_rate` 统计规范化证据句是 claim 子串、且 claim 至少多 10 字符的 claim 占比；只描述结构，不是支持判定，也不替代 `report_citation_support`。
+  4. **不冒充历史结果**：round4 的 5 次真实 `deepseek-flash` 运行没有按新 prompt 重跑，旧 `report_verbatim_rate=0.0` 仍是旧口径；未跑前不声明新 prompt 的效果。P1 的 60/175 来自 P2 抽取式报告，不受 P3 synthesis 改动影响；要改 P2 报告需另开模式。
+- **实测**：定向 `test_report_synthesis.py` 15 passed；`test_p1_human_review.py` 4 passed；全量 **960 passed / 2 skipped / 962 collected**。
+- **边界**：默认是 prompt 级鼓励，不是 schema 级强制；可选 strict 校验见 HD-035。模型仍可能输出没有 context 的改写，需用 `report_context_plus_evidence_rate` 观察。指标是子串启发式，不能证明 context 真的承载了新信息。
+- **状态**：ACTIVE
+- **影响**：改 `src/research_os/reporting/synthesis.py`、`tests/unit/test_report_synthesis.py`；同步 `README.md`、`architect.md`；历史 P3 产物与 round4 标签不改。
+
+### HD-035 P3 可选 strict 校验：默认关闭，指标只算 LLM claim（2026-11-25）
+
+- **背景**：HD-034 只做了 prompt 鼓励；用户此前表示“也可以强制”。为避免默认 strict 误杀合法改写，增加一个显式可选项，而不是把强制设为默认。
+- **决策**：
+  1. **默认仍鼓励**：`ReportSynthesizer.synthesize(..., require_context_plus_evidence=False)`，现有调用行为不变。
+  2. **可选 strict**：`validate_synthesis(..., require_context_plus_evidence=True)` 要求 claim 含被引证据句原文（空白归一化、大小写不敏感）且至少多 10 字符，否则以 `missing context+evidence` 拒绝；CLI 增加 `--require-context-plus-evidence`，仅 `--mode llm` 可用。
+  3. **指标只算 LLM**：`report_context_plus_evidence_rate` 分母仅 `mode="llm"` claim；offline 归因基线的前缀不算 context，返回 `NOT_MEASURED`。
+  4. **输出补口**：`scripts/render_p3_synthesis.py` 的 `summary.json` 写出该指标，便于后续旧/新 prompt 对照。
+- **实测**：定向 `test_report_synthesis.py` 15 passed；`test_p1_human_review.py` 4 passed；离线冒烟 `aioir_001` 的 `report_context_plus_evidence_rate=null` / `NOT_MEASURED`；旧 round4 的 35 条 LLM claim 按同一规则回填 **0/35（0.0%）**。2026-11-25 用 `deepseek-flash` 重跑新 prompt：5/5 `RENDERED`、34 claims、0 rejected、32,440 tokens；exact context+evidence **1/34（2.9%）**，但人工通读 34/34 以 context 从句开头、证据多为改写，strict 会拒绝约 33/34，故默认仍用鼓励模式。
+- **边界**：strict 是子串启发式，不是语义保证；真实重跑结果也不把 exact 命中当质量分。协议与逐任务数据见 `docs/evaluation/2026-11-25-p3-context-evidence-next.md`。
+- **状态**：ACTIVE
+- **影响**：改 `src/research_os/reporting/synthesis.py`、`scripts/render_p3_synthesis.py`、`tests/unit/test_report_synthesis.py`；同步 `README.md`、`architect.md`；不替换旧 `reports/p8-closeout-p3`。
+
+### HD-036 P3 context 质量：单模型 rubric 只作描述性复核（2026-11-25）
+
+- **背景**：HD-035 的 exact `context+evidence` 只有 1/34，但人工通读 34/34 都有 context 从句；继续用 exact 子串会把“有 context 的合法改写”误判为失败。需要补一个 context 存在性/必要性的独立 rubric。
+- **决策**：
+  1. **与 citation support 分开**：新增 `scripts/judge_p3_context.py`，只判 `context_quality`（strong/adequate/weak/none/unclear）、`grounded`（context 的 dataset/task/setting/number 是否在 evidence/excerpt 中）、`load_bearing`（去掉 context 后 finding 是否变宽/歧义/换比较）；不要求 judge 判 supported/partial。
+  2. **复用只读证据包**：从 5 份新报告解析 34 条 claim，复用 `judge_report_support` 的只读 DB 证据与 excerpt，不重写 P3 报告、不改 `reports/p8-closeout-p3`。
+  3. **拒绝不一致标签**：strong/adequate 必须 grounded=yes；strong 必须 load_bearing=yes；present 类别必须有非空 context_clause；id 必须与 packet 完全一致，失败不写半包。
+  4. **只作描述、不升级 gate**：单模型、无 human calibration，状态 `DESCRIPTIVE_ONLY`；不得替代 `report_citation_support`，也不改变 P8 `PARTIAL`。
+- **实测**：真实 `deepseek-flash` 34 条，1 次调用 prompt 9,134 / completion 7,519 tokens；**34/34 有 context 从句、30/34 可接受（strong 15 / adequate 15 / weak 4）、grounded 34/34、load-bearing 15/34**。4 条 weak 为 `aioir_001:02`、`aioir_003:06`、`aioir_004:07`、`aioir_005:07`；`aioir_004` 7 条全 adequate，context 的 dataset 在 finding 内重复。定向 `test_p3_context_review.py` 7 passed；该时点全量 **967 passed / 2 skipped / 969 collected**（B/compare 测试后为 971/973，见 HD-037）。
+- **边界**：`grounded=yes 34/34` 只说明“没有发现 context 引入 excerpt 之外的事实元素”，不等于 context 必然必要；`load-bearing=15/34` 说明约一半 context 只是背景/重复。A 为单遍；A/B 独立措辞复核见 HD-037。
+- **状态**：ACTIVE
+- **影响**：新增 `scripts/judge_p3_context.py`、`tests/unit/test_p3_context_review.py`；产物 `reports/p8-closeout-p3-context/context-review/{context_packet.json,context_labels.json,context_score.json,context_score.md}`；同步 `README.md`、`architect.md`、`docs/evaluation/2026-11-25-p3-context-evidence-next.md`。`report_context_plus_evidence_rate` 的 note 已改为“exact 下界，不是 context presence/quality”。
+
+### HD-037 P3 context rubric A/B 不收敛：只保留 presence/grounded，load-bearing 不升级（2026-11-25）
+
+- **背景**：HD-036 只有单遍 A，用户同意继续做第二独立评审。为避免同一 prompt 复读，新增一个独立措辞的 B prompt（同一 `deepseek-flash`），两遍均盲于对方标签，检查 rubric 是否稳定。
+- **决策**：
+  1. **B 用独立规则但同 schema**：B 明确“dataset/task 已在 finding 内重复 -> adequate”“漏掉 load-bearing 条件 -> weak”“泛指向表格/比较 -> weak”；仍只判 context，不判 support。
+  2. **A/B 分别计分、不折叠**：保留 A 与 B 两套标签；同时报告 5 类 quality 一致率、usable vs weak/none 二分类一致率、grounded/load-bearing 一致率，以及 12 条 load-bearing 分歧。
+  3. **只升级稳定项**：两遍都成立的只有“34/34 有 context、34/34 grounded”；`load_bearing` 与 strong/adequate 细分不稳定，不能当 gate，也不把 B 更严格当作真值。
+  4. **下一步**：对 12 条 load-bearing 分歧做人工盲裁，或先把 B 的明确边界规则合并回 A 后重跑；在此之前 `report_citation_support` 不变。
+- **实测**：A/B quality 原始一致率 **44.1%**（15/34）、Cohen κ **0.1812**、PABAK **-0.1176**；B 为 strong 4 / adequate 17 / weak 13，可接受 **21/34**（A 为 30/34）；usable 二分类一致率 **73.5%**，`grounded` 一致率 **100%**，`load-bearing` 一致率 **64.7%**（A yes 15 / B yes 5）。12 条 load-bearing 分歧中 11 条 A=yes/B=no，集中在“dataset/task 已在 finding 内重复”；1 条反向为 `aioir_004:05`（A=no/B=yes）。B 更严格，但不能据此认定 A 错。定向 `test_p3_context_review.py` **11 passed**；全量 **971 passed / 2 skipped / 973 collected**（JUnit `tests=973 failures=0 errors=0 skipped=2`）。
+- **边界**：两遍是同一模型，只是 prompt 独立；不是 human-human 或 human-model 校准。`grounded=34/34` 是两遍一致的事实，不是“context 必然必要”的证据。A/B 不一致说明当前 rubric 的“必要性”定义仍有歧义，不能把 A 的 30/34 或 B 的 21/34 单独写成结论。
+- **状态**：ACTIVE
+- **影响**：新增/修改 `scripts/judge_p3_context.py`（B prompt、`--prompt-profile`、`--labels-out`）、`scripts/compare_p3_context.py`、`tests/unit/test_p3_context_review.py`；产物 `context_labels_b.json`、`context_score_b.json` / `.md`、`context_compare.json` / `.md`、`context_load_bearing_blind_review.md`；同步 `README.md`、`architect.md`、`docs/evaluation/2026-11-25-p3-context-evidence-next.md`。
+
+### HD-038 P3 load-bearing 人工盲裁：A 口径获支持，B 的“重复即 no”被否定；context 需带全文信息（2026-11-25）
+
+- **背景**：HD-037 留下两条互斥路线（人工盲裁 12 条分歧 vs 把 B 规则合并回 A）。用户选择人工盲裁，并在不见 A/B 标签的 Markdown 盲裁表上完成 12 条裁决。
+- **决策**：
+  1. **人工裁决为准**：12 条分歧人工判 **yes 11 / partial 1**（`aioir_003:05` partial，理由“应强调 latent prompt block 是该模型的一部分”）。`partial` 保留为独立裁决，不折算 yes/no。
+  2. **B 规则不合并回 A**：B 的“dataset/task 已在 finding 内重复 → 一律不 load-bearing”被人工否定（B 仅 1/12 与人工一致）；A 的宽口径与人工更接近（10/12），HD-037 的“合并 B 重跑”路线关闭。
+  3. **只作分歧裁决，不当全量校准**：22 条 A/B 一致项未独立复核；状态 `HUMAN_ADJUDICATED_DISAGREEMENTS_ONLY`，`report_citation_support` 仍 `NOT_MEASURED`、P8 仍 `PARTIAL`。
+  4. **用户定性判断（生成端方向）**：鼓励 prompt 发挥了作用——已不存在 claim 与证据句完全相同；但大部分 context 与证据句区别不大，**没有包含全文级信息**（方法归属、图表/章节定位、实验条件等）。下一轮生成端改进方向是让 context 携带被引句之外的文档级信息，而不是重复任务名；是否重跑待用户确认。
+- **实测**：A 与人工完全一致 **10/12（0.8333）**、B **1/12（0.0833）**；剔除 partial 后二分类 A **10/11（0.9091）**、B **1/11（0.0909）**。裁决回填 overlay（假设一致项维持原标签）：34 条中 load-bearing yes **15**（一致 yes 4 + 人工 yes 11）、partial **1**、no/unclear **18**；与 A 的 15/34 数量相同但成员不同（`003:05` yes→partial、`004:05` no→yes）。
+- **边界**：单审阅者、仅分歧项；不是 human-human κ 校准，也不是全量盲标；overlay 是描述性口径。B 与人工的低一致只说明 B 的边界规则过严，不证明 A 在所有情形下正确。
+- **状态**：ACTIVE
+- **影响**：新增 `scripts/score_p3_context_human.py`（盲裁表解析、`partial` 支持、A/B 对照评分、overlay）与 4 条单测（`test_p3_context_review.py` 扩到 15 条）；全量 **975 passed / 2 skipped / 977 collected**（JUnit `tests=977 failures=0 errors=0 skipped=2`）；产物 `context_human_labels.json`、`context_human_score.json` / `.md`；同步 `README.md`、`architect.md`、`docs/evaluation/2026-11-25-p3-context-evidence-next.md`。
+
+### HD-039 P3 生成端 v2：context 携带全文级信息并重跑（2026-11-25）
+
+- **背景**：HD-038 用户定性判断“鼓励有效，但多数 context 未包含全文级信息”；用户同意改生成 prompt 并真实重跑。
+- **决策**：
+  1. **生成端 v2**：`RunGraph` 新增 `evidence_excerpts`（900 字符居中窗口，仅 supporting evidence）；payload 每条证据附 `DOCUMENT CONTEXT (section, page)`；`SYSTEM_PROMPT` 要求 context 给出被引句之外的文档级信息（方法归属、图表/章节/页码、实验条件），禁止只重复 finding 内任务名；数字白名单扩到被引证据的 excerpt+位置标签，finding 仍限于被引证据。
+  2. **attempt1 教训**：首跑 10 条因页码不在白名单被误拒（claims 18/34）；修复位置标签白名单后重跑，attempt1 存档 `p8-closeout-p3-context-v2-attempt1/`。
+  3. **结果单独目录、不替换 v1**：`reports/p8-closeout-p3-context-v2/`；A rubric 单遍复核，`DESCRIPTIVE_ONLY`，不改 gate。
+- **实测**：5/5 `RENDERED`、**28 claims、0 rejected**；exact **4/28（14.3%）**（v1 1/34）；A rubric：strong **20/28（71.4%）**（v1 44.1%）、load-bearing **23/28（82.1%）**（v1 44.1%）、可接受 21/28（75.0%）、grounded **23/28（82.1%）**（v1 100%）。critical_fact_coverage 12/15（v1 11/15）；002/004 source_coverage 降至 1/3。tokens：attempt1 39,139 + attempt2 40,035 + judge 24,480 = **103,654**。
+- **新失败模式**：5 条 grounded=no 中 3 条是**评审输入缺口**（生成端给了 section/page 标签，judge packet 只有 title+excerpt：`001:03` p.14、`001:04` Appendix C、`002:01` Section IV-C）；2 条疑似生成端过度具体化（`001:02` “extended three-degradation”、`005:06` “real-world underwater mixed distortions”），待人工复核。A 把“位置-only”判 weak 的口径与 HD-038 人工口径未对齐。
+- **边界**：单遍 A、无 v2 人工盲标；grounded 下降不能直接解读为生成质量回退（3/5 为输入不对称）；`report_citation_support` 仍 `NOT_MEASURED`、P8 仍 `PARTIAL`。
+- **状态**：ACTIVE
+- **影响**：改 `src/research_os/reporting/memo.py`（`evidence_excerpts` + `centered_evidence_excerpt`）、`src/research_os/reporting/synthesis.py`（prompt v2、DOCUMENT CONTEXT、白名单、预算 24k）；`test_report_synthesis.py` 扩到 20 条；全量 **980 passed / 2 skipped / 982 collected**（JUnit `tests=982 failures=0 errors=0 skipped=2`）；产物 `reports/p8-closeout-p3-context-v2/`（5 报告、summary/scorecard、context-review 含 `context_v1_v2_compare.md`）；同步 `README.md`、`architect.md`、`docs/evaluation/2026-11-25-p3-context-evidence-next.md`。
+
+### HD-040 P3 v2 评审输入对齐：5 条 grounded=no 全为输入不对称，0 条捏造（2026-11-25）
+
+- **背景**：HD-039 留下 5 条 grounded=no（3 条位置类 + 2 条疑似越界）。用户选择①：给 judge packet 补位置元数据后复评。
+- **决策**：
+  1. **a2 遍**：packet 补 `section`/`page_label`，prompt 仅在输入字段与 grounded 定义两处加位置规则（其余与 A 逐字相同，sha `faa70e0a…`）；3 条位置类改判 grounded（`002:01` 升 strong），但暴露第二处不对称——`001:05` 的 Table 13 在生成端窗口（前 350 字符）内、judge 窗口（前 250）外。
+  2. **a3 遍**：packet 改用生成端同一窗口函数 `memo.centered_evidence_excerpt` 重建 excerpt（schema v3，旧 packet 存档 `context_packet_v2window.json`）；prompt 与 a2 完全相同。逐条对 chunk 原文验证：`001:02` “extend the three-degradation setting”、`005:06` “real-world underwater mixed distortions” 均在生成端窗口内。**5 条 grounded=no 全部是评审输入不对称，0 条确认捏造。**
+  3. **a3 为 v2 当前描述性口径**：28/28 有 context、28/28 grounded、28/28 可接受、strong **24（85.7%）**、weak **0**、load-bearing **24/28**；4 条 adequate 均为位置/章节-only（grounded 但不 load-bearing）。
+  4. **边界**：grounded=100% 部分构造性成立（生成端限同窗口 + validator 数字白名单）；有信息量的是 strong/load-bearing 与后续人工抽检。单模型、无 v2 人工盲标，`DESCRIPTIVE_ONLY`；gate 不变。
+- **实测**：a/a2 一致率 78.6%（κ 0.5307）、a2/a3 85.7%（κ 0.6056），全部改判可追溯到输入差异；a2 20,086 tokens、a3 13,140 tokens，本轮累计 136,880。定向 `test_p3_context_review.py` 17 passed；全量 **982 passed / 2 skipped / 984 collected**（JUnit `tests=984 failures=0 errors=0 skipped=2`）。
+- **未决**：位置-only context 的 load-bearing 口径（HD-038 人工只裁过 dataset/task 前置）；v2 人工抽检；002/004 source_coverage 下降取舍。
+- **状态**：ACTIVE
+- **影响**：改 `scripts/judge_p3_context.py`（`_page_labels`、packet v3、a2/a3 profile、`_claim_items` 位置字段）、`scripts/compare_p3_context.py`（`--status`/`--note`）；`test_p3_context_review.py` 扩到 17 条；产物 `context_labels_a2/a3.json`、`context_score_a2/a3.json` / `.md`、`context_compare_a2/a3.json` / `.md`、`context_packet_v2window.json`；同步 `README.md`、`architect.md`、`docs/evaluation/2026-11-25-p3-context-evidence-next.md`、`context_v1_v2_compare.md`。
+
+### HD-041 位置-only context 人工裁定：grounded 但不承重（2026-11-25）
+
+- **背景**：HD-040 的 a3 有 4 条位置/章节-only context 判 adequate（grounded 但不 load-bearing），口径未决；用户对 12 条 v2 抽检表中的这 4 条给出裁决。
+- **决策**：
+  1. **纯位置/章节/附录定位 = grounded yes、load-bearing no、quality adequate**：位置信息可用于核实，但删掉不改变 finding 的范围，不承重。
+  2. **只覆盖 4 条位置-only**：`001:03`（p.14）、`001:04`（Appendix C）、`002:03`（章节名）、`003:05`（Introduction）；同一盲表的 8 条 strong 抽样尚未裁决，不能当作全量 v2 校准。
+- **实测**：a3 对这 4 条的 quality/grounded/load-bearing 与人工 **4/4 完全一致**。状态 `HUMAN_ADJUDICATED_POSITION_ONLY_SUBSET`；`report_citation_support` 仍 `NOT_MEASURED`、P8 仍 `PARTIAL`。
+- **边界**：位置-only 的确认不回答“条件/数据集前置是否承重”（HD-038 已裁 11 条 yes）；8 条 strong 未裁，v2 全量仍是 `DESCRIPTIVE_ONLY`。
+- **状态**：ACTIVE
+- **影响**：产物 `context_v2_spotcheck_position_only_labels.json`、`context_v2_spotcheck_position_only_score.json` / `.md`；同步 `docs/evaluation/2026-11-25-p3-context-evidence-next.md`、`context_v1_v2_compare.md`、`README.md`、`architect.md`。
+
+### HD-042 v2 12 条抽检全量回填：a3 strong 标签在定向样本 0/8 成立（2026-11-25）
+
+- **背景**：HD-041 只覆盖 4 条位置-only；用户随后对同一 12 条盲表给出统一口径：**load-bearing 全部 no**，理由是“都是位置/条件说明句，去掉对结论影响极小”。
+- **决策**：
+  1. **12 条全部 grounded=yes、load-bearing=no**：位置/条件说明句保留有助于定位，但删掉不改变 finding 的范围或结论强度。
+  2. **a3 的 `strong` 不能当 gate**：8 条定向抽出的 strong 中，a3 判 load-bearing=yes 的有 **8/8 被人工否定**；4 条 adequate 的 no 与人工一致。整体 load-bearing 一致仅 4/12，grounded 12/12。
+  3. **不外推 prevalence**：8 条 strong 是确定性抽样且刻意偏向 strong，0/8 是对这 8 条的证伪，不是“24/28 中 24 条全错”的估计；不做 24→16 的机械 overlay。
+- **关键区分**：用户说“对结论影响极小”成立的是**报告结论**（这些位置句不改变 claim 真假/范围）；但**评测结论**受影响——a3 的 `strong`/`load-bearing` 不再是有据可引的指标，只能保留 `grounded` 与“位置-only=adequate”的描述性结论。
+- **实测**：12 条人工 vs a3：grounded **12/12**、load-bearing **4/12**；a3 strong 定向样本 load-bearing=yes **0/8** 获支持。状态 `HUMAN_SPOTCHECK_STRONG_LABEL_FAILED`；`report_citation_support` 仍 `NOT_MEASURED`、P8 仍 `PARTIAL`。
+- **状态**：ACTIVE
+- **影响**：产物 `context_v2_spotcheck_human_labels.json`、`context_v2_spotcheck_score.json` / `.md`；同步 `docs/evaluation/2026-11-25-p3-context-evidence-next.md`、`context_v1_v2_compare.md`、`README.md`、`architect.md`。下一步若要保留 load-bearing，须把 rubric 收紧为“删掉后 finding 变宽/失真才算 yes”，并用随机样本复测；否则停在 grounded + 位置-only 口径。
+
+### HD-043 P3 context rubric 收口：grounded + 可接受为描述口径，strong/load-bearing 不进 gate（2026-11-25）
+
+- **背景**：HD-042 证明 a3 的定向 strong 样本 8/8 被人工判 load-bearing=no；用户确认“这对报告结论影响极小”，同意不再为 load-bearing 继续加码。
+- **决策**：
+  1. **P3 context rubric 收口在 `grounded` + `context_quality`（strong/adequate 仅作描述）**：不再把 `load-bearing`/`strong` 作为 gate 候选，也不再用 a3 的 24/28 作为可引用指标。
+  2. **位置/条件说明句统一判 adequate、不承重**：保留有助于定位，但删掉不改变 finding 的范围或结论强度；4 条位置-only 已 4/4 与 a3 一致。
+  3. **停止在本线继续跑 API**：除非改用“删掉后 finding 明显变宽/失真才算 yes”的新 rubric，并重新做随机（非 strong 富集）样本；否则不再尝试用 load-bearing 升级 gate。
+- **保留的可引用事实**：a3 28/28 grounded（构造性成立，需注明）；人工抽检 12/12 grounded；4 条位置-only 与 a3 4/4 一致；a3 定向 strong 8/8 被否，`strong` 不可作 gate。
+- **不保留的结论**：a3 strong 24/28、load-bearing 24/28 不作为 v2 的校准结果或 gate 证据；不外推“24/28 全错”，也不机械 overlay 成 16/28。
+- **状态**：`CLOSED_DESCRIPTIVE`；`report_citation_support` 仍 `NOT_MEASURED`、P8 仍 `PARTIAL`。
+- **影响**：更新 `docs/evaluation/2026-11-25-p3-context-evidence-next.md` 顶部状态与收口节、`context_v1_v2_compare.md`、`README.md`、`architect.md`；不新增代码、不改任何 gate。
+

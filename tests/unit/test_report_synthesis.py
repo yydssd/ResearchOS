@@ -22,11 +22,13 @@ LOOSE_NOTE = (
 from research_os.domain.enums import ClaimStatus, SourceType
 from research_os.domain.models import Claim, Evidence, SourceVersion
 from research_os.reporting.artifacts import ReportClaim
-from research_os.reporting.memo import RunGraph
+from research_os.reporting.memo import RunGraph, centered_evidence_excerpt
 from research_os.reporting.synthesis import (
+    SYSTEM_PROMPT,
     ReportSynthesizer,
     SynthesisClaimDraft,
     SynthesisResponse,
+    _candidate_payload,
     render_synthesized_report,
     synthesize_offline,
     synthesis_metrics,
@@ -162,6 +164,177 @@ def test_llm_synthesizer_uses_schema_and_returns_validated_claims() -> None:
     assert attempt.completion_tokens == 20
 
 
+def test_prompt_encourages_context_plus_evidence() -> None:
+    assert "context + evidence" in SYSTEM_PROMPT
+    assert "exact evidence-only" in SYSTEM_PROMPT
+
+
+def test_prompt_requires_document_level_context() -> None:
+    assert "DOCUMENT CONTEXT" in SYSTEM_PROMPT
+    assert "document-level information" in SYSTEM_PROMPT
+    assert "Do not merely repeat" in SYSTEM_PROMPT
+
+
+def test_candidate_payload_includes_document_context() -> None:
+    graph = _graph()
+    graph.evidence_excerpts = {
+        "e1": "Table VIII reports the SIDD denoising protocol at sigma=15. "
+        "We report a 0.44 dB improvement on SIDD."
+    }
+    payload = _candidate_payload(graph, graph.claims, _task())
+    assert "DOCUMENT CONTEXT [e1]" in payload
+    assert "sigma=15" in payload
+    plain = _candidate_payload(_graph(), graph.claims, _task())
+    assert "DOCUMENT CONTEXT" not in plain
+
+
+def test_validator_accepts_context_number_from_cited_excerpt_only() -> None:
+    graph = _graph()
+    graph.evidence_excerpts = {
+        "e1": "Denoising timing is measured at sigma=15. "
+        "We report a 0.44 dB improvement on SIDD.",
+        "e_other": "An unrelated protocol uses sigma=50.",
+    }
+    from_excerpt = SynthesisClaimDraft(
+        text="At sigma=15, the method improves SIDD by 0.44 dB in the reported experiment.",
+        evidence_ids=["e1"],
+        claim_ids=["c1"],
+    )
+    from_other_excerpt = SynthesisClaimDraft(
+        text="At sigma=50, the method improves SIDD by 0.44 dB in the reported experiment.",
+        evidence_ids=["e1"],
+        claim_ids=["c1"],
+    )
+    fabricated = SynthesisClaimDraft(
+        text="At sigma=99, the method improves SIDD by 0.44 dB in the reported experiment.",
+        evidence_ids=["e1"],
+        claim_ids=["c1"],
+    )
+    claims, rejected = validate_synthesis(
+        [from_excerpt, from_other_excerpt, fabricated], graph, graph.claims
+    )
+    assert len(claims) == 1
+    assert claims[0].text.startswith("At sigma=15")
+    assert sum("unsupported number" in reason for reason in rejected) == 2
+
+
+def test_validator_accepts_page_number_from_evidence_location() -> None:
+    graph = _graph()
+    graph.evidence[0].page_label = "p.11"
+    graph.evidence_excerpts = {"e1": "We report a 0.44 dB improvement on SIDD."}
+    draft = SynthesisClaimDraft(
+        text="On p.11, the method improves SIDD by 0.44 dB in the reported experiment.",
+        evidence_ids=["e1"],
+        claim_ids=["c1"],
+    )
+    other_page = SynthesisClaimDraft(
+        text="On p.99, the method improves SIDD by 0.44 dB in the reported experiment.",
+        evidence_ids=["e1"],
+        claim_ids=["c1"],
+    )
+    claims, rejected = validate_synthesis([draft, other_page], graph, graph.claims)
+    assert len(claims) == 1
+    assert claims[0].text.startswith("On p.11")
+    assert any("unsupported number 99" in reason for reason in rejected)
+
+
+def test_centered_evidence_excerpt_windows_and_fallbacks() -> None:
+    sentence = "We report a 0.44 dB improvement on SIDD."
+    chunk = ("prefix " * 200) + sentence + (" suffix" * 200)
+    window = centered_evidence_excerpt(sentence, chunk)
+    assert sentence in window
+    assert window.startswith("...")
+    assert window.endswith("...")
+    assert len(window) <= 900
+    # Spacing differs: fall back to stored offsets.
+    offset_window = centered_evidence_excerpt(
+        sentence, "x" * 1000, char_start=400, char_end=440
+    )
+    assert len(offset_window) <= 900
+    assert offset_window.startswith("...")
+    # No chunk text: no excerpt, never fabricate.
+    assert centered_evidence_excerpt(sentence, "") == ""
+    # Unlocatable: bounded prefix, still bounded.
+    assert len(centered_evidence_excerpt("absent", "y" * 5000)) <= 900
+
+
+def test_validator_allows_context_plus_evidence_but_rejects_evidence_only() -> None:
+    graph = _graph()
+    evidence_only = SynthesisClaimDraft(
+        text="We report a 0.44 dB improvement on SIDD.",
+        evidence_ids=["e1"],
+        claim_ids=["c1"],
+    )
+    with_context = SynthesisClaimDraft(
+        text="In the reported SIDD experiment, we report a 0.44 dB improvement on SIDD.",
+        evidence_ids=["e1"],
+        claim_ids=["c1"],
+    )
+    claims, rejected = validate_synthesis([evidence_only, with_context], graph, graph.claims)
+    assert len(claims) == 1
+    assert claims[0].text.startswith("In the reported SIDD experiment")
+    assert any("verbatim" in reason for reason in rejected)
+
+
+def test_strict_context_mode_rejects_paraphrase_but_accepts_context_plus_evidence() -> None:
+    graph = _graph()
+    paraphrase = SynthesisClaimDraft(
+        text="The method improves SIDD by 0.44 dB in the reported experiment.",
+        evidence_ids=["e1"],
+        claim_ids=["c1"],
+    )
+    with_context = SynthesisClaimDraft(
+        text="In the reported SIDD experiment, we report a 0.44 dB improvement on SIDD.",
+        evidence_ids=["e1"],
+        claim_ids=["c1"],
+    )
+    claims, rejected = validate_synthesis(
+        [paraphrase, with_context],
+        graph,
+        graph.claims,
+        require_context_plus_evidence=True,
+    )
+    assert len(claims) == 1
+    assert claims[0].text.startswith("In the reported SIDD experiment")
+    assert any("missing context+evidence" in reason for reason in rejected)
+
+
+def test_synthesizer_strict_mode_passes_flag_to_validator() -> None:
+    graph = _graph()
+    attempt = ReportSynthesizer(_FakeProvider()).synthesize(
+        graph, task=_task(), require_context_plus_evidence=True
+    )
+    assert attempt.error is None
+    assert attempt.claims == []
+    assert any("missing context+evidence" in reason for reason in attempt.rejected)
+
+
+def test_context_plus_evidence_metric_is_descriptive() -> None:
+    graph = _graph()
+    evidence_text = "We report a 0.44 dB improvement on SIDD."
+    claims = [
+        ReportClaim(
+            text=f"In the SIDD experiment, {evidence_text[0].lower() + evidence_text[1:]}",
+            evidence_ids=("e1",),
+            claim_ids=("c1",),
+            mode="llm",
+        ),
+        ReportClaim(
+            text=f"The cited evidence indicates that {evidence_text[0].lower() + evidence_text[1:]}",
+            evidence_ids=("e1",),
+            claim_ids=("c1",),
+            mode="offline",
+        ),
+    ]
+    checked = CitationCheck(passed=2, total=2, passed_evidence_ids={"e1"}, failures=[])
+    text = render_synthesized_report(graph, claims, task=_task())
+    metrics = synthesis_metrics(graph, _task(), claims, checked, text)
+    assert metrics["report_verbatim_rate"].value == 0.0
+    assert metrics["report_context_plus_evidence_rate"].value == 1.0
+    assert metrics["report_context_plus_evidence_rate"].denominator == 1
+    assert metrics["report_context_plus_evidence_rate"].status == MetricStatus.MEASURED
+
+
 def test_synthesis_metrics_are_report_level_and_support_stays_unmeasured() -> None:
     graph = _graph()
     claims = [
@@ -177,6 +350,7 @@ def test_synthesis_metrics_are_report_level_and_support_stays_unmeasured() -> No
     metrics = synthesis_metrics(graph, _task(), claims, checked, text)
     assert metrics["report_claim_count"].value == 1
     assert metrics["report_verbatim_rate"].value == 0.0
+    assert metrics["report_context_plus_evidence_rate"].status == MetricStatus.NOT_MEASURED
     assert metrics["report_synthesis_rate"].value == 1.0
     assert metrics["report_citation_support"].status == MetricStatus.NOT_MEASURED
     assert metrics["report_citation_locatability"].value == 1.0

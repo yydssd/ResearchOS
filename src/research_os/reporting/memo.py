@@ -63,9 +63,48 @@ class RunGraph:
     # source_version_id -> the section the name was found in. Resolved while the
     # session is open, because the memo only keeps domain objects.
     method_name_sections: dict[str, str] = field(default_factory=dict)
+    # evidence_id -> a bounded chunk window around the evidence sentence.
+    # Document-level context for P3 synthesis (context clauses) and reviewers;
+    # empty when the chunk text is unavailable.
+    evidence_excerpts: dict[str, str] = field(default_factory=dict)
     # P7 counter-searches. Empty means the phase was not run — the memo says so
     # rather than printing an empty heading.
     falsification: list[FalsificationAttempt] = field(default_factory=list)
+
+
+def centered_evidence_excerpt(
+    evidence_text: str,
+    chunk_text: str,
+    *,
+    char_start: int | None = None,
+    char_end: int | None = None,
+    limit: int = 900,
+) -> str:
+    """A bounded chunk window centered on the evidence sentence.
+
+    Mirrors the reviewers' local window: keep the sentence plus surrounding
+    document context, never the whole chunk.  Falls back to the stored offsets
+    when spacing differs, and to a bounded prefix when neither locates it.
+    """
+    chunk = chunk_text or ""
+    if not chunk:
+        return ""
+    needle = evidence_text or ""
+    pos = chunk.find(needle) if needle else -1
+    length = len(needle)
+    if pos < 0 and char_start is not None:
+        pos = max(0, min(char_start, len(chunk)))
+        length = max(length, (char_end if char_end is not None else pos) - pos)
+    if pos < 0:
+        return chunk[:limit]
+    start = max(0, pos - 350)
+    end = min(len(chunk), pos + length + 350)
+    window = chunk[start:end]
+    if start > 0:
+        window = "..." + window
+    if end < len(chunk):
+        window = window + "..."
+    return window[:limit]
 
 
 def _assessment_stats(session: Session, run_id: str) -> dict:
@@ -151,12 +190,33 @@ def collect_run_graph(session: Session, run_id: str) -> RunGraph | None:
         support_sources[claim_id] = {ev.source_version_id for ev in supporting}
     attribution = attribute_claims(claims, support_sources, methods)
     name_sections: dict[str, str] = {}
+    chunk_repo = SqlChunkRepository(session)
     for profile in methods:
         if not profile.name_chunk_id:
             continue
-        chunk = SqlChunkRepository(session).get(profile.name_chunk_id)
+        chunk = chunk_repo.get(profile.name_chunk_id)
         if chunk is not None and chunk.section:
             name_sections[profile.source_version_id] = chunk.section
+
+    # Document-level windows for supporting evidence only; the synthesizer and
+    # reviewers need local context, not every stored evidence slice.
+    excerpts: dict[str, str] = {}
+    chunk_text_cache: dict[str, str] = {}
+    supported_evidence = {ev.id: ev for evs in supports.values() for ev in evs}
+    for ev in supported_evidence.values():
+        if not ev.chunk_id:
+            continue
+        if ev.chunk_id not in chunk_text_cache:
+            chunk = chunk_repo.get(ev.chunk_id)
+            chunk_text_cache[ev.chunk_id] = chunk.text if chunk is not None else ""
+        excerpt = centered_evidence_excerpt(
+            ev.text,
+            chunk_text_cache[ev.chunk_id],
+            char_start=ev.char_start,
+            char_end=ev.char_end,
+        )
+        if excerpt:
+            excerpts[ev.id] = excerpt
 
     return RunGraph(
         run_id=run_id,
@@ -174,6 +234,7 @@ def collect_run_graph(session: Session, run_id: str) -> RunGraph | None:
         discovery_stats=_discovery_stats(session, run_id),
         fetch_stats=_fetch_stats(session, run_id),
         method_name_sections=name_sections,
+        evidence_excerpts=excerpts,
         falsification=SqlFalsificationAttemptRepository(session).list_by_run(run_id),
     )
 

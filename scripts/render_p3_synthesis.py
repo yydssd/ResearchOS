@@ -46,8 +46,22 @@ def main() -> int:
         help="read the API key from a one-line file instead of RESEARCHOS_LLM_API_KEY",
     )
     parser.add_argument("--max-claims", type=int, default=12)
+    parser.add_argument(
+        "--require-context-plus-evidence",
+        action="store_true",
+        help=(
+            "LLM mode only: reject claims that do not contain a cited evidence "
+            "sentence plus at least 10 characters of context; off by default"
+        ),
+    )
     parser.add_argument("--task", default=None, help="render one task only (smoke test)")
     args = parser.parse_args()
+    if args.require_context_plus_evidence and args.mode != "llm":
+        print(
+            "--require-context-plus-evidence is only supported with --mode llm",
+            flush=True,
+        )
+        return 2
 
     args.out.mkdir(parents=True, exist_ok=True)
     init_db(f"sqlite:///{args.db.as_posix()}")
@@ -113,7 +127,12 @@ def main() -> int:
             if synthesizer is None:
                 attempt = synthesize_offline(graph, task=task, max_claims=args.max_claims)
             else:
-                attempt = synthesizer.synthesize(graph, task=task, max_claims=args.max_claims)
+                attempt = synthesizer.synthesize(
+                    graph,
+                    task=task,
+                    max_claims=args.max_claims,
+                    require_context_plus_evidence=args.require_context_plus_evidence,
+                )
             if attempt.error or not attempt.claims:
                 summary[task_id] = {
                     "run_id": run_id,
@@ -134,6 +153,9 @@ def main() -> int:
                 "model": model_name,
                 "report_claim_count": metrics["report_claim_count"].value,
                 "report_verbatim_rate": metrics["report_verbatim_rate"].value,
+                "report_context_plus_evidence_rate": metrics[
+                    "report_context_plus_evidence_rate"
+                ].value,
                 "report_synthesis_rate": metrics["report_synthesis_rate"].value,
                 "report_critical_fact_coverage": metrics["report_critical_fact_coverage"].value,
                 "report_source_coverage": metrics["report_source_coverage"].value,

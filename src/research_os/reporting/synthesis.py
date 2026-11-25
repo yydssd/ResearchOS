@@ -1,13 +1,13 @@
 """P3: synthesize short report statements from selected evidence.
 
 The extractive P2 report is deliberately conservative: every statement is an
-evidence sentence.  This module adds a second report mode that is *not* a
-verbatim copy:
+evidence sentence.  This module adds a second report mode that is *not* an
+evidence-only copy:
 
 * `synthesize_offline` - deterministic attribution/paraphrase baseline, no API;
 * `ReportSynthesizer` - one JSON-mode LLM call with a strict schema;
 * `validate_synthesis` - drops unsupported citations, unknown numbers and
-  verbatim copies before anything reaches the renderer.
+  evidence-only copies before anything reaches the renderer.
 
 Neither mode changes `render_memo`; both feed `render_report_claims`.
 """
@@ -40,7 +40,8 @@ from research_os.reporting.memo import RunGraph
 
 _MAX_REPORT_CLAIMS = 12
 _MAX_EVIDENCE_CHARS = 600
-_MAX_PROMPT_CHARS = 14_000
+_MAX_CONTEXT_CHARS = 600
+_MAX_PROMPT_CHARS = 24_000
 _NUMBER = re.compile(r"\d+(?:\.\d+)?")
 
 
@@ -75,10 +76,22 @@ Rules, all mandatory:
 - `evidence_ids` must be copied exactly from the evidence ids shown in the prompt.
   Never invent an id and never cite an id that is not shown.
 - `claim_ids` must name at least one supplied claim id used by that sentence.
-- Synthesize: do not copy any evidence sentence verbatim. Combine or paraphrase,
-  but change the wording while preserving the meaning.
-- Every number, percentage, metric, dataset and method name in `text` must appear
-  in the cited evidence. Do not round, extrapolate or add a comparison.
+- Compose every `text` as **context + evidence**: start with a short context
+  clause, then state the finding. Reusing the cited evidence sentence for the
+  finding clause is allowed, but never output only the evidence sentence.
+- The context clause must add document-level information the cited sentence
+  alone does not state, taken from that evidence's DOCUMENT CONTEXT block:
+  which model or method the result belongs to, the figure/table/section it
+  comes from, or the experimental condition attached to it (dataset split,
+  noise level, degradation setting, comparison protocol). Do not merely repeat
+  a task name or scope already stated inside the finding clause.
+- Do not copy an evidence sentence as the whole `text`; exact evidence-only
+  sentences are rejected.
+- Every number, percentage, metric, dataset and method name in `text` must
+  appear in the cited evidence or in that evidence's DOCUMENT CONTEXT block.
+  The finding clause itself must stay within what the cited evidence states;
+  document-level facts belong in the context clause. Do not round, extrapolate
+  or add a comparison.
 - Do not add a conclusion the cited evidence does not state. If the evidence
   only says "can" or "may", do not write "does" or "is".
 - Write 3-8 claims; each must cover a distinct finding. If the material cannot
@@ -88,6 +101,26 @@ Rules, all mandatory:
 
 def _compact(text: str) -> str:
     return " ".join((text or "").split())
+
+
+def _contains_context_plus_evidence(
+    text: str,
+    evidence_text: dict[str, str],
+    evidence_ids: tuple[str, ...],
+) -> bool:
+    """Heuristic: a cited evidence sentence appears inside a longer claim.
+
+    The check is deliberately conservative and only used as a descriptive
+    metric.  A paraphrase that does not reuse the full evidence sentence does
+    not count; nor does an exact evidence-only claim (which the validator
+    rejects before it reaches this metric).
+    """
+    text_norm = _compact(text).lower()
+    for evidence_id in evidence_ids:
+        evidence_norm = _compact(evidence_text.get(evidence_id, "")).lower()
+        if evidence_norm and evidence_norm in text_norm and len(text_norm) >= len(evidence_norm) + 10:
+            return True
+    return False
 
 
 def _lower_first(text: str) -> str:
@@ -120,6 +153,7 @@ def _available(graph: RunGraph, selected) -> tuple[dict[str, str], dict[str, str
 
 def _candidate_payload(graph: RunGraph, selected, task=None) -> str:
     claim_text, evidence_text = _available(graph, selected)
+    excerpts = getattr(graph, "evidence_excerpts", {})
     lines = [f"QUESTION: {graph.question_text}"]
     if task is not None and getattr(task, "critical_facts", None):
         facts = "; ".join(
@@ -134,6 +168,18 @@ def _candidate_payload(graph: RunGraph, selected, task=None) -> str:
                 f"  EVIDENCE [{evidence.id}] source={evidence.source_version_id}: "
                 f"{_compact(evidence.text)[:_MAX_EVIDENCE_CHARS]}"
             )
+            excerpt = excerpts.get(evidence.id)
+            if excerpt:
+                location = ", ".join(
+                    part
+                    for part in (evidence.section, evidence.page_label)
+                    if part
+                )
+                suffix = f" ({location})" if location else ""
+                block.append(
+                    f"  DOCUMENT CONTEXT [{evidence.id}]{suffix}: "
+                    f"{_compact(excerpt)[:_MAX_CONTEXT_CHARS]}"
+                )
         joined = "\n".join(block)
         if used + len(joined) > _MAX_PROMPT_CHARS:
             lines.append("[truncated: prompt budget reached]")
@@ -147,9 +193,27 @@ def validate_synthesis(
     drafts: list[SynthesisClaimDraft],
     graph: RunGraph,
     selected,
+    *,
+    require_context_plus_evidence: bool = False,
 ) -> tuple[list[ReportClaim], tuple[str, ...]]:
-    """Drop citations, numbers and sentences that cannot be checked."""
+    """Drop citations, numbers and sentences that cannot be checked.
+
+    Numbers must appear in the cited evidence or in that evidence's document
+    context window (``graph.evidence_excerpts``); this lets a context clause
+    name the surrounding condition while the finding stays evidence-bound.
+    When ``require_context_plus_evidence`` is true, a draft also has to contain
+    a cited evidence sentence plus at least 10 characters of extra text.  This
+    is an opt-in validator check, not a semantic support judgment.
+    """
     claim_text, evidence_text = _available(graph, selected)
+    excerpts = getattr(graph, "evidence_excerpts", {})
+    # The prompt shows each excerpt with its section/page location; those
+    # labels are supplied document context too, so their numbers are legal
+    # in a context clause.
+    locations = {
+        e.id: " ".join(part for part in (e.section, e.page_label) if part)
+        for e in graph.evidence
+    }
     available_evidence = set(evidence_text)
     available_claims = set(claim_text)
     evidence_union = " ".join(evidence_text.values())
@@ -185,11 +249,20 @@ def validate_synthesis(
             rejected.append(f"{text[:40]!r}: unknown claim id")
             continue
         cited_text = " ".join(evidence_text[evidence_id] for evidence_id in evidence_ids)
+        cited_text += " " + " ".join(
+            excerpts.get(evidence_id, "") + " " + locations.get(evidence_id, "")
+            for evidence_id in evidence_ids
+        )
         for number in _NUMBER.findall(text):
             if number not in cited_text:
                 rejected.append(f"{text[:40]!r}: unsupported number {number}")
                 break
         else:
+            if require_context_plus_evidence and not _contains_context_plus_evidence(
+                text, evidence_text, evidence_ids
+            ):
+                rejected.append(f"{text[:40]!r}: missing context+evidence")
+                continue
             if text in seen:
                 rejected.append(f"{text[:40]!r}: duplicate")
                 continue
@@ -223,7 +296,14 @@ class ReportSynthesizer:
         self._provider = provider
         _refuse_inside_loop()
 
-    def synthesize(self, graph: RunGraph, *, task=None, max_claims: int = 8) -> SynthesisAttempt:
+    def synthesize(
+        self,
+        graph: RunGraph,
+        *,
+        task=None,
+        max_claims: int = 8,
+        require_context_plus_evidence: bool = False,
+    ) -> SynthesisAttempt:
         _refuse_inside_loop()
         selected = select_report_claims(graph, max_claims=max_claims, task=task)
         messages = [
@@ -263,7 +343,12 @@ class ReportSynthesizer:
                     completion_tokens=completion,
                     cost_usd=cost,
                 )
-        claims, rejected = validate_synthesis(response.claims, graph, selected)
+        claims, rejected = validate_synthesis(
+            response.claims,
+            graph,
+            selected,
+            require_context_plus_evidence=require_context_plus_evidence,
+        )
         prompt, completion, cost = usage()
         return SynthesisAttempt(
             claims=claims,
@@ -332,6 +417,13 @@ def synthesis_metrics(
             for evidence_id in claim.evidence_ids
         )
     )
+    context_plus_evidence = sum(
+        1
+        for claim in claims
+        if claim.mode == "llm"
+        and _contains_context_plus_evidence(claim.text, evidence_text, claim.evidence_ids)
+    )
+    llm_claims = sum(1 for claim in claims if claim.mode == "llm")
     locatable = sum(
         1
         for claim in claims
@@ -412,6 +504,25 @@ def synthesis_metrics(
             denominator=n or None,
             status=MetricStatus.MEASURED if n else MetricStatus.NOT_MEASURED,
             note="synthesized claims whose text exactly equals one cited evidence sentence",
+        ),
+        "report_context_plus_evidence_rate": MetricValue(
+            name="report_context_plus_evidence_rate",
+            value=(context_plus_evidence / llm_claims) if llm_claims else None,
+            numerator=context_plus_evidence,
+            denominator=llm_claims or None,
+            status=MetricStatus.MEASURED if llm_claims else MetricStatus.NOT_MEASURED,
+            note=(
+                "LLM-mode claims containing a cited evidence sentence plus extra context; "
+                "exact substring lower bound, not context presence or quality; "
+                "context is reviewed separately by scripts/judge_p3_context.py; "
+                "not a support judgment"
+            ),
+            details={
+                "rule": "normalized evidence sentence is a substring and claim adds at least 10 characters",
+                "mode": "descriptive",
+                "eligible_claims": llm_claims,
+                "all_claims": n,
+            },
         ),
         "report_synthesis_rate": MetricValue(
             name="report_synthesis_rate",
