@@ -1,0 +1,126 @@
+"""Five-task P1 panel tests: denominators and non-superiority boundaries."""
+
+from __future__ import annotations
+
+from research_os.benchmark.comparison import BaselineRun
+from research_os.benchmark.panel import build_panel, render_panel_markdown
+from research_os.benchmark.tasks import BenchmarkTask, CriticalFact, SourceSpec
+
+
+def _task(task_id: str) -> BenchmarkTask:
+    return BenchmarkTask(
+        id=task_id,
+        question="Does the method reduce parameters?",
+        sources=[
+            SourceSpec(key="a", title="A", path="a.pdf"),
+            SourceSpec(key="b", title="B", path="b.pdf"),
+            SourceSpec(key="c", title="C", path="c.pdf"),
+        ],
+        required_source_keys=["a", "b", "c"],
+        critical_facts=[
+            CriticalFact(id="f1", statement="x", source_key="a", must_match=["1"]),
+            CriticalFact(id="f2", statement="y", source_key="b", must_match=["2"]),
+            CriticalFact(id="f3", statement="z", source_key="c", must_match=["3"]),
+        ],
+    )
+
+
+def _card(task_id: str, facts: int, sources: int = 3, locatable: int = 12) -> dict:
+    def metric(**kwargs):
+        return kwargs
+
+    return {
+        "task_id": task_id,
+        "run_id": f"run_{task_id}",
+        "variant": "researchos",
+        "status": "MEASURED",
+        "metrics": {
+            "report_claim_count": metric(value=12, status="MEASURED"),
+            "report_critical_fact_coverage": metric(
+                numerator=facts, denominator=3, value=facts / 3, status="MEASURED"
+            ),
+            "report_critical_fact_coverage_loose": metric(
+                numerator=facts, denominator=3, value=facts / 3, status="MEASURED"
+            ),
+            "report_source_coverage": metric(
+                numerator=sources, denominator=3, value=sources / 3, status="MEASURED"
+            ),
+            "report_citation_locatability": metric(
+                numerator=locatable, denominator=12, value=1.0, status="MEASURED"
+            ),
+            "report_unsupported_rate": metric(
+                numerator=0, denominator=12, value=0.0, status="MEASURED"
+            ),
+            "report_citation_support": metric(status="NOT_MEASURED"),
+            "contradiction_recall": metric(status="NOT_MEASURED"),
+            "ledger_claim_count": metric(value=100, status="MEASURED"),
+        },
+        "cost": {
+            "llm_calls": {"value": 3, "status": "MEASURED"},
+            "llm_total_tokens": {"value": 10000, "status": "MEASURED"},
+            "wall_clock_seconds": {"value": 50.0, "status": "MEASURED"},
+            "cost_usd": {"value": None, "status": "NOT_APPLICABLE"},
+        },
+    }
+
+
+def _run(task_id: str, variant: str, index: int, facts: int, sources: int) -> BaselineRun:
+    return BaselineRun(
+        variant=variant,
+        run_index=index,
+        report_path=f"run{index}/{variant}/{task_id}.json",
+        model="test-model",
+        created_at="2026-11-17T10:00:00+00:00",
+        status="MEASURED",
+        claims=6,
+        chars=500,
+        locatable=6,
+        unsupported=0,
+        facts=facts,
+        fact_total=3,
+        fact_ids=("f1",) if facts else (),
+        sources=sources,
+        source_total=3,
+        source_keys=("a",) if sources else (),
+    )
+
+
+def test_panel_counts_are_per_report_and_keep_unknowns() -> None:
+    tasks = [_task("t1"), _task("t2")]
+    cards = {"t1": _card("t1", facts=2), "t2": _card("t2", facts=3)}
+    runs = {
+        "t1": {
+            "baseline_a": [_run("t1", "baseline_a", 1, 2, 3), _run("t1", "baseline_a", 2, 0, 2)],
+            "baseline_b": [_run("t1", "baseline_b", 1, 0, 1)],
+        },
+        "t2": {
+            "baseline_a": [_run("t2", "baseline_a", 1, 0, 1)],
+            "baseline_b": [_run("t2", "baseline_b", 1, 0, 1)],
+        },
+    }
+    payload = build_panel(tasks, cards, runs)
+
+    assert payload["aggregate"]["researchos"]["facts"] == 5
+    assert payload["aggregate"]["researchos"]["fact_total"] == 6
+    assert payload["aggregate"]["researchos"]["reports_with_2plus"] == 2
+    assert payload["aggregate"]["researchos"]["reports_with_all"] == 1
+    assert payload["aggregate"]["baseline_a"]["facts"] == 2
+    assert payload["aggregate"]["baseline_a"]["fact_total"] == 9
+    assert payload["aggregate"]["baseline_a"]["reports"] == 3
+    assert payload["verdict"]["can_claim_researchos_better"] is False
+
+    memo = render_panel_markdown(payload)
+    assert "NOT_MEASURED" in memo
+    assert "不能写成正确率领先" in memo
+    assert "单份报告预算不同" in memo
+
+
+def test_panel_missing_baseline_is_not_zero_quality() -> None:
+    payload = build_panel(
+        [_task("t1")],
+        {"t1": _card("t1", facts=2)},
+        {"t1": {"baseline_a": [], "baseline_b": []}},
+    )
+    assert payload["aggregate"]["baseline_a"]["status"] == "NOT_MEASURED"
+    assert payload["aggregate"]["baseline_a"]["facts"] == 0
+    assert "NOT_MEASURED" in render_panel_markdown(payload)

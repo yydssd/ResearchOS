@@ -122,6 +122,29 @@ python scripts\score_p1_support_fulltext_v2_1.py
 - v2.1 规则修复：`p1-support-fulltext-v2-1/support_score_v2_1.json` / `.md`、`groups_v2_1.json`、`v2_1_diff.md`、`refined/labels_a_v6.json` / `labels_a_v2.json`（LERF 29 条）
 - 影响面 / 敏感性：`fix_abbreviation_impact.md` / `.json`、`sensitivity/support_score_c02_corrected.md` / `.json`
 
+## 30 条单审阅者盲标（2026-11-24）
+
+从 v1 175 条中排掉 16 条已人工审验的改判项，按 11 ROS / 10 BA / 9 BB 分层抽 30 条；纳入 4 条未暴露过的 `partial` 边界。审阅页内联完整论文全文，证据句高亮，可跳转 PDF 页；页面不显示系统名、模型标签和原始 item id。
+
+**结果（用户口述全判 supported，助手原样落盘，未补写逐条理由）**：
+
+- A_v6 exact **26/30（86.7%）**、PABAK **0.7333**；A_v2 **25/30（83.3%）**、PABAK **0.6667**。
+- 4 条分歧全部是 A_v6 `partial` / 用户 `supported`：`P19`、`P26`、`P29`、`P30`。
+- 分系统 vs A_v6：Baseline A 8/10、Baseline B 9/9、ResearchOS 9/11。
+- 人工 30/30 单一 `supported`，Cohen's κ 公式值为 0，但标记 `NOT_INTERPRETABLE_CONSTANT_RATER`；本批只能看 exact 与 PABAK，不能把 κ 0 当成判官失效。
+- 11/30 证据句与 claim 字面相同（全量 175 条中 60 条，34.3%）。按用户口径 `claim = context + evidence`，字面相同不是缺陷，可直接判 `supported`；评分把“证据句=claim / 独立”仅作描述性分层，不作扣分。
+- 样本 0 条 `unsupported`，不能估计 A_v6 的假支持率；仍是单审阅者，不是 human-human gate，`report_citation_support` 保持 `NOT_MEASURED`。
+
+复现：
+
+```powershell
+$env:PYTHONPATH='D:\ResearchOS\src;D:\ResearchOS\scripts'
+python scripts/build_p1_human_review.py
+python scripts/score_p1_human_review.py --labels reports\full-paper-test-llm\p1-human-review\p1_human_labels_p1-fulltext-human-30-v1.json
+```
+
+产物：`reports/full-paper-test-llm/p1-human-review/p1_human_review.html`、`private_key.json`、`private_sample_manifest.json`、`p1_human_labels_p1-fulltext-human-30-v1.json`、`human_review_score.json` / `.md`（本地 git 忽略）。
+
 ## 边界
 
 - 全文是项目已解析的正文，不是原始 PDF 版面；表格列头、双栏顺序、图注仍可能有解析损失。

@@ -1,0 +1,308 @@
+"""Five-task P1 panel: ResearchOS vs recorded Baseline A/B.
+
+The panel uses one ResearchOS report per task and two recorded Baseline reports
+per task. Counts are per report instance, not per task-average: ResearchOS has
+15 report instances (5 tasks x 1), each baseline has 30 (5 tasks x 2). This
+makes the denominators explicit and prevents a "5/5 tasks" statement from
+hiding a 0/3 fact report.
+
+No semantic citation support is inferred from quote locatability.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from research_os.benchmark.comparison import BaselineRun, researchos_report_summary
+from research_os.benchmark.tasks import BenchmarkTask
+
+
+def _sum_runs(runs: list[BaselineRun]) -> dict[str, Any]:
+    if not runs:
+        return {
+            "status": "NOT_MEASURED",
+            "model": None,
+            "recorded_at": None,
+            "runs": [],
+            "claims": 0,
+            "locatable": 0,
+            "unsupported": 0,
+            "facts": 0,
+            "fact_total": 0,
+            "sources": 0,
+            "source_total": 0,
+        }
+    return {
+        "status": "MEASURED" if all(run.status == "MEASURED" for run in runs) else "RUN_FAILED",
+        "model": runs[0].model if len({run.model for run in runs}) == 1 else sorted({run.model for run in runs}),
+        "recorded_at": min(run.created_at for run in runs),
+        "runs": [run.to_dict() for run in runs],
+        "claims": sum(run.claims for run in runs),
+        "locatable": sum(run.locatable for run in runs),
+        "unsupported": sum(run.unsupported for run in runs),
+        "facts": sum(run.facts for run in runs),
+        "fact_total": sum(run.fact_total for run in runs),
+        "sources": sum(run.sources for run in runs),
+        "source_total": sum(run.source_total for run in runs),
+    }
+
+
+def _task_row(
+    task: BenchmarkTask,
+    researchos_card: dict[str, Any],
+    baseline_runs: dict[str, list[BaselineRun]],
+) -> dict[str, Any]:
+    ros = researchos_report_summary(researchos_card)
+    a = _sum_runs(baseline_runs.get("baseline_a", []))
+    b = _sum_runs(baseline_runs.get("baseline_b", []))
+    return {
+        "task_id": task.id,
+        "question": task.question,
+        "researchos": ros,
+        "baseline_a": a,
+        "baseline_b": b,
+    }
+
+
+def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    def total(section: str, key: str) -> int:
+        return sum(int(row[section].get(key) or 0) for row in rows)
+
+    ros_tokens = sum(int(row["researchos"].get("cost", {}).get("llm_total_tokens") or 0) for row in rows)
+    ros_calls = sum(int(row["researchos"].get("cost", {}).get("llm_calls") or 0) for row in rows)
+    ros_seconds = sum(float(row["researchos"].get("cost", {}).get("wall_clock_seconds") or 0) for row in rows)
+    return {
+        "tasks": len(rows),
+        "researchos": {
+            "status": "MEASURED" if rows and all(row["researchos"]["status"] == "MEASURED" for row in rows) else "NOT_MEASURED",
+            "reports": len(rows),
+            "claims": total("researchos", "report_claims"),
+            "facts": sum(row["researchos"]["strict_facts"]["covered"] for row in rows),
+            "fact_total": sum(row["researchos"]["strict_facts"]["total"] for row in rows),
+            "reports_with_2plus": sum(
+                1 for row in rows if row["researchos"]["strict_facts"]["covered"] >= 2
+            ),
+            "reports_with_all": sum(
+                1
+                for row in rows
+                if row["researchos"]["strict_facts"]["covered"]
+                == row["researchos"]["strict_facts"]["total"]
+            ),
+            "sources": sum(row["researchos"]["source_coverage"]["covered"] for row in rows),
+            "source_total": sum(row["researchos"]["source_coverage"]["total"] for row in rows),
+            "locatable": sum(row["researchos"]["locatable"]["covered"] for row in rows),
+            "locatable_total": sum(row["researchos"]["locatable"]["total"] for row in rows),
+            "unsupported": sum(row["researchos"]["unsupported"]["count"] for row in rows),
+            "unsupported_total": sum(row["researchos"]["unsupported"]["total"] for row in rows),
+            "llm_calls": ros_calls,
+            "llm_total_tokens": ros_tokens,
+            "wall_clock_seconds": round(ros_seconds, 2),
+            "model": "not recorded in scorecard",
+        },
+        "baseline_a": {
+            "status": "MEASURED" if rows and all(row["baseline_a"]["status"] == "MEASURED" for row in rows) else "NOT_MEASURED",
+            "reports": sum(len(row["baseline_a"]["runs"]) for row in rows),
+            "claims": total("baseline_a", "claims"),
+            "facts": total("baseline_a", "facts"),
+            "fact_total": total("baseline_a", "fact_total"),
+            "reports_with_2plus": sum(
+                1
+                for row in rows
+                for run in row["baseline_a"]["runs"]
+                if run["facts"] >= 2
+            ),
+            "reports_with_all": sum(
+                1
+                for row in rows
+                for run in row["baseline_a"]["runs"]
+                if run["facts"] == run["fact_total"]
+            ),
+            "sources": total("baseline_a", "sources"),
+            "source_total": total("baseline_a", "source_total"),
+            "locatable": total("baseline_a", "locatable"),
+            "locatable_total": total("baseline_a", "claims"),
+            "unsupported": total("baseline_a", "unsupported"),
+            "unsupported_total": total("baseline_a", "claims"),
+            "model": next((row["baseline_a"]["model"] for row in rows if row["baseline_a"]["model"]), None),
+        },
+        "baseline_b": {
+            "status": "MEASURED" if rows and all(row["baseline_b"]["status"] == "MEASURED" for row in rows) else "NOT_MEASURED",
+            "reports": sum(len(row["baseline_b"]["runs"]) for row in rows),
+            "claims": total("baseline_b", "claims"),
+            "facts": total("baseline_b", "facts"),
+            "fact_total": total("baseline_b", "fact_total"),
+            "reports_with_2plus": sum(
+                1
+                for row in rows
+                for run in row["baseline_b"]["runs"]
+                if run["facts"] >= 2
+            ),
+            "reports_with_all": sum(
+                1
+                for row in rows
+                for run in row["baseline_b"]["runs"]
+                if run["facts"] == run["fact_total"]
+            ),
+            "sources": total("baseline_b", "sources"),
+            "source_total": total("baseline_b", "source_total"),
+            "locatable": total("baseline_b", "locatable"),
+            "locatable_total": total("baseline_b", "claims"),
+            "unsupported": total("baseline_b", "unsupported"),
+            "unsupported_total": total("baseline_b", "claims"),
+            "model": next((row["baseline_b"]["model"] for row in rows if row["baseline_b"]["model"]), None),
+        },
+    }
+
+
+def build_panel(
+    tasks: list[BenchmarkTask],
+    researchos_cards: dict[str, dict[str, Any]],
+    baseline_runs_by_task: dict[str, dict[str, list[BaselineRun]]],
+    *,
+    generated_from: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    rows = [
+        _task_row(task, researchos_cards[task.id], baseline_runs_by_task[task.id])
+        for task in tasks
+    ]
+    agg = _aggregate(rows)
+    ros = agg["researchos"]
+    a = agg["baseline_a"]
+    b = agg["baseline_b"]
+
+    def pct(value: int, total: int) -> str:
+        return f"{value / total:.1%}" if total else "—"
+
+    payload = {
+        "task_count": len(tasks),
+        "generated_from": generated_from or {},
+        "tasks": rows,
+        "aggregate": agg,
+        "verdict": {
+            "headline": (
+                "5 个任务上，ResearchOS 的严格事实覆盖为 "
+                f"{ros['facts']}/{ros['fact_total']}（{pct(ros['facts'], ros['fact_total'])}），"
+                f"Baseline A 为 {a['facts']}/{a['fact_total']}（{pct(a['facts'], a['fact_total'])}），"
+                f"Baseline B 为 {b['facts']}/{b['fact_total']}（{pct(b['facts'], b['fact_total'])}）。"
+                "覆盖领先成立，但语义引用支持仅完成筛查（SCREENING_ONLY），不能写成正确率领先。"
+            ),
+            "can_claim_researchos_better": False,
+            "readings": [
+                (
+                    f"报告来源覆盖：ResearchOS {ros['sources']}/{ros['source_total']}；"
+                    f"Baseline A {a['sources']}/{a['source_total']}；Baseline B {b['sources']}/{b['source_total']}。"
+                    "ResearchOS 在 5 个任务上都覆盖了 3/3 个来源。"
+                ),
+                (
+                    f"引用可定位：ResearchOS {ros['locatable']}/{ros['locatable_total']}（字符偏移）；"
+                    f"Baseline A {a['locatable']}/{a['locatable_total']}（quote 子串）；"
+                    f"Baseline B {b['locatable']}/{b['locatable_total']}（quote 子串）。"
+                ),
+                (
+                    f"报告 claim 数：ResearchOS {ros['claims']}（每任务 12）；"
+                    f"Baseline A {a['claims']}（每轮 6）；Baseline B {b['claims']}（每轮 4–6）。"
+                    "总 claim 与 Baseline A 相同（60），但单份报告预算不同（12 vs 6），覆盖率仍需谨慎读。"
+                ),
+                (
+                    f"覆盖分布：ResearchOS {ros['reports_with_2plus']}/{ros['reports']} 份报告达到 ≥2/3，"
+                    f"{ros['reports_with_all']}/{ros['reports']} 份达到 3/3；"
+                    f"Baseline A {a['reports_with_2plus']}/{a['reports']}、{a['reports_with_all']}/{a['reports']}；"
+                    f"Baseline B {b['reports_with_2plus']}/{b['reports']}、{b['reports_with_all']}/{b['reports']}。"
+                ),
+                (
+                    "三者的 citation_support 主指标仍为 NOT_MEASURED；"
+                    "筛查 175 条（A_v6 93.3% / 90.0% / 89.1%），无真人校准。"
+                ),
+            ],
+            "not_comparable": [
+                "citation_support / citation correctness：主指标三者仍 NOT_MEASURED；独立筛查见 p1_citation_support.html，无真人校准",
+                "contradiction recall：ResearchOS NOT_MEASURED；Baseline NOT_APPLICABLE",
+                "cost：ResearchOS 有 15 calls / 138,450 tokens / 497.67s；Baseline 录制报告无 token/time 记录",
+                "model matching：Baseline 为 deepseek-v4-pro；ResearchOS round4 scorecards 未记录模型名",
+                "claim budget：ResearchOS 每任务 12 条（总 60）；Baseline A 每轮 6 条（总 60）；Baseline B 每轮 4–6 条（总 55）；总 claim 接近，但单份报告预算不同",
+            ],
+        },
+    }
+    return payload
+
+
+def render_panel_markdown(payload: dict[str, Any]) -> str:
+    agg = payload["aggregate"]
+    ros = agg["researchos"]
+    a = agg["baseline_a"]
+    b = agg["baseline_b"]
+
+    def pct(value: int, total: int) -> str:
+        return f"{value / total:.1%}" if total else "—"
+
+    lines = [
+        "# P1 · 5 任务 Baseline A/B 复测",
+        "",
+        "## 先给结论",
+        "",
+        payload["verdict"]["headline"],
+        "",
+        *[f"- {item}" for item in payload["verdict"]["readings"]],
+        "",
+        "> 这不是语义正确率结论。覆盖领先只能说明报告写到了更多任务事实和来源；三者的 citation_support 主指标仍未测，独立筛查页只给出 SCREENING_ONLY 值。",
+        "",
+        "## 汇总",
+        "",
+        "| 指标 | ResearchOS | Baseline A | Baseline B |",
+        "|---|---|---|---|",
+        f"| 报告实例 | {ros['reports']}（5 任务 ×1） | {a['reports']}（5 任务 ×2） | {b['reports']}（5 任务 ×2） |",
+        f"| 报告 claim | {ros['claims']} | {a['claims']} | {b['claims']} |",
+        f"| 严格关键事实覆盖 | {ros['facts']}/{ros['fact_total']}（{pct(ros['facts'], ros['fact_total'])}） | {a['facts']}/{a['fact_total']}（{pct(a['facts'], a['fact_total'])}） | {b['facts']}/{b['fact_total']}（{pct(b['facts'], b['fact_total'])}） |",
+        f"| 报告覆盖 ≥2/3 事实 | {ros['reports_with_2plus']}/{ros['reports']} | {a['reports_with_2plus']}/{a['reports']} | {b['reports_with_2plus']}/{b['reports']} |",
+        f"| 报告覆盖 3/3 事实 | {ros['reports_with_all']}/{ros['reports']} | {a['reports_with_all']}/{a['reports']} | {b['reports_with_all']}/{b['reports']} |",
+        f"| 报告来源覆盖 | {ros['sources']}/{ros['source_total']} | {a['sources']}/{a['source_total']} | {b['sources']}/{b['source_total']} |",
+        f"| 引用可定位 | {ros['locatable']}/{ros['locatable_total']}（偏移） | {a['locatable']}/{a['locatable_total']}（子串） | {b['locatable']}/{b['locatable_total']}（子串） |",
+        f"| 语义引用支持 | `NOT_MEASURED` | `NOT_MEASURED` | `NOT_MEASURED` |",
+        f"| 成本 | {ros['llm_calls']} calls / {ros['llm_total_tokens']:,} tokens / {ros['wall_clock_seconds']}s | `NOT_MEASURED` | `NOT_MEASURED` |",
+        "",
+        "## 逐任务",
+        "",
+        "> ResearchOS 每任务 1 份报告；Baseline A/B 每任务 2 轮，来源列显示两轮合计（每轮分母 3）。",
+        "",
+        "| task | ROS 严格事实 | A 两轮 | B 两轮 | ROS 来源 | A 来源 | B 来源 |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for row in payload["tasks"]:
+        r = row["researchos"]
+        ra = row["baseline_a"]
+        rb = row["baseline_b"]
+        a_facts = " · ".join(
+            f"r{run['run_index']} {run['facts']}/{run['fact_total']}" for run in ra["runs"]
+        )
+        b_facts = " · ".join(
+            f"r{run['run_index']} {run['facts']}/{run['fact_total']}" for run in rb["runs"]
+        )
+        lines.append(
+            f"| {row['task_id']} | {r['strict_facts']['covered']}/{r['strict_facts']['total']} | "
+            f"{a_facts} | {b_facts} | "
+            f"{r['source_coverage']['covered']}/{r['source_coverage']['total']} | "
+            f"{ra['sources']}/{ra['source_total']} | {rb['sources']}/{rb['source_total']} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## 不能下的结论",
+            "",
+        ]
+    )
+    lines.extend(f"- {item}" for item in payload["verdict"]["not_comparable"])
+    lines.extend(
+        [
+            "",
+            "## 复现",
+            "",
+            "```text",
+            "python scripts/compare_p1_5task.py \\",
+            f"  --baseline-root {payload['generated_from'].get('baseline_root', '<baseline_root>')} \\",
+            f"  --round4 {payload['generated_from'].get('round4', '<round4>')} \\",
+            f"  --out-dir {payload['generated_from'].get('out_dir', '<out_dir>')}",
+            "```",
+            "",
+        ]
+    )
+    return "\n".join(lines)

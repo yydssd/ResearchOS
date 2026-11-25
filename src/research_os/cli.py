@@ -20,6 +20,7 @@ from research_os.config import settings
 from research_os.domain.enums import RunStatus
 from research_os.llm.factory import build_describer
 from research_os.orchestration.supervisor import Supervisor
+from research_os.reporting.briefing import build_briefing_from_run, render_briefing
 from research_os.reporting.memo import build_memo_from_run, inspect_claim
 from research_os.sources.fetch import DEFAULT_HTML_CACHE, prune_html_cache
 from research_os.sources.providers import build_providers
@@ -186,6 +187,42 @@ def _cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_brief(args: argparse.Namespace) -> int:
+    """Print or write a bounded Phase 6 briefing memo for one run.
+
+    The briefing is derived from the same persisted graph as `report`; it is not
+    a second copy of the state. `--task` is optional and supplies declared
+    critical facts and scope issues, not extra evidence.
+    """
+    from pathlib import Path
+
+    from research_os.benchmark.tasks import load_task
+
+    db_url = None
+    if args.db:
+        db_url = args.db if "://" in args.db else "sqlite:///" + str(Path(args.db).resolve())
+    init_db(url=db_url) if db_url else init_db()
+    task = load_task(args.task) if args.task else None
+    with session_scope() as session:
+        briefing = build_briefing_from_run(session, args.run_id, task=task)
+        if briefing is None:
+            print(f"run {args.run_id} not found", file=sys.stderr)
+            return 1
+        text = (
+            json.dumps(briefing.to_dict(), ensure_ascii=False, indent=2)
+            if args.json
+            else render_briefing(briefing)
+        )
+    if args.out:
+        out_path = Path(args.out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(text, encoding="utf-8")
+        print(f"briefing: {out_path}")
+    else:
+        print(text)
+    return 0
+
+
 def _cmd_inspect_claim(args: argparse.Namespace) -> int:
     """Print the trace chain claim -> evidence -> source version -> location."""
     init_db()
@@ -312,6 +349,14 @@ def main(argv: list[str] | None = None) -> int:
     p_report = sub.add_parser("report", help="print the Markdown research memo")
     p_report.add_argument("run_id")
     p_report.set_defaults(func=_cmd_report)
+
+    p_brief = sub.add_parser("brief", help="print a bounded Phase 6 briefing memo")
+    p_brief.add_argument("run_id")
+    p_brief.add_argument("--task", default=None, help="benchmark task JSON (critical facts / scope issues)")
+    p_brief.add_argument("--db", default=None, help="database URL or path (default: configured database)")
+    p_brief.add_argument("--out", default=None, help="write the memo to this path instead of stdout")
+    p_brief.add_argument("--json", action="store_true", help="emit the briefing object as JSON")
+    p_brief.set_defaults(func=_cmd_brief)
 
     p_inspect = sub.add_parser("inspect-claim", help="show the trace chain for one claim")
     p_inspect.add_argument("run_id")
