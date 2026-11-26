@@ -78,7 +78,7 @@ $env:PYTHONPATH='D:\ResearchOS\src;D:\ResearchOS\scripts'
 | 可接受（strong+adequate） | 30/34（A） | 28/28（a3） |
 | strong | 15/34（A） | 24/28（a3） |
 | load-bearing yes | 15/34（A） | 24/28（a3，**不进 gate**） |
-| critical fact coverage | 15/15 | 12/15（002/004 source_coverage 降至 1/3） |
+| critical fact coverage | 11/15 | 12/15（002 source_coverage 2/3→1/3、004 3/3→1/3；2026-11-26 按 scorecard 勘误） |
 | tokens | 32,440 | 40,035（attempt2）；attempt1 39,139；初评 24,480；a2+a3 33,226；本轮累计 136,880 |
 
 人工抽检：grounded **12/12**；load-bearing **4/12**；a3 strong 定向样本 load-bearing=yes **0/8** 获支持。
@@ -133,14 +133,16 @@ a3 复评（build → run → score；默认 report dir 是 v1，必须显式指
   --prompt-profile a3 --stage score --expected-count 28
 ```
 
-a2/a3 对比：
+a2/a3 对比（a3 是输入窗口敏感性复评，必须带 `--status`/`--note` 覆盖，否则落盘为默认的 `MODEL_MODEL_STABILITY_ONLY` 语义，与已有产物不一致；2026-11-26 复现时验证）：
 
 ```powershell
 & 'D:\Anaconda\python.exe' scripts\compare_p3_context.py `
   --packet reports\p8-closeout-p3-context-v2\context-review\context_packet.json `
   --labels-a reports\p8-closeout-p3-context-v2\context-review\context_labels_a2.json `
   --labels-b reports\p8-closeout-p3-context-v2\context-review\context_labels_a3.json `
-  --out reports\p8-closeout-p3-context-v2\context-review\context_compare_a3.json
+  --out reports\p8-closeout-p3-context-v2\context-review\context_compare_a3.json `
+  --status MODEL_MODEL_INPUT_WINDOW_RECHECK `
+  --note "Same model and same prompt text (a2=a3 sha); a3 packet rebuilds excerpts with the generator window function. Measures input-window sensitivity, not human calibration; no gate change."
 ```
 
 v1 的 12 条 load-bearing 人工盲裁评分用 `scripts/score_p3_context_human.py`；v2 的 12 条抽检评分已落盘在 `context_v2_spotcheck_human_labels.json` / `context_v2_spotcheck_score.json` / `.md`，重算只需逐条对照两份标签，不另设 gate 脚本。
@@ -155,7 +157,7 @@ v1 的 12 条 load-bearing 人工盲裁评分用 `scripts/score_p3_context_human
 
 ## 7. 下一步（按优先级）
 
-1. **002/004 source_coverage 取舍**：v2 从 34 条降到 28 条后，002/004 的 source_coverage 从 3/3 降到 1/3；是否接受这个覆盖代价，尚未拍板。
+1. ~~**002/004 source_coverage 取舍**~~ **已收口（HD-044，2026-11-26）**：接受 v2 10/15（v1 13/15）——缺失项均为表格指针碎片/偏题句/两版共缺，critical fact 无损失（11/15→12/15）；v1 的 13/15 含名义覆盖，引用须注明口径。不重跑、不加任务级规则。分析与决策见 `docs/evaluation/2026-11-26-p3-source-coverage-tradeoff.md`、`human_decision.md` HD-044。
 2. **P1 第二审阅者或停止**：30 条单审阅者全判 `supported`，样本无 `unsupported`，不能估假支持率；`report_citation_support` 保持 `NOT_MEASURED`。
 3. **v2.1 任务级规则**：作为候选，需先冻结再复测。
 4. **若重启 load-bearing**：必须改 rubric 为「删掉后 finding 明显变宽/失真才算 yes」，并用随机（非 strong 富集）样本；否则不要再跑 API。
@@ -176,4 +178,4 @@ v1 的 12 条 load-bearing 人工盲裁评分用 `scripts/score_p3_context_human
 
 ## 9. 剩余未提交
 
-只有 `.pytest_logs/` 与 `docs/evaluation/p3c_heldout_v34/work/`、`v35/work/llm_tri_agent/` 过程目录；属日志/草稿，未纳入提交。`.pytest_logs/` 建议后续加入 `.gitignore`，本次未改。
+只有 `docs/evaluation/p3c_heldout_v34/work/`、`v35/work/llm_tri_agent/` 过程目录；属日志/草稿，未纳入提交。`.pytest_logs/` 已于 2026-11-26 加入 `.gitignore`。
