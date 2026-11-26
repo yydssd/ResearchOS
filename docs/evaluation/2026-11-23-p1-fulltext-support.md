@@ -151,3 +151,21 @@ python scripts/score_p1_human_review.py --labels reports\full-paper-test-llm\p1-
 - 这是同一模型的两套冻结 prompt，不是独立标注者，也不是真人校准；`report_citation_support` 仍是 `NOT_MEASURED`，状态 `SCREENING_FULLTEXT_ONLY`。
 - 本轮没有重做 wrong-evidence contrast；支持率不能单独当“引用正确率”。
 - 23 条旧盲表保留为历史材料，不再要求真人逐条盲标；若后续要做人工校准，应直接给审阅者完整论文/全文 Markdown，而不是 900 字窗口。
+
+## 剩余 3 条硬例裁决与 P1 收口（2026-11-26，HD-045）
+
+离线盘点：175 条中 46 条已人工审验（30 盲标 + 16 改判），13 条硬例（任一全文判官非 supported）仅剩 3 条未裁，全部为 A_v6 `supported` / A_v2 `partial` 方向。用户选择「裁完 3 条硬例后收口」，不找第二审阅者、不再跑 API。
+
+审验包 `spotcheck-hard3/`（全文 + 300 dpi 原 PDF 截图 + 整页上下文，格式沿 spotcheck-5）：
+
+| sid | item | A_v6 | A_v2 | 人工 |
+|---|---|---|---|---|
+| H01 | ROS:report:aioir_001:02（+0.30 dB/−24.1% 未写 5D 设定，3D 仅 +0.10） | supported | partial | **unsupported** |
+| H02 | ROS:report:aioir_001:10（29.6924→30.0593 dB 未写 composited 设定） | supported | partial | **partial** |
+| H03 | ROS:report:aioir_005:11（“SOTA on multiple datasets”） | supported | partial | **supported** |
+
+- **A_v6 假支持被证伪**：本批 2/3 判官 `supported` 被人工否定；95.4% 全文支持率不能读作校准后的引用正确率。A_v2 exact 也仅 1/3，两套 prompt 均非免校准判官。
+- 人工口径：缺设定改变结论量级 → `unsupported`；数字成立但范围未限定 → `partial`；作者贡献宣称口径 → `supported`。
+- 13 条硬例全部人工裁过；累计 **50/175** 条人工审验（去重）。3 条为确定性收尾，非随机、不估 prevalence。
+- **P1 线收口在 `SCREENING_FULLTEXT_ONLY`**；`report_citation_support` 仍 `NOT_MEASURED`、P8 仍 `PARTIAL`。重启 gate 升级需第二独立审阅者 + 含足量负例的随机样本 + 范围限定规则先冻结再复测。
+- 产物：`spotcheck-hard3/hard3_review.md` / `hard3_screens.html`、`shots/`、`hard3_user_labels.json`、`hard3_score.json` / `.md`、`private_key.json`、两份全文 Markdown；构建脚本 `build_hard3.py`（过程脚本，随 reports/ 忽略）。

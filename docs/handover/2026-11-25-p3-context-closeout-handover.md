@@ -158,7 +158,7 @@ v1 的 12 条 load-bearing 人工盲裁评分用 `scripts/score_p3_context_human
 ## 7. 下一步（按优先级）
 
 1. ~~**002/004 source_coverage 取舍**~~ **已收口（HD-044，2026-11-26）**：接受 v2 10/15（v1 13/15）——缺失项均为表格指针碎片/偏题句/两版共缺，critical fact 无损失（11/15→12/15）；v1 的 13/15 含名义覆盖，引用须注明口径。不重跑、不加任务级规则。分析与决策见 `docs/evaluation/2026-11-26-p3-source-coverage-tradeoff.md`、`human_decision.md` HD-044。
-2. **P1 第二审阅者或停止**：30 条单审阅者全判 `supported`，样本无 `unsupported`，不能估假支持率；`report_citation_support` 保持 `NOT_MEASURED`。
+2. ~~**P1 第二审阅者或停止**~~ **已收口（HD-045，2026-11-26）**：用户裁完剩余 3 条硬例（H01 unsupported / H02 partial / H03 supported），**A_v6 假支持 2/3 被证伪**；13 条硬例全部人工裁过，累计 50/175。P1 停在 `SCREENING_FULLTEXT_ONLY`，`report_citation_support` 保持 `NOT_MEASURED`。产物 `reports/full-paper-test-llm/p1-support-fulltext/spotcheck-hard3/`；重启 gate 升级需第二独立审阅者 + 含负例随机样本 + 范围限定规则冻结复测。
 3. **v2.1 任务级规则**：作为候选，需先冻结再复测。
 4. **若重启 load-bearing**：必须改 rubric 为「删掉后 finding 明显变宽/失真才算 yes」，并用随机（非 strong 富集）样本；否则不要再跑 API。
 5. **不动的项**：P8 gate、`report_citation_support`、citation support 判官口径。

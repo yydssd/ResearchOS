@@ -542,3 +542,19 @@
 - **状态**：ACTIVE；`report_citation_support` 仍 `NOT_MEASURED`、P8 仍 `PARTIAL`，gate 不变。
 - **影响**：新增 `docs/evaluation/2026-11-26-p3-source-coverage-tradeoff.md`；同步 `docs/evaluation/2026-11-25-p3-context-evidence-next.md`、`README.md`、`architect.md`、交接文档 §4/§7。不新增代码、不改任何 gate、不跑 API。
 
+### HD-045 P1 收口：3 条剩余硬例人工裁决，A_v6 假支持被证伪，停在 SCREENING_FULLTEXT_ONLY（2026-11-26）
+
+- **背景**：交接文档 §7 优先级 2「P1 第二审阅者或停止」未决。离线盘点：175 条中 46 条已人工审验，13 条硬例（任一全文判官非 supported）仅剩 3 条未裁，且全部为 A_v6 `supported` / A_v2 `partial` 方向。用户选择「裁完 3 条硬例后收口」，不找第二审阅者、不再跑 API。
+- **裁决**（审验包 `spotcheck-hard3/`，全文 + 300 dpi 原 PDF 截图；选项交互，未附逐条自由文本理由）：
+  1. **H01**（`ROS:report:aioir_001:02`，SASFormer vs MEASNet +0.30 dB/−24.1%）：人工 **`unsupported`**——增益是 5D 设定，3D 仅 +0.10 dB，缺设定使结论实质性失真。
+  2. **H02**（`ROS:report:aioir_001:10`，prompts 消融 29.6924→30.0593 dB）：人工 **`partial`**——数字与趋势属实，但缺 composited 设定限定。
+  3. **H03**（`ROS:report:aioir_005:11`，TransWeather “SOTA on multiple datasets”）：人工 **`supported`**——贡献 bullet 属作者宣称口径，Table 1 最优可支撑；A_v2 的夸大质疑未获采纳。
+- **决策**：
+  1. **P1 线收口在 `SCREENING_FULLTEXT_ONLY`**：`report_citation_support` 仍 `NOT_MEASURED`、P8 仍 `PARTIAL`；13 条硬例全部人工裁过，累计 50/175 条人工审验（30 盲标 + 16 改判 + 1 抽查独有 + 3 硬例，去重）。
+  2. **A_v6 的假支持方向被证伪**：本批 2/3（H01/H02）A_v6 `supported` 被人工否定；A_v6 的 95.4% 全文支持率不能读作校准后的引用正确率，其在“缺范围限定”类硬例上系统性偏松。A_v2 本批 exact 也仅 1/3（H02 对、H03 过严、H01 偏松），两套 prompt 均不可作为免校准判官。
+  3. **人工口径区分度记录**：缺设定改变结论量级（0.30 vs 0.10）→ `unsupported`；数字成立但范围未限定 → `partial`；作者贡献宣称口径 → `supported`。与 P3 线 HD-038/042 的承重条件口径一致。
+  4. **若未来重启 gate 升级**：需第二独立审阅者 + 含足量负例的随机样本 + 范围限定规则（H01/H02 类）先冻结再复测；本批不启动。
+- **边界**：3 条为确定性硬例收尾，非随机、不估 prevalence；0/3、1/3、2/3 只对本批成立，不做机械 overlay。
+- **状态**：ACTIVE；P1 线 `SCREENING_FULLTEXT_ONLY` 收口。
+- **影响**：产物 `reports/full-paper-test-llm/p1-support-fulltext/spotcheck-hard3/`（审验包、截图、`hard3_user_labels.json`、`hard3_score.json` / `.md`、`private_key.json`，reports/ 为 git 忽略）；同步 `docs/evaluation/2026-11-23-p1-fulltext-support.md`、`README.md`、`architect.md`、交接文档 §7。不新增 src/scripts 代码、不改任何 gate、不跑 API。
+
