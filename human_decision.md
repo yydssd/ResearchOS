@@ -530,3 +530,15 @@
 - **状态**：`CLOSED_DESCRIPTIVE`；`report_citation_support` 仍 `NOT_MEASURED`、P8 仍 `PARTIAL`。
 - **影响**：更新 `docs/evaluation/2026-11-25-p3-context-evidence-next.md` 顶部状态与收口节、`context_v1_v2_compare.md`、`README.md`、`architect.md`；交接文档 `docs/handover/2026-11-25-p3-context-closeout-handover.md`。不新增代码、不改任何 gate。
 
+### HD-044 接受 v2 002/004 source_coverage 下降：缺失项为碎片/偏题/两版共缺（2026-11-26）
+
+- **背景**：HD-039 留下 002/004 source_coverage 下降取舍未决。离线取舍分析（`docs/evaluation/2026-11-26-p3-source-coverage-tradeoff.md`）逐条对照两版报告原文与 scorecard 后，用户选择 **A：接受下降，记录边界**。
+- **决策**：
+  1. **接受 v2 source_coverage 10/15（v1 13/15）**，不为恢复覆盖重跑生成端、不加任务级规则（选项 B 否决：约 40k tokens 大概率只换回偏题句，与 HD-043 停跑 API 精神相悖）；不新增实质覆盖口径指标（选项 C 未采纳）。
+  2. **记录边界**：v1 的 13/15 含名义覆盖——002/004 的 TransWeather 覆盖均仅由同一句表格指针碎片撑起（"结果列于 Tables 1/2/3"，无数值无结论）；004 的 AnyIR 覆盖靠偏题的推理效率句（1.97 vs 1.34 FPS，不回答多尺度聚合有效性）；uniuir 两版共缺。引用两版 source_coverage 数字时须注明此口径。
+  3. **critical fact 无损失**：合计 11/15→12/15（005 修复 cf2），002/004 的 cf 覆盖不变。
+- **机制**：条数 34→28 不是 validator 拒绝（v2 rejected=0、max_claims=12 未触顶），而是模型在 v2 prompt「context 从句须补文档级信息 + distinct finding + 材料不足则少写」规则下主动放弃碎片/冗余/偏题 claim；与 exact 2.9%→14.3%、weak 7→0 的改善同源。
+- **勘误**：交接文档 §4 原写 v1 critical fact coverage 15/15、§7 原写 002/004 均 3/3→1/3，与 scorecard 不符；实际 v1 合计 **11/15**，002 为 **2/3→1/3**、004 为 3/3→1/3。已修正。
+- **状态**：ACTIVE；`report_citation_support` 仍 `NOT_MEASURED`、P8 仍 `PARTIAL`，gate 不变。
+- **影响**：新增 `docs/evaluation/2026-11-26-p3-source-coverage-tradeoff.md`；同步 `docs/evaluation/2026-11-25-p3-context-evidence-next.md`、`README.md`、`architect.md`、交接文档 §4/§7。不新增代码、不改任何 gate、不跑 API。
+

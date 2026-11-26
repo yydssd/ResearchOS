@@ -138,3 +138,11 @@ $env:PYTHONPATH='D:\ResearchOS\src;D:\ResearchOS\scripts'
 ## 运行条件
 
 2026-11-25 首次重跑使用用户提供的一行 key 文件；脚本只读取不打印，key 未写入仓库。产物在 `reports/p8-closeout-p3-context/`，旧 `reports/p8-closeout-p3/` 未替换。strict 模式未在本轮启用；其 33/34 级拒绝风险已由 exact 指标和报告文本确认。
+
+## 2026-11-26 补记：002/004 source_coverage 取舍收口（HD-044）
+
+- 离线取舍分析（`2026-11-26-p3-source-coverage-tradeoff.md`）确认：v2 source_coverage 10/15（v1 13/15）的缺失项均为**表格指针碎片**（TransWeather，002/004 由同一句撑起）、**偏题效率句**（AnyIR FPS，不回答 004 的多尺度问题）或**两版共缺**（uniuir）；critical fact 无损失（11/15→12/15）。
+- 机制：v2 prompt 的 context 从句 + distinct finding 规则使模型主动少写（rejected=0、max_claims 未触顶），与 weak 7→0 的改善同源。
+- 用户拍板 **接受下降（选项 A）**：不重跑、不加任务级规则、不新增口径指标；v1 的 13/15 含名义覆盖，引用两版数字须注明口径。
+- 勘误：v1 critical fact 合计 **11/15**；002 source_coverage 为 **2/3→1/3**（非 3/3→1/3）。交接文档 §4/§7 已修正。
+- gate 不变：`report_citation_support` 仍 `NOT_MEASURED`、P8 仍 `PARTIAL`。
