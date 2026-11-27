@@ -98,6 +98,7 @@
 | `labels_llm_tri_agent_v35.json` | 80 个唯一 claim 的用户已审标签包 |
 | `disagreements_22.md` / `disagreements_22.csv` | 22 行分歧可读材料（20 唯一 claim + 2 份重复副本） |
 | `README_protocol_boundary.md` | 本协议与边界说明 |
+| `../ANNOTATION_MEMORY.md` | 可复用的载体与协作规范（HTML 单文件载体、三份副本隔离、人工只审差异、状态边界） |
 
 在仓库根目录可复算全部指标并推进已审版（输入只读，不修改任何标注文件）：
 
