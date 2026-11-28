@@ -4,7 +4,7 @@
   "effective": false,
   "superseded_by": {
     "path": "D:\\ResearchOS\\reports\\p3c-human-blind-v35\\agents\\pack\\labels_llm_tri_agent_v35_effective.json",
-    "sha256": "e6753235d6beb4d8f8d93e30c7e9b8fcd053b75917e932af9abdb4eae7ef5c5e",
+    "sha256": "f732ecab5cca32071cea8f0ed216cf735e6d54991e045b9a16ca20d1cea008cc",
     "date": "2026-11-28",
     "basis": "用户确认（选项 A）：同表重跑批经用户逐条裁决 9 个唯一 claim 后 promote；两份 80 唯一 claim 有 24 条标签不同，指定新包为 canonical，本文件转历史留存、effective=false。",
     "registry": "D:\\ResearchOS\\reports\\p3c-human-blind-v35\\agents\\pack\\EFFECTIVE_REGISTRY.md"

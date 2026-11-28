@@ -69,7 +69,7 @@
 | 项 | 值 |
 |---|---|
 | 标签包 | `reports/p3c-human-blind-v35/agents/pack/labels_llm_tri_agent_v35_effective.json` |
-| sha256 | `e6753235d6beb4d8f8d93e30c7e9b8fcd053b75917e932af9abdb4eae7ef5c5e` |
+| sha256 | `f732ecab5cca32071cea8f0ed216cf735e6d54991e045b9a16ca20d1cea008cc`（脚本原样 `e6753235…` + 用户审验 attestation 块） |
 | 状态 / effective / user_confirmed | `USER_REVIEWED_LLM_TRI_AGENT_GOLD` / `true` / `true` |
 | 三方完全一致 | 78/88 = 0.8864（唯一 71/80） |
 | 两两 κ（A-B / A-C / B-C） | 0.8863 / 0.9068 / 0.8323 |
