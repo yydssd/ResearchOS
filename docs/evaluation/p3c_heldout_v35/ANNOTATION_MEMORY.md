@@ -60,9 +60,26 @@
 
 ---
 
-## 5. v3.5 已执行批次（事实指针，勿重跑）
+## 5. v3.5 已执行批次（事实指针）
 
-`docs/evaluation/p3c_heldout_v35/llm_tri_agent/` 已完成等价流程（A/B/C 独立 + D 审验）：
+**2026-11-28 更新：v3.5 已实际完成第二轮独立复跑，并取代第一轮成为唯一 canonical。** 本节原"不重跑"的结论已被用户在 2026-11-28 的决定推翻（原因：复跑批经原文核验纠正了实体主语与对象被换等硬错，且明确只保留一个 canonical；见 `llm_tri_agent/README_protocol_boundary.md` §9）。
+
+### 现行 canonical（2026-11-28 起）
+
+| 项 | 值 |
+|---|---|
+| 标签包 | `reports/p3c-human-blind-v35/agents/pack/labels_llm_tri_agent_v35_effective.json` |
+| sha256 | `e6753235d6beb4d8f8d93e30c7e9b8fcd053b75917e932af9abdb4eae7ef5c5e` |
+| 状态 / effective / user_confirmed | `USER_REVIEWED_LLM_TRI_AGENT_GOLD` / `true` / `true` |
+| 三方完全一致 | 78/88 = 0.8864（唯一 71/80） |
+| 两两 κ（A-B / A-C / B-C） | 0.8863 / 0.9068 / 0.8323 |
+| 分歧 / 用户裁决 | 10 行（9 唯一 + 1 副本）；用户裁 9 条、6 条改判多数 |
+| 80 唯一 claim 终态 | supported 39 / partial 13 / unsupported 28 |
+| 人工实质审阅 | **9 个唯一 claim**（不得表述为 88 条人工复核） |
+
+### 第一轮批次（已降级留存）
+
+`docs/evaluation/p3c_heldout_v35/llm_tri_agent/`（A/B/C 独立 + D 审验）：
 
 | 项 | 值 |
 |---|---|
@@ -72,10 +89,10 @@
 | 分歧行 | 22（20 唯一 + 2 重复副本） |
 | D override | 1 条（HB-014 partial→unsupported） |
 | 用户终审 | accept 1 / reject 0 |
-| 状态 / effective | `USER_REVIEWED_LLM_TRI_AGENT_GOLD` / `true` |
+| 状态 / effective | `SUPERSEDED_LLM_TRI_AGENT_GOLD` / `false`（2026-11-28 起） |
 | 80 唯一 claim 终态 | supported 44 / partial 24 / unsupported 12 |
 
-**结论**：本批**不重跑**——重跑只会造出第二套互相冲突的标签。HTML 副本留给下一批 packet，或做“第二轮稳定性复跑”（独立批次，不覆盖现有 gold）。
+两轮 80 唯一 claim 有 **24 条标签不同**；取用时必须按显式路径引用现行 canonical，不得按 `status=effective` 扫描目录。
 
 ---
 
@@ -90,7 +107,7 @@
   --json "AG1_answers.json" --out "reports\p3c-human-blind-v35\agents\AG1\annotator.csv"
 ```
 
-**待补（下一批开工前）**：把 `AGx_answers.json` 转成 `score_llm_tri_agent_v35.py` 所需的 `agent_X_labels.json` 格式（含 `source_sheet_sha256` / `packet_sha256` / 逐条 reason）的转换器尚未写成；届时按该脚本 schema 补，不假装现成。
+**转换器已补（2026-11-28）**：`reports/p3c-human-blind-v35/build_score_pack.py` 把 `AGx_answers.json`（HTML 导出）转成 `agent_A/B/C_labels.json`（`p3c_v35_llm_tri_agent_labels_v1`，含 `source_sheet_sha256` / `packet_sha256` / 逐条 reason；理由为空时显式写"未附具体理由"）；同时把人工差异裁决写成 `reviewer_D_labels.json`（`decision=override/follow_majority`）。packet 用 88 条版 `docs/evaluation/p3c_heldout_v35/work/llm_tri_agent/packet/judge_A.json`（sha `c623279a…`），**不是** 180 条的 `packet.json`（后者会被 `_validate_packet` 拒）。产物在 `agents/pack/`，已跑通 `score_llm_tri_agent_v35.py`，状态停在 `LLM_TRI_AGENT_REVIEWED_PENDING_USER`。
 
 ---
 

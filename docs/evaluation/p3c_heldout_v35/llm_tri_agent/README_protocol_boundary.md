@@ -6,7 +6,7 @@
 
 - 本批次是 **AI 三代理独立标注 + 一名审验代理复核** 的标注流水线，**不是人工盲标（human blind）**。
 - 三名标注代理（A、B、C）各自对 88 条 held-out claim 给出三分类标签（`supported` / `partial` / `unsupported`）与理由；审验代理 D 在三方结果之上做全量复核，可跟随多数（`follow_majority`）或推翻多数（`override`）。
-- 本批次标签包经历两个状态：用户终审前为 `LLM_TRI_AGENT_REVIEWED_PENDING_USER`、`effective=false`，在用户完成终审之前**不得作为 gold 数据集使用**；本批已由用户完成终审（唯一改动条目 HB-014，accept / unsupported），当前状态为 `USER_REVIEWED_LLM_TRI_AGENT_GOLD`、`effective=true`、`user_confirmed=true`。
+- 本批次标签包经历三个状态：用户终审前 `LLM_TRI_AGENT_REVIEWED_PENDING_USER`、`effective=false`；终审后 `USER_REVIEWED_LLM_TRI_AGENT_GOLD`、`effective=true`、`user_confirmed=true`；**2026-11-28 起转为 `SUPERSEDED_LLM_TRI_AGENT_GOLD`、`effective=false`**（被同表重跑批取代，见 §9）。
 - 即便终审通过，本批仍属 LLM 三代理证据类：`human_confirmed=false`、`human_blind=false`，**不等于 v3.3 人工 gold**，也不覆盖任何既有 AI gold 或人工 gold；P8 状态不因本批升级。
 
 ## 2. 角色与隔离方式
@@ -55,7 +55,7 @@
 
 | 字段 | 取值 | 含义 |
 |---|---|---|
-| `status` | 终审前 `LLM_TRI_AGENT_REVIEWED_PENDING_USER`；终审后 `USER_REVIEWED_LLM_TRI_AGENT_GOLD` | 待终审 / 已用户终审，不得改作其它状态 |
+| `status` | 终审前 `LLM_TRI_AGENT_REVIEWED_PENDING_USER`；终审后 `USER_REVIEWED_LLM_TRI_AGENT_GOLD`；2026-11-28 起 `SUPERSEDED_LLM_TRI_AGENT_GOLD` | 待终审 / 已用户终审 / 已被同表重跑批取代；取代后不得再改回 |
 | `effective` | 终审前 `false`；终审后 `true` | 未终审前不是生效 gold；只有 `USER_REVIEWED_LLM_TRI_AGENT_GOLD` 且 `user_confirmed=true` 才允许 `effective=true`，脚本硬守卫拒绝其它组合 |
 | `user_confirmed` | 终审前 `false`；终审后 `true` | 是否经过用户在 `user_review.csv` 中逐条终审验收 |
 | `evidence_class` | `LLM_TRI_AGENT_GOLD` | 证据类别为 LLM 三代理 gold 候选，非人工标注 |
@@ -95,13 +95,26 @@
 | `scoring_llm_tri_agent_v35.md` | 中文可读报告，数字取自上述 JSON |
 | `reviewer_changes.csv` | 审验改动 / 三方分歧条目（冻结列） |
 | `user_review.csv` | 同表追加 `user_decision`、`user_final_label`、`user_notes` 三列；本批 HB-014 已回填 |
-| `labels_llm_tri_agent_v35.json` | 80 个唯一 claim 的用户已审标签包 |
+| `labels_llm_tri_agent_v35.json` | 80 个唯一 claim 的标签包；**2026-11-28 起为 `SUPERSEDED_LLM_TRI_AGENT_GOLD` / `effective=false`**，仅作历史留存（canonical 见 §9） |
 | `disagreements_22.md` / `disagreements_22.csv` | 22 行分歧可读材料（20 唯一 claim + 2 份重复副本） |
 | `README_protocol_boundary.md` | 本协议与边界说明 |
 | `../ANNOTATION_MEMORY.md` | 可复用的载体与协作规范（HTML 单文件载体、三份副本隔离、人工只审差异、状态边界） |
 
 在仓库根目录可复算全部指标并推进已审版（输入只读，不修改任何标注文件）：
 
+> ⚠️ 下面这条 `--promote` 命令是**历史复算命令**，会把本目录标签包重新写成 `USER_REVIEWED_LLM_TRI_AGENT_GOLD` / `effective=true`。本文件已于 2026-11-28 转为 `SUPERSEDED`，**不要照原样重跑 promote**；如需复算历史指标，去掉 `--promote` 与 `--user-review-csv`，并另指定 `--labels-out` 到临时路径。
+
 ```
 python scripts/score_llm_tri_agent_v35.py --sheet docs/evaluation/p3c_heldout_v35/human_blind_sheet_v35.csv --packet docs/evaluation/p3c_heldout_v35/work/llm_tri_agent/packet/judge_A.json --labels-dir docs/evaluation/p3c_heldout_v35/llm_tri_agent --reviewer docs/evaluation/p3c_heldout_v35/llm_tri_agent/reviewer_D_labels.json --promote --user-review-csv docs/evaluation/p3c_heldout_v35/llm_tri_agent/user_review.csv --ai-consensus-gold docs/evaluation/p3c_heldout_v35/labels_ai_consensus_v35.json --out-json docs/evaluation/p3c_heldout_v35/llm_tri_agent/scoring_llm_tri_agent_v35.json --out-md docs/evaluation/p3c_heldout_v35/llm_tri_agent/scoring_llm_tri_agent_v35.md --reviewer-changes-csv docs/evaluation/p3c_heldout_v35/llm_tri_agent/reviewer_changes.csv --labels-out docs/evaluation/p3c_heldout_v35/llm_tri_agent/labels_llm_tri_agent_v35.json --disagreements-md docs/evaluation/p3c_heldout_v35/llm_tri_agent/disagreements_22.md --disagreements-csv docs/evaluation/p3c_heldout_v35/llm_tri_agent/disagreements_22.csv
 ```
+
+## 9. 2026-11-28 状态变更：本目录批次被重跑批取代
+
+- **结论**：v3.5 同一张 88 行冻结表只保留**一个 canonical LLM gold**，即重跑批
+  `D:\ResearchOS\reports\p3c-human-blind-v35\agents\pack\labels_llm_tri_agent_v35_effective.json`
+  （sha256 `e6753235d6beb4d8f8d93e30c7e9b8fcd053b75917e932af9abdb4eae7ef5c5e`）。
+- **本目录文件**：`labels_llm_tri_agent_v35.json` 改为 `SUPERSEDED_LLM_TRI_AGENT_GOLD`、`effective=false`，内容（80 条标签）原样保留供审计，不再作为下游取用对象。原 sha256 `f3fac8c2…` 记录在此以便追溯；变更后哈希见 `git log`。
+- **取代原因**：两份标签包对同一 80 个唯一 claim 有 **24 条不同**（16 条本目录 partial → 新包 unsupported，3 条反向，3 条 supported → unsupported，2 条 supported → partial）。新包纠正了实体主语被换（StarCoder / StarEncoder）、被测对象被换（mask pairs 被写成 prompt pairs）等硬错，并经用户逐条裁决 9 个唯一 claim 后 promote。
+- **新包边界（同样适用）**：`human_blind=false`、`human_confirmed=false`、`comparable_to_v33_human_gold=false`、`p8_status=unchanged`；人工实质审阅仅 9 个唯一 claim，其余 71 条唯一 claim 取三代理一致，**不得表述为 88 条人工复核**。
+- **取用规则**：下游必须按**显式路径**引用标签包，不得按 `status=effective` 扫描目录；两份并存正是为了避免删除历史，但只有 `reports/…/labels_llm_tri_agent_v35_effective.json` 可被当作现行 gold。
+- **登记文件**：`reports/p3c-human-blind-v35/agents/pack/EFFECTIVE_REGISTRY.md`（含两份包的状态、哈希、24 条差异明细与处置选项）。
