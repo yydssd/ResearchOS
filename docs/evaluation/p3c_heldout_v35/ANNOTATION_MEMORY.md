@@ -69,13 +69,14 @@
 | 项 | 值 |
 |---|---|
 | 标签包 | `reports/p3c-human-blind-v35/agents/pack/labels_llm_tri_agent_v35_effective.json` |
-| sha256 | `f732ecab5cca32071cea8f0ed216cf735e6d54991e045b9a16ca20d1cea008cc`（脚本原样 `e6753235…` + 用户审验 attestation 块） |
+| sha256 | `c15c9db4d112aff88856f7cb4a9b2c9ae0d3f3f44309135c336b600024ff274f`（脚本原样 `e6753235…` + 用户审验 attestation + 复现探针块） |
 | 状态 / effective / user_confirmed | `USER_REVIEWED_LLM_TRI_AGENT_GOLD` / `true` / `true` |
 | 三方完全一致 | 78/88 = 0.8864（唯一 71/80） |
 | 两两 κ（A-B / A-C / B-C） | 0.8863 / 0.9068 / 0.8323 |
 | 分歧 / 用户裁决 | 10 行（9 唯一 + 1 副本）；用户裁 9 条、6 条改判多数 |
 | 80 唯一 claim 终态 | supported 39 / partial 13 / unsupported 28 |
 | 人工实质审阅 | **9 个唯一 claim**（不得表述为 88 条人工复核） |
+| 复现探针（2026-11-28） | 30 条匿名重测 19/30、κ **0.4608**（<0.6）；3 条与本人书面裁决相反；只能表述为“三代理 consensus + 用户签核”，不得表述为“可复现人工审验” |
 
 ### 第一轮批次（已降级留存）
 

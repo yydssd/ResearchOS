@@ -112,9 +112,10 @@ python scripts/score_llm_tri_agent_v35.py --sheet docs/evaluation/p3c_heldout_v3
 
 - **结论**：v3.5 同一张 88 行冻结表只保留**一个 canonical LLM gold**，即重跑批
   `D:\ResearchOS\reports\p3c-human-blind-v35\agents\pack\labels_llm_tri_agent_v35_effective.json`
-  （sha256 `f732ecab5cca32071cea8f0ed216cf735e6d54991e045b9a16ca20d1cea008cc`；脚本原样输出为 `e6753235…ef5c5e`，其后追加了用户审验 attestation 块）。
+  （sha256 `c15c9db4d112aff88856f7cb4a9b2c9ae0d3f3f44309135c336b600024ff274f`；脚本原样输出为 `e6753235…ef5c5e`，其后追加了用户审验 attestation 块与 2026-11-28 复现探针块）。
 - **本目录文件**：`labels_llm_tri_agent_v35.json` 改为 `SUPERSEDED_LLM_TRI_AGENT_GOLD`、`effective=false`，内容（80 条标签）原样保留供审计，不再作为下游取用对象。原 sha256 `f3fac8c2…` 记录在此以便追溯；变更后哈希见 `git log`。
 - **取代原因**：两份标签包对同一 80 个唯一 claim 有 **24 条不同**（16 条本目录 partial → 新包 unsupported，3 条反向，3 条 supported → unsupported，2 条 supported → partial）。新包纠正了实体主语被换（StarCoder / StarEncoder）、被测对象被换（mask pairs 被写成 prompt pairs）等硬错，并经用户逐条裁决 9 个唯一 claim 后 promote。
 - **新包边界（同样适用）**：`human_blind=false`、`human_confirmed=false`、`comparable_to_v33_human_gold=false`、`p8_status=unchanged`；包内 `user_full_review_attested` 记录"用户自述已全量审验 88 行并接受"（2026-11-28），其中 9 个唯一 claim 有书面裁决，其余 71 条唯一 claim 为三代理一致且**无逐条书面记录**。该 attestation **不改变标签来源**，不得据此表述为"88 条人工标注"或冒充 `HUMAN_BLIND`。
+- **2026-11-28 复现探针（必须同时披露）**：同一审阅者在 30 条匿名重测中，对本源 19/30、**κ 0.4608**（预注册阈值 0.6），其中 HB-036/043/054 三条与本人同日书面裁决相反。故本源**只能**表述为“三代理 consensus + 用户签核”，**不得**表述为“可复现的人工审验”。探针明细见 `reports/p3c-human-blind-v35/calibration/calibration30_review.md`，包内字段 `reproducibility_probe`。
 - **取用规则**：下游必须按**显式路径**引用标签包，不得按 `status=effective` 扫描目录；两份并存正是为了避免删除历史，但只有 `reports/…/labels_llm_tri_agent_v35_effective.json` 可被当作现行 gold。
 - **登记文件**：`reports/p3c-human-blind-v35/agents/pack/EFFECTIVE_REGISTRY.md`（含两份包的状态、哈希、24 条差异明细与处置选项）。
