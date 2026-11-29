@@ -558,3 +558,15 @@
 - **状态**：ACTIVE；P1 线 `SCREENING_FULLTEXT_ONLY` 收口。
 - **影响**：产物 `reports/full-paper-test-llm/p1-support-fulltext/spotcheck-hard3/`（审验包、截图、`hard3_user_labels.json`、`hard3_score.json` / `.md`、`private_key.json`，reports/ 为 git 忽略）；同步 `docs/evaluation/2026-11-23-p1-fulltext-support.md`、`README.md`、`architect.md`、交接文档 §7。不新增 src/scripts 代码、不改任何 gate、不跑 API。
 
+### HD-046 v3.6 任务定义纠正与边界规则定稿：`claim = evidence + context`（2026-11-29）
+
+- **背景**：30 条单人重测对 retest 19/30、κ 0.4608（<0.6），初判“条款不可执行”。用户纠正：任务定义是 **`claim = evidence + context`**；只要用 AI 标注，必须先让 AI 读完整篇论文，标注时可看全文和部分上下文。复核后，CAL-10/17/19/21 四条“用全文补足”属任务定义差，不是违规；HB-036/043/054 三条实体错误仍成立，按这 3 条纠正后 30 条为 **22/30、κ 0.5904**，仍低于预注册 0.6；rev3.1 叠加 13 条裁决后为 22/30、κ 0.5789。
+- **决策**：
+  1. **采用 `claim = evidence + context`**：全文预读是 AI 标注硬门槛；上下文可补足条件、限定、机制、范围与数字，但只能同篇、同对象，不得跨论文或跨方法；实体/对象/基线错仍硬判 `unsupported`。
+  2. **v3.6 边界规则定稿**为 `BOUNDARY_RULES_v36_final.md`：六步顺序；D1 命中即 `unsupported`、不计数；`single-model entries` 计入 D5，与 D3 独立计数；2b 证据错位、2c 指标覆盖（只引一项指标不降级）。
+  3. **13 条 context 人工记录**：用户 13 条标签 + owner 采纳 AI 裁决 **6 条 overwrite**，最终 **unsupported 7 / partial 4 / supported 2**；状态记为“用户标签 + owner 采纳 AI 裁决”，`not_pure_blind=true`，不得表述为纯人工盲标。
+  4. **v3.5 canonical gold 标签不动**（39/13/28），但只能表述为“三代理 consensus + 用户签核”；30 条复现探针 κ 0.4608 必须同时披露；不得标 `HUMAN_BLIND`。
+- **状态**：ACTIVE。
+- **影响**：新增 `docs/evaluation/p3c_heldout_v35/v36_protocol/BOUNDARY_RULES_v36_final.md`、`AI_ANNOTATION_SOP_v36.md`、`calibration/v2/adjudication/adjudication_13_sp_final.md`、`_v36_expect_rev3.json`（rev3.1）；13 条三代理验证按用户要求收口（仅 AG3 13/13 落盘，AG1/AG2 未完成，不纳入结论）；30 条全量重跑未启动。同步 `README.md`、`architect.md` 与运行逻辑文档；本轮不 git commit。
+
+

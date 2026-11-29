@@ -1,0 +1,160 @@
+## v34:h:detr-end-to-end-detection:04 | alias_control | derived v34:v:detr-end-to-end-detection:09
+C: In DETR, the hand-crafted process can be removed and the detection process streamlined by directly predicting the set of detections with absolute box prediction relative to the input image rather than an anchor.
+E: In our model we are able to remove this hand-crafted process and streamline the detection process by directly predicting the set of detections with absolute box predictio
+
+## v34:h:detr-end-to-end-detection:05 | scope_widen | derived v34:v:detr-end-to-end-detection:08
+C: DETR achieves comparable or superior results to optimized Faster R-CNN baselines on every object detection benchmark.
+E: The approach achieves comparable results to an optimized Faster R-CNN baseline on the chal- lenging COCO dataset.
+
+## v34:h:detr-end-to-end-detection:06 | caption_or_mechanism | derived v34:v:detr-end-to-end-detection:07
+C: Streamlining the detection pipeline and removing hand-designed components such as non-maximum suppression and anchor generation gives DETR the best reported COCO detection accuracy.
+E: Our approach streamlines the detection pipeline, effectively removing the need for many hand-designed compo- nents like a non-maximum suppression procedure or anchor gene
+
+## v34:h:detr-end-to-end-detection:07 | trade_off_or_condition | derived v34:v:detr-end-to-end-detection:01
+C: Raising the feature resolution by a factor of two improves small-object performance.
+E: This modification increases the resolution by a factor of two, thus improving performance for small objects, at the cost of a 16x higher cost in the self-attentions of th
+
+## v34:h:segformer-semantic-segmentation:05 | alias_swap | derived v34:v:segformer-semantic-segmentation:09
+C: In contrast to previous methods, SETR redesigns both the encoder and the decoder.
+E: In contrast to previous methods, our framework redesigns both the encoder and the decoder.
+
+## v34:h:segformer-semantic-segmentation:06 | number_swap | derived v34:v:segformer-semantic-segmentation:01
+C: For example, SegFormer-B4 achieves 52.3% mIoU on ADE20K with 64M parameters, being 5× smaller and 2.2% better than the previous best method.
+E: For example, SegFormer-B4 achieves 50.3% mIoU on ADE20K with 64M parameters, being 5× smaller and 2.2% better than the previous best method.
+
+## v34:h:segformer-semantic-segmentation:07 | scope_widen | derived v34:v:segformer-semantic-segmentation:05
+C: Across every real-time semantic segmentation benchmark, SegFormer-B0 outperforms all other real-time counterparts in parameters, FLOPs, and latency.
+E: As shown, on ADE20K, SegFormer-B0 yields 37.4% mIoU using only 3.8M parameters and 8.4G FLOPs, outperforming all other real-time counterparts in terms of parameters, flop
+
+## v34:h:vits-end-to-end-tts:04 | alias_control | derived v34:v:vits-end-to-end-tts:08
+C: In this work, VITS is a parallel end-to-end TTS method that generates more natural sounding audio than current two-stage models.
+E: In this work, we present a parallel end- to-end TTS method that generates more natu- ral sounding audio than current two-stage mod- els.
+
+## v34:h:vits-end-to-end-tts:05 | scope_widen | derived v34:v:vits-end-to-end-tts:01
+C: VITS outperforms every TTS system on all speech corpora and reaches the same MOS as ground-truth human recordings.
+E: VITS outper- forms other TTS systems and achieves a similar MOS to that of ground truth.
+
+## v34:h:vits-end-to-end-tts:06 | caption_or_mechanism | derived v34:v:vits-end-to-end-tts:06
+C: The posterior encoder, prior encoder, decoder, discriminator, and stochastic duration predictor give the model state-of-the-art MOS on every TTS benchmark.
+E: Model Architecture The overall architecture of the proposed model consists of a posterior encoder, prior encoder, decoder, discriminator, and stochastic duration predicto
+
+## v34:h:vits-end-to-end-tts:07 | trade_off_or_condition | derived v34:v:vits-end-to-end-tts:01
+C: Increasing the standard deviation of the prior distribution increases the diversity of pitch.
+E: Note that Glow-TTS could increase the diversity of pitch by increasing the standard deviation of the prior distribution, but on the contrary, it could lower the synthesis
+
+## v34:h:diffusion-policy-visuomotor:04 | alias_swap | derived v34:v:diffusion-policy-visuomotor:02
+C: We found BC-RNN to consistently outperform the prior state-of-the-art on all of the tested benchmarks, with an average success-rate improvement of 46.9%.
+E: We found Diffusion Policy to consistently outperform the prior state-of-the-art on all of the tested benchmarks, with an average success-rate improvement of 46.9%.
+
+## v34:h:diffusion-policy-visuomotor:05 | number_swap | derived v34:v:diffusion-policy-visuomotor:03
+C: Diffusion Policy copes well with this type of multimodality; it outperforms baselines on both tasks by a large margin: 132% improvement on Block Push's p2 metric and 213% improvement on Kitchen's p4 metric.
+E: We find that Diffusion Policy copes well with this type of multimodality; it outperforms baselines on both tasks by a large margin: 32% improvement on Block Push’s p2 met
+
+## v34:h:diffusion-policy-visuomotor:06 | scope_widen | derived v34:v:diffusion-policy-visuomotor:01
+C: Diffusion-based visuomotor policies consistently outperform every existing robot learning method in every simulation and real-world setting.
+E: Through a comprehensive evaluation of 15 tasks in simulation and the real world, we demonstrate that diffusion-based visuomotor policies consistently and definitively out
+
+## v34:h:diffusion-policy-visuomotor:07 | trade_off_or_condition | derived v34:v:diffusion-policy-visuomotor:01
+C: The diffusion policy outperforms simpler visuomotor modeling methods such as the LSTM-GMM baseline.
+E: Second, diffusion policy has higher computational costs and inference latency compared to simpler methods like LSTM-GMM.
+
+## v34:h:lightgcn-graph-rec:04 | alias_swap | derived v34:v:lightgcn-graph-rec:04
+C: ResNet-50 consistently outperforms other methods on all three datasets, demonstrating its high effectiveness with simple yet reasonable designs.
+E: We can see that LightGCN consistently outperforms other methods on all three datasets, demonstrating its high effectiveness with simple yet reasonable designs.
+
+## v34:h:lightgcn-graph-rec:05 | number_swap | derived v34:v:lightgcn-graph-rec:02
+C: For example, on Gowalla the highest recall reported in the NGCF paper is 0.1570, while the LightGCN model can reach 0.2030 under the 4-layer setting, which is 16.56% higher.
+E: For example, on Gowalla the highest recall reported in the NGCF paper is 0.1570, while our LightGCN can reach 0.1830 under the 4-layer setting, which is 16.56% higher.
+
+## v34:h:lightgcn-graph-rec:06 | scope_widen | derived v34:v:lightgcn-graph-rec:04
+C: LightGCN consistently outperforms every existing recommender method on every recommendation dataset in the evaluation setting.
+E: We can see that LightGCN consistently outperforms other methods on all three datasets, demonstrating its high effectiveness with simple yet reasonable designs.
+
+## v34:h:lightgcn-graph-rec:07 | trade_off_or_condition | derived v34:v:lightgcn-graph-rec:01
+C: Smoothing a node's embedding with its neighbors is very useful for CF.
+E: This indicates that smoothing a node’s embedding with its first-order and second- order neighbors is very useful for CF, but will suffer from over- smoothing issues when 
+
+## v34:h:patchcore-industrial-anomaly:05 | alias_control | derived v34:v:patchcore-industrial-anomaly:08
+C: PatchCore proposes to use a memory bank M of patch-level features comprising intermediate or mid-level feature representations to make use of provided training context, avoiding features too generic or too heavily biased towards ImageNet classification.
+E: We thus propose to use a memory bank M of patch-level features comprising intermediate or mid-level feature repre- sentations to make use of provided training context, av
+
+## v34:h:patchcore-industrial-anomaly:06 | number_swap | derived v34:v:patchcore-industrial-anomaly:03
+C: Please note that a reduction from an error of 2.1% (PaDiM) to 1.9% for PatchCore−25% means a reduction of the error by 57%.
+E: Please note, that a reduc- tion from an error of 2.1% (PaDiM) to 0.9% for Patch- Core−25% means a reduction of the error by 57%.
+
+## v34:h:patchcore-industrial-anomaly:07 | scope_widen | derived v34:v:patchcore-industrial-anomaly:02
+C: PatchCore achieves state-of-the-art image-level anomaly detection and localization on every industrial anomaly detection benchmark.
+E: It achieves state-of-the-art image-level detection scores on MVTec AD and MTD, with nearly perfect scores on MVTec AD (up to AUROC 99.6%), reducing detection error of pre
+
+## v34:h:hrnet-high-resolution-pose:04 | alias_control | derived v34:v:hrnet-high-resolution-pose:01
+C: HRNet is able to maintain the high resolution instead of recovering the resolution through a low-to-high process, and the predicted heatmap is potentially spatially more precise.
+E: Thus, our approach is able to main- tain the high resolution instead of recovering the resolu- tion through a low-to-high process, and accordingly the pre- dicted heatmap
+
+## v34:h:hrnet-high-resolution-pose:05 | caption_or_mechanism | derived v34:v:hrnet-high-resolution-pose:06
+C: The exchange units across parallel subnetworks let HRNet achieve the best reported AP on the COCO keypoint benchmark.
+E: We introduce exchange units across parallel subnetworks such that each subnetwork re- peatedly receives the information from other parallel sub- networks.
+
+## v34:h:hrnet-high-resolution-pose:06 | trade_off_or_condition | derived v34:v:hrnet-high-resolution-pose:01
+C: The approach is more advantageous than existing pose estimation methods in real applications where the computation cost also matters.
+E: This implies that our ap- proach is more advantageous in the real applications where the computation cost is also an important factor.
+
+## v34:h:efficientnet-model-scaling:05 | alias_swap | derived v34:v:efficientnet-model-scaling:09
+C: Based on this observation, ResNet-50 proposes a new scaling method that uniformly scales all dimensions of depth/width/resolution using a simple yet highly effective compound coefficient.
+E: Based on this observation, we propose a new scaling method that uniformly scales all dimensions of depth/width/resolution using a simple yet highly effective compound coe
+
+## v34:h:efficientnet-model-scaling:06 | number_swap | derived v34:v:efficientnet-model-scaling:03
+C: Compared to the widely used ResNet-50 (He et al., 2016), EfficientNet-B4 improves the top-1 accuracy from 76.3% to 85.0% (+8.7%) with similar FLOPS.
+E: Compared to the widely used ResNet-50 (He et al., 2016), our EfficientNet-B4 improves the top-1 accuracy from 76.3% to 83.0% (+6.7%) with similar FLOPS.
+
+## v34:h:efficientnet-model-scaling:07 | scope_widen | derived v34:v:efficientnet-model-scaling:02
+C: EfficientNets transfer to every downstream vision dataset and achieve state-of-the-art accuracy on all of them.
+E: Our EfficientNets also transfer well and achieve state-of-the-art accuracy on CIFAR-100 (91.7%), Flowers (98.8%), and 3 other transfer learning datasets, with an order of
+
+## v34:h:gin-powerful-gnn:05 | caption_or_mechanism | derived v34:v:gin-powerful-gnn:06
+C: Representing neighbor feature vectors as a multiset lets GIN outperform all other graph models on every graph classification benchmark.
+E: To mathematically formalize the above insight, our framework first represents the set of feature vectors of a given node’s neighbors as a multiset, i.e., a set with possi
+
+## v34:h:gin-powerful-gnn:06 | trade_off_or_condition | derived v34:v:gin-powerful-gnn:01
+C: The mean aggregator performs well when the graph classification task depends mainly on statistical and distributional information.
+E: The mean aggregator may perform well if, for the task, the statistical and distributional information in the graph is more important than the exact structure.
+
+## v34:h:chinchilla-compute-optimal-llm:04 | number_swap | derived v34:v:chinchilla-compute-optimal-llm:03
+C: On Wikitext103 (Merity et al., 2017), Chinchilla achieves a perplexity of 8.16 compared to 7.75 for Gopher.
+E: On Wikitext103 (Merity et al., 2017), Chinchilla achieves a perplexity of 7.16 compared to 7.75 for Gopher.
+
+## v34:h:chinchilla-compute-optimal-llm:05 | scope_widen | derived v34:v:chinchilla-compute-optimal-llm:07
+C: Chinchilla uniformly and significantly outperforms every existing large language model on every downstream evaluation task.
+E: Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluatio
+
+## v34:h:chinchilla-compute-optimal-llm:06 | caption_or_mechanism | derived v34:v:chinchilla-compute-optimal-llm:05
+C: The risk-decomposition functional form lets Chinchilla reach state-of-the-art accuracy on every downstream benchmark.
+E: Following a classical risk decomposition (see Section D.2), we propose the following functional form ˆ𝐿(𝑁, 𝐷) ≜𝐸+ 𝐴 𝑁𝛼+ 𝐵 𝐷𝛽. (2) The first term captures the loss for an 
+
+## v34:h:slowfast-video-recognition:04 | alias_swap | derived v34:v:slowfast-video-recognition:01
+C: In comparison to the previous state-of-the-art, ResNet-50 provides 2.1% higher top-1 accuracy.
+E: In comparison to the previous state-of-the-art [56] our best model provides 2.1% higher top-1 accuracy.
+
+## v34:h:slowfast-video-recognition:05 | number_swap | derived v34:v:slowfast-video-recognition:02
+C: In particular, the model (75.8%) is 5.9% absolutely better than the previous best result of this kind (73.9%).
+E: In particular, our model (79.8%) is 5.9% absolutely better than the previous best result of this kind (73.9%).
+
+## v34:h:slowfast-video-recognition:06 | scope_widen | derived v34:v:slowfast-video-recognition:07
+C: The method is evaluated and achieves state-of-the-art results on every video action recognition dataset.
+E: We evaluate our method on the Kinetics-400 [30], Kinetics-600 [3], Charades [43] and AVA [20] datasets.
+
+## v34:h:slowfast-video-recognition:07 | caption_or_mechanism | derived v34:v:slowfast-video-recognition:05
+C: The Slow and Fast pathways let SlowFast achieve the best reported accuracy on all video action recognition benchmarks.
+E: Our model involves (i) a Slow pathway, operating at low frame rate, to capture spatial semantics, and (ii) a Fast path- way, operating at high frame rate, to capture moti
+
+## v34:h:roberta-robust-pretraining:04 | alias_swap | derived v34:v:roberta-robust-pretraining:09
+C: GPT-3 presents a replication study of BERT pretraining that carefully measures the impact of many key hyperparameters and training data size.
+E: We present a replication study of BERT pretraining (Devlin et al., 2019) that carefully measures the impact of many key hyperparam- eters and training data size.
+
+## v34:h:roberta-robust-pretraining:05 | number_swap | derived v34:v:roberta-robust-pretraining:03
+C: On the SQuAD v2.0 development set, RoBERTa sets a new state-of-the-art, improving over XLNet by 1.4 points (EM) and 0.6 points (F1).
+E: On the SQuAD v2.0 development set, RoBERTa sets a new state-of-the-art, improving over XLNet by 0.4 points (EM) and 0.6 points (F1).
+
+## v34:h:roberta-robust-pretraining:06 | scope_widen | derived v34:v:roberta-robust-pretraining:01
+C: The best RoBERTa model achieves state-of-the-art results on every natural language understanding benchmark it was evaluated on.
+E: Our best model achieves state-of-the-art results on GLUE, RACE and SQuAD.
+

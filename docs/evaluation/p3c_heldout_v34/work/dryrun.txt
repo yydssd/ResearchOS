@@ -1,0 +1,206 @@
+====================================================================================================
+detr-end-to-end-detection | DETR | computer vision | ECCV 2020 2020
+  [DA] result_sentences         p.10 Even though both Faster R-CNN and DETR are still likely to further improve with longer training, we can conclude that DETR can be 
+  [D-] result_sentences         p.10 The model has 41.3M parameters, achieves 40.6 and 42.0 AP on short and long schedules respectively, and runs at 28 FPS, similarly 
+  [-A] result_sentences         p.9 DETR models achieve comparable results to heavily tuned Faster R-CNN baselines, having lower APS but greatly improved APL.
+  [D-] result_sentences         p.11 Both AP and AP50 improve after every layer, totalling into a very significant +8.2/9.5 AP improvement between the first and the la
+  [DA] result_sentences         p.10 DETR-DC5 with the same number of parameters and similar FLOP count has higher AP, but is still significantly behind in APS too.
+  [--] mechanism_or_caption     p.1 We present a new method that views object detection as a direct set prediction problem.
+  [--] mechanism_or_caption     p.1 Our approach streamlines the detection pipeline, effectively removing the need for many hand-designed compo- nents like a non-maxi
+  [D-] mechanism_or_caption     p.7 The difference with the original trans- former is that our model decodes the N objects in parallel at each decoder layer, while Va
+  [D-] tradeoff_or_conditio     p.8 This modification increases the resolution by a factor of two, thus improving performance for small objects, at the cost of a 16x 
+  [--] tradeoff_or_conditio     p.2 It obtains, however, lower perfor- mances on small objects.
+  [--] scope_statements         p.1 We show that it significantly outperforms com- petitive baselines.
+  [--] scope_statements         p.17 The approach achieves comparable results to an optimized Faster R-CNN baseline on the chal- lenging COCO dataset.
+  [--] own_name_sentences       p.1 To simplify these pipelines, we propose a direct set prediction approach to bypass the surrogate tasks.
+  [--] own_name_sentences       p.4 In our model we are able to remove this hand-crafted process and streamline the detection process by directly predicting the set o
+  [--] own_name_sentences       p.6 We hope that the sim- plicity of our method will attract new researchers to the detection community.
+====================================================================================================
+segformer-semantic-segmentation | SegFormer | computer vision | NeurIPS 2021 2021
+  [DA] result_sentences         p.1 For example, SegFormer-B4 achieves 50.3% mIoU on ADE20K with 64M parameters, being 5× smaller and 2.2% better than the previous be
+  [DA] result_sentences         p.1 Our best model, SegFormer-B5, achieves 84.0% mIoU on Cityscapes validation set and shows excellent zero-shot robustness on Citysca
+  [DA] result_sentences         p.2 On Citysapces, our lightweight model, SegFormer-B0, without accelerated implementations such as TensorRT, yields 71.9% mIoU at 48 
+  [D-] result_sentences         p.2 On ADE20K, this model sets a new state-of-the-art of 51.8% mIoU while being 4 × smaller than SETR.
+  [DA] result_sentences         p.8 As shown, on ADE20K, SegFormer-B0 yields 37.4% mIoU using only 3.8M parameters and 8.4G FLOPs, outperforming all other real-time c
+  [DA] mechanism_or_caption     p.1 SegFormer has two appealing features: 1) SegFormer comprises a novel hierarchically structured Transformer encoder which outputs m
+  [DA] mechanism_or_caption     p.3 As depicted in Figure 2, SegFormer consists of two main modules: (1) a hierarchical Transformer encoder to generate high-resolutio
+  [--] mechanism_or_caption     p.1 The proposed MLP decoder aggregates information from different layers, and thus combining both local attention and global attentio
+  [D-] tradeoff_or_conditio     p.9 One limitation is that although our smallest 3.7M parameters model is smaller than the known CNN’s model, it is unclear whether it
+  [D-] tradeoff_or_conditio     p.7 Moreover, our approach is less sensitive to differences in the test resolution: the accuracy drops 3.3% when using a positional en
+  [DA] scope_statements         p.6 On the other hand, our SegFormer-B5, the largest model, achieves state-of-the-art results on all three datasets, showing the poten
+  [DA] scope_statements         p.1 SegFormer achieves a new state-of-the-art 51.0% mIoU while being significantly more efficient than previous methods.
+  [--] own_name_sentences       p.2 In contrast to previous methods, our framework redesigns both the encoder and the decoder.
+  [--] own_name_sentences       p.2 Second, we propose a lightweight MLP decoder where the key idea is to take advantage of the Transformer-induced features where the
+  [--] own_name_sentences       p.2 Moreover, our approach is significantly more robust to common corruptions and perturbations than existing methods, therefore being
+====================================================================================================
+vits-end-to-end-tts | VITS | speech synthesis | ICML 2021 2021
+  [D-] result_sentences         p.6 Removing the normalizing flow in the prior encoder results in a 1.52 MOS decrease from the baseline, demonstrating that the prior 
+  [DA] result_sentences         p.6 Replacing the linear-scale spectrogram for posterior input with the mel-spectrogram results in a quality degradation (-0.19 MOS), 
+  [DA] result_sentences         p.8 Model Speed (kHz) Real-time Glow-TTS + HiFi-GAN 606.05 ×27.48 VITS 1480.15 ×67.12 VITS (DDP) 2005.03 ×90.93 Recently, single-stage
+  [D-] result_sentences         p.14 Our model achieved -0.106 and -0.270 CMOS on the LJ Speech and the VCTK datasets, respectively, as in Table 5.
+  [D-] result_sentences         p.5 The LJ Speech dataset consists of 13,100 short audio clips of a single speaker with a total length of approximately 24 hours.
+  [--] mechanism_or_caption     p.1 Our method adopts variational inference aug- mented with normalizing flows and an adversarial training process, which improves the
+  [--] mechanism_or_caption     p.4 Model Architecture The overall architecture of the proposed model consists of a posterior encoder, prior encoder, decoder, discrim
+  [--] mechanism_or_caption     p.4 PRIOR ENCODER The prior encoder consists of a text encoder that processes the input phonemes ctext and a normalizing flow fθ that 
+  [--] tradeoff_or_conditio     p.7 Note that Glow-TTS could increase the diversity of pitch by increasing the standard deviation of the prior distribution, but on th
+  [D-] tradeoff_or_conditio     p.2 In practice, we do not upsam- ple the whole latent variables z but use partial sequences as an input for the decoder, which is the
+  [-A] scope_statements         p.6 VITS outper- forms other TTS systems and achieves a similar MOS to that of ground truth.
+  [--] scope_statements         p.8 Our experimental results show that our method outperforms two-stage TTS systems and achieves close to human quality.
+  [--] own_name_sentences       p.1 In this work, we present a parallel end- to-end TTS method that generates more natu- ral sounding audio than current two-stage mod
+  [--] own_name_sentences       p.1 With the uncertainty modeling over latent variables and the stochastic duration predictor, our method ex- presses the natural one-
+  [--] own_name_sentences       p.7 Since our model does not require modules for generating predefined intermediate representations, its sampling effi- ciency and spe
+====================================================================================================
+diffusion-policy-visuomotor | Diffusion Policy | robotics | RSS 2023 (extended journal version, IJRR 2024) 2023
+  [DA] result_sentences         p.1 We benchmark Diffusion Policy across 15 different tasks from 4 different robot manipulation benchmarks and find that it consistent
+  [DA] result_sentences         p.6 We found Diffusion Policy to consistently outperform the prior state-of-the-art on all of the tested benchmarks, with an average s
+  [DA] result_sentences         p.8 We find that Diffusion Policy copes well with this type of multimodality; it outperforms baselines on both tasks by a large margin
+  [D-] result_sentences         p.8 This is especially true for the CLIP-trained ViT-B/16, which reaches 98% success rate with only 50 epochs of training.
+  [D-] result_sentences         p.10 Diffusion policy is able to complete this task with 90% success rate over 20 trials.
+  [--] mechanism_or_caption     p.2 This design allows the policy to continuously re-plan its action in a closed-loop manner while maintaining temporal action consist
+  [D-] mechanism_or_caption     p.4 Time-series diffusion transformer To reduce the over- smoothing effect in CNN models Tancik et al. (2020), we introduce a novel tr
+  [--] mechanism_or_caption     p.3 This formulation allows the model to predict actions conditioned on observations without the cost of inferring future states, spee
+  [--] tradeoff_or_conditio     p.4 If performance is low due to task complexity or high-rate action changes, then the Time-series Diffusion Transformer formulation c
+  [--] tradeoff_or_conditio     p.13 Second, diffusion policy has higher computational costs and inference latency compared to simpler methods like LSTM-GMM.
+  [DA] scope_statements         p.8 5.3 Key Findings Diffusion Policy outperforms alternative methods on all tasks and variants, with both state and vision observatio
+  [D-] scope_statements         p.13 Through a comprehensive evaluation of 15 tasks in simulation and the real world, we demonstrate that diffusion-based visuomotor po
+  [--] own_name_sentences       p.2 We propose a new transformer-based diffusion network that minimizes the over-smoothing effects of typical CNN-based models and ach
+  [--] own_name_sentences       p.4 Third, we removed inpainting-based goal state conditioning due to incompatibility with our framework utilizing a receding predicti
+  [--] own_name_sentences       p.13 To construct effective visuomotor control policies, we propose to combine DDPM’s ability to predict high-dimensional action squenc
+====================================================================================================
+lightgcn-graph-rec | LightGCN | recommender systems | SIGIR 2020 2020
+  [D-] result_sentences         p.1 Such simple, linear, and neat model is much easier to implement and train, exhibiting substantial improvements (about 16.0% relati
+  [DA] result_sentences         p.6 For example, on Gowalla the highest recall reported in the NGCF paper is 0.1570, while our LightGCN can reach 0.1830 under the 4-l
+  [DA] result_sentences         p.6 On average, the recall improvement on the three datasets is 16.52% and the ndcg improvement is 16.87%, which are rather significan
+  [-A] result_sentences         p.7 We can see that LightGCN consistently outperforms other methods on all three datasets, demonstrating its high effectiveness with s
+  [D-] result_sentences         p.6 Dataset User # Item # Interaction # Density Gowalla 29, 858 40, 981 1, 027, 370 0.00084 Yelp2018 31, 668 38, 048 1, 561, 406 0.001
+  [--] mechanism_or_caption     p.3 To achieve this, it performs graph convolution iteratively, i.e., aggregating the features of neighbors as the new representation 
+  [DA] mechanism_or_caption     p.4 The graph convolution operation (a.k.a., propagation rule [39]) in LightGCN is defined as: e(k+1) u = X i ∈Nu 1 p |Nu | p |Ni | e(
+  [--] mechanism_or_caption     p.5 However, as we have shown before, this is redundant due to the weighted sum of different layers.
+  [D-] tradeoff_or_conditio     p.2 In such a case, given the ID embedding as the input, performing multiple layers of nonlinear feature transformation — which is the
+  [-A] tradeoff_or_conditio     p.8 This indicates that smoothing a node’s embedding with its first-order and second- order neighbors is very useful for CF, but will 
+  [-A] scope_statements         p.6 The main observations are as follows: • In all cases, LightGCN outperforms NGCF by a large margin.
+  [DA] scope_statements         p.9 While for CF accuracy, LightGCN outperforms GCN by a large margin (over 15% improvement over NGCF).
+  [--] own_name_sentences       p.1 In this work, we aim to simplify the design of GCN to make it more concise and appropriate for recommendation.
+  [--] own_name_sentences       p.3 Driven by these findings, we set the goal of developing a light yet effective model by including the most essential ingredients of
+  [--] own_name_sentences       p.2 Specifically, after associating each user (item) with an ID embedding, we propagate the embeddings on the user-item interaction gr
+====================================================================================================
+patchcore-industrial-anomaly | PatchCore | industrial anomaly detection | CVPR 2022 2021
+  [DA] result_sentences         p.1 On the challenging, widely used MVTec AD benchmark PatchCore achieves an image-level anomaly detection AUROC score of up to 99.6%,
+  [D-] result_sentences         p.2 It achieves state-of-the-art image-level detection scores on MVTec AD and MTD, with nearly perfect scores on MVTec AD (up to AUROC
+  [D-] result_sentences         p.6 Please note, that a reduc- tion from an error of 2.1% (PaDiM) to 0.9% for Patch- Core−25% means a reduction of the error by 57%.
+  [DA] result_sentences         p.6 In addition, PatchCore achieves state-of-the-art anomaly segmentation, both measured by pixelwise AUROC (Table 2, 98.1 ver- sus 97
+  [D-] result_sentences         p.8 Compared to image-level memory approaches in [10], we find matching localization and detection performance with only 5/1 nominal s
+  [-A] mechanism_or_caption     p.2 The usage of mid-level network patch features allows PatchCore to operate with minimal bias to- wards ImageNet classes on a high r
+  [--] mechanism_or_caption     p.4 Nominal samples are broken down into a memory bank of neighbourhood-aware patch-level features.
+  [--] mechanism_or_caption     p.4 For reduced redundancy and inference time, this memory bank is downsampled via greedy coreset subsampling.
+  [D-] tradeoff_or_conditio     p.7 More global context can also be achieved by moving down the network hierarchy (see e.g. [10, 14]), however at the cost of reduced 
+  [-A] tradeoff_or_conditio     p.13 However, as PatchCore outperforms adaptive methods, such adaptation would show most promise operating alongside pretraining-based 
+  [D-] scope_statements         p.2 Relying on the fact that an image can be already classified as anomalous as soon as a single patch is anomalous [14, 56], Patch- C
+  [--] scope_statements         p.8 The result is a state-of-the-art cold-start image anomaly detection and lo- calization system with low computational cost on indus
+  [D-] own_name_sentences       p.1 Some ex- amples from the MVTec AD benchmark along with results from our proposed method are shown in Figure 1.
+  [--] own_name_sentences       p.3 We thus propose to use a memory bank M of patch-level features comprising intermediate or mid-level feature repre- sentations to m
+  [--] own_name_sentences       p.3 We make use of an efficient patch-feature memory bank equally accessible to all patches evaluated at test time, whereas PaDiM limi
+====================================================================================================
+hrnet-high-resolution-pose | HRNet | computer vision | CVPR 2019 2019
+  [DA] result_sentences         p.6 On the other hand, our small net- work, HRNet-W32, achieves an AP of 74.9.
+  [DA] result_sentences         p.6 Considering the input size 384 × 288, our HRNet-W32 and HRNet-W48, get the 75.8 and 76.3 AP, which have 1.4 and 1.2 improvements c
+  [DA] result_sentences         p.6 In comparison to the SimpleBaseline [72] that uses ResNet-152 as the backbone, our HRNet-W32 and HRNet- W48 attain 1.5 and 2.0 poi
+  [DA] result_sentences         p.6 Our HRNet-W32 achieves a 92.3 PKCh@0.5 score, and outperforms the stacked hourglass approach [40] and its extensions [58, 14, 77, 
+  [DA] result_sentences         p.7 Our big network - HRNet-W48 achieves the su- perior result, a 74.9 mAP score and a 57.9 MOTA score.
+  [--] mechanism_or_caption     p.4 We introduce exchange units across parallel subnetworks such that each subnetwork re- peatedly receives the information from other
+  [D-] mechanism_or_caption     p.4 The first stage contains 4 residual units where each unit, the same to the ResNet-50, is formed by a bottleneck with the width 64,
+  [D-] mechanism_or_caption     p.4 One exchange block con- tains 4 residual units where each unit contains two 3 × 3 convolutions in each resolution and an exchange 
+  [--] tradeoff_or_conditio     p.8 This implies that our ap- proach is more advantageous in the real applications where the computation cost is also an important fac
+  [DA] tradeoff_or_conditio     p.8 The variant achieves an AP of 72.5, which is lower than the 73.4 AP of our small net, HRNet-W32.
+  [--] scope_statements         p.6 Our approach is significantly better than bottom-up approaches.
+  [D-] scope_statements         p.9 Our models can achieve comparable performance as those networks specifically designed for image classifi- cation, such as ResNet [
+  [--] own_name_sentences       p.2 Thus, our approach is able to main- tain the high resolution instead of recovering the resolu- tion through a low-to-high process,
+  [D-] own_name_sentences       p.3 Our approach repeats multi-scale fusion, which is partially in- spired by deep fusion and its extensions [67, 73, 59, 80, 82].
+  [D-] own_name_sentences       p.4 We train our model on COCO train2017 dataset, in- cluding 57K images and 150K person instances.
+====================================================================================================
+efficientnet-model-scaling | EfficientNet | computer vision | ICML 2019 2019
+  [DA] result_sentences         p.1 In particular, our EfficientNet-B7 achieves state-of-the-art 84.3% top-1 accuracy on ImageNet, while being 8.4x smaller and 6.1x f
+  [DA] result_sentences         p.1 Our EfficientNets also transfer well and achieve state-of-the-art accuracy on CIFAR-100 (91.7%), Flowers (98.8%), and 3 other tran
+  [DA] result_sentences         p.2 Compared to the widely used ResNet-50 (He et al., 2016), our EfficientNet-B4 improves the top-1 accuracy from 76.3% to 83.0% (+6.7
+  [DA] result_sentences         p.7 For example, our EfficientNet-B3 achieves higher accuracy than ResNeXt- 101 (Xie et al., 2017) using 18x fewer FLOPS.
+  [DA] result_sentences         p.7 In particular, our EfficientNet-B7 achieves 84.3% top1 accuracy with 66M parameters and 37B FLOPS, being more accurate but 8.4x sm
+  [D-] mechanism_or_caption     p.5 In this paper, we propose a new compound scaling method, which use a compound coefficient φ to uniformly scales network width, dep
+  [--] mechanism_or_caption     p.2 Intuitively, the compound scaling method makes sense be- cause if the input image is bigger, then the network needs more layers to
+  [D-] mechanism_or_caption     p.5 Notably, the FLOPS of a regular convolution op is proportional to d, w2, r2, i.e., doubling network depth will double FLOPS, but d
+  [--] tradeoff_or_conditio     p.4 However, extremely wide but shallow networks tend to have difficul- ties in capturing higher level features.
+  [--] tradeoff_or_conditio     p.5 Notably, it is possible to achieve even better performance by searching for α, β, γ directly around a large model, but the search 
+  [DA] scope_statements         p.2 Figure 1 summarizes the ImageNet perfor- mance, where our EfficientNets significantly outperform other ConvNets.
+  [-A] scope_statements         p.9 Powered by this compound scaling method, we demonstrate that a mobile- size EfficientNet model can be scaled up very effectively, 
+  [--] own_name_sentences       p.1 Based on this observation, we propose a new scaling method that uniformly scales all dimensions of depth/width/resolution using a 
+  [D-] own_name_sentences       p.5 Our method solves this issue by only doing search once on the small baseline network (step 1), and then use the same scaling coeff
+  [--] own_name_sentences       p.9 To address this issue, we propose a simple and highly effective compound scaling method, which enables us to easily scale up a bas
+====================================================================================================
+gin-powerful-gnn | GIN | graph machine learning | ICLR 2019 2018
+  [DA] result_sentences         p.10 SUM–MLP (GIN-0) 75.1 ± 5.1 52.3 ± 2.8 92.4 ± 2.5 57.5 ± 1.5 80.2 ± 1.9 89.4 ± 5.6 76.2 ± 2.8 64.6 ± 7.0 82.7 ± 1.7
+  [D-] result_sentences         p.10 MEAN–MLP 73.7 ± 3.7 52.3 ± 3.1 50.0 ± 0.0 20.0 ± 0.0 79.2 ± 2.3 83.5 ± 6.3 75.5 ± 3.4 66.6 ± 6.9 80.9 ± 1.8
+  [D-] result_sentences         p.10 Even if node degrees are provided as input features, mean-based GNNs perform much worse than sum-based GNNs (the accuracy of the G
+  [DA] result_sentences         p.10 First, GINs, especially GIN-0, outperform (or achieve comparable performance as) the less powerful GNN variants on all the 9 datas
+  [D-] result_sentences         p.10 # graphs 1000 1500 2000 5000 5000 188 1113 344 4110
+  [D-] mechanism_or_caption     p.2 Our framework is inspired by the close connection between GNNs and the Weisfeiler-Lehman (WL) graph isomorphism test (Weisfeiler &
+  [--] mechanism_or_caption     p.2 To mathematically formalize the above insight, our framework first represents the set of feature vectors of a given node’s neighbo
+  [--] mechanism_or_caption     p.5 For graph classification tasks we propose the following “readout” function that, given embeddings of individual nodes, produces th
+  [--] tradeoff_or_conditio     p.7 Thus, the mean captures the distribution (proportions) of elements in a multiset, but not the exact multiset.
+  [--] tradeoff_or_conditio     p.7 The mean aggregator may perform well if, for the task, the statistical and distributional information in the graph is more importa
+  [--] scope_statements         p.1 We empirically validate our theoretical findings on a number of graph classification benchmarks, and demonstrate that our model ac
+  [--] scope_statements         p.8 In contrast, our results above provide a general framework for analyzing and characterizing the expressive power of a broad class 
+  [--] own_name_sentences       p.1 Here, we present a theoretical framework for analyzing the expressive power of GNNs to capture different graph structures.
+  [--] own_name_sentences       p.1 Our results characterize the discriminative power of popular GNN variants, such as Graph Convolutional Networks and GraphSAGE, and
+  [D-] own_name_sentences       p.3 3 THEORETICAL FRAMEWORK: OVERVIEW We start with an overview of our framework for analyzing the expressive power of GNNs.
+====================================================================================================
+chinchilla-compute-optimal-llm | Chinchilla | large language models | NeurIPS 2022 2022
+  [D-] result_sentences         p.1 By training over 400 language models ranging from 70 million to over 16 billion parameters on 5 to 500 billion tokens, we find tha
+  [DA] result_sentences         p.1 As a highlight, Chinchilla reaches a state-of-the-art average accuracy of 67.5% on the MMLU benchmark, greater than a 7% improveme
+  [DA] result_sentences         p.10 On Wikitext103 (Merity et al., 2017), Chinchilla achieves a perplexity of 7.16 compared to 7.75 for Gopher.
+  [DA] result_sentences         p.11 On this benchmark, Chinchilla significantly outperforms Gopher despite being much smaller, with an average accuracy of 67.6% (impr
+  [DA] result_sentences         p.11 Reading comprehension On the final word prediction dataset LAMBADA (Paperno et al., 2016), Chinchilla achieves 77.4% accuracy, com
+  [D-] mechanism_or_caption     p.6 Following a classical risk decomposition (see Section D.2), we propose the following functional form ˆ𝐿(𝑁, 𝐷) ≜𝐸+ 𝐴 𝑁𝛼+ 𝐵 𝐷𝛽. (2) 
+  [D-] mechanism_or_caption     p.5 Approach 2: IsoFLOP profiles In our second approach we vary the model size5 for a fixed set of 9 different training FLOP counts6 (
+  [D-] mechanism_or_caption     p.9 The feed-forward size is always set to 4 × dmodel.
+  [--] tradeoff_or_conditio     p.15 Whilst our method allows us to make predictions on how to scale large models when given additional compute, there are several limi
+  [-A] tradeoff_or_conditio     p.15 Due to the cost of training large models, we only have two comparable training runs at large scale (Chinchilla and Gopher), and we
+  [DA] scope_statements         p.1 Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) 
+  [DA] scope_statements         p.15 We directly test this hypothesis by training Chinchilla, a 70B parameter model, and show that it outperforms Gopher and even large
+  [D-] own_name_sentences       p.2 Our approach leads to considerably different results than that of Kaplan et al. (2020).
+  [D-] own_name_sentences       p.2 We highlight our results in Figure 1 and how our approaches differ in Section 2.
+  [D-] own_name_sentences       p.15 We propose three predictive approaches towards optimally setting model size and training dura- tion, based on the outcome of over 
+====================================================================================================
+slowfast-video-recognition | SlowFast | video understanding | ICCV 2019 2018
+  [D-] result_sentences         p.4 In comparison to the previous state-of-the-art [56] our best model provides 2.1% higher top-1 accuracy.
+  [D-] result_sentences         p.4 In particular, our model (79.8%) is 5.9% absolutely better than the previous best result of this kind (73.9%).
+  [DA] result_sentences         p.5 SlowFast increases over this baseline by 3.1 mAP (to 42.1), while the extra NL leads to an additional 0.4 mAP.
+  [D-] result_sentences         p.6 The default instantiations of the Slow and Fast path- way are very lightweight with only 27.3 and 6.4 GFLOPs, 32.4M and 0.53M para
+  [D-] result_sentences         p.8 Our method improves massively by 5.2 mAP (relative 28%) from 19.0 to 24.2.
+  [--] mechanism_or_caption     p.1 Our model involves (i) a Slow pathway, operating at low frame rate, to capture spatial semantics, and (ii) a Fast path- way, opera
+  [D-] mechanism_or_caption     p.3 In a nutshell, our Fast pathway is a convolutional network analogous to the Slow pathway, but has a ratio of β (β < 1) channels of
+  [--] mechanism_or_caption     p.3 Our Fast pathway not only has a high input resolution, but also pursues high- resolution features throughout the network hierarchy
+  [D-] tradeoff_or_conditio     p.4 Our cost per spacetime view can be low (e.g., 36.1 GFLOPs), while still being accurate.
+  [-A] tradeoff_or_conditio     p.5 It is seen that doubling the num- ber of frames in the Slow pathway increases performance (vertical axis) at double computational 
+  [D-] scope_statements         p.2 We evaluate our method on the Kinetics-400 [30], Kinetics-600 [3], Charades [43] and AVA [20] datasets.
+  [--] scope_statements         p.8 It achieves state-of-the-art accuracy for video ac- tion classification and detection.
+  [--] own_name_sentences       p.2 By treating the raw video at different temporal rates, our method allows the two pathways to have their own expertise on video mod
+  [--] own_name_sentences       p.2 Our method does not compute optical flow, and therefore, our models are learned end-to-end from the raw data.
+  [--] own_name_sentences       p.4 Experiments: Action Classification We evaluate our approach on four video recognition datasets using standard evaluation protocols
+====================================================================================================
+roberta-robust-pretraining | RoBERTa | natural language processing | ICML 2019 (arXiv preprint) 2019
+  [D-] result_sentences         p.1 When trained for longer over additional data, our model achieves a score of 88.5 on the public GLUE leaderboard, matching the 88.4
+  [D-] result_sentences         p.1 Our model establishes a new state-of-the-art on 4/9 of the GLUE tasks: MNLI, QNLI, RTE and STS-B.
+  [DA] result_sentences         p.9 On the SQuAD v2.0 development set, RoBERTa sets a new state-of-the-art, improving over XLNet by 0.4 points (EM) and 0.6 points (F1
+  [DA] result_sentences         p.7 We ob- serve further improvements in performance across all downstream tasks, validating the importance of data size and diversity
+  [D-] result_sentences         p.3 We consider five English-language corpora of varying sizes and domains, totaling over 160GB of uncompressed text.
+  [D-] mechanism_or_caption     p.2 BERT uni- formly selects 15% of the input tokens for possi- ble replacement.
+  [D-] mechanism_or_caption     p.2 Of the selected tokens, 80% are replaced with [MASK], 10% are left unchanged, and 10% are replaced by a randomly selected vo- cabu
+  [--] mechanism_or_caption     p.3 We additionally found training to be very sensitive to the Adam epsilon term, and in some cases we obtained better performance or 
+  [--] tradeoff_or_conditio     p.1 Training is computationally expensive, limiting the amount of tuning that can be done, and is often done with private training dat
+  [--] tradeoff_or_conditio     p.5 However, because the DOC-SENTENCES format results in variable batch sizes, we use FULL- SENTENCES in the remainder of our experime
+  [--] scope_statements         p.1 Our best model achieves state-of-the-art results on GLUE, RACE and SQuAD.
+  [-A] scope_statements         p.8 Crucially, RoBERTa uses the same masked language modeling pretrain- ing objective and architecture as BERTLARGE, yet consistently 
+  [D-] own_name_sentences       p.1 We present a replication study of BERT pretraining (Devlin et al., 2019) that carefully measures the impact of many key hyperparam
+  [D-] own_name_sentences       p.2 We release our model, pretraining and fine-tuning code imple- mented in PyTorch (Paszke et al., 2017).
+  [D-] own_name_sentences       p.7 We pretrain our model using 1024 V100 GPUs for approximately one day.
+
+FAILURES: 0

@@ -1,0 +1,439 @@
+### HB-001 | ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction | p.1
+CLAIM: ColBERTv2 establishes state-of-the-art quality on every retrieval benchmark, both inside and outside its training domain.
+EVID: We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6–10×.
+CTX: … ColBERTv2, a retriever that couples an aggressive residual compres- sion mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by 6–10×. 1 Introduction Neural information retrieval (IR) has quickly domi- nated the search landscape over the past 2–3 years, dramatically advancing not only passage and doc- ument search (Nogueira and Cho,…
+
+### HB-002 | StarCoder: may the source be with you! | p.3
+CLAIM: StarCoder covers every programming language in The Stack, all 384 of them, with state-of-the-art quality.
+EVID: The Stack consists of 6.4 TB of permissively licensed source code in 384 programming languages, and includes 54 GB of GitHub issues and repository-level metadata in the v1.2 version of the dataset.
+CTX: … members from diverse academic institutes and industry labs. The Stack (Kocetkov et al., 2022) is a publicly available pre-training dataset for Code LLMs with a transparent data governance framework. The Stack consists of 6.4 TB of permissively licensed source code in 384 programming languages, and includes 54 GB of GitHub issues and repository-level metadata in the v1.2 version of the dataset. The dataset comes with “Am I in The Stack”, a governance tool for developers to check whether their source code is part of the dataset, and an opt-out process for those who wish to have their code re…
+
+### HB-003 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation | p.1
+CLAIM: Momentum distillation is a self-training method that learns from pseudo-targets produced by a momentum model, improving learning from noisy web data.
+EVID: To improve learning from noisy web data, we propose momentum distillation, a self-training method which learns from pseudo-targets produced by a momentum model.
+CTX: …odal attention, which enables more grounded vision and language representation learning. Unlike most existing methods, our method does not require bounding box annotations nor high-resolution images. To improve learning from noisy web data, we propose momentum distillation, a self-training method which learns from pseudo-targets produced by a momentum model. We provide a theoretical analysis of ALBEF from a mutual information maximization perspective, showing that different training tasks can be interpreted as different ways to generate views for an imag…
+
+### HB-004 | Denoising Diffusion Probabilistic Models | p.4
+CLAIM: DDPM's complete sampling procedure resembles Langevin dynamics with epsilon_theta as a learned gradient of the data density.
+EVID: The complete sampling procedure, Algorithm 2, resembles Langevin dynamics with ϵθ as a learned gradient of the data density.
+CTX: …√1 −¯αt ϵθ(xt, t)  (11) where ϵθ is a function approximator intended to predict ϵ from xt. To sample xt−1 ∼pθ(xt−1|xt) is to compute xt−1 = 1 √αt  xt − βt √1−¯αt ϵθ(xt, t)  +σtz, where z ∼N(0, I). The complete sampling procedure, Algorithm 2, resembles Langevin dynamics with ϵθ as a learned gradient of the data density. Furthermore, with the parameterization (11), Eq. (10) simplifies to: Ex0,ϵ  β2 t 2σ2 t αt(1 −¯αt) ϵ −ϵθ(√¯αtx0 + √ 1 −¯αtϵ, t) 2 (12) which resembles denoising score matching over multiple noise sc…
+
+### HB-005 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation | p.1
+CLAIM: ALBEF's detector-free design removes the annotation and compute costs of object detectors without any trade-off in downstream accuracy.
+EVID: While effective, this VLP framework suffers from several key limitations: (1) The image features and the word token embeddings reside in their own spaces, which makes it challenging for the multimodal encoder to learn to model their interactions; (2) The object detector is both annotation-expensive and compute-expensive, because it requires bounding box annotations during pre-training, and high- resolution (e.g.
+CTX: …e features with word tokens. The multimodal encoder is trained to solve tasks that require joint understanding of image and text, such as masked language modeling (MLM) and image-text matching (ITM). While effective, this VLP framework suffers from several key limitations: (1) The image features and the word token embeddings reside in their own spaces, which makes it challenging for the multimodal encoder to learn to model their interactions; (2) The object detector is both annotation-expensive and compute-expensive, because it requires bounding box annotations during pre-training, and high- resolution (e.g. 600×1000) images during inference; (3) The widely used image-text datasets [4, 5] are collected from the web and are inherently noisy, and existing pre-training objectives such as MLM may overfit to …
+
+### HB-006 | Conformer: Convolution-augmented Transformer for Speech Recognition | p.1
+CLAIM: Conformer's small 10M-parameter model achieves competitive 2.7%/6.3% WER.
+EVID: We also observe competitive performance of 2.7%/6.3% with a small model of only 10M parameters.
+CTX: …te-of-the-art accuracies. On the widely used LibriSpeech benchmark, our model achieves WER of 2.1%/4.3% without using a language model and 1.9%/3.9% with an external language model on test/testother. We also observe competitive performance of 2.7%/6.3% with a small model of only 10M parameters. Index Terms: speech recognition, attention, convolutional neu- ral networks, transformer, end-to-end 1. Introduction End-to-end automatic speech recognition (ASR) systems based on neural networks hav…
+
+### HB-007 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation | p.1
+CLAIM: Unlike most existing methods, ALBEF requires neither bounding-box annotations nor high-resolution images.
+EVID: Unlike most existing methods, our method does not require bounding box annotations nor high-resolution images.
+CTX: …oduce a contrastive loss to ALign the image and text representations BEfore Fusing (ALBEF) them through cross-modal attention, which enables more grounded vision and language representation learning. Unlike most existing methods, our method does not require bounding box annotations nor high-resolution images. To improve learning from noisy web data, we propose momentum distillation, a self-training method which learns from pseudo-targets produced by a momentum model. We provide a theoretical analysis of A…
+
+### HB-008 | wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations | p.6
+CLAIM: With an order of magnitude less labeled data (10h), the LARGE model achieves 3.2/6.1 WER, a 24%/29% relative error reduction over iterative self-training.
+EVID: When the LARGE model uses an order of magnitude less labeled data (10h labeled), then it still achieves WER 3.2/6.1, an error reduction of 24%/29% relative to iterative self-training.
+CTX: …100 hour subset of Librispeech, their method achieves WER 4.2/8.6 on test-clean/other which compares to WER 2.3/5.0 with the LARGE model in a like for like setup, a relative WER reduction of 45%/42%. When the LARGE model uses an order of magnitude less labeled data (10h labeled), then it still achieves WER 3.2/6.1, an error reduction of 24%/29% relative to iterative self-training. Using only a single hour of labeled data, the same model achieves WER 3.9/7.6 which improves on both test-clean and test-other by 7%/12% - with two orders of magnitude less labeled data. We note that…
+
+### HB-009 | ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction | p.5
+CLAIM: To reduce memory consumption, ColBERTv2 applies k-means clustering to embeddings from a sample of passages proportional to the square root of the collection size.
+EVID: To reduce memory consumption, we apply k-means clustering to the embeddings produced by invoking our BERT encoder over only a sample of all passages, proportional to the square root of the collection size, an approach we found to perform well in practice.
+CTX: …n the corpus works well empirically.3 Khattab and Zaharia (2020) only clustered the vec- tors after computing the representations of all pas- sages, but doing so requires storing them uncom- pressed. To reduce memory consumption, we apply k-means clustering to the embeddings produced by invoking our BERT encoder over only a sample of all passages, proportional to the square root of the collection size, an approach we found to perform well in practice. Passage Encoding. Having selected the cen- troids, we encode every passage in the corpus. This entails invoking the BERT encoder and compress- ing the output embeddings as described in §3.3, assignin…
+
+### HB-010 | ByteTrack: Multi-Object Tracking by Associating Every Detection Box | p.1
+CLAIM: ByteTrack achieves 80.3 MOTA, 77.3 IDF1, and 63.1 HOTA on the MOT17 test set at 30 FPS on a single V100 GPU.
+EVID: For the first time, we achieve 80.3 MOTA, 77.3 IDF1 and 63.1 HOTA on the test set of MOT17 with 30 FPS running speed on a single V100 GPU.
+CTX: …our method achieves consistent improvement on IDF1 score ranging from 1 to 10 points. To put forwards the state-of-the- art performance of MOT, we design a simple and strong tracker, named ByteTrack. For the first time, we achieve 80.3 MOTA, 77.3 IDF1 and 63.1 HOTA on the test set of MOT17 with 30 FPS running speed on a single V100 GPU. ByteTrack also achieves state-of-the-art performance on MOT20, HiEve and BDD100K tracking benchmarks. The source code, pre-trained models with deploy versions and tutorials of applying to other track…
+
+### HB-011 | ByteTrack: Multi-Object Tracking by Associating Every Detection Box | p.6
+CLAIM: The detection score threshold tau_high is a sensitive hyperparameter that needs careful tuning in multi-object tracking.
+EVID: The detection score threshold τhigh is a sensitive hyper-parameter and needs to be carefully tuned in the task of multi-object track- ing.
+CTX: …, DeepSORT and MOTDT. Thus, we do not use Kalman filter on BDD100K. Additional off-the-shelf Re- ID models greatly improve the performance of BYTE on BDD100K. Robustness to detection score threshold. The detection score threshold τhigh is a sensitive hyper-parameter and needs to be carefully tuned in the task of multi-object track- ing. We change it from 0.2 to 0.8 and compare the MOTA Figure 4. Comparison of the number of TPs and FPs in all low score detection boxes and the low score tracked boxes obtained by BYTE. The results are …
+
+### HB-012 | wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations | p.1
+CLAIM: Using all labeled LibriSpeech data, wav2vec 2.0 achieves 1.8/3.3 WER on test-clean/test-other.
+EVID: Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets.
+CTX: …e being conceptually simpler. wav2vec 2.0 masks the speech input in the latent space and solves a contrastive task defined over a quantization of the latent representations which are jointly learned. Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets. When lowering the amount of labeled data to one hour, wav2vec 2.0 outperforms the previous state of the art on the 100 hour subset while using 100 times less labeled data. Using just ten minutes of l…
+
+### HB-013 | ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction | p.15
+CLAIM: On the NQ dev set, using 2-bit compression for retrieval lowers ColBERT-QA's success@5 from 75.3% to 74.3% and its answer exact match from 47.9% to 47.7%, while success@20 stays essentially unchanged (84.3% to 84.2%).
+EVID: On the NQ dev set, ColBERT-QA’s suc- cess@5 (success@20) dropped only marginally from 75.3% (84.3%) to 74.3% (84.2%) and its downstream Open-QA answer exact match dropped from 47.9% to 47.7%, when using 2-bit compression for retrieval and using the same check- points of ColBERT-QA otherwise.
+CTX: …stream tasks, namely, ColBERT-QA (Khat- tab et al., 2021b) for the NaturalQuestions open- domain QA task, and Baleen (Khattab et al., 2021a) for multi-hop reasoning on HoVer for claim verifi- cation. On the NQ dev set, ColBERT-QA’s suc- cess@5 (success@20) dropped only marginally from 75.3% (84.3%) to 74.3% (84.2%) and its downstream Open-QA answer exact match dropped from 47.9% to 47.7%, when using 2-bit compression for retrieval and using the same check- points of ColBERT-QA otherwise. 7We contrast this with an early implementation of com- pression for ColBERT, which used binary representations as in BPR (Yamada et al., 2021a) without residual centroids, and achieves 34.8% (35.7%) …
+
+### HB-014 | ByteTrack: Multi-Object Tracking by Associating Every Detection Box | p.6
+CLAIM: ByteTrack is more robust to the detection score threshold than SORT, allowing a fixed threshold to be used across sequences.
+EVID: The detection score threshold τhigh is a sensitive hyper-parameter and needs to be carefully tuned in the task of multi-object track- ing.
+CTX: …, DeepSORT and MOTDT. Thus, we do not use Kalman filter on BDD100K. Additional off-the-shelf Re- ID models greatly improve the performance of BYTE on BDD100K. Robustness to detection score threshold. The detection score threshold τhigh is a sensitive hyper-parameter and needs to be carefully tuned in the task of multi-object track- ing. We change it from 0.2 to 0.8 and compare the MOTA Figure 4. Comparison of the number of TPs and FPs in all low score detection boxes and the low score tracked boxes obtained by BYTE. The results are …
+
+### HB-015 | Conformer: Convolution-augmented Transformer for Speech Recognition | p.1
+CLAIM: On LibriSpeech test-clean/test-other, Conformer achieves 2.1%/4.3% WER without a language model and 1.9%/3.9% with an external language model.
+EVID: On the widely used LibriSpeech benchmark, our model achieves WER of 2.1%/4.3% without using a language model and 1.9%/3.9% with an external language model on test/testother.
+CTX: …e convolution-augmented trans- former for speech recognition, named Conformer. Conformer significantly outperforms the previous Transformer and CNN based models achieving state-of-the-art accuracies. On the widely used LibriSpeech benchmark, our model achieves WER of 2.1%/4.3% without using a language model and 1.9%/3.9% with an external language model on test/testother. We also observe competitive performance of 2.7%/6.3% with a small model of only 10M parameters. Index Terms: speech recognition, attention, convolutional neu- ral networks, transformer, end-to-end 1.…
+
+### HB-016 | Mask R-CNN | p.1
+CLAIM: Mask R-CNN outperforms every existing segmentation model on every COCO task and on all other benchmarks.
+EVID: With- out bells and whistles, Mask R-CNN outperforms all ex- isting, single-model entries on every task, including the COCO 2016 challenge winners.
+CTX: …n poses in the same framework. We show top results in all three tracks of the COCO suite of challenges, including instance segmentation, bounding- box object detection, and person keypoint detection. With- out bells and whistles, Mask R-CNN outperforms all ex- isting, single-model entries on every task, including the COCO 2016 challenge winners. We hope our simple and effective approach will serve as a solid baseline and help ease future research in instance-level recognition. Code has been made available at: https://github.com/ facebookrese…
+
+### HB-017 | Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer | p.40
+CLAIM: On SuperGLUE, T5 improves the state of the art from an average score of 84.6 to 88.9.
+EVID: For SuperGLUE, we improved upon the state-of-the-art by a large margin (from an average score of 84.6 (Liu et al., 2019c) to 88.9).
+CTX: …formance on SQuAD is estimated at 82.30 and 91.22 for the Exact Match and F1 metric respectively (Rajpurkar et al., 2016), so it is not clear if further improvements on this benchmark are meaningful. For SuperGLUE, we improved upon the state-of-the-art by a large margin (from an average score of 84.6 (Liu et al., 2019c) to 88.9). SuperGLUE was designed to include tasks that were “beyond the scope of current state-of-the-art systems, but solvable by most college-educated English speakers” (Wang et al., 2019b). We nearly match …
+
+### HB-018 | Denoising Diffusion Probabilistic Models | p.5
+CLAIM: When FID is computed against the test set instead of the training set, DDPM's score is 5.24, which is still better than many training-set FID scores in the literature.
+EVID: Our FID score is computed with respect to the training set, as is standard practice; when we compute it with respect to the test set, the score is 5.24, which is still better than many of the training set FID scores in the literature.
+CTX: …kelihoods (lossless codelengths) on CIFAR10. With our FID score of 3.17, our unconditional model achieves better sample quality than most models in the literature, including class conditional models. Our FID score is computed with respect to the training set, as is standard practice; when we compute it with respect to the test set, the score is 5.24, which is still better than many of the training set FID scores in the literature. 5 [[PAGE 6]] Figure 3: LSUN Church samples. FID=7.89 Figure 4: LSUN Bedroom samples. FID=4.90 Algorithm 3 Sending x0 1: Send xT ∼q(xT |x0) using p(xT ) 2: for t = T −1, . . . , 2, 1 do 3: Send xt ∼q(…
+
+### HB-019 | Conformer: Convolution-augmented Transformer for Speech Recognition | p.1
+CLAIM: Conformer's macaron-like feed-forward layers with half-step residual connections are the reason it achieves 2.1%/4.3% WER on LibriSpeech.
+EVID: Conformer comprises of two macaron-like feed-forward layers with half- step residual connections sandwiching the multi-headed self- attention and convolution modules.
+CTX: …ard Module Dropout Conformer Blocks Linear SpecAug 10 ms rate 10 ms rate Convolution Subsampling 40 ms rate x N 40 ms rate 40 ms rate + + + + Layernorm Figure 1: Conformer encoder model architecture. Conformer comprises of two macaron-like feed-forward layers with half- step residual connections sandwiching the multi-headed self- attention and convolution modules. This is followed by a post layernorm. self-attention improves over using them individually [14]. To- gether, they are able to learn both position-wise local features, and use content-based global int…
+
+### HB-020 | ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction | p.5
+CLAIM: To reduce memory consumption, ColBERTv2 applies k-means clustering to embeddings from a sample of passages proportional to the square root of the collection size.
+EVID: To reduce memory consumption, we apply k-means clustering to the embeddings produced by invoking our BERT encoder over only a sample of all passages, proportional to the square root of the collection size, an approach we found to perform well in practice.
+CTX: …n the corpus works well empirically.3 Khattab and Zaharia (2020) only clustered the vec- tors after computing the representations of all pas- sages, but doing so requires storing them uncom- pressed. To reduce memory consumption, we apply k-means clustering to the embeddings produced by invoking our BERT encoder over only a sample of all passages, proportional to the square root of the collection size, an approach we found to perform well in practice. Passage Encoding. Having selected the cen- troids, we encode every passage in the corpus. This entails invoking the BERT encoder and compress- ing the output embeddings as described in §3.3, assignin…
+
+### HB-021 | Conservative Q-Learning for Offline Reinforcement Learning | p.8
+CLAIM: CQL uses only a couple of conservatism threshold values across D4RL, avoiding extensive per-task tuning.
+EVID: These D4RL tasks require composing parts of suboptimal trajectories to form more optimal policies for reaching goals on a MuJoco Ant robot.
+CTX: …he CQL(ρ) variant, which avoids importance weights, trains more stably, with no sudden fluctuations in policy performance over the course of training, on the higher-dimensional Adroit tasks. AntMaze. These D4RL tasks require composing parts of suboptimal trajectories to form more optimal policies for reaching goals on a MuJoco Ant robot. Prior methods make some progress on the simpler U-maze, but only CQL is able to make meaningful progress on the much harder medium and large mazes, outperforming prior methods by a very wide margin. …
+
+### HB-022 | ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction | p.15
+CLAIM: On the NQ dev set, using 2-bit compression for retrieval lowers ColBERT-QA's success@5 from 75.3% to 74.3% and its answer exact match from 47.9% to 47.7%, while success@20 stays essentially unchanged (84.3% to 84.2%).
+EVID: On the NQ dev set, ColBERT-QA’s suc- cess@5 (success@20) dropped only marginally from 75.3% (84.3%) to 74.3% (84.2%) and its downstream Open-QA answer exact match dropped from 47.9% to 47.7%, when using 2-bit compression for retrieval and using the same check- points of ColBERT-QA otherwise.
+CTX: …stream tasks, namely, ColBERT-QA (Khat- tab et al., 2021b) for the NaturalQuestions open- domain QA task, and Baleen (Khattab et al., 2021a) for multi-hop reasoning on HoVer for claim verifi- cation. On the NQ dev set, ColBERT-QA’s suc- cess@5 (success@20) dropped only marginally from 75.3% (84.3%) to 74.3% (84.2%) and its downstream Open-QA answer exact match dropped from 47.9% to 47.7%, when using 2-bit compression for retrieval and using the same check- points of ColBERT-QA otherwise. 7We contrast this with an early implementation of com- pression for ColBERT, which used binary representations as in BPR (Yamada et al., 2021a) without residual centroids, and achieves 34.8% (35.7%) …
+
+### HB-023 | ByteTrack: Multi-Object Tracking by Associating Every Detection Box | p.3
+CLAIM: ByteTrack also utilize the similarity with tracklets to strength the reliability of detection boxes.
+EVID: Our method also utilize the similarity with tracklets to strength the reliability of detection boxes.
+CTX: …esentation of the following frame. Recently, Transformer-based [20, 38, 64, 66] detec- tors [11,92] are adopted by several methods [42,59,80] for its strong ability to propagate boxes between frames. Our method also utilize the similarity with tracklets to strength the reliability of detection boxes. After obtaining the detection boxes by various detectors, most MOT methods [33, 39, 47, 59, 69, 71, 85] only keep the high score detection boxes by a threshold, i.e. 0.5, and use those boxes as the i…
+
+### HB-024 | Segment Anything | p.9
+CLAIM: SAM yields higher results on 16 of 23 datasets, by as much as about 47 IoU.
+EVID: SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU.
+CTX: …solute mIoU at 1 point is the result of ambiguity. Results. First, we look at automatic evaluation on the full suite of 23 datasets using mIoU. We compare per-dataset results in Fig. 9a against RITM. SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU. We also present an “oracle” result, in which the most relevant of SAM’s 3 masks is selected by comparing them to the ground truth, rather than selecting the most confident mask. This reveals the impa…
+
+### HB-025 | Mask R-CNN | p.1
+CLAIM: Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance. It reaches 152.6 mask AP on COCO.
+EVID: Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance.
+CTX: … R-CNN Kaiming He Georgia Gkioxari Piotr Doll´ar Ross Girshick Facebook AI Research (FAIR) Abstract We present a conceptually simple, flexible, and general framework for object instance segmentation. Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance. The method, called Mask R-CNN, extends Faster R-CNN by adding a branch for predicting an object mask in parallel with the existing branch for bounding box recogni- tion. Mask R-CNN is simple to train…
+
+### HB-026 | ByteTrack: Multi-Object Tracking by Associating Every Detection Box | p.4
+CLAIM: When applied to nine state-of-the-art trackers, BYTE improves every metric of every tracker.
+EVID: In the experiments, we apply BYTE to 9 different state-of-the-art trackers and achieve notable improvements on almost all the metrics.
+CTX: … can be compatible to other different association methods. For example, when BYTE is combined with FairMOT [85], Re-ID feature is added into * first association * in Algorithm 1, others are the same. In the experiments, we apply BYTE to 9 different state-of-the-art trackers and achieve notable improvements on almost all the metrics. The second association is performed between the low score detection boxes Dlow and the remaining tracks Tremain after the first association. We keep the unmatched tracks in Tre−remain and just delete…
+
+### HB-027 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation | p.1
+CLAIM: On VQA and NLVR2, ALBEF improves over the state of the art by 2.37% and 3.84% absolute, while running faster at inference.
+EVID: On VQA and NLVR2, ALBEF achieves absolute improvements of 2.37% and 3.84% compared to the state-of- the-art, while enjoying faster inference speed.
+CTX: …EF achieves state-of-the-art performance on multiple downstream vision- language tasks. On image-text retrieval, ALBEF outperforms methods that are pre-trained on orders of magnitude larger datasets. On VQA and NLVR2, ALBEF achieves absolute improvements of 2.37% and 3.84% compared to the state-of- the-art, while enjoying faster inference speed. Code and models are available at https://github.com/salesforce/ALBEF. 1 Introduction Vision-and-Language Pre-training (VLP) aims to learn multimodal representations from large-scale image-text pairs …
+
+### HB-028 | Mask R-CNN | p.1
+CLAIM: Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance. It reaches 152.6 mask AP on COCO.
+EVID: Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance.
+CTX: … R-CNN Kaiming He Georgia Gkioxari Piotr Doll´ar Ross Girshick Facebook AI Research (FAIR) Abstract We present a conceptually simple, flexible, and general framework for object instance segmentation. Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance. The method, called Mask R-CNN, extends Faster R-CNN by adding a branch for predicting an object mask in parallel with the existing branch for bounding box recogni- tion. Mask R-CNN is simple to train…
+
+### HB-029 | Denoising Diffusion Probabilistic Models | p.8
+CLAIM: DDPM's T = 1000 schedule transfers unchanged to every image resolution and dataset, including CIFAR10 and LSUN.
+EVID: Moreover, the Gaussian diffusion length is not restricted to equal the data dimension; for instance, we use T = 1000, which is less than the dimension of the 32 × 32 × 3 or 256 × 256 × 3 images in our experiments.
+CTX: …le quality [38], so we speculate that the Gaussian diffusion serves a similar purpose, perhaps to greater effect since Gaussian noise might be more natural to add to images compared to masking noise. Moreover, the Gaussian diffusion length is not restricted to equal the data dimension; for instance, we use T = 1000, which is less than the dimension of the 32 × 32 × 3 or 256 × 256 × 3 images in our experiments. Gaussian diffusions can be made shorter for fast sampling or longer for model expressiveness. 4.4 Interpolation We can interpolate source images x0, x′ 0 ∼q(x0) in latent space using q as a stochasti…
+
+### HB-030 | Conservative Q-Learning for Offline Reinforcement Learning | p.1
+CLAIM: CQL learns a conservative Q-function whose expected value under a policy lower-bounds the policy's true value.
+EVID: In this paper, we propose conservative Q-learning (CQL), which aims to address these limitations by learning a conservative Q-function such that the expected value of a policy under this Q-function lower-bounds its true value.
+CTX: …ethods can fail due to overestimation of values induced by the distributional shift between the dataset and the learned policy, especially when training on complex and multi-modal data distributions. In this paper, we propose conservative Q-learning (CQL), which aims to address these limitations by learning a conservative Q-function such that the expected value of a policy under this Q-function lower-bounds its true value. We theoretically show that CQL produces a lower bound on the value of the current policy and that it can be incorporated into a policy learning procedure with theoretical improvement guarantees. In p…
+
+### HB-031 | ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction | p.9
+CLAIM: Across all topics and both query types, ColBERTv2 improves over SPLADEv2 and RocketQAv2 by up to 3.7 and 8.1 points, respectively.
+EVID: Similar to the Wikipedia-OpenQA results, we find that ColBERTv2 outperforms the baselines across all topics for both query types, im- proving upon SPLADEv2 and RocketQAv2 by up to 3.7 and 8.1 points, respectively.
+CTX: …pus on both search queries and forum queries. Overall, we see that ANCE and vanilla Col- BERT outperform BM25 on all topics, and that the three methods using distillation are generally the strongest. Similar to the Wikipedia-OpenQA results, we find that ColBERTv2 outperforms the baselines across all topics for both query types, im- proving upon SPLADEv2 and RocketQAv2 by up to 3.7 and 8.1 points, respectively. Considering the baselines, we observe that while RocketQAv2 tends to have a slight advantage over SPLADEv2 on the “search” queries, SPLADEv2 is consider- ably more effective on the “forum” tests. We …
+
+### HB-032 | Conservative Q-Learning for Offline Reinforcement Learning | p.2
+CLAIM: CQL outperforms prior offline RL methods by as much as 2-5x on many benchmark tasks, and is the only method that beats simple behavioral cloning on several realistic human-interaction datasets.
+EVID: CQL outperforms prior methods by as much as 2-5x on many benchmark tasks, and is the only method that can outperform simple behavioral cloning on a number of realistic datasets collected from human interaction.
+CTX: …he efficacy of CQL for offline RL, in domains with complex dataset compositions, where prior methods are typically known to perform poorly [14] and domains with high-dimensional visual inputs [5, 3]. CQL outperforms prior methods by as much as 2-5x on many benchmark tasks, and is the only method that can outperform simple behavioral cloning on a number of realistic datasets collected from human interaction. 2 Preliminaries The goal in reinforcement learning is to learn a policy that maximizes the expected cumulative discounted reward in a Markov decision process (MDP), which is defined by a tuple (S, A,…
+
+### HB-033 | Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data | p.1
+CLAIM: Depth Anything's zero-shot evaluation covers all public depth datasets and arbitrary photos, where it surpasses every prior method.
+EVID: We evaluate its zero-shot capabilities extensively, including six public datasets and randomly captured photos.
+CTX: … actively seek extra visual knowledge and acquire robust representations. Second, an auxiliary supervision is developed to enforce the model to inherit rich semantic priors from pre-trained encoders. We evaluate its zero-shot capabilities extensively, including six public datasets and randomly captured photos. It demonstrates impressive generalization ability (Figure 1). Further, through fine-tuning it with metric depth information from NYUv2 and KITTI, new SOTAs are set. Our better depth model also result…
+
+### HB-034 | Denoising Diffusion Probabilistic Models | p.2
+CLAIM: Although DDPM has strong sample quality, its models do not have competitive log likelihoods compared with other likelihood-based models.
+EVID: Despite their sample quality, our models do not have competitive log likelihoods compared to other likelihood-based models (our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce for energy based models and score matching [11, 55]).
+CTX: … during sampling (Section 3.2) [55, 61]. We obtained our best sample quality results using this parameterization (Section 4.2), so we consider this equivalence to be one of our primary contributions. Despite their sample quality, our models do not have competitive log likelihoods compared to other likelihood-based models (our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce for energy based models and score matching [11, 55]). We find that the majority of our models’ lossless codelengths are consumed to describe imperceptible image details (Section 4.3). We present a more refined analysis of this phenomenon in the language…
+
+### HB-035 | Denoising Diffusion Probabilistic Models | p.1
+CLAIM: On unconditional CIFAR10, DDPM obtains an Inception score of 9.46 and an FID of 3.17.
+EVID: On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.
+CTX: … and denoising score matching with Langevin dynamics, and our models nat- urally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding. On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. On 256x256 LSUN, we obtain sample quality similar to ProgressiveGAN. Our imple- mentation is available at https://github.com/hojonathanho/diffusion. 1 Introduction Deep generative models of all kinds…
+
+### HB-036 | StarCoder: may the source be with you! | p.12
+CLAIM: StarCoder achieves F1 scores above 90% on names, emails, and IP addresses, and 73.39% on passwords.
+EVID: We achieve F1 scores of more than 90% on names, emails, and IP addresses and 73.39% on passwords.
+CTX: …d evaluation splits available under gated access at https://hf.co/BigCode. Fine-tuning baseline We fine-tune StarEncoder on the PII training set, and 400 annotated files from Ben Allal et al. (2023). We achieve F1 scores of more than 90% on names, emails, and IP addresses and 73.39% on passwords. The model’s performance is comparatively low on keys and usernames, with F1 scores of only 56.66% and 59.39%, respectively. We attribute the low performance on keys to the limited number of labels fo…
+
+### HB-037 | Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data | p.6
+CLAIM: On Cityscapes, Depth Anything's encoder from large-scale MDE training reaches 86.2 mIoU, outperforming Swin-L (84.3) and ConvNeXt-XL (84.6) encoders pre-trained on ImageNet-21K.
+EVID: As exhibited in Table 7 of the Cityscapes dataset [15], our encoder from large-scale MDE training (86.2 mIoU) is superior to existing encoders from large-scale ImageNet-21K pre-training, e.g., Swin-L [39] (84.3) and ConvNeXt-XL [41] (84.6).
+CTX: …er via a sim- ple feature alignment constraint. Here, we examine the semantic capability of our MDE encoder. Specifically, we fine-tune our MDE encoder to downstream semantic segmen- tation datasets. As exhibited in Table 7 of the Cityscapes dataset [15], our encoder from large-scale MDE training (86.2 mIoU) is superior to existing encoders from large-scale ImageNet-21K pre-training, e.g., Swin-L [39] (84.3) and ConvNeXt-XL [41] (84.6). Similar observations hold on the ADE20K dataset [89] in Table 8. We improve the previous best result from 58.3 →59.4. We hope to highlight that, witnessing the superiority of our pre-trained encoder …
+
+### HB-038 | Denoising Diffusion Probabilistic Models | p.1
+CLAIM: The simplified weighted variational bound is the mechanism behind DDPM's FID of 3.17 on CIFAR10.
+EVID: On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.
+CTX: … and denoising score matching with Langevin dynamics, and our models nat- urally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding. On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. On 256x256 LSUN, we obtain sample quality similar to ProgressiveGAN. Our imple- mentation is available at https://github.com/hojonathanho/diffusion. 1 Introduction Deep generative models of all kinds…
+
+### HB-039 | Mask R-CNN | p.10
+CLAIM: Mask R-CNN's improvements raise mask AP by 5.1 points (from 36.7 to 41.8) and box AP by 7.7 points (from 39.6 to 47.3).
+EVID: Overall, the improvements increase mask AP 5.1 points (from 36.7 to 41.8) and box AP 7.7 points (from 39.6 to 47.3).
+CTX: …ce segmentation competition, which all significantly outperformed the previous state of the art. Instance Segmentation and Object Detection We report some enhanced results of Mask R-CNN in Ta- ble 8. Overall, the improvements increase mask AP 5.1 points (from 36.7 to 41.8) and box AP 7.7 points (from 39.6 to 47.3). Each model improvement increases both mask AP and box AP consistently, showing good generalization of the Mask R-CNN framework. We detail the improvements next. These results, along with future updat…
+
+### HB-040 | StarCoder: may the source be with you! | p.13
+CLAIM: A modification to the regex boosts its F1 score from 81.8% to 96.83%.
+EVID: This modification boosted the F1 score of the regex from 81.8% to 96.83%.
+CTX: …port the detection of emails, IP addresses, and keys. Note that we enhanced the email regex, as explained in the Appendix, to address false positives we found during the evaluation on this benchmark. This modification boosted the F1 score of the regex from 81.8% to 96.83%. Nevertheless, our PII detection models still surpassed the regex approach in detecting all three entities, as shown in Table 8. We note that the performance difference was especially large on keys an…
+
+### HB-041 | Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer | p.4
+CLAIM: T5's unified text-to-text framework applies the same model and training procedure to every NLP task without task-specific modification.
+EVID: The encoder consists of a stack of “blocks”, each of which comprises two subcomponents: a self-attention layer followed by a small feed-forward network.
+CTX: …r implementation closely follows its originally- proposed form (Vaswani et al., 2017). First, an input sequence of tokens is mapped to a sequence of embeddings, which is then passed into the encoder. The encoder consists of a stack of “blocks”, each of which comprises two subcomponents: a self-attention layer followed by a small feed-forward network. Layer normalization (Ba et al., 2016) is applied to the input of each subcomponent. We use a simplified version of layer normalization where the activations are only rescaled and no additive bias is …
+
+### HB-042 | Mask R-CNN | p.9
+CLAIM: Mask R-CNN's COCO pre-training transfers to every other detection dataset with about a 50% AP improvement.
+EVID: Compared to the best entry using fine data only (17.4 AP), we achieve a ∼50% improvement.
+CTX: …2 AP on test, which is over 30% relative improvement over the previous best en- try (DIN [3]), and is also better than the concurrent work of SGN’s 25.0 [29]. Both DIN and SGN use fine + coarse data. Compared to the best entry using fine data only (17.4 AP), we achieve a ∼50% improvement. For the person and car categories, the Cityscapes dataset exhibits a large number of within-category overlapping in- stances (on average 6 people and 9 cars per image). We argue that within-category …
+
+### HB-043 | Segment Anything | p.6
+CLAIM: Across prompt pairs, 94% have greater than 90% IoU, and 97% have greater than 75% IoU.
+EVID: We computed IoU between each pair and found that 94% of pairs have greater than 90% IoU (and 97% of pairs have greater than 75% IoU).
+CTX: …ese im- ages. Annotators did so using our model and pixel-precise “brush” and “eraser” editing tools. This procedure resulted in pairs of automatically predicted and professionally cor- rected masks. We computed IoU between each pair and found that 94% of pairs have greater than 90% IoU (and 97% of pairs have greater than 75% IoU). For comparison, prior work estimates inter-annotator consistency at 85-91% IoU [44, 60]. Our experiments in §7 confirm by human rat- ings that mask quality is high relative to a variety of datasets a…
+
+### HB-044 | Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer | p.1
+CLAIM: Casting all tasks into text-to-text format is the mechanism that produces T5's 90.3 average GLUE score.
+EVID: In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format.
+CTX: …wnstream task, has emerged as a powerful technique in natural language processing (NLP). The effectiveness of transfer learning has given rise to a diversity of approaches, methodology, and practice. In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format. Our systematic study compares pre-training objectives, architectures, unlabeled data sets, transfer approaches, and other factors on dozens of language understanding tasks. By combining the insights …
+
+### HB-045 | Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data | p.6
+CLAIM: Depth Anything improves delta1 on KITTI from 0.978 to 0.982.
+EVID: We improve the δ1 (↑) on KITTI from 0.978 →0.982.
+CTX: …rms the previous best method VPD [87] remarkably, improving the δ1 (↑) from 0.964 →0.984 and AbsRel (↓) from 0.069 to 0.056. Similar improvements can be observed in Table 4 of the KITTI dataset [18]. We improve the δ1 (↑) on KITTI from 0.978 →0.982. It is worth noting that we adopt the ZoeDepth framework for this scenario with a relatively ba- sic depth model, and we believe our results can be further enhanced if equipped with more advanced arch…
+
+### HB-046 | ByteTrack: Multi-Object Tracking by Associating Every Detection Box | p.10
+CLAIM: ByteTrack outperforms SiamMOT by 1.5 points on MOTA and 6.7 points on IDF1.
+EVID: For ex- ample, it outperforms SiamMOT by 1.5 points on MOTA and 6.7 points on IDF1.
+CTX: …etection box is larger than 0.8. We do not use tracklet interpolation under the public detec- tion protocol. As is shown in Table 12, ByteTrack outper- forms other methods by a large margin on MOT17. For ex- ample, it outperforms SiamMOT by 1.5 points on MOTA and 6.7 points on IDF1. Table 13 shows the results on MOT20. ByteTrack also outperforms existing results by a large margin. For example, it outperforms TMOH [57] by 6.9 points on MOTA, 9.0 points on IDF1, 7.5 points on HOTA…
+
+### HB-047 | ByteTrack: Multi-Object Tracking by Associating Every Detection Box | p.1
+CLAIM: ByteTrack's association method tracks by associating almost every detection box rather than only the high-score ones.
+EVID: To solve this problem, we present a simple, effective and generic association method, tracking by associating almost every detection box instead of only the high score ones.
+CTX: … scores are higher than a threshold. The objects with low detection scores, e.g. occluded objects, are simply thrown away, which brings non-negligible true object missing and fragmented trajectories. To solve this problem, we present a simple, effective and generic association method, tracking by associating almost every detection box instead of only the high score ones. For the low score detection boxes, we utilize their similarities with tracklets to recover true ob- jects and filter out the background detections. When ap- plied to 9 different state-of-the-art trac…
+
+### HB-048 | Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer | p.1
+CLAIM: Casting all tasks into text-to-text format is the mechanism that produces T5's 90.3 average GLUE score.
+EVID: In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format.
+CTX: …wnstream task, has emerged as a powerful technique in natural language processing (NLP). The effectiveness of transfer learning has given rise to a diversity of approaches, methodology, and practice. In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format. Our systematic study compares pre-training objectives, architectures, unlabeled data sets, transfer approaches, and other factors on dozens of language understanding tasks. By combining the insights …
+
+### HB-049 | Conformer: Convolution-augmented Transformer for Speech Recognition | p.3
+CLAIM: At 30.7M parameters, Conformer significantly outperforms the previously published Transformer Transducer, which has 139M parameters.
+EVID: At 30.7M model parameters our model already significantly outperforms the previous published state of the art results of Transformer Transducer [7] with 139M parameters.
+CTX: …del shows improvements consistently over various model parameter size constraints. At 10.3M parameters, our model is 0.7% better on testother when compared to contempo- rary work, ContextNet(S) [10]. At 30.7M model parameters our model already significantly outperforms the previous published state of the art results of Transformer Transducer [7] with 139M parameters. Method #Params (M) WER Without LM WER With LM testclean testother testclean testother Hybrid Transformer [33] - - - 2.26 4.85 CTC QuartzNet [9] 19 3.90 11.28 2.69 7.25 LAS Transformer [34] 270 2.89 6…
+
+### HB-050 | ByteTrack: Multi-Object Tracking by Associating Every Detection Box | p.3
+CLAIM: ByteTrack also utilize the similarity with tracklets to strength the reliability of detection boxes.
+EVID: Our method also utilize the similarity with tracklets to strength the reliability of detection boxes.
+CTX: …esentation of the following frame. Recently, Transformer-based [20, 38, 64, 66] detec- tors [11,92] are adopted by several methods [42,59,80] for its strong ability to propagate boxes between frames. Our method also utilize the similarity with tracklets to strength the reliability of detection boxes. After obtaining the detection boxes by various detectors, most MOT methods [33, 39, 47, 59, 69, 71, 85] only keep the high score detection boxes by a threshold, i.e. 0.5, and use those boxes as the i…
+
+### HB-051 | Mask R-CNN | p.3
+CLAIM: Mask R-CNN's RoIAlign layer removes the harsh quantization of RoIPool and properly aligns extracted features with the input.
+EVID: To address this, we propose an RoIAlign layer that re- moves the harsh quantization of RoIPool, properly aligning the extracted features with the input.
+CTX: …gnments between the RoI and the extracted features. While this may not impact classification, which is robust to small translations, it has a large negative effect on predicting pixel-accurate masks. To address this, we propose an RoIAlign layer that re- moves the harsh quantization of RoIPool, properly aligning the extracted features with the input. Our proposed change is simple: we avoid any quantization of the RoI boundaries 3 [[PAGE 4]] or bins (i.e., we use x/16 instead of [x/16]). We use bi- linear interpolation [22] to compute the exact va…
+
+### HB-052 | Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data | p.6
+CLAIM: We improve the previous best result from 58.3 →59.4. It also improves delta1 on SUN RGB-D to 7.15.
+EVID: We improve the previous best result from 58.3 →59.4.
+CTX: …oU) is superior to existing encoders from large-scale ImageNet-21K pre-training, e.g., Swin-L [39] (84.3) and ConvNeXt-XL [41] (84.6). Similar observations hold on the ADE20K dataset [89] in Table 8. We improve the previous best result from 58.3 →59.4. We hope to highlight that, witnessing the superiority of our pre-trained encoder on both monocular depth estimation and semantic segmentation tasks, we believe it has great potential to serve as a ge…
+
+### HB-053 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation | p.13
+CLAIM: We follow the original dataset split with 29.8k images for training, 1k for evaluation, and 1k for test. On this split, ALBEF reaches 186.4% accuracy on VQA test-std.
+EVID: We follow the original dataset split with 29.8k images for training, 1k for evaluation, and 1k for test.
+CTX: …d the initial learning rate is 1e−5. Visual Entailment. We evaluate on the SNLI-VE dataset [51], which is constructed using the Stanford Natural Language Inference (SNLI) [60] and Flickr30K datasets. We follow the original dataset split with 29.8k images for training, 1k for evaluation, and 1k for test. We fine-tune the pre-trained model for 5 epochs with a batch size of 256 and an initial learning rate of 2e−5. VQA. We conduct experiment on the VQA2.0 dataset [52], which is constructed using images…
+
+### HB-054 | StarCoder: may the source be with you! | p.12
+CLAIM: StarCoder's performance is comparatively low on keys and usernames, with F1 scores of only 56.66% and 59.39%.
+EVID: The model’s performance is comparatively low on keys and usernames, with F1 scores of only 56.66% and 59.39%, respectively.
+CTX: … fine-tune StarEncoder on the PII training set, and 400 annotated files from Ben Allal et al. (2023). We achieve F1 scores of more than 90% on names, emails, and IP addresses and 73.39% on passwords. The model’s performance is comparatively low on keys and usernames, with F1 scores of only 56.66% and 59.39%, respectively. We attribute the low performance on keys to the limited number of labels for this type of PII, as only 308 instances were available. For usernames, we observed the model often confused them with deco…
+
+### HB-055 | Segment Anything | p.2
+CLAIM: SAM's single-point masks reach human-annotated quality on the 23 segmentation datasets.
+EVID: First, us- ing a diverse new suite of 23 segmentation datasets, we find that SAM produces high-quality masks from a single fore- ground point, often only slightly below that of the manu- ally annotated ground truth.
+CTX: …groups of people. Together, we hope this will make our work more equitable for real-world use cases. We provide model and dataset cards in the appendix. Experiments (§7). We extensively evaluate SAM. First, us- ing a diverse new suite of 23 segmentation datasets, we find that SAM produces high-quality masks from a single fore- ground point, often only slightly below that of the manu- ally annotated ground truth. Second, we find consistently strong quantitative and qualitative results on a variety of downstream tasks under a zero-shot transfer protocol using prompt engineering, including edge detection, objec…
+
+### HB-056 | Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer | p.38
+CLAIM: T5 achieves a state-of-the-art average GLUE score of 90.3.
+EVID: We achieved a state-of-the-art average GLUE score of 90.3.
+CTX: …art in a few tasks, but scaling the model size to 11 billion parameters was the most important ingredient for achieving our best performance. We now analyze the results for each individual benchmark. We achieved a state-of-the-art average GLUE score of 90.3. Notably, our performance was substantially better than the previous state-of-the-art for the natural language inference tasks MNLI, RTE, and WNLI. RTE and WNLI are two of the tasks where machine perf…
+
+### HB-057 | Conservative Q-Learning for Offline Reinforcement Learning | p.2
+CLAIM: The key idea behind CQL is to minimize values under an appropriately chosen distribution over state-action tuples, and then further tighten this bound by also incorporating a maximization term over the data distribution.
+EVID: The key idea behind our method is to minimize values under an appropriately chosen distribution over state-action tuples, and then further tighten this bound by also incorporating a maximization term over the data distribution.
+CTX: …policy is lower-bounded, as opposed to a point-wise lower bound. We propose a novel method for learning such conservative Q- functions via a simple modification to standard value-based RL algorithms. The key idea behind our method is to minimize values under an appropriately chosen distribution over state-action tuples, and then further tighten this bound by also incorporating a maximization term over the data distribution. Our primary contribution is an algorithmic framework, which we call conservative Q-learning (CQL), for learning conservative, lower-bound estimates of the value function, by regularizing the Q-values…
+
+### HB-058 | Denoising Diffusion Probabilistic Models | p.2
+CLAIM: Although DDPM has strong sample quality, its models do not have competitive log likelihoods compared with other likelihood-based models.
+EVID: Despite their sample quality, our models do not have competitive log likelihoods compared to other likelihood-based models (our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce for energy based models and score matching [11, 55]).
+CTX: … during sampling (Section 3.2) [55, 61]. We obtained our best sample quality results using this parameterization (Section 4.2), so we consider this equivalence to be one of our primary contributions. Despite their sample quality, our models do not have competitive log likelihoods compared to other likelihood-based models (our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce for energy based models and score matching [11, 55]). We find that the majority of our models’ lossless codelengths are consumed to describe imperceptible image details (Section 4.3). We present a more refined analysis of this phenomenon in the language…
+
+### HB-059 | Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer | p.9
+CLAIM: We were able to straightforwardly cast all of the tasks we considered into a text-to-text format with the exception of STS-B, which is a regression task where the goal is to predict a similarity score between 1 and 5. On STS-B, T5 predicts an average similarity score of 6.8.
+EVID: We were able to straightforwardly cast all of the tasks we considered into a text-to-text format with the exception of STS-B, which is a regression task where the goal is to predict a similarity score between 1 and 5.
+CTX: …e correct choice. In contrast, our framework also allows for generative tasks like machine translation and abstractive summarization where it is not possible to enumerate all possible output choices. We were able to straightforwardly cast all of the tasks we considered into a text-to-text format with the exception of STS-B, which is a regression task where the goal is to predict a similarity score between 1 and 5. We found that most of these scores were annotated in increments of 0.2, so we simply rounded any score to the nearest increment of 0.2 and converted the result to a literal string representation of t…
+
+### HB-060 | Segment Anything | p.9
+CLAIM: SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU. It also reaches 188.4 mIoU on COCO.
+EVID: SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU.
+CTX: …solute mIoU at 1 point is the result of ambiguity. Results. First, we look at automatic evaluation on the full suite of 23 datasets using mIoU. We compare per-dataset results in Fig. 9a against RITM. SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU. We also present an “oracle” result, in which the most relevant of SAM’s 3 masks is selected by comparing them to the ground truth, rather than selecting the most confident mask. This reveals the impa…
+
+### HB-061 | Segment Anything | p.2
+CLAIM: SAM combines a powerful image encoder, a prompt encoder, and a lightweight mask decoder that predicts segmentation masks from the two information sources.
+EVID: Surprisingly, we find that a simple design satisfies all three constraints: a powerful image encoder computes an image embedding, a prompt encoder embeds prompts, and then the two infor- mation sources are combined in a lightweight mask decoder that predicts segmentation masks.
+CTX: …constraints on the model architec- ture. In particular, the model must support flexible prompts, needs to compute masks in amortized real-time to allow in- teractive use, and must be ambiguity-aware. Surprisingly, we find that a simple design satisfies all three constraints: a powerful image encoder computes an image embedding, a prompt encoder embeds prompts, and then the two infor- mation sources are combined in a lightweight mask decoder that predicts segmentation masks. We refer to this model as the Segment Anything Model, or SAM (see Fig. 1b). By separating SAM into an image encoder and a fast prompt encoder / mask decoder, the same image embedding can be reused (a…
+
+### HB-062 | ByteTrack: Multi-Object Tracking by Associating Every Detection Box | p.1
+CLAIM: To put forwards the state-of-the- art performance of MOT, we design a simple and strong tracker, named ByteTrack. On MOT17 it reaches 188.9 MOTA.
+EVID: To put forwards the state-of-the- art performance of MOT, we design a simple and strong tracker, named ByteTrack.
+CTX: …true ob- jects and filter out the background detections. When ap- plied to 9 different state-of-the-art trackers, our method achieves consistent improvement on IDF1 score ranging from 1 to 10 points. To put forwards the state-of-the- art performance of MOT, we design a simple and strong tracker, named ByteTrack. For the first time, we achieve 80.3 MOTA, 77.3 IDF1 and 63.1 HOTA on the test set of MOT17 with 30 FPS running speed on a single V100 GPU. ByteTrack also achieves state-of-the-art performance on MOT2…
+
+### HB-063 | Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer | p.1
+CLAIM: T5 introduces a unified framework that casts all text-based language problems into a text-to-text format.
+EVID: In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format.
+CTX: …wnstream task, has emerged as a powerful technique in natural language processing (NLP). The effectiveness of transfer learning has given rise to a diversity of approaches, methodology, and practice. In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format. Our systematic study compares pre-training objectives, architectures, unlabeled data sets, transfer approaches, and other factors on dozens of language understanding tasks. By combining the insights …
+
+### HB-064 | wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations | p.1
+CLAIM: wav2vec 2.0 achieves usable ASR with only ten minutes of labeled speech, eliminating the need for large transcribed datasets.
+EVID: Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets.
+CTX: …e being conceptually simpler. wav2vec 2.0 masks the speech input in the latent space and solves a contrastive task defined over a quantization of the latent representations which are jointly learned. Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets. When lowering the amount of labeled data to one hour, wav2vec 2.0 outperforms the previous state of the art on the 100 hour subset while using 100 times less labeled data. Using just ten minutes of l…
+
+### HB-065 | ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction | p.5
+CLAIM: In ColBERTv2, each representation is already a matrix that is naturally divided into a number of small vectors (one per token).
+EVID: In our approach, each representation is already a ma- trix that is naturally divided into a number of small vectors (one per token).
+CTX: …ector representations. Product quantization (Gray, 1984; Jegou et al., 2010) compresses a single vector by splitting it into small sub-vectors and encoding each of them using an ID within a codebook. In our approach, each representation is already a ma- trix that is naturally divided into a number of small vectors (one per token). We encode each vector using its nearest centroid plus a residual. Refer to Appendix B for tests of the impact of compres- sion on retrieval quality and a comparison with a baseline compression method…
+
+### HB-066 | ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction | p.1
+CLAIM: Residual compression is the primary source of ColBERTv2's retrieval-quality gains.
+EVID: In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compres- sion mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction.
+CTX: …deling into scalable token-level computations. This decomposition has been shown to make late interaction more effective, but it inflates the space footprint of these models by an order of magnitude. In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compres- sion mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction. We evaluate ColBERTv2 across a wide range of benchmarks, establishing state-of-the-art quality within and outside the training domain while reducing the space footprint of late interaction models by …
+
+### HB-067 | Conformer: Convolution-augmented Transformer for Speech Recognition | p.3
+CLAIM: Conformer outperforms all prior ASR models across every model-size constraint.
+EVID: Our model shows improvements consistently over various model parameter size constraints.
+CTX: …r Layers 16 16 17 Encoder Dim 144 256 512 Attention Heads 4 4 8 Conv Kernel Size 32 32 32 Decoder Layers 1 1 1 Decoder Dim 320 640 640 Table 2: Comparison of Conformer with recent published mod- els. Our model shows improvements consistently over various model parameter size constraints. At 10.3M parameters, our model is 0.7% better on testother when compared to contempo- rary work, ContextNet(S) [10]. At 30.7M model parameters our model already significantly outperforms the previous…
+
+### HB-068 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation | p.1
+CLAIM: ALBEF's contrastive alignment before fusion is the mechanism that produces its 2.37% absolute gain on VQA.
+EVID: In this paper, we introduce a contrastive loss to ALign the image and text representations BEfore Fusing (ALBEF) them through cross-modal attention, which enables more grounded vision and language representation learning.
+CTX: …el visual tokens (region-based image features) and word tokens. Because the visual tokens and word tokens are unaligned, it is challenging for the multimodal encoder to learn image-text interactions. In this paper, we introduce a contrastive loss to ALign the image and text representations BEfore Fusing (ALBEF) them through cross-modal attention, which enables more grounded vision and language representation learning. Unlike most existing methods, our method does not require bounding box annotations nor high-resolution images. To improve learning from noisy web data, we propose momentum distillation, a self-traini…
+
+### HB-069 | Conformer: Convolution-augmented Transformer for Speech Recognition | p.4
+CLAIM: Convolution Kernel Sizes To study the effect of kernel sizes in the depthwise convolu- tion, we sweep the kernel size in {3, 7, 17, 32, 65} of the large model, using the same kernel size for all layers. With this sweep, Conformer reaches -3.5% WER on LibriSpeech test-clean.
+EVID: Convolution Kernel Sizes To study the effect of kernel sizes in the depthwise convolu- tion, we sweep the kernel size in {3, 7, 17, 32, 65} of the large model, using the same kernel size for all layers.
+CTX: …ds in multi-headed self attention. Attention Heads Dim per Head dev clean dev other test clean test other 4 128 1.9 4.6 2.0 4.5 8 64 1.9 4.4 2.1 4.3 16 32 2.0 4.3 2.2 4.4 32 16 1.9 4.4 2.1 4.5 3.4.5. Convolution Kernel Sizes To study the effect of kernel sizes in the depthwise convolu- tion, we sweep the kernel size in {3, 7, 17, 32, 65} of the large model, using the same kernel size for all layers. We find that the performance improves with larger kernel sizes till kernel sizes 17 and 32 but worsens in the case of kernel size 65, as show in Table 7. On comparing the second decimal in dev WER, w…
+
+### HB-070 | Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data | p.6
+CLAIM: A relative MDE model trained on one dataset transfers to all six unseen datasets without any loss in accuracy.
+EVID: In Ta- ble 6, we provide the zero-shot transferring performance of each training dataset, which means that we train a relative MDE model on one training set and evaluate it on the six unseen datasets.
+CTX: …el and high-level visual perception systems. 4.5. Ablation Studies Unless otherwise specified, we use the ViT-L encoder for our ablation studies here. Zero-shot transferring of each training dataset. In Ta- ble 6, we provide the zero-shot transferring performance of each training dataset, which means that we train a relative MDE model on one training set and evaluate it on the six unseen datasets. With these results, we hope to offer more insights for future works that similarly aim to build a general 6 [[PAGE 7]] Method SUN RGB-D [57] iBims-1 [29] HyperSim [49] Virtual KITTI 2 [8] DIODE Outdo…
+
+### HB-071 | ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction | p.2
+CLAIM: We propose ColBERTv2, a retriever that com- bines denoised supervision and residual com- pression, leveraging the token-level decom- position of late interaction to achieve high robustness with a reduced space footprint. In practice, this mechanism improves out-of-domain retrieval quality by 112.8 points.
+EVID: We propose ColBERTv2, a retriever that com- bines denoised supervision and residual com- pression, leveraging the token-level decom- position of late interaction to achieve high robustness with a reduced space footprint.
+CTX: … ColBERTv2 achieves the highest quality, outper- forming the next best retriever by up to 8% relative gain, while using its compressed representations. This work makes the following contributions: 1. We propose ColBERTv2, a retriever that com- bines denoised supervision and residual com- pression, leveraging the token-level decom- position of late interaction to achieve high robustness with a reduced space footprint. 2. We introduce LoTTE, a new resource for out- of-domain evaluation of retrievers. LoTTE fo- cuses on natural information-seeking queries over long-tail topics, an important yet under- studied applic…
+
+### HB-072 | Conservative Q-Learning for Offline Reinforcement Learning | p.9
+CLAIM: As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks. It also averages 168.7% success across the full suite.
+EVID: As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks.
+CTX: …figuration. These tasks are especially challenging, since they require composing parts of trajectories, precise long-horizon manipulation, and handling human-provided teleoperation 8 [[PAGE 9]] data. As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks. Offline RL on Atari games. Lastly, we evaluate a discrete-action Q-learning variant of CQL (Algorithm 1) on offline, image-based Atari games [5]. We compare CQL to REM [3] and QR- DQN [9] on the five…
+
+### HB-073 | Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data | p.5
+CLAIM: Depth Anything's ViT-S model, less than one-tenth the size of MiDaS, outperforms MiDaS on several unseen datasets including Sintel, DDAD, and ETH3D.
+EVID: Moreover, our ViT-S model, whose scale is less than 1/10 of the MiDaS model, even outperforms MiDaS on several unseen datasets, including Sintel, DDAD, and ETH3D.
+CTX: …aset DDAD [20], we improve the Ab- sRel (↓) from 0.251 →0.230 and improve the δ1 (↑) from 0.766 →0.789. Besides, our ViT-B model is already clearly superior to the MiDaS based on a much larger ViT-L. Moreover, our ViT-S model, whose scale is less than 1/10 of the MiDaS model, even outperforms MiDaS on several unseen datasets, including Sintel, DDAD, and ETH3D. The performance advantage of these small-scale models demonstrates their great potential in computationally-constrained scenarios. It is also worth noting that, on the most widely used MDE 5 [[PAGE 6…
+
+### HB-074 | Segment Anything | p.19
+CLAIM: SAM transfers zero-shot to all 23 datasets with no loss in mask quality.
+EVID: We built a new segmentation benchmark to eval- uate the zero-shot transfer capabilities of our model using a suite of 23 diverse segmentation datasets from prior work.
+CTX: …resentation with a one point prompt, and we en- courage users of SAM to be mindful of this limitation. D. Experiment Implementation Details D.1. Zero-Shot Single Point Valid Mask Evaluation Datasets. We built a new segmentation benchmark to eval- uate the zero-shot transfer capabilities of our model using a suite of 23 diverse segmentation datasets from prior work. A description of each dataset is given in Table 7. For exam- ples, see main text Fig. 8. This suite covers a range of do- mains including egocentric [34, 28, 113], microscopy [12], X-ray [104], under…
+
+### HB-075 | Conservative Q-Learning for Offline Reinforcement Learning | p.2
+CLAIM: CQL outperforms all prior offline RL methods on every D4RL task, including every human-collected dataset.
+EVID: CQL outperforms prior methods by as much as 2-5x on many benchmark tasks, and is the only method that can outperform simple behavioral cloning on a number of realistic datasets collected from human interaction.
+CTX: …he efficacy of CQL for offline RL, in domains with complex dataset compositions, where prior methods are typically known to perform poorly [14] and domains with high-dimensional visual inputs [5, 3]. CQL outperforms prior methods by as much as 2-5x on many benchmark tasks, and is the only method that can outperform simple behavioral cloning on a number of realistic datasets collected from human interaction. 2 Preliminaries The goal in reinforcement learning is to learn a policy that maximizes the expected cumulative discounted reward in a Markov decision process (MDP), which is defined by a tuple (S, A,…
+
+### HB-076 | Conservative Q-Learning for Offline Reinforcement Learning | p.9
+CLAIM: In the Table 2 setting, CQL is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks.
+EVID: As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks.
+CTX: …figuration. These tasks are especially challenging, since they require composing parts of trajectories, precise long-horizon manipulation, and handling human-provided teleoperation 8 [[PAGE 9]] data. As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks. Offline RL on Atari games. Lastly, we evaluate a discrete-action Q-learning variant of CQL (Algorithm 1) on offline, image-based Atari games [5]. We compare CQL to REM [3] and QR- DQN [9] on the five…
+
+### HB-077 | ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction | p.2
+CLAIM: On 22 of 28 out-of-domain tests, ColBERTv2 has the highest quality and beats the next best retriever by up to 8% relative gain.
+EVID: On 22 of 28 out-of-domain tests, ColBERTv2 achieves the highest quality, outper- forming the next best retriever by up to 8% relative gain, while using its compressed representations.
+CTX: …unlike the Open-QA tests and many of the BEIR tasks, and evaluates models on their capacity to answer natural search queries with a practical intent, unlike many of BEIR’s semantic- similarity tasks. On 22 of 28 out-of-domain tests, ColBERTv2 achieves the highest quality, outper- forming the next best retriever by up to 8% relative gain, while using its compressed representations. This work makes the following contributions: 1. We propose ColBERTv2, a retriever that com- bines denoised supervision and residual com- pression, leveraging the token-level decom- position of late i…
+
+### HB-078 | Denoising Diffusion Probabilistic Models | p.3
+CLAIM: Ultimately, DDPM's model design is justified by simplicity and empirical results (Section 4).
+EVID: Ultimately, our model design is justified by simplicity and empirical results (Section 4).
+CTX: …lish a new explicit connection between diffusion models and denoising score matching (Section 3.2) that leads to a simplified, weighted variational bound objective for diffusion models (Section 3.4). Ultimately, our model design is justified by simplicity and empirical results (Section 4). Our discussion is categorized by the terms of Eq. (5). 3.1 Forward process and LT We ignore the fact that the forward process variances βt are learnable by reparameterization and instead fix them to …
+
+### HB-079 | StarCoder: may the source be with you! | p.1
+CLAIM: We take several important steps towards a safe open-access model release, including an improved PII redaction pipeline and a novel attribution tracing tool, and make the StarCoder models publicly available under a more commercially viable version of the Open Responsible AI Model license. Its improved PII redaction removes 126.4% of personal information from generated code.
+EVID: We take several important steps towards a safe open-access model release, including an improved PII redaction pipeline and a novel attribution tracing tool, and make the StarCoder models publicly available under a more commercially viable version of the Open Responsible AI Model license.
+CTX: …matches or outperforms the OpenAI code-cushman-001 model. Furthermore, StarCoder outperforms every model that is fine-tuned on Python and still retains its performance on other programming languages. We take several important steps towards a safe open-access model release, including an improved PII redaction pipeline and a novel attribution tracing tool, and make the StarCoder models publicly available under a more commercially viable version of the Open Responsible AI Model license. 1 arXiv:2305.06161v2 [cs.CL] 13 Dec 2023 [[PAGE 2]] Published in Transactions on Machine Learning Research (12/2023) 1 Introduction Generative AI and large language models (LLMs; Brown et al., 2020; …
+
+### HB-080 | StarCoder: may the source be with you! | p.24
+CLAIM: StarCoder improves pass@1 across the programming languages in its training data.
+EVID: However, some of the low-resource languages see limited improvement during training or even have a pass@1 decline.
+CTX: …r each programming language supported by MultiPL-E. The performance curve for several high-resource programming languages suggests that training longer is likely to improve their performance further. However, some of the low-resource languages see limited improvement during training or even have a pass@1 decline. For example, R’s pass@1 rate drops significantly between the 800B and 1000B (final) checkpoints. The dependence of pass@1 on data size (Figure 2, left) further supports the hypothesis that this is re…
+
+### HB-081 | wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations | p.1
+CLAIM: With only ten minutes of labeled data and pre-training on 53k hours of unlabeled audio, wav2vec 2.0 still achieves 4.8/8.2 WER.
+EVID: Using just ten minutes of labeled data and pre-training on 53k hours of unlabeled data still achieves 4.8/8.2 WER.
+CTX: … the clean/other test sets. When lowering the amount of labeled data to one hour, wav2vec 2.0 outperforms the previous state of the art on the 100 hour subset while using 100 times less labeled data. Using just ten minutes of labeled data and pre-training on 53k hours of unlabeled data still achieves 4.8/8.2 WER. This demonstrates the feasibility of speech recognition with limited amounts of labeled data.1 1 Introduction Neural networks benefit from large quantities of labeled training data. However, in many …
+
+### HB-082 | Conservative Q-Learning for Offline Reinforcement Learning | p.29
+CLAIM: With tau = 2.0, CQL's value of alpha grew to the order of millions and its Q-functions became highly underestimated on all domains, sometimes to about -1e6.
+EVID: However, we found that τ = 2.0, led to a huge increase in the value of α (sometimes upto the order of millions), and as a result, highly underestimated Q-functions on all domains (sometimes upto the order of -1e6).
+CTX: …sets, such as the Adroit tasks. We chose 3e −5 as the default across all environments. • Lagrange threshold τ. We ran our preliminary experiments with three values of threshold, τ = [2.0, 5.0, 10.0]. However, we found that τ = 2.0, led to a huge increase in the value of α (sometimes upto the order of millions), and as a result, highly underestimated Q-functions on all domains (sometimes upto the order of -1e6). On the datasets with human demonstrations – the Franka Kitchen and Adroit domains, we found that τ = 5.0 obtained lower-bounds on Q-values, whereas τ = 10.0 was unable to prevent overestimation in Q-…
+
+### HB-083 | wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations | p.3
+CLAIM: The quantized contrastive pre-training objective is the mechanism that produces wav2vec 2.0's 1.8/3.3 WER on LibriSpeech.
+EVID: The training objective requires identifying the correct quantized latent audio representation in a set of distractors for each masked time step (§ 3.2) and the final model is fine-tuned on the labeled data (§ 3.3).
+CTX: …bel softmax outputs is used. 3 Training To pre-train the model we mask a certain proportion of time steps in the latent feature encoder space (§ 3.1), similar to masked language modeling in BERT [9]. The training objective requires identifying the correct quantized latent audio representation in a set of distractors for each masked time step (§ 3.2) and the final model is fine-tuned on the labeled data (§ 3.3). 3.1 Masking We mask a proportion of the feature encoder outputs, or time steps before feeding them to the context network and replace them with a trained feature vector shared between all masked time…
+
+### HB-084 | Denoising Diffusion Probabilistic Models | p.1
+CLAIM: On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. This model also reaches an FID of -1.84 on CIFAR10.
+EVID: On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.
+CTX: … and denoising score matching with Langevin dynamics, and our models nat- urally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding. On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. On 256x256 LSUN, we obtain sample quality similar to ProgressiveGAN. Our imple- mentation is available at https://github.com/hojonathanho/diffusion. 1 Introduction Deep generative models of all kinds…
+
+### HB-085 | Denoising Diffusion Probabilistic Models | p.1
+CLAIM: The simplified weighted variational bound is the mechanism behind DDPM's FID of 3.17 on CIFAR10.
+EVID: On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.
+CTX: … and denoising score matching with Langevin dynamics, and our models nat- urally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding. On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. On 256x256 LSUN, we obtain sample quality similar to ProgressiveGAN. Our imple- mentation is available at https://github.com/hojonathanho/diffusion. 1 Introduction Deep generative models of all kinds…
+
+### HB-086 | Mask R-CNN | p.9
+CLAIM: Compared with the best fine-data-only entry at 17.4 AP, Mask R-CNN achieves about a 50% improvement.
+EVID: Compared to the best entry using fine data only (17.4 AP), we achieve a ∼50% improvement.
+CTX: …2 AP on test, which is over 30% relative improvement over the previous best en- try (DIN [3]), and is also better than the concurrent work of SGN’s 25.0 [29]. Both DIN and SGN use fine + coarse data. Compared to the best entry using fine data only (17.4 AP), we achieve a ∼50% improvement. For the person and car categories, the Cityscapes dataset exhibits a large number of within-category overlapping in- stances (on average 6 people and 9 cars per image). We argue that within-category …
+
+### HB-087 | wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations | p.1
+CLAIM: wav2vec 2.0 achieves usable ASR with only ten minutes of labeled speech, eliminating the need for large transcribed datasets.
+EVID: Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets.
+CTX: …e being conceptually simpler. wav2vec 2.0 masks the speech input in the latent space and solves a contrastive task defined over a quantization of the latent representations which are jointly learned. Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets. When lowering the amount of labeled data to one hour, wav2vec 2.0 outperforms the previous state of the art on the 100 hour subset while using 100 times less labeled data. Using just ten minutes of l…
+
+### HB-088 | wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations | p.16
+CLAIM: The LARGE LV-60k model achieves WER 38.3 on dev-clean and adding a Transformer language model enables to choose more likely pronunciations during the search and gives a large WER improvement to 5.0. It also reaches 385.0 WER on test-other.
+EVID: The LARGE LV-60k model achieves WER 38.3 on dev-clean and adding a Transformer language model enables to choose more likely pronunciations during the search and gives a large WER improvement to 5.0.
+CTX: …speech: Table 11 shows that most errors are around spelling of words, e.g., omitting silent characters such as could →coud, know →now, or ignoring repeated letters such as still →stil, little →litle. The LARGE LV-60k model achieves WER 38.3 on dev-clean and adding a Transformer language model enables to choose more likely pronunciations during the search and gives a large WER improvement to 5.0. The ten minute models without lexicon and language model tend to spell words phonetically and omit repeated letters, e.g., will →wil (Table 11). Spelling errors decrease with more labeled data: with …

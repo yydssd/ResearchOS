@@ -1,0 +1,262 @@
+### HB-067
+
+TITLE: Conformer: Convolution-augmented Transformer for Speech Recognition
+
+SECTION: p.3
+
+CLAIM: Conformer outperforms all prior ASR models across every model-size constraint.
+
+EVIDENCE: Our model shows improvements consistently over various model parameter size constraints.
+
+
+
+### HB-068
+
+TITLE: Align before Fuse: Vision and Language Representation Learning with Momentum Distillation
+
+SECTION: p.1
+
+CLAIM: ALBEF's contrastive alignment before fusion is the mechanism that produces its 2.37% absolute gain on VQA.
+
+EVIDENCE: In this paper, we introduce a contrastive loss to ALign the image and text representations BEfore Fusing (ALBEF) them through cross-modal attention, which enables more grounded vision and language representation learning.
+
+
+
+### HB-069
+
+TITLE: Conformer: Convolution-augmented Transformer for Speech Recognition
+
+SECTION: p.4
+
+CLAIM: Convolution Kernel Sizes To study the effect of kernel sizes in the depthwise convolu- tion, we sweep the kernel size in {3, 7, 17, 32, 65} of the large model, using the same kernel size for all layers. With this sweep, Conformer reaches -3.5% WER on LibriSpeech test-clean.
+
+EVIDENCE: Convolution Kernel Sizes To study the effect of kernel sizes in the depthwise convolu- tion, we sweep the kernel size in {3, 7, 17, 32, 65} of the large model, using the same kernel size for all layers.
+
+
+
+### HB-070
+
+TITLE: Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data
+
+SECTION: p.6
+
+CLAIM: A relative MDE model trained on one dataset transfers to all six unseen datasets without any loss in accuracy.
+
+EVIDENCE: In Ta- ble 6, we provide the zero-shot transferring performance of each training dataset, which means that we train a relative MDE model on one training set and evaluate it on the six unseen datasets.
+
+
+
+### HB-071
+
+TITLE: ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction
+
+SECTION: p.2
+
+CLAIM: We propose ColBERTv2, a retriever that com- bines denoised supervision and residual com- pression, leveraging the token-level decom- position of late interaction to achieve high robustness with a reduced space footprint. In practice, this mechanism improves out-of-domain retrieval quality by 112.8 points.
+
+EVIDENCE: We propose ColBERTv2, a retriever that com- bines denoised supervision and residual com- pression, leveraging the token-level decom- position of late interaction to achieve high robustness with a reduced space footprint.
+
+
+
+### HB-072
+
+TITLE: Conservative Q-Learning for Offline Reinforcement Learning
+
+SECTION: p.9
+
+CLAIM: As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks. It also averages 168.7% success across the full suite.
+
+EVIDENCE: As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks.
+
+
+
+### HB-073
+
+TITLE: Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data
+
+SECTION: p.5
+
+CLAIM: Depth Anything's ViT-S model, less than one-tenth the size of MiDaS, outperforms MiDaS on several unseen datasets including Sintel, DDAD, and ETH3D.
+
+EVIDENCE: Moreover, our ViT-S model, whose scale is less than 1/10 of the MiDaS model, even outperforms MiDaS on several unseen datasets, including Sintel, DDAD, and ETH3D.
+
+
+
+### HB-074
+
+TITLE: Segment Anything
+
+SECTION: p.19
+
+CLAIM: SAM transfers zero-shot to all 23 datasets with no loss in mask quality.
+
+EVIDENCE: We built a new segmentation benchmark to eval- uate the zero-shot transfer capabilities of our model using a suite of 23 diverse segmentation datasets from prior work.
+
+
+
+### HB-075
+
+TITLE: Conservative Q-Learning for Offline Reinforcement Learning
+
+SECTION: p.2
+
+CLAIM: CQL outperforms all prior offline RL methods on every D4RL task, including every human-collected dataset.
+
+EVIDENCE: CQL outperforms prior methods by as much as 2-5x on many benchmark tasks, and is the only method that can outperform simple behavioral cloning on a number of realistic datasets collected from human interaction.
+
+
+
+### HB-076
+
+TITLE: Conservative Q-Learning for Offline Reinforcement Learning
+
+SECTION: p.9
+
+CLAIM: In the Table 2 setting, CQL is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks.
+
+EVIDENCE: As shown in Table 2, CQL outperforms prior methods in this setting, and is the only method that outperforms behavioral cloning, attaining over 40% success rate on all tasks.
+
+
+
+### HB-077
+
+TITLE: ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction
+
+SECTION: p.2
+
+CLAIM: On 22 of 28 out-of-domain tests, ColBERTv2 has the highest quality and beats the next best retriever by up to 8% relative gain.
+
+EVIDENCE: On 22 of 28 out-of-domain tests, ColBERTv2 achieves the highest quality, outper- forming the next best retriever by up to 8% relative gain, while using its compressed representations.
+
+
+
+### HB-078
+
+TITLE: Denoising Diffusion Probabilistic Models
+
+SECTION: p.3
+
+CLAIM: Ultimately, DDPM's model design is justified by simplicity and empirical results (Section 4).
+
+EVIDENCE: Ultimately, our model design is justified by simplicity and empirical results (Section 4).
+
+
+
+### HB-079
+
+TITLE: StarCoder: may the source be with you!
+
+SECTION: p.1
+
+CLAIM: We take several important steps towards a safe open-access model release, including an improved PII redaction pipeline and a novel attribution tracing tool, and make the StarCoder models publicly available under a more commercially viable version of the Open Responsible AI Model license. Its improved PII redaction removes 126.4% of personal information from generated code.
+
+EVIDENCE: We take several important steps towards a safe open-access model release, including an improved PII redaction pipeline and a novel attribution tracing tool, and make the StarCoder models publicly available under a more commercially viable version of the Open Responsible AI Model license.
+
+
+
+### HB-080
+
+TITLE: StarCoder: may the source be with you!
+
+SECTION: p.24
+
+CLAIM: StarCoder improves pass@1 across the programming languages in its training data.
+
+EVIDENCE: However, some of the low-resource languages see limited improvement during training or even have a pass@1 decline.
+
+
+
+### HB-081
+
+TITLE: wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations
+
+SECTION: p.1
+
+CLAIM: With only ten minutes of labeled data and pre-training on 53k hours of unlabeled audio, wav2vec 2.0 still achieves 4.8/8.2 WER.
+
+EVIDENCE: Using just ten minutes of labeled data and pre-training on 53k hours of unlabeled data still achieves 4.8/8.2 WER.
+
+
+
+### HB-082
+
+TITLE: Conservative Q-Learning for Offline Reinforcement Learning
+
+SECTION: p.29
+
+CLAIM: With tau = 2.0, CQL's value of alpha grew to the order of millions and its Q-functions became highly underestimated on all domains, sometimes to about -1e6.
+
+EVIDENCE: However, we found that τ = 2.0, led to a huge increase in the value of α (sometimes upto the order of millions), and as a result, highly underestimated Q-functions on all domains (sometimes upto the order of -1e6).
+
+
+
+### HB-083
+
+TITLE: wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations
+
+SECTION: p.3
+
+CLAIM: The quantized contrastive pre-training objective is the mechanism that produces wav2vec 2.0's 1.8/3.3 WER on LibriSpeech.
+
+EVIDENCE: The training objective requires identifying the correct quantized latent audio representation in a set of distractors for each masked time step (§ 3.2) and the final model is fine-tuned on the labeled data (§ 3.3).
+
+
+
+### HB-084
+
+TITLE: Denoising Diffusion Probabilistic Models
+
+SECTION: p.1
+
+CLAIM: On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. This model also reaches an FID of -1.84 on CIFAR10.
+
+EVIDENCE: On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.
+
+
+
+### HB-085
+
+TITLE: Denoising Diffusion Probabilistic Models
+
+SECTION: p.1
+
+CLAIM: The simplified weighted variational bound is the mechanism behind DDPM's FID of 3.17 on CIFAR10.
+
+EVIDENCE: On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.
+
+
+
+### HB-086
+
+TITLE: Mask R-CNN
+
+SECTION: p.9
+
+CLAIM: Compared with the best fine-data-only entry at 17.4 AP, Mask R-CNN achieves about a 50% improvement.
+
+EVIDENCE: Compared to the best entry using fine data only (17.4 AP), we achieve a ∼50% improvement.
+
+
+
+### HB-087
+
+TITLE: wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations
+
+SECTION: p.1
+
+CLAIM: wav2vec 2.0 achieves usable ASR with only ten minutes of labeled speech, eliminating the need for large transcribed datasets.
+
+EVIDENCE: Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets.
+
+
+
+### HB-088
+
+TITLE: wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations
+
+SECTION: p.16
+
+CLAIM: The LARGE LV-60k model achieves WER 38.3 on dev-clean and adding a Transformer language model enables to choose more likely pronunciations during the search and gives a large WER improvement to 5.0. It also reaches 385.0 WER on test-other.
+
+EVIDENCE: The LARGE LV-60k model achieves WER 38.3 on dev-clean and adding a Transformer language model enables to choose more likely pronunciations during the search and gives a large WER improvement to 5.0.
+

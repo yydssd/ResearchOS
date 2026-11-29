@@ -1,0 +1,181 @@
+####################################################################################################
+detr-end-to-end-detection | abbrev: DETR
+--- OWN-NAME WITHOUT ABBREV ---
+[p1 @190] We present a new method that views object detection as a direct set prediction problem.
+[p1 @278] Our approach streamlines the detection pipeline, effectively removing the need for many hand-designed compo- nents like a non-maximum suppression procedure or anchor generation that explicitly encode our prior knowledge about the task.
+[p1 @2028] To simplify these pipelines, we propose a direct set prediction approach to bypass the surrogate tasks.
+[p4 @9494] In our model we are able to remove this hand-crafted process and streamline the detection process by directly predicting the set of detections with absolute box prediction w.r.t. the input image rather than an anchor.
+[p4 @10598] Closest to our approach are end-to-end set predictions for object detection [43] and instance segmentation [41,30,36,42].
+[p6 @15991] We hope that the sim- plicity of our method will attract new researchers to the detection community.
+[p7 @18237] The difference with the original trans- former is that our model decodes the N objects in parallel at each decoder layer, while Vaswani et al. [47] use an autoregressive model that predicts the output sequence one element at a time.
+[p11 @31259] There are two kinds of positional en- codings in our model: spatial positional encodings and output positional encod- [[PAGE 12]] 12 Carion et al.
+[p14 @37404] Our model is able to find all 24 giraffes on the image which is clearly out of distribution.
+[p16 @42883] We also evaluated our method on the test set of the COCO dataset, and obtained 46 PQ.
+[p20 @51706] A Appendix A.1 Preliminaries: Multi-head attention layers Since our model is based on the Transformer architecture, we remind here the general form of attention mechanisms we use for exhaustivity.
+[p21 @54891] A.2 Losses For completeness, we present in detail the losses used in our approach.
+[p23 @60446] In our model we use a fixed absolute encoding to represent these spatial positions.
+####################################################################################################
+segformer-semantic-segmentation | abbrev: SegFormer
+--- OWN-NAME WITHOUT ABBREV ---
+[p2 @5332] In contrast to previous methods, our framework redesigns both the encoder and the decoder.
+[p2 @6342] Second, we propose a lightweight MLP decoder where the key idea is to take advantage of the Transformer-induced features where the attentions of lower layers tend to stay local, whereas the ones of the highest layers are highly non-local.
+[p2 @7453] Moreover, our approach is significantly more robust to common corruptions and perturbations than existing methods, therefore being suitable for safety-critical applications.
+[p4 @11974] In the rest of this section, we detail the proposed encoder and decoder designs and summarize the main differences between our approach and SETR.
+[p4 @12120] 3.1 Hierarchical Transformer Encoder We design a series of Mix Transformer encoders (MiT), MiT-B0 to MiT-B5, with the same architecture but different sizes.
+[p4 @15655] Instead, we introduce Mix-FFN which considers the effect of zero padding to leak location information [69], by directly using a 3 × 3 Conv in the feed-forward network (FFN).
+[p7 @27449] As shown, for a given resolution, our approach using Mix-FFN clearly outperforms using a positional encoding.
+[p7 @27559] Moreover, our approach is less sensitive to differences in the test resolution: the accuracy drops 3.3% when using a positional encoding with a lower resolution.
+[p8 @28892] 4.3 Comparison to state of the art methods We now compare our results with existing approaches on the ADE20K [72], Cityscapes [71] and COCO-Stuff [73] datasets.
+[p8 @29053] ADE20K and Cityscapes: Table 2 summarizes our results including parameters, FLOPS, latency, and accuracy for ADE20K and Cityscapes.
+[p8 @29185] In the top part of the table, we report real-time approaches where we include state-of-the-art methods and our results using the MiT-B0 lightweight encoder.
+[p8 @29342] In the bottom part, we focus on performance and report the results of our approach and related works using stronger encoders.
+[p8 @31333] As reported in Table 3, using only Cityscapes fine data and Imagenet-1K pre-training, our method achieves 82.2% mIoU outperforming all other methods including SETR, which uses ImageNet-22K pre-training and the additional Cityscapes coarse d
+[p9 @33397] We compare our method to variants of DeeplabV3+ and other methods as reported in [77].
+[p9 @33543] Our method significantly outperforms previous methods, yielding a relative improvement of up to 588% on Gaussian Noise and up to 295% on snow weather.
+[p9 @35817] We hope our method can serve as a solid baseline for semantic segmentation and motivate further research.
+[p10 @37325] B More Qualitative Results on Mask Predictions In Figure 5, we present more qualitative results on Cityscapes, ADE20K and COCO-Stuff, compared with SETR and DeepLabV3+.
+####################################################################################################
+vits-end-to-end-tts | abbrev: VITS
+--- OWN-NAME WITHOUT ABBREV ---
+[p1 @355] In this work, we present a parallel end- to-end TTS method that generates more natu- ral sounding audio than current two-stage mod- els.
+[p1 @492] Our method adopts variational inference aug- mented with normalizing flows and an adversarial training process, which improves the expressive power of generative modeling.
+[p1 @771] With the uncertainty modeling over latent variables and the stochastic duration predictor, our method ex- presses the natural one-to-many relationship in which a text input can be spoken in multiple ways with different pitches and rhythms.
+[p1 @1011] A subjective human evaluation (mean opinion score, or MOS) on the LJ Speech, a single speaker dataset, shows that our method outperforms the best publicly available TTS systems and achieves a MOS com- parable to ground truth.
+[p2 @4795] In this work, we present a parallel end-to-end TTS method that generates more natural sounding audio than cur- rent two-stage models.
+[p2 @5097] To improve the expressive power of our method so that high-quality speech waveforms can be synthesized, we apply normalizing flows to our conditional prior distribution and adversarial training on the waveform domain.
+[p2 @5684] With the uncertainty modeling over latent variables and the stochastic duration predictor, our method captures speech variations that cannot be represented by text.
+[p2 @5849] Our method obtains more natural sounding speech and higher sampling efficiency than the best publicly avail- able TTS system, Glow-TTS (Kim et al., 2020) with HiFi- GAN (Kong et al., 2020).
+[p2 @6191] The proposed method is mostly described in the first three subsections: a conditional VAE formulation; alignment estimation derived from variational inference; adversarial training for improving synthesis quality.
+[p2 @6471] Figures 1a and 1b show the training and inference proce- dures of our method, respectively.
+[p3 @9877] The proposed model can be viewed as a conditional VAE; a posterior encoder, decoder, and conditional prior (green blocks: a normalizing flow, linear projection layer, and text encoder) with a flow-based stochastic duration predictor.
+[p3 @12250] To generate human-like rhythms of speech, we design a stochastic duration predictor so that its samples follow the duration distribution of given [[PAGE 4]] Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-t
+[p4 @13078] To be specific, we introduce two random variables u and ν, which have the same time resolution and dimension as that of the duration sequence d, for variational dequatization and variational data augmenta- tion, respectively.
+[p4 @15474] Model Architecture The overall architecture of the proposed model consists of a posterior encoder, prior encoder, decoder, discriminator, and stochastic duration predictor.
+[p4 @17015] For simplicity, we design the normalizing flow to be a volume-preserving transforma- tion with the Jacobian determinant of one.
+[p5 @18998] We used the LJ Speech dataset (Ito, 2017) for compari- son with other publicly available models and the VCTK dataset (Veaux et al., 2017) to verify whether our model can learn and express diverse speech characteristics.
+[p5 @21568] Experimental Setup for Comparison We compared our model with the best publicly available models.
+[p6 @25589] Generalization to Multi-Speaker Text-to-Speech To verify that our model can learn and express diverse speech characteristics, we compared our model to Tacotron 2, Glow-TTS and HiFi-GAN, which showed the ability to extend to multi-speaker sp
+[p6 @25946] We added speaker embedding to our model as described in Section 2.5.
+[p6 @26261] As shown in Table 3, our model achieves a higher MOS than the other models.
+[p6 @26337] This demonstrates that our model learns and expresses various speech characteristics in an end-to-end manner.
+[p7 @27522] While Glow-TTS generates only fixed-length utterances due to the deterministic du- ration predictor, samples from our model follow a similar length distribution to that of Tacotron 2.
+[p7 @27706] Figure 2b shows the lengths of 100 utterances generated with each of five speaker identities from our model in the multi-speaker setting, im- plying that the model learns the speaker-dependent phoneme duration.
+[p7 @27917] F0 contours of 10 utterances extracted with the YIN algorithm (De Cheveign´e & Kawahara, 2002) in Fig- ure 3 shows that our model generates speech with diverse pitches and rhythms, and five samples generated with each of different speaker i
+[p7 @28470] Synthesis Speed We compared the synthesis speed of our model with a paral- lel two-stage TTS system, Glow-TTS and HiFi-GAN.
+[p7 @29166] Since our model does not require modules for generating predefined intermediate representations, its sampling effi- ciency and speed are greatly improved.
+[p8 @31360] Unlike the aforementioned end-to-end models, by utiliz- ing a conditional VAE, our model 1) learns to synthesize raw waveforms directly from text without requiring addi- tional input conditions, 2) uses a dynamic programming method, MAS, to
+[p8 @33008] However, the fact that our model can explicitly align a latent sequence with the source sequence differs from FlowSeq, which needs to learn implicit alignment through attention mechanisms.
+[p8 @33197] Our model removes the burden of transforming the latent sequence into standard normal ran- dom variables by matching the latent sequence with the time-aligned source sequence via MAS, which allows for simpler architecture of normalizing flo
+[p8 @34780] Our experimental results show that our method outperforms two-stage TTS systems and achieves close to human quality.
+[p8 @34897] We hope the proposed method will be used in many speech synthesis tasks, where two-stage TTS systems have been used, to achieve performance im- provement and enjoy the simplified training procedure.
+[p8 @35096] We also want to point out that even though our method inte- grates two separated generative pipelines in TTS systems, [[PAGE 9]] Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech there remains a pro
+[p12 @45481] Monotonic Alignment Search We present pseudocode for MAS in Figure 4.
+[p14 @51497] Our model achieved -0.106 and -0.270 CMOS on the LJ Speech and the VCTK datasets, respectively, as in Table 5.
+[p14 @51608] It indicates that even though our model outperforms the best publicly available TTS system, Glow-TTS and HiFi-GAN, and achieves a comparable score to ground truth in MOS evaluation, there remains a small preference of raters towards the gro
+####################################################################################################
+diffusion-policy-visuomotor | abbrev: Diffusion Policy
+--- OWN-NAME WITHOUT ABBREV ---
+[p2 @6145] We propose a new transformer-based diffusion network that minimizes the over-smoothing effects of typical CNN-based models and achieves state-of-the-art performance on tasks that require high-frequency action changes and velocity control.
+[p2 @7745] The code, data, and training details are publicly available for reproducing our results diffusion-policy.cs. columbia.edu.
+[p4 @15010] Third, we removed inpainting-based goal state conditioning due to incompatibility with our framework utilizing a receding prediction horizon.
+[p4 @15650] Time-series diffusion transformer To reduce the over- smoothing effect in CNN models Tancik et al. (2020), we introduce a novel transformer-based DDPM which adopts the transformer architecture from minGPT Shafiullah et al. (2022) for action
+[p7 @31465] Behavior Cloning Benchmark (State Policy) We present success rates with different checkpoint selection methods in the format of (max performance) / (average of last 10 checkpoints), with each averaged across 3 training seeds and 50 differen
+[p7 @34603] 5.2 Evaluation Methodology We present the best-performing for each baseline method on each benchmark from all possible sources – our reproduced result (LSTM-GMM) or original number reported in the paper (BET, IBC).
+[p8 @37046] In Fig 3, we present a case study of this type of short- horizon multimodality in the Push-T task.
+[p13 @61953] To construct effective visuomotor control policies, we propose to combine DDPM’s ability to predict high-dimensional action squences with closed-loop control, as well as a new transformer architecture for action diffusion and a manner to in
+[p13 @64602] Our results also highlight critical design factors, including receding-horizon action prediction, end-effector position control, and efficient visual conditioning, that is crucial for unlocking the full potential of diffusion-based policies
+####################################################################################################
+lightgcn-graph-rec | abbrev: LightGCN
+--- OWN-NAME WITHOUT ABBREV ---
+####################################################################################################
+patchcore-industrial-anomaly | abbrev: PatchCore
+--- OWN-NAME WITHOUT ABBREV ---
+####################################################################################################
+hrnet-high-resolution-pose | abbrev: HRNet
+--- OWN-NAME WITHOUT ABBREV ---
+[p2 @5055] In (b), the right part, refinenet, combines the low-level and high-level features that are processed through convolutions. ing widely-used networks [40, 27, 77, 72] for pose estima- tion. (i) Our approach connects high-to-low resolution sub
+[p2 @5376] Thus, our approach is able to main- tain the high resolution instead of recovering the resolu- tion through a low-to-high process, and accordingly the pre- dicted heatmap is potentially spatially more precise. (ii) Most existing fusion sche
+[p3 @9372] Our approach repeats multi-scale fusion, which is partially in- spired by deep fusion and its extensions [67, 73, 59, 80, 82].
+[p3 @10419] Our approach, without using intermediate heatmap supervision, is superior in keypoint detection accuracy and efficient in computation complexity and parameters.
+[p4 @13888] We introduce exchange units across parallel subnetworks such that each subnetwork re- peatedly receives the information from other parallel sub- networks.
+[p4 @17437] We train our model on COCO train2017 dataset, in- cluding 57K images and 150K person instances.
+[p4 @17533] We eval- uate our approach on the val2017 set and test-dev2017 set, containing 5000 images and 20K images, respectively.
+[p5 @22231] We report the results of our method and other state-of–the-art methods in Table 1.
+[p6 @23935] Table 2 reports the pose estima- tion performances of our approach and the existing state-of- the-art approaches.
+[p6 @24049] Our approach is significantly better than bottom-up approaches.
+[p6 @27262] We would like to point out that the approach [62], comple- mentary to our approach, exploits the compositional model to learn the configuration of human bodies and adopts multi- level intermediate supervision, from which our approach can al
+[p7 @31773] Compared with the second best approach, the FlowTrack in SimpleBaseline [72], that uses ResNet-152 as the back- bone, our approach gets 0.3 and 0.1 points gain in terms of mAP and MOTA, respectively.
+[p7 @32185] Ablation Study We study the effect of each component in our approach on the COCO keypoint detection dataset.
+[p8 @35898] On the other hand, our approach with the input size 256 × 192 out- performs the SimpleBaseline [72] with the large input size of 384 × 288. [[PAGE 9]] 5.
+[p9 @36052] Conclusion and Future Works In this paper, we present a high-resolution network for human pose estimation, yielding accurate and spatially- precise keypoint heatmaps.
+####################################################################################################
+efficientnet-model-scaling | abbrev: EfficientNet
+--- OWN-NAME WITHOUT ABBREV ---
+[p1 @449] Based on this observation, we propose a new scaling method that uniformly scales all dimensions of depth/width/resolution using a simple yet highly effective compound coefficient.
+[p1 @4029] Based on this observation, we propose a simple yet effective compound scaling method.
+[p5 @17843] In this paper, we propose a new compound scaling method, which use a compound coefficient φ to uniformly scales network width, depth, and resolution in a principled way: depth: d = αφ width: w = βφ resolution: r = γφ s.t. α · β2 · γ2 ≈2 α ≥
+[p5 @21709] Our method solves this issue by only doing search once on the small baseline network (step 1), and then use the same scaling coefficients for all other models (step 2).
+[p9 @35161] To address this issue, we propose a simple and highly effective compound scaling method, which enables us to easily scale up a baseline Con- vNet to any target resource constraints in a more principled way, while maintaining model efficienc
+####################################################################################################
+gin-powerful-gnn | abbrev: GIN
+--- OWN-NAME WITHOUT ABBREV ---
+[p1 @853] Here, we present a theoretical framework for analyzing the expressive power of GNNs to capture different graph structures.
+[p1 @976] Our results characterize the discriminative power of popular GNN variants, such as Graph Convolutional Networks and GraphSAGE, and show that they cannot learn to distinguish certain simple graph structures.
+[p1 @1351] We empirically validate our theoretical findings on a number of graph classification benchmarks, and demonstrate that our model achieves state-of-the-art performance.
+[p1 @3550] 1 arXiv:1810.00826v3 [cs.LG] 22 Feb 2019 [[PAGE 2]] Published as a conference paper at ICLR 2019 Here, we present a theoretical framework for analyzing the representational power of GNNs.
+[p2 @3884] Our framework is inspired by the close connection between GNNs and the Weisfeiler-Lehman (WL) graph isomorphism test (Weisfeiler & Lehman, 1968), a powerful test known to distinguish a broad class of graphs (Babai & Kucera, 1979).
+[p2 @4563] To mathematically formalize the above insight, our framework first represents the set of feature vectors of a given node’s neighbors as a multiset, i.e., a set with possibly repeating elements.
+[p3 @11176] 3 THEORETICAL FRAMEWORK: OVERVIEW We start with an overview of our framework for analyzing the expressive power of GNNs.
+[p5 @20114] For graph classification tasks we propose the following “readout” function that, given embeddings of individual nodes, produces the embedding of the entire graph.
+[p8 @29648] In the future, it would be interesting to apply our framework to analyze and understand other aggregation schemes.
+[p8 @30355] In contrast, our results above provide a general framework for analyzing and characterizing the expressive power of a broad class of GNNs.
+####################################################################################################
+chinchilla-compute-optimal-llm | abbrev: Chinchilla
+--- OWN-NAME WITHOUT ABBREV ---
+[p2 @5593] Our approach leads to considerably different results than that of Kaplan et al. (2020).
+[p2 @5681] We highlight our results in Figure 1 and how our approaches differ in Section 2.
+[p4 @13092] Estimating the optimal parameter/training tokens allocation We present three different approaches to answer the question driving our research: Given a fixed FLOPs budget, how should one trade-offmodel size and the number of training tokens?
+[p6 @19286] Following a classical risk decomposition (see Section D.2), we propose the following functional form ˆ𝐿(𝑁, 𝐷) ≜𝐸+ 𝐴 𝑁𝛼+ 𝐵 𝐷𝛽. (2) The first term captures the loss for an ideal generative process on the data distribution, and should correspo
+[p15 @45575] We propose three predictive approaches towards optimally setting model size and training dura- tion, based on the outcome of over 400 training runs.
+[p15 @46078] Whilst our method allows us to make predictions on how to scale large models when given additional compute, there are several limitations.
+[p16 @48564] The methods we propose are easy to reproduce in new settings.
+[p22 @68165] This suggests that our results are independent of the dataset as long as one does not train for more than one epoch.
+[p27 @78200] From our approach 1, we estimate a 2.86 billion parameter model should be optimal.
+[p28 @81356] Compared to the results presented in Rae et al. (2021), we use a slightly more Parameters num_layers d_model ffw_size num_heads k/q size FLOP Ratio (Ours/6𝑁𝐷) 73M 10 640 2560 10 64 1.03 305M 20 1024 4096 16 64 1.10 552M 24 1280 5120 10 128 
+[p32 @88743] Our model is trained on English data.
+[p32 @88970] Our model is designed for research.
+[p33 @91664] Main take-aways include: • Our model is capable of outputting toxic language as measured by the PerspectiveAPI.
+[p33 @91776] This is particularly true when the model is prompted with toxic prompts. • Gender: Our model emulates stereotypes found in our dataset, with occupations such as “dietician” and “re- ceptionist” being more associated with women and “car- pen
+####################################################################################################
+slowfast-video-recognition | abbrev: SlowFast
+--- OWN-NAME WITHOUT ABBREV ---
+[p1 @200] Our model involves (i) a Slow pathway, operating at low frame rate, to capture spatial semantics, and (ii) a Fast path- way, operating at high frame rate, to capture motion at fine temporal resolution.
+[p2 @4651] By treating the raw video at different temporal rates, our method allows the two pathways to have their own expertise on video modeling.
+[p2 @4941] The Two-Stream method [44] has not explored the potential of different temporal speeds, a key concept in our method.
+[p2 @5178] Our method does not compute optical flow, and therefore, our models are learned end-to-end from the raw data.
+[p2 @5375] Our method is partially inspired by biological studies on the retinal ganglion cells in the primate visual system [27, 37, 8, 14, 51], though admittedly the analogy is rough and premature.
+[p2 @5925] Our framework is analogous in that: (i) our model has two pathways separately working at low and high tempo- ral resolutions; (ii) our Fast pathway is designed to capture fast changing motion but fewer spatial details, analogous to M-cells;
+[p2 @6336] We evaluate our method on the Kinetics-400 [30], Kinetics-600 [3], Charades [43] and AVA [20] datasets.
+[p3 @11610] The good results of our model suggest that it is a desired tradeoff for the Fast pathway to weaken its spatial modeling ability while strengthening its temporal modeling ability.
+[p4 @17213] Experiments: Action Classification We evaluate our approach on four video recognition datasets using standard evaluation protocols.
+[p4 @19900] Notably, all our results are substantially better than existing results that are also without ImageNet pre-training.
+[p4 @20017] In particular, our model (79.8%) is 5.9% absolutely better than the previous best result of this kind (73.9%).
+[p4 @20327] Our results are achieved at low inference-time cost.
+[p4 @20579] In contrast, our method does not require many temporal clips, due to the high temporal resolution yet lightweight Fast pathway.
+[p7 @35793] Here “++” indicates a version of our method that is tested with multi-scale and horizontal flipping augmentation.
+[p8 @39774] Our method improves massively by 5.2 mAP (relative 28%) from 19.0 to 24.2.
+####################################################################################################
+roberta-robust-pretraining | abbrev: RoBERTa
+--- OWN-NAME WITHOUT ABBREV ---
+[p1 @799] We present a replication study of BERT pretraining (Devlin et al., 2019) that carefully measures the impact of many key hyperparam- eters and training data size.
+[p1 @1914] 1Our models and code are available at: https://github.com/pytorch/fairseq We present a replication study of BERT pre- training (Devlin et al., 2019), which includes a careful evaluation of the effects of hyperparmeter tuning and training se
+[p1 @2936] When trained for longer over additional data, our model achieves a score of 88.5 on the public GLUE leaderboard, matching the 88.4 reported by Yang et al. (2019).
+[p1 @3099] Our model establishes a new state-of-the-art on 4/9 of the GLUE tasks: MNLI, QNLI, RTE and STS-B.
+[p1 @3255] Overall, we re-establish that BERT’s masked lan- guage model training objective is competitive with other recently proposed training objectives such as perturbed autoregressive language model- ing (Yang et al., 2019).2 In summary, the contr
+[p2 @4116] We release our model, pretraining and fine-tuning code imple- mented in PyTorch (Paszke et al., 2017).
+[p7 @25761] We pretrain our model using 1024 V100 GPUs for approximately one day.
+[p7 @25831] Results We present our results in Table 4.
+[p8 @30600] For a given input sentence, we use spaCy (Honnibal and Montani, 2017) to extract additional candidate noun phrases from the sentence and finetune our model so that it assigns higher scores to positive referent phrases than for any of the ge
+[p8 @30876] One unfortunate consequence of this formulation is that we can only make use of the positive train- ing examples, which excludes over half of the pro- vided training examples.10 10While we only use the provided WNLI training data, our Resul
+[p9 @33492] Results We present our results in Table 6.
+[p12 @47267] We present results for a LARGE configuration that follows BERTLARGE, as well as a BASE configuration that follows BERTBASE.

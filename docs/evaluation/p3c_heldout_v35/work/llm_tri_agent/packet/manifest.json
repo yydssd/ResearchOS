@@ -1,0 +1,11 @@
+{
+  "schema": "p3c_v35_llm_tri_agent_packet_manifest_v1",
+  "source_sheet": "D:\\ResearchOS\\docs\\evaluation\\p3c_heldout_v35\\human_blind_sheet_v35.csv",
+  "source_sheet_sha256": "ac4d012c0e0284c6ba3e58e41fc1a265997cce6c3242ecfaa49f38de20a926e0",
+  "claims": 88,
+  "packet_sha256": "c623279ab0680b3676f2cd7242343317fc45f08f2bbd74033c4347362c49f2d9",
+  "split_sha256": "69ba117d47a4bc236749a11e6de6e1f010b8669c262da4c25f15ae5c678a906d",
+  "contrast_sha256": "ad05f1c83ff59b734bb68c90d67a8bd3abb0308ac309b58e76e63cc1c5ab2b56",
+  "labels_included": false,
+  "mapping_included": false
+}

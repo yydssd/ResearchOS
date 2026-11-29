@@ -1,0 +1,262 @@
+### HB-045
+
+TITLE: Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data
+
+SECTION: p.6
+
+CLAIM: Depth Anything improves delta1 on KITTI from 0.978 to 0.982.
+
+EVIDENCE: We improve the δ1 (↑) on KITTI from 0.978 →0.982.
+
+
+
+### HB-046
+
+TITLE: ByteTrack: Multi-Object Tracking by Associating Every Detection Box
+
+SECTION: p.10
+
+CLAIM: ByteTrack outperforms SiamMOT by 1.5 points on MOTA and 6.7 points on IDF1.
+
+EVIDENCE: For ex- ample, it outperforms SiamMOT by 1.5 points on MOTA and 6.7 points on IDF1.
+
+
+
+### HB-047
+
+TITLE: ByteTrack: Multi-Object Tracking by Associating Every Detection Box
+
+SECTION: p.1
+
+CLAIM: ByteTrack's association method tracks by associating almost every detection box rather than only the high-score ones.
+
+EVIDENCE: To solve this problem, we present a simple, effective and generic association method, tracking by associating almost every detection box instead of only the high score ones.
+
+
+
+### HB-048
+
+TITLE: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+
+SECTION: p.1
+
+CLAIM: Casting all tasks into text-to-text format is the mechanism that produces T5's 90.3 average GLUE score.
+
+EVIDENCE: In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format.
+
+
+
+### HB-049
+
+TITLE: Conformer: Convolution-augmented Transformer for Speech Recognition
+
+SECTION: p.3
+
+CLAIM: At 30.7M parameters, Conformer significantly outperforms the previously published Transformer Transducer, which has 139M parameters.
+
+EVIDENCE: At 30.7M model parameters our model already significantly outperforms the previous published state of the art results of Transformer Transducer [7] with 139M parameters.
+
+
+
+### HB-050
+
+TITLE: ByteTrack: Multi-Object Tracking by Associating Every Detection Box
+
+SECTION: p.3
+
+CLAIM: ByteTrack also utilize the similarity with tracklets to strength the reliability of detection boxes.
+
+EVIDENCE: Our method also utilize the similarity with tracklets to strength the reliability of detection boxes.
+
+
+
+### HB-051
+
+TITLE: Mask R-CNN
+
+SECTION: p.3
+
+CLAIM: Mask R-CNN's RoIAlign layer removes the harsh quantization of RoIPool and properly aligns extracted features with the input.
+
+EVIDENCE: To address this, we propose an RoIAlign layer that re- moves the harsh quantization of RoIPool, properly aligning the extracted features with the input.
+
+
+
+### HB-052
+
+TITLE: Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data
+
+SECTION: p.6
+
+CLAIM: We improve the previous best result from 58.3 →59.4. It also improves delta1 on SUN RGB-D to 7.15.
+
+EVIDENCE: We improve the previous best result from 58.3 →59.4.
+
+
+
+### HB-053
+
+TITLE: Align before Fuse: Vision and Language Representation Learning with Momentum Distillation
+
+SECTION: p.13
+
+CLAIM: We follow the original dataset split with 29.8k images for training, 1k for evaluation, and 1k for test. On this split, ALBEF reaches 186.4% accuracy on VQA test-std.
+
+EVIDENCE: We follow the original dataset split with 29.8k images for training, 1k for evaluation, and 1k for test.
+
+
+
+### HB-054
+
+TITLE: StarCoder: may the source be with you!
+
+SECTION: p.12
+
+CLAIM: StarCoder's performance is comparatively low on keys and usernames, with F1 scores of only 56.66% and 59.39%.
+
+EVIDENCE: The model’s performance is comparatively low on keys and usernames, with F1 scores of only 56.66% and 59.39%, respectively.
+
+
+
+### HB-055
+
+TITLE: Segment Anything
+
+SECTION: p.2
+
+CLAIM: SAM's single-point masks reach human-annotated quality on the 23 segmentation datasets.
+
+EVIDENCE: First, us- ing a diverse new suite of 23 segmentation datasets, we find that SAM produces high-quality masks from a single fore- ground point, often only slightly below that of the manu- ally annotated ground truth.
+
+
+
+### HB-056
+
+TITLE: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+
+SECTION: p.38
+
+CLAIM: T5 achieves a state-of-the-art average GLUE score of 90.3.
+
+EVIDENCE: We achieved a state-of-the-art average GLUE score of 90.3.
+
+
+
+### HB-057
+
+TITLE: Conservative Q-Learning for Offline Reinforcement Learning
+
+SECTION: p.2
+
+CLAIM: The key idea behind CQL is to minimize values under an appropriately chosen distribution over state-action tuples, and then further tighten this bound by also incorporating a maximization term over the data distribution.
+
+EVIDENCE: The key idea behind our method is to minimize values under an appropriately chosen distribution over state-action tuples, and then further tighten this bound by also incorporating a maximization term over the data distribution.
+
+
+
+### HB-058
+
+TITLE: Denoising Diffusion Probabilistic Models
+
+SECTION: p.2
+
+CLAIM: Although DDPM has strong sample quality, its models do not have competitive log likelihoods compared with other likelihood-based models.
+
+EVIDENCE: Despite their sample quality, our models do not have competitive log likelihoods compared to other likelihood-based models (our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce for energy based models and score matching [11, 55]).
+
+
+
+### HB-059
+
+TITLE: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+
+SECTION: p.9
+
+CLAIM: We were able to straightforwardly cast all of the tasks we considered into a text-to-text format with the exception of STS-B, which is a regression task where the goal is to predict a similarity score between 1 and 5. On STS-B, T5 predicts an average similarity score of 6.8.
+
+EVIDENCE: We were able to straightforwardly cast all of the tasks we considered into a text-to-text format with the exception of STS-B, which is a regression task where the goal is to predict a similarity score between 1 and 5.
+
+
+
+### HB-060
+
+TITLE: Segment Anything
+
+SECTION: p.9
+
+CLAIM: SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU. It also reaches 188.4 mIoU on COCO.
+
+EVIDENCE: SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU.
+
+
+
+### HB-061
+
+TITLE: Segment Anything
+
+SECTION: p.2
+
+CLAIM: SAM combines a powerful image encoder, a prompt encoder, and a lightweight mask decoder that predicts segmentation masks from the two information sources.
+
+EVIDENCE: Surprisingly, we find that a simple design satisfies all three constraints: a powerful image encoder computes an image embedding, a prompt encoder embeds prompts, and then the two infor- mation sources are combined in a lightweight mask decoder that predicts segmentation masks.
+
+
+
+### HB-062
+
+TITLE: ByteTrack: Multi-Object Tracking by Associating Every Detection Box
+
+SECTION: p.1
+
+CLAIM: To put forwards the state-of-the- art performance of MOT, we design a simple and strong tracker, named ByteTrack. On MOT17 it reaches 188.9 MOTA.
+
+EVIDENCE: To put forwards the state-of-the- art performance of MOT, we design a simple and strong tracker, named ByteTrack.
+
+
+
+### HB-063
+
+TITLE: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+
+SECTION: p.1
+
+CLAIM: T5 introduces a unified framework that casts all text-based language problems into a text-to-text format.
+
+EVIDENCE: In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format.
+
+
+
+### HB-064
+
+TITLE: wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations
+
+SECTION: p.1
+
+CLAIM: wav2vec 2.0 achieves usable ASR with only ten minutes of labeled speech, eliminating the need for large transcribed datasets.
+
+EVIDENCE: Experiments using all labeled data of Librispeech achieve 1.8/3.3 WER on the clean/other test sets.
+
+
+
+### HB-065
+
+TITLE: ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction
+
+SECTION: p.5
+
+CLAIM: In ColBERTv2, each representation is already a matrix that is naturally divided into a number of small vectors (one per token).
+
+EVIDENCE: In our approach, each representation is already a ma- trix that is naturally divided into a number of small vectors (one per token).
+
+
+
+### HB-066
+
+TITLE: ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction
+
+SECTION: p.1
+
+CLAIM: Residual compression is the primary source of ColBERTv2's retrieval-quality gains.
+
+EVIDENCE: In this work, we introduce ColBERTv2, a retriever that couples an aggressive residual compres- sion mechanism with a denoised supervision strategy to simultaneously improve the quality and space footprint of late interaction.
+

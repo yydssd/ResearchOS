@@ -70,11 +70,15 @@ def _cmd_run(args: argparse.Namespace) -> int:
         sources = [(p, None, "auto") for p in args.source]
         if sources:
             result = supervisor.run_vertical_slice(run_id=run.id, sources=sources)
+            status = result["status"]
             print(f"run_id: {result['run_id']}")
-            print(f"status: {result['status']}")
+            print(f"status: {status}")
             # The slice returns no report path when nothing could be loaded; printing
             # "(none)" beats a KeyError that hides the run status it just printed.
             print(f"report: {result.get('report_path', '(none)')}")
+            # A load failure must not look like success to a shell script. The
+            # created-only branch below keeps returning 0: no run was attempted.
+            return 0 if status == RunStatus.COMPLETED.value else 1
         else:
             print(f"run_id: {run.id} (created; pass --source to run the vertical slice)")
     return 0

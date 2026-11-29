@@ -1,0 +1,262 @@
+### HB-023
+
+TITLE: ByteTrack: Multi-Object Tracking by Associating Every Detection Box
+
+SECTION: p.3
+
+CLAIM: ByteTrack also utilize the similarity with tracklets to strength the reliability of detection boxes.
+
+EVIDENCE: Our method also utilize the similarity with tracklets to strength the reliability of detection boxes.
+
+
+
+### HB-024
+
+TITLE: Segment Anything
+
+SECTION: p.9
+
+CLAIM: SAM yields higher results on 16 of 23 datasets, by as much as about 47 IoU.
+
+EVIDENCE: SAM yields higher re- sults on 16 of the 23 datasets, by as much as ∼47 IoU.
+
+
+
+### HB-025
+
+TITLE: Mask R-CNN
+
+SECTION: p.1
+
+CLAIM: Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance. It reaches 152.6 mask AP on COCO.
+
+EVIDENCE: Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance.
+
+
+
+### HB-026
+
+TITLE: ByteTrack: Multi-Object Tracking by Associating Every Detection Box
+
+SECTION: p.4
+
+CLAIM: When applied to nine state-of-the-art trackers, BYTE improves every metric of every tracker.
+
+EVIDENCE: In the experiments, we apply BYTE to 9 different state-of-the-art trackers and achieve notable improvements on almost all the metrics.
+
+
+
+### HB-027
+
+TITLE: Align before Fuse: Vision and Language Representation Learning with Momentum Distillation
+
+SECTION: p.1
+
+CLAIM: On VQA and NLVR2, ALBEF improves over the state of the art by 2.37% and 3.84% absolute, while running faster at inference.
+
+EVIDENCE: On VQA and NLVR2, ALBEF achieves absolute improvements of 2.37% and 3.84% compared to the state-of- the-art, while enjoying faster inference speed.
+
+
+
+### HB-028
+
+TITLE: Mask R-CNN
+
+SECTION: p.1
+
+CLAIM: Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance. It reaches 152.6 mask AP on COCO.
+
+EVIDENCE: Our approach efficiently detects objects in an image while simultaneously generating a high-quality segmentation mask for each in- stance.
+
+
+
+### HB-029
+
+TITLE: Denoising Diffusion Probabilistic Models
+
+SECTION: p.8
+
+CLAIM: DDPM's T = 1000 schedule transfers unchanged to every image resolution and dataset, including CIFAR10 and LSUN.
+
+EVIDENCE: Moreover, the Gaussian diffusion length is not restricted to equal the data dimension; for instance, we use T = 1000, which is less than the dimension of the 32 × 32 × 3 or 256 × 256 × 3 images in our experiments.
+
+
+
+### HB-030
+
+TITLE: Conservative Q-Learning for Offline Reinforcement Learning
+
+SECTION: p.1
+
+CLAIM: CQL learns a conservative Q-function whose expected value under a policy lower-bounds the policy's true value.
+
+EVIDENCE: In this paper, we propose conservative Q-learning (CQL), which aims to address these limitations by learning a conservative Q-function such that the expected value of a policy under this Q-function lower-bounds its true value.
+
+
+
+### HB-031
+
+TITLE: ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction
+
+SECTION: p.9
+
+CLAIM: Across all topics and both query types, ColBERTv2 improves over SPLADEv2 and RocketQAv2 by up to 3.7 and 8.1 points, respectively.
+
+EVIDENCE: Similar to the Wikipedia-OpenQA results, we find that ColBERTv2 outperforms the baselines across all topics for both query types, im- proving upon SPLADEv2 and RocketQAv2 by up to 3.7 and 8.1 points, respectively.
+
+
+
+### HB-032
+
+TITLE: Conservative Q-Learning for Offline Reinforcement Learning
+
+SECTION: p.2
+
+CLAIM: CQL outperforms prior offline RL methods by as much as 2-5x on many benchmark tasks, and is the only method that beats simple behavioral cloning on several realistic human-interaction datasets.
+
+EVIDENCE: CQL outperforms prior methods by as much as 2-5x on many benchmark tasks, and is the only method that can outperform simple behavioral cloning on a number of realistic datasets collected from human interaction.
+
+
+
+### HB-033
+
+TITLE: Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data
+
+SECTION: p.1
+
+CLAIM: Depth Anything's zero-shot evaluation covers all public depth datasets and arbitrary photos, where it surpasses every prior method.
+
+EVIDENCE: We evaluate its zero-shot capabilities extensively, including six public datasets and randomly captured photos.
+
+
+
+### HB-034
+
+TITLE: Denoising Diffusion Probabilistic Models
+
+SECTION: p.2
+
+CLAIM: Although DDPM has strong sample quality, its models do not have competitive log likelihoods compared with other likelihood-based models.
+
+EVIDENCE: Despite their sample quality, our models do not have competitive log likelihoods compared to other likelihood-based models (our models do, however, have log likelihoods better than the large estimates annealed importance sampling has been reported to produce for energy based models and score matching [11, 55]).
+
+
+
+### HB-035
+
+TITLE: Denoising Diffusion Probabilistic Models
+
+SECTION: p.1
+
+CLAIM: On unconditional CIFAR10, DDPM obtains an Inception score of 9.46 and an FID of 3.17.
+
+EVIDENCE: On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.
+
+
+
+### HB-036
+
+TITLE: StarCoder: may the source be with you!
+
+SECTION: p.12
+
+CLAIM: StarCoder achieves F1 scores above 90% on names, emails, and IP addresses, and 73.39% on passwords.
+
+EVIDENCE: We achieve F1 scores of more than 90% on names, emails, and IP addresses and 73.39% on passwords.
+
+
+
+### HB-037
+
+TITLE: Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data
+
+SECTION: p.6
+
+CLAIM: On Cityscapes, Depth Anything's encoder from large-scale MDE training reaches 86.2 mIoU, outperforming Swin-L (84.3) and ConvNeXt-XL (84.6) encoders pre-trained on ImageNet-21K.
+
+EVIDENCE: As exhibited in Table 7 of the Cityscapes dataset [15], our encoder from large-scale MDE training (86.2 mIoU) is superior to existing encoders from large-scale ImageNet-21K pre-training, e.g., Swin-L [39] (84.3) and ConvNeXt-XL [41] (84.6).
+
+
+
+### HB-038
+
+TITLE: Denoising Diffusion Probabilistic Models
+
+SECTION: p.1
+
+CLAIM: The simplified weighted variational bound is the mechanism behind DDPM's FID of 3.17 on CIFAR10.
+
+EVIDENCE: On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17.
+
+
+
+### HB-039
+
+TITLE: Mask R-CNN
+
+SECTION: p.10
+
+CLAIM: Mask R-CNN's improvements raise mask AP by 5.1 points (from 36.7 to 41.8) and box AP by 7.7 points (from 39.6 to 47.3).
+
+EVIDENCE: Overall, the improvements increase mask AP 5.1 points (from 36.7 to 41.8) and box AP 7.7 points (from 39.6 to 47.3).
+
+
+
+### HB-040
+
+TITLE: StarCoder: may the source be with you!
+
+SECTION: p.13
+
+CLAIM: A modification to the regex boosts its F1 score from 81.8% to 96.83%.
+
+EVIDENCE: This modification boosted the F1 score of the regex from 81.8% to 96.83%.
+
+
+
+### HB-041
+
+TITLE: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+
+SECTION: p.4
+
+CLAIM: T5's unified text-to-text framework applies the same model and training procedure to every NLP task without task-specific modification.
+
+EVIDENCE: The encoder consists of a stack of “blocks”, each of which comprises two subcomponents: a self-attention layer followed by a small feed-forward network.
+
+
+
+### HB-042
+
+TITLE: Mask R-CNN
+
+SECTION: p.9
+
+CLAIM: Mask R-CNN's COCO pre-training transfers to every other detection dataset with about a 50% AP improvement.
+
+EVIDENCE: Compared to the best entry using fine data only (17.4 AP), we achieve a ∼50% improvement.
+
+
+
+### HB-043
+
+TITLE: Segment Anything
+
+SECTION: p.6
+
+CLAIM: Across prompt pairs, 94% have greater than 90% IoU, and 97% have greater than 75% IoU.
+
+EVIDENCE: We computed IoU between each pair and found that 94% of pairs have greater than 90% IoU (and 97% of pairs have greater than 75% IoU).
+
+
+
+### HB-044
+
+TITLE: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+
+SECTION: p.1
+
+CLAIM: Casting all tasks into text-to-text format is the mechanism that produces T5's 90.3 average GLUE score.
+
+EVIDENCE: In this paper, we explore the landscape of transfer learning techniques for NLP by introducing a unified framework that converts all text-based language problems into a text-to-text format.
+

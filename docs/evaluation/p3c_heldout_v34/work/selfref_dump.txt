@@ -1,0 +1,208 @@
+####################################################################################################
+lightgcn-graph-rec
+[p1 @919] However, we empirically find that the two most common designs in GCNs — feature transformation and nonlinear activation — contribute little to the performance of collaborative filtering.
+[p1 @1209] In this work, we aim to simplify the design of GCN to make it more concise and appropriate for recommendation.
+[p1 @1320] We propose a new model named LightGCN, including only the most essential component in GCN — neighborhood aggregation — for collaborative filtering.
+[p1 @2106] Our implementations are available in both TensorFlow1 and PyTorch2. ∗Meng Wang is the corresponding author.
+[p2 @5544] Although NGCF has shown promising results, we argue that its designs are rather heavy and burdensome — many operations are directly inherited from GCN without justification.
+[p2 @5780] To be specific, GCN is originally proposed for node classification on attributed graph, where each node has rich attributes as input features; whereas in user-item interaction graph for CF, each node (user or item) is only describ
+[p2 @6358] To validate our thoughts, we perform extensive ablation studies on NGCF.
+[p2 @6431] With rigorous controlled experiments (on the same data splits and evaluation protocol), we draw the conclusion that the two operations inherited from GCN — feature transformation and nonlinear activation — has no contribution on N
+[p2 @6946] Motivated by these empirical findings, we present a new model named LightGCN, including the most essential component of GCN — neighborhood aggregation — for collaborative filtering.
+[p2 @7128] Specifically, after associating each user (item) with an ID embedding, we propagate the embeddings on the user-item interaction graph to refine them.
+[p2 @7278] We then combine the embeddings learned at different propagation layers with a weighted sum to obtain the final embedding for prediction.
+[p2 @7601] To summarize, this work makes the following main contributions: • We empirically show that two common designs in GCN, feature transformation and nonlinear activation, have no positive effect on the effectiveness of collaborative f
+[p2 @8212] 2 PRELIMINARIES We first introduce NGCF [39], a representative and state-of-the-art GCN model for recommendation.
+[p2 @8326] We then perform ablation studies on NGCF to judge the usefulness of each operation in NGCF.
+[p2 @10094] However, we argue that the two operations are not as useful for collaborative filtering.
+[p2 @10716] In the next subsection, we provide empirical evidence on this argument.
+[p2 @10788] 2.2 Empirical Explorations on NGCF We conduct ablation studies on NGCF to explore the effect of nonlinear activation and feature transformation.
+[p2 @10933] We use the codes released by the authors of NGCF3, running experiments on the same data splits and evaluation protocol to keep the comparison as fair as possible.
+[p2 @11096] Since the core of GCN is to refine embeddings by propagation, we are more interested in the embedding quality under the same embedding size.
+[p2 @11237] Thus, we change the way of obtaining final embedding from concatenation (i.e., e∗u = e(0) u ∥· · · ∥e(L) u ) to sum (i.e., e∗u = e(0) u + · · · +e(L) u ).
+[p3 @12247] We implement three simplified variants of NGCF: • NGCF-f, which removes the feature transformation matrices W1 and W2. • NGCF-n, which removes the non-linear activation function σ. • NGCF-fn, which removes both the feature transfo
+[p3 @12530] For the three variants, we keep all hyper-parameters (e.g., learning rate, regularization coefficient, dropout ratio, etc.) same as the optimal settings of NGCF.
+[p3 @12692] We report the results of the 2-layer setting on the Gowalla and Amazon-Book datasets in Table 1.
+[p3 @13001] However, if we remove nonlinear activation on the basis of removing feature transformation (i.e., NGCF-fn), the performance is improved significantly.
+[p3 @13152] From these observations, we conclude the findings that: (1) Adding feature transformation imposes negative effect on NGCF, since removing it in both models of NGCF and NGCF-n improves the performance significantly; (2) Adding nonl
+[p3 @13761] To gain more insights into the scores obtained in Table 1 and understand why NGCF deteriorates with the two operations, we plot the curves of model status recorded by training loss and testing recall in Figure 1.
+[p3 @14098] Aligning with the curves of testing recall, we find that such lower training loss successfully transfers to better recommendation accuracy.
+[p3 @14349] From these evidences, we can draw the conclusion that the deterioration of NGCF stems from the training difficulty, rather than overfitting.
+[p3 @14916] To round out this section, we claim that when designing model for recommendation, it is important to perform rigorous ablation studies to be clear about the impact of each operation.
+[p3 @15372] Driven by these findings, we set the goal of developing a light yet effective model by including the most essential ingredients of GCN for recommendation.
+[p3 @15745] In this section, we first present our designed Light Graph Convolution Network (LightGCN) model, as illustrated in Figure 2.
+[p3 @15870] We then provide an in-depth analysis of LightGCN to show the rationality behind its simple design.
+[p3 @15969] Lastly, we describe how to do model training for recommendation.
+[p4 @17642] In Layer Combination, we sum over the embeddings at each layer to obtain the final representations.
+[p4 @17779] In LightGCN, we adopt the simple weighted sum aggregator and abandon the use of feature transformation and nonlinear activation.
+[p4 @17908] The graph convolution operation (a.k.a., propagation rule [39]) in LightGCN is defined as: e(k+1) u = X i ∈Nu 1 p |Nu | p |Ni | e(k) i , e(k+1) i = X u ∈Ni 1 p |Ni | p |Nu | e(k) u . (3) The symmetric normalization term 1 √ |Nu |√
+[p4 @18452] It is worth noting that in LGC, we aggregate only the connected neighbors and do not integrate the target node itself (i.e., self- connection).
+[p4 @19256] After K layers LGC, we further combine the embeddings obtained at each layer to form the final representation of a user (an item): eu = K X k=0 αke(k) u ; ei = K X k=0 αke(k) i , (4) where αk ≥0 denotes the importance of the k-th 
+[p4 @19699] In our experiments, we find that setting αk uniformly as 1/(K + 1) leads to good performance in general.
+[p4 @19804] Thus we do not design special component to optimize αk, to avoid complicating LightGCN unnecessarily and to keep its simplicity.
+[p4 @19933] The reasons that we perform layer combination to get final representations are three- fold. (1) With the increasing of the number of layers, the embeddings will be over-smoothed [27].
+[p4 @20909] We provide the matrix form of LightGCN to facilitate implementation and discussion with existing models.
+[p4 @21197] We then obtain the adjacency matrix of the user-item graph as A =  0 R RT 0  , (6) Let the 0-th layer embedding matrix be E(0) ∈R(M+N )×T , where T is the embedding size.
+[p4 @21370] Then we can obtain the matrix equivalent form of LGC as: E(k+1) = (D−1 2 AD−1 2 )E(k), (7) where D is a (M +N)×(M +N) diagonal matrix, in which each entry Dii denotes the number of nonzero entries in the i-th row vector of the adj
+[p4 @21647] Lastly, we get the final embedding matrix used for model prediction as: E = α0E(0) + α1E(1) + α2E(2) + ... + αKE(K) = α0E(0) + α1 ˜AE(0) + α2 ˜A2E(0) + ... + αK ˜AKE(0), (8) where ˜A = D−1 2 AD−1 2 is the symmetrically normalized 
+[p4 @21885] 3.2 Model Analysis We conduct model analysis to demonstrate the rationality behind the simple design of LightGCN.
+[p4 @21999] First we discuss the connection with the Simplified GCN (SGCN) [40], which is a recent linear [[PAGE 5]] GCN model that integrates self-connection into graph convolution; this analysis shows that by doing layer combination, LightG
+[p5 @22350] Then we discuss the relation with the Approximate Personalized Propagation of Neural Predictions (APPNP) [24], which is recent GCN variant that addresses oversmoothing by inspiring from Personalized PageRank [15]; this analysis sh
+[p5 @22742] Lastly we analyze the second-layer LGC to show how it smooths a user with her second-order neighbors, providing more insights into the working mechanism of LightGCN.
+[p5 @23333] In the following analysis, we omit the (D + I)−1 2 terms for simplicity, since they only re-scale embeddings.
+[p5 @24996] Aligning with Equation (8), we can see that by setting αk accordingly, LightGCN can fully recover the prediction embedding used by APPNP.
+[p5 @25134] As such, LightGCN shares the strength of APPNP in combating oversmoothing — by setting the α properly, we allow using a large K for long-range modeling with controllable oversmoothing.
+[p5 @25406] However, as we have shown before, this is redundant due to the weighted sum of different layers.
+[p5 @25544] Owing to the linearity and simplicity of LightGCN, we can draw more insights into how does it smooth embeddings.
+[p5 @25657] Here we analyze a 2-layer LightGCN to demonstrate its rationality.
+[p5 @25847] More concretely, we have: e(2) u = X i ∈Nu 1 p |Nu | p |Ni | e(1) i = X i ∈Nu 1 |Ni | X v ∈Ni 1 p |Nu | p |Nv | e(0) v . (13) We can see that, if another user v has co-interacted with the target user u, the smoothness strength of 
+[p5 @26679] Due to the symmetric formulation of LightGCN, we can get similar analysis on the item side.
+[p5 @26976] We employ the Bayesian Personalized Ranking (BPR) loss [32], which is a pairwise loss that encourages the prediction of an observed entry to be higher than its unobserved counterparts: LBPR = − M X u=1 X i ∈Nu X j /∈Nu lnσ(ˆyui −ˆ
+[p5 @27278] We employ the Adam [22] optimizer and use it in a mini-batch manner.
+[p5 @27347] We are aware of other advanced negative sampling strategies which might improve the LightGCN training, such as the hard negative sampling [31] and adversarial sampling [9].
+[p5 @27520] We leave this extension in the future since it is not the focus of this work.
+[p5 @27598] Note that we do not introduce dropout mechanisms, which are commonly used in GCNs and NGCF.
+[p5 @27690] The reason is that we do not have feature transformation weight matrices in LightGCN, thus enforcing L2 regularization on the embedding layer is sufficient to prevent overfitting.
+[p6 @28496] However, we find that learning α on training data does not lead improvement.
+[p6 @28704] We have also tried to learn α from validation data, as inspired by [5] that learns hyper-parameters on validation data.
+[p6 @28877] We leave the exploration of optimal settings of α (e.g., personalizing it for different users and items) as future work.
+[p6 @28998] 4 EXPERIMENTS We first describe experimental settings, and then conduct detailed comparison with NGCF [39], the method that is most relevant with LightGCN but more complicated (Section 4.2).
+[p6 @29189] We next compare with other state-of-the-art methods in Section 4.3.
+[p6 @29257] To justify the designs in LightGCN and reveal the reasons of its effectiveness, we perform ablation studies and embedding analyses in Section 4.4.
+[p6 @29467] 4.1 Experimental Settings To reduce the experiment workload and keep the comparison fair, we closely follow the settings of the NGCF work [39].
+[p6 @29611] We request the experimented datasets (including train/test splits) from the authors, for which the statistics are shown in Table 2.
+[p6 @29743] The Gowalla and Amazon-Book are exactly the same as the NGCF paper used, so we directly use the results in the NGCF paper.
+[p6 @30083] Thus we re-run NGCF on the Yelp2018 data.
+[p6 @30549] As the comparison is done on the same datasets under the same evaluation protocol, we do not further compare with these methods.
+[p6 @30678] In addition to NGCF, we further compare with two relevant and competitive CF methods: • Mult-VAE [28].
+[p6 @30980] We run the codes released by the authors5, tuning the dropout ratio in [0, 0.2, 0.5], and the β in [0.2, 0.4, 0.6, 0.8].
+[p6 @31271] For fair comparison on item recommendation, we change the rating prediction loss to BPR loss.
+[p6 @31551] Moreover, we compare with a variant that adds normalization to graph Laplacian: λд|| eu √ |Nu | − ei √ |Ni | ||2, which is termed as GRMF-norm.
+[p6 @31748] The two GRMF methods benchmark the performance of smoothing embeddings via Laplacian regularizer, while our LightGCN achieves embedding smoothing in the predictive model.
+[p6 @32088] We optimize LightGCN with Adam [22] and use the default learning rate of 0.001 and default mini-batch size of 1024 (on Amazon-Book, we increase the mini- batch size to 2048 for speed).
+[p6 @32503] We test K in the range of 1 to 4, and satisfactory performance can be achieved when K equals to 3.
+[p6 @32733] Our implementations are available in both TensorFlow6 and PyTorch7.
+[p6 @32801] 4.2 Performance Comparison with NGCF We perform detailed comparison with NGCF, recording the performance at different layers (1 to 4) in Table 4, which also shows the percentage of relative improvement on each metric.
+[p6 @33019] We further plot the training curves of training loss and testing recall in Figure 3 to reveal the advantages of LightGCN and to be clear of the training process.
+[p6 @33280] For example, on Gowalla the highest recall reported in the NGCF paper is 0.1570, while our LightGCN can reach 0.1830 under the 4-layer setting, which is 16.56% higher.
+[p6 @33448] On average, the recall improvement on the three datasets is 16.52% and the ndcg improvement is 16.87%, which are rather significant. • Aligning Table 4 with Table 1 in Section 2, we can see that LightGCN performs better than NGCF-
+[p7 @36460] Note that in the figures we show the training process under the optimal hyper-parameter setting for both methods.
+[p7 @36920] We show the best score we can obtain for each method.
+[p7 @36974] We can see that LightGCN consistently outperforms other methods on all three datasets, demonstrating its high effectiveness with simple yet reasonable designs.
+[p7 @37134] Note that LightGCN can be further improved by tuning the αk (see Figure 4 for an evidence), while here we only use a uniform setting of 1 K+1 to avoid over-tuning it.
+[p7 @37795] Dataset Gowalla Yelp2018 Amazon-Book Method recall ndcg recall ndcg recall ndcg NGCF 0.1570 0.1327 0.0579 0.0477 0.0344 0.0263 Mult-VAE 0.1641 0.1335 0.0584 0.0450 0.0407 0.0315 GRMF 0.1477 0.1205 0.0571 0.0462 0.0354 0.0270 GRMF-
+[p7 @38293] To justify the rationality of LightGCN as analyzed in Section 3.2.3, we further investigate the effect of embedding smoothness — the key reason of LightGCN’s effectiveness.
+[p7 @38674] We omit the results on Yelp2018 due to space limitation, which show similar trend with Amazon-Book.
+[p7 @38774] We have three main observations: • Focusing on LightGCN-single, we find that its performance first improves and then drops when the layer number increases from [[PAGE 8]] 1 2 3 4 Number of Layers 0.15 0.16 0.17 0.18 0.19 0.20 reca
+[p8 @40261] This indicates that smoothing a node’s embedding with its first-order and second- order neighbors is very useful for CF, but will suffer from over- smoothing issues when higher-order neighbors are used. • Focusing on LightGCN, we 
+[p8 @40628] This justifies the effectiveness of layer combination for addressing over-smoothing, as we have technically analyzed in Section 3.2.2 (relation with APPNP). • Comparing the two methods, we find that LightGCN consistently outperfor
+[p8 @40981] Regarding this phenomenon, two points need to be noted before we draw conclusion: 1) LightGCN-single is special case of LightGCN that sets αK to 1 and other αk to 0; 2) we do not tune the αk and simply set it as 1 K+1 uniformly fo
+[p8 @41223] As such, we can see the potential of further enhancing the performance of LightGCN by tuning αk.
+[p8 @41366] In LightGCN, we employ symmetric sqrt normalization 1 √ |Nu |√ |Ni | on each neighbor embedding when performing neighborhood aggregation (cf.
+[p8 @41523] To study its rationality, we explore different choices here.
+[p8 @41584] We test the use of normalization only at the left side (i.e., the target node’s coefficient) and the right side (i.e., the neighbor node’s coefficient).
+[p8 @41737] We also test L1 normalization, i.e., removing the square root.
+[p8 @41800] Note that if removing normalization, the training becomes numerically unstable and suffers from not- a-value (NAN) issues, so we do not show this setting.
+[p8 @42331] We have the following observations: • The best setting in general is using sqrt normalization at both sides (i.e., the current design of LightGCN).
+[p8 @42900] As we have analyzed in Section 3.2.3, a 2-layer LightGCN smooths a user’s embedding based on the users that have overlap on her interacted items, and the smoothing strength between two users cv→u is measured in Equation (14).
+[p8 @43126] We speculate that such smoothing of embeddings is the key reason of LightGCN’s effectiveness.
+[p8 @43220] To verify this, we first define the smoothness of user embeddings as: SU = M X u=1 M X v=1 cv→u( eu ||eu ||2 − ev ||ev ||2 )2, (17) where the L2 norm on embeddings is used to eliminate the impact of the embedding’s scale.
+[p8 @43442] Similarly we can obtained the definition for item embeddings.
+[p9 @44535] Here we investigate the performance change of LightGCN w.r.t. λ.
+[p9 @48661] Thus, we do simplification for a stronger reason: nonlinearity and weight matrices are useless for CF, and even hurt model training.
+[p9 @49123] In contrast, our LightGCN makes one step further — we remove all redundant parameters and retain only the ID embeddings, making the model as simple as MF.
+[p9 @49278] 6 CONCLUSION AND FUTURE WORK In this work, we argued the unnecessarily complicated design of GCNs for collaborative filtering, and performed empirical studies to justify this argument.
+[p9 @49463] We proposed LightGCN which consists of two essential components — light graph convolution and layer combination.
+[p9 @49576] In light graph convolution, we discard feature transformation and nonlinear activation — two standard operations in GCNs but inevitably increase the training difficulty.
+[p9 @49746] In layer combination, we construct a node’s final embedding as the weighted sum of its embeddings on all layers, which is proved to subsume the effect of self-connections and is helpful to control oversmoothing.
+[p9 @49958] We conduct experiments to demonstrate the strengths of LightGCN in being simple: easier to be trained, better generalization ability, and more effective. [[PAGE 10]] We believe the insights of LightGCN are inspirational to future 
+[p10 @50969] We plan to explore the idea of LightGCN in these models.
+[p10 @51270] Lastly, we will explore further the strengths of LightGCN’s simplicity, studying whether fast solution exists for non-sampling regression loss [20] and streaming it for online industrial scenarios.
+####################################################################################################
+patchcore-industrial-anomaly
+[p1 @309] A particular chal- lenge that we address in this work is the cold-start problem: fit a model using nominal (non-defective) example images only.
+[p1 @710] In this paper, we extend on this line of work and propose PatchCore, which uses a maximally representative memory bank of nominal patch- features.
+[p1 @1181] We fur- ther report competitive results on two additional datasets and also find competitive results in the few samples regime.
+[p1 @1618] In this work we address the computational version of this problem, cold-start1 anomaly detection for visual inspec- tion of industrial image data.
+[p1 @2740] Some ex- amples from the MVTec AD benchmark along with results from our proposed method are shown in Figure 1.
+[p1 @3082] Recently, [4,10] proposed to leverag common deep representations from Im- ageNet classification without adaptation to the target distri- bution.
+[p2 @4264] In this paper, we present PatchCore as an effective rem- edy by (1) maximizing nominal information available at test time, (2) reducing biases towards ImageNet classes and (3) retaining high inference speeds.
+[p2 @8411] Similarly, [14] recently proposed PaDiM, which utilizes a locally constrained bag-of-features approach [8], estimating patch-level feature distribution moments (mean and covari- ance) for patch-level Mahalanobis distance measures 
+[p3 @10207] As we aim to approximate memory bank feature space cov- erage, we similarly adapt a greedy coreset mechanism for PatchCore .
+[p3 @10332] Finally, our patch-level approach to both image-level anomaly detection and anomaly segmentation is related to PaDiM with the goal of encouraging higher anomaly detection sensitivity.
+[p3 @10516] We make use of an efficient patch-feature memory bank equally accessible to all patches evaluated at test time, whereas PaDiM limits patch-level anomaly detection to Mahalanobis distance measures spe- cific to each patch.
+[p3 @11124] Method The PatchCore method consists of several parts that we will describe in sequence: local patch features aggregated into a memory bank (§3.1), a coreset-reduction method to increase efficiency (§3.2) and finally the full algo
+[p3 @11426] Locally aware patch features We use XN to denote the set of all nominal images (∀x ∈ XN : yx = 0) available at training time, with yx ∈{0, 1} denoting if an image x is nominal (0) or anomalous (1).
+[p3 @11624] Accordingly, we define XT to be the set of samples provided at test time, with ∀x ∈XT : yx ∈{0, 1}.
+[p3 @11806] As the features at specific network hierarchies plays an important role, we use φi,j = φj(xi) to denote the features for image xi ∈X (with dataset X) and hierarchy- level j of the pretrained network φ.
+[p3 @12902] We thus propose to use a memory bank M of patch-level features comprising intermediate or mid-level feature repre- sentations to make use of provided training context, avoid- ing features too generic or too heavily biased towards 
+[p3 @13246] To formal- ize the patch representation we extend the previously intro- duced notation.
+[p3 @13442] We then use φi,j(h, w) = φj(xi, h, w) ∈Rc∗ to denote the c∗-dimensional feature slice at positions h ∈ {1, . . . , h∗} and w ∈{1, . . . , w∗}.
+[p3 @14435] For that, we extend above notation for φi,j(h, w) to account for an uneven patchsizes p (corresponding to the neighbourhood size considered), incorporating feature vec- tors from the neighbourhood N (h,w) p = {(a, b)|a ∈[h −⌊p/2⌋,
+[p3 @14924] For PatchCore, we use adap- tive average pooling.
+[p3 @15250] For a feature map tensor φi,j, its locally aware patch-feature collection Ps,p(φi,j) is Ps,p(φi,j) = {φi,j(N (h,w) p )| h, w mod s = 0, h < h∗, w < w∗, h, w ∈N}, (3) with the optional use of a striding parameter s, which we set to
+[p3 @15531] Empir- ically and similar to [10] and [14], we found aggregation of [[PAGE 4]] Figure 2.
+[p4 @16545] This is achieved simply by computing Ps,p(φi,j+1) and aggregating each element with its corresponding patch feature at the lowest hierarchy level used (i.e., at the highest resolution), which we achieve by bi- linearly rescaling P
+[p4 @18213] In this work we use a coreset sub- sampling mechanism to reduce M, which we find reduces inference time while retaining performance.
+[p4 @18601] Because PatchCore uses nearest neighbour computations (next Section), we use a minimax facility location coreset selection, see e.g., [48] and [49], to ensure approximately similar coverage of the M-coreset MC in patch-level featu
+[p4 @19041] To fur- ther reduce coreset selection time, we follow [49], making use of the Johnson-Lindenstrauss theorem [11] to reduce di- mensionalities of elements m ∈M through random linear projections ψ : Rd →Rd∗with d∗< d.
+[p4 @19313] For notation, we [[PAGE 5]] use PatchCore−n% to denote the percentage n to which the original memory bank has been subsampled to, e.g., Patch- Core−1% a 100x times reduction of M.
+[p5 @19999] Anomaly Detection with PatchCore With the nominal patch-feature memory bank M, we es- timate the image-level anomaly score s ∈R for a test image xtest by the maximum distance score s∗between test patch- features in its patch colle
+[p5 @20803] We found this re-weighting to be more robust than just the maximum patch distance.
+[p5 @21232] To match the original input resolution, (we may want to use intermediate network features), we upscale the result by bi-linear interpolation.
+[p5 @21374] Additionally, we smoothed the result with a Gaussian of kernel width σ = 4, but did not optimize this parameter.
+[p5 @21538] To study industrial anomaly detection perfor- mance, the majority of our experiments are performed on the MVTec Anomaly Detection benchmark [5].
+[p5 @22207] We also study industrial anomaly detection on more spe- cialized tasks.
+[p5 @22279] For that, we leverage the Magnetic Tile De- fects (MTD) [26] dataset as used in [42], which contains 925 defect-free and 392 anomalous magnetic tile images with varied illumination levels and image sizes.
+[p5 @22607] Finally, we also highlight potential applicability of Patch- Core to non-industrial image data, benchmarking cold- start anomaly localization on Mini Shanghai Tech Campus (mSTC) as done in e.g. [52] and [14]. mSTC is a subsampled 
+[p5 @23121] For compa- rability of our cold-start experiments, we follow established mSTC protocols [14, 52], not making use of any anomaly supervision and images resized to 256 × 256.
+[p5 @23455] In accordance with prior work we compute on MVTec the class-average AUROC [2, 10, 14].
+[p5 @23542] To measure segmenta- tion performance, we use both pixel-wise AUROC and the PRO metric first, both following [6].
+[p6 @24117] We did not have individual anomaly scores for competing methods so could compute this number only for PatchCore.
+[p6 @25025] For PatchCore we report on vari- ous levels of memory bank subsampling (25%, 10% and 1%).
+[p6 @25672] In the supplementary ma- terial B we also show that both with F1-optimal working point and at full recall, classification errors are also lower when compared to both SPADE and PaDiM.
+[p6 @26204] In addition, due to the effectiveness of our coreset mem- ory subsampling, we can apply PatchCore−1% on images of higher resolution (e.g.
+[p6 @26694] Inference Time The other dimension we are interested in is inference time.
+[p6 @26769] We report results in Table 5 (implementation details in supp.
+[p6 @27402] Finally, we examine PatchCore−100% with approximate nearest neighbour search (IVFPQ [27]) as an orthogonal way of reducing inference time (which can also be applied to SPADE, however which already per- forms notably worse than eve
+[p6 @27649] We find a performance drop, especially for image-level anomaly de- tection, while inference times are still higher than Patch- Core−1%.
+[p6 @28060] Ablations Study We report on ablations for the locally aware patch- features and the coreset reduction method.
+[p7 @29547] 4.4.1 Locally aware patch-features and hierarchies We investigate the importance of locally aware patch- features (§3.3) by evaluating changes in anomaly detection performance over different neighbourhood sizes in Eq.
+[p7 @30783] For the latter, we sam- ple proxies pi ∈P ⊂Rd with |P| = ptarget ·|M|, which are then tasked to minimize a basis reconstruction objective Lrec(mi) = mi − X pk∈P e∥mi−pk∥2 P pj∈P e∥mi−pj∥pk 2 2 , (8) to find N proxies that best des
+[p7 @31043] In Figure 5 we compare the three settings and find that coreset-based subsampling performs better than the other possible choices.
+[p7 @31307] We also find subsampled memory banks to contain much less re- dundancy.
+[p7 @31379] We recorded the percentage of memory bank samples that are used at test time for non-subsampled and coreset-subsampled memory banks.
+[p7 @31645] For certain subsampling intervals (between around 50% and 10%), we even find joint performance over anomaly detec- tion and localization to partly increase as compared to non- subsampled PatchCore .
+[p7 @32222] Therefore in addition to re- porting results on the full MVTec AD, we also study the performance with fewer training examples.
+[p7 @32349] We vary the amount of training samples from 1 (corresponding to 0.4% of the total nominal training data) to 50 (21%), and compare to reimplementations of SPADE [10] and PaDiM [14] using the same backbone (WideResNet50).
+[p8 @33326] In addition, comparing to the 16-shot experi- ments performed in [42], we find PatchCore to outperform their approach which adapts a normalizing flows model on top of already pretrained features.
+[p8 @33522] Compared to image-level memory approaches in [10], we find matching localization and detection performance with only 5/1 nominal shots.
+[p8 @33663] Evaluation on other benchmarks We benchmark PatchCore on two additional anomaly de- tection performance benchmarks: The ShanghaiTech Cam- pus dataset (STC) [32] and the Magnetic Tile Defects dataset (MTD) [26].
+[p8 @33943] We report unsupervised anomaly localization performance on a subsampled version of the STC video data (mSTC), with images resized to 256 × 256 [14].
+[p8 @34092] As the detection context is much closer to natural image data available in ImageNet, we make use of deeper network feature maps at hierarchy levels 3 and 4, but otherwise do not perform any hyperparameter tuning for PatchCore.
+[p8 @34470] Fi- nally, we examine MTD, containing magnetic tile defect images of varying sizes on which spatially rigid approaches like PaDiM cannot be applied directly.
+[p8 @34739] We follow the protocol proposed in [42] to measure image-level anomaly detec- tion performance and find performance to match (and even slightly outperform) that of [42] (Table 6, bottom).
+[p8 @35600] On MVTec, we achieve an image anomaly detection AUROC over 99% with highest sample efficiency in relevant small training set regimes.
+[p8 @35960] As our work focuses specifically on industrial anomaly detection, negative societal impact is limited.
+[p8 @36063] And while the fundamental approach can potentially we lever- aged for detection systems in more controversial domains, we don’t believe that our improvements are significant enough to change societal application of such systems.
+[p8 @36653] We leave this interesting extension to future work. [[PAGE 9]] Acknowledgements We thank Yasser Jadidi and Alex Smola for setup sup- port of our compute infrastructure.
+[p12 @51323] Implementation Details We implemented our models in Python 3.7 [51] and PyTorch [37].
+[p12 @51454] We used torchvision ImageNet-pretrained models from torchvision and the PyTorch Image Models repository [53].
+[p12 @51771] For all nearest neighbour retrieval and distance computations, we use faiss [27].
+[p12 @51943] We include more models and a more finegrained per- formance comparison on all MVTec AD sub-datasets where available.
+[p12 @52175] We observe that PatchCore−25% solves six of the 15 MVTec datasets and achieves highest AUROC performance on most datasets and in average.
+[p12 @52485] We also plot classification error both at 100% recall and under a F1-optimal threshold to give a comparable working point.
+[p12 @53293] The results are included in Table S5 and we find consistently higher numbers for detection and anomaly localization metrics.
+[p12 @53423] Dependency on pretrained networks We tested PatchCore with different backbones, the results are shown in S6.
+[p12 @53532] We find that results are mostly stable over the choice of different backbones.
+[p12 @53691] Influence of image resolution Next we study the influence of image size on performance.
+[p12 @53779] In the main paper we have used 224 × 224 to be comparable with prior work.
+[p12 @53854] In Figure S4 we vary the image size from 288 × 288, 360 × 360 to 448 × 448 and the neighborhood sizes (P) within 3, 5, 7, and 9.
+[p12 @53983] We observe slightly increased detection performance and the performance saturates for PatchCore .
+[p12 @54081] For anomaly segmentation we observe a consistent increase, so if good localization is of importance, this is an ingredient to validate over.
+[p12 @54374] We compute the working point (threshold above which scores are considered anomalous) using the F1-optimal point.
+[p12 @54753] Looking at Figure S1, we find that the majority of false-positive errors either stem from a) (in blue) ambiguity in labelling , i.e., image changes that could also be potentially labelled as anomalous, and b) (in orange) very high
+[p13 @55411] While the former can hardly be addressed by proposed methods, the latter could be ad- dressed by offering some form of adaptation to the nominal data.
+[p13 @55720] To understand false-negative errors made, we include in Figure S2 the generated segmentation maps and ground-truth masks.
+[p13 @56415] Local Awareness and Subsampling For completeness we repeat the Figures 4 and 5 from the main paper with included PRO score results in S5 and S6. [[PAGE 14]] Figure S2.
+[p15 @57211] PaDiM∗denotes a result from [14] with a backbone specifically selected for the task of image-level anomaly detection, which we could not reproduce. ↓Method \Dataset → Avg Bottle Cable Capsule Carpet Grid Hazeln.

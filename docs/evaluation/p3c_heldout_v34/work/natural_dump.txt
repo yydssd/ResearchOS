@@ -1,0 +1,160 @@
+## v34:n:detr-end-to-end-detection:01
+C: DETR-DC5 has higher AP than the baseline DETR at a comparable number of parameters and FLOPs, although it still lags significantly on small objects (APS).
+E: DETR-DC5 with the same number of parameters and similar FLOP count has higher AP, but is still significantly behind in APS too.
+
+## v34:n:detr-end-to-end-detection:02
+C: Unlike the original transformer, the proposed model decodes the N objects in parallel at each decoder layer, whereas Vaswani et al. use an autoregressive model predicting the output sequence one element at a time.
+E: The difference with the original trans- former is that our model decodes the N objects in parallel at each decoder layer, while Vaswani et al. [47] use an autor
+
+## v34:n:detr-end-to-end-detection:03
+C: The proposed direct set prediction approach significantly outperforms competitive object detection baselines on the reported benchmarks.
+E: We show that it significantly outperforms com- petitive baselines.
+
+## v34:n:segformer-semantic-segmentation:01
+C: The proposed MLP decoder aggregates information from different layers, combining both local attention and global attention to produce powerful representations.
+E: The proposed MLP decoder aggregates information from different layers, and thus combining both local attention and global attention to render powerful represent
+
+## v34:n:segformer-semantic-segmentation:02
+C: The approach is less sensitive to differences in test resolution, with accuracy dropping by 3.3% when a positional encoding at a lower resolution is used.
+E: Moreover, our approach is less sensitive to differences in the test resolution: the accuracy drops 3.3% when using a positional encoding with a lower resolution
+
+## v34:n:segformer-semantic-segmentation:03
+C: The approach is significantly more robust to common corruptions and perturbations than existing methods, making it suitable for safety-critical applications.
+E: Moreover, our approach is significantly more robust to common corruptions and perturbations than existing methods, therefore being suitable for safety-critical 
+
+## v34:n:segformer-semantic-segmentation:04
+C: SegFormer reaches a new state-of-the-art 51.0% mIoU while being significantly more efficient than previous methods.
+E: SegFormer achieves a new state-of-the-art 51.0% mIoU while being significantly more efficient than previous methods.
+
+## v34:n:vits-end-to-end-tts:01
+C: The LJ Speech dataset contains 13,100 short audio clips from a single speaker, totaling approximately 24 hours of audio.
+E: The LJ Speech dataset consists of 13,100 short audio clips of a single speaker with a total length of approximately 24 hours.
+
+## v34:n:vits-end-to-end-tts:02
+C: The prior encoder consists of a text encoder processing the input phonemes and a normalizing flow that improves the flexibility of the prior distribution.
+E: PRIOR ENCODER The prior encoder consists of a text encoder that processes the input phonemes ctext and a normalizing flow fθ that improves the flexibility of th
+
+## v34:n:vits-end-to-end-tts:03
+C: Because the model does not require modules for generating predefined intermediate representations, its sampling efficiency and speed are greatly improved.
+E: Since our model does not require modules for generating predefined intermediate representations, its sampling effi- ciency and speed are greatly improved.
+
+## v34:n:diffusion-policy-visuomotor:01
+C: The diffusion policy completes the task with a 90% success rate over 20 trials.
+E: Diffusion policy is able to complete this task with 90% success rate over 20 trials.
+
+## v34:n:diffusion-policy-visuomotor:02
+C: The formulation allows the model to predict actions conditioned on observations without inferring future states, speeding up the diffusion process and improving the accuracy of generated actions.
+E: This formulation allows the model to predict actions conditioned on observations without the cost of inferring future states, speeding up the diffusion process 
+
+## v34:n:diffusion-policy-visuomotor:03
+C: To build effective visuomotor control policies, the approach combines DDPM's ability to predict high-dimensional action sequences with closed-loop control, a new transformer architecture for action diffusion, and integration of visual inputs.
+E: To construct effective visuomotor control policies, we propose to combine DDPM’s ability to predict high-dimensional action squences with closed-loop control, a
+
+## v34:n:lightgcn-graph-rec:01
+C: After associating each user and item with an ID embedding, the embeddings are propagated on the user-item interaction graph to refine them.
+E: Specifically, after associating each user (item) with an ID embedding, we propagate the embeddings on the user-item interaction graph to refine them.
+
+## v34:n:lightgcn-graph-rec:02
+C: The feature transformation and nonlinear activation are redundant because of the weighted sum of different layers.
+E: However, as we have shown before, this is redundant due to the weighted sum of different layers.
+
+## v34:n:lightgcn-graph-rec:03
+C: For CF accuracy, LightGCN outperforms GCN by a large margin, with over 15% improvement over NGCF.
+E: While for CF accuracy, LightGCN outperforms GCN by a large margin (over 15% improvement over NGCF).
+
+## v34:n:patchcore-industrial-anomaly:01
+C: Compared to image-level memory approaches in [10], the method matches localization and detection performance using only 5/1 nominal shots.
+E: Compared to image-level memory approaches in [10], we find matching localization and detection performance with only 5/1 nominal shots.
+
+## v34:n:patchcore-industrial-anomaly:02
+C: To reduce redundancy and inference time, the memory bank is downsampled via greedy coreset subsampling.
+E: For reduced redundancy and inference time, this memory bank is downsampled via greedy coreset subsampling.
+
+## v34:n:patchcore-industrial-anomaly:03
+C: Because an image can be classified as anomalous as soon as a single patch is anomalous, PatchCore uses locally aggregated mid-level feature patches.
+E: Relying on the fact that an image can be already classified as anomalous as soon as a single patch is anomalous [14, 56], Patch- Core achieves this by utilizing
+
+## v34:n:patchcore-industrial-anomaly:04
+C: The method uses an efficient patch-feature memory bank equally accessible to all patches evaluated at test time, whereas PaDiM limits patch-level anomaly detection to Mahalanobis distance measures specific to each patch.
+E: We make use of an efficient patch-feature memory bank equally accessible to all patches evaluated at test time, whereas PaDiM limits patch-level anomaly detecti
+
+## v34:n:hrnet-high-resolution-pose:01
+C: The model is trained on the COCO train2017 dataset, including 57K images and 150K person instances.
+E: We train our model on COCO train2017 dataset, in- cluding 57K images and 150K person instances.
+
+## v34:n:hrnet-high-resolution-pose:02
+C: One exchange block contains 4 residual units, where each unit holds two 3×3 convolutions in each resolution and an exchange unit across resolutions.
+E: One exchange block con- tains 4 residual units where each unit contains two 3 × 3 convolutions in each resolution and an exchange unit across resolutions.
+
+## v34:n:hrnet-high-resolution-pose:03
+C: The models can achieve comparable performance to networks specifically designed for image classification, such as ResNet.
+E: Our models can achieve comparable performance as those networks specifically designed for image classifi- cation, such as ResNet [22].
+
+## v34:n:efficientnet-model-scaling:01
+C: The FLOPs of a regular convolution are proportional to depth, width squared, and resolution squared: doubling network depth doubles FLOPs, while doubling width or resolution increases FLOPs by four times.
+E: Notably, the FLOPS of a regular convolution op is proportional to d, w2, r2, i.e., doubling network depth will double FLOPS, but doubling network width or resol
+
+## v34:n:efficientnet-model-scaling:02
+C: Searching α, β, γ directly around a large model could yield even better performance, but the search cost becomes prohibitively more expensive on larger models.
+E: Notably, it is possible to achieve even better performance by searching for α, β, γ directly around a large model, but the search cost becomes prohibitively mor
+
+## v34:n:efficientnet-model-scaling:03
+C: The method solves this issue by searching once on the small baseline network and then reusing the same scaling coefficients for all other models.
+E: Our method solves this issue by only doing search once on the small baseline network (step 1), and then use the same scaling coefficients for all other models (
+
+## v34:n:efficientnet-model-scaling:04
+C: Powered by the compound scaling method, a mobile-size EfficientNet model can be scaled up very effectively, surpassing state-of-the-art accuracy with an order of magnitude fewer parameters and FLOPs on ImageNet and five commonly used transfer learning datasets.
+E: Powered by this compound scaling method, we demonstrate that a mobile- size EfficientNet model can be scaled up very effectively, surpassing state-of-the-art ac
+
+## v34:n:gin-powerful-gnn:01
+C: The nine graph classification benchmarks contain 1000, 1500, 2000, 5000, 5000, 188, 1113, 344, and 4110 graphs respectively.
+E: # graphs 1000 1500 2000 5000 5000 188 1113 344 4110
+
+## v34:n:gin-powerful-gnn:02
+C: For graph classification tasks, a readout function takes embeddings of individual nodes and produces the embedding of the entire graph.
+E: For graph classification tasks we propose the following “readout” function that, given embeddings of individual nodes, produces the embedding of the entire grap
+
+## v34:n:gin-powerful-gnn:03
+C: The results provide a general framework for analyzing and characterizing the expressive power of a broad class of GNNs.
+E: In contrast, our results above provide a general framework for analyzing and characterizing the expressive power of a broad class of GNNs.
+
+## v34:n:gin-powerful-gnn:04
+C: The results characterize the discriminative power of popular GNN variants such as Graph Convolutional Networks and GraphSAGE, and show that they cannot learn to distinguish certain simple graph structures.
+E: Our results characterize the discriminative power of popular GNN variants, such as Graph Convolutional Networks and GraphSAGE, and show that they cannot learn t
+
+## v34:n:chinchilla-compute-optimal-llm:01
+C: On the final word prediction dataset LAMBADA, Chinchilla achieves 77.4% accuracy, compared to 74.5% from Gopher and 76.6% from MT-NLG 530B.
+E: Reading comprehension On the final word prediction dataset LAMBADA (Paperno et al., 2016), Chinchilla achieves 77.4% accuracy, compared to 74.5% accuracy from G
+
+## v34:n:chinchilla-compute-optimal-llm:02
+C: In the Chinchilla model configuration, the feed-forward hidden size is always set to 4 times the model dimension dmodel.
+E: The feed-forward size is always set to 4 × dmodel.
+
+## v34:n:chinchilla-compute-optimal-llm:03
+C: Because of the cost of training large models, only two comparable training runs exist at large scale (Chinchilla and Gopher), with no additional tests at intermediate scales.
+E: Due to the cost of training large models, we only have two comparable training runs at large scale (Chinchilla and Gopher), and we do not have additional tests 
+
+## v34:n:slowfast-video-recognition:01
+C: The method improves by 5.2 mAP, a relative 28%, from 19.0 to 24.2.
+E: Our method improves massively by 5.2 mAP (relative 28%) from 19.0 to 24.2.
+
+## v34:n:slowfast-video-recognition:02
+C: The Fast pathway not only has a high input resolution, but also pursues high-resolution features throughout the network hierarchy.
+E: Our Fast pathway not only has a high input resolution, but also pursues high- resolution features throughout the network hierarchy.
+
+## v34:n:slowfast-video-recognition:03
+C: The method does not compute optical flow, and therefore its models are learned end-to-end from the raw data.
+E: Our method does not compute optical flow, and therefore, our models are learned end-to-end from the raw data.
+
+## v34:n:roberta-robust-pretraining:01
+C: Further improvements are observed across all downstream tasks, validating the importance of data size and diversity in pretraining; RoBERTa is pretrained for longer, increasing pretraining steps from 100K to 300K and then to 500K.
+E: We ob- serve further improvements in performance across all downstream tasks, validating the importance of data size and diversity in pretraining.9 Finally, we 
+
+## v34:n:roberta-robust-pretraining:02
+C: Of the selected tokens, 80% are replaced with [MASK], 10% are left unchanged, and 10% are replaced by a randomly selected vocabulary token.
+E: Of the selected tokens, 80% are replaced with [MASK], 10% are left unchanged, and 10% are replaced by a randomly selected vo- cabulary token.
+
+## v34:n:roberta-robust-pretraining:03
+C: Because the DOC-SENTENCES format results in variable batch sizes, FULL-SENTENCES are used in the remainder of the experiments for easier comparison with related work.
+E: However, because the DOC-SENTENCES format results in variable batch sizes, we use FULL- SENTENCES in the remainder of our experiments for easier comparison with
+

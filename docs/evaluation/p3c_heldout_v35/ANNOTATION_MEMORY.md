@@ -112,6 +112,19 @@
 
 ---
 
-## 7. 变更记录
+## 7. AI 标注前置：全文预读（2026-11-28）
+
+用户明确要求：**只要使用 AI 标注，必须先让 AI 读完整篇论文再开标**；只给 claim + evidence 句会导致实体/条件误判（v3.5 的 StarCoder↔StarEncoder、mask pairs↔prompt pairs 均属此类）。
+
+- 强制顺序：读完全文 → 产出 `paper_fact_card`（方法名/模块名、实验模型、数据集、比较基线、关键表号、"we/our model" 指代）→ 才允许标该篇。
+- 全文只用于解析指代、确认条件与基线、核对数字来源，并可补足条件、限定、机制与范围；**不得**用全文别处的结论替代 evidence 句对 finding 的支持（2b 证据错位）。
+- 三代理各自独立读、各自产出 fact card，不得共享或复用他人的阅读结果。
+- 标注 JSON 必须带 `paper_read: true`、`fact_card` 路径、`rule_step`（命中第几步）、`evidence_quote`（证据原词）；缺一项拒收。
+- 规则全文：`docs/evaluation/p3c_heldout_v35/v36_protocol/BOUNDARY_RULES_v36_final.md`；操作流程：`AI_ANNOTATION_SOP_v36.md`。复现清单：`REPRO_MANIFEST_v36.md`。
+
+---
+
+## 8. 变更记录
 
 - **2026-11-27** 建立。用户要求在 v3.5 标注收口中固化「HTML 载体 + 三份副本 + 子代理独立标注 + 人工只审差异」方式；同时据此确认 v3.5 已有等价批次，不再重跑。
+- **2026-11-29** 定义纠正为 **`claim = evidence + context`**；§7 区分「上下文可补条件/机制/范围」与「不得用全文别处结论替代 evidence（2b）」，规则指针改到 `BOUNDARY_RULES_v36_final.md`。13 条 context 人工裁决（U7/P4/S2，含 6 条 owner 采纳 AI overwrite）与 rev3.1 基准见 `calibration/v2/adjudication/`、`_v36_expect_rev3.json`；13 条三代理验证在 60% 收口，仅 AG3 落盘，不纳入结论。
