@@ -337,3 +337,28 @@ SEED-03-E5：正文 `−0.270` vs Table 5 `−0.262` 自相矛盾，属论文自
 1. **签 G2/G6/G7**：claim 改写幅度与数字冻结、arXiv/会议版同一 work 认定、anchor 是否只作校准参考集；控制台第 ④ 页导出 `g2_g6_g7_signoff.json`。
 2. **设计加难批次**：数字错位、范围收窄/放大、基线省略、跨句拼接、方向反转五类配比先写死；prereg 先定主指标 = Cohen κ 与目标分布（避免再次 near-ceiling）。
 3. **对外或数字回归前**：补标 digit 33 条，才能把定性从 `gold(partial)` 升级（G1-amend-1 guard）。
+---
+## 17. 续：G2/G6/G7 签署与加难批次 Phase 1–3（2026-12-01 第二轮）
+> owner 四项裁决落盘（DEC-10/DEC-11）；superpowers spec/plan 已提交（`23bddcd`）；多 agent 执行 Phase 1–3 完成并通过客观校验。**prereg 未冻结、未预标、未评分、未代签**；冻结基准/规则/SOP/三份 r3 作答/seed 批产物/v3.5 gate/P8 全部未动。
+### 17.1 G2/G6/G7 签署（DEC-10）与语料裁决（DEC-11）
+- owner 选项原文：G2=「允许轻微抽取改写」（六不变+数字单位逐字冻结+owner 终审）；G6=「认定同一 work，只留一个版本」（本地 PDF 首页为准）；G7=「只作校准参考集，不与 30 条混池」。加难批次语料=「新抓 12 篇论文」。
+- prereg 升 **v3**：`seeds/seed_preregistration_draft.json`（18,530 B / SHA256 `958d1d60e112770be240187dad91c3fbc153ba080a1ff4f540b38da21902b805`），七项 gate 全签；`seeds/seed_preregistration.md` 同步 v3。
+- 签字台账 `seeds/review/g2_g6_g7_signoff.json`（2,102 B / `1418df6fe0a848a7d7c304368f35c9e88075645f9829e63235cc09df3b5afbba`）；裁决台账 11 条（`followup/closeout/v36_closeout_decisions.json`，28,084 B / `4ff560df7c09e742d1dabb4499cb440a2ed03de60f118796345bc26242b99df1`）。
+- **仍开放**：60 条 seed claim 的逐字冻结（G2 owner 终审）；G1-amend-1 guard 原样有效。
+### 17.2 加难批次 Phase 1–3 结果（`calibration/v2/followup/hardbatch/`）
+- 语料：候选池 226 → 选定 12 篇新 arXiv OA 论文，三路去重**零碰撞**；12/12 A 档；G6 登记 12/12；表格-正文一致性抽查 **36/36 consistent**（§15.4 教训前置），paper_level_defect=0。
+- 60 条 anchor：对照 24 + 扰动 36（数字错位 8 / 范围收窄 4 / 范围放大 4 / 基线省略 8 / 跨句拼接 6 / 方向反转 6），每篇 2+3；digit 31 / claim 23 / table 6；每条单一扰动。
+- 设计意图分布 **S26/P18/U16**（目标 S24/P18/U18 ±4 内）；Pe_design≈**0.3489**（seed 批 0.86–0.92 → κ 判别空间恢复）。预期方向非 gold。
+- 客观校验全局 **PASS，blockers=0**；warnings=61 均定性（60 条 dpi 元数据偏离以几何核验为准；1 条域缩写误报）。页图 60/60（39 张唯一 150 dpi 整页），table 6/6。
+- 核心指纹：`anchors/hard60.json` 56,750 B / `be0b3c5c…6942a235`；`anchors/perturbation_ledger.json` 67,054 B / `4cf396b2…7e4f5ae18`；`prereg/hardbatch_preregistration_draft.json` 20,174 B / `61cbe077…766ef54`；审读页 32,775,501 B / `9b03f987…aa62171`；全量 277 文件见 `hardbatch/manifest.json`（51,746 B / `ff8dfddf…8a9eabee94`）。
+### 17.3 待 owner 四项（prereg 冻结点，AI 不得代签）
+1. **prereg 冻结**：配比/目标分布/门槛 + G2 适用性解释（扰动 anchor 为显式登记的对抗构造，不适用 G2 数字/方向冻结，ledger 逐条留痕）+ splice 两段登记口径。
+2. **HB-07-A2 对照改写终审**：`Partial-RES [53]` → 描述性指称，保留或改回。
+3. **claim 冻结方式**：审读页逐条过目 / 终审 diff 清单后一次冻结（轻量 diff 页备料中）。
+4. **gold 复核方案**：默认全量 60 / 最小方案（扰动全核+对照抽样，κ 只在 reviewed 子集计并写明覆盖率）。
+**未冻结不得进入 Phase 4（三代理隔离预标）。** 门槛口径：主指标 Cohen κ≥0.60（每代理 vs owner-gold，三代理都须过）；D1 漏判=0；cannot≤8；AC1/PABAK 仅诊断；gold 若 S>32 或 Pe>0.60 照 DEC-6 重新定性，不换指标。
+### 17.4 提交与边界
+- `23bddcd` — spec/plan 两份设计文档（docs/superpowers/）。
+- 本节与 RUN_LOGIC §19 随后续 docs 提交入库；hardbatch 全部产物在 `reports/`（.gitignore），**不在 clone 里**，换机以 manifest.json 体量+SHA256 整包交接（§16.3 警告适用）。
+- 12 篇语料 arXiv ID 与许可登记见 RUN_LOGIC §19.5 / `corpus/selected12.json`；只登记不分发。
+- 同族模型高收敛不得表述为独立人类标注者一致；AI 预标/consensus 不是 gold。
