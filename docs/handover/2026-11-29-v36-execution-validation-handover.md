@@ -362,3 +362,7 @@ SEED-03-E5：正文 `−0.270` vs Table 5 `−0.262` 自相矛盾，属论文自
 - 本节与 RUN_LOGIC §19 随后续 docs 提交入库；hardbatch 全部产物在 `reports/`（.gitignore），**不在 clone 里**，换机以 manifest.json 体量+SHA256 整包交接（§16.3 警告适用）。
 - 12 篇语料 arXiv ID 与许可登记见 RUN_LOGIC §19.5 / `corpus/selected12.json`；只登记不分发。
 - 同族模型高收敛不得表述为独立人类标注者一致；AI 预标/consensus 不是 gold。
+### 17.5 补记（同日，§17.2 指纹更新）
+- 轻量 claim diff 终审页新增：`prereg/hardbatch_claim_diff_review.html`（146,343 B / SHA256 `3741e8b52d3efdd7507244e8e143a2461f89672a2786491d6c818d24cf8b528c`），60 卡纯文本、HB-07-A2 置顶中性并列、四项待决摘要、可跳转完整版对应卡。
+- 完整版审读页补 60 个 id 锚点后重生成：32,776,341 B / `1d0f37afa9435e3438a1f2718b733b4bf6bb85feba2b4674e7ecaf214b081249`（§17.2 所记 32,775,501 B / `9b03f987…` 为锚点补齐前版本，留痕不回改）。
+- manifest 重跑纳入新增脚本与自检产物，共 **285 文件**：53,024 B / `36947a32956d833d9070983bde2cda69e9e0e38ef75ab701fa746e47745a323d`（替代 §17.2 所记 277 文件版本）。最新指纹一律以本 manifest 为准。
