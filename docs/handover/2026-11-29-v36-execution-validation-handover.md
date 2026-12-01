@@ -1,0 +1,288 @@
+# v3.6 执行性验证交接（2026-11-29）
+
+> 一条线：把 v3.6-final 边界规则从“文档定稿”推进到“三代理可稳定执行”的实证判定。
+> 上游状态文档：`docs/evaluation/p3c_heldout_v35/v36_protocol/RUN_LOGIC_v36.md`（§6–§8、§11 已按本轮更新）。
+> 本轮**未 commit**、未改 v3.5 gate、未改 P8 状态。
+
+## 1. 本轮做完的两件未完成工作
+
+| 未完成项（上一轮遗留） | 本轮结果 |
+|---|---|
+| 13 条 context 验证只到 60%（AG1/AG2 未落 `ADJ13_answers.json`） | 补齐：AG1/AG2 各 13/13，AG3 做第二次独立判定；三份各 **12/13**、κ **0.866** |
+| 30 条全量重跑未启动 | 完成（r3）：三代理全部 **PASS** |
+
+## 2. 门槛判定（预注册口径：只认 rev3.1 context 基准）
+
+| 代理 | 分布 S/P/U | 30 条一致 | κ | D1 三例 | cannot | 判定 |
+|---|---|---|---:|---|---|---|
+| AG1 | 9/9/12 | 24/30 | 0.6954 | 0 错 | 0 | PASS |
+| AG2 | 9/9/12 | 24/30 | 0.6954 | 0 错 | 0 | PASS |
+| AG3 | 9/10/11 | 23/30 | 0.6482 | 0 错 | 0 | PASS |
+
+三项门槛（κ ≥ 0.6；HB-036/043/054 全 `unsupported`；`cannot_determine` ≤ 8）全部满足。
+对照：旧轮 r2（evidence-only 口径）同评分器为 FAIL（0.4872 / 0.5812 / 0.5745，AG1 另有 1 个 D1 错）。
+
+## 3. 13 条定向验证
+
+- 三代理各 12/13、κ 0.866；唯一共同漏项 `CAL2-05`（三方 `unsupported`，rev3.1 `partial`）。
+- 这是**规则与基准的口径冲突**：规则第 3 步写“evidence 明确相反 → unsupported”，owner 当时裁 `partial`。
+- AG3 两次独立判定 12/13 一致（κ 0.866），唯一变化也是 `CAL2-05`——说明分歧稳定、可定位。
+
+## 4. 与基准不一致的条目（待 owner 复核）
+
+- 三方一致偏离：`CAL2-02`（基准 P / 代理 S）、`CAL2-05`（P / U）、`CAL2-06`（U / P）、`CAL2-12`（S / P）、`CAL2-23`（S / P）、`CAL2-24`（U / P）。
+- 单代理分歧：`CAL2-27`（AG1/AG2 `unsupported`、AG3 `partial`）。
+- 其中 `CAL2-12`/`CAL2-23` 与 RUN_LOGIC §12 已记录的人类“范围放大漏判”方向一致；其余 4 条没有既有裁决，需 owner 逐条看报告里的 notes 原文再定。
+
+## 5. 独立性审计（对外表述前必读）
+
+- fact card：三份 12/12 哈希互不相同，无共享。
+- notes 文本相似度均值：AG1–AG2 0.54、AG1–AG3 0.50、AG2–AG3 0.45。
+- 但 **AG1/AG2 30 条标签完全相同**；AG1–AG3 与 AG2–AG3 各 29/30（唯一分歧 CAL2-27）。
+- 两代理均书面声明未读对方目录、未交换标签；路径清单与设计一致，未发现跨代理读取痕迹。
+- 结论口径：这是同族模型 + 确定化规则造成的高收敛，**不能**表述为“三个独立标注者的一致率”，也不能宣称 `HUMAN_BLIND`。
+
+## 6. 方法披露（必须随结果一起说）
+
+- 本轮 fact card 与整篇通读**延续 2026-11-28 上一轮**（12 篇、逐篇 `chars_read == chars_total`），本轮为定向复核 + 逐条判读，**不是全新盲读**。
+- 输入包 `agents30_r3/_input/items30_bundle.json` 不含任何标签/gold；三代理只看规则、SOP、bundle、全文与自己目录。
+- `claim_np` / `evidence_np` 逐字子串、`evidence_quote` 全文命中、`partial` 唯一维度、`rule_step` 1–6 均由 `_verify_r3.py` 客观校验，三份 blockers=0。
+
+## 7. 产物与复现入口
+
+```text
+作答：reports/p3c-human-blind-v35/calibration/v2/agents30_r3/AG1|AG2|AG3/
+      ├─ CAL2_answers.json（30）
+      ├─ ADJ13_answers.json（13）
+      ├─ fact_cards/（12 张 json）
+      ├─ reading_log_carried_2026-11-28.md + reading_log_r3.md
+      └─ selfcheck.md / progress.md
+评分：.../calibration/v2/score_r3/AG1|AG2|AG3/calibration30_v2_score.json
+汇总：.../calibration/v2/_r3_aggregate.json / _r3_aggregate.md
+报告：.../calibration/v2/v36_r3_context_retest_summary.md
+      .../calibration/v2/v36_r3_context_retest.html（单文件交互版）
+      .../calibration/v2/v36_r3_deviations.json
+      .../calibration/v2/v36_r3_deviation_shots.html（7 条偏离条目的证据页截图索引）
+      .../calibration/v2/review_shots/（截图副本）
+工具：.../calibration/v2/_prepare_r3_inputs.py、_verify_r3.py、_score_r3_round.py
+```
+
+复现（PowerShell，任意一份作答）：
+
+```powershell
+& 'D:\Anaconda\python.exe' D:\ResearchOS\docs\evaluation\p3c_heldout_v35\v36_protocol\score_calibration30_v2.py `
+  --base D:\ResearchOS\reports\p3c-human-blind-v35 `
+  --answers D:\ResearchOS\reports\p3c-human-blind-v35\calibration\v2\agents30_r3\AG2\CAL2_answers.json `
+  --out-dir D:\ResearchOS\reports\p3c-human-blind-v35\calibration\v2\score_r3\AG2
+```
+
+## 8. 下一步（按优先级）
+
+1. **`CAL2-05` 口径裁决（owner）**：改 rev3.1 为 `unsupported`，或给规则加“仅低资源语言的反向证据”例外。裁决前 13 条子集上限 12/13。
+2. **复核 4 条无既有裁决的偏离**：CAL2-02、06、24（+05 同 1）。
+3. **新批次前置**：12 篇新论文 + 60 anchor 的种子清单（本地无候选池，需先建清单再预注册）。
+4. 预注册冻结：门槛、rev3.1、五维计数口径；旧 retest 只作诊断列。
+5. v3.5 gold 只按显式路径引用；不得表述为可复现人工审验。
+
+## 9. 边界声明
+
+- 13 条是定向难例，不是随机样本，不能估 prevalence。
+- rev3.1 是“用户标签 + owner 采纳 AI 裁决（6 条覆盖）”，非纯人工盲标。
+- 三代理同为一家族模型实例；本轮结论只证明“规则可被稳定执行”，不证明“规则正确”。
+
+---
+
+## 10. 续：三项收口（同日第二轮，2026-11-29 晚）
+
+> 全部为建议，裁决权在 owner。未改冻结基准/key/三份作答/规则/SOP，未改 v3.5 gate/P8，未 commit。
+> 主报告：`reports/p3c-human-blind-v35/calibration/v2/followup/closeout/v36_closeout_three_items.md` / `.html` / `v36_closeout_decisions.json`。
+
+### 10.1 做完的三项
+
+1. **CAL2-05 冲突分析（不改结论，只给方案）**：冲突实质是规则第 3 步同句两个分叉 + §0.5 第 4 条「方向相反不参与计数」；5 个参考在 U、1 个 retained user label 在 P。隔离模拟：方案 A（05→U）AG1/2 25/30 · κ 0.7449、AG3 24/30 · 0.6980、13 条 13/13；B-窄（规则三条件例外 + 05 重标 P）κ 0.7487/0.7487/0.7015；B-宽按词面命中 17 条、会误伤 D1 与 2b 题，不建议。建议 A、备选 B-窄。
+2. **02/06/24 回原文复核（待 owner 复核）**：02 → `supported`（step 1，E8 定型例，基准 partial 无可指认维度）；06 → `partial`（step 4，D4）；24 → `partial`（step 4，D4）。06/24 若把并列条件省略单列 D5 则回到 U——这与 05 记录里 D5/step5 ↔ D3/step3 的矛盾同源。附 7 张原始页截图（3 冻结副本 + 4 新渲染 Table 页）。
+3. **种子清单（draft，未冻结）**：12 篇全 A 档、PDF 齐全；1,258 条候选句前缀命中 100%；60 条 anchor（digit 33/claim 24/table 3，实质数字 37）与旧语料 0 碰撞；1 条可视性降档（SEED-03-E5）。预注册缺 G1/G3/G5 三项 owner 拍板。
+
+### 10.2 关键新结论：四项只依赖两个开关
+
+- 开关 1「子集方向反转算 U 还是 P」→ 只决定 CAL2-05；
+- 开关 2「并列条件/贡献省略是否单列 D5」→ 同时决定 CAL2-06 与 CAL2-24；
+- CAL2-02 不依赖开关（基准记录缺维度）。
+- 两个自洽包：**甲**（方向从严 + 计数从宽：02→S、05→U、06→P、24→P）→ AG1/2 28/30 · κ 0.8990、AG3 27/30 · 0.8497、13 条 13/13，剩余不一致只剩 12、23（+27）；**乙**（方向从宽 + 计数从严：仅 02→S）→ 25/30 · 0.7462、24/30 · 0.6990，剩 5–6 条。混合组合未模拟。
+
+### 10.3 本轮到期的决定（按顺序）
+
+DEC-1 CAL2-05（A / B-窄）→ DEC-2 CAL2-02（补维度 / 改 S）→ DEC-3 06·24 计数（D4 单维 / D5 单列）→ DEC-4 是否一次升版 → DEC-5 种子 G1/G3/G5。定案时顺手修 05 记录的 D5/step5 ↔ D3/step3 不一致；05 的潜在 D1（StarCoderBase vs StarCoder）另立条目复核。
+
+### 10.4 边界
+
+- 所有 κ 来自隔离模拟（临时 base 副本），不是已发生的正式评分；本报告不改基准也未宣称通过。
+- 种子 60 条 claim 为草案、未经冻结，G1/G3/G5 未定前不进入校准。
+
+---
+
+## 11. 续：rev3.2 落盘（2026-11-30）
+
+> owner 回复“按原文”，接受规则原文口径。已改基准与 05 裁决记录；未改规则/SOP，未升 v3.7，未 commit。
+
+### 11.1 落盘内容
+
+| 条目 | rev3.1 | rev3.2 | 依据 |
+|---|---|---|---|
+| CAL2-05 | partial | **unsupported**（step 1 / D1） | p.24 评估 StarCoderBase 检查点，claim 写 StarCoder；摘要定义 StarCoder = StarCoderBase 在 35B Python tokens 上微调 |
+| CAL2-02 | partial | **supported**（step 1） | E8 定型例 |
+| CAL2-24 | unsupported | **partial**（step 4 / D4） | D5 窄定义不覆盖并列贡献 |
+| CAL2-06 | unsupported | **unsupported**（D4+D5） | 标注数据微调条件被省略；未动 |
+
+- 基准：`_v36_expect_rev3.json` → `rev3.2-context-2026-11-30`，13,372 B，SHA256 `51c046046f24228f3f29be77521e1c8dba074e64c6c04647f7dac0fc9e7f3f68`。
+- 旧版：`_v36_expect_rev3.1_2026-11-29.json`，11,151 B，SHA256 `67c76749e6925ea419ef7ab9c52a9c90d8745b66a7916dcf8f02481eca086885`。
+- 05 裁决：`adjudication_13_sp_final.json` 改为 `final_label=unsupported`、`final_step=1`、`basis=D1`、`owner_override=true`；`adjudication_13_sp_final.md` 同步。
+- 评分器：`score_calibration30_v2.py` 接受 rev3.1/rev3.2；`REPRO_MANIFEST_v36.md` 已同步新哈希。
+
+### 11.2 复算
+
+- AG1、AG2：**27/30 · κ 0.8477**；13 条 **13/13 · 1.0**；anchors13 11/13 · 0.6829。
+- AG3：**26/30 · κ 0.7993**；13 条 **13/13 · 1.0**；anchors13 11/13 · 0.6829。
+- 剩余不一致：06、12、23；AG3 另加 27。
+- 汇总：`calibration/v2/score_rev3.2/_aggregate.md`。
+
+### 11.3 仍未闭合
+
+- 种子 G1/G3/G5 未签署；6 篇页图、SEED-03-E5 页码未补。
+- 12、23 两条人类漏判未动；若要修，单独一轮。
+- 未 commit。
+
+---
+
+## 12. 种子预注册草案与页图补齐（2026-11-30）
+
+> 范围：只动种子 draft 与新增审读材料；不改冻结基准、key、规则/SOP、三份 r3 作答、v3.5 gate、P8。未 commit。
+
+### 12.1 页图
+
+- `shots_all/` 已渲染 12 篇、49 个 anchor 页（150 dpi，0 错误）；60/60 anchor 的 `shot_file` 与 `page` 对应，table 型 3/3 覆盖。
+- `SEED-03-E5` 的 VITS Table 5 已补 p.14；旧 `shots/` 6 张副本保留；回滚点 `seeds_before_shots_2026-11-30.json`。
+
+### 12.2 G1/G3/G5 已签默认（2026-11-30）
+
+- **G1（已签）**：AI 全文预标 → owner 逐条复核签字；争议条才上第三仲裁；未复核标 `ai_draft`，不进 gold。
+- **G3（已签）**：60 条 anchor context κ ≥0.60；D1=0；cannot ≤8；论文级不混入；table/digit/claim/裁决子集单独报告。
+- **G5（已签）**：table 型 100% 对应原始页图；digit 优先页图；缺图 table 降 B、不进 gold。
+- G2/G4/G6/G7 仍 pending；G1/G3/G5 已生效，AI 预标可启动；AI 预标仍不得直接称 gold。
+
+### 12.3 产物
+
+- `followup/seeds/seed_preregistration_draft.json`（7,413 B，SHA256 `58036ef002ae8ac5491ddd5a78f97c8d98a680681fae83e3307db06c955b89d9`）
+- `followup/seeds/seed_preregistration.md`（3,292 B，SHA256 `f25ccb24480b0fd906c929e945c6784c151fde17171aaafd42851ef5d7b9de4b`）
+- `followup/seeds/seed_gold_task_60.json`（60 条空白骨架，label 全 null）
+- `followup/seeds/seed_review.html`（60 卡、49 页图、全文/PDF 链接、筛选、预标导出）
+- `followup/seeds/seeds.json` 更新为 86,213 B，SHA256 `31b5120e7e98f8514db1374ca657515501f46ad20fcc4165206baff9d8b60674`。
+
+### 12.4 边界
+
+预注册状态为 `owner_signed_g1_g3_g5`；G2/G4/G6/G7 仍 pending。未做 AI 预标、未产出 seed gold、未冻结 claim；未 commit。
+
+
+---
+
+## 13. 续：60 条 seed 的 AI 全文预标（2026-11-30）
+
+> 依据 G1（`owner_signed_g1_g3_g5`）。三份预标互相隔离，均未读 rev3.2 基准、裁决记录、旧轮 30 条作答。未改冻结基准/key/规则/SOP/三份 r30 作答/v3.5 gate/P8；未 commit。
+
+### 13.1 做了什么
+
+- 三个独立标注者 AG1/AG2/AG3，各对 60 条 seed anchor 做全文预标；每条先读该论文完整 `fulltext_path`（12 篇，44k–99k 字符；txt 为单行文件，按字符分块读到 EOF），再按 v3.6-final 规则五步判定。
+- 标签限定四类：supported / partial / unsupported / cannot_determine；每条写 `label_step`、`dimensions`、`basis`、`rationale`（引用逐字原文 + 页码）。
+- 输出 `seeds/ai_prelabels/AG1.json`、`AG2.json`、`AG3.json`（各 60 条）+ 三份 `AGx_reading_log.md`。
+
+### 13.2 结果
+
+| 标注者 | S | P | U | cannot | 全文 EOF |
+|---|---:|---:|---:|---:|---|
+| AG1 | 56 | 4 | 0 | 0 | 12/12 |
+| AG2 | 59 | 0 | 1 | 0 | 12/12 |
+| AG3 | 55 | 5 | 0 | 0 | 12/12 |
+
+- 一致率：93.3% / 95.0% / 91.7%；三方全一致 **54/60（90.0%）**，6 条 2-1。
+- Cohen κ：0.1892 / 0.6400 / 0.1549；Fleiss κ 0.3681。PABAK 0.8667/0.9000/0.8333；Gwet AC1 0.9315/0.9476/0.9139。
+- 分组：digit 31/33、claim 21/24、table 2/3。cannot 0、D1 0。
+
+### 13.3 关键判断：κ 悖论
+
+170/180 个标签是 supported，Pe 0.86–0.92，Cohen κ 被 prevalence 压到 0.15–0.64；AC1/PABAK 校正后 ≥0.83。**G3 的 `kappa_min=0.6` 未指定度量：按 Cohen κ FAIL，按 AC1/PABAK PASS——度量口径需 owner 裁定，不许单方面换度量。** 同时本批作为校准集偏易（near-ceiling），下一批要加难度（数字错位、范围收窄/放大、基线省略、跨句拼接、方向反转）或提高非 S 锚点比例。
+
+### 13.4 6 条分歧（待 G4）
+
+SEED-02-E5（范围收窄 D3）、SEED-03-E5（正文 -0.270 vs Table 5 -0.262）、SEED-04-E5（pour 指标实为 IoU）、SEED-05-E5（NGCF 基线与同设置被省略）、SEED-12-C3（training data size→choices）、SEED-12-D4（BERTBASE 基线分句错位）。AI consensus 多数票已给：P 3 / S 3。
+
+### 13.5 下一步
+
+1. owner 逐条复核 60 条并签字（未签的仍为 `ai_draft`，不进 gold）；6 条按 G4 走第三仲裁。
+2. 先裁定 G3 的度量口径（Cohen κ / AC1 / PABAK 主指标），再重算门槛。
+3. 补 G2（claim 冻结）、G6（版本/许可）、G7（anchor 用途）签字。
+4. 下一批 anchor 提高难度，避免 near-ceiling。
+
+### 13.6 边界
+
+AI consensus 不是 gold；同族模型高收敛不得表述为独立人类标注者一致；未 commit。
+
+---
+
+## 14. 续：G3 定性（校准集无效）与 G4 直裁落盘（2026-11-30）
+
+> owner 决定原文：「维持 κ，本批判『校准集无效』」/「你自己逐条裁，我只摆证据」。未 commit，未改冻结文件。
+
+### 14.1 决定要点
+
+- **G3（DEC-6）**：主指标仍 **Cohen κ**（kappa_min 0.60 未变）；本批因 170/180 为 supported、near-ceiling，判**校准集无效（无判别力）**——不判 PASS 也不判 FAIL，**不作 gate 依据**；AC1 0.9139–0.9476、PABAK 0.8333–0.9000 仅诊断并列；gate 顺延到加难批次，届时 prereg 写明主指标与目标分布。
+- **G4（DEC-7）**：6 条 2-1 分歧由 owner 直接逐条裁定；AI 只摆证据，不给推荐、不用倾向性措辞；consensus 只作事实陈列；不用第三仲裁人。
+
+### 14.2 为什么这不是「事后换指标」
+
+主指标签字时就是 Cohen κ，本次没有更换门槛或度量；变的是**本批结果是否进入 gate**。低 κ 来自分布偏斜（Pe 0.86–0.92）而非判断分歧，所以结论是「样本无判别力」，不是「换 AC1 让它通过」。
+
+### 14.3 落盘清单
+
+- `followup/closeout/v36_closeout_decisions.json`：DEC-6 / DEC-7（accepted，含 owner 原话）。
+- `followup/seeds/seed_preregistration_draft.json`：doc_version 2，G3 `owner_resolution` + `batch_verdict`，G4 置 signed，signoff = signed G1/G3/G4/G5 / pending G2/G6/G7。
+- `followup/seeds/seed_preregistration.md`：v2，含修订记录与「不改指标却改结论」说明。
+
+### 14.4 下一步
+
+1. 在 `followup/seeds/review/owner_review_console.html` 里逐条复核 60 条（未复核保持 `ai_draft`）。
+2. 同页 6 条争议证据板逐条裁定 P/S/U，导出 JSON。
+3. 签 G2/G6/G7（同页给建议默认值与取舍，不推荐）。
+4. 下一批加难度后重开 gate（主指标 = Cohen κ，prereg 写目标分布）。
+
+### 14.5 2026-12-01 确认与 G1 修订
+
+- **G4 已确认**：保持 signed，不回退 pending。
+- **复核方案已生效**：必核 8 + 抽样 12 = 20 条，其余 40 条 `ai_draft`；导出与 manifest 分列 20/40。
+- **G1 已修订（含 guard）**：G1-amend-1 —— table 100%（3/3）不变，digit 随必核子集覆盖、不再强制 33 条；**若日后用于数字类回归或对外发布 gold，必须先补标 digit 33 条才能升级定性**。
+- 下一步链路：判完 20 条 → 导出 `seed_gold_60_filled.json`（reviewed / ai_draft 分列）→ 签 manifest → 定性由 `ai_draft` 升 **`gold(partial)`**（仅覆盖 20 条）。
+
+---
+
+## 15. gold(partial) 收口（2026-12-01）
+
+### 15.1 结果
+
+19 reviewed（S 17 / P 2 / U 0）+ 1 abstained（SEED-03-E5）+ 40 ai_draft；改判 2 条（02-E5 P→S、05-E5 S→P）。定性 `gold(partial)`，仅覆盖 19 条。
+
+### 15.2 owner vs AI（19 条，诊断）
+
+一致率 0.8947、κ 0.4412；AG1 0.8421/0.3133、AG2 0.8947/0.0、AG3 0.8947/0.6122。**κ 悖论第三次出现**（17S/2P 边际），照 DEC-6 只作诊断、不作 gate。
+
+### 15.3 6 条直裁
+
+02-E5→S、04-E5→S、05-E5→P、12-C3→P、12-D4→S、03-E5→弃权。台账 `review/seed_adjudications_6.json`（8,158 B）。
+
+### 15.4 论文级缺陷
+
+SEED-03-E5：正文 `−0.270` vs Table 5 `−0.262` 自相矛盾，属论文自身问题，记 `paper_level_defect`，不进 gold。下一批种子筛选要加「表格-正文数值一致性」抽查。
+
+### 15.5 下一步
+
+1. 签 G2 / G6 / G7（控制台第 ④ 页，仍 pending）。
+2. 设计加难批次：数字错位、范围收窄/放大、基线省略、跨句拼接、方向反转；prereg 先写主指标 = Cohen κ 与目标分布。
+3. 若要对外发布 gold 或做数字类回归：先补标 digit 33 条（G1-amend-1 guard）。

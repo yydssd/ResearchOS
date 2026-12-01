@@ -10,8 +10,8 @@
   python score_calibration30_v2.py --base /path/to/p3c-human-blind-v35 \
       --answers /path/to/AG2/CAL2_answers.json --out-dir /tmp/out
 
-过线口径（v3.6-final，2026-11-29）：
-  - 只对 **context 基准 rev3.1** 判过线；对旧 retest 的一致率仅作诊断列。
+过线口径（v3.6-final，2026-11-29；rev3.2 2026-11-30）：
+  - 只对 **context 基准 rev3.1/rev3.2** 判过线；对旧 retest 的一致率仅作诊断列。
   - κ >= 0.6；已知 D1 三例（HB-036/043/054）全部 unsupported；cannot_determine <= 8。
   - 缺基准、缺 sheet_sha256、缺 paper_read/fact_card、作答不全，均直接报错。
 """
@@ -83,8 +83,8 @@ def main():
 
     rev = json.loads(rev3_path.read_text(encoding="utf-8"))
     rev_ver = str(rev.get("version", ""))
-    if not rev_ver.startswith("rev3.1"):
-        fail(f"context baseline must be rev3.1, got {rev_ver!r}")
+    if not rev_ver.startswith(("rev3.1", "rev3.2")):
+        fail(f"context baseline must be rev3.1 or rev3.2, got {rev_ver!r}")
     rev3 = rev.get("items", {})
     if set(rev3) != key_ids:
         fail("context baseline items do not match the 30 CAL2 ids")
@@ -187,7 +187,7 @@ def main():
         "schema": "ros-calibration30-v2-score-2",
         "base": str(base),
         "v36_expect_version": rev_ver,
-        "v36_expect_definition": "rev3.1 context 基准：用户标签 + owner 采纳 AI 裁决 6 条覆盖；非纯人工盲标",
+        "v36_expect_definition": "rev3.1/rev3.2 context 基准：用户标签 + owner 采纳 AI/规则裁决；非纯人工盲标",
         "v36_expect_note": "详见 calibration/v2/adjudication/adjudication_13_sp_final.md",
         "answers": str(ans_path),
         "answers_sha256": hashlib.sha256(ans_path.read_bytes()).hexdigest(),

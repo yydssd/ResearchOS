@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResearchOS · P3c 引用支持判定校准 —— 项目导览</title>
+<style>
+  :root{
+    --paper:#f7f5f0; --ink:#1a1f26; --ink-2:#3a424c; --muted:#6b7480;
+    --line:#ddd7cb; --line-soft:#e9e4d9; --card:#fffdf8;
+    --accent:#2f5d50; --accent-soft:#eaf0ec; --warn:#8f4a1e; --warn-soft:#f7ece3;
+    --code:#f1eee6;
+    --shadow:0 1px 2px rgba(26,31,38,.04), 0 8px 24px rgba(26,31,38,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .shell{max-width:1200px;margin:0 auto;padding:40px 28px 120px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:52px;align-items:start}
+  main{min-width:0}
+  header.hero,section,footer{min-width:0}
+  /* ---------- TOC ---------- */
+  aside{position:sticky;top:32px;font-size:13px}
+  aside .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  aside nav{display:flex;flex-direction:column;gap:1px;border-left:1px solid var(--line);}
+  aside a{display:block;padding:5px 0 5px 12px;margin-left:-1px;color:var(--ink-2);text-decoration:none;border-left:2px solid transparent;line-height:1.45}
+  aside a:hover{color:var(--accent);border-left-color:#b8c9c0}
+  aside a.active{color:var(--accent);border-left-color:var(--accent);font-weight:600;background:linear-gradient(90deg,var(--accent-soft),transparent 70%)}
+  aside .tocnum{display:inline-block;width:20px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:11px}
+  /* mobile horizontal toc */
+  .mtoc{display:none}
+  @media (max-width:980px){
+    .mtoc{
+      display:flex; gap:6px; overflow-x:auto; padding:8px 0 10px; margin:0 0 4px;
+      position:sticky; top:0; z-index:9; background:rgba(247,245,240,.96);
+      backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+      scrollbar-width:none;
+    }
+    .mtoc::-webkit-scrollbar{display:none}
+    .mtoc a{
+      flex:0 0 auto; font-size:12px; color:var(--ink-2); text-decoration:none;
+      border:1px solid var(--line); border-radius:999px; padding:4px 10px; background:var(--card);
+      white-space:nowrap;
+    }
+    .mtoc a.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  }
+  /* ---------- Hero ---------- */
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:8px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px}
+  h1{font-size:38px;line-height:1.22;margin:0 0 12px;letter-spacing:-.02em;font-weight:800}
+  h1 .thin{display:block;font-size:20px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:10px}
+  .lede{font-size:17px;color:var(--ink-2);max-width:60ch;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--muted);background:var(--card)}
+  .chip b{color:var(--ink-2);font-weight:600}
+  /* ---------- Sections ---------- */
+  section{padding-top:44px;scroll-margin-top:70px}
+  h2{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em;display:flex;gap:12px;align-items:baseline}
+  h2 .num{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums;min-width:26px}
+  h3{font-size:17px;margin:28px 0 10px;letter-spacing:-.005em}
+  p{margin:0 0 14px;max-width:72ch}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 20px;padding-left:38px}
+  a.link{color:var(--accent);text-decoration:none;border-bottom:1px solid #c3d3ca}
+  strong{font-weight:700}
+  code{font-family:"Cascadia Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code);padding:1.5px 5px;border-radius:4px;color:#2b3a33}
+  /* ---------- Lists ---------- */
+  ul.plain,ol.plain{padding-left:20px;margin:0 0 16px;max-width:72ch}
+  ul.plain li,ol.plain li{margin:6px 0}
+  ul.plain li::marker{color:var(--muted)}
+  ol.plain li::marker{color:var(--accent);font-weight:700}
+  /* ---------- Cards ---------- */
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+  .card h4{margin:0 0 6px;font-size:14px;letter-spacing:.01em}
+  .card p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.65}
+  .card .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+  /* ---------- Stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);margin:20px 0 8px}
+  .stat{padding:18px 16px;border-right:1px solid var(--line-soft)}
+  .stat:last-child{border-right:none}
+  .stat b{display:block;font-size:26px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+  /* ---------- Tables ---------- */
+  .tw{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.6}
+  th{background:#f2efe7;font-size:12px;letter-spacing:.04em;color:var(--ink-2);font-weight:700;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td b{font-weight:700}
+  .mono{font-family:"Cascadia Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#2b3a33}
+  .t-time td:first-child{white-space:nowrap}
+  .t-state td:first-child{white-space:nowrap}
+  .t-ver td:first-child{white-space:nowrap}
+  .t-road{table-layout:fixed}
+  .t-road th:nth-child(1),.t-road td:nth-child(1){width:70px}
+  .t-road th:nth-child(2),.t-road td:nth-child(2){width:36%}
+  .t-time{table-layout:fixed}
+  .t-time th:nth-child(1),.t-time td:nth-child(1){width:104px}
+  .t-time th:nth-child(3),.t-time td:nth-child(3){width:42%}
+  /* ---------- Pipeline ---------- */
+  .pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0 10px;counter-reset:step}
+  .node{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 13px;box-shadow:var(--shadow);min-width:0}
+  .node::before{counter-increment:step;content:"0" counter(step);position:absolute;top:-9px;left:12px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:999px}
+  .node h5{margin:4px 0 6px;font-size:13.5px}
+  .node p{margin:0;font-size:12px;color:var(--muted);line-height:1.55}
+  .node .file{margin-top:8px;font-family:"Cascadia Mono",ui-monospace,monospace;font-size:10.5px;color:#5c6b62;word-break:break-all}
+  @media (max-width:1180px){
+    .grid3{grid-template-columns:minmax(0,1fr)}
+    .paths{grid-template-columns:minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line-soft)}
+  }
+  @media (max-width:980px){
+    .shell{grid-template-columns:minmax(0,1fr);gap:0;padding:28px 22px 80px}
+    aside{display:none}
+    .grid2{grid-template-columns:minmax(0,1fr)}
+    .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+    h1{font-size:30px}
+  }
+  /* ---------- Callouts ---------- */
+  .callout{border-radius:12px;padding:14px 18px;margin:18px 0;border:1px solid;font-size:14.5px}
+  .callout p:last-child{margin-bottom:0}
+  .callout .hd{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+  .callout.key{background:var(--accent-soft);border-color:#c8d8cf}
+  .callout.key .hd{color:var(--accent)}
+  .callout.warn{background:var(--warn-soft);border-color:#e3cbb8}
+  .callout.warn .hd{color:var(--warn)}
+  /* ---------- Steps (rules) ---------- */
+  .steps{margin:18px 0;border-left:2px solid var(--line);padding-left:0}
+  .step{position:relative;padding:0 0 16px 26px}
+  .step:last-child{padding-bottom:0}
+  .step::before{content:"";position:absolute;left:-5px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+  .step h5{margin:0 0 4px;font-size:14.5px;display:flex;gap:10px;align-items:baseline}
+  .badge{font-size:10.5px;font-weight:800;letter-spacing:.06em;background:var(--accent);color:#fff;border-radius:4px;padding:1px 6px}
+  .badge.gray{background:#7d8794}
+  .step p{margin:0;font-size:13.5px;color:var(--ink-2);max-width:66ch}
+  /* ---------- Code ---------- */
+  pre{background:#20262b;color:#e6e9e4;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:12.5px;line-height:1.7;margin:16px 0;max-width:100%}
+  pre code{background:none;color:inherit;padding:0;font-size:inherit}
+  pre .c{color:#8a9a90}
+  /* ---------- Reading paths ---------- */
+  .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+  .path{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
+  .path code, .card code, .donts code{word-break:break-word}
+  .path .when{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}
+  .path h4{margin:6px 0 10px;font-size:16px}
+  .path ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
+  .path ol li{margin:5px 0}
+  /* ---------- Don'ts ---------- */
+  .donts{list-style:none;padding:0;margin:16px 0;max-width:74ch}
+  .donts li{position:relative;padding:9px 0 9px 30px;border-bottom:1px dashed var(--line-soft);font-size:14.5px}
+  .donts li:last-child{border-bottom:none}
+  .donts li::before{content:"✕";position:absolute;left:4px;top:9px;color:var(--warn);font-weight:800;font-size:13px}
+  .donts li b{color:var(--ink)}
+  /* ---------- Roadmap ---------- */
+  .pri{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;border-radius:4px;padding:1px 6px;background:#eceae2;color:#5b636d;white-space:nowrap}
+  .pri.p1{background:var(--accent);color:#fff}
+  .pri.p2{background:#cfe0d7;color:#245045}
+  /* ---------- Closing ---------- */
+  .closing{background:var(--accent);color:#f2f6f3;border-radius:18px;padding:30px 32px;margin:34px 0 0}
+  .closing h2{color:#fff;margin:0 0 12px}
+  .closing h2 .num{color:#a8c4b8}
+  .closing p{color:#dbe7e1;max-width:64ch}
+  .closing ol{margin:16px 0 0;padding-left:20px;color:#eef4f0;font-size:15px}
+  .closing ol li{margin:8px 0}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.8}
+  @media print{
+    body{background:#fff}
+    aside{display:none}
+    .shell{display:block;max-width:none;padding:0}
+    pre{background:#f2f2f2;color:#111;border:1px solid #ddd}
+    .closing{background:#eef3f0;color:#111}
+    .closing h2,.closing p,.closing ol{color:#111}
+    section{page-break-inside:avoid}
+  }
+  /* ---- responsive overrides (kept last so they win) ---- */
+  @media (max-width:1180px){
+    .grid3{grid-template-columns:minmax(0,1fr)}
+    .paths{grid-template-columns:minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line-soft)}
+  }
+  @media (max-width:980px){
+    .shell{grid-template-columns:minmax(0,1fr);gap:0;padding:28px 22px 80px}
+    aside{display:none}
+    .grid2{grid-template-columns:minmax(0,1fr)}
+    .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+    h1{font-size:30px}
+    .sub{padding-left:0}
+    pre{font-size:11.8px}
+  }
+  @media (max-width:560px){
+    h1{font-size:26px}
+    .stats{grid-template-columns:minmax(0,1fr)}
+    .stat{border-right:none;border-bottom:1px solid var(--line-soft)}
+    .stat:last-child{border-bottom:none}
+    .pipe{grid-template-columns:minmax(0,1fr)}
+    .closing{padding:22px}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside>
+    <div class="kicker">目录</div>
+    <nav id="toc">
+      <a href="#s0"><span class="tocnum">00</span>三句话讲完</a>
+      <a href="#s1"><span class="tocnum">01</span>它解决什么问题</a>
+      <a href="#s2"><span class="tocnum">02</span>六个必须先懂的词</a>
+      <a href="#s3"><span class="tocnum">03</span>判定规则骨架</a>
+      <a href="#s4"><span class="tocnum">04</span>仓库地图</a>
+      <a href="#s5"><span class="tocnum">05</span>一条数据怎么走</a>
+      <a href="#s6"><span class="tocnum">06</span>现在到哪了</a>
+      <a href="#s7"><span class="tocnum">07</span>三个最容易踩的坑</a>
+      <a href="#s8"><span class="tocnum">08</span>会被问到的四个数</a>
+      <a href="#s9"><span class="tocnum">09</span>怎么跑</a>
+      <a href="#s10"><span class="tocnum">10</span>阅读路径</a>
+      <a href="#s11"><span class="tocnum">11</span>不要做的事</a>
+      <a href="#s12"><span class="tocnum">12</span>未完成项</a>
+      <a href="#s13"><span class="tocnum">13</span>一句话交接</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <nav class="mtoc" id="mtoc">
+      <a href="#s0">00 三句话</a>
+      <a href="#s1">01 问题</a>
+      <a href="#s2">02 术语</a>
+      <a href="#s3">03 规则</a>
+      <a href="#s4">04 仓库</a>
+      <a href="#s5">05 数据流</a>
+      <a href="#s6">06 现状</a>
+      <a href="#s7">07 三个坑</a>
+      <a href="#s8">08 四个数</a>
+      <a href="#s9">09 怎么跑</a>
+      <a href="#s10">10 阅读路径</a>
+      <a href="#s11">11 禁忌</a>
+      <a href="#s12">12 路线图</a>
+      <a href="#s13">13 交接</a>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Project Tour · 2026-11-30</div>
+      <h1>ResearchOS · P3c 引用支持判定校准
+        <span class="thin">给第一次接触这个项目的同事</span>
+      </h1>
+      <p class="lede">目标不是产出“一堆标签”，而是产出一套别人能复算、能质疑、能接手改的判定口径。标签会过时，口径不会。</p>
+      <div class="meta">
+        <span class="chip">开发线 <b>P3c v3.6</b></span>
+        <span class="chip">基准 <b>rev3.2-context</b></span>
+        <span class="chip">读者 <b>新同事</b></span>
+        <span class="chip">阅读时长 <b>30 min – 1 day</b></span>
+      </div>
+    </header>
+
+    <section id="s0">
+      <h2><span class="num">00</span>三句话讲完</h2>
+      <div class="grid3">
+        <div class="card">
+          <span class="tag">在做什么</span>
+          <h4>给“这句话原文支不支持”定口径</h4>
+          <p>可复现、可审计、有统计门槛的判定系统，而不是靠人感觉打标签。</p>
+        </div>
+        <div class="card">
+          <span class="tag">现在在哪</span>
+          <h4>v3.6 已定稿，基准 rev3.2</h4>
+          <p>30 条校准集三代理复测 κ 0.8477 / 0.8477 / 0.7993；下一批 60 条种子刚跑完 AI 预标，等签字。</p>
+        </div>
+        <div class="card">
+          <span class="tag">先记住一条</span>
+          <h4>先改规则，再改标签</h4>
+          <p>反过来就叫 gold-fitting：用改标签去换一个好看的分数。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="s1">
+      <h2><span class="num">01</span>它解决什么问题</h2>
+      <p class="sub">为什么这件事值得单独做一套系统</p>
+      <p>论文和技术文档里的断言（claim）经常被单独摘出来复用，但“原文到底支不支持这句话”极难判。难点集中在三处：</p>
+      <div class="grid3">
+        <div class="card">
+          <span class="tag">难点一</span>
+          <h4>evidence 不等于 claim 的落点</h4>
+          <p>摘要写 2.37% 提升，正文里这个数来自“完整模型 vs 另一个模型”，而不是 claim 声称的那个组件；表格里 1.8/3.3 来自全框架，消融表只给贡献级因果。</p>
+        </div>
+        <div class="card">
+          <span class="tag">难点二</span>
+          <h4>claim 会偷偷改口径</h4>
+          <p>把“某个子集上成立”放大成“整体成立”，把“条件之一”写成“唯一机制”，把“A 与 B 都不行”反成“A 更好”。</p>
+        </div>
+        <div class="card">
+          <span class="tag">难点三</span>
+          <h4>人会被措辞骗</h4>
+          <p><em>sample of passages</em> 的 embeddings 与 <em>embeddings over a sample of passages</em> 看着是两回事，实际等价。</p>
+        </div>
+      </div>
+      <p>所以项目把判定对象重定义为：</p>
+      <div class="callout key">
+        <div class="hd">核心定义（v3.6 相对 v3.5 的最大改动）</div>
+        <p><strong>claim 的成立性 = evidence（那句原文） + context（全文里决定它成立与否的那些条件）。</strong></p>
+        <p>只给 evidence 窗口、不给全文，判定必然漂移。后面所有规则都建立在这条上。</p>
+      </div>
+    </section>
+
+    <section id="s2">
+      <h2><span class="num">02</span>六个必须先懂的词</h2>
+      <p class="sub">背下来不如知道它们各自防的是什么错</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>术语</th><th>含义</th><th>为什么重要</th></tr></thead>
+          <tbody>
+            <tr><td><b>claim</b></td><td>被检验的一句话，通常是从原文轻微改写来的</td><td>改写幅度不能改变主语、对象、方向、数字、量词、条件</td></tr>
+            <tr><td><b>evidence</b></td><td>支撑或反驳 claim 的那一小段原文</td><td>必须有 offset，能逐字定位回全文</td></tr>
+            <tr><td><b>context</b></td><td>全文语境：同一节、同一张表、同一实验设置</td><td>判定必须读全文，不得用截断窗口代替</td></tr>
+            <tr><td><b>gold</b></td><td>人类确认后的参考标签</td><td>AI 标的不叫 gold，只能叫 <code>ai_draft</code></td></tr>
+            <tr><td><b>校准集 / held-out</b></td><td>用来量“标注者之间是否一致”的固定题集</td><td>同一批题反复调参后宣称通过，等于无效</td></tr>
+            <tr><td><b>κ（kappa）</b></td><td>扣除随机一致后的一致性系数</td><td>类别极度偏斜时会被压低，见 §07</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>判定标签只有四个：<code>supported</code>（S）、<code>partial</code>（P）、<code>unsupported</code>（U）、<code>cannot_determine</code>（?）。</p>
+    </section>
+
+    <section id="s3">
+      <h2><span class="num">03</span>判定规则骨架（v3.6）</h2>
+      <p class="sub">规则文件：docs/evaluation/p3c_heldout_v35/v36_protocol/BOUNDARY_RULES_v36_final.md</p>
+      <p>判定按步骤 + 降级维度推进，不是自由心证：</p>
+
+      <div class="steps">
+        <div class="step">
+          <h5>step 0　读完整原文 <span class="badge gray">前置</span></h5>
+          <p>含参考文献与附录。不读全文的判定作废——这条不是建议，是硬门槛。</p>
+        </div>
+        <div class="step">
+          <h5>step 1　实体 / 对象是否同一 <span class="badge">D1</span></h5>
+          <p>StarCoder 与 StarCoderBase 是两个对象，写在 claim 里混用，step 1 直接出局。</p>
+        </div>
+        <div class="step">
+          <h5>step 2　数字、量级、单位是否一致 <span class="badge">D2</span></h5>
+          <p>正文 −0.270 与表格 −0.262 不一致；0.74 其实是 IoU，不是 coverage。</p>
+        </div>
+        <div class="step">
+          <h5>step 3　方向、范围是否被放大或收窄 <span class="badge">D3</span></h5>
+          <p>“lower layers 上成立”被写成整体成立；“training data size”被换成更宽的“training choices”。</p>
+        </div>
+        <div class="step">
+          <h5>step 4　因果与机制是否被 claim 独占 <span class="badge">D4</span></h5>
+          <p>把“贡献之一”写成“产生该数字的唯一机制”。</p>
+        </div>
+        <div class="step">
+          <h5>step 5　条件、代价、基线、trade-off 是否被省略 <span class="badge">D5</span></h5>
+          <p>省略“标注数据微调”这一前提；省略 NGCF 基线与“same experimental setting”。</p>
+        </div>
+      </div>
+
+      <h3>计维口径</h3>
+      <ul class="plain">
+        <li>只命中<strong>一处</strong>降级维度、主干成立 → <code>partial</code>（step 取该维度所在步）；</li>
+        <li>命中<strong>两处及以上</strong> → <code>unsupported</code>；</li>
+        <li><strong>方向相反不参与计数</strong>，直接按方向问题处理（规则 §0.5 第 4 条）。</li>
+      </ul>
+      <p>另有 E1–E8 一组“定型例”：已裁定过的等价 / 不等价措辞直接复用，不必每次重推。E8 是“措辞等价”那条，CAL2-02 最后靠它从 P 翻成 S。</p>
+      <div class="callout warn">
+        <div class="hd">口径提醒</div>
+        <p>上面是便于记忆的对应关系；step 编号与 D 编号的严格定义，以规则文件正文为准。</p>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2><span class="num">04</span>仓库地图</h2>
+      <p class="sub">Windows 侧 D:\ResearchOS ｜ 带 ★ 的是每天都会开的目录</p>
+<pre><code>D:\ResearchOS
+├─ src\ , scripts\                  <span class="c"># 主代码与脚本</span>
+├─ docs\evaluation\
+│  ├─ p3c_heldout_v34\text\ , pdfs\  <span class="c"># 12 篇种子论文全文与 PDF</span>
+│  └─ p3c_heldout_v35\v36_protocol\  <span class="c"># ★ 规则 / SOP / 运行逻辑 / 评分器</span>
+│     ├─ BOUNDARY_RULES_v36_final.md  <span class="c"># 判定规则（冻结）</span>
+│     ├─ AI_ANNOTATION_SOP_v36.md     <span class="c"># 标注 SOP（冻结）</span>
+│     ├─ score_calibration30_v2.py    <span class="c"># 评分器</span>
+│     ├─ RUN_LOGIC_v36.md             <span class="c"># 每步怎么跑、为什么（§1–§16）</span>
+│     ├─ REPRO_MANIFEST_v36.md        <span class="c"># 哈希与复算预期</span>
+│     └─ AUDIT_v36_closeout_*.md      <span class="c"># 独立审验记录</span>
+├─ docs\handover\                    <span class="c"># 交接文档（按轮次追加）</span>
+└─ reports\p3c-human-blind-v35\calibration\v2\   <span class="c"># ★ 所有产物</span>
+   ├─ _v36_expect_rev3.json           <span class="c"># 当前基准 rev3.2</span>
+   ├─ _v36_expect_rev3.1_2026-11-29.json  <span class="c"># 旧基准归档</span>
+   ├─ calibration30_v2_key.json       <span class="c"># 冻结 key（题面与出处）</span>
+   ├─ calibration30_v2_sheet.csv      <span class="c"># 冻结答题表</span>
+   ├─ agents30_r3\AG1|AG2|AG3\        <span class="c"># 三份 r3 作答 + 事实卡</span>
+   ├─ adjudication\                   <span class="c"># 13 条裁决集</span>
+   ├─ score_r3\ , score_rev3.2\       <span class="c"># 两次评分归档</span>
+   └─ followup\
+      ├─ cal2_05\ , dev_02_06_24\     <span class="c"># 争议条目证据页图与复核</span>
+      ├─ decisions\                   <span class="c"># 决策包（含被否方案）</span>
+      ├─ closeout\                    <span class="c"># 收口报告 md + HTML</span>
+      └─ seeds\                       <span class="c"># 下一批 12 篇 / 60 条</span>
+         ├─ seeds.json , seeds.md     <span class="c"># 台账 + 人读清单</span>
+         ├─ shots_all\                <span class="c"># 49 张 anchor 页图，150 dpi</span>
+         ├─ seed_gold_task_60.json    <span class="c"># 空白 gold 骨架（label 全 null）</span>
+         ├─ seed_review.html          <span class="c"># 60 卡审读页</span>
+         └─ ai_prelabels\             <span class="c"># 三份 AI 预标 + 比对</span></code></pre>
+      <p><strong>先读哪三个文件</strong>：<code>RUN_LOGIC_v36.md</code>（项目日记，能看出每一步的取舍）、<code>BOUNDARY_RULES_v36_final.md</code>（口径本体）、<code>_v36_expect_rev3.json</code>（当前真值）。</p>
+    </section>
+
+    <section id="s5">
+      <h2><span class="num">05</span>一条数据从进入到出分</h2>
+      <p class="sub">改一个东西会牵动哪几处，看这条链就够</p>
+      <div class="pipe">
+        <div class="node"><h5>论文</h5><p>本地 PDF + 全文 txt</p><div class="file">p3c_heldout_v34\text|pdfs</div></div>
+        <div class="node"><h5>task 包</h5><p>选句、改写 claim、记 offset、渲染页图</p><div class="file">calibration30_v2_key.json</div></div>
+        <div class="node"><h5>作答</h5><p>读全文，按 step 1–5 判，写 label / step / basis</p><div class="file">agents30_r3\AG*\CAL2_answers.json</div></div>
+        <div class="node"><h5>出分</h5><p>评分器读基准算分 + κ</p><div class="file">score_rev3.2\</div></div>
+        <div class="node"><h5>裁决 → 新基准</h5><p>分歧复核证据页图，写 adjudication，升版本</p><div class="file">_v36_expect_rev3.json</div></div>
+      </div>
+      <div class="callout warn">
+        <div class="hd">一条不能破的约束</div>
+        <p><strong>基准是“人确认过的标签”，不是“跑分跑出来的标签”。</strong>评分器只读基准算分，不允许反过来用分数去挑一套更好看的基准。</p>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2><span class="num">06</span>现在到哪了</h2>
+
+      <h3>时间线</h3>
+      <div class="tw">
+        <table class="t-time">
+          <thead><tr><th>阶段</th><th>做了什么</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td>v3.5</td><td>旧口径（evidence-only）下的 30 条校准</td><td>gate 通过，但 context 缺失导致系统性偏差</td></tr>
+            <tr><td>v3.6 定义</td><td><code>claim = evidence + context</code>，规则重写为 final</td><td>规则 24,382 B，SHA256 <span class="mono">ce3deaf5…</span></td></tr>
+            <tr><td>v3.6 r3 重测</td><td>三个代理在 30 条上重跑</td><td>AG1/AG2 24/30 · κ 0.6954；AG3 23/30 · κ 0.6482</td></tr>
+            <tr><td>三项收口</td><td>05 规则冲突、02/06/24 偏离、种子清单</td><td>05 → U、02 → S、24 → P，06 维持 U</td></tr>
+            <tr><td><b>rev3.2 落盘</b></td><td>owner 按“规则原文”接受；只改基准与裁决记录，不改规则</td><td><b>AG1/AG2 27/30 · κ 0.8477；AG3 26/30 · κ 0.7993；13 条 13/13 · κ 1.0</b></td></tr>
+            <tr><td>种子预注册</td><td>12 篇 / 60 条，页图补齐，G1/G3/G5 签署</td><td>49 页图、60/60 覆盖、table 3/3</td></tr>
+            <tr><td>种子 AI 预标</td><td>三份隔离预标 + 比对</td><td>三方一致 54/60（90%），6 条 2-1 分歧，全部仍为 <code>ai_draft</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>状态表</h3>
+      <div class="tw">
+        <table class="t-state">
+          <thead><tr><th>项</th><th>状态</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td>规则 / SOP</td><td>冻结</td><td>改动需升版本号，不能就地改字</td></tr>
+            <tr><td>30 条基准</td><td>rev3.2 已落盘</td><td>分布 S11 / P6 / U13</td></tr>
+            <tr><td>13 条裁决集</td><td>已定稿</td><td>S2 / P3 / U8，三代理 13/13</td></tr>
+            <tr><td>13 条 anchors 子集</td><td>已报告</td><td>11/13 · κ 0.6829（单独报告，不计主门槛）</td></tr>
+            <tr><td>60 条 seed gold</td><td><b>未产出</b></td><td>只有 AI 预标，<code>seed_gold_task_60.json</code> 的 label 仍全 null</td></tr>
+            <tr><td>G1 / G3 / G5</td><td>已签（2026-11-30）</td><td>预注册状态 <code>owner_signed_g1_g3_g5</code></td></tr>
+            <tr><td>G2 / G4 / G6 / G7</td><td>待定</td><td>claim 冻结口径、裁决路径、版本认定、anchor 用途</td></tr>
+            <tr><td>git</td><td>未提交</td><td>最近 commit <code>595ceb1</code>，<code>docs/</code> 有未提交改动</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>可复现的版本锚</h3>
+      <div class="tw">
+        <table class="t-ver">
+          <thead><tr><th>文件</th><th>大小</th><th>SHA256（前 12 位）</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">BOUNDARY_RULES_v36_final.md</td><td>24,382 B</td><td class="mono">ce3deaf567ff</td></tr>
+            <tr><td class="mono">AI_ANNOTATION_SOP_v36.md</td><td>8,476 B</td><td class="mono">b35f1a387f49</td></tr>
+            <tr><td class="mono">score_calibration30_v2.py</td><td>12,185 B</td><td class="mono">13f0a78decdc</td></tr>
+            <tr><td class="mono">_v36_expect_rev3.json（rev3.2）</td><td>13,372 B</td><td class="mono">51c046046f24</td></tr>
+            <tr><td class="mono">_v36_expect_rev3.1_2026-11-29.json</td><td>11,151 B</td><td class="mono">67c76749e692</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s7">
+      <h2><span class="num">07</span>三个最容易踩的坑</h2>
+      <p class="sub">这三条不写，新人第一次开会就会说错话</p>
+
+      <h3>7.1　κ 悖论：一致率 90%，κ 只有 0.19</h3>
+      <p>60 条 AI 预标里，180 个标签有 170 个是 <code>supported</code>。期望一致率 Pe 高到 0.86–0.92，Cohen κ 就被压到 0.1892 / 0.6400 / 0.1549（Fleiss 0.3681）；而同一批数据的 PABAK 是 0.8667 / 0.9000 / 0.8333、Gwet AC1 是 0.9315 / 0.9476 / 0.9139。</p>
+      <p>这不是标注者在打架，是<strong>类别偏斜下 κ 的已知失效</strong>。后果是：G3 写的 <code>kappa_min = 0.60</code> <strong>没写用哪个度量</strong>——按 Cohen κ 判 FAIL，按 AC1/PABAK 判 PASS。</p>
+      <div class="callout warn">
+        <div class="hd">留给你的判断</div>
+        <p>主门槛用哪个系数，要在<strong>看结果之前</strong>定；定了之后不许换。不能靠“挑一个能过的指标”解决。</p>
+      </div>
+
+      <h3>7.2　gold-fitting：不要用 κ 反向改标签</h3>
+      <p>收口阶段有个方案（内部叫“包甲”）把 4 条 retained 标签一起改掉，κ 从 0.6954 升到 0.8990，看起来“改对了”。它被否掉，理由有三条：</p>
+      <ul class="plain">
+        <li>其中 06 → P 与 D5 的规则原文冲突（标注数据微调是现行 D5 条件，不能被无视）；</li>
+        <li>一次改 4 条、再用分数上升证明改得对，是循环论证；</li>
+        <li>“五个参考都判 U”里有伪重复：v1 与 rev3.1 同源用户，retest 是 evidence-only 诊断列，llm3 与 r3 同模型家族——不能当 5 张独立选票。</li>
+      </ul>
+      <p><strong>先有规则依据，再改标签，最后才看分数怎么变。</strong>顺序反了，整套校准就失去意义。</p>
+
+      <h3>7.3　规则原文 vs 直觉：24 为什么是 P 不是 U</h3>
+      <p>直觉上“把 ITC 说成产生 2.37% 的唯一机制”应该判 U。但按规则原文，D5 只写“条件、代价、trade-off、基线限定”，<strong>没有写“并列贡献 / 组件”</strong>，所以只能计 D4 一处 → P。</p>
+      <p>想判 U，正确路径是<strong>先扩 D5 到“并列贡献”，升 v3.7，再改 24</strong>，而不是先把 24 改成 U、再回头补规则。同理，05 判 U 是因为 p.24 评估的是 StarCoderBase 检查点而 claim 写 StarCoder，D1 实体不同一，step 1 直接出局——不是“范围降级”。</p>
+    </section>
+
+    <section id="s8">
+      <h2><span class="num">08</span>会被反复问到的四个数字</h2>
+      <p class="sub">其他数字都可以查文档，这四个要能张口就说</p>
+      <div class="stats">
+        <div class="stat"><b>27/30</b><span>AG1、AG2 一致数<br>κ 0.8477</span></div>
+        <div class="stat"><b>26/30</b><span>AG3 一致数<br>κ 0.7993</span></div>
+        <div class="stat"><b>13/13</b><span>裁决子集<br>κ 1.0</span></div>
+        <div class="stat"><b>54/60</b><span>seed 三方一致<br>90%（非人类）</span></div>
+      </div>
+      <p>另有两个补充事实，讲的时候别漏：剩余不一致是 <strong>06、12、23</strong>（12、23 是已登记的人类范围放大漏判，不在本轮范围）；60 条 seed 的分布是 <strong>S170 / P9 / U1</strong>，属于 near-ceiling 偏易批次。</p>
+    </section>
+
+    <section id="s9">
+      <h2><span class="num">09</span>怎么跑</h2>
+      <p class="sub">Windows 侧，Python 用 D:\Anaconda\python.exe</p>
+<pre><code><span class="c"># 环境变量（每次新开 shell 都要设）</span>
+$env:PYTHONPATH='D:\ResearchOS\src;D:\ResearchOS\scripts'
+Set-Location D:\ResearchOS
+
+<span class="c"># 复算 rev3.2：参数以脚本 --help 为准，核心是「指定基准 + 指定一份作答」</span>
+D:\Anaconda\python.exe docs\evaluation\p3c_heldout_v35\v36_protocol\score_calibration30_v2.py --help
+
+<span class="c"># 重新渲染某篇 anchor 页图（150 dpi）</span>
+D:\Anaconda\python.exe -c "import fitz;d=fitz.open(r'...\pdfs\vits-end-to-end-tts.pdf');d[13].get_pixmap(dpi=150).save('p14.png')"</code></pre>
+      <p>评分器过线口径（不变）：context κ ≥ 0.6、D1 三例 3/3 零错、<code>cannot_determine</code> ≤ 8。</p>
+    </section>
+
+    <section id="s10">
+      <h2><span class="num">10</span>阅读路径</h2>
+      <p class="sub">按你手上的时间选一条，不必从头读到尾</p>
+      <div class="paths">
+        <div class="path">
+          <div class="when">30 分钟</div>
+          <h4>够开会用</h4>
+          <ol>
+            <li>本文 §00、§03、§08</li>
+            <li>RUN_LOGIC_v36.md 的 §14（rev3.2 落盘）</li>
+            <li>打开 v36_closeout_three_items.html，看 05/02/06/24 四条的证据页图</li>
+          </ol>
+        </div>
+        <div class="path">
+          <div class="when">2 小时</div>
+          <h4>能参与讨论</h4>
+          <ol>
+            <li>BOUNDARY_RULES_v36_final.md 全文，重点 §0.5 计维规则、D1–D5、E8 定型例</li>
+            <li>AI_ANNOTATION_SOP_v36.md，看“读全文”怎么落到操作上</li>
+            <li>_v36_expect_rev3.json 的 30 条，逐条看 claim 与 evidence 的差距</li>
+            <li>AUDIT_v36_closeout_2026-11-30.md，看 05 的 D1 是怎么被挖出来的</li>
+          </ol>
+        </div>
+        <div class="path">
+          <div class="when">1 天</div>
+          <h4>能接手</h4>
+          <ol>
+            <li>上面全部</li>
+            <li>followup/seeds/ai_prelabels/comparison.md + seed_ai_review.html</li>
+            <li>自己跑一遍 §09 的复算，确认能复现 27/30 · 0.8477</li>
+            <li>docs/handover/ 全文，看每轮的取舍与被否方案</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="s11">
+      <h2><span class="num">11</span>不要做的事</h2>
+      <ul class="donts">
+        <li><b>不要改冻结文件</b>：规则、SOP、key、sheet、三份 r3 作答、v3.5 gate、P8 状态。要改就升版本号并留归档。</li>
+        <li><b>不要 commit</b>，除非 owner 明确要求。</li>
+        <li><b>不要把 AI 预标叫 gold</b>：未复核的只能标 <code>ai_draft</code>。</li>
+        <li><b>不要只读截断窗口</b>下判定，也不要用“我看了摘要”代替全文。</li>
+        <li><b>不要在同一批题上反复调参后宣称 gate 通过</b>，那叫过拟合；验证泛化要另开 held-out。</li>
+        <li><b>不要被 pytest 吓到</b>：全量跑有 22 条失败，原因是 <code>reports/bench-p8-round3/final2-a/bench.db</code> 等冻结 fixture 缺失，不是本轮代码回归。当前不能声称“982 passed 可复现”。</li>
+      </ul>
+    </section>
+
+    <section id="s12">
+      <h2><span class="num">12</span>未完成项与路线图</h2>
+      <div class="tw">
+        <table class="t-road">
+          <thead><tr><th>优先级</th><th>事项</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pri p1">P1</span></td><td>60 条 seed gold 逐条复核签字</td><td>6 条 2-1 分歧走 G4 第三仲裁；这是唯一能产出真 gold 的路径</td></tr>
+            <tr><td><span class="pri p1">P1</span></td><td>裁定 G3 主度量</td><td>Cohen κ / AC1 / PABAK 三选一，<b>在看结果前定</b></td></tr>
+            <tr><td><span class="pri p2">P2</span></td><td>补 G2 / G6 / G7</td><td>claim 冻结口径、arXiv 与会议版同 work 认定、anchor 是否与 30 条混池</td></tr>
+            <tr><td><span class="pri p2">P2</span></td><td>加难度下一批</td><td>当前 60 条 S 占 94%，near-ceiling；需要数字错位、范围收窄、基线省略、跨句拼接、方向反转</td></tr>
+            <tr><td><span class="pri">P3</span></td><td>修订 12、23 两条人类漏判</td><td>超出 rev3.2 范围，需单独一轮</td></tr>
+            <tr><td><span class="pri">P3</span></td><td>恢复 pytest fixture</td><td>让全量回归可复现</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s13">
+      <div class="closing">
+        <h2><span class="num">13</span>一句话交接</h2>
+        <p>这个项目真正的产出不是“一堆标签”，而是<strong style="color:#fff">一套别人能复算、能质疑、能接手改的判定口径</strong>。标签会过时，口径不会。</p>
+        <p>所以任何一次改动，先问三个问题：</p>
+        <ol>
+          <li>规则原文支持吗？</li>
+          <li>动了哪些冻结文件、有没有归档？</li>
+          <li>换一个人按这份文档跑，能不能得到同一个数？</li>
+        </ol>
+        <p style="margin-top:16px">三个都能答“是”，再动手。</p>
+      </div>
+    </section>
+
+    <footer>
+      本文由项目内记录整理，未改动任何冻结文件；路径为 Windows 侧 <code>D:\ResearchOS</code>。<br>
+      若仓库结构变动，以 <code>RUN_LOGIC_v36.md</code> 与 <code>REPRO_MANIFEST_v36.md</code> 为准。<br>
+      文档版本：2026-11-30 · 对应开发线 P3c v3.6
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var mlinks = Array.prototype.slice.call(document.querySelectorAll('#mtoc a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function setActive() {
+    var pos = window.scrollY + 160, idx = 0;
+    var atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 60;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i] && sections[i].offsetTop <= pos) idx = i;
+    }
+    if (atBottom) idx = sections.length - 1;
+    links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+    mlinks.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+    var act = mlinks[idx];
+    if (act && act.parentNode && act.parentNode.scrollWidth > act.parentNode.clientWidth) {
+      var nav = act.parentNode;
+      nav.scrollTo({ left: act.offsetLeft - nav.clientWidth / 2 + act.clientWidth / 2, behavior: 'smooth' });
+    }
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  window.addEventListener('resize', setActive);
+  setActive();
+})();
+</script>
+</body>
+</html>
