@@ -366,3 +366,57 @@ SEED-03-E5：正文 `−0.270` vs Table 5 `−0.262` 自相矛盾，属论文自
 - 轻量 claim diff 终审页新增：`prereg/hardbatch_claim_diff_review.html`（146,343 B / SHA256 `3741e8b52d3efdd7507244e8e143a2461f89672a2786491d6c818d24cf8b528c`），60 卡纯文本、HB-07-A2 置顶中性并列、四项待决摘要、可跳转完整版对应卡。
 - 完整版审读页补 60 个 id 锚点后重生成：32,776,341 B / `1d0f37afa9435e3438a1f2718b733b4bf6bb85feba2b4674e7ecaf214b081249`（§17.2 所记 32,775,501 B / `9b03f987…` 为锚点补齐前版本，留痕不回改）。
 - manifest 重跑纳入新增脚本与自检产物，共 **285 文件**：53,024 B / `36947a32956d833d9070983bde2cda69e9e0e38ef75ab701fa746e47745a323d`（替代 §17.2 所记 277 文件版本）。最新指纹一律以本 manifest 为准。
+
+---
+## 18. 续：加难批次 Phase 4–6 完成，gate=FAIL（D1），两项待 owner 处置（2026-12-02 第三轮）
+
+> DEC-12 prereg 冻结、DEC-13 claim 冻结、DEC-14 gold 定稿、DEC-15 维持 gate 资格均已 owner 签署落盘。三代理隔离预标 → owner 全量 60 条 gold 复核 → vs-gold 评分全部完成。**总 gate 判定 FAIL**：三代理 κ 全达标，但 D1 硬门槛 AG2/AG3 各漏判 1 条（HB-02-A5）。D1 集合裁决与 FAIL 后续处置**留 owner 决策，AI 未代决**。冻结基准/规则/SOP/r3 作答/seed 批/v3.5 gate/P8 未动。
+
+### 18.1 Phase 4：三代理隔离预标（DEC-12/13 之后）
+
+- prereg 冻结四项 owner 裁决（DEC-12）：按草案冻结；HB-07-A2 接受描述性指称改写（anchor 文本零改动，ledger 标 owner_accepted）；claim 审读页逐条过目后冻结；gold 全量 60 复核。claim 冻结导出（DEC-13）exported_at=2026-12-01T13:22:26.300Z，接收 accept=True。
+- 匿名 T01–T60（固定 seed 20261201 乱序），HB↔T 映射保密存 `_work/bundle_id_map.json`；剥离版输入 `bundle/hard60_input_bundle.json`（27,815 B / `1a9a2ba6…edf56da8f`）。
+- 预标分布：AG1 S37/P4/U19、AG2 S39/P4/U17、AG3 S37/P5/U18；cannot 全 0；三份客观校验 blockers=0；全文通读 chars_read==chars_total 独立复算一致。
+- 执行稳定性：两两 Cohen κ AG1-AG2 **0.8350** / AG1-AG3 **0.9679** / AG2-AG3 **0.8362**；Fleiss κ **0.8803**（Po 0.9389 / Pe 0.4893）；AC1 0.9264 / PABAK 0.8778 仅诊断。票型：3-0 全一致 55；2-1 分歧 4（T08/T13/T26/T32）；三票各异 1（T60）。
+- 独立性审验：三份哈希互异；notes 相似度均值 0.38–0.58、最大 0.8586（无 >0.9）；禁读扫描 forbidden=0、跨代理=0。**同族模型高收敛，不得表述为独立人类标注者一致。**
+- 指纹：`agents60/AG1/answers.json` 57,613 B / `361554e3…c99daaf5dd6`；AG2 50,925 B / `a5a28690…44f847`；AG3 60,953 B / `bd03b2e2…4ac615b`；统计 `_work/phase4_stats.json`（20,528 B）/ `.md`（9,890 B）。
+
+### 18.2 Phase 5：owner 全量 gold 复核（DEC-14/15）
+
+- gold 控制台 `review/hardbatch_gold_console.html`；owner 在控制台完成 60/60 复核 + 5 条分歧直裁后导出（exported_at=2026-12-01T16:09:04.741Z）。
+- **死链缺陷与修复**：三个审读 HTML 的「查看 PNG 原件」href 原指 `../shots/`（不存在），实际页图在 `anchors/shots/`。就地替换修复 gold 控制台与 prereg 审读页各 60 处（diff 页本就正确），180 条链接全量核验 missing=0；内嵌图/JS/localStorage 键未动，owner 复核进度不受影响。修复后控制台 33,108,502 B / `f1dbcad4…cb78fa`、审读页 32,787,972 B / `5f416541…f03725`。源头脚本 bug（rel_png 缺 anchors 段）已在 Phase 6 修正（§18.4）。
+- **接收校验**：首跑 REJECT，唯一理由 HB-01-A4 owner_reason 空（标签 S，三方全 S）。owner 聊天选定「同 AG，数字逐项成立」，主 agent 以 `_work/supplement_hb01a4_reason.py` 逐字补入并留 amendments 痕（等效 DEC-10 聊天签署口径；标签/reviewed_at/content_version 不变）。补正后包 144,305 B / `04f369cf86721ae0525537a63a9b4dd17261b3908064cd0d8792e70a9961ae4c`，重跑 **accept=True**。
+- **DEC-14 gold 定稿**：分布 **S33/P7/U20**，Pe=**0.427222**。5 条直裁：HB-04-A4→P（没有基线对比）、HB-10-A3→P（没有基线对比）、HB-05-A4→U（同AG）、HB-09-A4→S（缺少了一份基线对比，最好加上）、HB-02-A5→U（拼接导致意思改变）。owner 改判三方全一致（S）4 条：HB-02-A4→U（all 替换 dataset 且前文未指明）、HB-03-A3→P（未指明 GPT-5.4 是三者最好）、HB-03-A4→P（缺少条件后缀）、HB-12-A4→P（not all public datasets）。
+- **DEC-15（DEC-6 触发裁决）**：S33>32 超阈 1 条触发重新定性条件（Pe 0.427 远低于 0.60）；owner 裁决原文＝「**维持本批 gate 资格**」。超阈事实与裁决并列写入 prereg 修订，主指标与门槛不变，未换指标。
+- 分布核对时点 2：目标 S24/P18/U18±4，实际 S33、P7 **均带外**（S 超上界 5、P 低于下界 7）；如实记录，与 DEC-15 裁决并列，不自动定性。
+- 落盘：`review/hardbatch_gold_ledger.json` 定稿本 135,680 B / `700e3f04…8d65bea`；prereg 升 `prereg_frozen_claim_frozen_gold_signed`（gold_signoff=signed 2026-12-02；reclassification=owner_ruled），JSON 29,428 B / `910ace0e…ae4c844`、MD 19,454 B / `4a13d08e…613e`；裁决台账增至 **15 条**（`followup/closeout/v36_closeout_decisions.json`，38,944 B / `70a4c8ed…b4ca4a`）。
+
+### 18.3 Phase 6：vs-gold 评分与 gate 判定（FAIL）
+
+评分器 `_work/score_hard60.py`（15,944 B / `b1db0b45…034bc` 为 score JSON 哈希，脚本哈希见 manifest）新建，不动 `score_calibration30_v2.py` 与 rev3.2 基准。
+
+| 代理 | Cohen κ（≥0.60） | Po/Pe | 一致率（诊断） | D1 漏判（=0） | cannot（≤8） | 判定 |
+|---|---|---|---|---|---|---|
+| AG1 | **0.8782** 过 | 0.9333/0.4525 | 56/60 | **0** 过 | 0 | PASS |
+| AG2 | **0.7224** 过 | 0.8500/0.4597 | 51/60 | **1** 未过 | 0 | **FAIL** |
+| AG3 | **0.8488** 过 | 0.9167/0.4489 | 55/60 | **1** 未过 | 0 | **FAIL** |
+
+- **D1 判定集合裁决（7→10 条，gate 翻转点）**：先例口径（`score_calibration30_v2.py`）为预先枚举的已知 D1 集合，按锚点性质枚举而非 gold 理由字面扫描。原 7 条（主体替换/方向反转，三方均 U，漏判 0）基础上纳入 3 条边界：T36/HB-08-A3（ledger direction_reverse/D1，三方 rationale 均引 above→below）、T57/HB-12-A5（ledger rule_basis 逐字「D1 实体 / 2b 证据错位」）、**T60/HB-02-A5**（ledger 登记 2b/step3 语境错位；owner 直裁 U 理由逐字「拼接导致意思改变」＝命题错位读法，未采纳 D5 省略读法）。纳入后 AG2(S)/AG3(P) 各漏判 1 → **总 gate FAIL**。
+- **敏感性事实（中性留痕）**：若仅按初判 7 条集合，D1 三代理均 0 漏判（初判 PASS）；裁决扩为 10 条后翻转。裁决依据为 gold 理由原文 + ledger 登记 + r3 先例，非结果导向。**集合裁决留 owner 复核。**
+- 先例原文（RUN_LOGIC L254）：「若出现 D1 实体错，说明全文预读/fact card 没被真正执行；**先修流程，不调门槛**。」后续处置属 owner 决策点，本轮未代决。
+- 分组（不计主门槛）：table 6 条三家一致率 1.0；digit 31 条均 0.9355；claim 23 条 AG2 偏弱（0.6957）。control 24 条三家 1.0；perturbed 36 条 0.8889/0.7500/0.8611。扰动类型：faithful/digit_shift/direction_reverse 三家全对；**AG2 在 baseline_omit（4/8）与 scope_widen（1/4）偏弱**。
+- 诊断并列（不作 gate）：AC1 0.9176/0.8146/0.8970；PABAK 0.8667/0.7000/0.8333；全 gold-U 20 条漏判 AG1 1/AG2 3/AG3 2（非 gate 口径）；owner vs AG 一致率 56/51/55（DEC-6 诊断）。
+- 报告：`score/score_hard60.json`（21,801 B / `8e61042c…72e034bc`）、`score/hardbatch_score_report.html`（34,414 B / `99e937bd…0c9923`）、`score/score_hard60_summary.md`（8,635 B / `7673760f…d4edc3`）。
+
+### 18.4 防复发修正与 manifest
+
+- 死链源头修正：`_work/build_review_html.py`（18,722 B / `ebf0c76f…`）与 `_work/phase5_build_gold_console.py`（23,911 B / `b1982335…`）rel_png 补 anchors 段（`Path("..")/"anchors"/shot_rel`），py_compile 通过；**只改脚本未重生成页面**（现有页面已就地修复）。
+- manifest 重跑 **372 文件**：`manifest.json` 66,511 B / `bcf9b1f3c06ce9b853ce69f4c7651cc14a90908571b9ad7ae06f0487eb2d625c`；`manifest.md` 49,699 B / `db1ea72b065526cee15c0323deff419190af9103961ed09680ee4d39dce2f1ac`。最新指纹一律以本 manifest 为准（§17.2/§17.5 旧指纹留痕不回改）。
+
+### 18.5 待 owner 两项（未决，AI 不得代签）与背景遗留
+
+1. **D1 集合裁决复核**：10 条集合（尤其 HB-02-A5/T60 纳入）是否确认；确认则 gate FAIL 定谳，否认则按 owner 口径重算（不得结果导向）。
+2. **gate FAIL 后续处置**：先例口径「先修流程，不调门槛」——是否对 AG2/AG3 的 splice/2b 步骤排序缺陷做流程修复（fact card/全文预读强制执行核查），及是否加做下一批；本轮未代决。
+- owner 2026-12-02 聊天「继续，修复通过」：主 agent 理解为**死链修复验证通过 + 继续封板指令**，已据此完成本节与 git 提交；**不构成上述两项裁决**，两项仍 pending。
+- 背景遗留（非本轮阻塞）：seed 批 60 条 claim 逐字冻结仍开放（G2 owner 终审）；G1-amend-1 guard（对外/数字回归前补标 digit 33 条）原样有效；旧 30 条 CAL2-12/23 人类漏判未动。
+- 边界：hardbatch 全部产物在 `reports/`（.gitignore），**不在 clone 里**，换机以 manifest.json 体量+SHA256 整包交接（§16.3 警告适用）。hard60.json（`be0b3c5c…`）与 perturbation ledger 逐字未动，是所有接收校验的版本锚。
