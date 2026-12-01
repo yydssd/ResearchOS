@@ -2,6 +2,7 @@
 
 > 日期：2026-11-30。审验对象：`reports/p3c-human-blind-v35/calibration/v2/followup/closeout/v36_closeout_three_items.md`、`v36_closeout_decisions.json`、`seeds/seeds.json` 与 16 张页图。
 > 边界：本轮只审验，不改冻结基准、key、三份 r3 作答、规则/SOP、v3.5 gate 或 P8；未 commit。
+> 提交状态（2026-12-01 补记）：文中「未 commit」均为当时状态；2026-12-01 已提交 `008fd8c`（handover §16）。
 
 ## 0. 审验结论
 

@@ -3,6 +3,7 @@
 > 记录 2026-11-22 至 2026-11-29 这条工作线的实际运行顺序、关键判断与状态边界。
 > 目标读者：后续接手 v3.6 的人。本文只写“怎么跑、为什么这样跑、跑到哪”，不复制规则全文。
 > 规则正文见 `BOUNDARY_RULES_v36_final.md`；人类决策见 `human_decision.md` HD-046。
+> 提交状态（2026-12-01 补记）：文中各节的「未 commit / 不 commit」均为当时状态；2026-12-01 已提交 `008fd8c`，见 `docs/handover/2026-11-29-v36-execution-validation-handover.md` §16。
 
 ---
 

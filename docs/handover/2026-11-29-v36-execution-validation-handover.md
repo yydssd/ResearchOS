@@ -2,7 +2,7 @@
 
 > 一条线：把 v3.6-final 边界规则从“文档定稿”推进到“三代理可稳定执行”的实证判定。
 > 上游状态文档：`docs/evaluation/p3c_heldout_v35/v36_protocol/RUN_LOGIC_v36.md`（§6–§8、§11 已按本轮更新）。
-> 本轮**未 commit**、未改 v3.5 gate、未改 P8 状态。
+> 本轮最初**未 commit**；2026-12-01 已提交 `008fd8c`（见 §16）。v3.5 gate 与 P8 状态始终未改。
 
 ## 1. 本轮做完的两件未完成工作
 
@@ -286,3 +286,54 @@ SEED-03-E5：正文 `−0.270` vs Table 5 `−0.262` 自相矛盾，属论文自
 1. 签 G2 / G6 / G7（控制台第 ④ 页，仍 pending）。
 2. 设计加难批次：数字错位、范围收窄/放大、基线省略、跨句拼接、方向反转；prereg 先写主指标 = Cohen κ 与目标分布。
 3. 若要对外发布 gold 或做数字类回归：先补标 digit 33 条（G1-amend-1 guard）。
+
+---
+
+## 16. 提交封板与当前状态（2026-12-01）
+
+### 16.1 提交
+
+- `008fd8c` — `docs(p3c-v36): land rev3.2 baseline, seed batch 60 and gold(partial)`
+- 6 files changed, +1549 / −24。
+- 自此，§14 与 §15 里所有「未 commit」的表述失效；正文按时间留痕，不回改旧句。
+
+### 16.2 进了 git 的
+
+| 文件 | 变更 |
+|---|---|
+| `v36_protocol/REPRO_MANIFEST_v36.md` | 基准换 rev3.2（13,372 B / `51c04604…`），旧 rev3.1 归档；评分器 12,185 B / `13f0a78d…`；补 rev3.2 复算预期（AG1 27/30 κ 0.8477、AG3 26/30 κ 0.7993、13 条 13/13） |
+| `v36_protocol/score_calibration30_v2.py` | 版本闸接受 `rev3.1` / `rev3.2`，定义文案同步 |
+| `v36_protocol/RUN_LOGIC_v36.md` | §14–§18（rev3.2 落盘、种子预注册与页图、G3/G4 定性、gold(partial)） |
+| `v36_protocol/AUDIT_v36_closeout_2026-11-30.md` | 新增；§8–§12 独立复算与发现 |
+| `docs/handover/2026-11-29-v36-execution-validation-handover.md` | 本文 |
+| `docs/handover/2026-11-30-researchos-project-tour.html` | 新增；给同事的项目导览单页 |
+
+### 16.3 没进 git 的（`reports/` 被 `.gitignore` 第 23 行忽略）
+
+| 产物 | 体量 / 哈希 |
+|---|---|
+| `seeds/review/seed_gold_60_filled.json` | 204,335 B / `d564a12acbe7b56963d6bb717b3efb6ff1b19b78731748599c5cc2952218209c` |
+| `seeds/review/seed_gold_60_manifest.json` | 26,287 B / `d48cd39586e682d01e8f33b5979513f8dc027c535fb3c1bac23eb2d622bfc234` |
+| `seeds/review/seed_adjudications_6.json` | 8,158 B |
+| `seeds/review/owner_review_console.html` / `gold_partial_results.html` / `.md` | 控制台与结果单 |
+| `seeds/shots_all/` | 49 张 150 dpi 页图，约 20.4 MB |
+| 基准、预注册、台账等 | `_v36_expect_rev3.json`、`seed_preregistration_draft.json`（v2）、`seeds.json` 等 |
+
+**接手警告**：这些**不在 clone 里**。换机器或换人时要么整包拷贝 `reports/p3c-human-blind-v35`，要么按 `_work/` 里的脚本重跑生成；单看 git 会以为这批数据不存在。
+
+### 16.4 当前状态
+
+| 项 | 状态 | 备注 |
+|---|---|---|
+| 基准 | rev3.2（2026-11-30） | 已提交；评分器兼容 rev3.1/rev3.2 |
+| 30 条校准 gate | PASS（v3.5 口径） | 未动；旧报告里「接近门槛」的说法不得再引为结果 |
+| 60 条种子批 | `calibration_set_invalid` | 不作 gate；170/180 为 S，near-ceiling |
+| 60 条 gold | `gold(partial)` 19 reviewed / 1 abstained / 40 ai_draft | 改判 2 条；digit 仅覆盖 8 条（G1-amend-1 guard） |
+| 预注册 | G1/G3/G4/G5 已签；**G2/G6/G7 待签** | 控制台第 ④ 页可导出签署 JSON |
+| P8 | 未动 | — |
+
+### 16.5 接手第一件事
+
+1. **签 G2/G6/G7**：claim 改写幅度与数字冻结、arXiv/会议版同一 work 认定、anchor 是否只作校准参考集；控制台第 ④ 页导出 `g2_g6_g7_signoff.json`。
+2. **设计加难批次**：数字错位、范围收窄/放大、基线省略、跨句拼接、方向反转五类配比先写死；prereg 先定主指标 = Cohen κ 与目标分布（避免再次 near-ceiling）。
+3. **对外或数字回归前**：补标 digit 33 条，才能把定性从 `gold(partial)` 升级（G1-amend-1 guard）。
