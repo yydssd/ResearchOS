@@ -7,6 +7,11 @@ The script reads the frozen packet and emits:
 
 Original claim ids are removed. A coordinator can optionally write the sealed
 mapping outside the repository with --write-mapping; raters must never receive it.
+
+Frozen-target guard (R2, 2026-12-02): the sheet and manifest under docs/ are
+frozen review material. A rebuild that would change either byte-wise is refused
+unless --force is passed, and created_at is inherited from the existing manifest
+so an idempotent rebuild never drifts on the timestamp alone.
 """
 
 from __future__ import annotations
@@ -122,7 +127,43 @@ def render_csv(rows: list[dict[str, str]]) -> bytes:
     return buffer.getvalue().encode("utf-8")
 
 
-def build(write_mapping: Path | None) -> int:
+class FrozenTargetError(RuntimeError):
+    """Raised when a rebuild would overwrite frozen review material without --force."""
+
+
+def load_prev_created_at() -> str:
+    """Keep the original creation date so an idempotent rebuild is byte-stable."""
+    if MANIFEST_PATH.exists():
+        try:
+            previous = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            return date.today().isoformat()
+        value = previous.get("created_at")
+        if isinstance(value, str) and value:
+            return value
+    return date.today().isoformat()
+
+
+def guard_frozen_targets(sheet_bytes: bytes, manifest_text: str, force: bool) -> tuple[bool, bool]:
+    """Refuse silent overwrite of an existing sheet/manifest whose bytes would change.
+
+    A first-time build (neither file exists) is allowed. An idempotent rebuild is
+    allowed. Anything else needs an explicit --force after the coordinator records
+    the current sha256.
+    """
+    existed = SHEET_PATH.exists() or MANIFEST_PATH.exists()
+    sheet_changed = (not SHEET_PATH.exists()) or SHEET_PATH.read_bytes() != sheet_bytes
+    manifest_changed = (not MANIFEST_PATH.exists()) or MANIFEST_PATH.read_text(encoding="utf-8") != manifest_text
+    if existed and (sheet_changed or manifest_changed) and not force:
+        raise FrozenTargetError(
+            "refusing to overwrite frozen sheet/manifest without --force "
+            f"(sheet_changed={sheet_changed}, manifest_changed={manifest_changed}); "
+            "run --check to verify, or record the current sha256 and pass --force"
+        )
+    return sheet_changed, manifest_changed
+
+
+def build(write_mapping: Path | None, force: bool = False) -> int:
     packet_bytes = PACKET_PATH.read_bytes()
     packet = json.loads(packet_bytes.decode("utf-8"))
     items = packet.get("claims")
@@ -131,13 +172,12 @@ def build(write_mapping: Path | None) -> int:
 
     rows, mapping = build_rows(items)
     csv_bytes = render_csv(rows)
-    SHEET_PATH.write_bytes(csv_bytes)
 
     strata = Counter(row["slice"] for row in mapping)
     hardcase = Counter(row["hardcase_type"] for row in mapping if row["hardcase_type"])
     manifest = {
         "schema": "p3c_v35_human_blind_sheet_manifest_v1",
-        "created_at": date.today().isoformat(),
+        "created_at": load_prev_created_at(),
         "source_packet": str(PACKET_PATH.relative_to(BATCH_DIR.parents[2])).replace("\\", "/"),
         "source_packet_sha256": sha256_bytes(packet_bytes),
         "source_packet_claims": len(items),
@@ -155,7 +195,13 @@ def build(write_mapping: Path | None) -> int:
         "label_fields": ["label", "notes"],
         "allowed_labels": ["supported", "partial", "unsupported"],
     }
-    MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest_text = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+    sheet_changed, manifest_changed = guard_frozen_targets(csv_bytes, manifest_text, force)
+
+    if sheet_changed:
+        SHEET_PATH.write_bytes(csv_bytes)
+    if manifest_changed:
+        MANIFEST_PATH.write_text(manifest_text, encoding="utf-8", newline="\n")
 
     if write_mapping is not None:
         write_mapping.write_text(
@@ -182,6 +228,9 @@ def build(write_mapping: Path | None) -> int:
                 "seed": SEED,
                 "manifest": str(MANIFEST_PATH),
                 "mapping_written": bool(write_mapping),
+                "forced": bool(force),
+                "sheet_changed": sheet_changed,
+                "manifest_changed": manifest_changed,
             },
             ensure_ascii=False,
             indent=2,
@@ -224,10 +273,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify the existing sheet and manifest")
     parser.add_argument("--write-mapping", type=Path, default=None, help="coordinator-only mapping path outside the repo")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="allow a rebuild that changes the frozen sheet/manifest (record the current sha256 first)",
+    )
     args = parser.parse_args()
     if args.check:
         return check()
-    return build(args.write_mapping)
+    try:
+        return build(args.write_mapping, force=args.force)
+    except FrozenTargetError as exc:
+        print(f"error: {exc}")
+        return 2
 
 
 if __name__ == "__main__":
