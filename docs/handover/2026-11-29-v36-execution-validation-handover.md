@@ -420,3 +420,16 @@ SEED-03-E5：正文 `−0.270` vs Table 5 `−0.262` 自相矛盾，属论文自
 - owner 2026-12-02 聊天「继续，修复通过」：主 agent 理解为**死链修复验证通过 + 继续封板指令**，已据此完成本节与 git 提交；**不构成上述两项裁决**，两项仍 pending。
 - 背景遗留（非本轮阻塞）：seed 批 60 条 claim 逐字冻结仍开放（G2 owner 终审）；G1-amend-1 guard（对外/数字回归前补标 digit 33 条）原样有效；旧 30 条 CAL2-12/23 人类漏判未动。
 - 边界：hardbatch 全部产物在 `reports/`（.gitignore），**不在 clone 里**，换机以 manifest.json 体量+SHA256 整包交接（§16.3 警告适用）。hard60.json（`be0b3c5c…`）与 perturbation ledger 逐字未动，是所有接收校验的版本锚。
+
+### 18.6 补记（同日，DEC-16/17 定谳与流程修复）
+
+- **owner 定谳裁决**（2026-12-02，聊天交互选项原文）：DEC-16＝「确认 10 条集合，FAIL 定谳」；DEC-17＝「先修流程，不调门槛」。总 gate=FAIL 为最终结论，不重算翻案、不换指标。§18.5 两项待决至此关闭。
+- 落盘：closeout 台账 15→**17 条**（47,555 B / `b05e858ee813e6e00125ef998b4399eba8aa969970d1cfb8f2e7231186ae0d10`，既有 15 条逐字未漂移）；prereg 状态推进 `prereg_frozen_claim_frozen_gold_signed_gate_final`，`signoff.decision_points.gate_final`：result=FAIL、owner_confirmed=true、decisive_item=HB-02-A5、d1_set_size=10、include_misses={AG1:0, AG2:1, AG3:1}，JSON 35,864 B / `a659037e…d3837b2`、MD 22,655 B / `7ddb8bf5…915fb3`（新增 §13.5）；score 三产物补定谳状态行（数值未改）：JSON 22,625 B / `34e5e369…f5cf45`、HTML 35,087 B / `814b955a…e75539`、MD 9,178 B / `353ca6a6…52fcabb`。
+- **流程修复（DEC-17，工具链层，冻结 SOP/规则/门槛未动）**：
+  - 缺陷入档 `_work/process_defect_log.json/.md`：DEF-01 步骤排序缺陷——AG2 对 HB-02-A5 判 S 仅核数值可定位（notes 已识别 85.3% 属另一消融语境却未进 2b 核查）、AG3 判 P 走 step5 D5 省略读法；AG1 正确路径（先命中 2b 判 U）作对照。DEF-02 AG2 baseline_omit 4/8、scope_widen 1/4 分组偏弱（诊断，小样本不下强结论）。
+  - 防复发 guard `_work/verify_process_guard.py`（12,881 B / `00210266…eee319`）：对 ledger splice 6 条，gold=U 上 label≠U 且未显式处理 2b/命题/语境/归属错位即命中；显式论证排除 2b 的合法判定不命中；只检测不改标签、不调门槛、不强制 U。**本批仅检测留痕、FAIL 保留；下一批起为作答接收 blocker 级**（代理自行补做 2b 核查后重交，不得主 agent 代改），fact_card 跨句命题同一性核查同列下一批接收要求。
+  - 实跑自检命中恰 2 条（AG2/HB-02-A5 S numeric_only、AG3/HB-02-A5 P D5 省略），AG1 不命中；其余 5 条 splice 合法判定不命中（`process_guard_selfcheck.json/.md`）。三家 fact_card 均未登记跨句命题同一性核查（info 级入档）。
+  - 修复说明 `_work/process_fix_note.md`（4,417 B / `ddab0ab7…265ee3`）：guard 口径与严重度、SOP/门槛未动声明、下一批启用交接（运行命令 + 接收检查清单）。
+  - 审验退回一处事实性错误：先例脚本路径误写为 `docs/evaluation/…/v36_protocol/`，已更正为已验证真实路径 `reports/p3c-human-blind-v35/score_calibration30_v2.py`（全树仅 2 处波及，L254 引文逐字未动）。
+- manifest 重跑 372→**380 文件**（新增 8 个恰为本轮新产物）：`manifest.json` 67,771 B / `45a73c23f3b64f09ad9d9290047072fbd9f48d66339e30ffa5b25586e5201459`、`manifest.md` 50,599 B / `127bf4d4…df4b92d`。closeout 台账在 hardbatch 树外，不在 manifest 覆盖范围，指纹单独入档。最新指纹以本 manifest 为准（§18.4 旧指纹留痕不回改）。
+- 边界复核：hard60.json/ledger/三份 answers/gold 包（`04f369cf…`）本轮前后哈希逐一不变；未重评分、未翻案、未代签。
