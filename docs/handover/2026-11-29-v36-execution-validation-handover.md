@@ -433,3 +433,13 @@ SEED-03-E5：正文 `−0.270` vs Table 5 `−0.262` 自相矛盾，属论文自
   - 审验退回一处事实性错误：先例脚本路径误写为 `docs/evaluation/…/v36_protocol/`，已更正为已验证真实路径 `reports/p3c-human-blind-v35/score_calibration30_v2.py`（全树仅 2 处波及，L254 引文逐字未动）。
 - manifest 重跑 372→**380 文件**（新增 8 个恰为本轮新产物）：`manifest.json` 67,771 B / `45a73c23f3b64f09ad9d9290047072fbd9f48d66339e30ffa5b25586e5201459`、`manifest.md` 50,599 B / `127bf4d4…df4b92d`。closeout 台账在 hardbatch 树外，不在 manifest 覆盖范围，指纹单独入档。最新指纹以本 manifest 为准（§18.4 旧指纹留痕不回改）。
 - 边界复核：hard60.json/ledger/三份 answers/gold 包（`04f369cf…`）本轮前后哈希逐一不变；未重评分、未翻案、未代签。
+
+### 18.7 补记（同日，DEF-03 维度覆盖缺口修补）
+
+- 背景：DEF-02 原先只有事实入档、无可执行核查。本轮把 baseline_omit / scope_widen 两维从「只有记录」变为「可扫描的提示级核查」。
+- **逐条诊断（主 agent 先行，36 单元格 0 偏差）**：baseline_omit 8 条（gold S5/P3）——HB-03-A4 三家全 S 漏 D5 基线维；HB-04-A4/HB-10-A3 仅 AG2 判 S；HB-09-A4 AG2 反向过度降级 P（gold S）；HB-01-A4/HB-06-A4/HB-07-A5/HB-11-A3 为合法 S。scope_widen 4 条（gold U2/S1/P1）——HB-02-A4、HB-12-A4 三家全 S；HB-05-A4 AG2 判 P；HB-11-A5 合法 S。AG2 模式归纳：3 条「省略最强基线却判 S」+ 1 条反向过度降级。
+- **DEF-03 入档**（`_work/process_defect_log.json` 8,975 B / `87bec017…f04725`；`.md` 6,692 B / `af531931…fc6268`；DEF-01/DEF-02 逐字未动）：定性**明确区别于 DEF-01**——这两维存在规则允许的合法 S，只能提示级（warning/advisory），不得 blocker、不得强制降级、不得据此调门槛。
+- **guard 第二段**（`_work/verify_process_guard.py` 22,116 B / `e56dfc96…b0d746`；DEF-01 段原样保留仍命中 AG2/AG3 各 1 条 HB-02-A5）：对 baseline_omit 判 S 且未显式处理「基线/对照/strongest prior/D5」记 warning；对 scope_widen 判 S 且未显式处理「范围/覆盖/all/domain/D3」记 warning；判 U/P 不报错；显式给出不降级理由不命中。实跑 **warning 11 条**（baseline_omit 5 + scope_widen 6；按代理 AG1 3 / AG2 5 / AG3 3），与预期 0 偏差；HB-09-A4 反向降级单列 `reverse_overdowngrade_info`（不并入 S 型，不强制改回）；HB-05-A4 AG2 的 P 记合法边界不命中；HB-11-A5 三方合法 S 不命中。自检 `process_guard_selfcheck.json`（54,669 B / `52755b66…3e70fe`）/ `.md`（14,556 B / `2853c8e8…02348`）内 `expected_comparison` matched 36/36、mismatches 空。
+- **严重度**：本批仅留痕；**下一批起为接收材料完整性检查项（非 blocker）**——命中清单须逐条附「为何不降级」一句说明，缺说明视为材料不全退回，由代理自补，不得主 agent 代写。修复说明 `process_fix_note.md`（6,177 B / `02eec93c…9ca75`）新增 §2.3、§5.2 第 5 项。
+- **交接口径纠正（重要）**：manifest 自身 SHA256 含 `generated_at` 时间戳，**同内容两次生成也不同哈希，不具跨次可复现性**。跨机/换人交接一律以 `count=380` + manifest 内各条目哈希为准，不得把 manifest 自身总哈希当校验位（§18.4/§18.6 所记 manifest 哈希仅作当次留痕）。本轮 manifest 仍 380 文件、67,772 B（内容更新、无新增文件）。
+- 边界：score 三产物、hard60、ledger、三份 answers、gold 包哈希本轮前后不变；未新增指标、gate=FAIL 不变、未改标签、未重评分。

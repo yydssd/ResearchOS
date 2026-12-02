@@ -583,3 +583,12 @@ SEED-03-E5 不是标注分歧，而是**论文自身数据不一致**：正文�
 - closeout 17 条（47,555 B / `b05e858e…ae0d10`）；prereg 状态 `prereg_frozen_claim_frozen_gold_signed_gate_final`，gate_final 决策点 result=FAIL / owner_confirmed=true / decisive_item=HB-02-A5 / d1_set_size=10 / include_misses={AG1:0,AG2:1,AG3:1}（JSON 35,864 B / `a659037e…`，MD 22,655 B / `7ddb8bf5…` §13.5）；score 三产物补定谳状态行、数值未改（JSON 22,625 B / `34e5e369…`、HTML 35,087 B / `814b955a…`、MD 9,178 B / `353ca6a6…`）。
 - 流程修复（工具链层，SOP/规则/门槛未动）：DEF-01 步骤排序缺陷（AG2 numeric_only S / AG3 D5 省略 P，AG1 先命中 2b 判 U 对照）+ DEF-02 AG2 分组偏弱入档（`_work/process_defect_log.json/.md`）；guard `verify_process_guard.py`（12,881 B / `00210266…`）splice 6 条 gold=U 上 label≠U 且未显式处理 2b 即命中，只检测不改标签；本批检测留痕 FAIL 保留，**下一批起 blocker 级** + fact_card 跨句命题同一性接收要求；自检命中恰 AG2/AG3 HB-02-A5 两条、AG1 不命中（`process_guard_selfcheck.json/.md`）；修复说明 `process_fix_note.md`（4,417 B / `ddab0ab7…`）。先例脚本路径误写已更正为 `reports/p3c-human-blind-v35/score_calibration30_v2.py`（2 处波及，L254 引文未动）。
 - manifest 380 文件（67,771 B / `45a73c23…5201459`；md 50,599 B / `127bf4d4…`）。hard60/ledger/answers/gold 哈希本轮前后不变；未重评分、未翻案、未代签。
+
+### 20.7 补记（同日，DEF-03 维度覆盖缺口修补·DEC-17 第二步）
+
+- DEF-02 由「仅事实入档」升级为可执行提示级核查。逐条诊断（36 单元格 0 偏差）：baseline_omit（gold S5/P3）HB-03-A4 三家全 S 漏 D5、HB-04-A4/HB-10-A3 仅 AG2 判 S、HB-09-A4 AG2 反向降级 P、HB-01-A4/HB-06-A4/HB-07-A5/HB-11-A3 合法 S；scope_widen（gold U2/S1/P1）HB-02-A4、HB-12-A4 三家全 S、HB-05-A4 AG2 判 P、HB-11-A5 合法 S。
+- DEF-03 入档（`_work/process_defect_log.json` 8,975 B / `87bec017…`、`.md` 6,692 B / `af531931…`，DEF-01/02 未动）：**两维存在合法 S，只能 warning/advisory，不得 blocker、不得强制降级、不得据此调门槛**。
+- guard 第二段（`verify_process_guard.py` 22,116 B / `e56dfc96…`；DEF-01 段保留）：baseline_omit 判 S 未处理基线维记 warning；scope_widen 判 S 未处理范围维记 warning；判 U/P 不报错，显式不降级理由不命中。实跑 warning 11 条（5+6；AG1 3 / AG2 5 / AG3 3），与预期 0 偏差；HB-09-A4 单列 reverse_overdowngrade_info、HB-05-A4 AG2 P 合法边界、HB-11-A5 合法 S 均不命中；自检 `process_guard_selfcheck.json`（54,669 B / `52755b66…`）/`.md`（14,556 B / `2853c8e8…`）matched 36/36。
+- 严重度：本批留痕；下一批起为**接收材料完整性检查项（非 blocker）**，命中须附「为何不降级」说明，缺说明退回自补。`process_fix_note.md`（6,177 B / `02eec93c…`）§2.3、§5.2 第 5 项。
+- **交接口径纠正**：manifest SHA256 含 `generated_at`，**不具跨次可复现性**；跨机交接以 `count=380` + 条目哈希为准，manifest 总哈希仅当次留痕。
+- 边界：score 三产物/hard60/ledger/answers/gold 未变；未新增指标、gate=FAIL 不变、未改标签、未重评分。
