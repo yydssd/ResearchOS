@@ -163,7 +163,14 @@ def _load_mapping(path: Path, sheet_path: Path, required_ids: set[str]) -> dict[
     items = mapping.get("items")
     if not isinstance(items, list) or len(items) != TOTAL_ROWS:
         raise BlindScoreError("mapping must contain 88 items")
-    blind_ids = {str(item.get("blind_id")) for item in items}
+    blind_ids: set[str] = set()
+    for index, item in enumerate(items):
+        raw_id = item.get("blind_id") if isinstance(item, dict) else None
+        if raw_id is None or str(raw_id).strip() == "":
+            raise BlindScoreError(
+                f"mapping item #{index} is missing blind_id (mapping file problem)"
+            )
+        blind_ids.add(str(raw_id))
     if blind_ids != required_ids:
         raise BlindScoreError("mapping blind_ids do not match the sheet")
 
@@ -220,9 +227,9 @@ def _duplicate_consistency(
 
 def _load_adjudication(
     path: Path | None, disagreement_ids: set[str]
-) -> tuple[dict[str, dict[str, str]], bool]:
+) -> tuple[dict[str, dict[str, str]], bool, list[str]]:
     if path is None:
-        return {}, not disagreement_ids
+        return {}, not disagreement_ids, []
     raw = read_json(path)
     items = raw.get("items")
     if isinstance(items, list):
@@ -237,6 +244,7 @@ def _load_adjudication(
         raise BlindScoreError("adjudication.items must be a list or object")
 
     labels: dict[str, dict[str, str]] = {}
+    missing_reason: list[str] = []
     for blind_id in disagreement_ids:
         entry = entries.get(blind_id)
         if entry is None:
@@ -244,11 +252,14 @@ def _load_adjudication(
         label = str(entry.get("label") or "").strip()
         if label not in LABELS:
             raise BlindScoreError(f"adjudication {blind_id} has invalid label {label!r}")
-        labels[blind_id] = {
-            "label": label,
-            "notes": str(entry.get("notes") or "").strip(),
-        }
-    return labels, disagreement_ids.issubset(labels)
+        reason = str(entry.get("notes") or "").strip()
+        if not reason:
+            # §7.5: every disagreement must carry a written reason. A blank
+            # reason is treated as an incomplete adjudication, not a pass.
+            missing_reason.append(blind_id)
+            continue
+        labels[blind_id] = {"label": label, "notes": reason}
+    return labels, disagreement_ids.issubset(labels), missing_reason
 
 
 def _uncertain_count(notes: dict[str, str]) -> int:
@@ -321,8 +332,8 @@ def score(
         if labels_a[blind_id] != labels_b[blind_id]
     ]
     disagreement_ids = {item["blind_id"] for item in disagreements}
-    adjudication_labels, adjudication_complete = _load_adjudication(
-        adjudication_path, disagreement_ids
+    adjudication_labels, adjudication_complete, adjudication_missing_reason = (
+        _load_adjudication(adjudication_path, disagreement_ids)
     )
 
     uncertain_a = _uncertain_count(notes_a)
@@ -381,6 +392,7 @@ def score(
                 "path": str(adjudication_path),
                 "sha256": sha256_file(adjudication_path),
                 "complete": adjudication_complete,
+                "missing_reason": adjudication_missing_reason,
             }
             if adjudication_path is not None
             else None
@@ -423,6 +435,7 @@ def score(
             "checks": checks,
             "base_passed": base_passed,
             "adjudication_complete": adjudication_complete,
+            "adjudication_reason_complete": not adjudication_missing_reason,
             "passed": status in ("BLIND_CONSENSUS_CANDIDATE", "ADJUDICATED_HUMAN_GOLD_CANDIDATE"),
         },
         "status": status,

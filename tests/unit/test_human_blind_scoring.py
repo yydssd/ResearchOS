@@ -233,6 +233,48 @@ def test_bad_label_is_rejected(tmp_path: Path) -> None:
         _score(tmp_path, fixture)
 
 
+def test_adjudication_empty_reason_is_incomplete(tmp_path: Path) -> None:
+    a_labels = _base_labels()
+    b_labels = _base_labels()
+    b_labels["U001"] = "partial"
+    b_labels["U002"] = "unsupported"
+    fixture = _make_fixture(tmp_path, a_labels=a_labels, b_labels=b_labels)
+    adjudication = tmp_path / "adjudication.json"
+    adjudication.write_text(
+        json.dumps(
+            {
+                "schema": "p3c_v35_human_blind_adjudication_v1",
+                "items": [
+                    {"blind_id": "U001", "label": "supported", "notes": "A is exact."},
+                    {"blind_id": "U002", "label": "partial", "notes": ""},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    report = _score(tmp_path, fixture, adjudication=adjudication)
+
+    assert report["gate"]["adjudication_complete"] is False
+    assert report["gate"]["adjudication_reason_complete"] is False
+    assert report["adjudication"]["missing_reason"] == ["U002"]
+    assert report["status"] == "AWAITING_ADJUDICATION"
+    assert report["gate"]["passed"] is False
+    assert report["final_labels"] == {}
+
+
+def test_mapping_missing_blind_id_is_business_error(tmp_path: Path) -> None:
+    fixture = _make_fixture(tmp_path, a_labels=_base_labels(), b_labels=_base_labels())
+    mapping = json.loads(fixture["mapping"].read_text(encoding="utf-8"))
+    del mapping["items"][0]["blind_id"]
+    fixture["mapping"].write_text(
+        json.dumps(mapping, ensure_ascii=False), encoding="utf-8"
+    )
+
+    with pytest.raises(scorer.BlindScoreError, match="missing blind_id"):
+        _score(tmp_path, fixture)
+
+
 def test_duplicate_inconsistency_fails_the_gate(tmp_path: Path) -> None:
     b_labels = _base_labels()
     b_labels["D001"] = "unsupported"
