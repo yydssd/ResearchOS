@@ -530,9 +530,14 @@ def _render_table_answer(graph: RunGraph) -> list[str]:
                 markers[_table_method(fact)] = fact.footnote or "（脚注文字未解析）"
 
     asked = {metric for _, metric, *_ in compared}
-    missing = [
-        key[1] for key in groups if _metric_tokens(key[1]) & question_tokens and key[1] not in asked
-    ]
+    # Several tables can carry the same metric under the same name; list it once.
+    missing = sorted(
+        {
+            key[1]
+            for key in groups
+            if _metric_tokens(key[1]) & question_tokens and key[1] not in asked
+        }
+    )
     if missing:
         lines.append(f"- 不足以判断：问题中的 {', '.join(sorted(missing))} 没有两个方法的可比数值。")
 

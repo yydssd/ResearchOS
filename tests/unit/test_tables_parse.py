@@ -133,3 +133,66 @@ def test_span_table_cells_are_stripped_from_prose_but_captions_remain():
     assert "58.64" not in stripped
     assert "Average runtime and PSNR-Y" in stripped
     assert len(stripped) == len(raw)
+
+
+def test_void_element_in_a_layout_table_does_not_swallow_the_next_table():
+    """An <img> has no </img>. Pushing it on the table stack left the layout
+    table open to the end of the document and hid every real table after it."""
+    raw = """
+    <html><body>
+      <figure><table class="ltx_tabular"><tr><td><img src="teaser.png"></td></tr></table>
+        <figcaption>Figure 1: teaser</figcaption></figure>
+      <figure><table class="ltx_tabular">
+        <tr><th>Method</th><th>PSNR-Y</th></tr>
+        <tr><td>FReSH-IR</td><td>31.11</td></tr>
+      </table><figcaption>Table 1: result</figcaption></figure>
+    </body></html>
+    """
+    tables = parse_tables(raw).tables
+    assert [table.label for table in tables] == ["Table 1"]
+    assert tables[0].rows[0].cells[0].value == 31.11
+
+
+def test_math_annotation_text_does_not_leak_into_a_column_label():
+    raw = """
+    <html><body><table>
+      <tr><th>Method</th><th>PSNR-Y<math><semantics><mo>↑</mo>
+        <annotation encoding="application/x-tex">\\uparrow</annotation></semantics></math></th></tr>
+      <tr><td>FReSH-IR</td><td>31.11</td></tr>
+    </table></body></html>
+    """
+    table = parse_tables(raw).tables[0]
+    assert table.columns[0].label == "PSNR-Y"
+    assert "\\uparrow" not in table.columns[0].raw
+
+
+def test_two_level_header_keeps_the_group_name_on_every_sub_column():
+    """LaTeXML puts "RTX 4090" (colspan 3) above "360p" / "720p"; a group row
+    with a digit in its name must not be mistaken for the first data row."""
+    raw = """
+    <html><body><table class="ltx_tabular">
+      <tr><td></td><td colspan="2">RTX 4090</td></tr>
+      <tr><td>Method</td><td>360p</td><td>720p</td></tr>
+      <tr><td>FReSH-IR</td><td>0.400</td><td>0.500</td></tr>
+    </table></body></html>
+    """
+    table = parse_tables(raw).tables[0]
+    assert [(column.label, column.unit) for column in table.columns] == [
+        ("RTX 4090 360p", None),
+        ("RTX 4090 720p", None),
+    ]
+    assert [row.label for row in table.rows] == ["FReSH-IR"]
+    assert table.rows[0].cells[0].value == 0.4
+
+
+def test_trailing_caption_does_not_become_the_next_layout_tables_caption():
+    raw = """
+    <html><body>
+      <table><tr><td>Method</td><td>PSNR</td></tr>
+        <tr><td>FReSH-IR</td><td>31.11</td></tr></table>
+      <figcaption>Table 1: result</figcaption>
+      <table><tr><td><img src="logo.png"></td></tr></table>
+    </body></html>
+    """
+    tables = parse_tables(raw).tables
+    assert [table.label for table in tables] == ["Table 1"]

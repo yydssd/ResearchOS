@@ -103,6 +103,22 @@ def test_unparseable_table_says_what_is_missing():
     assert "no numeric cell" in memo
 
 
+def test_missing_metric_is_listed_once_across_tables():
+    facts = [
+        _fact("e-fresh", "FReSH-IR", "PSNR-Y", 31.11, "dB"),
+        _fact("e-adair", "AdaIR†", "PSNR-Y", 31.58, "dB"),
+    ]
+    for index in range(3):
+        facts.append(
+            _fact(f"e-other-{index}", f"Other-{index}", "PSNR", 25.0 + index, "dB").model_copy(
+                update={"table": f"Table {index + 2}"}
+            )
+        )
+    memo = render_memo(_graph(facts))
+
+    assert memo.count("问题中的 PSNR 没有") == 1
+
+
 def test_values_from_different_datasets_are_not_compared():
     """A dataset-columned table can put one method on Snow100K and the other on
     Average. Same table + same metric is not the same condition."""

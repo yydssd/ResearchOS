@@ -19,7 +19,7 @@ from html.parser import HTMLParser
 from research_os.domain.models import TableBlock, TableCell, TableColumn, TableRow, TableValue
 
 _HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
-_SKIP_TAGS = frozenset({"script", "style", "noscript", "svg"})
+_SKIP_TAGS = frozenset({"script", "style", "noscript", "svg", "annotation"})
 _FOOTNOTE_MARKERS = "†‡*∗"
 _MARKER_RE = re.compile(rf"([{re.escape(_FOOTNOTE_MARKERS)}])")
 # A number must start at a token boundary: "Snow100K" is a dataset name, not
@@ -37,6 +37,10 @@ class _Cell:
     marker: str = ""
     is_header: bool = False
     colspan: int = 1
+    # A colspan slot filled by repeating the spanning cell's text. Headers need
+    # that repetition to name every sub-column; a data row must not emit the
+    # same value once per slot.
+    virtual: bool = False
 
 
 @dataclass
@@ -58,6 +62,18 @@ def _split_unit(raw: str) -> tuple[str, str | None]:
     if match:
         return match.group("label").strip(), match.group("unit").strip()
     return text, None
+
+
+_DECIMAL = re.compile(r"\d+\.\d+")
+
+
+def _has_decimal(text: str) -> bool:
+    """A measurement usually has a decimal; header labels rarely do.
+
+    Using `_cell_value` alone read "RTX 4090" and "360p" as numbers, so a
+    two-level header looked like the first data row.
+    """
+    return bool(_DECIMAL.search(text))
 
 
 def _cell_value(text: str) -> tuple[float | None, str]:
@@ -155,6 +171,27 @@ def _cell_is_header(tag: str, classes: set[str]) -> bool:
     return tag == "th" or "ltx_th" in classes
 
 
+# HTML void elements never get an end tag. Pushing one onto the table stack
+# would leave `</table>` unable to match the container, and the table would
+# swallow the rest of the document.
+_VOID_TAGS = {
+    "area",
+    "base",
+    "br",
+    "col",
+    "embed",
+    "hr",
+    "img",
+    "input",
+    "link",
+    "meta",
+    "param",
+    "source",
+    "track",
+    "wbr",
+}
+
+
 class _TableParser(HTMLParser):
     """Collects outermost tables, headings (for section) and footnote notes."""
 
@@ -225,6 +262,9 @@ class _TableParser(HTMLParser):
             self._elements.append((tag, "container"))
             return
         if self._elements:
+            if tag in _VOID_TAGS:
+                self._table_tag_start(tag, attrs, classes, "other")
+                return
             if _is_row(tag, classes):
                 role = "row"
             elif _is_cell(tag, classes):
@@ -270,10 +310,17 @@ class _TableParser(HTMLParser):
             target = self._caption_target
             self._caption_target = None
             if text:
-                self._last_caption = text
-                if target is not None and _TABLE_LABEL.match(text):
-                    target.caption = text
-                    target.parse_notes = [note for note in target.parse_notes if note != "no caption"]
+                # A trailing caption belongs to the table that just closed. If it
+                # also stayed in `_last_caption`, the next layout table would
+                # inherit "Table 5" and appear as a duplicate table 5.
+                if target is not None:
+                    if _TABLE_LABEL.match(text):
+                        target.caption = text
+                        target.parse_notes = [
+                            note for note in target.parse_notes if note != "no caption"
+                        ]
+                else:
+                    self._last_caption = text
             self._caption_buffer = []
 
     def handle_data(self, data: str) -> None:
@@ -359,8 +406,10 @@ class _TableParser(HTMLParser):
         if self._cell is None:
             return
         self._cell.text = _collapse(self._cell.text)
-        if self._cell.text or self._cell.marker:
-            self._row.append(self._cell)
+        # Keep an explicitly opened but empty cell: a blank top-left corner in a
+        # two-level header is a column position, not something to drop. Dropping
+        # it shifts every following header one column left.
+        self._row.append(self._cell)
         self._cell = None
 
     def _flush_row(self) -> None:
@@ -466,33 +515,52 @@ class _TableParser(HTMLParser):
                 has_colspan = has_colspan or cell.colspan > 1
                 logical.append(cell)
                 for _ in range(max(cell.colspan, 1) - 1):
-                    logical.append(_Cell())
+                    logical.append(
+                        _Cell(
+                            text=cell.text,
+                            is_header=cell.is_header,
+                            virtual=True,
+                        )
+                    )
             expanded.append(logical)
         rows = expanded
         if has_colspan:
             table.parse_notes.append("colspan cells expanded before column lookup")
 
         header_rows: list[list[_Cell]] = []
-        for row in rows:
+        for position, row in enumerate(rows):
             non_empty = [cell for cell in row if cell.text]
-            if non_empty and all(cell.is_header for cell in non_empty):
-                header_rows.append(row)
-            else:
+            if not non_empty:
                 break
-        if not header_rows and len(rows) > 1:
-            # LaTeXML often emits <td> for a header row. A first row with no
-            # numbers above numeric rows is a header, not a data row.
-            first = [cell for cell in rows[0] if cell.text]
-            if first and all(_cell_value(cell.text)[0] is None for cell in first):
-                header_rows = [rows[0]]
+            if all(cell.is_header for cell in non_empty):
+                header_rows.append(row)
+                continue
+            # LaTeXML often emits <td> for header rows, and a two-level header
+            # puts the group name ("RTX 4090", colspan 5) above the per-column
+            # labels ("360p", "720p", ...). Both rows carry no numbers, so read
+            # them as headers instead of treating the group row as the only one.
+            has_number = any(_has_decimal(cell.text) for cell in row if cell.text)
+            later_number = any(
+                _has_decimal(cell.text)
+                for later in rows[position + 1 :]
+                for cell in later
+                if cell.text
+            )
+            if not has_number and later_number:
+                header_rows.append(row)
+                continue
+            break
 
         width = max(len(row) for row in rows)
         columns: list[TableColumn] = []
         for index in range(1, width):
-            raw = ""
+            parts: list[str] = []
             for header in header_rows:
                 if index < len(header) and header[index].text:
-                    raw = f"{raw} {header[index].text}".strip() if raw else header[index].text
+                    text = header[index].text.strip()
+                    if text and (not parts or parts[-1] != text):
+                        parts.append(text)
+            raw = " ".join(parts)
             label, unit = _split_unit(raw) if raw else ("", None)
             if not label:
                 label = f"Column {index}"
@@ -527,6 +595,11 @@ class _TableParser(HTMLParser):
             cells: list[TableCell] = []
             for column_index, column in enumerate(columns, start=1):
                 cell = row[column_index] if column_index < len(row) else _Cell()
+                if cell.virtual:
+                    # Keep the slot so later cells stay on their column, but do
+                    # not repeat the spanning value as a second measurement.
+                    cells.append(TableCell(text="", value=None, unit=None))
+                    continue
                 value, text = _cell_value(cell.text) if cell.text else (None, "")
                 unit = None
                 if value is not None:

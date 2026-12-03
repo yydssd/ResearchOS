@@ -340,7 +340,8 @@ P5 只用落库的 `identity_key` 判断，**不再读原文**。五种关系，
   两种承载都覆盖（行 `span.ltx_tr`、单元格 `span.ltx_td`/`ltx_th`）。
 - 表格行只提供数值，不从行文反推条件：`Params 3.46 M` 不会被当成 `scale=3.46m`
   继承给整节（这一点同时修在 claim identity 与 section scope 两处）。
-- 表格解析目前**只做 HTML**，不覆盖 PDF 表格、复杂 rowspan/合并表头或图注中的数值。
+- 表格解析目前**只做 HTML**，不覆盖 PDF 表格、`rowspan`、超过两级表头或图注中的数值；
+  两级表头（组名 + 子列名）与 `colspan` 已按逻辑列展开。
   数据集优先由列头给出（如 `Snow100K` / `Average`），列头不是数据集时再查 caption 的 lexicon。
 - 78% 的数值句不写指标词，只能记成 `delta` + 单位；这类行无法与有指标词的行直接比较。
 - **dataset 仍是主要瓶颈**：82% 的正文主张拿不到 dataset（论文用"this dataset"/"Table 2"指代），
