@@ -177,6 +177,18 @@ class QuantitativeEvidence(BaseModel):
     # 78% of value-bearing sentences look like this, so without `delta` they would
     # carry no structured fact at all (P4 spec §7).
     delta: float | None = None
+    # Table facts keep the coordinates a flattened sentence loses. All None for
+    # prose facts, so a reader can tell "not from a table" from "table unknown".
+    table: str | None = None
+    row: str | None = None
+    column: str | None = None
+    row_index: int | None = None
+    col_index: int | None = None
+    # The footnote marker attached to this cell ("†") and the note it points at,
+    # when the note could be parsed. A marker with no text is still recorded: the
+    # number is conditional on a note we could not read, which is not nothing.
+    marker: str | None = None
+    footnote: str | None = None
 
 
 class MethodPoint(BaseModel):
@@ -380,6 +392,92 @@ class ResearchEvent(BaseModel):
     created_at: datetime = Field(default_factory=utcnow)
 
 
+class TableValue(BaseModel):
+    """One number inside a cell, with the metric it belongs to.
+
+    A LaTeXML cell often holds several metrics at once: "3.46/8.32/11.42" is
+    parameters/MACs/runtime and "31.11/0.90" is PSNR-Y/SSIM. Keeping only the
+    first number silently attached 3.46 to the wrong metric.
+    """
+
+    label: str
+    value: float
+    unit: str | None = None
+
+
+class TableCell(BaseModel):
+    """One cell of an HTML table, with the number and footnote marker it carries.
+
+    `text` is the cell as written (minus a trailing marker); `value` is only set
+    when the cell holds a single number, because a range or a dash is not a
+    measurement and must not become one.
+    """
+
+    text: str = ""
+    value: float | None = None
+    unit: str | None = None
+    marker: str | None = None
+    colspan: int = 1
+    values: list[TableValue] = []
+
+
+class TableColumn(BaseModel):
+    """A metric column: its display label, its unit, and the header as written."""
+
+    label: str
+    unit: str | None = None
+    raw: str = ""
+
+
+class TableRow(BaseModel):
+    """A data row: the method (or condition) and one cell per metric column."""
+
+    label: str
+    cells: list[TableCell] = []
+    marker: str | None = None
+
+
+class TableBlock(BaseModel):
+    """A parsed HTML table: caption, columns, rows and footnotes.
+
+    Stored on the chunk so the numbers keep their row/column identity. Flattening
+    a table into prose destroys exactly the relation the answer needs ("11.42 is
+    faster than 58.64 *on the same row*").
+    """
+
+    label: str
+    caption: str = ""
+    section: str | None = None
+    columns: list[TableColumn] = []
+    rows: list[TableRow] = []
+    footnotes: dict[str, str] = {}
+    parse_notes: list[str] = []
+
+    def row_line(self, row: TableRow) -> str:
+        """The row exactly as it appears in this table's chunk text."""
+        parts = []
+        for column, cell in zip(self.columns, row.cells):
+            if not cell.text:
+                continue
+            rendered = f"{column.label} {cell.text}"
+            if column.unit and not cell.text.strip().endswith(column.unit):
+                rendered = f"{column.label} {cell.text} {column.unit}"
+            parts.append(rendered)
+        body = " | ".join(parts) if parts else "(no cell)"
+        return f"{row.label} | {body}."
+
+    def to_text(self) -> str:
+        """Canonical, deterministic rendering used as the table's chunk text."""
+        header = [column.raw or column.label for column in self.columns]
+        lines = [f"{self.label}: {self.caption}".rstrip(), " | ".join(header)]
+        if self.rows:
+            lines.extend(self.row_line(row) for row in self.rows)
+        else:
+            lines.append("(no parsed rows)")
+        lines.extend(f"{marker} {text}".strip() for marker, text in self.footnotes.items())
+        return "\n".join(lines)
+
+
 class DocumentChunk(BaseModel):
     """A provenance-preserving chunk of a source document (plan §15)."""
 
@@ -391,6 +489,9 @@ class DocumentChunk(BaseModel):
     chunk_index: int
     text: str
     content_hash: str = ""
+    # Set only for a table chunk. The text is `TableBlock.to_text()` and this
+    # keeps the row/column structure that the flattened text cannot express.
+    table_block: TableBlock | None = None
 
     def compute_hash(self) -> str:
         return hashlib.sha256(self.text.encode("utf-8")).hexdigest()

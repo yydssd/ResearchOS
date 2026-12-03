@@ -168,6 +168,8 @@ reports/           生成的 Markdown memo
 几个值得知道位置的模块：
 
 - `documents/html.py` — HTML 结构抽取（标准库 `html.parser`）+ ar5iv 公式回声净化
+- `documents/tables.py` — HTML 表格按行/列解析，保留表号、单位、脚注 marker 与源偏移
+- `research/table_evidence.py` — 表格行 → 证据对象与结构化事实（table/row/column/unit/marker/footnote）
 - `research/evidence_extractor.py` — 句子切分与字符偏移
 - `research/quantitative.py` — 数值 / 单位 / 数据集启发式抽取（含无指标词的 delta）
 - `research/scope.py` — 块级 task / dataset / conditions 继承（conditions 按 kind 各带 provenance）
@@ -332,10 +334,13 @@ P5 只用落库的 `identity_key` 判断，**不再读原文**。五种关系，
 - 参考文献章节已整节剔除（否则占 28% 证据），但**正文里提到的他人工作**仍会入证据
   （这类句子靠 `THIRD_PARTY` 词表排除推断主语，不保证全拦）。
 - 定量抽取是启发式：只覆盖 lexicon 内的数据集与指标（PSNR/SSIM/LPIPS/FID/MAE/MSE），
-  单位只看数值紧邻 6 字符；表格、图注中的数值抽不到。
+  单位只看数值紧邻 6 字符。**HTML 表格已单独按行解析**：每个数据行是一条证据，
+  保留表号、行/列、单位与脚注 marker；表格单元格不会再被平铺成正文证据。
+- 表格解析目前**只做 HTML**，不覆盖 PDF 表格、复杂 rowspan/合并表头或图注中的数值。
+  数据集优先由列头给出（如 `Snow100K` / `Average`），列头不是数据集时再查 caption 的 lexicon。
 - 78% 的数值句不写指标词，只能记成 `delta` + 单位；这类行无法与有指标词的行直接比较。
-- **dataset 是当前最大瓶颈**：82% 的主张拿不到 dataset（论文用"this dataset"/"Table 2"指代），
-  合并门槛满足率 7%。补这一块需要表格解析或代词消解，不属 P4。
+- **dataset 仍是主要瓶颈**：82% 的正文主张拿不到 dataset（论文用"this dataset"/"Table 2"指代），
+  合并门槛满足率 7%。表格行能从 caption 拿到一部分，但覆盖不到正文指代。
 - 44% 的主张主语是 `self`，其中 89% 是推断（`subject_inferred`）；抽样 12 条里只有 2 条
   真的是 `our method`，其余是机理描述和图注。flag 让下游能区分，但没减少误判本身。
 - 跨源合并在真实语料上**不触发**：20 篇里 73 个可合并键，跨文档命中 0 组。

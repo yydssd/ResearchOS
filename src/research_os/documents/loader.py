@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from research_os.domain.enums import FailureType, SourceType
-from research_os.domain.models import new_id
+from research_os.domain.models import TableBlock, new_id
 
 
 class DocumentLoadError(Exception):
@@ -21,6 +21,9 @@ class PageText:
     page_label: str
     text: str
     section: str | None = None
+    # A table owns its own "page": its text is the canonical rendering and this
+    # field carries the structure the text cannot. None for prose pages.
+    table: TableBlock | None = None
 
 
 def load_pdf(path: str | Path) -> list[PageText]:

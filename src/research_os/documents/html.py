@@ -15,6 +15,7 @@ from pathlib import Path
 
 from research_os.domain.enums import FailureType
 from research_os.documents.loader import DocumentLoadError, PageText
+from research_os.documents.tables import parse_tables, strip_tables
 
 # Chrome that never carries research content.
 _SKIP_TAGS = frozenset({"script", "style", "nav", "footer", "header", "aside", "form", "noscript"})
@@ -122,7 +123,7 @@ class _SectionParser(HTMLParser):
 
 
 def html_to_pages(raw_html: str) -> list[PageText]:
-    """Convert HTML into section-tagged blocks.
+    """Convert HTML into section-tagged blocks plus one page per table.
 
     HTML has no reliable page numbers, so page_index is 0 and page_label is
     "html"; the section name carries the locatable provenance instead.
@@ -130,9 +131,14 @@ def html_to_pages(raw_html: str) -> list[PageText]:
     When the page marks a content container (<main>/<article>), blocks outside it
     are dropped: on real sites that removes cookie banners and "skip to main
     content" style chrome, which otherwise becomes fake evidence.
+
+    Tables are parsed separately and removed before the prose pass: a `<td>` is
+    not a paragraph, and letting one through produces "11.42" as a standalone
+    block that no row/column context can ever repair.
     """
+    parsed = parse_tables(raw_html)
     parser = _SectionParser()
-    parser.feed(raw_html)
+    parser.feed(strip_tables(raw_html, parsed.spans))
     parser.close()
     parser._flush()
 
@@ -142,10 +148,21 @@ def html_to_pages(raw_html: str) -> list[PageText]:
         for section, text, in_content in parser.blocks
         if in_content or not has_content_container
     ]
-    return [
+    pages = [
         PageText(page_index=0, page_label="html", text=text, section=section)
         for section, text in selected
     ]
+    pages.extend(
+        PageText(
+            page_index=0,
+            page_label="html",
+            text=table.to_text(),
+            section=table.section,
+            table=table,
+        )
+        for table in parsed.tables
+    )
+    return pages
 
 
 def load_html(path: str | Path) -> list[PageText]:

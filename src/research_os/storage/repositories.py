@@ -432,6 +432,13 @@ class SqlQuantitativeEvidenceRepository:
                     protocol=fact.protocol,
                     unit=fact.unit,
                     delta=fact.delta,
+                    table_label=fact.table,
+                    row=fact.row,
+                    column=fact.column,
+                    row_index=fact.row_index,
+                    col_index=fact.col_index,
+                    marker=fact.marker,
+                    footnote=fact.footnote,
                 )
             )
         return facts
@@ -450,6 +457,13 @@ class SqlQuantitativeEvidenceRepository:
             protocol=row.protocol,
             unit=row.unit,
             delta=row.delta,
+            table=row.table_label,
+            row=row.row,
+            column=row.column,
+            row_index=row.row_index,
+            col_index=row.col_index,
+            marker=row.marker,
+            footnote=row.footnote,
         )
 
     def list_by_evidence(self, evidence_id: str) -> list[QuantitativeEvidence]:

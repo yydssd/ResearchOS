@@ -59,7 +59,17 @@ def init_db(url: str | None = None) -> None:
 _ADDED_COLUMNS: dict[str, dict[str, str]] = {
     "source_versions": {"source_tier": "VARCHAR(32)", "pdf_url": "TEXT", "preview_path": "TEXT"},
     "source_candidates": {"pdf_url": "TEXT"},
-    "quantitative_evidence": {"delta": "FLOAT", "unit": "VARCHAR(32)"},
+    "quantitative_evidence": {
+        "delta": "FLOAT",
+        "unit": "VARCHAR(32)",
+        "table_label": "VARCHAR(255)",
+        "row": "TEXT",
+        "column": "TEXT",
+        "row_index": "INTEGER",
+        "col_index": "INTEGER",
+        "marker": "VARCHAR(16)",
+        "footnote": "TEXT",
+    },
     "claims": {"identity_key": "VARCHAR(256)"},
     "method_points": {
         "source_url": "TEXT",

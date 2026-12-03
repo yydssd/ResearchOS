@@ -46,7 +46,11 @@ def chunk_pages(pages: list[PageText], source_version_id: str, max_chars: int = 
     chunks: list[DocumentChunk] = []
     idx = 0
     for page in pages:
-        for text in _split_into_chunks(page.text, max_chars):
+        # A table is one chunk even when its rendering exceeds the prose budget:
+        # splitting it would hand the same TableBlock to several chunks and emit
+        # every row more than once.
+        texts = [page.text] if page.table is not None else _split_into_chunks(page.text, max_chars)
+        for text in texts:
             chunk = DocumentChunk(
                 id=new_id("chunk"),
                 source_version_id=source_version_id,
@@ -55,6 +59,7 @@ def chunk_pages(pages: list[PageText], source_version_id: str, max_chars: int = 
                 section=page.section,
                 chunk_index=idx,
                 text=text,
+                table_block=page.table,
             )
             chunk.content_hash = chunk.compute_hash()
             chunks.append(chunk)

@@ -14,7 +14,13 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from research_os.domain.enums import ClaimStatus, ContradictionType, EventType, EvidenceRelation
+from research_os.domain.enums import (
+    ClaimStatus,
+    ContradictionType,
+    EventType,
+    EvidenceRelation,
+    FailureType,
+)
 from research_os.domain.models import (
     Claim,
     ContradictionAssessment,
@@ -70,6 +76,10 @@ class RunGraph:
     # P7 counter-searches. Empty means the phase was not run — the memo says so
     # rather than printing an empty heading.
     falsification: list[FalsificationAttempt] = field(default_factory=list)
+    # Tables that were present but yielded no numeric row. Kept separate from
+    # "no table at all", because the facts exist on the page and the reader is
+    # owed an explicit "not extracted" rather than a silent zero.
+    table_gaps: list[dict] = field(default_factory=list)
 
 
 def centered_evidence_excerpt(
@@ -147,6 +157,24 @@ def _fetch_stats(session: Session, run_id: str) -> dict:
         if event.event_type == EventType.FAILURE and payload.get("stage") == "fetch":
             failed += 1
     return {"fetched": fetched, "failed": failed}
+
+
+def _table_gaps(session: Session, run_id: str) -> list[dict]:
+    """Tables the extractor saw but could not turn into rows, from run events."""
+    gaps: list[dict] = []
+    seen: set[tuple[str, tuple[str, ...]]] = set()
+    for event in SqlEventRepository(session).list_by_run(run_id):
+        if event.event_type != EventType.FAILURE:
+            continue
+        if event.failure_type != FailureType.TABLE_UNPARSEABLE:
+            continue
+        payload = dict(event.payload or {})
+        key = (str(payload.get("table", "")), tuple(payload.get("notes") or []))
+        if key in seen:
+            continue
+        seen.add(key)
+        gaps.append(payload)
+    return gaps
 
 
 def collect_run_graph(session: Session, run_id: str) -> RunGraph | None:
@@ -236,6 +264,7 @@ def collect_run_graph(session: Session, run_id: str) -> RunGraph | None:
         method_name_sections=name_sections,
         evidence_excerpts=excerpts,
         falsification=SqlFalsificationAttemptRepository(session).list_by_run(run_id),
+        table_gaps=_table_gaps(session, run_id),
     )
 
 
@@ -268,13 +297,21 @@ def _location(evidence: Evidence) -> str:
     return " · ".join(parts)
 
 
+def _unit_suffix(unit: str | None) -> str:
+    if unit == "dB":
+        return " dB"
+    if unit == "percent":
+        return "%"
+    return f" {unit}" if unit else ""
+
+
 def _format_fact_value(fact: QuantitativeEvidence, *, with_metric: bool = True) -> str:
     """Render one numeric fact, including the metric-less delta rows (P4 spec §7).
 
     A delta row has no metric and often no absolute value: it records "a 0.11 dB
     improvement", which is a gain, not a measurement on a dataset.
     """
-    unit = {"dB": " dB", "percent": "%"}.get(fact.unit or "", "")
+    unit = _unit_suffix(fact.unit)
     if fact.metric is not None and fact.value is not None:
         prefix = f"{fact.metric} " if with_metric else ""
         return f"{prefix}{fact.value:g}{unit}"
@@ -291,6 +328,266 @@ def _quant_suffix(facts: list[QuantitativeEvidence]) -> str:
         where = f" on {fact.dataset}" if fact.dataset else ""
         rendered.append(f"{_format_fact_value(fact)}{where}")
     return f"  [quant: {'; '.join(rendered)}]"
+
+
+_LOWER_IS_BETTER = (
+    "runtime",
+    "latency",
+    "time",
+    "memory",
+    "params",
+    "parameters",
+    "flops",
+    "cost",
+    "error",
+    "loss",
+    "rmse",
+    "mae",
+    "fid",
+    "fvd",
+    "wer",
+    "eer",
+)
+_METRIC_STOP_TOKENS = {"the", "of", "on", "in", "and", "for", "with", "average", "mean", "y", "ms"}
+
+
+def _metric_tokens(name: str | None) -> set[str]:
+    tokens = set(re.findall(r"[a-z0-9]+", (name or "").lower()))
+    return {token for token in tokens if len(token) > 1 and token not in _METRIC_STOP_TOKENS}
+
+
+def _table_facts(graph: RunGraph) -> list[QuantitativeEvidence]:
+    return [
+        fact
+        for facts in graph.quantitative.values()
+        for fact in facts
+        if fact.table and fact.value is not None
+    ]
+
+
+def _fact_number(fact: QuantitativeEvidence) -> str:
+    unit = f" {fact.unit}" if fact.unit else ""
+    return f"{fact.value:g}{unit}"
+
+
+def _table_method(fact: QuantitativeEvidence) -> str:
+    return (fact.method or fact.row or "").strip()
+
+
+def _group_table_facts(
+    facts: list[QuantitativeEvidence],
+) -> dict[tuple[str, str], dict[str, list[QuantitativeEvidence]]]:
+    """(table, metric) -> method -> every matching fact.
+
+    The same metric can appear once per dataset column ("Snow100K", "Average").
+    Keeping the list lets the answer pick the average column when the question
+    asks for it instead of silently taking whichever cell came last.
+    """
+    groups: dict[tuple[str, str], dict[str, list[QuantitativeEvidence]]] = {}
+    for fact in facts:
+        method = _table_method(fact)
+        if not method:
+            continue
+        key = (fact.table or "", fact.column or fact.metric or "")
+        groups.setdefault(key, {}).setdefault(method, []).append(fact)
+    return groups
+
+
+def _lower_is_better(metric: str) -> bool:
+    return any(token in _metric_tokens(metric) for token in _LOWER_IS_BETTER)
+
+
+def _choose_fact(candidates: list[QuantitativeEvidence], wants_average: bool) -> QuantitativeEvidence:
+    if wants_average:
+        average = [
+            fact for fact in candidates if (fact.dataset or "").lower() in {"average", "avg"}
+        ]
+        if average:
+            return average[0]
+    without_dataset = [fact for fact in candidates if not fact.dataset]
+    if without_dataset:
+        return without_dataset[0]
+    return sorted(candidates, key=lambda fact: (fact.dataset or "", fact.col_index or 0))[0]
+
+
+def _choose_methods(
+    methods: set[str], question: str, common: set[str]
+) -> list[str]:
+    """Prefer the two methods the question names; otherwise the first two."""
+    tokens = _metric_tokens(question)
+    scored = sorted(
+        methods,
+        key=lambda method: (-len(_metric_tokens(method) & tokens), method),
+    )
+    named = [method for method in scored if _metric_tokens(method) & tokens]
+    if len(named) >= 2:
+        return named[:2]
+    if len(common) >= 2:
+        return sorted(common)[:2]
+    return sorted(methods)[:2]
+
+
+def _render_table_answer(graph: RunGraph) -> list[str]:
+    """Answer the question from table rows, or say explicitly that it cannot.
+
+    The point is not to summarize the table: it is to state whether the requested
+    comparison holds. "Faster but less accurate" is a valid answer; silently
+    printing two numbers and letting the reader assume both point the same way
+    is not.
+    """
+    lines = ["# Table Answer", ""]
+    facts = _table_facts(graph)
+    if not facts:
+        lines.append(
+            "- 不足以判断：解析出的来源里没有可用的表格数值。"
+            if graph.table_gaps
+            else "- 不足以判断：解析出的来源里没有表格数值。"
+        )
+        for gap in graph.table_gaps:
+            label = gap.get("table", "unknown table")
+            lines.append(f"- 表格 {label} 存在，但未能解析出行列数值，因此缺证。")
+        lines.append("")
+        return lines
+
+    groups = _group_table_facts(facts)
+    question_tokens = _metric_tokens(graph.question_text)
+    requested = [
+        key for key, methods in groups.items() if _metric_tokens(key[1]) & question_tokens and len(methods) >= 2
+    ]
+    if not requested:
+        requested = [key for key, methods in groups.items() if len(methods) >= 2]
+    if not requested:
+        lines.append("- 不足以判断：每项指标只对应一个方法，无法构成比较。")
+        for key, methods in sorted(groups.items()):
+            lines.append(f"- {key[1] or '未命名指标'}：只有 {', '.join(sorted(methods))}。")
+        lines.append("")
+        return lines
+
+    common: set[str] = set.intersection(*(set(groups[key]) for key in requested))
+    chosen = _choose_methods(set().union(*(set(groups[key]) for key in requested)), graph.question_text, common)
+    if len(chosen) < 2:
+        lines.append("- 不足以判断：没有两个方法同时出现在所需指标上。")
+        lines.append("")
+        return lines
+
+    wants_average = "average" in graph.question_text.lower() or "avg" in graph.question_text.lower()
+    compared: list[
+        tuple[str, str, str, str, QuantitativeEvidence, QuantitativeEvidence]
+    ] = []
+    for key in sorted(requested):
+        table, metric = key
+        methods = groups[key]
+        if not all(method in methods for method in chosen):
+            continue
+        first, second = chosen[0], chosen[1]
+        figure_a = _choose_fact(methods[first], wants_average)
+        figure_b = _choose_fact(methods[second], wants_average)
+        if figure_a.unit and figure_b.unit and figure_a.unit != figure_b.unit:
+            lines.append(f"- 不足以判断：{metric} 的两个值单位不同（{figure_a.unit} vs {figure_b.unit}）。")
+            continue
+        # Same table and same metric is not yet the same condition. A table whose
+        # columns are datasets (Snow100K / Average) can hold one method on the
+        # first column and the other on the second; comparing those two numbers
+        # would report a tradeoff that no row ever measured.
+        if (
+            figure_a.dataset
+            and figure_b.dataset
+            and figure_a.dataset.lower() != figure_b.dataset.lower()
+        ):
+            lines.append(
+                f"- 不足以判断：{metric} 的两个值来自不同数据集"
+                f"（{figure_a.dataset} vs {figure_b.dataset}）。"
+            )
+            continue
+        compared.append((table, metric, first, second, figure_a, figure_b))
+
+    if not compared:
+        lines.append("- 不足以判断：所选的两个方法没有在同一张表的同一指标上同时有数值。")
+        lines.append("")
+        return lines
+
+    verdicts: dict[str, int] = {}
+    for table, metric, first, second, figure_a, figure_b in compared:
+        lower = _lower_is_better(metric)
+        winner = first if (figure_a.value < figure_b.value) == lower else second
+        loser = second if winner == first else first
+        verdicts[winner] = verdicts.get(winner, 0) + 1
+        win_fact = figure_a if winner == first else figure_b
+        lose_fact = figure_b if winner == first else figure_a
+        delta = abs((figure_a.value or 0) - (figure_b.value or 0))
+        where = f"（{win_fact.dataset}）" if win_fact.dataset else ""
+        direction = "更低" if lower else "更高"
+        lines.append(
+            f"- {table} · {metric}{where}：{winner} {_fact_number(win_fact)} vs "
+            f"{loser} {_fact_number(lose_fact)}；{winner} {direction} {delta:g}"
+            f"{(' ' + win_fact.unit) if win_fact.unit else ''}。"
+        )
+
+    markers: dict[str, str] = {}
+    for _, _, _, _, figure_a, figure_b in compared:
+        for fact in (figure_a, figure_b):
+            if fact.marker:
+                markers[_table_method(fact)] = fact.footnote or "（脚注文字未解析）"
+
+    asked = {metric for _, metric, *_ in compared}
+    missing = [
+        key[1] for key in groups if _metric_tokens(key[1]) & question_tokens and key[1] not in asked
+    ]
+    if missing:
+        lines.append(f"- 不足以判断：问题中的 {', '.join(sorted(missing))} 没有两个方法的可比数值。")
+
+    if len(verdicts) > 1:
+        winners = ", ".join(f"{row} 在 {count} 项领先" for row, count in sorted(verdicts.items()))
+        lines.append(f"- 结论：问题要求的联合比较不成立——{winners}。")
+    else:
+        winner = next(iter(verdicts))
+        if len(compared) == 1:
+            lines.append(f"- 结论：仅一项指标可比较，{winner} 在该项领先；其余不足以判断。")
+        else:
+            lines.append(f"- 结论：{winner} 在所有可比指标上领先。")
+
+    if markers:
+        lines.append("")
+        lines.append("**Footnotes:**")
+        for row, note in sorted(markers.items()):
+            lines.append(f"- {row}：{note}")
+    lines.append("")
+    return lines
+
+
+def _render_table_evidence(graph: RunGraph) -> list[str]:
+    lines = ["# Table Evidence", ""]
+    facts = _table_facts(graph)
+    if not facts:
+        lines.append("- No table facts were extracted.")
+        for gap in graph.table_gaps:
+            label = gap.get("table", "unknown table")
+            notes = "; ".join(gap.get("notes") or [])
+            lines.append(f"- {label} was present but no numeric row was parsed. {notes}".rstrip())
+        lines.append("")
+        return lines
+
+    lines.append(
+        "Each row keeps the table, row, column, unit and footnote marker, so a number can be "
+        "checked against its cell instead of against a flattened sentence."
+    )
+    lines.append("")
+    lines.append("| Table | Row | Column | Dataset | Value | Marker | Footnote | Evidence |")
+    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
+    for fact in sorted(facts, key=lambda f: (f.table or "", f.row_index or 0, f.col_index or 0)):
+        marker = fact.marker or "—"
+        footnote = fact.footnote or ("（未解析）" if fact.marker else "—")
+        dataset = fact.dataset or "—"
+        lines.append(
+            f"| {fact.table} | {fact.row} | {fact.column} | {dataset} | {_fact_number(fact)} | "
+            f"{marker} | {footnote} | {fact.evidence_id} |"
+        )
+    for gap in graph.table_gaps:
+        label = gap.get("table", "unknown table")
+        notes = "; ".join(gap.get("notes") or [])
+        lines.append(f"\n- {label} was present but no numeric row was parsed. {notes}".rstrip())
+    lines.append("")
+    return lines
 
 
 def _render_quantitative_section(graph: RunGraph) -> list[str]:
@@ -881,6 +1178,7 @@ def render_memo(graph: RunGraph) -> str:
             f"evidence; {len(unsupported)} claim(s) are marked unsupported/uncertain."
         )
     lines.append("")
+    lines.extend(_render_table_answer(graph))
     lines.append("# Scope and Search Strategy")
     lines.append("")
     lines.extend(_render_scope(graph))
@@ -917,6 +1215,7 @@ def render_memo(graph: RunGraph) -> str:
         lines.append("")
     lines.extend(_render_kept_separate(graph.claims))
     lines.extend(_render_quantitative_section(graph))
+    lines.extend(_render_table_evidence(graph))
     lines.extend(_render_methods_section(graph))
     lines.extend(_render_contradictions(graph))
     lines.append("# Uncertainty")

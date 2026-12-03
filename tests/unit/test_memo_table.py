@@ -1,0 +1,121 @@
+from research_os.domain.enums import EvidenceType
+from research_os.domain.models import Evidence, QuantitativeEvidence
+from research_os.reporting.memo import RunGraph, render_memo
+
+
+def _evidence(evidence_id: str, text: str) -> Evidence:
+    return Evidence(
+        id=evidence_id,
+        source_version_id="sv-test",
+        evidence_type=EvidenceType.TABLE,
+        text=text,
+        section="Experiments",
+        page_label="html",
+        table="Table 1",
+    )
+
+
+def _fact(evidence_id: str, row: str, column: str, value: float, unit: str, **kwargs) -> QuantitativeEvidence:
+    return QuantitativeEvidence(
+        evidence_id=evidence_id,
+        dataset=None,
+        metric=column,
+        method=row,
+        value=value,
+        unit=unit,
+        table="Table 1",
+        row=row,
+        column=column,
+        row_index=kwargs.get("row_index", 0),
+        col_index=kwargs.get("col_index", 1),
+        marker=kwargs.get("marker"),
+        footnote=kwargs.get("footnote"),
+    )
+
+
+def _graph(facts: list[QuantitativeEvidence], gaps: list[dict] | None = None) -> RunGraph:
+    quantitative: dict[str, list[QuantitativeEvidence]] = {}
+    for fact in facts:
+        quantitative.setdefault(fact.evidence_id, []).append(fact)
+    return RunGraph(
+        run_id="run-test",
+        question_text="Does FReSH-IR beat AdaIR on runtime and average PSNR-Y?",
+        sources=[],
+        evidence=[],
+        claims=[],
+        quantitative=quantitative,
+        table_gaps=gaps or [],
+    )
+
+
+def test_table_answer_states_the_tradeoff_and_the_footnote():
+    fresh = _evidence("e-fresh", "FReSH-IR | Runtime 11.42 ms | PSNR-Y 31.11 dB.")
+    adair = _evidence("e-adair", "AdaIR† | Runtime 58.64 ms | PSNR-Y 31.58 dB.")
+    facts = [
+        _fact("e-fresh", "FReSH-IR", "Runtime", 11.42, "ms", row_index=0, col_index=1),
+        _fact("e-fresh", "FReSH-IR", "PSNR-Y", 31.11, "dB", row_index=0, col_index=2),
+        _fact(
+            "e-adair",
+            "AdaIR†",
+            "Runtime",
+            58.64,
+            "ms",
+            row_index=1,
+            col_index=1,
+            marker="†",
+            footnote="Data from [18], not a run under our setup.",
+        ),
+        _fact(
+            "e-adair",
+            "AdaIR†",
+            "PSNR-Y",
+            31.58,
+            "dB",
+            row_index=1,
+            col_index=2,
+            marker="†",
+            footnote="Data from [18], not a run under our setup.",
+        ),
+    ]
+    graph = _graph(facts)
+    memo = render_memo(graph)
+
+    assert "# Table Answer" in memo
+    assert "FReSH-IR 11.42 ms vs AdaIR† 58.64 ms" in memo
+    assert "AdaIR† 31.58 dB vs FReSH-IR 31.11 dB" in memo
+    assert "联合比较不成立" in memo
+    assert "Data from [18]" in memo
+    assert "# Table Evidence" in memo
+    assert "| Table 1 | AdaIR† | Runtime | — | 58.64 ms | † |" in memo
+
+
+def test_one_row_is_insufficient_not_a_winner():
+    facts = [_fact("e-fresh", "FReSH-IR", "Runtime", 11.42, "ms")]
+    memo = render_memo(_graph(facts))
+    assert "不足以判断" in memo
+    assert "FReSH-IR 在 1 项领先" not in memo
+
+
+def test_unparseable_table_says_what_is_missing():
+    memo = render_memo(_graph([], gaps=[{"table": "Table 1", "notes": ["no numeric cell"]}]))
+    assert "不足以判断" in memo
+    assert "Table 1" in memo
+    assert "no numeric cell" in memo
+
+
+def test_values_from_different_datasets_are_not_compared():
+    """A dataset-columned table can put one method on Snow100K and the other on
+    Average. Same table + same metric is not the same condition."""
+    facts = [
+        _fact("e-fresh", "FReSH-IR", "PSNR-Y", 31.11, "dB", col_index=1).model_copy(
+            update={"dataset": "Snow100K"}
+        ),
+        _fact("e-adair", "AdaIR†", "PSNR-Y", 31.58, "dB", col_index=2).model_copy(
+            update={"dataset": "Average"}
+        ),
+    ]
+    memo = render_memo(_graph(facts))
+
+    assert "不同数据集" in memo
+    assert "在 1 项领先" not in memo
+    assert "联合比较不成立" not in memo

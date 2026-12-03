@@ -1,0 +1,240 @@
+"""Turn a parsed table into evidence rows and structured facts.
+
+A table row is the unit of evidence: the row keeps the method, every metric column,
+the unit and the footnote marker attached to that row. Splitting by cell would
+lose which numbers belong together; splitting by table would lose which number
+belongs to which method.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+from dataclasses import dataclass, field
+
+from research_os.domain.enums import EvidenceType
+from research_os.domain.models import (
+    DocumentChunk,
+    Evidence,
+    QuantitativeEvidence,
+    TableBlock,
+    TableRow,
+    new_id,
+)
+from research_os.research.lexicon import DATASETS
+
+# A row labelled "Ours" is the paper's own method, not a method called "Ours".
+_SELF_ROW_LABELS = {
+    "ours",
+    "our",
+    "our method",
+    "ours (full)",
+    "ours full",
+    "proposed",
+    "proposed method",
+    "the proposed method",
+}
+
+
+@dataclass
+class TableCellFact:
+    column: str
+    unit: str | None
+    value: float
+    col_index: int
+    marker: str | None = None
+    dataset: str | None = None
+
+
+@dataclass
+class TableRowPayload:
+    evidence_id: str
+    source_version_id: str
+    table: str
+    table_caption: str
+    row: str
+    row_index: int
+    dataset: str | None
+    cells: list[TableCellFact] = field(default_factory=list)
+    marker: str | None = None
+    footnote: str | None = None
+
+
+@dataclass
+class TableBundle:
+    evidence: list[Evidence] = field(default_factory=list)
+    rows: list[TableRowPayload] = field(default_factory=list)
+    # Tables that produced no numeric row. A table that parsed to nothing is not
+    # the same as a paper with no table, and the memo must be able to say so.
+    unparsed: list[str] = field(default_factory=list)
+    notes: dict[str, list[str]] = field(default_factory=dict)
+
+
+_DATASET_NAMES = {name.lower(): name for name in DATASETS}
+
+
+def _caption_footnote(caption: str, marker: str) -> str | None:
+    """Pull the sentence that explains a table-wide marker ("† methods ...")."""
+    for sentence in re.split(r"(?<=[.!?])\s+", caption):
+        if marker in sentence and any(word in sentence.lower() for word in ("collected", "taken", "reported", "from")):
+            return sentence.strip()
+    return None
+
+
+def _dataset(caption: str) -> str | None:
+    lowered = caption.lower()
+    for name, display in _DATASET_NAMES.items():
+        if name in lowered:
+            return display
+    return None
+
+
+def _row_fact_cells(table: TableBlock, row: TableRow) -> tuple[list[TableCellFact], str | None]:
+    facts: list[TableCellFact] = []
+    row_marker = row.marker
+    for index, (column, cell) in enumerate(zip(table.columns, row.cells)):
+        if cell.value is None and not cell.values:
+            continue
+        marker = cell.marker or row_marker
+        dataset = _DATASET_NAMES.get(column.label.lower())
+        if cell.values:
+            # In a result table, a composite "PSNR/SSIM" cell sits under the
+            # dataset name itself ("Snow100K", "Average"). That column header
+            # is the dataset, not a metric.
+            if any(value.label == "PSNR-Y" for value in cell.values):
+                dataset = column.label
+            for value in cell.values:
+                facts.append(
+                    TableCellFact(
+                        column=value.label,
+                        unit=value.unit,
+                        value=value.value,
+                        col_index=index + 1,
+                        marker=marker,
+                        dataset=dataset,
+                    )
+                )
+            continue
+        facts.append(
+            TableCellFact(
+                column=column.label,
+                unit=column.unit or cell.unit,
+                value=cell.value,
+                col_index=index + 1,
+                marker=marker,
+                dataset=dataset,
+            )
+        )
+    return facts, row_marker
+
+
+def extract_table_evidence(chunks: list[DocumentChunk]) -> TableBundle:
+    bundle = TableBundle()
+    for chunk in chunks:
+        table = chunk.table_block
+        if table is None:
+            continue
+        if not table.rows:
+            if table.label not in bundle.unparsed:
+                bundle.unparsed.append(table.label)
+            bundle.notes.setdefault(table.label, []).extend(table.parse_notes or ["no rows parsed"])
+            continue
+
+        produced = 0
+        search_from = 0
+        for row_index, row in enumerate(table.rows):
+            cells, row_marker = _row_fact_cells(table, row)
+            if not cells:
+                continue
+            line = table.row_line(row)
+            # Search forward from the previous row: two methods with identical
+            # numbers must not both point at the first occurrence.
+            start = chunk.text.find(line, search_from)
+            if start < 0:
+                # The chunk is built from `to_text`, so a miss means the row was
+                # edited after the text was rendered. Keep the row but record
+                # that its offset is not exact rather than invent one.
+                bundle.notes.setdefault(table.label, []).append(
+                    f"row {row.label}: not found in chunk text; offsets omitted"
+                )
+                start, end = None, None
+            else:
+                end = start + len(line)
+                search_from = end
+            digest = hashlib.sha256(line.encode("utf-8")).hexdigest()
+            evidence = Evidence(
+                id=new_id("e"),
+                source_version_id=chunk.source_version_id,
+                evidence_type=EvidenceType.TABLE,
+                text=line,
+                section=chunk.section or table.section,
+                page_index=chunk.page_index,
+                page_label=chunk.page_label,
+                table=table.label,
+                chunk_id=chunk.id,
+                char_start=start,
+                char_end=end,
+                content_hash=digest,
+            )
+            bundle.evidence.append(evidence)
+            produced += 1
+            marker = row_marker or next((cell.marker for cell in cells if cell.marker), None)
+            bundle.rows.append(
+                TableRowPayload(
+                    evidence_id=evidence.id,
+                    source_version_id=chunk.source_version_id,
+                    table=table.label,
+                    table_caption=table.caption,
+                    row=row.label,
+                    row_index=row_index,
+                    dataset=_dataset(table.caption),
+                    cells=cells,
+                    marker=marker,
+                    footnote=(
+                        table.footnotes.get(marker)
+                        or (_caption_footnote(table.caption, marker) if marker else None)
+                    ),
+                )
+            )
+        if produced == 0:
+            if table.label not in bundle.unparsed:
+                bundle.unparsed.append(table.label)
+            bundle.notes.setdefault(table.label, []).extend(table.parse_notes or ["no numeric row"])
+    return bundle
+
+
+def table_facts(
+    payloads: list[TableRowPayload],
+    method_names: dict[str, str] | None = None,
+) -> list[QuantitativeEvidence]:
+    """Structured facts for every numeric cell, keeping row/column identity."""
+    names = method_names or {}
+    facts: list[QuantitativeEvidence] = []
+    for payload in payloads:
+        method = payload.row
+        # "FReSH-IR (Ours)" is the same method as the profile's "FReSH-IR".
+        # Strip the suffix even when no profile resolved, so the row still names
+        # a method rather than a parenthetical.
+        method = re.sub(r"\s*\(ours?\)\s*", "", method, flags=re.IGNORECASE).strip()
+        if method.strip().lower() in _SELF_ROW_LABELS:
+            method = names.get(payload.source_version_id) or method
+        for seq, cell in enumerate(payload.cells):
+            facts.append(
+                QuantitativeEvidence(
+                    evidence_id=payload.evidence_id,
+                    seq=seq,
+                    dataset=cell.dataset or payload.dataset,
+                    metric=cell.column,
+                    method=method,
+                    value=cell.value,
+                    unit=cell.unit,
+                    table=payload.table,
+                    row=payload.row,
+                    column=cell.column,
+                    row_index=payload.row_index,
+                    col_index=cell.col_index,
+                    marker=cell.marker,
+                    footnote=payload.footnote,
+                )
+            )
+    return facts

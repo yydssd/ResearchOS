@@ -162,6 +162,10 @@ class FailureType(StrEnum):
     PDF_PARSE_ERROR = "PDF_PARSE_ERROR"
     MODEL_SCHEMA_ERROR = "MODEL_SCHEMA_ERROR"
     CITATION_LOCATION_MISSING = "CITATION_LOCATION_MISSING"
+    # A table was present but no row/column structure could be recovered. Distinct
+    # from "the paper has no table": the answer is missing facts that exist on
+    # the page, so the memo must say so instead of reporting zero numbers.
+    TABLE_UNPARSEABLE = "TABLE_UNPARSEABLE"
     INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
     SEARCH_STAGNATION = "SEARCH_STAGNATION"
     BUDGET_EXCEEDED = "BUDGET_EXCEEDED"

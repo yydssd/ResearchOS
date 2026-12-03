@@ -28,6 +28,7 @@ from research_os.domain.enums import (
     ClaimStatus,
     EventType,
     EvidenceRelation,
+    EvidenceType,
     FailureType,
     FalsificationVerdict,
     RunStatus,
@@ -60,6 +61,7 @@ from research_os.research.evidence_extractor import (
 from research_os.research.method_description import validate_description
 from research_os.research.methods import MethodExtractor, extract_methods
 from research_os.research.quantitative import HeuristicQuantitativeExtractor, QuantitativeExtractor
+from research_os.research.table_evidence import extract_table_evidence, table_facts
 from research_os.sources.counter_query import (
     NEGATIVE_PHRASES,
     clean_subject,
@@ -587,9 +589,14 @@ class Supervisor:
         # resolvable after the run (plan §15: provenance must survive the process).
         SqlChunkRepository(self._session).create_many(chunks)
 
-        # 2) evidence extraction, gated on locatability (plan §2.2)
+        # 2) evidence extraction, gated on locatability (plan §2.2). Table chunks
+        # are excluded here: their rows are extracted as row evidence below, and
+        # running the sentence extractor over them produced a header+row hybrid
+        # claim ("Runtime (ms) | PSNR-Y (dB) FReSH-IR | ...") that no longer
+        # belongs to either row.
         extract_task = create_task(self._session, run.id, TaskType.EXTRACT_EVIDENCE, status=TaskStatus.RUNNING)
-        raw_evidence = self._extractor.extract(chunks)
+        text_chunks = [chunk for chunk in chunks if chunk.table_block is None]
+        raw_evidence = self._extractor.extract(text_chunks)
         evidence = [ev for ev in raw_evidence if has_location(ev)]
         rejected = len(raw_evidence) - len(evidence)
         if rejected:
@@ -606,6 +613,35 @@ class Supervisor:
         ev_repo = SqlEvidenceRepository(self._session)
         for ev in evidence:
             ev_repo.create(ev)
+
+        # 2b) table evidence: one row is one evidence object, so the method and
+        # every metric in that row stay together. A table flattened into `text`
+        # cannot answer "which is faster" — the row/column relation is gone.
+        table_bundle = extract_table_evidence(chunks)
+        for ev in table_bundle.evidence:
+            ev_repo.create(ev)
+        evidence.extend(table_bundle.evidence)
+        if table_bundle.evidence:
+            self._log(
+                run.id,
+                EventType.EVIDENCE_EXTRACTED,
+                f"{len(table_bundle.evidence)} table row(s) extracted",
+                {
+                    "table_evidence": len(table_bundle.evidence),
+                    "tables": sorted({row.table for row in table_bundle.rows}),
+                },
+            )
+        for label in table_bundle.unparsed:
+            self._log(
+                run.id,
+                EventType.FAILURE,
+                f"table {label} produced no numeric row",
+                {"table": label, "notes": table_bundle.notes.get(label, [])},
+                failure_type=FailureType.TABLE_UNPARSEABLE,
+            )
+            run.warnings.append(f"TABLE_UNPARSEABLE: {label}")
+        if table_bundle.unparsed:
+            SqlRunRepository(self._session).update(run)
         complete_task(self._session, extract_task, output_ids=[ev.id for ev in evidence])
 
         # 3) method acquisition (design §6): name, components, setup per source.
@@ -712,20 +748,25 @@ class Supervisor:
                     SqlMethodProfileRepository(self._session).upsert(profile, run.id)
 
         # 4) quantitative evidence (plan §15): structured numbers, separate table
-        facts = self._quantitative.extract(
-            evidence,
-            method_names={
-                profile.source_version_id: profile.name
-                for profile in extraction.profiles
-                if profile.name
-            },
-        )
+        method_names = {
+            profile.source_version_id: profile.name
+            for profile in extraction.profiles
+            if profile.name
+        }
+        text_evidence = [ev for ev in evidence if ev.evidence_type != EvidenceType.TABLE]
+        facts = self._quantitative.extract(text_evidence, method_names=method_names)
+        facts.extend(table_facts(table_bundle.rows, method_names=method_names))
         SqlQuantitativeEvidenceRepository(self._session).create_many(facts)
         self._log(
             run.id,
             EventType.EVIDENCE_EXTRACTED,
             f"{len(evidence)} evidence objects, {len(facts)} quantitative facts",
-            {"count": len(evidence), "quantitative": len(facts), "rejected": rejected},
+            {
+                "count": len(evidence),
+                "quantitative": len(facts),
+                "rejected": rejected,
+                "table_rows": len(table_bundle.evidence),
+            },
         )
 
         # 4) claim construction + relations. Chunks and quantitative facts are
