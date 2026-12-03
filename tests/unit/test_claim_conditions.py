@@ -7,6 +7,23 @@ from research_os.research.conditions import extract_condition_map, extract_condi
 from research_os.research.scope import BlockScope
 
 
+def test_table_row_does_not_invent_a_scale_from_a_params_cell():
+    text = "Full model | PSNR-Y 31.11 dB | Params 3.46 M."
+    # The prose extractor reads "3.46 M" as a model scale. In a table row that
+    # cell is the parameter count of the method, not the experimental setting.
+    assert extract_condition_map(text)["scale"] == "3.46m"
+
+    identity = extract_identity(
+        text,
+        source_version_id="sv-test",
+        scope=None,
+        quantitative=[],
+        from_table=True,
+    )
+    assert identity.conditions == ()
+    assert identity.condition_tiers == {}
+
+
 def test_backbone_is_extracted():
     assert extract_conditions("We train a Transformer-based model.") == ("backbone=transformer",)
     assert extract_conditions("A CNN backbone is used for comparison.") == ("backbone=cnn",)

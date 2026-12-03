@@ -11,6 +11,12 @@ REAL_FIXTURE = (
     / "tables"
     / "fresh_v3_real_table1.html"
 )
+SPAN_FIXTURE = (
+    Path(__file__).resolve().parent.parent
+    / "fixtures"
+    / "tables"
+    / "latex_span_tables.html"
+)
 
 
 def _raw() -> str:
@@ -97,3 +103,33 @@ def test_layout_table_without_numbers_is_not_numbered_as_a_data_table():
     </body></html>
     """
     assert parse_tables(raw).tables == []
+
+
+def test_latexml_span_tabular_is_parsed_as_a_table():
+    tables = parse_tables(SPAN_FIXTURE.read_text(encoding="utf-8")).tables
+    assert [table.label for table in tables] == ["Table 2", "Table 3"]
+
+    second = tables[0]
+    assert [(column.label, column.unit) for column in second.columns] == [
+        ("Runtime", "ms"),
+        ("PSNR-Y", "dB"),
+    ]
+    assert [row.label for row in second.rows] == ["FReSH-IR", "AdaIR†"]
+    assert second.rows[0].cells[0].value == 11.42
+    assert second.rows[1].cells[0].value == 58.64
+    assert second.rows[1].marker == "†"
+    assert second.footnotes["†"] == "Data from [18], not a run under our setup."
+
+    third = tables[1]
+    assert [row.label for row in third.rows] == ["Full model", "w/o gate"]
+    assert third.rows[0].cells[1].value == 3.46
+
+
+def test_span_table_cells_are_stripped_from_prose_but_captions_remain():
+    raw = SPAN_FIXTURE.read_text(encoding="utf-8")
+    spans = parse_tables(raw).spans
+    stripped = strip_tables(raw, spans)
+    assert "11.42" not in stripped
+    assert "58.64" not in stripped
+    assert "Average runtime and PSNR-Y" in stripped
+    assert len(stripped) == len(raw)

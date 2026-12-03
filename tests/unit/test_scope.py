@@ -7,7 +7,7 @@ dataset in the first sentence of that subsection. These tests pin that behaviour
 
 from __future__ import annotations
 
-from research_os.domain.models import DocumentChunk
+from research_os.domain.models import DocumentChunk, TableBlock
 from research_os.research.scope import BlockScope, build_section_scopes
 
 
@@ -143,6 +143,27 @@ def test_conditions_are_inherited_from_the_section():
 
     assert scopes[chunks[1].id].conditions == {"backbone": "transformer"}
     assert scopes[chunks[1].id].condition_tiers == {"backbone": "section-first-mention"}
+
+
+def test_table_numbers_do_not_become_section_conditions():
+    """A params cell is a measurement, not the setup of every claim in the section."""
+    table = DocumentChunk(
+        source_version_id="sv_1",
+        chunk_index=1,
+        text="Full model | PSNR-Y 31.11 dB | Params 3.46 M.",
+        section="4.2 Results",
+        page_label="html",
+        table_block=TableBlock(label="Table 3"),
+    )
+    chunks = [
+        _chunk(0, "4.2 Results", "We compare FReSH-IR with AdaIR on the same benchmark."),
+        table,
+    ]
+
+    scopes = build_section_scopes(chunks)
+
+    assert scopes[table.id].conditions == {}
+    assert scopes[table.id].condition_tiers == {}
 
 
 def test_first_condition_mention_applies_to_the_rest_of_the_section():

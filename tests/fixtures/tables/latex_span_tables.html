@@ -1,0 +1,52 @@
+<html>
+<body>
+<main>
+<section>
+<h3>4.2 Quantitative Results</h3>
+<p>We compare FReSH-IR with AdaIR on the same benchmark.</p>
+<figure class="ltx_table" id="S4.T2">
+<span class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle">
+<span class="ltx_tr">
+<span class="ltx_td ltx_th ltx_th_row ltx_border_tt">Method</span>
+<span class="ltx_td ltx_th ltx_align_center ltx_border_tt">Runtime (ms)</span>
+<span class="ltx_td ltx_th ltx_align_center ltx_border_tt">PSNR-Y (dB)</span>
+</span>
+<span class="ltx_tr">
+<span class="ltx_td ltx_th ltx_th_row ltx_align_left">FReSH-IR</span>
+<span class="ltx_td ltx_align_center">11.42</span>
+<span class="ltx_td ltx_align_center">31.11</span>
+</span>
+<span class="ltx_tr">
+<span class="ltx_td ltx_th ltx_th_row ltx_align_left">AdaIR<span class="ltx_text ltx_font_bold"><sup>†</sup></span></span>
+<span class="ltx_td ltx_align_center">58.64</span>
+<span class="ltx_td ltx_align_center">31.58</span>
+</span>
+</span>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 2: </span>Average runtime and PSNR-Y over the benchmark.</figcaption>
+</figure>
+<p>† Data from [18], not a run under our setup.</p>
+<figure class="ltx_table" id="S4.T3">
+<span class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle">
+<span class="ltx_tr">
+<span class="ltx_td ltx_th ltx_th_row ltx_border_tt">Variant</span>
+<span class="ltx_td ltx_th ltx_align_center ltx_border_tt">PSNR-Y (dB)</span>
+<span class="ltx_td ltx_th ltx_align_center ltx_border_tt">Params (M)</span>
+</span>
+<span class="ltx_tr">
+<span class="ltx_td ltx_th ltx_th_row ltx_align_left">Full model</span>
+<span class="ltx_td ltx_align_center">31.11</span>
+<span class="ltx_td ltx_align_center">3.46</span>
+</span>
+<span class="ltx_tr">
+<span class="ltx_td ltx_th ltx_th_row ltx_align_left">w/o gate</span>
+<span class="ltx_td ltx_align_center">30.42</span>
+<span class="ltx_td ltx_align_center">3.21</span>
+</span>
+</span>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 3: </span>Ablation on the gating module.</figcaption>
+</figure>
+<p>FReSH-IR is the fastest method in this comparison.</p>
+</section>
+</main>
+</body>
+</html>

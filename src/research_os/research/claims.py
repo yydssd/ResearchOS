@@ -226,6 +226,7 @@ def extract_identity(
     source_version_id: str,
     scope: BlockScope | None,
     quantitative: list[QuantitativeEvidence],
+    from_table: bool = False,
 ) -> ClaimIdentity:
     low = text.lower()
     datasets = {d for d in DATASETS if d.lower() in low}
@@ -242,7 +243,10 @@ def extract_identity(
     if subject == "self":
         subject = f"self@{source_version_id}"
     direction = _direction(text)
-    conditions, condition_tiers = _conditions(text, scope)
+    # A table row is a method plus measurements, not prose. Reading conditions
+    # from it turns "Params 3.46 M" into `scale=3.46m` and would then make that
+    # invented scale a reason two claims do not contradict each other.
+    conditions, condition_tiers = _conditions("" if from_table else text, scope)
     return ClaimIdentity(
         subject=subject,
         task=task,

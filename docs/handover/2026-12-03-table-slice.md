@@ -57,7 +57,9 @@
 - 表格行会生成 Claim（因此进入 claim 计数与矛盾候选）。如果只要「事实」不污染 claim 统计，需要后续拆开。
 - 复合单元格的拆分依赖 caption 明确写出子指标（本批识别 `params/MACs/runtime` 与 `PSNR/SSIM` 两种）；其他形状不拆，宁缺不猜。
 - 数据集优先取列头（`Snow100K` / `Average`），列头不是数据集时再按 caption 的 lexicon 命中。
-- 真实页 Table 2/3/4 等由 `<span class="ltx_tabular">` 而非 `<table>` 承载，当前不解析，会留在正文或缺失；本批只承诺 `<table>`。
+- 真实页 Table 2/3/4 等由 `<span class="ltx_tabular">` 而非 `<table>` 承载，本批不解析，
+  会留在正文或缺失；本批只承诺 `<table>`。后续批次已补上，见
+  `docs/handover/2026-12-03-latexml-tabular.md`。
 - 未推送；`6b4bdcc` 与本批都还在本地。
 
 ## 复核入口

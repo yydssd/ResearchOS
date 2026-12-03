@@ -12,7 +12,7 @@ import re
 from collections import defaultdict
 from typing import Protocol
 
-from research_os.domain.enums import ClaimStatus, ClaimType, EvidenceRelation
+from research_os.domain.enums import ClaimStatus, ClaimType, EvidenceRelation, EvidenceType
 from research_os.domain.models import (
     Claim,
     ClaimEvidenceRelation,
@@ -78,6 +78,7 @@ class HeuristicClaimBuilder:
                 source_version_id=item.source_version_id,
                 scope=scopes.get(item.chunk_id or ""),
                 quantitative=quant_by_evidence.get(item.id, []),
+                from_table=item.evidence_type == EvidenceType.TABLE,
             )
             for group in groups:
                 if may_merge(group["identity"], identity):

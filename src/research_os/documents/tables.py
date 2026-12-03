@@ -127,6 +127,34 @@ def _composite_values(text: str, column_label: str, caption: str) -> list[TableV
     return []
 
 
+def _classes(attrs: list[tuple[str, str | None]]) -> set[str]:
+    raw = dict(attrs).get("class", "") or ""
+    return set(raw.split())
+
+
+def _is_tabular_container(tag: str, classes: set[str]) -> bool:
+    """`<table>` and LaTeXML's `<span class="ltx_tabular">` are both tables.
+
+    LaTeXML emits a bare `tabular` environment as a span, not a table: several
+    real papers therefore kept their result tables out of the evidence chain
+    while Table 1 (a float) came through. The grid is the same; only the tag
+    differs.
+    """
+    return tag == "table" or "ltx_tabular" in classes
+
+
+def _is_row(tag: str, classes: set[str]) -> bool:
+    return tag == "tr" or "ltx_tr" in classes
+
+
+def _is_cell(tag: str, classes: set[str]) -> bool:
+    return tag in ("td", "th") or "ltx_td" in classes or "ltx_th" in classes
+
+
+def _cell_is_header(tag: str, classes: set[str]) -> bool:
+    return tag == "th" or "ltx_th" in classes
+
+
 class _TableParser(HTMLParser):
     """Collects outermost tables, headings (for section) and footnote notes."""
 
@@ -149,8 +177,12 @@ class _TableParser(HTMLParser):
         self._meta_table: TableBlock | None = None
         self._skip_table = False
 
-        self._table_depth = 0
         self._table_start = 0
+        # Open elements inside a table, with the role each plays. End tags in
+        # HTML carry no attributes, so a span-based LaTeXML table cannot tell a
+        # cell's closing </span> from its row's except by the stack that opened
+        # them.
+        self._elements: list[tuple[str, str]] = []
         self._tables: list[TableBlock] = []
         self._spans: list[tuple[int, int]] = []
         self._caption: list[str] = []
@@ -177,26 +209,36 @@ class _TableParser(HTMLParser):
         if tag in _SKIP_TAGS:
             self._skip_depth += 1
             return
-        if self._caption_wait_table is not None and tag not in ("figcaption", "div", "table"):
+        classes = _classes(attrs)
+        if (
+            self._caption_wait_table is not None
+            and not _is_tabular_container(tag, classes)
+            and tag not in ("figcaption", "div")
+            and not any("caption" in name.lower() for name in classes)
+        ):
             # Prose began before a caption did; this table has no trailing caption.
             self._caption_wait_table = None
-        if tag == "table":
-            if self._table_depth == 0:
-                self._flush_footnotes()
-                self._flush_table_meta()
-                self._begin_table(attrs)
-            self._table_depth += 1
+        if not self._elements and _is_tabular_container(tag, classes):
+            self._flush_footnotes()
+            self._flush_table_meta()
+            self._begin_table(attrs)
+            self._elements.append((tag, "container"))
             return
-        if self._table_depth:
-            self._table_tag_start(tag, attrs)
+        if self._elements:
+            if _is_row(tag, classes):
+                role = "row"
+            elif _is_cell(tag, classes):
+                role = "cell"
+            else:
+                role = "other"
+            self._elements.append((tag, role))
+            self._table_tag_start(tag, attrs, classes, role)
             return
         if tag in _HEADING_TAGS:
             self._heading_depth += 1
             self._heading_buffer = []
             return
-        if tag == "figcaption" or (
-            tag == "div" and "caption" in " ".join(dict(attrs).get("class", "").split()).lower()
-        ):
+        if tag == "figcaption" or any("caption" in name.lower() for name in classes):
             if self._caption_wait_table is not None:
                 self._caption_target = self._caption_wait_table
                 self._caption_wait_table = None
@@ -207,13 +249,13 @@ class _TableParser(HTMLParser):
         if tag in _SKIP_TAGS:
             self._skip_depth = max(0, self._skip_depth - 1)
             return
-        if tag == "table":
-            self._table_depth = max(0, self._table_depth - 1)
-            if self._table_depth == 0:
-                self._end_table()
-            return
-        if self._table_depth:
-            self._table_tag_end(tag)
+        if self._elements:
+            if self._elements[-1][0] == tag:
+                _, role = self._elements.pop()
+            else:
+                # A stray end tag inside a table must not tear the table down.
+                role = "other"
+            self._table_tag_end(tag, role)
             return
         if tag in _HEADING_TAGS and self._heading_depth:
             self._heading_depth = max(0, self._heading_depth - 1)
@@ -237,7 +279,7 @@ class _TableParser(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self._skip_depth:
             return
-        if self._table_depth:
+        if self._elements:
             if self._in_sup:
                 self._marker_buffer.append(data)
             elif self._in_caption:
@@ -269,17 +311,21 @@ class _TableParser(HTMLParser):
         self._last_caption = ""
         self._pending.append(TableBlock(label="", caption=caption, section=self._section))
 
-    def _table_tag_start(self, tag: str, attrs) -> None:
-        if tag == "tr":
+    def _table_tag_start(
+        self, tag: str, attrs, classes: set[str], role: str
+    ) -> None:
+        if role == "row":
             self._flush_cell()
             self._flush_row()
-        elif tag in ("td", "th"):
+        elif role == "cell":
             self._flush_cell()
             colspan = 1
             for name, value in attrs:
                 if name == "colspan" and value and value.isdigit():
                     colspan = max(1, int(value))
-            self._cell = _Cell(is_header=tag == "th", colspan=colspan)
+            self._cell = _Cell(
+                is_header=_cell_is_header(tag, classes), colspan=colspan
+            )
         elif tag == "caption":
             self._flush_cell()
             self._in_caption = True
@@ -290,12 +336,14 @@ class _TableParser(HTMLParser):
         elif tag == "br" and self._cell is not None:
             self._cell.text += " "
 
-    def _table_tag_end(self, tag: str) -> None:
-        if tag in ("td", "th"):
+    def _table_tag_end(self, tag: str, role: str) -> None:
+        if role == "cell":
             self._flush_cell()
-        elif tag == "tr":
+        elif role == "row":
             self._flush_cell()
             self._flush_row()
+        elif role == "container":
+            self._end_table()
         elif tag == "caption":
             self._in_caption = False
         elif tag == "sup":
@@ -511,7 +559,7 @@ class _TableParser(HTMLParser):
     def parse(self) -> ParsedTables:
         self.feed(self.raw)
         self.close()
-        if self._table_depth:
+        if self._elements:
             self._end_table()
         self._flush_footnotes()
         self._flush_table_meta()

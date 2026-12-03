@@ -168,7 +168,7 @@ reports/           生成的 Markdown memo
 几个值得知道位置的模块：
 
 - `documents/html.py` — HTML 结构抽取（标准库 `html.parser`）+ ar5iv 公式回声净化
-- `documents/tables.py` — HTML 表格按行/列解析，保留表号、单位、脚注 marker 与源偏移
+- `documents/tables.py` — HTML 表格（`<table>` 与 LaTeXML `span.ltx_tabular`）按行/列解析，保留表号、单位、脚注 marker 与源偏移
 - `research/table_evidence.py` — 表格行 → 证据对象与结构化事实（table/row/column/unit/marker/footnote）
 - `research/evidence_extractor.py` — 句子切分与字符偏移
 - `research/quantitative.py` — 数值 / 单位 / 数据集启发式抽取（含无指标词的 delta）
@@ -336,6 +336,10 @@ P5 只用落库的 `identity_key` 判断，**不再读原文**。五种关系，
 - 定量抽取是启发式：只覆盖 lexicon 内的数据集与指标（PSNR/SSIM/LPIPS/FID/MAE/MSE），
   单位只看数值紧邻 6 字符。**HTML 表格已单独按行解析**：每个数据行是一条证据，
   保留表号、行/列、单位与脚注 marker；表格单元格不会再被平铺成正文证据。
+  arXiv 的 LaTeXML 页面把多数结果表放在 `span.ltx_tabular` 而不是 `<table>` 里，
+  两种承载都覆盖（行 `span.ltx_tr`、单元格 `span.ltx_td`/`ltx_th`）。
+- 表格行只提供数值，不从行文反推条件：`Params 3.46 M` 不会被当成 `scale=3.46m`
+  继承给整节（这一点同时修在 claim identity 与 section scope 两处）。
 - 表格解析目前**只做 HTML**，不覆盖 PDF 表格、复杂 rowspan/合并表头或图注中的数值。
   数据集优先由列头给出（如 `Snow100K` / `Average`），列头不是数据集时再查 caption 的 lexicon。
 - 78% 的数值句不写指标词，只能记成 `delta` + 单位；这类行无法与有指标词的行直接比较。

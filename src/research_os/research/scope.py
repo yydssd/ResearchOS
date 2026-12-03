@@ -98,10 +98,14 @@ def build_section_scopes(chunks: list[DocumentChunk]) -> dict[str, BlockScope]:
             provenance["task"] = "heading"
         elif document_tasks.get(source_version):
             provenance["task"] = "document"
+        # A table row is a measurement, not a statement of the setup. Its cells
+        # ("Params 3.46 M") must not become a section-wide `scale=3.46m` that
+        # every claim in the section then inherits.
+        prose = [member for member in group if member.table_block is None]
         if inherited:
             provenance["datasets"] = "heading"
         else:
-            for chunk in group:
+            for chunk in prose:
                 found = _datasets_of(chunk.text)
                 if found:
                     inherited = found
@@ -111,7 +115,7 @@ def build_section_scopes(chunks: list[DocumentChunk]) -> dict[str, BlockScope]:
         conditions: dict[str, str] = extract_condition_map(section or "")
         tiers: dict[str, str] = {kind: "heading" for kind in conditions}
         if not conditions:
-            for member in group:
+            for member in prose:
                 found = extract_condition_map(member.text)
                 if found:
                     conditions = dict(found)
@@ -119,7 +123,7 @@ def build_section_scopes(chunks: list[DocumentChunk]) -> dict[str, BlockScope]:
                     break
         # Per-kind top-up: a heading that names one kind must not stop the section
         # from contributing the others (design §8.2).
-        for member in group:
+        for member in prose:
             for kind, value in extract_condition_map(member.text).items():
                 if kind not in conditions:
                     conditions[kind] = value
