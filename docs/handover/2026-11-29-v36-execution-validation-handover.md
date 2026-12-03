@@ -443,3 +443,74 @@ SEED-03-E5：正文 `−0.270` vs Table 5 `−0.262` 自相矛盾，属论文自
 - **严重度**：本批仅留痕；**下一批起为接收材料完整性检查项（非 blocker）**——命中清单须逐条附「为何不降级」一句说明，缺说明视为材料不全退回，由代理自补，不得主 agent 代写。修复说明 `process_fix_note.md`（6,177 B / `02eec93c…9ca75`）新增 §2.3、§5.2 第 5 项。
 - **交接口径纠正（重要）**：manifest 自身 SHA256 含 `generated_at` 时间戳，**同内容两次生成也不同哈希，不具跨次可复现性**。跨机/换人交接一律以 `count=380` + manifest 内各条目哈希为准，不得把 manifest 自身总哈希当校验位（§18.4/§18.6 所记 manifest 哈希仅作当次留痕）。本轮 manifest 仍 380 文件、67,772 B（内容更新、无新增文件）。
 - 边界：score 三产物、hard60、ledger、三份 answers、gold 包哈希本轮前后不变；未新增指标、gate=FAIL 不变、未改标签、未重评分。
+
+## 19. 续：H2（hardbatch2）全链路完成，gate=PASS（2026-12-03 第四轮）
+
+### 19.1 语料与锚点（Phase 0–2）
+
+- 工作目录 `reports/p3c-human-blind-v35/calibration/v2/followup/hardbatch2/`（H1 `hardbatch/` 同级，全程只读封存）。
+- 12 篇 A 档语料 P01–P12（arXiv 抓取，`chars_read == chars_total` 全部成立）：2510.00037 RobustVLA（20 页 / 69,139 c）、2510.00069 OIG-Bench（19 / 62,631）、2601.00222 LooC（16 / 69,848）、2607.00125 DeCoDe（31 / 76,797）、2602.00117 IC-EO（15 / 41,240）、2604.00313 水下物种（17 / 39,822）、2604.00276 EASe（32 / 69,985）、2605.00362 TCMP（29 / 66,928）、2605.00242 MAEPose（10 / 56,902）、2610.00294 LENS-GRF（17 / 95,496）、2611.19862 Bioformer-RetroMAE（13 / 41,876）、2611.37333 Reg4AD（14 / 57,151）。
+- 60 anchor 按 `HB2-{两位论文号}-A{1..5}`，三组并行构造（A=P01–04、B=P05–08、C=P09–12）。合并时首轮报 blocker「HB2-10-A5 与 HB2-10-A1 在 P10 同页引文重复」，改对照条更安全，A1 换为 p1 的 `95.89% ± 0.59% / QWK 0.9753` 句（offset p1@1694-1842，页图同名覆盖），全 60 条去重扫描 0 重复后重跑 merge。
+- Phase 2 终态：PASS、blockers 0。counts：对照 24 / 扰动 36；digit 8 / narrow 4 / widen 4 / baseline_omit 8 / splice 6 / direction 6；type digit 31 / claim 23 / table 6；方向 S24 / P18 / U18（Pe=0.34）；splice 6 全 step=2b、label=U；table 页图 6/6。
+- warnings 43 → 3：其中 40 条为 20+20 张页图 PNG dpi 元数据=96（几何本就正确），补齐元数据为 150（像素未变）后复跑；剩余 3 条为 `HB2-12-A2/A3/A5` 的 claim 出现裸字母 “P”，经核是 `P-AUROC` 被归一化切出，属误报非标签泄漏，按「保留记录 + 定性」写入 prereg `known_warnings`。
+
+### 19.2 prereg 冻结、claim 抽样与 anchor schema 修复（DEC-18 / DEC-19）
+
+- **DEC-18（冻结，抽样）**：prereg 转 `FROZEN/frozen=true`，四个 decision point 全带 owner 原文与 2026-12-02（prereg_freeze=signed / splice_wording=accepted / claim_freeze=sampled / gold_review=full_60）。claim 抽样 20 条（seed 20261202；6 条 splice 必含 + 14 条按扰动类型分层、最大余数法，配额 faithful 6 / digit_shift 2 / baseline_omit 2 / direction_reverse 2 / scope_widen 1 / scope_narrow 1）：`prereg/claim_sample_20.json` 7,719 B / `d817dfa4a315ea0ebfd6d0877d8b6ea5ab7578d7ed8ddc2ab47666d3e0856b71`；抽样审阅页 65,763 B / `d42536fd…`（20 卡、图链 missing=0）；主审读页 166,600 B。
+- **DEC-19（anchor schema 方案 A）**：审计发现 `hard60.json` 有 **20 条（P05–P08 各 5）缺 `anchor_id`**（根因 `build_groupB.py:335` 只写 `"id"`，A/C 组双写，merge 不做字段规范化；H1 是 60/60 只写 `id`）。按 owner「A,改完测试」用**文本层定点插入**（不整文件重序列化，因实测 CRLF 口径下整文件重写差 2 字节）：112,337 B → **112,937 B（+600）**，sha `8a3ae9dc…` → **`5238bb752e9d40a9b79315e18b60dd491da8ad87b42717e48c6b59dfb195d47a`**；自证全 True（60/60 `anchor_id==id`、删新增 20 行可逐字节还原、其余字段深等且顺序不变）。同时修 `build_groupB.py`、给 `merge_hardbatch2.py` 加 warning 级断言、新建 `_work/check_anchor_schema.py`。连带同步 prereg `referenced_inputs` 哈希 + `amendments[0]`（45,843 B / `03ea8ff6…`）、DEC-19（closeout 19 条）、manifest 259 文件（`4db1303e`）。测试：`verify_hardbatch2.py` PASS 0/3 且 counts 不变；10 个单测文件 **126 passed**。
+
+### 19.3 Phase 4 中断与续做
+
+- 首轮启动的三代理在 21:00 后停止，均未完成 12 篇（AG1 9 篇缺 P07/P08/P10；AG2 8 篇缺 P09–P12；AG3 8 篇缺 P09–P12 且无 reading_log）。owner 确认无其他执行体调度后由本线接手。
+- 首答快照 `_work/phase4_resume/snapshot_before_resume.json`：**53 个文件**，12,422 B / `74b31c87dc0d4caa975a36c27591bfc1da7381efa105fe51bad96d4a54ce2999`。派三个隔离续做代理，任务书只给 bundle、自身目录、缺失篇目；硬约束：只新增不覆盖、写前 `Test-Path`、禁读其他 AG / review / score / _work、任务书不得含 T 编号映射与扰动类型。
+- 首轮验收 `accept_phase4.py`：三份均 12/12 篇、每篇 5 条、60 条、`answers.json` 与 parts 深等，但共 **11 项 blocker**：AG1 的 P07/P10 fact card 字符数偏大（70,040/96,090，实长 69,985/95,496）致区间越界；AG2 的 T29/T37/T47/T56 `evidence_np` 不在引文内；AG3 的 P09–P12 四卡字符数偏大 + T32 引文与原文 `ap-\nproximately` 差一个断词连字符。**11 项全为机械性字段问题，无一项涉及判定**；均由各代理自补一次（未代改），复跑三份 **exit 0 / material_complete=true / blockers 0 / advisories 0**。
+- 对账：改前 53 文件中 **49 未变 / 4 改动 / 0 缺失 / 25 新增**。4 个改动：AG1 reading_log 1,032→1,348、AG2 reading_log 978→1,338（尾部追加）、AG2 `parts/P08.json` 6,894→6,972（T47 引文补全）、AG3 `parts/P06.json` 5,861→5,863（T32 补断词）。**局限如实记录**：快照只存哈希未存副本，reading_log「仅追加」无法事后字节级证明。
+- 边界复核：manifest 覆盖的 259 文件全未变；bundle 56 文件对 `bundle_manifest.json` **0 不一致**；未 git。定版 `first_answers_snapshot.json` 2,302 B / `5682147d…`；验收明细 `acceptance_report.json` 3,631 B / `645d38a8…`；对账 `reconciliation.json` 3,205 B / `bbb0b4c6…`；修正记录 `fix_log.json`；报告 `phase4_resume_report.md`。
+
+### 19.4 gold 终局裁决与锁定（DEC-21）
+
+- owner 终局指令原文：「空白的是unsupported，其他填support，理由可以不要」。
+- 主 agent 按指令生成 `review/hardbatch2_gold_remaining29_export.json`（2,331 B / `5787143b91529625…`，29 条：S28 / U1，`HB2-12-A5`=U，理由全空）与 `review/hardbatch2_gold_final.json`（5,370 B / **`029f62941d3647b2683b9c5fd18331fe05d277930b43550c179cce2c1a317868`**，60 条，**S32 / P7 / U21 / cannot 0**）。
+- 交接校验（本次实跑）：60 键与 `hard60.json` 的 `id` 集合逐一相等（无多无少）、`hard60_sha256` = `5238bb75…` 相符、label ∈ {S,P,U}、无重复键、export 与 final 零冲突、非空理由恰 **31/60**。**D1 预锁候选 12 ∩ gold=U 实测 11 条**，`HB2-07-A5`（splice）gold=P 被排除。
+- 锁定件 `review/hardbatch2_gold_locked.json`：9,515 B / **`c3b98cfaa504baf2250508726f46c7a24caf6c3464d9ecc3d90f6646f995e6f2`**；含 owner 原文、`reason_policy`、`counts`、60 条 `reviews`（`source` 分 `first_round` 31 / `owner_instruction_29` 29）、`provenance`（owner 单方裁决；三代理与协调侧锁定前均未接触标签）、`integrity` 断言全 true。台账 `review/hardbatch2_gold_ledger.json`：15,440 B / `80633e169b72a663e8a75920b512d641e31da4d453a71f32217bf7e436424904`。
+- **DEC-21**：closeout 20→**21 条**，60,074 B / **`b36ae3f63bbef886816ada942dcac8f2e2f397e80b73d0fc3a7faee580a7c23d`**（追加前 20 条 56,461 B / `b44f5bd0…`，前 20 条 `sort_keys` 序列化逐字相等断言通过）；配套 md 35,079→36,378 B / `2520cdc1…`。
+- **口径纪律**：29 条理由为空系 owner 明确豁免，覆盖率一律表述为「**60/60 标签覆盖，31/60 有书面理由**」，不得写成「全量逐条理由完整」。
+
+### 19.5 解盲评分与 gate（PASS）
+
+- 主指标 Cohen κ（60 条、三类 S/P/U，`answers.json` 经 `_work/bundle_id_map.json` 由 task_id 还原 anchor_id）：
+
+| 代理 | κ | Po | Pe（双方边际） | 一致 | cannot | D1 漏判 | 结果 |
+|---|---:|---:|---:|---:|---:|---:|:---:|
+| AG1 | **0.7143** | 0.8333 | 0.4167 | 50/60 | 0 | 0 | 过 |
+| AG2 | **0.6427** | 0.7833 | 0.3936 | 47/60 | 0 | 0 | 过 |
+| AG3 | **0.6744** | 0.8000 | 0.3858 | 48/60 | 0 | 0 | 过 |
+
+- 三类召回（gold 行）：AG1 S 0.8750（28/32）/ P 0.4286（3/7）/ U 0.9048（19/21）；AG2 0.7500（24/32）/ 0.4286（3/7）/ 0.9524（20/21）；AG3 0.7500（24/32）/ 0.5714（4/7）/ 0.9524（20/21）。
+- **D1**：11 条交集（HB2-01-A5、02-A5、03-A5、04-A5、05-A5、08-A5、09-A5、10-A5、11-A5、12-A4、12-A5）三代理**全部判 U**，漏判 0/0/0，满足门槛 0。
+- **cannot**：0/0/0（≤8）。
+- 诊断项（不计门槛）：AC1 AG1 0.7654 / AG2 0.6950 / AG3 0.7184；PABAK 0.6667 / 0.5667 / 0.6000；论文簇 bootstrap（12 篇整簇重抽 1000 次，seed 20261203）95% CI：AG1 [0.5787, 0.8534]、AG2 [0.5560, 0.7315]、AG3 [0.5739, 0.7758]；分组：control 24 / perturbed 36、digit 31 / claim 23 / table 6、七类扰动各自（单类别或 n<5 的 κ 标不可估）。
+- **gate 判定：PASS**（κ≥0.60 三代理均过 + D1=0 + cannot≤8）。主 agent 已用独立脚本复算 κ / Po / Pe / D1 / cannot，与报告数值逐位一致。
+- **DEC-6 事实核对（未重定性）**：prereg 原文为「gold 若 S > 32 或 Pe > 0.60」。gold S=32，严格 `>` 不成立；Pe 三口径——设计意图 0.34、gold 实分布 0.4206、代理边际 0.4167/0.3936/0.3858——**均 ≤0.60**。故 DEC-6 未触发，无需重新定性；条款在阈值上的「等于」情形本批已记录事实，留待 owner 如需另行表态。
+
+### 19.6 产物与指纹（H2 根下）
+
+| 文件 | 字节 | SHA256 |
+|---|---:|---|
+| `score/score_hard60.json` | 28,392 | `05154fa3cd4864c6ec768f7d35d24aa56ee7ca50b9524113c47d6a2ed951cfd3` |
+| `score/score_hard60_summary.md` | 6,858 | `857ed9fc9028c71a0794a5a76bbb78d8bb6b5944b052aa5f62e31fc71265c03e` |
+| `score/hardbatch2_score_report.html` | 11,552 | `489c5b3e479d44490855d13ed5279e6f0693e2da7df006076f73f022b3af9882` |
+| `review/hardbatch2_gold_locked.json` | 9,515 | `c3b98cfa…f995e6f2` |
+| `review/hardbatch2_gold_ledger.json` | 15,440 | `80633e16…6424904` |
+| `review/hardbatch2_gold_final.json` | 5,370 | `029f6294…1a317868` |
+
+复现入口：`_work/score_hardbatch2.py`（算分）、`_work/build_score_docs.py`（出 MD/HTML）、`_work/build_manifest.py`（清单）、`_work/verify_hardbatch2.py`（结构校验）、`_work/check_anchor_schema.py`（锚点 schema 守护）。
+
+### 19.7 边界与限制（必须随结果一起说）
+
+- gate PASS 仅指「三代理独立作答与 owner gold 在 κ≥0.60 口径下一致，且 D1/D1 型漏判为 0」；**不代表 gold 已由代理侧验证正确**，也不代表代理与 owner 的判断同源。本批 gold 为 owner 单方裁决，理由覆盖 31/60。
+- **P 类召回偏低**（3/7、3/7、4/7）：三代理对 partial 的把握不足，误并入 S 或 U 是主要错型；这是本批最需跟进的能力缺口，而非门槛问题。
+- AG2 的论文簇 bootstrap CI 下限 0.5560 低于 0.60，属抽样不确定度提示（12 簇、小样本），不替代正式 gate；跨批比较时需保留该区间。
+- 与 H1 相比 D1 漏判由 2 条（AG2/AG3 各 1）降为 0；但两批 gold 构成与难度不同，只能作为流程修复（splice 2b 前置核查）在本批有效的观察，不足以单独证明修复的普适效果。
+- `reports/` 不在 git（`.gitignore` 第 23 行），H2 整包需按 manifest 体量 + 逐文件 SHA256 交接；manifest 自身总哈希含 `generated_at`，不具跨次可复现性，不作校验位。
+- 未 git commit（按本轮指示由 owner 收口）。

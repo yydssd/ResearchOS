@@ -6,6 +6,8 @@
 >
 > Until benchmark evidence shows otherwise: **reliability, measurability, and traceability take priority over autonomy.**
 
+> **2026-12-02 路线修订**。P0–P7 已有可运行实现。近期目标是交付一份可逐条复核的 AIOIR 证据备忘录，并补齐支撑对外效果结论的 P8 证据。当前执行顺序和四周验收见 [§30](#30-development-order) 与 [§31](#31-four-week-target-roadmap)。批次协议和正式裁决以各自的冻结记录为准。
+
 ---
 
 ## Table of Contents
@@ -29,9 +31,9 @@
 17. [Phase 5 — Contradiction Analysis](#17-phase-5--contradiction-analysis)
 18. [Phase 6 — Research Memo](#18-phase-6--research-memo)
 19. [Phase 7 — Falsification](#19-phase-7--falsification)
-20. [Phase 8 — Evaluation](#20-phase-8--evaluation)
+20. [Phase 8 — Evaluation](#20-phase-8--evaluation) · [v3.6 复测与收口](#202-v36-复测与收口2026-12-02)
 21. [Initial Evaluation Metrics](#21-initial-evaluation-metrics)
-22. [Benchmark Strategy](#22-benchmark-strategy)
+22. [Benchmark Strategy](#22-benchmark-strategy) · [相关项目与 ResearchOS 的取舍](#221-相关项目与-researchos-的取舍)
 23. [Research Reviewer](#23-research-reviewer)
 24. [Confidence Representation](#24-confidence-representation)
 25. [Failure Model](#25-failure-model)
@@ -1019,7 +1021,50 @@ W3b status (2026-11-20): the 10-seed packet is built at `docs/evaluation/p3c_hel
 
 W3b follow-up (2026-11-22, synced 2026-11-26): the "next" above is **superseded** — v3.3/v3.4 were built and the line closed at **v3.5** (`docs/evaluation/p3c_heldout_v35/`, 12 arXiv OA papers, 180 claims = V100 + N80, pre-registered `GATE_POLICY_V35.json`). Primary judge **A_v6** (`strict-a-v6`): exact **75/80**, κ **0.8952**, balanced **0.9191**, supported specificity **36/36**, partial recall 22/23, unsupported recall 11/13 — **all five N thresholds PASS**; gate **PASS accepted**, gold `effective=true` after user review of the AI annotation (`HUMAN_REVIEWED_AI_GOLD_V6_BOUNDARY`; metadata-only upgrade, items sha unchanged). A_v2 is paired-diagnostic only (fails unsupported recall / balanced). Boundaries: this is **not independent human blind gold**; `report_citation_support` remains **`SCREENING_ONLY`** and P8 remains **`PARTIAL`**. Remaining on this line: the **two-annotator human blind review** (88-row de-identified sheet + scoring tooling ready, `PLANNED / TOOLING_READY / NOT_EXECUTED`; annotators must be fresh — anyone who has seen the AI gold, distribution, or addendum is ineligible, including the coordinator). See `docs/evaluation/2026-11-22-p8-p3c-v35-acceptance.md` and `docs/evaluation/p3c_heldout_v35/HUMAN_BLIND_REVIEW_PLAN_V35.md`.
 
-v3.6 execution validation (2026-11-29 → 2026-12-02): while the human blind review waits on fresh annotators, a separate line asked a narrower question — **is the AI annotation pipeline itself trustworthy?** 12 newly crawled arXiv OA papers (none reused from the seed batch), 60 anchors = 24 faithful controls + 36 perturbations (digit_shift 8 / scope_narrow 4 / scope_widen 4 / baseline_omit 8 / splice 6 / reverse 6), three isolated annotator agents on anonymous T01–T60 ids, then **owner full 60-item gold review**. Preregistration and claim freeze signed before any prelabel (DEC-12/13). Result: Cohen κ vs owner-gold **0.8782 / 0.7224 / 0.8488** (threshold 0.60, all pass), cannot 0 — but the **D1 hard threshold failed**: AG2 and AG3 each missed one D1 item (HB-02-A5/T60, gold `unsupported`, votes U/S/P), because both routed a cross-sentence splice into step-5 omission instead of step-2b proposition mismatch. Owner ruled the 10-item D1 set and **gate FAIL final** (DEC-16), disposition **fix process, do not touch the threshold** (DEC-17). Two process fixes landed: DEF-01 splice/2b ordering guard (blocker-level for the next batch, detection-only here) and DEF-03 baseline_omit / scope_widen dimension-coverage advisory guard (11 warnings, 36/36 cell match; those two dimensions contain legitimate `supported` cases, so advisory only). Boundaries: this batch's FAIL does **not** change the v3.5 A_v6 gate PASS or the v3.5 gold; same-family model convergence is never independent human agreement; `report_citation_support` stays `SCREENING_ONLY` and P8 stays `PARTIAL`. Next on this line: re-run with the guard active on a fresh batch, and the human blind review still requires two fresh human annotators. See `docs/handover/2026-11-29-v36-execution-validation-handover.md` §18 and `docs/evaluation/p3c_heldout_v35/v36_protocol/RUN_LOGIC_v36.md` §20.
+v3.6 execution validation (2026-11-29 → 2026-12-02): the first fresh 60-anchor hardbatch received three isolated AI prelabels and full owner gold review. Cohen κ was **0.8782 / 0.7224 / 0.8488**, with zero cannot answers. Under the final 10-item D1 set, AG2 and AG3 each missed **HB-02-A5/T60** by treating a proposition mismatch as an omission. The owner adopted **FAIL** (DEC-16) and approved a process fix at the existing threshold (DEC-17). DEF-01 and DEF-03 were replayed on the first batch. See §18 of the [execution handover](docs/handover/2026-11-29-v36-execution-validation-handover.md) and §20 of [RUN_LOGIC](docs/evaluation/p3c_heldout_v35/v36_protocol/RUN_LOGIC_v36.md). The current retest plan is in §20.2.
+
+### 20.2 v3.6 复测与收口（2026-12-02）
+
+| 验证对象 | 当前结论 | 结论适用范围 |
+| --- | --- | --- |
+| v3.5 A_v6 固定 packet | **PASS accepted** | 固定 N80 对经用户审验的 AI gold。独立人工盲标工具已就绪，状态为 `PLANNED / TOOLING_READY / NOT_EXECUTED`。 |
+| v3.6 hardbatch | **FAIL final**（DEC-16） | 7 条初判 D1 集合为 0 漏判，裁决后的 10 条集合 AG2、AG3 各漏 1 条。作为项目治理裁决和缺陷定位有效，统计解释应披露集合在看到作答后扩张及其翻转。 |
+| v3.6 hardbatch2 | **PASS**（2026-12-03 解盲） | 新 12 篇、60 条；三代理 κ 0.7143 / 0.6427 / 0.6744（门槛 0.60 全过），D1 预锁交集 11 条漏判 0/0/0，cannot 0；gold S32/P7/U21（29 条 owner 豁免理由）。诊断：P 类召回 3/7、3/7、4/7；AG2 论文簇 95% 区间下限 0.5560，跨批引用需带区间。 |
+| 产品与里程碑 | `report_citation_support = SCREENING_ONLY`，`P8 = PARTIAL` | 产品能力升级需要独立人工证据及 P8 预注册验收。 |
+
+**同日复测完成（2026-12-03）。** owner 已确认 20 条抽样 claim 按原文进入复测（DEC-20 锁定盲态 D1 口径），并给出剩余 29 条 gold 的补录指令（空白=U、其余=S、理由豁免，DEC-21）。三代理补齐 60 条作答后解盲：κ 0.7143 / 0.6427 / 0.6744，D1 交集 11 条漏判全 0，cannot 0，**gate=PASS**。gold 锁定件 `c3b98cfa…`；P 类召回偏低与 AG2 区间下限 0.5560 作为诊断披露，不改变本批判定。参见 [确认复测审验报告](docs/handover/2026-12-02-v36-hardbatch2-confirmatory-retest-audit.md)。
+
+本次核对了本地 hardbatch2 的锚点、prereg、抽样清单、DEC-19 台账指纹及 manifest 的 259 个条目哈希。输入检查记录为 0 blockers / 3 已知 `P-AUROC` 误报，`bundle/`、`agents60/`、`review/`、`score/` 均无交付文件。依据见 [主交接](docs/handover/2026-11-29-v36-execution-validation-handover.md) 和本地状态快照 `docs/handover/2026-12-02-v36-status-report-for-gpt.md`。
+
+#### 本批执行与判定口径
+
+复测的必要准备是完成输入审阅、在盲态锁定 D1 口径、验证接收检查、做满 60 条 gold。区间估计、表格定向补审和第三批规模设计用于提高解释力，按实际缺口投入。
+
+1. **先完成输入审阅。** 保留 seed `20261202` 下的固定 20 条（6 条 splice 全含，另 14 条分层随机）。owner 确认后记录「claim 措辞抽样审阅 20/60（33.3%），含 splice 6/6、table 1/6」。现有覆盖足以检查本批主修机制。表格专项先对 6 条全做页图、行列、单位和表注核查。若该检查发现实体归属或数值疑点，在作答前请 owner 决定是否额外审阅 1–2 条表格，单列定向补审，原抽样方案照常留档。
+2. **在首份代理作答产生前明确 D1 判定分母。** hardbatch2 prereg 已冻结 D1 漏判阈值，列出的 6 个 ID 属 DEF-01 接收范围。建议 owner 签一份有时间与输入哈希的评分口径补记。由构造台账与原文预先锁候选 ID、命题归属、规则依据和边界处置规则，最终集合由该规则与 owner 的 U gold 相交。候选及边界由未看代理答案的一方核定，疑义留证据和裁决。若无法在看答案前锁定口径，该批 D1 结果只作探索性证据。纯数值错位、范围或省略按各自规则报告。拼接只有造成命题错位才按 D1/2b 归类。
+3. **评分沿用冻结阈值。** 全量 60 条 owner gold 用于每代理 κ≥0.60，三代理均须通过。每代理 D1 判为非 U 的计数为 0、cannot≤8，按 DEC-6 处理 gold S>32 或实际 Pe>0.60。第一批评分器把 D1 上的 cannot 计入非 U，简报把 D1 漏判描述为 S/P。评分补记应确认这一处口径并兼容第一批的非 U 实现，在报告中另列 `U→S/P` 与 `U→cannot`，缺答作为整包完整性失败处理。保留每代理 D1 分母与全 U 诊断分母，空 D1 集合无法提供零漏判证据。
+4. **走隔离预标 → 逐条 gold → 解盲评分。** claim 抽查通过、D1 规则锁定及接收检查预验收后，三代理各取 60 条匿名输入。owner 用全文、页图和无建议的证据视图逐条复核 gold。先锁原始答案、接收后答案和 gold 的版本，再解盲合并。未完成全量 gold 时，标为部分覆盖，只报告已复核子集的描述结果。本批 20 条按风险抽样，不能预知它与全量 κ 或 D1 漏判差多少。代理结果用于后续诊断，输入定稿和 gold 裁决均应基于文本证据。
+5. **区分操作门槛和统计精度。** 60 条足以发现重复的高风险错误。仅凭 n=60 无法确定区分真实 κ=0.55 与 0.65 的功效。举例，假设固定 Pe=0.34 且条目独立，κ≈0.60 时的简化标准误约 0.09，已接近待区分的差值。同篇多条共享上下文，三家共享模型家族时还可能共享失误。建议按论文分簇重采样，整簇保留同一论文上的三家配对，报告每代理 95% 区间、不可计算比率、混淆矩阵和实际 Pe。区间、AC1、PABAK 与子组表现仅用于诊断。未来若要以区间下界作门槛，先定义目标总体、使用误差容忍度和所需功效，再新批预注册。
+6. **零漏判保留为批内门槛。** “≤1/10”会允许一次已知高风险错放行，只有在另定产品风险预算时才值得评估。作为尺度参考，独立同分布二项试验中，0/10 对应单侧 95% 漏判率上限约 25.9%，要把上限压到 5% 约需 59 次独立 D1 机会且零漏判。当前构造集和同源代理不能用 `10 × 3` 来获得这个总体保证。
+
+#### DEF-01 与 DEF-03 的接收验收
+
+- **双阶段检查。** 第一批的 `verify_process_guard.py` 会读取 gold 与扰动 ledger，保留它做解盲后诊断和历史复放。第二批接收检查使用独立入口，只读匿名作答、原文、页图定位和 fact card。协调端可以在隔离侧用私有映射核验预注册范围。所有代理均先对需要多处证据的条目应用统一的 2b 工作说明和输出格式。若需退回，以整包统一校验说明要求自查补齐，避免逐条专发提示暴露六个 ID。代理反馈仅包含材料完整性规则。保留首答以量化返工带来的影响。
+- **DEF-01 blocker。** 对预注册的 6 条接收范围，作答 label 非 U 时，必须有两句逐字证据及可回查位置，分别记下主体或对象、指标/关系、条件或对照，并明确给出「为什么不构成 2b 错位」的依据。先查两句是不是同一命题，再用 step5 判断同一命题内的条件省略。只有关键词、只定位到数值、把原文别处的独立命题当补充，以及无法回查的引文均不能通过材料校验。U 按冻结规则收件，另外报告 2b 记录覆盖。语义自洽的合法 S/P 可以通过接收，正误由 gold 决定。
+- **DEF-03 advisory。** 对基线省略、范围放宽条目判 S 的情况，检查是否说明比较的基线、实际覆盖范围及省略或放宽为何不改变命题。材料缺说明可退回补交。合法 S 与错误接受由解盲后的 gold 区分，另报 `S→P/U` 的过度降级。后续构造保留合法 S 近邻对照，并加入有清楚证据的 P/U，以同时检查放水和误杀。
+- **干跑验收。** 用既有 HB-02-A5 的两条失败作答、合法 S/P 对照、带关键词但无证据的作答和构造的非法/缺失字段用例，验证拒收原因与通过条件可重现，接收执行时移走 gold 仍能运行。固定最多一次材料补交作为拟议成本上限，由 owner 在运行前确认。保留首次与重交的标签、理由、哈希、改判次数、耗时和 token，预先定义正式评分版本并并列披露首答表现。未完成必填材料的作答不能凑足有效 60 条。返工后的接收率与首答可靠性分别报告。
+
+#### 收口与后续批次
+
+| hardbatch2 结果 | 下一步 |
+| --- | --- |
+| Gate PASS | 封版为「该 60 条挑战批的执行流程通过」。记录首答、补交各自的表现，安排旧例确定性回归。P8 的独立证据与产品评估继续推进。 |
+| Gate FAIL，错误可稳定复现且出现可局部修复的机制 | 先用旧例和新构造的最小对照验证修复，按论文排除源集合。只有修复信号明确、独立标注资源已落实、且下一批会改变产品决策时，提请 owner 批准一次新的预注册验证。 |
+| Gate FAIL 且重复错误仍在、根因分散，或复核证据不足 | 分别记录复测失败或未完成的原因，封存 v3.6 批次，继续以 `SCREENING_ONLY` 服务人工复核。用回归与便宜的实例监控跟踪，待出现新机制或新增独立证据时再重开。 |
+
+若需要第三批，优先增加独立论文而非同篇条目。按论文级重采样模拟 0.55/0.65 与三代理联合达标概率，预先写目标精度、无效批条件、可支配人工时间和最大预算。可用 **24 篇×5=120 条**作首个预算情景：48 忠实对照、72 扰动，暂拟数字错位 12、范围收窄 8、范围放宽 10、基线省略 14、拼接 16、方向反转 12，另设横切的表格/图注覆盖目标。配比是设计起点。若目标是 D1 总体漏判率的严格上界，应单独按独立 D1 机会数设计，不能用这 120 条的总数代入。既有 6 条 splice 可进入固定开发/回归集，新确认批仍按论文隔离，并保留合法跨句合并与同命题省略。新扰动仅在自然报告暴露新的失败模式时引入，例如表格行列/脚注归属，先做诊断，明确对应规则后再纳入下一轮。
+
+仿真式挑战样本给出缺陷证据。真实产品风险须用自然报告另行估计。优先监控的失效信号为：guard 反馈泄露预期标签、D1 分母在解盲后变化、短引文无法重建原命题、同族代理共同判错、表格覆盖过薄、首答错误被补交率掩盖、单批分数被误当作自然流量的可靠性。
 
 ---
 
@@ -1029,17 +1074,19 @@ Track at least:
 
 ### Citation correctness
 
-Does the cited evidence actually support the claim?
+Score individual claim–citation relations against the source span and its context. Record citation locatability separately. For a report-level claim with several cited spans, also score whether those spans jointly support the claim in context.
 
 ### Citation completeness
 
-Are important factual claims supported?
+Record how many generated major claims have adequate cited evidence and how many pre-specified critical facts are covered. Publish both denominators.
 
 ### Unsupported claim rate (primary metric)
 
 ```text
 unsupported major claims / all major claims
 ```
+
+Fix the major-claim segmentation and counting policy before review. Publish counts for supported, partial, unsupported, and unclear together with review coverage. Expose unsupported and partial separately so omission and false support can be traced to the corresponding failure mode. Report missing measurements explicitly.
 
 ### Source coverage
 
@@ -1050,6 +1097,8 @@ Did the system recover important manually curated sources?
 ```text
 detected known contradictions / all known contradictions
 ```
+
+Use independently adjudicated contradiction pairs with matched experimental conditions. Record the denominator and the handling of insufficient evidence. When no valid reference pairs are available, mark recall as unmeasured.
 
 ### Traceability
 
@@ -1151,6 +1200,19 @@ expected_contradictions:
 ```
 
 Then expand to other domains later.
+
+### 22.1 相关项目与 ResearchOS 的取舍
+
+| 参考 | 强项与适用边界 | ResearchOS 的改动 |
+| --- | --- | --- |
+| PaperQA2 | 全文检索、上下文重排与证据汇总，有 LitQA2 等原作者实测。任务、语料及模型配置与本仓库的报告级支持判定不同。 [论文](https://arxiv.org/abs/2409.13740) · [官方实现](https://github.com/Future-House/paper-qa) | 沿用现有 chunk RAG 作可复现参照。只有定位到召回缺口时才试重排，小规模评估有效后再考虑接入。 |
+| SciFact / SciFact-Open | 把证据检索、论断标签和理由作为可评测对象。SciFact-Open 扩到 50 万摘要，用池化收集证据，证据标注有覆盖边界。摘要级任务与全文表格、脚注、跨句归因的条件不同。 [SciFact](https://aclanthology.org/2020.emnlp-main.609/) · [SciFact-Open](https://aclanthology.org/2022.findings-emnlp.347/) | 在同一任务上区分「资料没找回」「找回但定位错」「定位正确但归因错」。保留全文、页码和实验条件，在已知证据与开放检索两个设置分别测量。 |
+| ALCE | 把答案正确性和引用质量一起放入端到端评测，能识别报告虽然带引用但事实覆盖不足的情况。自动指标在人类评价上的证据来自该研究的语料与任务。 [ALCE 论文](https://aclanthology.org/2023.emnlp-main.398/) | 把关键事实覆盖率、引用定位率、语义支持率并列。用自然生成的 major claims 做盲审，避免删减主张换取表面高精确度。 |
+| Elicit | 抽取条目可追到原句或图表，系统综述内有双审与审计流程。独立研究在 20 项随机试验上发现，涉及干预效果的抽取仍需要人工核实。 [产品工作流](https://elicit.com/solutions/systematic-review) · [独立研究](https://doi.org/10.1002/cesm.70033) | 复用现有 memo/HTML 和证据链做可审验输出。让审阅者直接看到原文、表头和限定条件，可记录不确定与裁决依据。先在 AIOIR 衡量单条审阅耗时和改判数。 |
+
+这些参考支持把 ResearchOS 的近期范围收敛到 **可复核的科学证据备忘录**。已有 source version、evidence offsets、claim identity、实验条件、矛盾和反证线索可直接用于验收。实验执行、通用研究代理和全量产品界面暂列后续。上述比较基于公开方法和任务边界，ResearchOS 与这些系统之间暂无同口径实跑结论。
+
+**下一次 P8 对比**沿用现有 5 个 AIOIR 任务、完整 prompt Baseline A/B 与 ResearchOS 入口。预先固定三方共用的语料快照、问题、输出要求、原子 major-claim 定义、盲评依据、模型版本和 token/工具预算规则。固定语料实验要求三方可访问同一来源，分别记录实际读取量与截断。开放检索实验另记来源覆盖和端到端成本。每任务配对公开事实覆盖、语义无支撑比例、证据定位率、矛盾可测样本数、弃权率、token、墙钟时间与人工审阅耗时。比例附原始分子分母，区分自然输出与扰动挑战，逐任务报告 5 个结果。旧版抽取式 ResearchOS 与生成式基线的数字只作历史参考。 [现有 Baseline A/B 实验](docs/evaluation/2026-11-17-p8-baseline-ab.md)
 
 ---
 
@@ -1291,107 +1353,34 @@ research-os inspect-claim RUN_ID CLAIM_ID
 
 ## 30. Development Order
 
-Follow this order unless benchmark evidence gives a reason to change it.
+P0–P7 已建立端到端能力，后续从 P8 和备忘录验收开始。评估分别回答三个问题。
 
-1. Domain models
-2. Persistence
-3. Local document loader
-4. Evidence extraction
-5. Claim–evidence relation
-6. Markdown report
-7. First vertical slice
-8. Evaluation fixtures
-9. Live source discovery
-10. Source verification
-11. Claim synthesis
-12. Contradiction analysis
-13. Reviewer
-14. Falsification
-15. Hypothesis generation
-16. Experiment specification
-17. Coding Agent integration
+1. **产品测量，优先提供独立证据。** 启用两位未见 AI gold、标签分布或补遗材料的人类标注者，另安排一位人工裁决者，按 v3.5 既有方案培训、发盲表、锁回收件并逐分歧裁决。两人各做 88 行（80 个唯一 N 条目 + 8 个隐重复），V100 按等式复核并抽检 20 条。只在方案规定的门槛通过后提交新 human gold 给 owner 认定，独立记录与 A_v6 的校准差异。该批能否计入 P8 真人校准需事先确立。v3.5 packet 与 v3.6 持有各自的 gold、分母、任务定义和版本，能共用打包、哈希和评分框架。
+2. **AI 执行可靠性，一次性闭环。** hardbatch2 按 §20.2 完成已准备好的复测。输入审阅和打包准备可与招募人工标注者并行，双方材料独立。两条线争用审阅资源时，优先完成能解锁 P8 产品证据的人工盲标和报告级复核。hardbatch2 是否再开第三批按 §20.2 的收口条件决定。
+3. **备忘录效用，用现有入口端到端验收。** 在 AIOIR 上先选 1 个已有任务进行评审干跑，核对 major-claim 切分、可追溯证据、未决事项和评价口径，再在同一协议下做 5 任务配对对比。评测人先看输出和来源，再拆解召回、归因、过度推断等根因。修一个最主要的瓶颈，优先复用现有 CLI、memo、bench 和评分产物。
 
-**Do not jump directly to Step 17.**
+本阶段工程收口优先级是让现有能力可交接。冻结样本保留当前 `id` 与 `anchor_id` 等值约束，新生成路径以 `id` 作 canonical key，旧格式在导入边界兼容，ledger 与盲包保存各自的 ID 映射。新 schema 发布时再删冗余字段。manifest 继续以条目计数及逐条路径、大小、SHA256 核验。若经常跨机器复放，再追加按相对路径排序的内容摘要，排除 `generated_at` 与 manifest 本身，时间留作运行元数据。对 git 忽略的 `reports/` 记录私有归档位置、分发权限和恢复入口，避免 clone 后缺数据，尤其要隔离盲表映射及答案。
 
 ---
 
 ## 31. Four-Week Target Roadmap
 
-### Week 1 — Core Vertical Slice
+周数为本次修订后的工作顺序估计，取决于 owner 审阅和独立人工资源。
 
-Build:
+| 时间 | 主任务 | 可检查交付 |
+| --- | --- | --- |
+| 第 1 周 | 完成 hardbatch2 的 Phase 4 准备。安排 v3.5 人工盲标。用已录制的一个 AIOIR 任务干跑 memo 审阅。 | 20/60 claim 审阅记录、D1 评分口径补记和 guard 干跑结果。v3.5 盲表 hash 检查与人员状态。备忘录能从任一 major claim 下钻到来源位置。 |
+| 第 2 周 | 条件满足后执行三代理、全量 gold 和评分。独立回收 v3.5 盲表。 | hardbatch2 的 180 条初答、补交账、60 条 gold、评分与封板结果。人审侧两份签收的 88 行结果及分歧裁决表，缺人时记录待办与当前覆盖。 |
+| 第 3 周 | 完成人工盲标裁决与 P8 配对评测口径冻结。 | 独立人审结果及证据适用范围。固定 5 任务、输入与指标分母，明确报告级、引用级与矛盾指标的实测范围。 |
+| 第 4 周 | 形成可审阅备忘录与 P8 评测报告，做发布判断。 | 一份 AIOIR 备忘录、一份三方配对 scorecard 或可追查的缺测清单。各指标单独验收，据此决定下一轮修复。 |
 
-- domain models
-- SQLite persistence
-- PDF loader
-- evidence extractor
-- claim model
-- claim-evidence relation
-- Markdown report
-
-Use fixed papers.
-
-**Deliverable:**
-
-```text
-Question → local papers → evidence → claims → report
-```
-
-### Week 2 — Source Layer
-
-Build:
-
-- search abstraction
-- source discovery
-- source verification
-- work/version model
-- deduplication
-- canonical metadata
-
-**Deliverable:**
-
-```text
-Question → live search → verified works → deep read selected sources
-```
-
-### Week 3 — Research Reasoning
-
-Build:
-
-- claim normalization
-- scope matching
-- contradiction detection
-- unsupported claim detection
-- reviewer
-
-**Deliverable:** ResearchOS should produce materially safer synthesis than basic RAG on curated fixtures.
-
-### Week 4 — Evaluation and Falsification
-
-Build:
-
-- baseline A
-- baseline B
-- benchmark runner
-- counter-search
-- cost tracking
-- evaluation report
-
-**Deliverable** — a comparison such as:
-
-| Metric | Baseline A | Baseline B | ResearchOS |
-| --- | --- | --- | --- |
-| Citation correctness | ... | ... | ... |
-| Unsupported claim rate | ... | ... | ... |
-| Source coverage | ... | ... | ... |
-| Contradiction recall | ... | ... | ... |
-| Cost | ... | ... | ... |
-
-**Do not claim ResearchOS is better unless these results support the claim.**
+hardbatch2 的最小计算量是 **3×60=180 条初始判断**，外加已预注册要求的全文预读和 fact card。当前人工工作量为 **20 条 claim 措辞审阅 + 60 条 gold 复核**，必要时表格专项另外计入。实际分钟数在首轮审阅时计量。v3.5 方案单独需要 **2×88** 个标注和分歧裁决，既有流程无需模型调用。若独立标注者暂时缺席，先完成备忘录、历史回放和产物验证，待补人审证据的评测项记为缺测。
 
 ---
 
 ## 32. First Pull Request
+
+Historical foundation plan.
 
 The first PR should remain intentionally small.
 
@@ -1444,6 +1433,8 @@ must pass. Tests should cover:
 ---
 
 ## 33. Second Pull Request
+
+Historical vertical-slice plan.
 
 The second PR should implement the **first meaningful vertical slice** using local fixtures.
 
@@ -1559,6 +1550,8 @@ and report:
 - source coverage
 - contradiction recall
 - cost
+
+当前阶段按两项验收。**备忘录可交付**要求 major claims 的证据定位可复查、覆盖度可计数、未决项与证据缺口清楚。**效果结论可发布**要求 P8 人工校准和同口径三方对比有对应证据。v3.6 执行 gate 只回答该批作答管道是否通过。P8 仍按报告级与引用级支持、反证或矛盾回收、成本等各自的测量范围登记，缺测保持显式。
 
 ---
 
