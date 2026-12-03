@@ -91,13 +91,19 @@ def test_deep_read_keeps_the_discovered_version_and_creates_no_second_work(db, t
 
 def test_unreadable_sources_are_named_failures_not_a_silent_skip(db, tmp_path):
     """Four fixture versions are DOI landing pages and one arXiv id 404s. None of
-    them may become "no evidence found" — each is a failure carrying its reason."""
+    them may become "no evidence found" — each *selected* source is a failure
+    carrying its reason.
+
+    Five verified versions cover four works: AutoDIR's ECCV record is a second
+    version of the same work, and only the readable/newest one is selected.
+    """
     with session_scope() as s:
         sup = Supervisor(s, providers=build_providers(["fixture"], fixture_dir=FIXTURES))
         run = sup.create_run(QUESTION)
         sup.run_source_discovery(run.id, limit=5, max_queries=1)
         versions = [v for v in SqlSourceVersionRepository(s).list_by_run(run.id) if v.verified]
         assert len(versions) == 5, "fixture shape changed; re-measure before editing asserts"
+        assert len({v.work_id for v in versions}) == 4
         result = sup.run_deep_read(
             run.id,
             [v.id for v in versions],
@@ -111,7 +117,13 @@ def test_unreadable_sources_are_named_failures_not_a_silent_skip(db, tmp_path):
             for e in events
             if e.event_type == EventType.FAILURE and (e.payload or {}).get("stage") == "fetch"
         ]
-        assert len(fetch_failures) == len(versions)         # each source, one reason
+        selected = next(
+            e.payload["selected"]
+            for e in events
+            if e.event_type == EventType.SOURCE_FETCHED and (e.payload or {}).get("summary")
+        )
+        assert selected == 4
+        assert len(fetch_failures) == selected              # each selected source, one reason
         assert result["status"] == RunStatus.FAILED.value   # nothing was read
         assert result["fetched"] == 0
         assert SqlRunRepository(s).get(run.id).budget.sources_deep_read == 0
@@ -155,3 +167,92 @@ def test_a_cached_second_read_makes_no_request(db, tmp_path):
         sup.run_deep_read(run.id, [target.id], cache_dir=tmp_path, reports_dir=tmp_path,
                           client=httpx.Client(transport=_handler(_TEXT, calls)), preview=False)
         assert len(calls) == 1
+
+
+def test_max_sources_zero_reads_nothing(db, tmp_path):
+    """An explicit cap of 0 must mean none.
+
+    `max_sources or default` read 0 as "unset", so a caller asking to read
+    nothing got a full read — and paid for it.
+    """
+    with session_scope() as s:
+        sup = Supervisor(s, providers=build_providers(["fixture"], fixture_dir=FIXTURES))
+        run = sup.create_run(QUESTION)
+        sup.run_source_discovery(run.id, limit=5, max_queries=1)
+        versions = [v for v in SqlSourceVersionRepository(s).list_by_run(run.id) if v.verified]
+        result = sup.run_deep_read(
+            run.id,
+            [v.id for v in versions],
+            max_sources=0,
+            cache_dir=tmp_path,
+            reports_dir=tmp_path,
+            client=httpx.Client(transport=_handler(_TEXT)),
+            preview=False,
+        )
+        assert result["fetched"] == 0
+        assert result["failed"] == 0
+        assert result["status"] == RunStatus.FAILED.value
+        assert SqlRunRepository(s).get(run.id).budget.sources_deep_read == 0
+        assert all(v.local_path is None for v in SqlSourceVersionRepository(s).list_by_run(run.id))
+
+
+def test_two_arxiv_versions_of_one_work_are_read_once_the_newest(db, tmp_path):
+    """v1 and v3 are two records, one paper. Reading both charges the cap twice
+    and lets the same paper's older text vote: only the newest is read."""
+    from research_os.domain.enums import SourceType
+    from research_os.domain.models import ResearchWork
+    from research_os.sources.discovery import dedupe_candidates
+    from research_os.sources.resolver import resolve_candidates
+    from research_os.storage.repositories import SqlSourceVersionRepository
+
+    candidates = [
+        _candidate(SourceType.ARXIV, version="1"),
+        _candidate(SourceType.ARXIV, version="3"),
+    ]
+    assert len(dedupe_candidates(candidates)) == 2
+    resolution = resolve_candidates(candidates)[0]
+    assert len(resolution.versions) == 2
+
+    calls: list[str] = []
+    with session_scope() as s:
+        sup = Supervisor(s)
+        run = sup.create_run(QUESTION)
+        work = ResearchWork(canonical_title=resolution.work.canonical_title, authors=[])
+        from research_os.storage.repositories import SqlWorkRepository
+
+        SqlWorkRepository(s).create(work)
+        repo = SqlSourceVersionRepository(s)
+        ids = []
+        for version in resolution.versions:
+            version.work_id = work.id
+            repo.create(version, run_id=run.id)
+            ids.append(version.id)
+        result = sup.run_deep_read(
+            run.id,
+            ids,
+            cache_dir=tmp_path,
+            reports_dir=tmp_path,
+            client=httpx.Client(transport=_handler(_TEXT, calls)),
+            preview=False,
+        )
+        assert result["fetched"] == 1
+        assert len(calls) == 1
+        assert calls[0].endswith("/pdf/2601.00001v3")
+        read = [v for v in repo.list_by_run(run.id) if v.local_path]
+        assert len(read) == 1 and read[0].version == "3"
+
+
+def _candidate(source_type, version: str):
+    from research_os.domain.models import SourceCandidate
+
+    return SourceCandidate(
+        provider="arxiv",
+        provider_rank=0,
+        title="Same Paper, Two Versions",
+        authors=["Alice A", "Bob B"],
+        year=2026,
+        arxiv_id="2601.00001",
+        arxiv_version=version,
+        url="https://arxiv.org/abs/2601.00001",
+        source_type=source_type,
+    )

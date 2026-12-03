@@ -37,7 +37,7 @@ python -m research_os.cli discover --question "你的研究问题" --limit 10
 python -m research_os.cli sources RUN_ID
 ```
 
-默认并发使用 arXiv / Crossref / OpenAlex；`RESEARCHOS_SEARCH_PROVIDERS` 可改顺序或只开部分。
+默认依次使用 arXiv / Crossref / OpenAlex（顺序循环，不是并发）；`RESEARCHOS_SEARCH_PROVIDERS` 可改顺序或只开部分。
 `--fixture tests/fixtures/source_candidates` 用录制候选离线复现。
 
 ### 一条命令：问题 → 检索 → 读全文 → memo（P2 收口）
@@ -48,7 +48,12 @@ python -m research_os.cli run --question "你的研究问题" --live --max-sourc
 
 `--live` 不新建 work，只读 discovery 刚核验过的那些版本；它与 `--source` 互斥
 （本地文件会为同一篇论文再建一个 work，把刚核验的身份作废）。需要联网与搜索 provider。
-`--max-sources` 缺省取 `RESEARCHOS_MAX_SOURCES_DEEP_READ`（默认 20），实际上限是本次 run 的剩余额度。
+`--max-sources` 缺省取 `RESEARCHOS_MAX_SOURCES_DEEP_READ`（默认 20），实际上限是本次 run 的剩余额度；
+显式给 `0` 表示一篇都不读。`--max-candidates` 限制本次 discovery **总共**保留多少候选
+（不是每个 provider 每句查询的页大小），缺省取 run 预算。
+
+一篇论文的 v1 与 v3 是同一个 work 的两个版本，各自保留版本号、地址与快照；读全文时默认只读
+最新可读的那一版，避免同一篇论文既占两次额度、又在证据里投两票。
 
 取全文只支持可标识定位的 PDF：arXiv id 或显式 `.pdf` URL。所以排序把**可读的版本排在前面**
 （有 arXiv 的先于只有 DOI 落地页的），否则上限一开就全落在读不到的官方版本上。

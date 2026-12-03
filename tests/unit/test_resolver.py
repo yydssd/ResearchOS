@@ -45,15 +45,34 @@ def test_arxiv_and_published_versions_merge_into_one_work():
     assert all(v.work_id == resolution.work.id for v in resolution.versions)
 
 
-def test_arxiv_version_bump_collapses_to_latest_version():
+def test_arxiv_version_bump_keeps_both_versions_of_one_work():
+    """A version bump is the same work, not the same version.
+
+    Folding v1 into v5 left one record carrying `version=5` and v1's URL, so
+    every quote from v1 pointed at a version it was never read from.
+    """
     v1 = AUTODIR_ARXIV.model_copy(deep=True)
     v1.arxiv_version = "1"
+    v1.url = "https://arxiv.org/abs/2310.10123"
+    v5 = AUTODIR_ARXIV.model_copy(deep=True)
+    v5.arxiv_version = "5"
+    v5.url = "https://arxiv.org/abs/2310.10123"
+    v5.pdf_url = "https://arxiv.org/pdf/2310.10123"
 
-    resolutions = resolve_candidates([v1, AUTODIR_ARXIV])
+    resolutions = resolve_candidates([v1, v5])
 
     assert len(resolutions) == 1
-    assert len(resolutions[0].versions) == 1
-    assert resolutions[0].versions[0].version == "5"
+    versions = resolutions[0].versions
+    assert len(versions) == 2
+    by_label = {v.version: v for v in versions}
+    assert set(by_label) == {"1", "5"}
+    # Each record points at its own version, not at "whatever is latest".
+    assert by_label["1"].url == "https://arxiv.org/abs/2310.10123v1"
+    assert by_label["5"].url == "https://arxiv.org/abs/2310.10123v5"
+    assert by_label["5"].pdf_url == "https://arxiv.org/pdf/2310.10123v5"
+    assert by_label["1"].pdf_url is None
+    # The newest version is the default display.
+    assert resolutions[0].canonical_version.version == "5"
 
 
 def test_same_doi_from_two_providers_merges_metadata():

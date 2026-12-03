@@ -22,6 +22,18 @@ def test_health_endpoint():
     assert body["app"] == "ResearchOS"
 
 
+def test_health_endpoint_does_not_echo_the_database_url(monkeypatch):
+    """A health route is reachable without credentials; a connection URL can
+    carry a password. It must report only that a database is configured."""
+    from research_os.config import settings
+
+    monkeypatch.setattr(settings, "database_url", "postgresql://user:secret@db.example/research")
+    body = TestClient(app).get("/health").json()
+    assert body["database"] == "configured"
+    assert "secret" not in str(body)
+    assert "postgresql" not in str(body)
+
+
 def test_markdown_loader_sections():
     pages = load_markdown(FIXTURES / "sample_paper.md")
     assert len(pages) >= 5

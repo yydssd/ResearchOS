@@ -66,3 +66,46 @@ def test_sources_endpoint_exposes_tiers_and_verification(tmp_path, monkeypatch):
 def test_sources_endpoint_returns_404_for_unknown_run(tmp_path, monkeypatch):
     _use_temp_db(tmp_path, monkeypatch)
     assert TestClient(app).get("/research/run_missing/sources").status_code == 404
+
+
+def test_discover_max_candidates_caps_the_total(tmp_path, monkeypatch, capsys):
+    """`--limit` is a page size per provider per query, so it could not express
+    "discover at most one". Without a total cap, asking for 1 returned 7 rows."""
+    _use_temp_db(tmp_path, monkeypatch)
+    assert main(["discover", "--question", QUESTION, "--fixture", str(FIXTURE_DIR),
+                 "--max-candidates", "1"]) == 0
+    out = capsys.readouterr().out
+    assert "candidates: 1" in out
+
+
+def test_discover_max_candidates_zero_discovers_nothing(tmp_path, monkeypatch, capsys):
+    _use_temp_db(tmp_path, monkeypatch)
+    assert main(["discover", "--question", QUESTION, "--fixture", str(FIXTURE_DIR),
+                 "--max-candidates", "0"]) == 1
+    captured = capsys.readouterr()
+    assert "candidates: 0" in captured.out
+    assert "candidate cap reached: kept 0 (cap 0)" in captured.err
+
+
+def test_post_status_matches_the_persisted_status(tmp_path, monkeypatch):
+    """POST used to answer CREATED for a run the slice had already completed,
+    so the create response and the follow-up GET disagreed."""
+    _use_temp_db(tmp_path, monkeypatch)
+    client = TestClient(app)
+    sample = Path(__file__).resolve().parents[1] / "fixtures" / "sample_paper.md"
+
+    ok = client.post(
+        "/research",
+        json={"question": QUESTION, "sources": [{"path": str(sample), "source_type": "markdown"}]},
+    )
+    assert ok.status_code == 200
+    assert ok.json()["status"] == "COMPLETED"
+    assert client.get(f"/research/{ok.json()['run_id']}").json()["status"] == "COMPLETED"
+
+    bad = client.post(
+        "/research",
+        json={"question": QUESTION, "sources": [{"path": str(tmp_path / "missing.md")}]},
+    )
+    assert bad.status_code == 200
+    assert bad.json()["status"] == "FAILED"
+    assert client.get(f"/research/{bad.json()['run_id']}").json()["status"] == "FAILED"

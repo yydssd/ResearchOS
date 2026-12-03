@@ -137,7 +137,13 @@ def pdf_url_for(version: SourceVersion) -> str | None:
         return version.pdf_url
     arxiv_id = version.arxiv_id or _arxiv_id_from_doi(version.doi)
     if arxiv_id:
-        return f"https://arxiv.org/pdf/{arxiv_id}"
+        # A version label belongs in the address: the bare route serves
+        # whatever is latest, so a v1 record would download v3's text and then
+        # store it under the v1 row.
+        label = (version.version or "").strip()
+        suffix = f"v{label}" if label.isdigit() else ""
+        base = _VERSION_SUFFIX.sub("", arxiv_id)
+        return f"https://arxiv.org/pdf/{base}{suffix}"
     if version.url and version.url.lower().endswith(".pdf"):
         return version.url
     return None
@@ -174,6 +180,7 @@ def _preview_name(url: str) -> str:
 
 
 _ARXIV_URL_RE = re.compile(r"arxiv\.org/(?:abs|pdf|html)/(?P<id>[^/?#]+)", re.IGNORECASE)
+_VERSION_SUFFIX = re.compile(r"v\d+$", re.IGNORECASE)
 
 
 def _arxiv_id_from_url(url: str | None) -> str | None:
@@ -205,7 +212,9 @@ def arxiv_html_url(version: SourceVersion) -> str | None:
     )
     if not arxiv_id:
         return None
-    return f"https://arxiv.org/html/{arxiv_id}"
+    label = (version.version or "").strip()
+    suffix = f"v{label}" if label.isdigit() else ""
+    return f"https://arxiv.org/html/{_VERSION_SUFFIX.sub('', arxiv_id)}{suffix}"
 
 
 def _alternate_urls(url: str) -> list[str]:

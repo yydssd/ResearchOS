@@ -135,6 +135,10 @@ def _deep_read_order(versions: list[SourceVersion]) -> list[SourceVersion]:
             0 if pdf_url_for(version) else 1,
             version.source_tier.value if version.source_tier else "zz",
             version.year or 0,
+            # Newest version first within one paper: two versions of the same
+            # work share every earlier key component, so without this the
+            # tie-break fell through to row id and could read v1 over v3.
+            -(int(version.version) if (version.version or "").isdigit() else 0),
             version.arxiv_id or version.doi or version.url or "",
             version.id,
         )
@@ -142,12 +146,29 @@ def _deep_read_order(versions: list[SourceVersion]) -> list[SourceVersion]:
     return sorted(versions, key=key)
 
 
+def _first_per_work(versions: list[SourceVersion]) -> list[SourceVersion]:
+    """Keep the first (highest-priority) version of each work."""
+    seen: set[str] = set()
+    kept: list[SourceVersion] = []
+    for version in versions:
+        if version.work_id in seen:
+            continue
+        seen.add(version.work_id)
+        kept.append(version)
+    return kept
+
+
 _NUMERIC_VALUE = re.compile(r"\d+(?:\.\d+)?\s*(?:dB|%)", re.IGNORECASE)
 _TABLE_FRAGMENT = re.compile(r"(?:Rows|Cols)\s*=|^\s*Method\b", re.IGNORECASE)
 
 
 def _source_identity(item: Any) -> str:
-    """Same rule as `resolver._version_key`: doi > arxiv > normalized title|year."""
+    """Work identity, deliberately version-free: doi > arxiv base > title|year.
+
+    This answers "is this the paper the claim came from", where any version of
+    the same paper counts as the paper. Version identity (for provenance) lives
+    in `resolver._version_key` and must not be reused here.
+    """
     doi = (getattr(item, "doi", None) or "").strip().lower()
     if doi:
         return f"doi:{doi}"
@@ -347,9 +368,15 @@ class Supervisor:
         limit: int = 15,
         max_queries: int = 2,
         fixture_dir: str | None = None,
+        max_candidates: int | None = None,
     ) -> dict[str, Any]:
         """Phase 2 (plan §14): question -> queries -> providers -> candidates
         -> canonical works + verified versions.
+
+        ``limit`` is a page size per provider per query; ``max_candidates`` is the
+        total retained across all calls and defaults to whatever is left of the
+        run's `max_sources_discovered` budget. Keeping the two separate is what
+        makes "discover at most N" expressible at all.
 
         The supervisor owns budget accounting (plan §26): every provider call is
         counted here, and a provider failure is persisted as a typed event
@@ -366,6 +393,8 @@ class Supervisor:
         self._transition(run, RunStatus.RESEARCHING, "discover")
         task = create_task(self._session, run.id, TaskType.DISCOVER_SOURCES, status=TaskStatus.RUNNING)
         queries = build_queries(question.question, max_queries=max_queries)
+        remaining_discovered = max(run.budget.max_sources_discovered - run.budget.sources_discovered, 0)
+        cap = remaining_discovered if max_candidates is None else min(max(max_candidates, 0), remaining_discovered)
 
         def before_search(provider_name: str, query: str) -> bool:
             """Count the call and stop the loop once the global budget is spent."""
@@ -392,10 +421,16 @@ class Supervisor:
             )
 
         outcome = collect_candidates(
-            providers, queries, limit, before_search=before_search, on_error=on_error
+            providers,
+            queries,
+            limit,
+            before_search=before_search,
+            on_error=on_error,
+            max_candidates=cap,
         )
-        # Running several queries through the same provider returns the same
-        # record more than once; dedupe before it inflates budget/coverage counts.
+        # Dedupe is idempotent: `collect_candidates` already applied the same key
+        # while enforcing the cap, and this pass keeps callers that build an
+        # outcome by hand on one definition of "the same record".
         candidates = dedupe_candidates(outcome.candidates)
 
         candidate_repo = SqlSourceCandidateRepository(self._session)
@@ -456,6 +491,8 @@ class Supervisor:
                 "queries": queries,
                 "providers": [p.name for p in providers],
                 "errors": outcome.errors,
+                "candidate_cap": outcome.candidate_cap,
+                "stopped_by_candidate_cap": outcome.stopped_by_candidate_cap,
             },
         )
 
@@ -486,6 +523,8 @@ class Supervisor:
             "unverified": unverified,
             "resolutions": resolutions,
             "errors": outcome.errors,
+            "candidate_cap": outcome.candidate_cap,
+            "stopped_by_candidate_cap": outcome.stopped_by_candidate_cap,
         }
 
     def run_vertical_slice(
@@ -878,8 +917,10 @@ class Supervisor:
 
         Consumes the versions discovery persisted — it never registers a new work,
         because a second work for the same paper destroys the identity the run just
-        verified. Sorted by tier then year then id so two runs over the same input
-        read the same sources in the same order.
+        verified. Readable sources first, then tier, then the newest version of
+        each work, so two runs over the same input read the same sources in the
+        same order. Only one version per work is read; the rest stay registered
+        with their own address and hash.
         """
         run = SqlRunRepository(self._session).get(run_id)
         if run is None:
@@ -891,12 +932,22 @@ class Supervisor:
         versions = [repo.get(vid) for vid in source_version_ids]
         versions = [v for v in versions if v is not None and v.verified]
         versions = _deep_read_order(versions)
+        # One version per work by default: once both v1 and v3 are registered,
+        # reading each would charge the cap twice for one paper and then let
+        # duplicate evidence from the same paper vote twice. The order already
+        # puts the newest readable version first, so keeping the first row of
+        # each work is the same decision as "display the latest".
+        versions_available = len(versions)
+        versions = _first_per_work(versions)
         # The cap is the *remaining* allowance, not the raw setting: a run that
-        # already read 20 sources must not read 20 more because a caller asked for
-        # 20. Zero remaining selects nothing and falls into the "no readable
+        # already read 20 sources must not read 20 more because a caller asked
+        # for 20. Zero remaining selects nothing and falls into the "no readable
         # sources" failure path at the bottom of this method.
         remaining = max(run.budget.max_sources_deep_read - run.budget.sources_deep_read, 0)
-        limit = min(max_sources or settings.max_sources_deep_read, remaining)
+        # `max_sources or default` read an explicit 0 as "unset", so a caller
+        # capping at zero got a full read instead of none.
+        cap = settings.max_sources_deep_read if max_sources is None else max(max_sources, 0)
+        limit = min(cap, remaining)
         selected = versions[:limit]
         if not selected:
             self._log(
@@ -971,7 +1022,15 @@ class Supervisor:
 
         self._log(
             run.id, EventType.SOURCE_FETCHED, f"fetched {fetched} of {len(selected)}",
-            {"fetched": fetched, "failed": failed, "selected": len(selected), "summary": True},
+            {
+                "fetched": fetched,
+                "failed": failed,
+                "selected": len(selected),
+                # Versions are not works: both numbers are needed to tell "one
+                # paper, two versions" from "one paper was dropped".
+                "versions_available": versions_available,
+                "summary": True,
+            },
         )
         if not chunks:
             self._transition(run, RunStatus.FAILED, "no readable sources")

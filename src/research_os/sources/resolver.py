@@ -8,6 +8,7 @@ provenance later. This module resolves candidates into works deterministically
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from research_os.domain.enums import SourceTier
@@ -52,7 +53,7 @@ class _Cluster:
 
 
 def resolve_candidates(candidates: list[SourceCandidate]) -> list[WorkResolution]:
-    """Group candidates into works, merge duplicate versions, assign tiers."""
+    """Group candidates into works; collapse only same-version duplicates."""
     clusters: list[_Cluster] = []
     ambiguous_ids: set[str] = set()
 
@@ -139,12 +140,51 @@ def _title_conflicts(candidate: SourceCandidate, clusters: list[_Cluster]) -> bo
 
 
 def _version_key(candidate: SourceCandidate) -> str:
-    """Identity of a *version* inside a work (not of the work itself)."""
+    """Identity of a *version* inside a work (not of the work itself).
+
+    The arXiv version label is part of the key. Folding v1 into v3 merges two
+    distinct records and then lets the survivor's fields (url, abstract, hash)
+    speak for both: measured on FReSH-IR, one work came back with
+    `version=3` and a `url` that pointed at v1. A version bump is the same
+    work, not the same version, so only candidates that describe the same
+    version may collapse.
+    """
     if candidate.doi:
-        return f"doi:{candidate.doi}"
+        return f"doi:{candidate.doi.strip().lower()}"
     if candidate.arxiv_id:
-        return f"arxiv:{candidate.arxiv_id}"
+        label = (candidate.arxiv_version or "").strip()
+        return f"arxiv:{candidate.arxiv_id.strip().lower()}#v{label or '?'}"
     return f"title:{normalize_title(candidate.title)}|{candidate.year or ''}"
+
+
+_ARXIV_VERSION_SUFFIX = re.compile(r"v\d+$")
+
+
+def _versioned_address(url: str | None, arxiv_id: str | None, label: str | None) -> str | None:
+    """Point an arXiv address at *this* version instead of at the latest one.
+
+    Providers hand back the version-free `abs`/`pdf` route while carrying the
+    version in a separate field; left alone, every version record would link to
+    whatever arXiv currently serves. Only a bare route is rewritten — a URL
+    that already names a different version is evidence of a provider conflict
+    and is kept as-is rather than silently corrected.
+    """
+    if not url or not arxiv_id or not (label or "").strip().isdigit():
+        return url
+    base = _ARXIV_VERSION_SUFFIX.sub("", arxiv_id.strip().lower())
+    lowered = url.lower()
+    for route in ("abs", "pdf"):
+        marker = f"arxiv.org/{route}/{base}"
+        start = lowered.find(marker)
+        if start < 0:
+            continue
+        end = start + len(marker)
+        tail = lowered[end:]
+        if tail in ("", "/", f"v{label}", f"v{label}.pdf"):
+            # Slice the original URL, not the lowered copy: a provider that
+            # spells the host differently must not have it rewritten.
+            return f"{url[:end]}v{label}"
+    return url
 
 
 def _first_non_empty(group: list[SourceCandidate], attribute: str):
@@ -162,26 +202,30 @@ def _max_arxiv_version(group: list[SourceCandidate]) -> str | None:
 
 def _build_version(group: list[SourceCandidate], ambiguous: bool) -> SourceVersion:
     # The most authoritative, most complete candidate supplies the descriptive
-    # fields; the others only fill gaps.
+    # fields; the others only fill gaps. Every candidate here describes the
+    # *same* version (see `_version_key`), so no field can be borrowed from a
+    # different version of the work.
     primary = max(
         group,
         key=lambda c: (_TIER_RANK[_candidate_tier(c)], len(c.authors), c.year or 0),
     )
     authors = max((c.authors for c in group), key=len, default=[])
     title = max((c.title for c in group if c.title), key=len, default="")
+    label = _max_arxiv_version(group)
+    arxiv_id = _first_non_empty(group, "arxiv_id")
 
     version = SourceVersion(
         work_id="",  # assigned once the work exists
         source_type=primary.source_type,
         title=title,
-        url=_first_non_empty(group, "url"),
+        url=_versioned_address(_first_non_empty(group, "url"), arxiv_id, label),
         authors=authors,
         year=_first_non_empty(group, "year"),
         venue=_first_non_empty(group, "venue"),
         doi=_first_non_empty(group, "doi"),
-        arxiv_id=_first_non_empty(group, "arxiv_id"),
-        version=_max_arxiv_version(group),
-        pdf_url=_first_non_empty(group, "pdf_url"),
+        arxiv_id=arxiv_id,
+        version=label,
+        pdf_url=_versioned_address(_first_non_empty(group, "pdf_url"), arxiv_id, label),
     )
     version.source_tier = assign_tier(
         version.source_type,

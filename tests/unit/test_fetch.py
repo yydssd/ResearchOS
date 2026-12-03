@@ -84,6 +84,17 @@ def test_arxiv_id_maps_to_its_pdf_url():
     assert pdf_url_for(_version()) == "https://arxiv.org/pdf/2409.19479"
 
 
+def test_a_version_label_reaches_both_readable_routes():
+    """The bare route serves whatever is latest. A v3 row that downloads the
+    latest text is only right by accident, and a v1 row never is."""
+    version = SourceVersion(
+        work_id="w1", source_type=SourceType.PDF, title="A paper",
+        arxiv_id="2409.19479", version="3",
+    )
+    assert pdf_url_for(version) == "https://arxiv.org/pdf/2409.19479v3"
+    assert arxiv_html_url(version) == "https://arxiv.org/html/2409.19479v3"
+
+
 def test_a_version_with_no_pdf_route_reports_none():
     """A DOI landing page is not a PDF. Returning a URL here would make the
     caller believe it can read the work."""

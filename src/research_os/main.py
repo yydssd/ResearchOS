@@ -37,8 +37,15 @@ class HealthResponse(BaseModel):
 
 @app.get("/health", response_model=HealthResponse)
 def health() -> HealthResponse:
-    """Liveness check: confirms the app and its configured database URL."""
-    return HealthResponse(status="ok", app=settings.app_name, database=settings.database_url)
+    """Liveness check.
+
+    The response deliberately says only *whether* a database is configured. A
+    full connection URL can carry a password, and a health endpoint is the one
+    route that is routinely reachable without any credential at all.
+    """
+    return HealthResponse(
+        status="ok", app=settings.app_name, database="configured" if settings.database_url else "unset"
+    )
 
 
 class SourceSpecIn(BaseModel):
@@ -61,16 +68,23 @@ class RunCreated(BaseModel):
 @app.post("/research", response_model=RunCreated)
 def create_research(req: ResearchRequest) -> RunCreated:
     """Create a research run; when local sources are provided, executes the
-    Week-1 vertical slice synchronously (question -> evidence -> claims -> memo)."""
+    Week-1 vertical slice synchronously (question -> evidence -> claims -> memo).
+
+    The status returned is the one the slice ended at, not the `CREATED` state
+    the run had before the call. Returning CREATED for a run that already
+    finished made the POST body and the follow-up GET disagree.
+    """
     with session_scope() as session:
         supervisor = Supervisor(session, method_describer=build_describer(settings))
         run = supervisor.create_run(question_text=req.question, domain=req.domain)
+        status = run.status.value
         if req.sources:
-            supervisor.run_vertical_slice(
+            result = supervisor.run_vertical_slice(
                 run_id=run.id,
                 sources=[(s.path, s.title or None, s.source_type) for s in req.sources],
             )
-        return RunCreated(run_id=run.id, status=run.status.value)
+            status = result["status"]
+        return RunCreated(run_id=run.id, status=status)
 
 
 @app.get("/research/{run_id}")

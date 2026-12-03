@@ -26,6 +26,14 @@ from research_os.sources.fetch import DEFAULT_HTML_CACHE, prune_html_cache
 from research_os.sources.providers import build_providers
 
 
+def _non_negative_int(value: str) -> int:
+    """argparse type for caps: 0 is meaningful ("none"), negatives are not."""
+    number = int(value)
+    if number < 0:
+        raise argparse.ArgumentTypeError(f"must be >= 0, got {number}")
+    return number
+
+
 def _cmd_run(args: argparse.Namespace) -> int:
     """Run the vertical slice on local sources, or the live chain (plan §14)."""
     # Both refusals happen before `init_db()`: a bad invocation must not create or
@@ -45,7 +53,13 @@ def _cmd_run(args: argparse.Namespace) -> int:
         supervisor = Supervisor(session, method_describer=build_describer(settings))
         run = supervisor.create_run(question_text=args.question, domain=args.domain)
         if args.live:
-            discovered = supervisor.run_source_discovery(run.id, max_queries=2)
+            # Only forward a cap the caller actually set: `None` means "the run's
+            # budget", and passing it explicitly would break callers that
+            # substitute their own discovery step.
+            discovery_kwargs: dict[str, int] = {"max_queries": 2}
+            if args.max_candidates is not None:
+                discovery_kwargs["max_candidates"] = args.max_candidates
+            discovered = supervisor.run_source_discovery(run.id, **discovery_kwargs)
             # Commit before the network gets a vote. Fetching takes minutes on a
             # slow link and a killed process used to roll the whole run back,
             # leaving no record of what was discovered (measured: zero versions).
@@ -96,11 +110,20 @@ def _cmd_discover(args: argparse.Namespace) -> int:
         supervisor = Supervisor(session, providers=providers)
         run = supervisor.create_run(question_text=args.question, domain=args.domain)
         result = supervisor.run_source_discovery(
-            run.id, limit=args.limit, max_queries=args.max_queries, fixture_dir=args.fixture
+            run.id,
+            limit=args.limit,
+            max_queries=args.max_queries,
+            fixture_dir=args.fixture,
+            max_candidates=args.max_candidates,
         )
         print(f"run_id:     {result['run_id']}")
         print(f"queries:    {' | '.join(result['queries'])}")
         print(f"candidates: {result['candidates']}")
+        if result["stopped_by_candidate_cap"]:
+            print(
+                f"candidate cap reached: kept {result['candidates']} (cap {result['candidate_cap']})",
+                file=sys.stderr,
+            )
         print(f"works:      {result['works']}")
         print(f"verified:   {result['verified']}  unverified: {result['unverified']}")
         for error in result["errors"]:
@@ -324,9 +347,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_run.add_argument(
         "--max-sources",
-        type=int,
+        type=_non_negative_int,
         default=None,
-        help="cap on sources read (default: settings.max_sources_deep_read)",
+        help="cap on sources read; 0 reads none (default: settings.max_sources_deep_read)",
+    )
+    p_run.add_argument(
+        "--max-candidates",
+        type=_non_negative_int,
+        default=None,
+        help="cap on candidates retained during --live discovery (default: run budget)",
     )
     p_run.set_defaults(func=_cmd_run)
 
@@ -338,6 +367,12 @@ def main(argv: list[str] | None = None) -> int:
     p_discover.add_argument("--question", required=True)
     p_discover.add_argument("--domain", default=None)
     p_discover.add_argument("--limit", type=int, default=15, help="results per provider per query")
+    p_discover.add_argument(
+        "--max-candidates",
+        type=_non_negative_int,
+        default=None,
+        help="cap on total candidates retained, across providers and queries (default: run budget)",
+    )
     p_discover.add_argument("--max-queries", type=int, default=2)
     p_discover.add_argument("--fixture", default=None, help="replay local candidate JSON instead of live APIs")
     p_discover.set_defaults(func=_cmd_discover)
