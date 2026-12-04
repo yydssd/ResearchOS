@@ -67,6 +67,29 @@ def test_explicit_no_gain_is_level(text):
     assert _direction(text) == "LEVEL"
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Our method does not outperform AdaIR on SIDD.",
+        "The variant fails to outperform the baseline on GoPro.",
+        "It is not better than Restormer on Rain100H.",
+        "The model doesn't beat the baseline on Urban100.",
+        "The model does not underperform the baseline on SIDD.",
+        "The model never outperforms the baseline on SIDD.",
+        "The model cannot outperform the baseline on SIDD.",
+    ],
+)
+def test_negated_comparison_is_level(text):
+    """`outperform` contains the improvement word the old rule matched, so a
+    sentence saying it does *not* outperform was labelled UP - the audit's
+    clearest direction error."""
+    assert _direction(text) == "LEVEL"
+
+
+def test_stated_inferiority_is_down():
+    assert _direction("The variant underperforms the baseline on SIDD.") == "DOWN"
+
+
 def test_negation_beats_the_word_it_negates():
     """`fails to improve` contains `improve`; LEVEL must win over UP."""
     assert _direction("The module fails to improve PSNR on Rain100H.") == "LEVEL"

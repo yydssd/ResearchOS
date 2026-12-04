@@ -65,11 +65,21 @@ _IMPROVE = re.compile(
 # `lowers`/`lowered` only: the adjective ("the lower layers") must not read as a
 # degradation verb, which is why the pattern is not a bare `lower\w*`.
 _DEGRADE = re.compile(
-    r"\b(degrades?|drops?|worse|hurts?|fails? on|lowers|lowered|lowering)\b", re.IGNORECASE
+    r"\b(degrades?|drops?|worse|hurts?|fails? on|lowers|lowered|lowering|"
+    r"underperform\w*|inferior to)\b",
+    re.IGNORECASE,
 )
+# `outperform` contains the improvement word itself, so a negated comparison
+# ("does not outperform") matched _IMPROVE and became UP. The audit's probe hit
+# exactly this. Negation must be recognized before the verb it negates.
 _NO_GAIN = re.compile(
     r"\b(no (?:clear |significant )?(?:gain|improvement|difference)|"
     r"fails? to improv\w*|does not improv\w*|without (?:any )?improvement|"
+    r"(?:(?:does|do|did|is|are|was|were|can|could|will|would|may|might)(?:n't|\s+not)|"
+    r"never|cannot|unable to|no longer)\s+"
+    r"(?:clearly\s+|significantly\s+|necessarily\s+)?(?:outperform|beat|surpass|exceed|improve|gain|better|underperform|lag)\w*|"
+    r"fails? to (?:outperform|beat|surpass|exceed|improve|gain)\w*|"
+    r"no better than|not better than|not as (?:good|fast|accurate) as|"
     r"on par with|comparable to|"
     r"unchanged|no change|(?:stays?|remains?|leaves?) (?:the )?(?:same|unchanged))\b",
     re.IGNORECASE,
