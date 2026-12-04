@@ -30,9 +30,11 @@ from research_os.research.scope import BlockScope, build_section_scopes
 
 # A sentence becomes a claim candidate when it asserts something measurable, or
 # when it hedges: speculation is a claim with no supporting evidence, and the memo
-# must show it as such rather than silently dropping it.
+# must show it as such rather than silently dropping it. Stems, not whole words:
+# "demonstrate" missed "demonstrating" and "improve" missed "improving", so a
+# result sentence written in the progressive tense never reached the ledger.
 _CLAIM_MARKERS = re.compile(
-    r"(improve|outperform|achieve|gain|reduc|increase|enable|demonstrate|show|report|reach|"
+    r"(improv|outperform|achiev|gain|reduc|increas|enabl|demonstrat|show|report|reach|"
     r"%|\bPSNR\b|\bSSIM\b|\berror\b|\baccuracy\b)",
     re.IGNORECASE,
 )

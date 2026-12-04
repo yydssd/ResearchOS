@@ -799,6 +799,23 @@ def report_metrics(
     return metrics
 
 
+def phrase_in_text(phrase: str, text: str) -> bool:
+    """True when `phrase` occurs in `text` under hyphen-tolerant matching.
+
+    PDF extraction leaves a hyphen where a word was split across a line
+    (`irrel- evant`, `denois- ing`) but keeps it for real compounds
+    (`multi-stage`). A single rule cannot tell the two apart without a
+    dictionary, so both readings are accepted: hyphen kept, and hyphen dropped
+    on both sides. Matching `irrelevant` against `irrel- evant` should not fail
+    because of a typesetting artifact.
+    """
+    wanted = normalize_match_text(phrase)
+    body = normalize_match_text(text)
+    if wanted in body:
+        return True
+    return wanted.replace("-", "") in body.replace("-", "")
+
+
 def citation_completeness(task: BenchmarkTask, graph: RunGraph) -> MetricValue:
     if not task.critical_facts:
         return MetricValue(
@@ -810,11 +827,10 @@ def citation_completeness(task: BenchmarkTask, graph: RunGraph) -> MetricValue:
     covered = 0
     details: list[dict[str, Any]] = []
     for fact in task.critical_facts:
-        phrases = [normalize_match_text(phrase) for phrase in fact.must_match]
         candidates = [
             claim
             for claim in graph.claims
-            if all(phrase in normalize_match_text(claim.text) for phrase in phrases)
+            if all(phrase_in_text(phrase, claim.text) for phrase in fact.must_match)
         ]
         if not candidates:
             details.append(

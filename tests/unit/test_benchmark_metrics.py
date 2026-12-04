@@ -14,6 +14,7 @@ from research_os.benchmark.metrics import (
     is_major_claim,
     method_acquisition_metric,
     normalize_match_text,
+    phrase_in_text,
     source_coverage,
     traceability,
     unsupported_claim_rate,
@@ -116,6 +117,16 @@ def _put_chunk(chunk: DocumentChunk) -> None:
 def test_normalize_match_text_repairs_linebreak_hyphen() -> None:
     assert normalize_match_text("cross-\n Degradation") == "cross-degradation"
     assert normalize_match_text("0.30\n dB") == "0.30 db"
+
+
+def test_phrase_matching_survives_pdf_word_split() -> None:
+    # A word split across a line keeps a hyphen the text does not want.
+    assert phrase_in_text("irrelevant experts", "bypass irrel- evant experts") is True
+    assert phrase_in_text("denoising", "including image deraining, deblurring, and denois- ing") is True
+    # A real compound must still match when written with its hyphen.
+    assert phrase_in_text("multi-stage architecture", "a multi-stage architecture") is True
+    # Dropping the hyphen must not turn a missing fact into a match.
+    assert phrase_in_text("synthesizes realistic", "we synthesize realistic noise") is False
 
 
 def test_major_claim_gate_matches_p7() -> None:
