@@ -36,7 +36,12 @@ from sqlalchemy.orm import Session
 from research_os.domain.enums import ClaimStatus, ConfidenceLabel, ContradictionType
 from research_os.domain.models import Claim, Evidence, MethodProfile, SourceVersion
 from research_os.reporting.artifacts import ClaimKind, classify_claim, is_report_eligible
-from research_os.reporting.memo import RunGraph, collect_run_graph
+from research_os.reporting.memo import (
+    RunGraph,
+    collect_run_graph,
+    has_table_facts,
+    render_table_answer,
+)
 
 _CONFIDENCE_RANK = {
     ConfidenceLabel.LOW: 1,
@@ -830,6 +835,11 @@ def render_briefing(briefing: Briefing, graph: RunGraph | None = None) -> str:
             "",
         ]
     )
+    # A table question ("is it faster and more accurate?") is answered by the
+    # cells, not by prose findings. Keep the same block the full memo prints, so
+    # the readable brief does not omit the one comparison the user asked for.
+    if graph is not None and has_table_facts(graph):
+        lines.extend(render_table_answer(graph))
     if briefing.findings:
         # The conclusion must name the claims it summarizes; otherwise the
         # reader has to guess which of the ledger's claims became the report.

@@ -253,6 +253,7 @@ def _cmd_brief(args: argparse.Namespace) -> int:
     from pathlib import Path
 
     from research_os.benchmark.tasks import load_task
+    from research_os.reporting.memo import collect_run_graph
 
     db_url = None
     if args.db:
@@ -267,7 +268,7 @@ def _cmd_brief(args: argparse.Namespace) -> int:
         text = (
             json.dumps(briefing.to_dict(), ensure_ascii=False, indent=2)
             if args.json
-            else render_briefing(briefing)
+            else render_briefing(briefing, graph=collect_run_graph(session, args.run_id))
         )
     if args.out:
         out_path = Path(args.out)

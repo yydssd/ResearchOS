@@ -954,7 +954,7 @@ class Supervisor:
         brief = build_briefing_from_run(self._session, run.id)
         if brief is not None:
             brief_path = out_dir / f"{run.id}.brief.md"
-            brief_path.write_text(render_briefing(brief), encoding="utf-8")
+            brief_path.write_text(render_briefing(brief, graph=graph), encoding="utf-8")
 
         self._transition(run, RunStatus.COMPLETED, "completed")
         self._log(

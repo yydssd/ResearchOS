@@ -427,7 +427,12 @@ def _choose_methods(
     return sorted(methods)[:2]
 
 
-def _render_table_answer(graph: RunGraph) -> list[str]:
+def has_table_facts(graph: RunGraph) -> bool:
+    """True when at least one parsed table cell can answer a comparison."""
+    return bool(_table_facts(graph))
+
+
+def render_table_answer(graph: RunGraph) -> list[str]:
     """Answer the question from table rows, or say explicitly that it cannot.
 
     The point is not to summarize the table: it is to state whether the requested
@@ -1198,7 +1203,7 @@ def render_memo(graph: RunGraph) -> str:
             "marked unsupported/uncertain."
         )
     lines.append("")
-    lines.extend(_render_table_answer(graph))
+    lines.extend(render_table_answer(graph))
     lines.append("# Scope and Search Strategy")
     lines.append("")
     lines.extend(_render_scope(graph))

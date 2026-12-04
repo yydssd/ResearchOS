@@ -48,6 +48,51 @@ def _graph(facts: list[QuantitativeEvidence], gaps: list[dict] | None = None) ->
     )
 
 
+def test_brief_prints_the_same_table_answer_as_the_memo():
+    """The readable brief, not just the audit memo, must answer a table question."""
+    from research_os.reporting.briefing import Briefing, render_briefing
+
+    facts = [
+        _fact("e-fresh", "FReSH-IR", "Runtime", 11.42, "ms"),
+        _fact("e-adair", "AdaIR†", "Runtime", 58.64, "ms", marker="†", footnote="From [18]."),
+    ]
+    graph = _graph(facts)
+    brief = Briefing(
+        run_id="run-test",
+        question_text=graph.question_text,
+        findings=(),
+        source_count=1,
+        claim_count=0,
+        supported_count=0,
+        unsupported_count=0,
+        evidence_count=0,
+        scope_text="local source",
+    )
+
+    text = render_briefing(brief, graph=graph)
+
+    assert "# Table Answer" in text
+    assert "FReSH-IR 11.42 ms vs AdaIR† 58.64 ms" in text
+
+
+def test_brief_omits_table_answer_when_no_table_was_parsed():
+    from research_os.reporting.briefing import Briefing, render_briefing
+
+    brief = Briefing(
+        run_id="run-test",
+        question_text="q",
+        findings=(),
+        source_count=1,
+        claim_count=0,
+        supported_count=0,
+        unsupported_count=0,
+        evidence_count=0,
+        scope_text="local source",
+    )
+
+    assert "# Table Answer" not in render_briefing(brief, graph=_graph([]))
+
+
 def test_table_answer_states_the_tradeoff_and_the_footnote():
     fresh = _evidence("e-fresh", "FReSH-IR | Runtime 11.42 ms | PSNR-Y 31.11 dB.")
     adair = _evidence("e-adair", "AdaIR† | Runtime 58.64 ms | PSNR-Y 31.58 dB.")
