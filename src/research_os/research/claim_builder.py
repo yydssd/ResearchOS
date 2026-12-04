@@ -33,8 +33,12 @@ from research_os.research.scope import BlockScope, build_section_scopes
 # must show it as such rather than silently dropping it. Stems, not whole words:
 # "demonstrate" missed "demonstrating" and "improve" missed "improving", so a
 # result sentence written in the progressive tense never reached the ledger.
+# Method verbs are here because a report that can only state results cannot say
+# what the paper proposed; without them "we introduce X" never becomes a claim
+# and every method fact fails coverage by construction.
 _CLAIM_MARKERS = re.compile(
     r"(improv|outperform|achiev|gain|reduc|increas|enabl|demonstrat|show|report|reach|"
+    r"introduc|propos|present|design|decoupl|formulat|leverag|learn|"
     r"%|\bPSNR\b|\bSSIM\b|\berror\b|\baccuracy\b)",
     re.IGNORECASE,
 )

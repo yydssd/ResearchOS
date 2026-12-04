@@ -43,7 +43,7 @@
       "statement": "It synthesizes realistic clean/noisy pairs for denoising in both RAW and sRGB spaces.",
       "source_key": "cycleisp",
       "must_match": [
-        "synthesizes realistic",
+        "realistic noisy image pairs",
         "RAW and sRGB"
       ],
       "loose_match": {
