@@ -157,6 +157,35 @@ def test_panel_names_the_model_when_all_three_report_the_same_one() -> None:
     assert "三者均为 `test-model`" in render_panel_markdown(payload)
 
 
+def test_panel_applies_human_anchors_only_to_matching_current_items() -> None:
+    payload = build_panel(
+        [_task("t1")],
+        {"t1": _card("t1", facts=2)},
+        {"t1": {"baseline_a": [_run("t1", "baseline_a", 1, 2, 3)], "baseline_b": []}},
+        support_labels={
+            "ROS:c1": "supported",
+            "ROS:c2": "partial",
+            "BA:c1": "supported",
+        },
+        support_anchors={"ROS:c2": "unsupported"},
+        support_profile="a_v6",
+    )
+
+    screening = payload["support_screening"]
+    assert screening["status"] == "HUMAN_ANCHORED_SCREENING"
+    assert screening["systems"]["researchos"]["strict_rate"] == 0.5
+    assert screening["systems"]["researchos"]["lenient_rate"] == 0.5
+    assert screening["human_anchors"]["n"] == 1
+    assert screening["human_anchors"]["disagreements"]["ROS:c2"] == {
+        "ai": "partial",
+        "human": "unsupported",
+    }
+    memo = render_panel_markdown(payload)
+    assert "AI 全文筛查 + 人工锚点" in memo
+    assert "人工锚点 1 条" in memo
+    assert "| 语义引用支持 | `NOT_MEASURED`" in memo
+
+
 def test_panel_keeps_support_screening_out_of_the_main_metric() -> None:
     payload = build_panel(
         [_task("t1")],

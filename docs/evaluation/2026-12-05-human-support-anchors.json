@@ -1,0 +1,16 @@
+{
+  "schema": "citation-support-human-anchors-v1",
+  "note": "Only prior user adjudications that can be matched to the current item by claim text and source. These override the AI label for those items; they are not a random sample and cannot be used to estimate population precision.",
+  "anchors": [
+    {
+      "item_id": "ROS:report:aioir_004:03",
+      "label": "unsupported",
+      "provenance": "HD-032 C08B; user-adjudicated 2026-11-24. Same claim: 0.69 dB over DeepUPE5 [100]; source footnote says the quantitative results in [100] are incorrect."
+    },
+    {
+      "item_id": "ROS:report:aioir_005:01",
+      "label": "partial",
+      "provenance": "HD-028/HD-032; user-adjudicated partial. Same claim: PSNR drops to 24.75 dB, omitting the 'reducing diffusion steps' setting."
+    }
+  ]
+}

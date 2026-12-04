@@ -23,8 +23,27 @@ _SCREENING_PREFIXES = {
 }
 
 
-def summarize_support_screening(labels: dict[str, str], *, profile: str = "") -> dict[str, Any]:
-    """Count full-text judge labels without upgrading them to a calibrated metric."""
+def summarize_support_screening(
+    labels: dict[str, str],
+    *,
+    profile: str = "",
+    anchors: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    """Count full-text judge labels without upgrading them to a calibrated metric.
+
+    Human anchors are prior user adjudications that map exactly to a current
+    item. They override the AI label for that item only; they are not a
+    population sample and do not make the rate a human-blind estimate.
+    """
+    raw = dict(labels)
+    anchors = anchors or {}
+    labels = dict(labels)
+    disagreements = {
+        item_id: {"ai": raw.get(item_id), "human": label}
+        for item_id, label in anchors.items()
+        if raw.get(item_id) != label
+    }
+    labels.update(anchors)
     buckets = {
         system: {"n": 0, "supported": 0, "partial": 0, "unsupported": 0, "unclear": 0, "other": 0}
         for system in _SCREENING_PREFIXES.values()
@@ -48,13 +67,19 @@ def summarize_support_screening(labels: dict[str, str], *, profile: str = "") ->
         bucket["strict_rate"] = round(strict, 4)
         bucket["lenient_rate"] = round(lenient, 4)
     return {
-        "status": "SCREENING_ONLY",
+        "status": "HUMAN_ANCHORED_SCREENING" if anchors else "SCREENING_ONLY",
         "profile": profile,
         "systems": buckets,
+        "human_anchors": {
+            "n": len(anchors),
+            "items": sorted(anchors),
+            "disagreements": disagreements,
+        },
         "unknown_item_ids": unknown,
         "note": (
-            "AI full-text judge labels; single model family, no independent human blind calibration. "
-            "Do not replace citation_support=NOT_MEASURED."
+            "AI full-text judge labels plus prior user adjudications for exactly matched items. "
+            "Single model family, no independent human blind sample; do not replace "
+            "citation_support=NOT_MEASURED."
         ),
     }
 
@@ -238,6 +263,7 @@ def build_panel(
     *,
     generated_from: dict[str, str] | None = None,
     support_labels: dict[str, str] | None = None,
+    support_anchors: dict[str, str] | None = None,
     support_profile: str = "",
 ) -> dict[str, Any]:
     rows = [
@@ -270,7 +296,11 @@ def build_panel(
         )
 
     screening = (
-        summarize_support_screening(support_labels, profile=support_profile)
+        summarize_support_screening(
+            support_labels,
+            profile=support_profile,
+            anchors=support_anchors,
+        )
         if support_labels
         else None
     )
@@ -332,7 +362,7 @@ def build_panel(
                 ),
             ],
             "not_comparable": [
-                "citation_support / citation correctness：主指标三者仍 NOT_MEASURED；独立筛查无真人校准",
+                "citation_support / citation correctness：主指标三者仍 NOT_MEASURED；只有少量人工锚点，没有 30 条盲标",
                 "contradiction recall：ResearchOS NOT_MEASURED；Baseline NOT_APPLICABLE",
                 (
                     f"cost：ResearchOS {ros['llm_calls']} calls / {ros['llm_total_tokens']:,} tokens / "
@@ -354,6 +384,16 @@ def build_panel(
             ],
         },
     }
+    if screening and screening.get("human_anchors", {}).get("n"):
+        anchors = screening["human_anchors"]
+        payload["verdict"]["readings"].insert(
+            1,
+            (
+                f"人工锚点 {anchors['n']} 条来自此前用户裁决，只覆盖能精确对上的当前 item；"
+                f"与 AI 标签分歧 {len(anchors['disagreements'])} 条。"
+                "这不是 30 条盲标，不能把筛查率升级为总体正确率。"
+            ),
+        )
     return payload
 
 
@@ -402,8 +442,14 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
                 f"{bucket['lenient_rate']:.1%} lenient）"
             )
 
+        anchor_n = screening.get("human_anchors", {}).get("n", 0)
+        screening_label = (
+            "语义引用支持（AI 全文筛查 + 人工锚点，`SCREENING_ONLY`）"
+            if anchor_n
+            else "语义引用支持（AI 全文筛查，`SCREENING_ONLY`）"
+        )
         lines.append(
-            "| 语义引用支持（AI 全文筛查，`SCREENING_ONLY`） | "
+            f"| {screening_label} | "
             f"{screen_cell('researchos')} | {screen_cell('baseline_a')} | {screen_cell('baseline_b')} |"
         )
     lines.extend([

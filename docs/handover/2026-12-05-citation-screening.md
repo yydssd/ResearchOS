@@ -34,7 +34,7 @@
 
 | 系统 | n | supported | partial | unsupported/unclear | strict | Wilson 95% CI |
 |---|---:|---:|---:|---:|---:|---|
-| ResearchOS | 60 | 58 | 2 | 0 | 96.7% | 88.6%–99.1% |
+| ResearchOS | 60 | 58 | 1 | 1 | 96.7% | 88.6%–99.1% |
 | Baseline A | 60 | 59 | 1 | 0 | 98.3% | 91.1%–99.7% |
 | Baseline B | 60 | 57 | 1 | 2 | 95.0% | 86.3%–98.3% |
 
@@ -43,7 +43,14 @@
 `ROS:report:aioir_004:03`（脚注否定 DeepUPE 数值）与
 `ROS:report:aioir_005:01`（claim 省略了 reducing diffusion steps 设定）。
 
-三个区间重叠，不能写成 ResearchOS 引用更正确。
+两条旧用户裁决能精确对到当前 item，已作为人工锚点接入：
+`aioir_004:03` 覆盖为 `unsupported`，`aioir_005:01` 保持 `partial`。
+因此 lenient 从 60/60 降到 59/60，strict 不变；状态为
+`HUMAN_ANCHORED_SCREENING`。
+
+旧 30 条真人盲标的原始文件不在当前工作区，且来自旧 175 条 claim，不能
+直接并入当前 180 条。把旧 30/30 全 supported 当总体估计会掩盖假支持率；
+主指标仍不升级。
 
 ## 产物
 
@@ -52,6 +59,10 @@
 - 原始响应：`reports/mvp5-support/fulltext-v2/raw_a_v6.jsonl`
 - 分组：`reports/mvp5-support/fulltext-v2/groups_manifest.json`
 - 入库摘要：`docs/evaluation/2026-12-04-mvp5-panel.md`
+- 人工锚点：`docs/evaluation/2026-12-05-human-support-anchors.json`
+- 当前 30 条盲审包（boundary-enriched，待用户标注）：
+  `reports/mvp5-support/citation-review/review_pack.md`、
+  `labels_template.json`；私钥 `private_key.json` 不展示给审阅者。
 
 ## 边界与下一步
 

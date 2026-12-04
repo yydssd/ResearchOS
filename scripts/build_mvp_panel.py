@@ -35,6 +35,10 @@ def _parse_args() -> argparse.Namespace:
         "--support-labels",
         help="optional labels_a_v6.json from judge_p1_support_fulltext.py; shown as SCREENING_ONLY",
     )
+    parser.add_argument(
+        "--human-anchors",
+        help="optional JSON with prior user adjudications keyed by current item_id",
+    )
     return parser.parse_args()
 
 
@@ -72,6 +76,21 @@ def main() -> int:
         print(f"missing baseline reports for: {empty}", file=sys.stderr)
         return 2
 
+    support = (
+        json.loads(Path(args.support_labels).read_text(encoding="utf-8"))
+        if args.support_labels
+        else {}
+    )
+    anchors_doc = (
+        json.loads(Path(args.human_anchors).read_text(encoding="utf-8"))
+        if args.human_anchors
+        else {}
+    )
+    anchors = {
+        row["item_id"]: row["label"]
+        for row in anchors_doc.get("anchors", [])
+        if row.get("item_id") and row.get("label")
+    }
     payload = build_panel(
         tasks,
         cards,
@@ -82,17 +101,11 @@ def main() -> int:
             "scorecard": str(scorecard_path),
             "panel_out": str(out_prefix),
             **({"support_labels": args.support_labels} if args.support_labels else {}),
+            **({"human_anchors": args.human_anchors} if args.human_anchors else {}),
         },
-        support_labels=(
-            json.loads(Path(args.support_labels).read_text(encoding="utf-8")).get("labels", {})
-            if args.support_labels
-            else None
-        ),
-        support_profile=(
-            json.loads(Path(args.support_labels).read_text(encoding="utf-8")).get("profile", "")
-            if args.support_labels
-            else ""
-        ),
+        support_labels=support.get("labels") or None,
+        support_anchors=anchors or None,
+        support_profile=support.get("profile", ""),
     )
     json_path = out_prefix.with_suffix(".json")
     md_path = out_prefix.with_suffix(".md")
