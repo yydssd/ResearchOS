@@ -432,24 +432,49 @@ def has_table_facts(graph: RunGraph) -> bool:
     return bool(_table_facts(graph))
 
 
-def has_question_table_answer(graph: RunGraph) -> bool:
-    """True when the question names a metric that at least two methods share.
-
-    The full memo always shows the table block; the brief only shows it when the
-    question actually asks for one of those metrics, otherwise every table-heavy
-    paper would carry an unrelated comparison.
-    """
+def question_asks_for_table(graph: RunGraph) -> bool:
+    """True when the question names a metric found in the tables, or asks for a
+    comparison. The memo uses this gate so an insufficient table answer is still
+    printed; the brief additionally requires two methods to compare."""
     if not has_table_facts(graph):
-        return False
+        # A table that exists but yielded no row still owes the reader the gap,
+        # but only when the question asked for a comparison. Otherwise the block
+        # would appear on every paper with an unparsed table.
+        return bool(graph.table_gaps) and bool(
+            re.search(
+                r"(?i)\b(?:compar\w*|better|faster|slower|outperform\w*|beat|versus|vs\.?)\b",
+                graph.question_text,
+            )
+        )
+    if re.search(
+        r"(?i)\b(?:compar\w*|better|faster|slower|outperform\w*|beat|versus|vs\.?)\b",
+        graph.question_text,
+    ):
+        return True
     question_tokens = _metric_tokens(graph.question_text)
     if not question_tokens:
         return False
-    # "Is A better than B?" names no metric but does ask for a comparison; in
-    # that case the memo's fallback (all comparable metrics) is the answer, so
-    # the brief may show it. "What method does the paper propose?" must not.
-    if re.search(r"(?i)\b(?:compar\w*|better|faster|slower|outperform\w*|beat|versus|vs\.?)\b", graph.question_text):
-        return True
     groups = _group_table_facts(_table_facts(graph))
+    return any(_metric_tokens(metric) & question_tokens for (_, metric) in groups)
+
+
+def has_question_table_answer(graph: RunGraph) -> bool:
+    """True when the question names a metric that at least two methods share.
+
+    The full memo shows the table block whenever the question asks for a table
+    metric (or a comparison); the brief only shows it when the question actually
+    asks for one of those metrics and there is something to compare, otherwise
+    every table-heavy paper would carry an unrelated comparison.
+    """
+    if not question_asks_for_table(graph):
+        return False
+    groups = _group_table_facts(_table_facts(graph))
+    if re.search(
+        r"(?i)\b(?:compar\w*|better|faster|slower|outperform\w*|beat|versus|vs\.?)\b",
+        graph.question_text,
+    ):
+        return any(len(methods) >= 2 for methods in groups.values())
+    question_tokens = _metric_tokens(graph.question_text)
     return any(
         _metric_tokens(metric) & question_tokens and len(methods) >= 2
         for (_, metric), methods in groups.items()
@@ -1228,7 +1253,11 @@ def render_memo(graph: RunGraph) -> str:
             "marked unsupported/uncertain."
         )
     lines.append("")
-    lines.extend(render_table_answer(graph))
+    # Same gate as the briefing: a method question on a table-heavy paper must
+    # not be answered with an unasked "the joint comparison does not hold".
+    # Parsed cells stay in Table Evidence either way.
+    if question_asks_for_table(graph):
+        lines.extend(render_table_answer(graph))
     lines.append("# Scope and Search Strategy")
     lines.append("")
     lines.extend(_render_scope(graph))

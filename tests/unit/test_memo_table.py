@@ -142,6 +142,21 @@ def test_brief_omits_table_answer_when_question_names_no_metric():
     assert "# Table Answer" not in render_briefing(brief, graph=graph)
 
 
+def test_memo_omits_table_answer_for_a_method_question_but_keeps_the_rows():
+    facts = [
+        _fact("e-fresh", "FReSH-IR", "Runtime", 11.42, "ms"),
+        _fact("e-adair", "AdaIR†", "Runtime", 58.64, "ms"),
+    ]
+    graph = _graph(facts)
+    graph.question_text = "What method does the paper propose?"
+
+    memo = render_memo(graph)
+
+    assert "# Table Answer" not in memo
+    assert "# Table Evidence" in memo
+    assert "11.42" in memo
+
+
 def test_table_answer_lines_cite_the_two_rows_they_compared():
     facts = [
         _fact("e-fresh", "FReSH-IR", "Runtime", 11.42, "ms"),
