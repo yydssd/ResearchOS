@@ -40,15 +40,16 @@ python -m research_os.cli sources RUN_ID
 默认依次使用 arXiv / Crossref / OpenAlex（顺序循环，不是并发）；`RESEARCHOS_SEARCH_PROVIDERS` 可改顺序或只开部分。
 `--fixture tests/fixtures/source_candidates` 用录制候选离线复现。
 
-### 一条命令：问题 → 检索 → 读全文 → memo + brief（P2 收口）
+### 一条命令：问题 → 检索 → 读全文 → memo + brief（MVP-1）
 
 ```powershell
-python -m research_os.cli run --question "你的研究问题" --live --max-sources 3
+python -m research_os.cli run --question "你的研究问题"
 ```
 
-`--live` 不新建 work，只读 discovery 刚核验过的那些版本；它与 `--source` 互斥
-（本地文件会为同一篇论文再建一个 work，把刚核验的身份作废）。需要联网与搜索 provider。
-中文问题不会去猜英文检索词：provider 查询只接受 ASCII 关键词，纯中文 `--live` 会直接拒绝，
+不给 `--source` 时默认走实时检索链（`--live` 仍可显式写，行为不变），这条命令就是 §36 的单命令入口。
+`--source` 改用本地文档；两者互斥（本地文件会为同一篇论文再建一个 work，把刚核验的身份作废）。
+实时链需要联网与搜索 provider，没配 provider 会在建 run 之前直接拒绝。
+中文问题不会去猜英文检索词：provider 查询只接受 ASCII 关键词，纯中文的实时检索会直接拒绝，
 请用 `--query "english keywords"` 提供检索词，或改用 `--source` 读本地论文。
 `--max-sources` 缺省取 `RESEARCHOS_MAX_SOURCES_DEEP_READ`（默认 20），实际上限是本次 run 的剩余额度；
 显式给 `0` 表示一篇都不读。`--max-candidates` 限制本次 discovery **总共**保留多少候选

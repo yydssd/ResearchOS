@@ -36,9 +36,15 @@ def _non_negative_int(value: str) -> int:
 
 
 def _cmd_run(args: argparse.Namespace) -> int:
-    """Run the vertical slice on local sources, or the live chain (plan §14)."""
-    # Both refusals happen before `init_db()`: a bad invocation must not create or
-    # replace a database, and the unit tests must not need one.
+    """One command for MVP-1: question -> discovery -> read -> memo (§36).
+
+    `--source` switches to the local slice; without it the live chain runs even
+    when `--live` is omitted, because the definition of done is a single
+    `research-os run --question "..."` with no other flag.
+    """
+    live = args.live or not args.source
+    # Every refusal happens before `init_db()`: a bad invocation must not create
+    # or replace a database, and the unit tests must not need one.
     if args.live and args.source:
         print(
             "--live and --source are mutually exclusive: the live path reads works "
@@ -46,10 +52,14 @@ def _cmd_run(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 2
-    if args.live and not settings.provider_names:
-        print("no search provider configured; set RESEARCHOS_SEARCH_PROVIDERS", file=sys.stderr)
+    if live and not settings.provider_names:
+        print(
+            "no search provider configured; set RESEARCHOS_SEARCH_PROVIDERS "
+            "or pass --source for a local paper",
+            file=sys.stderr,
+        )
         return 2
-    if args.live and not args.query and query_language_hint(args.question):
+    if live and not args.query and query_language_hint(args.question):
         print(
             "the question has no searchable ASCII key terms (Chinese is not tokenized here); "
             "pass --query 'english keywords' to search, or use --source for a local paper.",
@@ -60,7 +70,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     with session_scope() as session:
         supervisor = Supervisor(session, method_describer=build_describer(settings))
         run = supervisor.create_run(question_text=args.question, domain=args.domain)
-        if args.live:
+        if live:
             # Only forward a cap the caller actually set: `None` means "the run's
             # budget", and passing it explicitly would break callers that
             # substitute their own discovery step.
@@ -104,11 +114,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
             print(f"report: {result.get('report_path', '(none)')}")
             if result.get("brief_path"):
                 print(f"brief: {result['brief_path']}")
-            # A load failure must not look like success to a shell script. The
-            # created-only branch below keeps returning 0: no run was attempted.
+            # A load failure must not look like success to a shell script.
             return 0 if status == RunStatus.COMPLETED.value else 1
-        else:
-            print(f"run_id: {run.id} (created; pass --source to run the vertical slice)")
     return 0
 
 

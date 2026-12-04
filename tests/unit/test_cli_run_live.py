@@ -42,3 +42,17 @@ def test_live_without_a_provider_fails_loudly(capsys, monkeypatch):
     code = main(["run", "--question", "q", "--live"])
     assert code == 2
     assert "provider" in capsys.readouterr().err.lower()
+
+
+def test_question_alone_is_the_one_command_and_refuses_without_a_provider(capsys, monkeypatch):
+    """§36's command has no `--live`; without a provider it must refuse before
+    creating a run, not leave a CREATED row behind."""
+    calls: list[int] = []
+    monkeypatch.setattr(settings, "search_providers", "")
+    monkeypatch.setattr("research_os.cli.init_db", lambda: calls.append(1))
+
+    code = main(["run", "--question", "q"])
+
+    assert code == 2
+    assert "provider" in capsys.readouterr().err.lower()
+    assert calls == []
