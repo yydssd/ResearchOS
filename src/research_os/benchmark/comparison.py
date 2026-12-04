@@ -181,17 +181,19 @@ def _metric(scorecard: dict[str, Any], name: str) -> dict[str, Any]:
 def researchos_report_summary(scorecard: dict[str, Any]) -> dict[str, Any]:
     """Report-level values only; ledger size is kept separate from report claims.
 
-    `citation_completeness` is the metric Baseline A/B also reports, so it is
-    used as the primary fact coverage. `report_critical_fact_coverage` is the
-    selected-report subset and is kept as a secondary reading rather than
-    silently substituted for the same-named baseline metric.
+    `report_completeness` / `report_critical_fact_coverage` count facts covered by
+    the rendered report, which is the same scope as a Baseline report. The
+    ledger-wide `citation_completeness` is kept separately as `ledger_facts`; it
+    must not be compared to a Baseline report without saying so.
     """
     completeness = _metric(scorecard, "citation_completeness")
-    report_facts = _metric(scorecard, "report_critical_fact_coverage")
+    report_facts = _metric(scorecard, "report_completeness")
+    if str(report_facts.get("status")) != "MEASURED":
+        report_facts = _metric(scorecard, "report_critical_fact_coverage")
     strict = (
-        completeness
-        if str(completeness.get("status")) == "MEASURED"
-        else report_facts
+        report_facts
+        if str(report_facts.get("status")) == "MEASURED"
+        else completeness
     )
     loose = _metric(scorecard, "report_critical_fact_coverage_loose")
     sources = _metric(scorecard, "report_source_coverage")
@@ -214,9 +216,14 @@ def researchos_report_summary(scorecard: dict[str, Any]) -> dict[str, Any]:
             "note": strict.get("note", ""),
         },
         "report_strict_facts": {
-            "covered": int(report_facts.get("numerator") or 0),
-            "total": int(report_facts.get("denominator") or 0),
-            "note": report_facts.get("note", ""),
+            "covered": int(strict.get("numerator") or 0),
+            "total": int(strict.get("denominator") or 0),
+            "note": strict.get("note", ""),
+        },
+        "ledger_facts": {
+            "covered": int(completeness.get("numerator") or 0),
+            "total": int(completeness.get("denominator") or 0),
+            "note": completeness.get("note", ""),
         },
         "loose_facts": {
             "covered": int(loose.get("numerator") or 0),

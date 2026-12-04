@@ -64,6 +64,12 @@ def _task_row(
     }
 
 
+def _report_facts(row: dict[str, Any]) -> dict[str, Any]:
+    """Facts covered by the rendered report, not by the full claim ledger."""
+    researchos = row["researchos"]
+    return researchos.get("report_strict_facts") or researchos["strict_facts"]
+
+
 def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
     def total(section: str, key: str) -> int:
         return sum(int(row[section].get(key) or 0) for row in rows)
@@ -77,22 +83,23 @@ def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "status": "MEASURED" if rows and all(row["researchos"]["status"] == "MEASURED" for row in rows) else "NOT_MEASURED",
             "reports": len(rows),
             "claims": total("researchos", "report_claims"),
-            "facts": sum(row["researchos"]["strict_facts"]["covered"] for row in rows),
-            "fact_total": sum(row["researchos"]["strict_facts"]["total"] for row in rows),
-            "report_strict_facts": sum(
-                row["researchos"].get("report_strict_facts", {}).get("covered", 0) for row in rows
+            "facts": sum(_report_facts(row)["covered"] for row in rows),
+            "fact_total": sum(_report_facts(row)["total"] for row in rows),
+            "ledger_facts": sum(
+                (row["researchos"].get("ledger_facts") or row["researchos"]["strict_facts"])["covered"]
+                for row in rows
             ),
-            "report_strict_fact_total": sum(
-                row["researchos"].get("report_strict_facts", {}).get("total", 0) for row in rows
+            "ledger_fact_total": sum(
+                (row["researchos"].get("ledger_facts") or row["researchos"]["strict_facts"])["total"]
+                for row in rows
             ),
             "reports_with_2plus": sum(
-                1 for row in rows if row["researchos"]["strict_facts"]["covered"] >= 2
+                1 for row in rows if _report_facts(row)["covered"] >= 2
             ),
             "reports_with_all": sum(
                 1
                 for row in rows
-                if row["researchos"]["strict_facts"]["covered"]
-                == row["researchos"]["strict_facts"]["total"]
+                if _report_facts(row)["covered"] == _report_facts(row)["total"]
             ),
             "sources": sum(row["researchos"]["source_coverage"]["covered"] for row in rows),
             "source_total": sum(row["researchos"]["source_coverage"]["total"] for row in rows),
@@ -225,7 +232,7 @@ def build_panel(
         "aggregate": agg,
         "verdict": {
             "headline": (
-                "5 个任务上，ResearchOS 的严格事实覆盖为 "
+                "5 个任务上，ResearchOS 报告内的严格事实覆盖为 "
                 f"{ros['facts']}/{ros['fact_total']}（{pct(ros['facts'], ros['fact_total'])}），"
                 f"Baseline A 为 {a['facts']}/{a['fact_total']}（{pct(a['facts'], a['fact_total'])}），"
                 f"Baseline B 为 {b['facts']}/{b['fact_total']}（{pct(b['facts'], b['fact_total'])}）。"
@@ -233,6 +240,11 @@ def build_panel(
             ),
             "can_claim_researchos_better": False,
             "readings": [
+                (
+                    f"ResearchOS 账本覆盖为 {ros['ledger_facts']}/{ros['ledger_fact_total']}，"
+                    f"报告选中的 claim 覆盖为 {ros['facts']}/{ros['fact_total']}；"
+                    "panel 用后者与 Baseline 的报告对齐，账本覆盖不能当报告覆盖。"
+                ),
                 (
                     f"报告来源覆盖：ResearchOS {ros['sources']}/{ros['source_total']}；"
                     f"Baseline A {a['sources']}/{a['source_total']}；Baseline B {b['sources']}/{b['source_total']}。"
@@ -317,7 +329,7 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
         "|---|---|---|---|",
         f"| 报告实例 | {ros['reports']}（{task_count} 任务 ×1） | {a['reports']}（{task_count} 任务 ×{a_runs:g}） | {b['reports']}（{task_count} 任务 ×{b_runs:g}） |",
         f"| 报告 claim | {ros['claims']} | {a['claims']} | {b['claims']} |",
-        f"| 严格关键事实覆盖 | {ros['facts']}/{ros['fact_total']}（{pct(ros['facts'], ros['fact_total'])}） | {a['facts']}/{a['fact_total']}（{pct(a['facts'], a['fact_total'])}） | {b['facts']}/{b['fact_total']}（{pct(b['facts'], b['fact_total'])}） |",
+        f"| 报告内严格事实覆盖 | {ros['facts']}/{ros['fact_total']}（{pct(ros['facts'], ros['fact_total'])}） | {a['facts']}/{a['fact_total']}（{pct(a['facts'], a['fact_total'])}） | {b['facts']}/{b['fact_total']}（{pct(b['facts'], b['fact_total'])}） |",
         f"| 报告覆盖 ≥2/3 事实 | {ros['reports_with_2plus']}/{ros['reports']} | {a['reports_with_2plus']}/{a['reports']} | {b['reports_with_2plus']}/{b['reports']} |",
         f"| 报告覆盖 3/3 事实 | {ros['reports_with_all']}/{ros['reports']} | {a['reports_with_all']}/{a['reports']} | {b['reports_with_all']}/{b['reports']} |",
         f"| 报告来源覆盖 | {ros['sources']}/{ros['source_total']} | {a['sources']}/{a['source_total']} | {b['sources']}/{b['source_total']} |",
@@ -344,7 +356,7 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
             f"r{run['run_index']} {run['facts']}/{run['fact_total']}" for run in rb["runs"]
         )
         lines.append(
-            f"| {row['task_id']} | {r['strict_facts']['covered']}/{r['strict_facts']['total']} | "
+            f"| {row['task_id']} | {_report_facts(row)['covered']}/{_report_facts(row)['total']} | "
             f"{a_facts} | {b_facts} | "
             f"{r['source_coverage']['covered']}/{r['source_coverage']['total']} | "
             f"{ra['sources']}/{ra['source_total']} | {rb['sources']}/{rb['source_total']} |"

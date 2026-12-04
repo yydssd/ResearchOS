@@ -121,10 +121,9 @@ def test_panel_counts_are_per_report_and_keep_unknowns() -> None:
     assert "单份报告预算不同" in memo
 
 
-def test_panel_prefers_the_metric_baselines_also_report() -> None:
-    """ResearchOS has two fact metrics; Baseline only has `citation_completeness`.
-    The panel must not compare Baseline's completeness to the selected-report
-    subset and call the difference a coverage gap."""
+def test_panel_compares_reports_not_the_claim_ledger() -> None:
+    """ResearchOS reports cite only the selected 12 claims. Compare that report
+    coverage to Baseline reports, not the larger ledger-wide completeness."""
     payload = build_panel(
         [_task("t1")],
         {"t1": _card("t1", facts=2, completeness=3)},
@@ -132,8 +131,8 @@ def test_panel_prefers_the_metric_baselines_also_report() -> None:
     )
 
     ros = payload["aggregate"]["researchos"]
-    assert ros["facts"] == 3 and ros["fact_total"] == 3
-    assert ros["report_strict_facts"] == 2
+    assert ros["facts"] == 2 and ros["fact_total"] == 3
+    assert ros["ledger_facts"] == 3
 
 
 def test_panel_missing_baseline_is_not_zero_quality() -> None:
