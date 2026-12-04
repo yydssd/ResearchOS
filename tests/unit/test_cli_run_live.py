@@ -29,7 +29,7 @@ def test_local_run_with_no_loadable_source_returns_nonzero(tmp_path, monkeypatch
 def test_live_and_source_together_is_refused(capsys):
     """Mixing them builds a work twice for one paper. Refusing is cheaper than
     reconciling duplicates later."""
-    code = main(["run", "--question", "q", "--live", "--source", "x.md"])
+    code = main(["run", "--question", "Does it work?", "--live", "--source", "x.md"])
     assert code == 2
     assert "--live" in capsys.readouterr().err
 
@@ -39,7 +39,7 @@ def test_live_without_a_provider_fails_loudly(capsys, monkeypatch):
     # set inside a test would never reach it. Patch the object, and read the
     # check before `init_db()` so a refusal never touches a database file.
     monkeypatch.setattr(settings, "search_providers", "")
-    code = main(["run", "--question", "q", "--live"])
+    code = main(["run", "--question", "Does it work?", "--live"])
     assert code == 2
     assert "provider" in capsys.readouterr().err.lower()
 
@@ -51,8 +51,31 @@ def test_question_alone_is_the_one_command_and_refuses_without_a_provider(capsys
     monkeypatch.setattr(settings, "search_providers", "")
     monkeypatch.setattr("research_os.cli.init_db", lambda: calls.append(1))
 
-    code = main(["run", "--question", "q"])
+    code = main(["run", "--question", "Does it work?"])
 
     assert code == 2
     assert "provider" in capsys.readouterr().err.lower()
     assert calls == []
+
+
+def test_question_alone_with_a_provider_runs_discovery(monkeypatch, capsys):
+    """The no-flag command reaches the live discovery call, not just a generic
+    refusal: with a provider configured and discovery returning nothing, it
+    stops at 'nothing verified'."""
+    monkeypatch.setattr(settings, "search_providers", "arxiv")
+    monkeypatch.setattr("research_os.cli.init_db", lambda: init_db("sqlite:///:memory:"))
+    called: dict[str, str] = {}
+
+    def fake_discovery(self, run_id, **kwargs):
+        called["run_id"] = run_id
+        return {"queries": ["q"], "candidates": 0, "works": 0, "verified": 0}
+
+    monkeypatch.setattr(
+        "research_os.orchestration.supervisor.Supervisor.run_source_discovery", fake_discovery
+    )
+
+    code = main(["run", "--question", "Does it work?"])
+
+    assert code == 1
+    assert "nothing verified" in capsys.readouterr().err
+    assert called["run_id"]

@@ -39,7 +39,7 @@ from research_os.reporting.artifacts import ClaimKind, classify_claim, is_report
 from research_os.reporting.memo import (
     RunGraph,
     collect_run_graph,
-    has_table_facts,
+    has_question_table_answer,
     render_table_answer,
 )
 
@@ -838,7 +838,7 @@ def render_briefing(briefing: Briefing, graph: RunGraph | None = None) -> str:
     # A table question ("is it faster and more accurate?") is answered by the
     # cells, not by prose findings. Keep the same block the full memo prints, so
     # the readable brief does not omit the one comparison the user asked for.
-    if graph is not None and has_table_facts(graph):
+    if graph is not None and has_question_table_answer(graph):
         lines.extend(render_table_answer(graph))
     if briefing.findings:
         # The conclusion must name the claims it summarizes; otherwise the

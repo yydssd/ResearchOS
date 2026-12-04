@@ -432,6 +432,25 @@ def has_table_facts(graph: RunGraph) -> bool:
     return bool(_table_facts(graph))
 
 
+def has_question_table_answer(graph: RunGraph) -> bool:
+    """True when the question names a metric that at least two methods share.
+
+    The full memo always shows the table block; the brief only shows it when the
+    question actually asks for one of those metrics, otherwise every table-heavy
+    paper would carry an unrelated comparison.
+    """
+    if not has_table_facts(graph):
+        return False
+    question_tokens = _metric_tokens(graph.question_text)
+    if not question_tokens:
+        return False
+    groups = _group_table_facts(_table_facts(graph))
+    return any(
+        _metric_tokens(metric) & question_tokens and len(methods) >= 2
+        for (_, metric), methods in groups.items()
+    )
+
+
 def render_table_answer(graph: RunGraph) -> list[str]:
     """Answer the question from table rows, or say explicitly that it cannot.
 
@@ -526,6 +545,7 @@ def render_table_answer(graph: RunGraph) -> list[str]:
             f"- {table} · {metric}{where}：{winner} {_fact_number(win_fact)} vs "
             f"{loser} {_fact_number(lose_fact)}；{winner} {direction} {delta:g}"
             f"{(' ' + win_fact.unit) if win_fact.unit else ''}。"
+            f" _(evidence `{win_fact.evidence_id}`, `{lose_fact.evidence_id}`)_"
         )
 
     markers: dict[str, str] = {}

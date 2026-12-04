@@ -26,6 +26,12 @@ FReSH-IR 实测（`.holdout_cache/2609.02839.html`，问题
 - AdaIR†：The values for † methods are collected from [18].
 ```
 
+每条比较后面还带两行证据的 id（`e_8247442bf700`, `e_b5ba1c2ec49c`），
+可以回到 memo 的 Table Evidence 查到行列与来源。
+
+brief 只在**问题点名了某个指标、且至少两个方法在该指标上都有值**时输出 Table Answer；
+否则表格再全也不往简报里塞一段没人问的比较。完整 memo 仍然始终保留该块。
+
 之前有两处问题：
 
 1. **假缺口**：已经比较了 PSNR-Y，却又打印"问题中的 PSNR 没有两个方法的可比数值"。
@@ -43,6 +49,8 @@ FReSH-IR 实测（`.holdout_cache/2609.02839.html`，问题
   - `test_a_metric_the_question_asked_for_and_no_table_compares_is_listed_once`：SSIM 真缺，
     只报一次。
   - `test_brief_prints_the_same_table_answer_as_the_memo` / `..._omits_...`。
+  - `test_brief_omits_table_answer_when_question_names_no_metric`：问方法、不问指标时不输出。
+  - `test_table_answer_lines_cite_the_two_rows_they_compared`：比较行带两条证据 id。
 - `test_cli_run_live.py::test_question_alone_is_the_one_command_and_refuses_without_a_provider`：
   单命令默认 live，无 provider 时在建 run 前退出。
 - 相关套件：`test_memo_table`、`test_report_briefing`、`test_vertical_slice`、
