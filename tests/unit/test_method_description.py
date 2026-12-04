@@ -159,3 +159,69 @@ def test_a_kept_point_carries_the_char_range_of_its_quote():
 
     point = outcome.points[0]
     assert CHUNK_TEXT[point.char_start : point.char_end] == point.quote
+
+
+def _validate_in(text: str, quote: str, statement: str):
+    chunk = DocumentChunk(
+        id="chunk_0", source_version_id="sv_1", section="Method", chunk_index=0, text=text
+    )
+    return validate_description(
+        MethodDescriptionResponse(
+            points=[_draft(quote=quote, statement=statement, chunk_id="chunk_0")]
+        ),
+        [chunk],
+    )
+
+
+def test_a_statement_that_reverses_the_quote_is_dropped():
+    """The audit's L3 failure: quote says the encoder keeps high frequencies,
+    statement says it discards them. Every content word overlaps."""
+    text = "The encoder preserves high-frequency details."
+    outcome = _validate_in(
+        text, text, "The encoder discards high-frequency details."
+    )
+
+    assert outcome.points == []
+    assert outcome.reason == "METHOD_STATEMENT_UNSUPPORTED"
+
+
+def test_a_statement_that_negates_the_quote_is_dropped():
+    text = "The encoder preserves high-frequency details."
+    outcome = _validate_in(
+        text, text, "The encoder does not preserve high-frequency details."
+    )
+
+    assert outcome.points == []
+    assert outcome.reason == "METHOD_STATEMENT_UNSUPPORTED"
+
+
+def test_a_decimal_number_absent_from_the_quote_is_dropped():
+    text = "The encoder preserves high-frequency details."
+    outcome = _validate_in(
+        text, text, "The encoder preserves high-frequency details with a 0.47 dB gain."
+    )
+
+    assert outcome.points == []
+    assert outcome.reason == "METHOD_STATEMENT_UNSUPPORTED"
+
+
+def test_a_dataset_different_from_the_quote_is_dropped():
+    text = "The gating mechanism is evaluated on SIDD."
+    outcome = _validate_in(
+        text, text, "The gating mechanism is evaluated on GoPro."
+    )
+
+    assert outcome.points == []
+    assert outcome.reason == "METHOD_STATEMENT_UNSUPPORTED"
+
+
+def test_a_paraphrase_with_the_same_polarity_is_kept():
+    """The checks must not turn into a phrase matcher: retain/preserve is a
+    legitimate paraphrase, only a reversal is rejected."""
+    text = "The encoder preserves high-frequency details."
+    outcome = _validate_in(
+        text, text, "The encoder retains high-frequency details."
+    )
+
+    assert len(outcome.points) == 1
+    assert outcome.reason is None

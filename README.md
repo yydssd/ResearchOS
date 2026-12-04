@@ -176,7 +176,7 @@ reports/           生成的 Markdown memo
 - `research/conditions.py` — 六类实验条件抽取（backbone / degradation / baseline / training / scale / protocol）
 - `research/patterns.py` — 方法获取的命名构式、组件词表与 L4 正则（一处集中，避免读者漂移）
 - `research/methods.py` — L1/L2/L4 确定性抽取与 `missing_layers`
-- `research/method_description.py` — L3 的四道防线（quote 可定位 / 陈述有据 / schema / 预算）
+- `research/method_description.py` — L3 的四道防线（quote 可定位 / 陈述有据：词重叠 + 否定、方向反转、小数数值、数据集一致性）；不再只看词重叠
 - `llm/describer.py`、`llm/recorded.py` — 同步描述器与录制回放 provider（键 = 去 id 的 prompt 摘要）
 - `research/claims.py` — 主张 identity、四值方向与支撑性判定
 - `research/contradiction.py` — 候选配对、级联判定、评估器协议

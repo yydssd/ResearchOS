@@ -19,6 +19,7 @@ from dataclasses import dataclass
 
 from research_os.domain.models import DocumentChunk, MethodPoint
 from research_os.llm.base import MethodDescriptionResponse
+from research_os.research.lexicon import DATASETS
 
 _ASPECTS = frozenset({"goal", "mechanism", "why_it_works", "io"})
 _MAX_STATEMENT = 200
@@ -56,6 +57,76 @@ def _content_words(text: str) -> set[str]:
         for word in _WORD.findall(text.lower())
         if len(word) > 2 and word not in _STOPWORDS and word not in _ASPECT_WORDS
     }
+
+
+_NEGATION = re.compile(
+    r"\b(?:not|no|never|without|cannot|can't|doesn't|isn't|aren't|won't|"
+    r"fail(?:s|ed)? to)\b",
+    re.IGNORECASE,
+)
+# Reversing one of these pairs is not paraphrase: "keeps high frequencies" and
+# "discards high frequencies" share every content word and still disagree.
+_ANTONYM_PAIRS = (
+    (
+        re.compile(r"\b(?:preserv|retain|keep|maintain)\w*\b", re.IGNORECASE),
+        re.compile(r"\b(?:discard|drop|remov|eliminat|lose)\w*\b", re.IGNORECASE),
+    ),
+    (
+        re.compile(r"\b(?:increas|rais|augment)\w*\b", re.IGNORECASE),
+        re.compile(r"\b(?:decreas|reduc|lower|shrink)\w*\b", re.IGNORECASE),
+    ),
+    (
+        re.compile(r"\b(?:improv|enhanc|boost)\w*\b", re.IGNORECASE),
+        re.compile(r"\b(?:degrad|worsen|hurt)\w*\b", re.IGNORECASE),
+    ),
+    (
+        re.compile(r"\b(?:before|earlier)\b", re.IGNORECASE),
+        re.compile(r"\b(?:after|later)\b", re.IGNORECASE),
+    ),
+    (
+        re.compile(r"\b(?:fixed|frozen)\b", re.IGNORECASE),
+        re.compile(r"\b(?:learnable|trainable|fine-tun\w*)\b", re.IGNORECASE),
+    ),
+)
+_DECIMAL = re.compile(r"\b\d+\.\d+\b")
+_DATASET_NAMES = {name.lower(): name for name in DATASETS}
+
+
+def _datasets(text: str) -> set[str]:
+    low = text.lower()
+    return {display for name, display in _DATASET_NAMES.items() if name in low}
+
+
+def _support_violation(statement: str, quote: str) -> bool:
+    """Cheap checks that word overlap cannot see: polarity, direction, numbers, dataset.
+
+    This is not a semantic judge. It is the set of contradictions that a token
+    overlap score reliably gets wrong, so a point that trips one is recorded as
+    unsupported instead of being shown as if the quote had said it.
+    """
+    statement_negation = bool(_NEGATION.search(statement))
+    quote_negation = bool(_NEGATION.search(quote))
+    if statement_negation != quote_negation:
+        return True
+
+    for positive, negative in _ANTONYM_PAIRS:
+        if positive.search(statement) and negative.search(quote):
+            if not negative.search(statement):
+                return True
+        if negative.search(statement) and positive.search(quote):
+            if not positive.search(statement):
+                return True
+
+    quote_numbers = {float(value) for value in _DECIMAL.findall(quote)}
+    statement_numbers = {float(value) for value in _DECIMAL.findall(statement)}
+    if statement_numbers - quote_numbers:
+        return True
+
+    statement_datasets = _datasets(statement)
+    quote_datasets = _datasets(quote)
+    if statement_datasets and quote_datasets and not statement_datasets <= quote_datasets:
+        return True
+    return False
 
 
 _SENTENCE_END = ".!?:;"
@@ -123,6 +194,9 @@ def validate_description(
         # accompanied by it.
         shared = _content_words(draft.statement) & _content_words(draft.quote)
         if len(shared) < _MIN_SHARED_WORDS:
+            reason = reason or "METHOD_STATEMENT_UNSUPPORTED"
+            continue
+        if _support_violation(draft.statement, draft.quote):
             reason = reason or "METHOD_STATEMENT_UNSUPPORTED"
             continue
         span = _span(draft.quote, chunk.text)
