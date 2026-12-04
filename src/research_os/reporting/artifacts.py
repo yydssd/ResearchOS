@@ -34,6 +34,8 @@ class ClaimKind(StrEnum):
     FIGURE_CAPTION = "figure_caption"
     EQUATION = "equation"
     FRONT_MATTER = "front_matter"
+    META = "meta"
+    REFERENCE = "reference"
     TRUNCATED = "truncated"
 
 
@@ -62,8 +64,7 @@ _TABLE_HINT = re.compile(
     r"\bMethod\s+Source\b|"
     r"\bType\s+Method\s+Venue\b|"
     r"\bMethod\s+Venue\b|"
-    r"\bTABLE\s+(?:[IVX]+|\d+)\b|"
-    r"\bTable\s+\d+|"
+    r"^Table\s+(?:[IVX]+|\d+)\s*[.:]|"
     r"\bPSNR\s*\([^)]{0,8}\)|"
     r"\bPSNR\S*\s*(?:SSIM|LPIPS)|"
     r"\bSample\s+\d+\s+Reference|"
@@ -80,6 +81,13 @@ _TRUNCATED_START = re.compile(
     r"\(|,|;|:|And\s|But\s|While\s|Although\s|Whereas\s|However\s|Thus\s|Therefore\s)"
 )
 _TRUNCATED_END = re.compile(r"(?i)(?:vs\.|Fig\.|Tab\.|Table\s+\d+\.|\.\.\.)\s*$")
+# PDF text extraction glues the running head, page number and section heading to
+# the first sentence: "Real-time UDC ... Smartphones 7 Loss function The model...".
+# It is a location artifact, not a statement.
+_RUNNING_HEADER = re.compile(
+    r"(?i)^.{15,100}?\s+\d{1,3}\s+(?:Method|Loss|Experiments?|Results?|Discussion|"
+    r"Conclusions?|Introduction|Related|Implementation|Ablation|Evaluation|Datasets?)\b"
+)
 _NUMERIC_TOKEN = re.compile(r"\b\d+(?:\.\d+)?\b")
 _METHOD_HINT = re.compile(r"(?i)\b(?:we propose|we introduce|our method|our approach|architecture|framework)\b")
 _RESULT_VERB = re.compile(
@@ -107,6 +115,75 @@ _FRONT_MATTER = re.compile(
 _MATH_SYMBOL = re.compile(r"[µσθϵλαβγπΔ∇∑∫√≤≥≈ˆ]")
 _EQUATION_NUMBER = re.compile(r"\(\d{1,2}\)\s*(?:,|and\b|where\b|$)")
 _SUBSCRIPT_VARIABLE = re.compile(r"\b[A-Za-z][A-Za-z]?[−-]\d\b")
+# A table flattened into one "sentence" still carries its header separators and
+# result-table glyphs. The FReSH live run promoted a 575-char runtime table into
+# a finding because every number made it look quantitative.
+_TABLE_DUMP = re.compile(
+    r"(?i)(?:\b(?:runtime|method|flops?|params?|psnr|ssim)\b[^\n]{0,40}[↑↓✗✓]|"
+    r"[↑↓✗✓][^\n]{0,30}\b(?:psnr|ssim|flops?|params?|phone)\b)"
+)
+# A claim that announces where something will be shown, or that a metric is
+# "reported for" a dataset, is paper scaffolding, not a result. It reads like a
+# finding because it is a full sentence.
+_META_CLAIM = re.compile(
+    r"(?i)(?:"
+    r"^as we (?:will )?(?:show|prove|describe|present)\b|"
+    r"^in (?:the )?(?:next|following) section\b|"
+    r"\b(?:results?|numbers?|metrics?) (?:are|were) (?:reported|summarized|shown) (?:for|in)\b|"
+    r"\bwe (?:will )?(?:show|prove) (?:in|that)\b|"
+    r"^we (?:also )?(?:show|present|provide) (?:the )?(?:performance|results|comparison|benchmark)\b"
+    r")"
+)
+# Reference-list rows are prose-shaped and cite venues; they are not findings.
+_REFERENCE = re.compile(
+    r"(?i)(?:"
+    r"\bIn:\s*(?:Proceedings|Proc\.|IEEE|ACM|Springer|Advances)\b|"
+    r"^[A-Z][A-Za-z\-]+,\s+[A-Z]\.\s*[A-Z]?\.?|"
+    r"\bet al\.,?\s+(?:19|20)\d{2}\b"
+    r")"
+)
+# Framing sentences and training hyperparameters are true statements, but they
+# rarely answer a research question. They stay in the ledger; the selector only
+# stops them from crowding out results when the question did not ask for them.
+_GENERIC_BACKGROUND = re.compile(
+    r"(?i)^(?:(?:however|but|yet),?\s+)?(?:in recent years|deep\s+learn-?\s*ing methods|"
+    r"learning-based methods|these methods|most proposed solutions|"
+    r"many (?:existing|previous)|image restoration has|with the rapid development)"
+)
+_HYPERPARAMETER = re.compile(
+    r"(?i)\b(?:learning rate|batch size|epochs?|optimizer|weight decay|"
+    r"momentum|warm-?up|training schedule|training set|data augmentation)\b"
+)
+_METHOD_INTENT = re.compile(
+    r"(?i)(?:(?:what|which)\s+(?:method|approach|architecture|model)\b|"
+    r"how (?:does|do) .{0,60}\b(?:work|operate|designed)\b|"
+    r"what (?:does|do) .{0,40}\bpropose\b)"
+)
+_PROPOSAL = re.compile(
+    r"(?i)^(?:(?:in this (?:paper|work),?\s+)?we (?:propose|introduce|present|design|develop)|"
+    r"our (?:method|approach|model|network|framework) (?:is|consists|uses|employs|adopts))"
+)
+_QUESTION_STOPWORDS = frozenset(
+    "a an the this that these those it its they them their we our you your "
+    "is are was were be been being do does did can could would should may might "
+    "will shall has have had not no but if then there here about into over under "
+    "between among as also more most less least much many such same other others "
+    "of on in for and or to with by at from than vs versus what which how why "
+    "when where who whom whose using used use based paper papers method methods "
+    "approach approaches propose proposed proposes report reports reported show "
+    "shows shown result results".split()
+)
+_METRIC_SYNONYMS = {
+    "runtime": ("runtime", "faster", "fast", "speed", "latency", "time", "second", "seconds", "ms", "real-time"),
+    "lightweight": (
+        "lightweight", "compact", "smaller", "size", "parameter", "parameters",
+        "params", "flops", "efficient", "efficiency",
+    ),
+    "accuracy": ("psnr", "ssim", "accuracy", "quality", "performance"),
+}
+_METRIC_TERMS = frozenset(
+    term for group in _METRIC_SYNONYMS.values() for term in group
+)
 
 
 def _looks_like_equation(text: str) -> bool:
@@ -154,10 +231,16 @@ def classify_claim(text: str) -> ClaimKind:
     if _FRONT_MATTER.search(compact):
         return ClaimKind.FRONT_MATTER
 
+    if _REFERENCE.search(compact):
+        return ClaimKind.REFERENCE
+
     # A sentence that starts mid-thought is a fragment even when it contains
     # "Fig." later; classify this before the figure pattern so the reason is
     # "truncated", not "figure".
     if _TRUNCATED_START.search(compact) or _LOWERCASE_START.search(compact) or _TRUNCATED_END.search(compact):
+        return ClaimKind.TRUNCATED
+
+    if _RUNNING_HEADER.search(compact):
         return ClaimKind.TRUNCATED
 
     if _FIGURE_HINT.search(compact):
@@ -166,8 +249,19 @@ def classify_claim(text: str) -> ClaimKind:
     if _TABLE_HINT.search(compact):
         return ClaimKind.TABLE_FRAGMENT
 
+    if _TABLE_DUMP.search(compact):
+        return ClaimKind.TABLE_FRAGMENT
+
     if _looks_like_equation(compact):
         return ClaimKind.EQUATION
+
+    # A long block with result-table density is a flattened table even when the
+    # header words were lost: prose with a dozen numbers spans several sentences.
+    if len(compact) > 240 and len(_NUMERIC_TOKEN.findall(compact)) >= 12:
+        return ClaimKind.TABLE_FRAGMENT
+
+    if _META_CLAIM.search(compact):
+        return ClaimKind.META
 
     # Dense numeric rows without table labels are still table-like.  Five
     # numeric tokens in a short span is already a row, not a sentence.
@@ -232,6 +326,73 @@ def build_claim_ledger(graph: RunGraph) -> dict:
     }
 
 
+def _question_terms(question: str) -> set[str]:
+    """Content words the question actually asks about, plus metric synonyms.
+
+    Section labels are missing for PDF sources, so the twelve-slot memo cannot
+    rank by "results section" alone; it ranked a learning-rate sentence above
+    "our compact model is x5 faster". Matching the question is the signal that
+    survives both HTML and PDF.
+    """
+    lower = (question or "").lower()
+    terms = {
+        token
+        for token in re.findall(r"[a-z][a-z0-9\-]{2,}", lower)
+        if token not in _QUESTION_STOPWORDS
+    }
+    for key, synonyms in _METRIC_SYNONYMS.items():
+        if key in lower or any(synonym in lower for synonym in synonyms):
+            terms.update(synonyms)
+    return terms
+
+
+def _term_present(term: str, text: str) -> bool:
+    return re.search(rf"\b{re.escape(term)}", text) is not None
+
+
+def _question_scores(graph: RunGraph) -> dict[str, int]:
+    """A small relevance score, with question-wide terms discounted.
+
+    "image restoration" appears in most claims of an image-restoration paper and
+    carries no selection signal; "runtime" or "faster" does. A term present in
+    more than half the eligible claims is therefore ignored.
+    """
+    terms = _question_terms(graph.question_text)
+    eligible = [claim for claim in graph.claims if is_report_eligible(claim)]
+    if not eligible:
+        return {}
+    total = len(eligible)
+    document_frequency = {
+        term: sum(1 for claim in eligible if _term_present(term, claim.text.lower()))
+        for term in terms
+    }
+    cutoff = max(2, int(total * 0.5))
+    informative = {
+        term
+        for term, frequency in document_frequency.items()
+        if 0 < frequency <= cutoff
+    }
+    scores: dict[str, int] = {}
+    method_intent = bool(_METHOD_INTENT.search(graph.question_text or ""))
+    for claim in eligible:
+        text = claim.text.lower()
+        score = sum(
+            2 if term in _METRIC_TERMS else 1
+            for term in informative
+            if _term_present(term, text)
+        )
+        if method_intent and classify_claim(claim.text) == ClaimKind.METHOD:
+            score += 4
+            if _PROPOSAL.search(text):
+                score += 3
+        if _GENERIC_BACKGROUND.search(text):
+            score -= 8
+        if _HYPERPARAMETER.search(text):
+            score -= 2
+        scores[claim.id] = max(score, -2)
+    return scores
+
+
 def _section_rank(graph: RunGraph, claim: Claim) -> int:
     """Where the supporting sentence sits: results before summary before framing.
 
@@ -249,14 +410,21 @@ def _section_rank(graph: RunGraph, claim: Claim) -> int:
     return 2
 
 
-def _priority(graph: RunGraph, claim: Claim) -> tuple[int, int, int, str]:
+def _priority(
+    graph: RunGraph,
+    claim: Claim,
+    *,
+    question_scores: dict[str, int] | None = None,
+) -> tuple[int, int, int, int, str]:
     kind = classify_claim(claim.text)
     order = {
         ClaimKind.FINDING: 0,
         ClaimKind.QUANTITATIVE: 1,
         ClaimKind.METHOD: 2,
     }
+    relevance = (question_scores or {}).get(claim.id, 0)
     return (
+        -relevance,
         _section_rank(graph, claim),
         0 if _RESULT_VERB.search(claim.text) else 1,
         order.get(kind, 3),
@@ -264,7 +432,12 @@ def _priority(graph: RunGraph, claim: Claim) -> tuple[int, int, int, str]:
     )
 
 
-def _fact_matching_claims(graph: RunGraph, task) -> list[Claim]:
+def _fact_matching_claims(
+    graph: RunGraph,
+    task,
+    *,
+    question_scores: dict[str, int] | None = None,
+) -> list[Claim]:
     """One eligible claim per critical fact, in task order.
 
     The report should not miss a declared critical fact merely because a
@@ -281,7 +454,11 @@ def _fact_matching_claims(graph: RunGraph, task) -> list[Claim]:
             and all(phrase in " ".join(claim.text.lower().split()) for phrase in phrases)
         ]
         if candidates:
-            candidates.sort(key=lambda claim: _priority(graph, claim))
+            candidates.sort(
+                key=lambda claim: _priority(
+                    graph, claim, question_scores=question_scores
+                )
+            )
             selected.append(candidates[0])
     return selected
 
@@ -294,11 +471,12 @@ def select_report_claims(graph: RunGraph, *, max_claims: int = 12, task=None) ->
     claim kind and id. A results-section sentence outranks a related-work one.
     """
     eligible = [claim for claim in graph.claims if is_report_eligible(claim)]
-    eligible.sort(key=lambda claim: _priority(graph, claim))
+    scores = _question_scores(graph)
+    eligible.sort(key=lambda claim: _priority(graph, claim, question_scores=scores))
     if task is None or not getattr(task, "critical_facts", None):
         return eligible[:max_claims]
 
-    fact_claims = _fact_matching_claims(graph, task)
+    fact_claims = _fact_matching_claims(graph, task, question_scores=scores)
     selected: list[Claim] = []
     seen: set[str] = set()
     for claim in fact_claims + eligible:

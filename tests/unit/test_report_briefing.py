@@ -179,3 +179,31 @@ def test_empty_briefing_is_not_a_zero_quality_claim() -> None:
     assert briefing.findings == ()
     assert "No eligible report finding was selected" in memo
     assert "does not promote table fragments" in memo
+
+
+def test_briefing_counts_read_sources_separately_from_candidates() -> None:
+    graph = _graph(_claims(), _supports())
+    graph.sources.append(
+        SourceVersion(
+            id="sv2",
+            work_id="w2",
+            source_type=SourceType.WEB,
+            title="An unread candidate",
+            verified=True,
+            local_path=None,
+        )
+    )
+    graph.discovery_stats = {
+        "providers": ["arxiv"],
+        "queries": ["q"],
+        "candidates": 2,
+        "works": 2,
+        "verified": 2,
+        "unverified": 0,
+    }
+    graph.fetch_stats = {"fetched": 1, "failed": 0}
+
+    memo = render_briefing(build_briefing(graph, task=_task()))
+
+    assert "1 source(s) read in full from 2 candidate work(s) (2 metadata-verified)" in memo
+    assert "from 2 verified source(s)" not in memo

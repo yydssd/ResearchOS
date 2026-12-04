@@ -35,7 +35,12 @@ from sqlalchemy.orm import Session
 
 from research_os.domain.enums import ClaimStatus, ConfidenceLabel, ContradictionType
 from research_os.domain.models import Claim, Evidence, MethodProfile, SourceVersion
-from research_os.reporting.artifacts import ClaimKind, classify_claim, is_report_eligible
+from research_os.reporting.artifacts import (
+    ClaimKind,
+    classify_claim,
+    is_report_eligible,
+    select_report_claims,
+)
 from research_os.reporting.memo import (
     RunGraph,
     collect_run_graph,
@@ -178,6 +183,7 @@ class Briefing:
     gaps: tuple[str, ...] = ()
     open_questions: tuple[str, ...] = ()
     source_rows: tuple[dict[str, Any], ...] = ()
+    read_source_count: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         source_titles = {row["source_version_id"]: row["title"] for row in self.source_rows}
@@ -186,6 +192,7 @@ class Briefing:
             "question": self.question_text,
             "counts": {
                 "sources": self.source_count,
+                "sources_read": self.read_source_count,
                 "claims": self.claim_count,
                 "supported": self.supported_count,
                 "unsupported": self.unsupported_count,
@@ -776,11 +783,17 @@ def build_briefing(
     supported = sum(1 for claim in graph.claims if claim.status == ClaimStatus.SUPPORTED)
     unsupported = len(graph.claims) - supported
     contradictions, contradiction_counts = _contradictions(graph)
+    read_sources = (
+        int(graph.fetch_stats.get("fetched", 0))
+        if graph.discovery_stats
+        else len(graph.sources)
+    )
     return Briefing(
         run_id=graph.run_id,
         question_text=graph.question_text,
         findings=tuple(findings),
         source_count=len(graph.sources),
+        read_source_count=read_sources,
         claim_count=len(graph.claims),
         supported_count=supported,
         unsupported_count=unsupported,
@@ -792,6 +805,30 @@ def build_briefing(
         gaps=_gaps(graph, task),
         open_questions=_open_questions(graph, task),
         source_rows=_source_rows(graph),
+    )
+
+
+def _conclusion_counts(briefing: Briefing) -> str:
+    """State sources honestly: verified metadata is not the same as read text.
+
+    A live run lists every work discovery verified but reads only the fetched
+    few. Saying "N verified sources" then overstates coverage, so the count
+    names the read subset and leaves the unread candidates as audit rows.
+    """
+    verified = sum(1 for row in briefing.source_rows if row["verified"])
+    if briefing.read_source_count >= briefing.source_count:
+        source_phrase = f"{briefing.source_count} verified source(s)"
+    else:
+        source_phrase = (
+            f"{briefing.read_source_count} source(s) read in full from "
+            f"{briefing.source_count} candidate work(s) "
+            f"({verified} metadata-verified)"
+        )
+    return (
+        f"This briefing reports {len(briefing.findings)} finding(s) from "
+        f"{source_phrase} and {briefing.evidence_count} evidence objects. "
+        f"{briefing.supported_count} of {briefing.claim_count} ledger claims are "
+        f"SUPPORTED; {briefing.unsupported_count} are UNSUPPORTED or uncertain."
     )
 
 
@@ -820,13 +857,7 @@ def render_briefing(briefing: Briefing, graph: RunGraph | None = None) -> str:
         [
             "# Executive Conclusion",
             "",
-            (
-                f"This briefing reports {len(briefing.findings)} finding(s) from "
-                f"{briefing.source_count} verified source(s) and {briefing.evidence_count} "
-                f"evidence objects. {briefing.supported_count} of {briefing.claim_count} "
-                f"ledger claims are SUPPORTED; {briefing.unsupported_count} are "
-                "UNSUPPORTED or uncertain."
-            ),
+            _conclusion_counts(briefing),
             "",
             (
                 "The findings are author-reported and source-local. This briefing does not "
@@ -835,10 +866,23 @@ def render_briefing(briefing: Briefing, graph: RunGraph | None = None) -> str:
             "",
         ]
     )
+    has_table_answer = graph is not None and has_question_table_answer(graph)
+    if briefing.findings and not has_table_answer:
+        lead = briefing.findings[0].claims[0]
+        if graph is not None:
+            ranked = select_report_claims(graph, max_claims=1)
+            if ranked:
+                lead = ranked[0]
+        lines.append(
+            f"**Lead statement (extractive):** {_compact(lead.text)} "
+            f"_(claim `{lead.id}`; {lead.status.value} · "
+            f"{lead.confidence_label.value}; author-reported)_"
+        )
+        lines.append("")
     # A table question ("is it faster and more accurate?") is answered by the
     # cells, not by prose findings. Keep the same block the full memo prints, so
     # the readable brief does not omit the one comparison the user asked for.
-    if graph is not None and has_question_table_answer(graph):
+    if has_table_answer:
         lines.extend(render_table_answer(graph))
     if briefing.findings:
         # The conclusion must name the claims it summarizes; otherwise the

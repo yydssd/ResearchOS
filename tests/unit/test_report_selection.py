@@ -21,12 +21,12 @@ def _claim(text: str, section: str | None) -> tuple[Claim, Evidence]:
     return claim, evidence
 
 
-def _graph(pairs: list[tuple[Claim, Evidence]]) -> RunGraph:
+def _graph(pairs: list[tuple[Claim, Evidence]], question: str = "Does it help?") -> RunGraph:
     claims = [claim for claim, _ in pairs]
     evidence = [ev for _, ev in pairs]
     return RunGraph(
         run_id="run_sel",
-        question_text="Does it help?",
+        question_text=question,
         sources=[],
         evidence=evidence,
         claims=claims,
@@ -58,5 +58,80 @@ def test_results_section_outranks_a_related_work_finding():
     )
 
     selected = select_report_claims(_graph([(background, background_ev), (method, method_ev)]))
+
+    assert selected[0].id == method.id
+
+
+def test_question_relevance_outranks_a_training_schedule_sentence():
+    from research_os.reporting.artifacts import select_report_claims
+
+    runtime, runtime_ev = _claim(
+        "Efficiency analysis shows that our compact model is x5 faster than DISCNet.", None
+    )
+    schedule, schedule_ev = _claim(
+        "The learning rate is reduced by 50% during plateaus up to a minimum of 1e-6.", None
+    )
+    background, background_ev = _claim(
+        "Deep learning methods for image restoration can significantly reduce the "
+        "degradation of captured images.",
+        None,
+    )
+    graph = _graph(
+        [
+            (schedule, schedule_ev),
+            (background, background_ev),
+            (runtime, runtime_ev),
+        ],
+        question="Does lightweight image restoration reduce runtime?",
+    )
+
+    selected = select_report_claims(graph)
+
+    assert selected[0].id == runtime.id
+
+
+def test_a_sentence_that_cites_a_table_is_not_a_table_fragment():
+    prose = "As we show in Table 4, our model is 5x faster than DISCNet."
+    caption = "Table 4. Runtime comparison on commercial mobile devices."
+
+    assert classify_claim(prose) != ClaimKind.TABLE_FRAGMENT
+    assert classify_claim(caption) == ClaimKind.TABLE_FRAGMENT
+
+
+def test_a_reference_list_row_is_not_a_claim():
+    reference = (
+        "Conde, M.V., Burchi, M., Timofte, R.: Conformer and blind noisy students "
+        "for improved image restoration. In: CVPR, pp. 1-10 (2022)"
+    )
+
+    assert classify_claim(reference) == ClaimKind.REFERENCE
+    claim, _ = _claim(reference, None)
+    assert not is_report_eligible(claim)
+
+
+def test_a_running_header_glued_to_a_sentence_is_not_a_claim():
+    text = (
+        "Real-time UDC Image Restoration and HDR on Smartphones 7 Loss function "
+        "The model is trained using a weighted sum of L1 loss, SSIM loss and gradient loss."
+    )
+
+    assert classify_claim(text) == ClaimKind.TRUNCATED
+
+
+def test_a_method_question_boosts_method_claims():
+    from research_os.reporting.artifacts import select_report_claims
+
+    ablation, ablation_ev = _claim(
+        "We changed the fusion from addition to concatenation, which degraded performance.", None
+    )
+    method, method_ev = _claim(
+        "We propose a lightweight dual-branch network with a learnable lookup table.", None
+    )
+    graph = _graph(
+        [(ablation, ablation_ev), (method, method_ev)],
+        question="What method does the paper propose?",
+    )
+
+    selected = select_report_claims(graph)
 
     assert selected[0].id == method.id

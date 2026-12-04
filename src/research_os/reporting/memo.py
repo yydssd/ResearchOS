@@ -1234,14 +1234,17 @@ def render_memo(graph: RunGraph) -> str:
     lines.append("")
     # "N local source(s)" is true for the slice (every listed file was parsed) and
     # false for a live run, where the list holds everything discovery verified but
-    # only the fetched few were read. Saying "verified ... of which M were read"
-    # keeps the count and the claim from contradicting each other.
+    # only the fetched few were read. Naming the read subset (and the metadata
+    # verified total separately) keeps the count and the claim from contradicting
+    # each other.
     if graph.discovery_stats:
         read = graph.fetch_stats.get("fetched", 0)
+        verified = sum(1 for source in graph.sources if getattr(source, "verified", False))
+        was_were = "was" if read == 1 else "were"
         lines.append(
             f"This memo expands {len(findings)} report claim(s) selected from a {len(graph.claims)}-claim ledger "
-            f"synthesized from {len(graph.sources)} verified source(s), of which {read} were read in full, "
-            f"and {len(graph.evidence)} evidence objects. "
+            f"synthesized from {len(graph.sources)} candidate source(s) ({verified} metadata-verified), "
+            f"of which {read} {was_were} read in full, and {len(graph.evidence)} evidence objects. "
             f"{len(supported)} claim(s) are supported by direct evidence; {len(unsupported)} claim(s) are "
             "marked unsupported/uncertain."
         )
@@ -1253,10 +1256,22 @@ def render_memo(graph: RunGraph) -> str:
             "marked unsupported/uncertain."
         )
     lines.append("")
+    # A table question is answered by the cells, not by a prose claim that may
+    # only cover one axis. The table block (or its explicit "insufficient"
+    # message) takes the lead; the extractive statement is for everything else.
+    asks_for_table = question_asks_for_table(graph)
+    if findings and not asks_for_table:
+        lead = findings[0]
+        lines.append(
+            f"**Lead statement (extractive):** {_render_text(lead.text)} "
+            f"_(claim `{lead.id}`; {lead.status.value} · "
+            f"{lead.confidence_label.value}; author-reported, no independent reproduction)_"
+        )
+        lines.append("")
     # Same gate as the briefing: a method question on a table-heavy paper must
     # not be answered with an unasked "the joint comparison does not hold".
     # Parsed cells stay in Table Evidence either way.
-    if question_asks_for_table(graph):
+    if asks_for_table:
         lines.extend(render_table_answer(graph))
     lines.append("# Scope and Search Strategy")
     lines.append("")
@@ -1362,7 +1377,15 @@ def _conclusion_prose(graph: RunGraph) -> str:
         (i for i in range(start + 1, len(lines)) if lines[i].startswith("# ")),
         len(lines),
     )
-    return " ".join(" ".join(lines[start + 1 : end]).split())
+    # The lead statement is a quoted claim with its own id, not aggregated
+    # conclusion prose; counting it here would inflate the coverage denominator
+    # without adding a sentence that needs a claim mapping.
+    body = [
+        line
+        for line in lines[start + 1 : end]
+        if not line.strip().startswith("**Lead statement")
+    ]
+    return " ".join(" ".join(body).split())
 
 
 def collect_conclusion_basis(graph: RunGraph) -> dict:

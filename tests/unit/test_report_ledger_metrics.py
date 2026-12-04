@@ -108,6 +108,24 @@ def test_t2_table_figure_and_truncated_claims_are_not_report_eligible() -> None:
     assert classify_claim("Although MLLE [19] tend to achieve higher scores, Fig.") == ClaimKind.TRUNCATED
     assert classify_claim("While still achieving superior restoration accuracy.") == ClaimKind.TRUNCATED
     assert classify_claim("We report a 0.44 dB improvement on SIDD.") == ClaimKind.FINDING
+    # A flattened result table and a paper-scaffolding sentence both look like
+    # prose findings to a numeric heuristic; neither states a result.
+    dump = (
+        "Runtime (s) Method FLOPs ↓Resolution SSIM ↑Phone #1 Phone #2 "
+        "name (G) (px) CPU GPU CPU GPU SRMDNF [45] 951 800×800 0.965 ✗ ✗"
+    )
+    assert classify_claim(dump) == ClaimKind.TABLE_FRAGMENT
+    assert (
+        classify_claim(
+            "As we will prove in Section 5, this model achieves competitive "
+            "performance while processing Full-HD images in real-time."
+        )
+        == ClaimKind.META
+    )
+    assert (
+        classify_claim("SSIM perceptual metric results are reported for the SYNTH dataset [9].")
+        == ClaimKind.META
+    )
 
 
 def test_t3_empty_report_is_not_measured_not_zero() -> None:

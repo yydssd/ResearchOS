@@ -72,9 +72,17 @@ def test_a_live_run_does_not_call_every_verified_source_read():
     # Real SourceVersion objects would need a session; the Sources section only
     # reads these four attributes, so a stand-in is enough to test the count.
     graph.sources = [
-        SimpleNamespace(id=f"sv{i}", title="t", source_type=SourceType.WEB, local_path=None, url="u")
+        SimpleNamespace(
+            id=f"sv{i}",
+            title="t",
+            source_type=SourceType.WEB,
+            local_path=None,
+            url="u",
+            verified=True,
+        )
         for i in range(33)
     ]
     memo = render_memo(graph)
-    assert "33 verified source(s), of which 1 were read in full" in memo
+    assert "33 candidate source(s) (33 metadata-verified), of which 1 was read in full" in memo
+    assert "33 verified source(s)" not in memo
     assert "33 local source(s)" not in memo
