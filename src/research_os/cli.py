@@ -1,6 +1,6 @@
 """Primary command-line interface (plan §29).
 
-Commands: run · status · claims · report · inspect-claim · prune-html · bench
+Commands: run · status · claims · report · brief · inspect-claim · inspect-conclusion · prune-html · bench
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from research_os.domain.enums import RunStatus
 from research_os.llm.factory import build_describer
 from research_os.orchestration.supervisor import Supervisor
 from research_os.reporting.briefing import build_briefing_from_run, render_briefing
-from research_os.reporting.memo import build_memo_from_run, inspect_claim
+from research_os.reporting.memo import build_memo_from_run, inspect_claim, inspect_conclusion
 from research_os.sources.fetch import DEFAULT_HTML_CACHE, prune_html_cache
 from research_os.sources.providers import build_providers
 
@@ -80,6 +80,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
             print(f"fetched:    {result['fetched']}  failed: {result['failed']}")
             print(f"status:     {result['status']}")
             print(f"report:     {result['report_path']}")
+            if result.get("brief_path"):
+                print(f"brief:      {result['brief_path']}")
             return 0 if result["status"] == RunStatus.COMPLETED.value else 1
         sources = [(p, None, "auto") for p in args.source]
         if sources:
@@ -90,6 +92,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
             # The slice returns no report path when nothing could be loaded; printing
             # "(none)" beats a KeyError that hides the run status it just printed.
             print(f"report: {result.get('report_path', '(none)')}")
+            if result.get("brief_path"):
+                print(f"brief: {result['brief_path']}")
             # A load failure must not look like success to a shell script. The
             # created-only branch below keeps returning 0: no run was attempted.
             return 0 if status == RunStatus.COMPLETED.value else 1
@@ -262,6 +266,24 @@ def _cmd_inspect_claim(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_inspect_conclusion(args: argparse.Namespace) -> int:
+    """Print conclusion sentence -> claim -> evidence -> source location."""
+    from pathlib import Path
+
+    if args.db:
+        db_url = args.db if "://" in args.db else "sqlite:///" + str(Path(args.db).resolve())
+        init_db(url=db_url)
+    else:
+        init_db()
+    with session_scope() as session:
+        info = inspect_conclusion(session, args.run_id)
+        if info is None:
+            print(f"run {args.run_id} not found", file=sys.stderr)
+            return 1
+        print(json.dumps(info, ensure_ascii=False, indent=2))
+    return 0
+
+
 def _cmd_prune_html(args: argparse.Namespace) -> int:
     """Delete old HTML previews, newest `--keep` retained.
 
@@ -401,6 +423,13 @@ def main(argv: list[str] | None = None) -> int:
     p_inspect.add_argument("run_id")
     p_inspect.add_argument("claim_id")
     p_inspect.set_defaults(func=_cmd_inspect_claim)
+
+    p_conclusion = sub.add_parser(
+        "inspect-conclusion", help="show conclusion -> claim -> evidence trace"
+    )
+    p_conclusion.add_argument("run_id")
+    p_conclusion.add_argument("--db", default=None, help="database URL or path (default: configured database)")
+    p_conclusion.set_defaults(func=_cmd_inspect_conclusion)
 
     p_prune = sub.add_parser("prune-html", help="delete old HTML previews, keeping the newest")
     p_prune.add_argument("--keep", type=int, default=50, help="how many previews to keep (default 50)")

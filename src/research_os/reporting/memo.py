@@ -1334,15 +1334,8 @@ def record_conclusion_basis(session: Session, run_id: str, graph: RunGraph) -> d
     return basis
 
 
-def inspect_claim(session: Session, run_id: str, claim_id: str) -> dict | None:
-    """Expose the full trace chain for one claim (invariant 2.2):
-    claim -> relation -> evidence -> source version -> location."""
-    graph = collect_run_graph(session, run_id)
-    if graph is None:
-        return None
-    claim = next((c for c in graph.claims if c.id == claim_id), None)
-    if claim is None:
-        return None
+def _trace_chain(graph: RunGraph, claim_id: str) -> list[dict[str, Any]]:
+    """claim -> evidence -> source version -> location, shared by inspect paths."""
     supports = graph.supports.get(claim_id, [])
     sources_by_id = {s.id: s for s in graph.sources}
     chain = []
@@ -1377,6 +1370,19 @@ def inspect_claim(session: Session, run_id: str, claim_id: str) -> dict | None:
                 "local_path": sv.local_path if sv else None,
             }
         )
+    return chain
+
+
+def inspect_claim(session: Session, run_id: str, claim_id: str) -> dict | None:
+    """Expose the full trace chain for one claim (invariant 2.2):
+    claim -> relation -> evidence -> source version -> location."""
+    graph = collect_run_graph(session, run_id)
+    if graph is None:
+        return None
+    claim = next((c for c in graph.claims if c.id == claim_id), None)
+    if claim is None:
+        return None
+    chain = _trace_chain(graph, claim_id)
     return {
         "claim_id": claim.id,
         "claim_text": claim.text,
@@ -1403,4 +1409,76 @@ def inspect_claim(session: Session, run_id: str, claim_id: str) -> dict | None:
             )
         ],
         "chain": chain,
+    }
+
+
+def inspect_conclusion(session: Session, run_id: str) -> dict | None:
+    """Conclusion sentence -> claim -> evidence -> source location.
+
+    The sidecar event maps each sentence to the supported claim ids; this
+    inspector resolves those ids against the persisted graph and expands every
+    claim with the same chain `inspect-claim` uses. It does not invent a
+    stronger conclusion than the memo printed.
+    """
+    graph = collect_run_graph(session, run_id)
+    if graph is None:
+        return None
+    events = [
+        event
+        for event in SqlEventRepository(session).list_by_run(run_id)
+        if event.event_type == EventType.CONCLUSION_BASIS
+    ]
+    if not events:
+        return {
+            "run_id": run_id,
+            "question": graph.question_text,
+            "status": "NOT_MEASURED",
+            "conclusion": {"sentences": [], "claim_count": 0, "supported_count": 0},
+            "claims": [],
+            "coverage": {"sentences": 0, "sentences_with_claims": 0, "claims": 0},
+        }
+
+    payload = dict(events[-1].payload or {})
+    claims_by_id = {claim.id: claim for claim in graph.claims}
+    supported_ids = {
+        claim.id for claim in graph.claims if claim.status == ClaimStatus.SUPPORTED
+    }
+    sentences: list[dict[str, Any]] = []
+    linked: set[str] = set()
+    for item in payload.get("sentences", []):
+        raw_ids = item.get("claim_ids", [])
+        ids = [
+            cid
+            for cid in raw_ids
+            if cid in claims_by_id and cid in supported_ids
+        ]
+        linked.update(ids)
+        sentences.append({"text": item.get("text", ""), "claim_ids": ids})
+
+    ordered = sorted(linked, key=lambda cid: _claim_content_key(graph, cid))
+    claims = [
+        {
+            "claim_id": cid,
+            "claim_text": claims_by_id[cid].text,
+            "status": claims_by_id[cid].status.value,
+            "confidence": claims_by_id[cid].confidence_label.value,
+            "chain": _trace_chain(graph, cid),
+        }
+        for cid in ordered
+    ]
+    return {
+        "run_id": run_id,
+        "question": graph.question_text,
+        "status": "MEASURED",
+        "conclusion": {
+            "sentences": sentences,
+            "claim_count": payload.get("claim_count", len(graph.claims)),
+            "supported_count": payload.get("supported_count", len(supported_ids)),
+        },
+        "claims": claims,
+        "coverage": {
+            "sentences": len(sentences),
+            "sentences_with_claims": sum(1 for item in sentences if item["claim_ids"]),
+            "claims": len(claims),
+        },
     }

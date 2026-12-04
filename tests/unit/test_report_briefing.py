@@ -137,6 +137,13 @@ def test_briefing_has_two_findings_and_the_phase6_fields() -> None:
     assert "different parameter budgets" in memo
     assert "40%" in memo
 
+    # The conclusion names the selected claims, so the downstream chain is
+    # conclusion -> claim -> evidence -> source location rather than a count-only
+    # paragraph followed by an unlinked ledger.
+    conclusion = memo.split("# Scope and Search Strategy", 1)[0]
+    for claim_id in ("c1", "c2", "c3", "c4"):
+        assert f"`{claim_id}`" in conclusion
+
 
 def test_briefing_selection_is_deterministic_and_deduplicates_claims() -> None:
     graph = _graph(_claims(), _supports())

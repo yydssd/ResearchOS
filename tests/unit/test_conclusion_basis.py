@@ -413,6 +413,49 @@ def test_scorecard_includes_conclusion_claim_coverage_metric(db, tmp_path: Path)
 # --------------------------------------------------------------------------- #
 
 
+def test_inspect_conclusion_expands_each_sentence_to_a_full_chain(db, tmp_path: Path) -> None:
+    """DoD: conclusion -> claim -> evidence -> source version -> location must
+    be inspectable, not only claim -> evidence in a separate command."""
+    from research_os.reporting.memo import inspect_conclusion
+
+    with session_scope() as session:
+        run_id = _run_completed_slice(session, tmp_path)
+        info = inspect_conclusion(session, run_id)
+
+        assert info is not None
+        assert info["status"] == "MEASURED"
+        assert len(info["conclusion"]["sentences"]) == 2
+        assert info["coverage"]["sentences"] == 2
+        assert info["claims"], "expected supported claims behind the conclusion"
+        supported_ids = {
+            claim.id for claim in collect_run_graph(session, run_id).claims
+            if claim.status == ClaimStatus.SUPPORTED
+        }
+        for sentence in info["conclusion"]["sentences"]:
+            assert set(sentence["claim_ids"]) <= supported_ids
+        for claim in info["claims"]:
+            assert claim["claim_text"].strip()
+            assert claim["chain"], f"{claim['claim_id']} lost its evidence chain"
+            for link in claim["chain"]:
+                assert link["source_version_id"]
+                assert link["source_location"]
+                assert link["char_range"] is not None
+                assert link["content_hash"]
+
+
+def test_inspect_conclusion_without_sidecar_is_not_measured(db) -> None:
+    from research_os.reporting.memo import inspect_conclusion
+
+    with session_scope() as session:
+        run_id = _persist_completed_run(session)
+        info = inspect_conclusion(session, run_id)
+
+        assert info is not None
+        assert info["status"] == "NOT_MEASURED"
+        assert info["claims"] == []
+        assert info["coverage"]["sentences"] == 0
+
+
 def test_supervisor_lifecycle_writes_conclusion_basis_event(db, tmp_path: Path) -> None:
     """The basis event is produced by the supervisor lifecycle. The test does
     not call ``record_conclusion_basis`` directly anywhere in this path."""

@@ -40,7 +40,7 @@ python -m research_os.cli sources RUN_ID
 默认依次使用 arXiv / Crossref / OpenAlex（顺序循环，不是并发）；`RESEARCHOS_SEARCH_PROVIDERS` 可改顺序或只开部分。
 `--fixture tests/fixtures/source_candidates` 用录制候选离线复现。
 
-### 一条命令：问题 → 检索 → 读全文 → memo（P2 收口）
+### 一条命令：问题 → 检索 → 读全文 → memo + brief（P2 收口）
 
 ```powershell
 python -m research_os.cli run --question "你的研究问题" --live --max-sources 3
@@ -55,6 +55,10 @@ python -m research_os.cli run --question "你的研究问题" --live --max-sourc
 一篇论文的 v1 与 v3 是同一个 work 的两个版本，各自保留版本号、地址与快照；读全文时默认只读
 最新可读的那一版，避免同一篇论文既占两次额度、又在证据里投两票。
 
+`run` 会同时写两份文件：`RUN_ID.md` 是完整 claim/evidence 账本，`RUN_ID.brief.md` 是
+按报告预算选出的可读简报（结论、3–8 个 finding、每条 claim/evidence/source location）。
+`report` 打印前者，`brief` 打印后者。
+
 取全文只支持可标识定位的 PDF：arXiv id 或显式 `.pdf` URL。所以排序把**可读的版本排在前面**
 （有 arXiv 的先于只有 DOI 落地页的），否则上限一开就全落在读不到的官方版本上。
 一篇都读不到时仍会写出 memo（说明每篇失败的原因），但退出码非零。
@@ -66,7 +70,9 @@ python -m research_os.cli run --question "你的研究问题" --source 本地论
 python -m research_os.cli status RUN_ID
 python -m research_os.cli claims RUN_ID
 python -m research_os.cli report RUN_ID
+python -m research_os.cli brief RUN_ID
 python -m research_os.cli inspect-claim RUN_ID CLAIM_ID
+python -m research_os.cli inspect-conclusion RUN_ID
 ```
 
 `--source` 支持 `.pdf` / `.md` / `.markdown` / `.txt` / `.html` / `.htm` 与 `README*`。
@@ -75,6 +81,8 @@ HTML 走结构抽取（跳过 script/style/nav/footer/header/aside/form，优先
 
 `inspect-claim` 会打印每条证据的精确位置（`page · section · chars a-b`）与 `content_hash`，
 可以拿 `chunk.text[char_start:char_end]` 逐字核对——这是"可追溯"的验收动作。
+`inspect-conclusion` 从 `CONCLUSION_BASIS` 事件出发，把结论句映射到 claim，再展开
+claim → evidence → source version → location 的完整链。
 
 ### P8 基准（离线，5 个 AIOIR 任务）
 

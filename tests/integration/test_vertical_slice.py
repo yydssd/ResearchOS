@@ -34,6 +34,14 @@ def test_vertical_slice_end_to_end(db, tmp_path):
 
         assert result["status"] == RunStatus.COMPLETED.value
         assert (tmp_path / f"{run.id}.md").exists()
+        # One command must leave both the exhaustive ledger and the bounded report.
+        assert result["brief_path"]
+        brief_path = Path(result["brief_path"])
+        assert brief_path.exists()
+        brief = brief_path.read_text(encoding="utf-8")
+        assert "# Key Findings" in brief
+        assert "claim `" in brief
+        assert len(brief) < len(result["memo"])
 
         graph = collect_run_graph(session, run.id)
         assert graph is not None

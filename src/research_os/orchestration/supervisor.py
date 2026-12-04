@@ -46,6 +46,7 @@ from research_os.domain.models import (
     new_id,
 )
 from research_os.orchestration.tasks import complete_task, create_task
+from research_os.reporting.briefing import build_briefing_from_run, render_briefing
 from research_os.reporting.memo import (
     build_memo_from_run,
     collect_run_graph,
@@ -905,9 +906,33 @@ class Supervisor:
         if graph is not None:
             record_conclusion_basis(self._session, run.id, graph)
 
+        # 6) bounded briefing. `report_path` above is the full claim/evidence
+        # ledger; it is intentionally exhaustive. A run should also leave the
+        # human-readable report the planner selected, otherwise `research-os run`
+        # produces a 1.3M-character audit file and no concise answer.
+        brief_path: Path | None = None
+        brief = build_briefing_from_run(self._session, run.id)
+        if brief is not None:
+            brief_path = out_dir / f"{run.id}.brief.md"
+            brief_path.write_text(render_briefing(brief), encoding="utf-8")
+
         self._transition(run, RunStatus.COMPLETED, "completed")
-        self._log(run.id, EventType.RUN_STATE_CHANGED, "vertical slice completed", {"report": str(report_path)})
-        return {"run_id": run.id, "status": run.status.value, "memo": memo, "report_path": str(report_path)}
+        self._log(
+            run.id,
+            EventType.RUN_STATE_CHANGED,
+            "vertical slice completed",
+            {
+                "report": str(report_path),
+                "brief": str(brief_path) if brief_path else None,
+            },
+        )
+        return {
+            "run_id": run.id,
+            "status": run.status.value,
+            "memo": memo,
+            "report_path": str(report_path),
+            "brief_path": str(brief_path) if brief_path else None,
+        }
 
     def _preview(self, version: Any, *, repo: Any, run: Any, client: Any = None) -> None:
         """Write arXiv's HTML full text as a preview — never as a read.

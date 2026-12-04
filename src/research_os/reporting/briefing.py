@@ -830,6 +830,16 @@ def render_briefing(briefing: Briefing, graph: RunGraph | None = None) -> str:
             "",
         ]
     )
+    if briefing.findings:
+        # The conclusion must name the claims it summarizes; otherwise the
+        # reader has to guess which of the ledger's claims became the report.
+        lines.append("**Selected findings**")
+        lines.append("")
+        for finding in briefing.findings:
+            ids = ", ".join(f"`{claim.id}`" for claim in finding.claims)
+            suffix = f" — {ids}" if ids else ""
+            lines.append(f"- {finding.id} · {_compact(finding.title)}{suffix}")
+        lines.append("")
     lines.extend(["# Scope and Search Strategy", "", briefing.scope_text, ""])
     lines.extend(["# Key Findings", ""])
     if not briefing.findings:
