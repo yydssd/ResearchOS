@@ -155,3 +155,27 @@ def test_panel_names_the_model_when_all_three_report_the_same_one() -> None:
 
     assert payload["aggregate"]["researchos"]["model"] == "test-model"
     assert "三者均为 `test-model`" in render_panel_markdown(payload)
+
+
+def test_panel_keeps_support_screening_out_of_the_main_metric() -> None:
+    payload = build_panel(
+        [_task("t1")],
+        {"t1": _card("t1", facts=2)},
+        {"t1": {"baseline_a": [_run("t1", "baseline_a", 1, 2, 3)], "baseline_b": []}},
+        support_labels={
+            "ROS:c1": "supported",
+            "ROS:c2": "partial",
+            "BA:c1": "supported",
+            "BB:c1": "unsupported",
+        },
+        support_profile="a_v6",
+    )
+
+    screening = payload["support_screening"]
+    assert screening["status"] == "SCREENING_ONLY"
+    assert screening["systems"]["researchos"]["strict_rate"] == 0.5
+    assert screening["systems"]["researchos"]["lenient_rate"] == 1.0
+    memo = render_panel_markdown(payload)
+    assert "SCREENING_ONLY" in memo
+    assert "50.0%（1/2 strict" in memo
+    assert "| 语义引用支持 | `NOT_MEASURED`" in memo

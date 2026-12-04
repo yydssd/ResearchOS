@@ -31,6 +31,10 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--researchos", required=True, help="bench output dir with scorecard.json")
     parser.add_argument("--baseline-root", required=True, help="baseline output dir")
     parser.add_argument("--out", required=True, help="output prefix, e.g. reports/mvp5/panel")
+    parser.add_argument(
+        "--support-labels",
+        help="optional labels_a_v6.json from judge_p1_support_fulltext.py; shown as SCREENING_ONLY",
+    )
     return parser.parse_args()
 
 
@@ -77,7 +81,18 @@ def main() -> int:
             "baselines": str(baseline_root),
             "scorecard": str(scorecard_path),
             "panel_out": str(out_prefix),
+            **({"support_labels": args.support_labels} if args.support_labels else {}),
         },
+        support_labels=(
+            json.loads(Path(args.support_labels).read_text(encoding="utf-8")).get("labels", {})
+            if args.support_labels
+            else None
+        ),
+        support_profile=(
+            json.loads(Path(args.support_labels).read_text(encoding="utf-8")).get("profile", "")
+            if args.support_labels
+            else ""
+        ),
     )
     json_path = out_prefix.with_suffix(".json")
     md_path = out_prefix.with_suffix(".md")

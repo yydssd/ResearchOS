@@ -16,6 +16,48 @@ from typing import Any
 from research_os.benchmark.comparison import BaselineRun, researchos_report_summary
 from research_os.benchmark.tasks import BenchmarkTask
 
+_SCREENING_PREFIXES = {
+    "ROS": "researchos",
+    "BA": "baseline_a",
+    "BB": "baseline_b",
+}
+
+
+def summarize_support_screening(labels: dict[str, str], *, profile: str = "") -> dict[str, Any]:
+    """Count full-text judge labels without upgrading them to a calibrated metric."""
+    buckets = {
+        system: {"n": 0, "supported": 0, "partial": 0, "unsupported": 0, "unclear": 0, "other": 0}
+        for system in _SCREENING_PREFIXES.values()
+    }
+    unknown: list[str] = []
+    for item_id, label in labels.items():
+        prefix = item_id.split(":", 1)[0]
+        system = _SCREENING_PREFIXES.get(prefix)
+        if system is None:
+            unknown.append(item_id)
+            continue
+        bucket = buckets[system]
+        bucket["n"] += 1
+        if label in ("supported", "partial", "unsupported", "unclear"):
+            bucket[label] += 1
+        else:
+            bucket["other"] += 1
+    for bucket in buckets.values():
+        strict = bucket["supported"] / bucket["n"] if bucket["n"] else 0.0
+        lenient = (bucket["supported"] + bucket["partial"]) / bucket["n"] if bucket["n"] else 0.0
+        bucket["strict_rate"] = round(strict, 4)
+        bucket["lenient_rate"] = round(lenient, 4)
+    return {
+        "status": "SCREENING_ONLY",
+        "profile": profile,
+        "systems": buckets,
+        "unknown_item_ids": unknown,
+        "note": (
+            "AI full-text judge labels; single model family, no independent human blind calibration. "
+            "Do not replace citation_support=NOT_MEASURED."
+        ),
+    }
+
 
 def _sum_runs(runs: list[BaselineRun]) -> dict[str, Any]:
     if not runs:
@@ -195,6 +237,8 @@ def build_panel(
     baseline_runs_by_task: dict[str, dict[str, list[BaselineRun]]],
     *,
     generated_from: dict[str, str] | None = None,
+    support_labels: dict[str, str] | None = None,
+    support_profile: str = "",
 ) -> dict[str, Any]:
     rows = [
         _task_row(task, researchos_cards[task.id], baseline_runs_by_task[task.id])
@@ -225,18 +269,32 @@ def build_panel(
             "不能视为同模型对比"
         )
 
+    screening = (
+        summarize_support_screening(support_labels, profile=support_profile)
+        if support_labels
+        else None
+    )
+    if screening:
+        support_tail = (
+            "语义引用支持主指标仍未测；附带的全文 AI 筛查只作 SCREENING_ONLY，"
+            "不能写成正确率领先。"
+        )
+    else:
+        support_tail = "覆盖率更高，但三者语义引用支持均未测，不能写成正确率领先。"
+
     payload = {
         "task_count": len(tasks),
         "generated_from": generated_from or {},
         "tasks": rows,
         "aggregate": agg,
+        "support_screening": screening,
         "verdict": {
             "headline": (
                 "5 个任务上，ResearchOS 报告内的严格事实覆盖为 "
                 f"{ros['facts']}/{ros['fact_total']}（{pct(ros['facts'], ros['fact_total'])}），"
                 f"Baseline A 为 {a['facts']}/{a['fact_total']}（{pct(a['facts'], a['fact_total'])}），"
                 f"Baseline B 为 {b['facts']}/{b['fact_total']}（{pct(b['facts'], b['fact_total'])}）。"
-                "覆盖率更高，但三者语义引用支持均未测，不能写成正确率领先。"
+                + support_tail
             ),
             "can_claim_researchos_better": False,
             "readings": [
@@ -270,8 +328,7 @@ def build_panel(
                 ),
                 (
                     "三者的 citation_support 主指标仍为 NOT_MEASURED；"
-                    "ResearchOS 的独立全量 judge 只能作筛查（SCREENING_ONLY），不能回填本 panel，"
-                    "也不能当成正确率领先。"
+                    "单独列出的全文 AI 筛查只作 SCREENING_ONLY，不能当主指标或正确率领先。"
                 ),
             ],
             "not_comparable": [
@@ -335,6 +392,21 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
         f"| 报告来源覆盖 | {ros['sources']}/{ros['source_total']} | {a['sources']}/{a['source_total']} | {b['sources']}/{b['source_total']} |",
         f"| 引用可定位 | {ros['locatable']}/{ros['locatable_total']}（偏移） | {a['locatable']}/{a['locatable_total']}（子串） | {b['locatable']}/{b['locatable_total']}（子串） |",
         f"| 语义引用支持 | `NOT_MEASURED` | `NOT_MEASURED` | `NOT_MEASURED` |",
+    ]
+    screening = payload.get("support_screening")
+    if screening:
+        def screen_cell(system: str) -> str:
+            bucket = screening["systems"][system]
+            return (
+                f"{bucket['strict_rate']:.1%}（{bucket['supported']}/{bucket['n']} strict；"
+                f"{bucket['lenient_rate']:.1%} lenient）"
+            )
+
+        lines.append(
+            "| 语义引用支持（AI 全文筛查，`SCREENING_ONLY`） | "
+            f"{screen_cell('researchos')} | {screen_cell('baseline_a')} | {screen_cell('baseline_b')} |"
+        )
+    lines.extend([
         f"| 成本 | {ros['llm_calls']} calls / {ros['llm_total_tokens']:,} tokens / {ros['wall_clock_seconds']}s | `NOT_MEASURED` | `NOT_MEASURED` |",
         "",
         "## 逐任务",
@@ -344,7 +416,7 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
         "",
         "| task | ROS 严格事实 | A 各轮 | B 各轮 | ROS 来源 | A 来源 | B 来源 |",
         "|---|---|---|---|---|---|---|",
-    ]
+    ])
     for row in payload["tasks"]:
         r = row["researchos"]
         ra = row["baseline_a"]

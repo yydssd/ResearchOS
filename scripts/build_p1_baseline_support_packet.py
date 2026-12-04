@@ -261,12 +261,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tasks", type=Path, default=REPO_ROOT / "benchmarks" / "tasks")
     parser.add_argument("--task-ids", default="aioir_001,aioir_002,aioir_003,aioir_004,aioir_005")
     parser.add_argument("--out-root", type=Path, default=REPO_ROOT / "reports" / "full-paper-test-llm" / "p1-support")
+    parser.add_argument("--expected-baseline-a", type=int, default=60)
+    parser.add_argument("--expected-baseline-b", type=int, default=55)
     args = parser.parse_args(argv)
     ids = {item.strip() for item in args.task_ids.split(",") if item.strip()}
     tasks = [task for task in load_tasks(args.tasks) if task.id in ids]
     if len(tasks) != 5:
         raise ValueError(f"expected 5 tasks, got {[task.id for task in tasks]}")
-    for variant, expected in (("baseline_a", 60), ("baseline_b", 55)):
+    for variant, expected in (
+        ("baseline_a", args.expected_baseline_a),
+        ("baseline_b", args.expected_baseline_b),
+    ):
         manifest = build_variant_packet(
             tasks, args.baseline_root, variant, args.out_root / variant, expected_count=expected
         )

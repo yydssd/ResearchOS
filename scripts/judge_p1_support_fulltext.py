@@ -113,11 +113,11 @@ def _source_bodies() -> dict[tuple[str, str], str]:
     return bodies
 
 
-def build_groups() -> list[dict[str, Any]]:
+def build_groups(support_root: Path = SUPPORT_ROOT) -> list[dict[str, Any]]:
     bodies = _source_bodies()
     groups: dict[tuple[str, str], dict[str, Any]] = {}
     for prefix, system, folder in PACKETS:
-        packet = _read_json(SUPPORT_ROOT / folder / "judge_A.json")
+        packet = _read_json(support_root / folder / "judge_A.json")
         for claim in packet["claims"]:
             task_id = str(claim["task_id"])
             title = str(claim["source_title"])
@@ -375,10 +375,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--api-key-file", type=Path, default=Path("D:/whale.txt"))
     parser.add_argument("--timeout", type=float, default=180.0)
     parser.add_argument("--out-dir", type=Path, default=OUT_ROOT)
+    parser.add_argument("--support-root", type=Path, default=SUPPORT_ROOT)
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
-    groups = build_groups()
+    groups = build_groups(args.support_root)
     print(f"groups={len(groups)} claims={sum(len(g['claims']) for g in groups)}")
     for group in groups:
         print(
