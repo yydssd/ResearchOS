@@ -1155,6 +1155,13 @@ def _render_falsification(graph: RunGraph) -> list[str]:
 
 
 def render_memo(graph: RunGraph) -> str:
+    # Circular at import time (`artifacts` imports RunGraph from here), so the
+    # selector is pulled in at call time. The memo expands the report-selected
+    # claims, not the whole ledger: after method claims were admitted the ledger
+    # reached 100+ claims and one paper's memo passed half a megabyte.
+    from research_os.reporting.artifacts import select_report_claims
+
+    findings = select_report_claims(graph, max_claims=12)
     lines: list[str] = []
     lines.append("# Research Question")
     lines.append("")
@@ -1171,16 +1178,18 @@ def render_memo(graph: RunGraph) -> str:
     if graph.discovery_stats:
         read = graph.fetch_stats.get("fetched", 0)
         lines.append(
-            f"This memo reports {len(graph.claims)} claims synthesized from {len(graph.sources)} verified "
-            f"source(s), of which {read} were read in full, and {len(graph.evidence)} evidence objects. "
+            f"This memo expands {len(findings)} report claim(s) selected from a {len(graph.claims)}-claim ledger "
+            f"synthesized from {len(graph.sources)} verified source(s), of which {read} were read in full, "
+            f"and {len(graph.evidence)} evidence objects. "
             f"{len(supported)} claim(s) are supported by direct evidence; {len(unsupported)} claim(s) are "
             "marked unsupported/uncertain."
         )
     else:
         lines.append(
-            f"This memo reports {len(graph.claims)} claims synthesized from {len(graph.sources)} local source(s) "
-            f"and {len(graph.evidence)} evidence objects. {len(supported)} claim(s) are supported by direct "
-            f"evidence; {len(unsupported)} claim(s) are marked unsupported/uncertain."
+            f"This memo expands {len(findings)} report claim(s) selected from a {len(graph.claims)}-claim ledger "
+            f"synthesized from {len(graph.sources)} local source(s) and {len(graph.evidence)} evidence objects. "
+            f"{len(supported)} claim(s) are supported by direct evidence; {len(unsupported)} claim(s) are "
+            "marked unsupported/uncertain."
         )
     lines.append("")
     lines.extend(_render_table_answer(graph))
@@ -1190,7 +1199,7 @@ def render_memo(graph: RunGraph) -> str:
     lines.append("")
     lines.append("# Key Findings")
     lines.append("")
-    for i, claim in enumerate(graph.claims, start=1):
+    for i, claim in enumerate(findings, start=1):
         lines.append(f"## Finding {i}")
         lines.append("")
         lines.append(f"**Claim:** {_render_text(claim.text)}")
@@ -1218,6 +1227,18 @@ def render_memo(graph: RunGraph) -> str:
             for ev in counter:
                 lines.append(f"- {_render_text(ev.text)}  _(source {ev.source_version_id}; {_location(ev)})_")
         lines.append("")
+    lines.append("# Claim Ledger")
+    lines.append("")
+    lines.append(
+        f"- {len(graph.claims)} claim(s) in total: {len(supported)} SUPPORTED, "
+        f"{len(unsupported)} unsupported/uncertain."
+    )
+    lines.append(f"- Expanded above: {len(findings)} (the report selection, at most 12).")
+    lines.append(
+        f"- The rest remain machine-readable: `research-os claims {graph.run_id}` lists them, "
+        f"`research-os inspect-claim {graph.run_id} <claim_id>` traces one."
+    )
+    lines.append("")
     lines.extend(_render_kept_separate(graph.claims))
     lines.extend(_render_quantitative_section(graph))
     lines.extend(_render_table_evidence(graph))

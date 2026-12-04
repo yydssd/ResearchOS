@@ -13,6 +13,7 @@ Two rules learned the hard way on real papers (see P4 spec §2):
 
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass, field
 
@@ -257,6 +258,15 @@ def extract_identity(
     # from it turns "Params 3.46 M" into `scale=3.46m` and would then make that
     # invented scale a reason two claims do not contradict each other.
     conditions, condition_tiers = _conditions("" if from_table else text, scope)
+    values = _buckets(quantitative)
+    if not datasets and not metrics and not values:
+        # "We propose X" names no dataset, metric or number, so its identity
+        # vector alone cannot tell two such claims apart - they all key to
+        # `self@sv|task|||||`. The key still has to identify the claim, and the
+        # seven-segment layout is parsed positionally (an eighth segment would be
+        # read as data), so the distinguishing content goes in the value slot.
+        digest = hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+        values = (f"text={digest}",)
     return ClaimIdentity(
         subject=subject,
         task=task,
@@ -264,7 +274,7 @@ def extract_identity(
         metric=frozenset(metrics),
         direction=direction,
         conditions=conditions,
-        value_bucket=_buckets(quantitative),
+        value_bucket=values,
         subject_inferred=inferred,
         condition_tiers=condition_tiers,
     )

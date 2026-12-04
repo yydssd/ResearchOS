@@ -64,16 +64,18 @@ def test_claims_carry_an_identity_key(db, tmp_path):
     assert len({c.identity_key for c in supported}) == len(supported)
 
 
-def test_fixture_status_split_is_four_supported_two_unsupported(db, tmp_path):
+def test_fixture_status_split_is_five_supported_two_unsupported(db, tmp_path):
     """P4 spec §11.8: only speculation is unsupported; the 0.11 dB sentence is
-    supported evidence whose number is now structured by the delta channel."""
+    supported evidence whose number is now structured by the delta channel. The
+    "We propose a lightweight conditioning module" sentence is a supported method
+    claim since method verbs became claim markers."""
     run_id = _run_fixture_slice(tmp_path)
 
     with session_scope() as session:
         claims = SqlClaimRepository(session).list_by_run(run_id)
 
     statuses = [claim.status.value for claim in claims]
-    assert statuses.count("SUPPORTED") == 4
+    assert statuses.count("SUPPORTED") == 5
     assert statuses.count("UNSUPPORTED") == 2
 
 
