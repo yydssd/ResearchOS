@@ -32,6 +32,8 @@ class ClaimKind(StrEnum):
     METHOD = "method"
     TABLE_FRAGMENT = "table_fragment"
     FIGURE_CAPTION = "figure_caption"
+    EQUATION = "equation"
+    FRONT_MATTER = "front_matter"
     TRUNCATED = "truncated"
 
 
@@ -80,6 +82,39 @@ _TRUNCATED_START = re.compile(
 _TRUNCATED_END = re.compile(r"(?i)(?:vs\.|Fig\.|Tab\.|Table\s+\d+\.|\.\.\.)\s*$")
 _NUMERIC_TOKEN = re.compile(r"\b\d+(?:\.\d+)?\b")
 _METHOD_HINT = re.compile(r"(?i)\b(?:we propose|we introduce|our method|our approach|architecture|framework)\b")
+_RESULT_VERB = re.compile(
+    r"(?i)\b(?:achiev|improv|outperform|gain|reduc|increas|reach|report|demonstrat|show|enabl)"
+)
+_RESULT_SECTION = re.compile(
+    r"(?i)(comparison|ablation|experiment|result|discussion|evaluation|performance|benchmark)"
+)
+_SUMMARY_SECTION = re.compile(r"(?i)(abstract|conclusion)")
+_LOW_SECTION = re.compile(r"(?i)(introduction|related|background|limitation|reference|index terms)")
+# Front matter (journal header, DOI line) is prose-shaped and numeric, so it used
+# to enter the report as a "quantitative" claim. It states nothing about the paper.
+_FRONT_MATTER = re.compile(
+    r"(?i)(?:^\d+\s*,\s*(?:no\.|vol\.)|"
+    r"\b(?:vol\.|no\.)\s*\d+\s*,|"
+    r"\b(?:issn|doi)\b\s*[:.]|"
+    r"\barxiv:\s*\d|"
+    r"©|all rights reserved)"
+)
+# A displayed equation is prose in the DOM but not a report statement. It carried
+# enough digits to be read as "quantitative" and sorted ahead of every result in
+# the FReSH-IR memo (a diffusion posterior, eqs. 14-15). Greek letters, equation
+# numbering and subscripted variables are what tell the two apart; a bare
+# "PSNR = 31.11 dB" stays quantitative.
+_MATH_SYMBOL = re.compile(r"[µσθϵλαβγπΔ∇∑∫√≤≥≈ˆ]")
+_EQUATION_NUMBER = re.compile(r"\(\d{1,2}\)\s*(?:,|and\b|where\b|$)")
+_SUBSCRIPT_VARIABLE = re.compile(r"\b[A-Za-z][A-Za-z]?[−-]\d\b")
+
+
+def _looks_like_equation(text: str) -> bool:
+    if not re.search(r"[=≈]", text):
+        return False
+    if _MATH_SYMBOL.search(text) or _EQUATION_NUMBER.search(text):
+        return True
+    return bool(_SUBSCRIPT_VARIABLE.search(text))
 
 
 def _compact(text: str) -> str:
@@ -116,6 +151,9 @@ def classify_claim(text: str) -> ClaimKind:
     if not compact:
         return ClaimKind.TRUNCATED
 
+    if _FRONT_MATTER.search(compact):
+        return ClaimKind.FRONT_MATTER
+
     # A sentence that starts mid-thought is a fragment even when it contains
     # "Fig." later; classify this before the figure pattern so the reason is
     # "truncated", not "figure".
@@ -127,6 +165,9 @@ def classify_claim(text: str) -> ClaimKind:
 
     if _TABLE_HINT.search(compact):
         return ClaimKind.TABLE_FRAGMENT
+
+    if _looks_like_equation(compact):
+        return ClaimKind.EQUATION
 
     # Dense numeric rows without table labels are still table-like.  Five
     # numeric tokens in a short span is already a row, not a sentence.
@@ -191,14 +232,36 @@ def build_claim_ledger(graph: RunGraph) -> dict:
     }
 
 
-def _priority(claim: Claim) -> tuple[int, str]:
+def _section_rank(graph: RunGraph, claim: Claim) -> int:
+    """Where the supporting sentence sits: results before summary before framing.
+
+    Section labels arrive as "IV-C Comparisons with Task-specific Setting" or
+    "Abstract"; they are messy but good enough to keep related-work sentences out
+    of a twelve-slot report. Unknown sections sit in the middle.
+    """
+    section = next((ev.section for ev in graph.supports.get(claim.id, []) if ev.section), "")
+    if _RESULT_SECTION.search(section):
+        return 0
+    if _SUMMARY_SECTION.search(section):
+        return 1
+    if _LOW_SECTION.search(section):
+        return 3
+    return 2
+
+
+def _priority(graph: RunGraph, claim: Claim) -> tuple[int, int, int, str]:
     kind = classify_claim(claim.text)
     order = {
-        ClaimKind.QUANTITATIVE: 0,
-        ClaimKind.FINDING: 1,
+        ClaimKind.FINDING: 0,
+        ClaimKind.QUANTITATIVE: 1,
         ClaimKind.METHOD: 2,
     }
-    return order.get(kind, 3), claim.id
+    return (
+        _section_rank(graph, claim),
+        0 if _RESULT_VERB.search(claim.text) else 1,
+        order.get(kind, 3),
+        claim.id,
+    )
 
 
 def _fact_matching_claims(graph: RunGraph, task) -> list[Claim]:
@@ -218,7 +281,7 @@ def _fact_matching_claims(graph: RunGraph, task) -> list[Claim]:
             and all(phrase in " ".join(claim.text.lower().split()) for phrase in phrases)
         ]
         if candidates:
-            candidates.sort(key=_priority)
+            candidates.sort(key=lambda claim: _priority(graph, claim))
             selected.append(candidates[0])
     return selected
 
@@ -227,10 +290,11 @@ def select_report_claims(graph: RunGraph, *, max_claims: int = 12, task=None) ->
     """Pick a small, deterministic set of eligible claims for the report.
 
     When a task is supplied, claims covering its critical facts are selected
-    first; the remaining slots are filled by kind priority and claim id.
+    first; the remaining slots are filled by section, then result verb, then
+    claim kind and id. A results-section sentence outranks a related-work one.
     """
     eligible = [claim for claim in graph.claims if is_report_eligible(claim)]
-    eligible.sort(key=_priority)
+    eligible.sort(key=lambda claim: _priority(graph, claim))
     if task is None or not getattr(task, "critical_facts", None):
         return eligible[:max_claims]
 
