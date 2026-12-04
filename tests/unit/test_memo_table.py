@@ -93,6 +93,30 @@ def test_brief_omits_table_answer_when_no_table_was_parsed():
     assert "# Table Answer" not in render_briefing(brief, graph=_graph([]))
 
 
+def test_brief_shows_table_answer_for_a_generic_better_than_question():
+    from research_os.reporting.briefing import Briefing, render_briefing
+
+    facts = [
+        _fact("e-fresh", "FReSH-IR", "Runtime", 11.42, "ms"),
+        _fact("e-adair", "AdaIR†", "Runtime", 58.64, "ms"),
+    ]
+    graph = _graph(facts)
+    graph.question_text = "Is FReSH-IR better than AdaIR?"
+    brief = Briefing(
+        run_id="run-test",
+        question_text=graph.question_text,
+        findings=(),
+        source_count=1,
+        claim_count=0,
+        supported_count=0,
+        unsupported_count=0,
+        evidence_count=0,
+        scope_text="local source",
+    )
+
+    assert "# Table Answer" in render_briefing(brief, graph=graph)
+
+
 def test_brief_omits_table_answer_when_question_names_no_metric():
     """A table-heavy paper should not push an unasked comparison into the brief."""
     from research_os.reporting.briefing import Briefing, render_briefing

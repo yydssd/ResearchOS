@@ -444,6 +444,11 @@ def has_question_table_answer(graph: RunGraph) -> bool:
     question_tokens = _metric_tokens(graph.question_text)
     if not question_tokens:
         return False
+    # "Is A better than B?" names no metric but does ask for a comparison; in
+    # that case the memo's fallback (all comparable metrics) is the answer, so
+    # the brief may show it. "What method does the paper propose?" must not.
+    if re.search(r"(?i)\b(?:compar\w*|better|faster|slower|outperform\w*|beat|versus|vs\.?)\b", graph.question_text):
+        return True
     groups = _group_table_facts(_table_facts(graph))
     return any(
         _metric_tokens(metric) & question_tokens and len(methods) >= 2
