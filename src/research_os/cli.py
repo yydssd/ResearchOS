@@ -24,6 +24,7 @@ from research_os.reporting.briefing import build_briefing_from_run, render_brief
 from research_os.reporting.memo import build_memo_from_run, inspect_claim, inspect_conclusion
 from research_os.sources.fetch import DEFAULT_HTML_CACHE, prune_html_cache
 from research_os.sources.providers import build_providers
+from research_os.sources.query import query_language_hint
 
 
 def _non_negative_int(value: str) -> int:
@@ -48,6 +49,13 @@ def _cmd_run(args: argparse.Namespace) -> int:
     if args.live and not settings.provider_names:
         print("no search provider configured; set RESEARCHOS_SEARCH_PROVIDERS", file=sys.stderr)
         return 2
+    if args.live and not args.query and query_language_hint(args.question):
+        print(
+            "the question has no searchable ASCII key terms (Chinese is not tokenized here); "
+            "pass --query 'english keywords' to search, or use --source for a local paper.",
+            file=sys.stderr,
+        )
+        return 2
     init_db()
     with session_scope() as session:
         supervisor = Supervisor(session, method_describer=build_describer(settings))
@@ -56,9 +64,11 @@ def _cmd_run(args: argparse.Namespace) -> int:
             # Only forward a cap the caller actually set: `None` means "the run's
             # budget", and passing it explicitly would break callers that
             # substitute their own discovery step.
-            discovery_kwargs: dict[str, int] = {"max_queries": 2}
+            discovery_kwargs: dict[str, object] = {"max_queries": 2}
             if args.max_candidates is not None:
                 discovery_kwargs["max_candidates"] = args.max_candidates
+            if args.query:
+                discovery_kwargs["queries"] = args.query
             discovered = supervisor.run_source_discovery(run.id, **discovery_kwargs)
             # Commit before the network gets a vote. Fetching takes minutes on a
             # slow link and a killed process used to roll the whole run back,
@@ -108,6 +118,13 @@ def _cmd_discover(args: argparse.Namespace) -> int:
     ``--fixture DIR`` replays recorded candidates instead of hitting live APIs,
     which keeps demos and regression runs reproducible.
     """
+    if not args.fixture and not args.query and query_language_hint(args.question):
+        print(
+            "the question has no searchable ASCII key terms (Chinese is not tokenized here); "
+            "pass --query 'english keywords' to search.",
+            file=sys.stderr,
+        )
+        return 2
     init_db()
     providers = build_providers(["fixture"], fixture_dir=args.fixture) if args.fixture else None
     with session_scope() as session:
@@ -119,6 +136,7 @@ def _cmd_discover(args: argparse.Namespace) -> int:
             max_queries=args.max_queries,
             fixture_dir=args.fixture,
             max_candidates=args.max_candidates,
+            queries=args.query or None,
         )
         print(f"run_id:     {result['run_id']}")
         print(f"queries:    {' | '.join(result['queries'])}")
@@ -363,6 +381,12 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--domain", default=None)
     p_run.add_argument("--source", action="append", default=[], help="local source path (repeatable)")
     p_run.add_argument(
+        "--query",
+        action="append",
+        default=[],
+        help="explicit provider query (repeatable); needed for a Chinese-only question",
+    )
+    p_run.add_argument(
         "--live",
         action="store_true",
         help="discover, verify, fetch and read; needs network and search providers",
@@ -396,6 +420,12 @@ def main(argv: list[str] | None = None) -> int:
         help="cap on total candidates retained, across providers and queries (default: run budget)",
     )
     p_discover.add_argument("--max-queries", type=int, default=2)
+    p_discover.add_argument(
+        "--query",
+        action="append",
+        default=[],
+        help="explicit provider query (repeatable); needed for a Chinese-only question",
+    )
     p_discover.add_argument("--fixture", default=None, help="replay local candidate JSON instead of live APIs")
     p_discover.set_defaults(func=_cmd_discover)
 

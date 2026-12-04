@@ -372,6 +372,7 @@ class Supervisor:
         max_queries: int = 2,
         fixture_dir: str | None = None,
         max_candidates: int | None = None,
+        queries: list[str] | None = None,
     ) -> dict[str, Any]:
         """Phase 2 (plan §14): question -> queries -> providers -> candidates
         -> canonical works + verified versions.
@@ -395,7 +396,8 @@ class Supervisor:
         providers = self._providers or build_providers(settings.provider_names, fixture_dir=fixture_dir)
         self._transition(run, RunStatus.RESEARCHING, "discover")
         task = create_task(self._session, run.id, TaskType.DISCOVER_SOURCES, status=TaskStatus.RUNNING)
-        queries = build_queries(question.question, max_queries=max_queries)
+        provided_queries = [query.strip() for query in (queries or []) if query.strip()]
+        queries = provided_queries or build_queries(question.question, max_queries=max_queries)
         remaining_discovered = max(run.budget.max_sources_discovered - run.budget.sources_discovered, 0)
         cap = remaining_discovered if max_candidates is None else min(max(max_candidates, 0), remaining_discovered)
 

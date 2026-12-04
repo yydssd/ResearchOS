@@ -48,6 +48,8 @@ python -m research_os.cli run --question "你的研究问题" --live --max-sourc
 
 `--live` 不新建 work，只读 discovery 刚核验过的那些版本；它与 `--source` 互斥
 （本地文件会为同一篇论文再建一个 work，把刚核验的身份作废）。需要联网与搜索 provider。
+中文问题不会去猜英文检索词：provider 查询只接受 ASCII 关键词，纯中文 `--live` 会直接拒绝，
+请用 `--query "english keywords"` 提供检索词，或改用 `--source` 读本地论文。
 `--max-sources` 缺省取 `RESEARCHOS_MAX_SOURCES_DEEP_READ`（默认 20），实际上限是本次 run 的剩余额度；
 显式给 `0` 表示一篇都不读。`--max-candidates` 限制本次 discovery **总共**保留多少候选
 （不是每个 provider 每句查询的页大小），缺省取 run 预算。

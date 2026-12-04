@@ -42,6 +42,26 @@ def test_discover_and_sources_commands(tmp_path, monkeypatch, capsys):
     assert "UNVERIFIED" in listing  # the synthetic web page without identifier
 
 
+def test_chinese_question_without_query_is_refused(capsys):
+    question = "鸟类惊飞距离和衣服颜色有什么关系？"
+    assert main(["discover", "--question", question]) == 2
+    err = capsys.readouterr().err
+    assert "no searchable ASCII key terms" in err
+    assert "--query" in err
+
+
+def test_explicit_query_allows_a_chinese_question(tmp_path, monkeypatch, capsys):
+    _use_temp_db(tmp_path, monkeypatch)
+    question = "鸟类惊飞距离和衣服颜色有什么关系？"
+    query = "bird flight initiation distance clothing color"
+
+    assert main(
+        ["discover", "--question", question, "--query", query, "--fixture", str(FIXTURE_DIR)]
+    ) == 0
+    out = capsys.readouterr().out
+    assert f"queries:    {query}" in out
+
+
 def test_sources_endpoint_exposes_tiers_and_verification(tmp_path, monkeypatch):
     _use_temp_db(tmp_path, monkeypatch)
 

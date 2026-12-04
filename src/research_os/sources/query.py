@@ -19,7 +19,19 @@ _STOPWORDS = frozenset(
 
 # Hyphens and plus signs are kept: "all-in-one" and "c++" are meaningful terms.
 _SPLIT = re.compile(r"[^a-z0-9\-\+]+")
+_CJK = re.compile(r"[\u3400-\u9fff]")
 _BREADTH_TERMS = frozenset({"survey", "review", "tutorial"})
+
+
+def has_cjk(text: str) -> bool:
+    return bool(_CJK.search(text or ""))
+
+
+def query_language_hint(question: str) -> bool:
+    """True when the question is Chinese-only and the ASCII tokenizer yields
+    nothing. The provider query is not silently sent as an empty string; the
+    caller should ask for English keywords via `--query`."""
+    return has_cjk(question) and not extract_keyterms(question)
 
 
 def extract_keyterms(question: str) -> list[str]:
