@@ -93,6 +93,7 @@ class Scorecard:
     variant: str
     mode: str
     status: MetricStatus
+    model: str | None = None
     metrics: dict[str, MetricValue] = field(default_factory=dict)
     cost: dict[str, Any] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
@@ -104,6 +105,7 @@ class Scorecard:
             "variant": self.variant,
             "mode": self.mode,
             "status": self.status.value,
+            "model": self.model,
             "metrics": {name: metric.to_dict() for name, metric in self.metrics.items()},
             "cost": self.cost,
             "notes": self.notes,
@@ -114,6 +116,7 @@ class Scorecard:
             f"## {self.task_id} · {self.variant} · {self.mode}",
             "",
             f"- run: `{self.run_id or '-'}`",
+            f"- model: `{self.model or '-'}`",
             f"- status: `{self.status.value}`",
             "",
             "| metric | value | num/den | status | note |",

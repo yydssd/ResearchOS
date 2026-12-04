@@ -368,6 +368,7 @@ def _cmd_bench(args: argparse.Namespace) -> int:
         reports_dir=out_dir / "memos",
         controls=args.controls,
         method_describer=describer,
+        model=settings.llm_model,
     )
     json_path, markdown_path = write_scorecards(results, out_dir)
     for result in results:

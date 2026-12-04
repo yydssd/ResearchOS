@@ -1,0 +1,93 @@
+"""Build the 3-way MVP panel from a ResearchOS bench dir and baseline reports.
+
+Reads only local artifacts: no model call and no network. The panel keeps
+citation_support / contradiction recall as NOT_MEASURED rather than deriving a
+"correctness" number from locatability.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "src"))
+
+from research_os.benchmark.comparison import collect_baseline_runs  # noqa: E402
+from research_os.benchmark.panel import build_panel, render_panel_markdown  # noqa: E402
+from research_os.benchmark.tasks import load_task  # noqa: E402
+
+
+def _parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build a 3-way ResearchOS / Baseline A / B panel.")
+    parser.add_argument(
+        "--tasks",
+        default="aioir_001,aioir_002,aioir_003,aioir_004,aioir_005",
+        help="comma-separated task ids",
+    )
+    parser.add_argument("--task-dir", default=str(REPO / "benchmarks" / "tasks"))
+    parser.add_argument("--researchos", required=True, help="bench output dir with scorecard.json")
+    parser.add_argument("--baseline-root", required=True, help="baseline output dir")
+    parser.add_argument("--out", required=True, help="output prefix, e.g. reports/mvp5/panel")
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = _parse_args()
+    task_ids = [item.strip() for item in args.tasks.split(",") if item.strip()]
+    task_dir = Path(args.task_dir)
+    researchos_dir = Path(args.researchos)
+    baseline_root = Path(args.baseline_root)
+    out_prefix = Path(args.out)
+    out_prefix.parent.mkdir(parents=True, exist_ok=True)
+
+    tasks = [load_task(task_dir / f"{task_id}.json", root=REPO) for task_id in task_ids]
+    scorecard_path = researchos_dir / "scorecard.json"
+    scorecard = json.loads(scorecard_path.read_text(encoding="utf-8"))
+    cards = {
+        row["task_id"]: row["scorecard"]
+        for row in scorecard.get("results", [])
+        if row.get("scorecard")
+    }
+    missing = [task.id for task in tasks if task.id not in cards]
+    if missing:
+        print(f"no ResearchOS scorecard for: {missing}", file=sys.stderr)
+        return 2
+
+    baselines = {
+        task.id: collect_baseline_runs(task, baseline_root, root=REPO) for task in tasks
+    }
+    empty = [
+        task.id
+        for task in tasks
+        if not baselines[task.id]["baseline_a"] or not baselines[task.id]["baseline_b"]
+    ]
+    if empty:
+        print(f"missing baseline reports for: {empty}", file=sys.stderr)
+        return 2
+
+    payload = build_panel(
+        tasks,
+        cards,
+        baselines,
+        generated_from={
+            "researchos": str(researchos_dir),
+            "baselines": str(baseline_root),
+            "scorecard": str(scorecard_path),
+            "panel_out": str(out_prefix),
+        },
+    )
+    json_path = out_prefix.with_suffix(".json")
+    md_path = out_prefix.with_suffix(".md")
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    md_path.write_text(render_panel_markdown(payload), encoding="utf-8")
+    print(payload["verdict"]["headline"])
+    print(f"panel_json: {json_path}")
+    print(f"panel_md:   {md_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

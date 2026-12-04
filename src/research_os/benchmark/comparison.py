@@ -205,6 +205,7 @@ def researchos_report_summary(scorecard: dict[str, Any]) -> dict[str, Any]:
     return {
         "variant": str(scorecard.get("variant", "researchos")),
         "run_id": scorecard.get("run_id"),
+        "model": scorecard.get("model"),
         "status": str(scorecard.get("status")),
         "report_claims": int(claims.get("value") or 0),
         "strict_facts": {

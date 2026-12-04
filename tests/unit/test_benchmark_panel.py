@@ -33,6 +33,7 @@ def _card(task_id: str, facts: int, sources: int = 3, locatable: int = 12, compl
         "task_id": task_id,
         "run_id": f"run_{task_id}",
         "variant": "researchos",
+        "model": "test-model",
         "status": "MEASURED",
         "metrics": {
             "report_claim_count": metric(value=12, status="MEASURED"),
@@ -144,3 +145,14 @@ def test_panel_missing_baseline_is_not_zero_quality() -> None:
     assert payload["aggregate"]["baseline_a"]["status"] == "NOT_MEASURED"
     assert payload["aggregate"]["baseline_a"]["facts"] == 0
     assert "NOT_MEASURED" in render_panel_markdown(payload)
+
+
+def test_panel_names_the_model_when_all_three_report_the_same_one() -> None:
+    runs = {
+        "baseline_a": [_run("t1", "baseline_a", 1, facts=1, sources=3)],
+        "baseline_b": [_run("t1", "baseline_b", 1, facts=1, sources=3)],
+    }
+    payload = build_panel([_task("t1")], {"t1": _card("t1", facts=2)}, {"t1": runs})
+
+    assert payload["aggregate"]["researchos"]["model"] == "test-model"
+    assert "三者均为 `test-model`" in render_panel_markdown(payload)

@@ -110,7 +110,10 @@ def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "llm_calls": ros_calls,
             "llm_total_tokens": ros_tokens,
             "wall_clock_seconds": round(ros_seconds, 2),
-            "model": "not recorded in scorecard",
+            "model": next(
+                (row["researchos"].get("model") for row in rows if row["researchos"].get("model")),
+                "not recorded in scorecard",
+            ),
         },
         "baseline_a": {
             "status": "MEASURED" if rows and all(row["baseline_a"]["status"] == "MEASURED" for row in rows) else "NOT_MEASURED",
@@ -201,6 +204,20 @@ def build_panel(
     def avg_claims(section: dict[str, Any]) -> float:
         return section["claims"] / section["reports"] if section["reports"] else 0.0
 
+    model_values = {str(a["model"]), str(b["model"]), str(ros["model"])}
+    same_model = (
+        len(model_values) == 1
+        and None not in {a["model"], b["model"], ros["model"]}
+        and "not recorded" not in model_values
+    )
+    if same_model:
+        model_note = f"三者均为 `{ros['model']}`，模型同名；未验证服务端权重快照"
+    else:
+        model_note = (
+            f"Baseline 为 {a['model']} / {b['model']}；ResearchOS 为 {ros['model']}；"
+            "不能视为同模型对比"
+        )
+
     payload = {
         "task_count": len(tasks),
         "generated_from": generated_from or {},
@@ -253,8 +270,7 @@ def build_panel(
                     f"{ros['wall_clock_seconds']}s；Baseline 录制报告无 token/time 记录"
                 ),
                 (
-                    f"model matching：Baseline 为 {a['model']} / {b['model']}；"
-                    "ResearchOS scorecards 未记录模型名，不能视为同模型对比"
+                    f"model matching：{model_note}"
                 ),
                 (
                     f"unsupported rate：ResearchOS {ros['unsupported']}/{ros['unsupported_total']}（构造性）；"
@@ -281,6 +297,9 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
     def pct(value: int, total: int) -> str:
         return f"{value / total:.1%}" if total else "—"
 
+    task_count = payload["task_count"]
+    a_runs = a["reports"] / task_count if task_count else 0
+    b_runs = b["reports"] / task_count if task_count else 0
     lines = [
         "# P8 · 5 任务 Baseline A/B 复测",
         "",
@@ -296,7 +315,7 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
         "",
         "| 指标 | ResearchOS | Baseline A | Baseline B |",
         "|---|---|---|---|",
-        f"| 报告实例 | {ros['reports']}（5 任务 ×1） | {a['reports']}（5 任务 ×2） | {b['reports']}（5 任务 ×2） |",
+        f"| 报告实例 | {ros['reports']}（{task_count} 任务 ×1） | {a['reports']}（{task_count} 任务 ×{a_runs:g}） | {b['reports']}（{task_count} 任务 ×{b_runs:g}） |",
         f"| 报告 claim | {ros['claims']} | {a['claims']} | {b['claims']} |",
         f"| 严格关键事实覆盖 | {ros['facts']}/{ros['fact_total']}（{pct(ros['facts'], ros['fact_total'])}） | {a['facts']}/{a['fact_total']}（{pct(a['facts'], a['fact_total'])}） | {b['facts']}/{b['fact_total']}（{pct(b['facts'], b['fact_total'])}） |",
         f"| 报告覆盖 ≥2/3 事实 | {ros['reports_with_2plus']}/{ros['reports']} | {a['reports_with_2plus']}/{a['reports']} | {b['reports_with_2plus']}/{b['reports']} |",
@@ -308,9 +327,10 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
         "",
         "## 逐任务",
         "",
-        "> ResearchOS 每任务 1 份报告；Baseline A/B 每任务 2 轮，来源列显示两轮合计（每轮分母 3）。",
+        "> ResearchOS 每任务 1 份报告；Baseline A/B 每任务 "
+        f"{a_runs:g}/{b_runs:g} 轮，来源列显示各轮合计（每轮分母 3）。",
         "",
-        "| task | ROS 严格事实 | A 两轮 | B 两轮 | ROS 来源 | A 来源 | B 来源 |",
+        "| task | ROS 严格事实 | A 各轮 | B 各轮 | ROS 来源 | A 来源 | B 来源 |",
         "|---|---|---|---|---|---|---|",
     ]
     for row in payload["tasks"]:
@@ -337,18 +357,25 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
         ]
     )
     lines.extend(f"- {item}" for item in payload["verdict"]["not_comparable"])
-    lines.extend(
-        [
-            "",
-            "## 复现",
-            "",
-            "```text",
-            "python scripts/compare_p1_5task.py \\",
-            f"  --baseline-root {payload['generated_from'].get('baseline_root', '<baseline_root>')} \\",
-            f"  --round4 {payload['generated_from'].get('round4', '<round4>')} \\",
-            f"  --out-dir {payload['generated_from'].get('out_dir', '<out_dir>')}",
-            "```",
-            "",
-        ]
-    )
+    lines.extend(["", "## 复现", "", "```text"])
+    generated = payload.get("generated_from") or {}
+    if generated.get("researchos"):
+        lines.extend(
+            [
+                "python scripts/build_mvp_panel.py \\",
+                f"  --researchos {generated['researchos']} \\",
+                f"  --baseline-root {generated.get('baselines', '<baseline_root>')} \\",
+                f"  --out {generated.get('panel_out', '<panel_out>')}",
+            ]
+        )
+    else:
+        lines.extend(
+            [
+                "python scripts/compare_p1_5task.py \\",
+                f"  --baseline-root {generated.get('baseline_root', '<baseline_root>')} \\",
+                f"  --round4 {generated.get('round4', '<round4>')} \\",
+                f"  --out-dir {generated.get('out_dir', '<out_dir>')}",
+            ]
+        )
+    lines.extend(["```", ""])
     return "\n".join(lines)

@@ -55,6 +55,7 @@ def run_local_task(
     reports_dir: str | Path,
     root: Path = REPO_ROOT,
     method_describer: "MethodDescriber | None" = None,
+    model: str | None = None,
 ) -> TaskRunResult:
     issues = corpus_issues(task, root=root)
     if issues:
@@ -87,6 +88,7 @@ def run_local_task(
         # full rather than being swallowed.
         stage = "score_run"
         scorecard = score_run(session, task, run.id, variant="researchos", mode="local")
+        scorecard.model = model
     except Exception as exc:  # noqa: BLE001 - a benchmark batch must not die on one task
         session.rollback()
         return TaskRunResult(
@@ -112,6 +114,7 @@ def run_benchmark(
     root: Path = REPO_ROOT,
     controls: bool = False,
     method_describer: "MethodDescriber | None" = None,
+    model: str | None = None,
 ) -> list[TaskRunResult]:
     results: list[TaskRunResult] = []
     for task in tasks:
@@ -122,6 +125,7 @@ def run_benchmark(
                 reports_dir=reports_dir,
                 root=root,
                 method_describer=method_describer,
+                model=model,
             )
         results.append(result)
         if controls:
