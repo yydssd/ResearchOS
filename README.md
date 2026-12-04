@@ -282,7 +282,7 @@ python -m research_os.cli inspect-claim RUN_ID CLAIM_ID    # 含 identity_key / 
 ## 矛盾与可比性（P5）
 
 ```powershell
-python -m research_os.cli memo RUN_ID                     # 含 # Contradictions and Open Questions 段
+python -m research_os.cli report RUN_ID                   # 含 # Contradictions and Open Questions 段
 python -m research_os.cli inspect-claim RUN_ID CLAIM_ID   # 含 contradictions（对端主张、关系、理由）
 ```
 
