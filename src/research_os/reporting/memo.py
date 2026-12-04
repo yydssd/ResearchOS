@@ -530,12 +530,18 @@ def _render_table_answer(graph: RunGraph) -> list[str]:
                 markers[_table_method(fact)] = fact.footnote or "（脚注文字未解析）"
 
     asked = {metric for _, metric, *_ in compared}
+    # A metric family covers its variants: if PSNR-Y was compared, a "PSNR"
+    # column that only one method reports is not a missing part of the question.
+    # Before this, the FReSH-IR answer printed both PSNR-Y numbers and then said
+    # "insufficient: PSNR has no comparable values" in the same breath.
+    asked_tokens = {token for metric in asked for token in _metric_tokens(metric)}
     # Several tables can carry the same metric under the same name; list it once.
     missing = sorted(
         {
             key[1]
             for key in groups
-            if _metric_tokens(key[1]) & question_tokens and key[1] not in asked
+            if _metric_tokens(key[1]) & question_tokens
+            and not (_metric_tokens(key[1]) & asked_tokens)
         }
     )
     if missing:

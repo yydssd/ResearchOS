@@ -103,7 +103,9 @@ def test_unparseable_table_says_what_is_missing():
     assert "no numeric cell" in memo
 
 
-def test_missing_metric_is_listed_once_across_tables():
+def test_same_metric_family_is_not_reported_missing():
+    """PSNR-Y was compared; single-method PSNR rows elsewhere do not make the
+    question's PSNR request unanswered."""
     facts = [
         _fact("e-fresh", "FReSH-IR", "PSNR-Y", 31.11, "dB"),
         _fact("e-adair", "AdaIR†", "PSNR-Y", 31.58, "dB"),
@@ -116,7 +118,23 @@ def test_missing_metric_is_listed_once_across_tables():
         )
     memo = render_memo(_graph(facts))
 
-    assert memo.count("问题中的 PSNR 没有") == 1
+    assert "PSNR-Y" in memo
+    assert "问题中的 PSNR 没有" not in memo
+
+
+def test_a_metric_the_question_asked_for_and_no_table_compares_is_listed_once():
+    facts = [
+        _fact("e-fresh", "FReSH-IR", "PSNR-Y", 31.11, "dB"),
+        _fact("e-adair", "AdaIR†", "PSNR-Y", 31.58, "dB"),
+        _fact("e-fresh-ssim", "FReSH-IR", "SSIM", 0.871, ""),
+    ]
+    graph = _graph(facts)
+    graph.question_text = "Does FReSH-IR beat AdaIR on average PSNR-Y and SSIM?"
+
+    memo = render_memo(graph)
+
+    assert memo.count("问题中的 SSIM 没有") == 1
+    assert "问题中的 PSNR 没有" not in memo
 
 
 def test_values_from_different_datasets_are_not_compared():
