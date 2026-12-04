@@ -243,6 +243,26 @@ def _lead_of(candidate: Any) -> dict[str, Any] | None:
     }
 
 
+def _provider_error_kind(error: str | None) -> str:
+    """Classify a provider failure so a run can stop spending on a dead key.
+
+    A 402 (no balance) or 401 (bad key) will fail identically for every
+    remaining paper. Retrying them one paper at a time is how a five-task
+    benchmark turned into a 417-second run that produced no L3 at all, so the
+    kind — not the vendor's prose — decides whether to break the loop.
+    """
+    text = (error or "").lower()
+    if "402" in text or "insufficient" in text or "balance" in text or "quota" in text:
+        return "billing"
+    if "401" in text or "unauthorized" in text or "invalid api key" in text:
+        return "auth"
+    if "429" in text or "rate limit" in text:
+        return "rate_limit"
+    if "timeout" in text or "timed out" in text:
+        return "timeout"
+    return "other"
+
+
 class Supervisor:
     def __init__(
         self,
@@ -699,7 +719,21 @@ class Supervisor:
             by_source: dict[str, list] = {}
             for chunk in chunks:
                 by_source.setdefault(chunk.source_version_id, []).append(chunk)
+            # Set once a billing/auth failure proves the key cannot answer; the
+            # remaining papers are logged as skipped instead of hammering it.
+            blocked: str | None = None
             for profile in profiles:
+                if blocked is not None:
+                    self._log(
+                        run.id,
+                        EventType.FAILURE,
+                        f"L3 description skipped: earlier {blocked} error makes the "
+                        "provider unusable for the rest of this run",
+                        {"source_version_id": profile.source_version_id,
+                         "error_kind": blocked},
+                        failure_type=FailureType.METHOD_DESCRIPTION_SKIPPED,
+                    )
+                    continue
                 if self._llm_budget_exhausted(run):
                     self._log(
                         run.id,
@@ -719,13 +753,17 @@ class Supervisor:
                     completion_tokens=attempt.completion_tokens,
                 )
                 if attempt.response is None:
+                    kind = _provider_error_kind(attempt.error)
                     self._log(
                         run.id,
                         EventType.FAILURE,
                         f"L3 description failed: {attempt.error}",
-                        {"source_version_id": profile.source_version_id},
+                        {"source_version_id": profile.source_version_id,
+                         "error_kind": kind},
                         failure_type=FailureType.METHOD_DESCRIPTION_REJECTED,
                     )
+                    if kind in ("billing", "auth"):
+                        blocked = kind
                     continue
                 outcome = validate_description(attempt.response, by_source.get(profile.source_version_id, []))
                 if outcome.reason:

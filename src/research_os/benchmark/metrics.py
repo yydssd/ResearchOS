@@ -25,7 +25,7 @@ from research_os.benchmark.tasks import (
     BenchmarkTask,
     source_matches,
 )
-from research_os.domain.enums import ClaimStatus, EventType
+from research_os.domain.enums import ClaimStatus, EventType, FailureType
 from research_os.domain.models import Claim, Evidence, SourceVersion
 from research_os.reporting.memo import RunGraph, collect_run_graph, render_memo
 from research_os.reporting.artifacts import (
@@ -36,6 +36,7 @@ from research_os.reporting.artifacts import (
 from research_os.storage.repositories import (
     SqlChunkRepository,
     SqlEventRepository,
+    SqlMethodProfileRepository,
     SqlRunRepository,
 )
 
@@ -1191,6 +1192,69 @@ def method_acquisition_metric(labels_path: str | Path | None = None) -> MetricVa
     )
 
 
+def _method_description_coverage(
+    profiles: list, events: list, llm_calls: int
+) -> MetricValue:
+    """How many papers actually got a validated L3 description.
+
+    `llm_calls` alone cannot tell "3 calls succeeded" from "3 calls were refused
+    for a dead key": in the 2026-12-04 real-model run both read as `3`, and only
+    the events said 402. A profile counts as covered when `L3` left
+    `missing_layers`, i.e. at least one point passed the four defences.
+    """
+    if not profiles:
+        return MetricValue(
+            name="method_description_coverage",
+            value=None,
+            status=MetricStatus.NOT_APPLICABLE,
+            note="run registered no method profile, so there is no L3 denominator",
+        )
+    rejected = [e for e in events if e.failure_type == FailureType.METHOD_DESCRIPTION_REJECTED]
+    skipped = [e for e in events if e.failure_type == FailureType.METHOD_DESCRIPTION_SKIPPED]
+    if not llm_calls and not rejected and not skipped:
+        return MetricValue(
+            name="method_description_coverage",
+            value=None,
+            status=MetricStatus.NOT_APPLICABLE,
+            note=(
+                "describer not configured (llm_calls=0 and no L3 attempt); "
+                "L3 stays CONFIG_GATED and is not counted as missing"
+            ),
+        )
+    total = len(profiles)
+    obtained = sum(1 for p in profiles if "L3" not in (p.missing_layers or []))
+    kinds = sorted(
+        {str(e.payload.get("error_kind")) for e in rejected if e.payload.get("error_kind")}
+    )
+    note = f"{obtained}/{total} 篇有通过校验的 L3 描述；失败调用 {len(rejected)} 次"
+    if kinds:
+        note += f"（{', '.join(kinds)}）"
+    if skipped:
+        note += f"；跳过 {len(skipped)} 篇"
+    if rejected:
+        note += f"；首条失败：{(rejected[0].message or '')[:160]}"
+    return MetricValue(
+        name="method_description_coverage",
+        value=obtained / total,
+        numerator=obtained,
+        denominator=total,
+        status=MetricStatus.MEASURED,
+        note=note,
+        details={
+            "error_kinds": kinds,
+            "rejected_calls": len(rejected),
+            "skipped_profiles": len(skipped),
+        },
+    )
+
+
+def method_description_coverage(session: Session, run_id: str, llm_calls: int) -> MetricValue:
+    """Read the two tables the metric needs and score them."""
+    profiles = SqlMethodProfileRepository(session).list_by_run(run_id)
+    events = SqlEventRepository(session).list_by_run(run_id)
+    return _method_description_coverage(profiles, events, llm_calls)
+
+
 def score_run(
     session: Session,
     task: BenchmarkTask,
@@ -1221,6 +1285,14 @@ def score_run(
         )
 
     check = check_citations(session, graph)
+    l3_coverage = method_description_coverage(session, run_id, run.budget.llm_calls)
+    notes: list[str] = []
+    if (
+        l3_coverage.status == MetricStatus.MEASURED
+        and l3_coverage.denominator
+        and l3_coverage.numerator < l3_coverage.denominator
+    ):
+        notes.append(f"L3 coverage {l3_coverage.note}")
     metrics = {
         "unsupported_claim_rate": unsupported_claim_rate(graph.claims),
         "citation_locatability": citation_locatability(check),
@@ -1232,6 +1304,7 @@ def score_run(
         "conclusion_claim_coverage": conclusion_claim_coverage(session, graph, run_id),
         "forbidden_claims": forbidden_claim_rate(task, graph),
         "method_acquisition": method_acquisition_metric(),
+        "method_description_coverage": l3_coverage,
     }
     metrics.update(ledger_metrics(graph, task))
     metrics.update(report_metrics(graph, task, check))
@@ -1243,7 +1316,7 @@ def score_run(
         status=MetricStatus.MEASURED,
         metrics=metrics,
         cost=cost_report(session, graph, run_id),
-        notes=[],
+        notes=notes,
     )
 
 
