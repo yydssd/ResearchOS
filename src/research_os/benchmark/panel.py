@@ -79,6 +79,12 @@ def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "claims": total("researchos", "report_claims"),
             "facts": sum(row["researchos"]["strict_facts"]["covered"] for row in rows),
             "fact_total": sum(row["researchos"]["strict_facts"]["total"] for row in rows),
+            "report_strict_facts": sum(
+                row["researchos"].get("report_strict_facts", {}).get("covered", 0) for row in rows
+            ),
+            "report_strict_fact_total": sum(
+                row["researchos"].get("report_strict_facts", {}).get("total", 0) for row in rows
+            ),
             "reports_with_2plus": sum(
                 1 for row in rows if row["researchos"]["strict_facts"]["covered"] >= 2
             ),
@@ -90,6 +96,13 @@ def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
             ),
             "sources": sum(row["researchos"]["source_coverage"]["covered"] for row in rows),
             "source_total": sum(row["researchos"]["source_coverage"]["total"] for row in rows),
+            "source_reports_full": sum(
+                1
+                for row in rows
+                if row["researchos"]["source_coverage"]["total"]
+                and row["researchos"]["source_coverage"]["covered"]
+                == row["researchos"]["source_coverage"]["total"]
+            ),
             "locatable": sum(row["researchos"]["locatable"]["covered"] for row in rows),
             "locatable_total": sum(row["researchos"]["locatable"]["total"] for row in rows),
             "unsupported": sum(row["researchos"]["unsupported"]["count"] for row in rows),
@@ -119,6 +132,12 @@ def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
             ),
             "sources": total("baseline_a", "sources"),
             "source_total": total("baseline_a", "source_total"),
+            "source_reports_full": sum(
+                1
+                for row in rows
+                for run in row["baseline_a"]["runs"]
+                if run["source_total"] and run["sources"] == run["source_total"]
+            ),
             "locatable": total("baseline_a", "locatable"),
             "locatable_total": total("baseline_a", "claims"),
             "unsupported": total("baseline_a", "unsupported"),
@@ -145,6 +164,12 @@ def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
             ),
             "sources": total("baseline_b", "sources"),
             "source_total": total("baseline_b", "source_total"),
+            "source_reports_full": sum(
+                1
+                for row in rows
+                for run in row["baseline_b"]["runs"]
+                if run["source_total"] and run["sources"] == run["source_total"]
+            ),
             "locatable": total("baseline_b", "locatable"),
             "locatable_total": total("baseline_b", "claims"),
             "unsupported": total("baseline_b", "unsupported"),
@@ -173,6 +198,9 @@ def build_panel(
     def pct(value: int, total: int) -> str:
         return f"{value / total:.1%}" if total else "—"
 
+    def avg_claims(section: dict[str, Any]) -> float:
+        return section["claims"] / section["reports"] if section["reports"] else 0.0
+
     payload = {
         "task_count": len(tasks),
         "generated_from": generated_from or {},
@@ -184,14 +212,16 @@ def build_panel(
                 f"{ros['facts']}/{ros['fact_total']}（{pct(ros['facts'], ros['fact_total'])}），"
                 f"Baseline A 为 {a['facts']}/{a['fact_total']}（{pct(a['facts'], a['fact_total'])}），"
                 f"Baseline B 为 {b['facts']}/{b['fact_total']}（{pct(b['facts'], b['fact_total'])}）。"
-                "覆盖领先成立，但语义引用支持仅完成筛查（SCREENING_ONLY），不能写成正确率领先。"
+                "覆盖率更高，但三者语义引用支持均未测，不能写成正确率领先。"
             ),
             "can_claim_researchos_better": False,
             "readings": [
                 (
                     f"报告来源覆盖：ResearchOS {ros['sources']}/{ros['source_total']}；"
                     f"Baseline A {a['sources']}/{a['source_total']}；Baseline B {b['sources']}/{b['source_total']}。"
-                    "ResearchOS 在 5 个任务上都覆盖了 3/3 个来源。"
+                    f"完整覆盖来源的报告：ResearchOS {ros['source_reports_full']}/{ros['reports']}，"
+                    f"Baseline A {a['source_reports_full']}/{a['reports']}，"
+                    f"Baseline B {b['source_reports_full']}/{b['reports']}。"
                 ),
                 (
                     f"引用可定位：ResearchOS {ros['locatable']}/{ros['locatable_total']}（字符偏移）；"
@@ -199,9 +229,9 @@ def build_panel(
                     f"Baseline B {b['locatable']}/{b['locatable_total']}（quote 子串）。"
                 ),
                 (
-                    f"报告 claim 数：ResearchOS {ros['claims']}（每任务 12）；"
-                    f"Baseline A {a['claims']}（每轮 6）；Baseline B {b['claims']}（每轮 4–6）。"
-                    "总 claim 与 Baseline A 相同（60），但单份报告预算不同（12 vs 6），覆盖率仍需谨慎读。"
+                    f"报告 claim 数：ResearchOS {ros['claims']}（单份平均 {avg_claims(ros):.1f}）；"
+                    f"Baseline A {a['claims']}（{avg_claims(a):.1f}）；Baseline B {b['claims']}（{avg_claims(b):.1f}）。"
+                    "单份报告预算不同，覆盖率仍需谨慎读。"
                 ),
                 (
                     f"覆盖分布：ResearchOS {ros['reports_with_2plus']}/{ros['reports']} 份报告达到 ≥2/3，"
@@ -211,15 +241,31 @@ def build_panel(
                 ),
                 (
                     "三者的 citation_support 主指标仍为 NOT_MEASURED；"
-                    "筛查 175 条（A_v6 93.3% / 90.0% / 89.1%），无真人校准。"
+                    "ResearchOS 的独立全量 judge 只能作筛查（SCREENING_ONLY），不能回填本 panel，"
+                    "也不能当成正确率领先。"
                 ),
             ],
             "not_comparable": [
-                "citation_support / citation correctness：主指标三者仍 NOT_MEASURED；独立筛查见 p1_citation_support.html，无真人校准",
+                "citation_support / citation correctness：主指标三者仍 NOT_MEASURED；独立筛查无真人校准",
                 "contradiction recall：ResearchOS NOT_MEASURED；Baseline NOT_APPLICABLE",
-                "cost：ResearchOS 有 15 calls / 138,450 tokens / 497.67s；Baseline 录制报告无 token/time 记录",
-                "model matching：Baseline 为 deepseek-v4-pro；ResearchOS round4 scorecards 未记录模型名",
-                "claim budget：ResearchOS 每任务 12 条（总 60）；Baseline A 每轮 6 条（总 60）；Baseline B 每轮 4–6 条（总 55）；总 claim 接近，但单份报告预算不同",
+                (
+                    f"cost：ResearchOS {ros['llm_calls']} calls / {ros['llm_total_tokens']:,} tokens / "
+                    f"{ros['wall_clock_seconds']}s；Baseline 录制报告无 token/time 记录"
+                ),
+                (
+                    f"model matching：Baseline 为 {a['model']} / {b['model']}；"
+                    "ResearchOS scorecards 未记录模型名，不能视为同模型对比"
+                ),
+                (
+                    f"unsupported rate：ResearchOS {ros['unsupported']}/{ros['unsupported_total']}（构造性）；"
+                    f"Baseline A {a['unsupported']}/{a['unsupported_total']}、"
+                    f"Baseline B {b['unsupported']}/{b['unsupported_total']}（quote 未命中），口径不同"
+                ),
+                (
+                    f"claim budget：ResearchOS 每任务 {avg_claims(ros):.1f} 条；"
+                    f"Baseline A 每轮 {avg_claims(a):.1f} 条；Baseline B 每轮 {avg_claims(b):.1f} 条；"
+                    "总 claim 接近，但单份报告预算不同"
+                ),
             ],
         },
     }
@@ -236,7 +282,7 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
         return f"{value / total:.1%}" if total else "—"
 
     lines = [
-        "# P1 · 5 任务 Baseline A/B 复测",
+        "# P8 · 5 任务 Baseline A/B 复测",
         "",
         "## 先给结论",
         "",
@@ -244,7 +290,7 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
         "",
         *[f"- {item}" for item in payload["verdict"]["readings"]],
         "",
-        "> 这不是语义正确率结论。覆盖领先只能说明报告写到了更多任务事实和来源；三者的 citation_support 主指标仍未测，独立筛查页只给出 SCREENING_ONLY 值。",
+        "> 这不是语义正确率结论。覆盖率更高只能说明报告写到了更多任务事实和来源；三者的 citation_support 主指标仍未测，独立筛查页只给出 SCREENING_ONLY 值。",
         "",
         "## 汇总",
         "",

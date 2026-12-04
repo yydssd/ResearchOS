@@ -70,6 +70,14 @@ class HeuristicClaimBuilder:
 
         groups: list[dict] = []
         for item in evidence:
+            # A table row is a tuple of cells rendered as one line, not a
+            # sentence. `_CLAIM_MARKERS` matches `PSNR`/`SSIM`/`%` inside it, so
+            # the row became a "claim" such as "Learnable | λ — | PSNR 32.80
+            # dB" (265 findings in the five-task P8 run). Table facts already
+            # live in `QuantitativeEvidence` and the memo's Table Answer; claims
+            # must stay prose.
+            if item.evidence_type == EvidenceType.TABLE:
+                continue
             text = item.text.strip()
             if not (_CLAIM_MARKERS.search(text) or _SPECULATION_MARKERS.search(text)):
                 continue

@@ -179,8 +179,20 @@ def _metric(scorecard: dict[str, Any], name: str) -> dict[str, Any]:
 
 
 def researchos_report_summary(scorecard: dict[str, Any]) -> dict[str, Any]:
-    """Report-level values only; ledger size is kept separate from report claims."""
-    strict = _metric(scorecard, "report_critical_fact_coverage")
+    """Report-level values only; ledger size is kept separate from report claims.
+
+    `citation_completeness` is the metric Baseline A/B also reports, so it is
+    used as the primary fact coverage. `report_critical_fact_coverage` is the
+    selected-report subset and is kept as a secondary reading rather than
+    silently substituted for the same-named baseline metric.
+    """
+    completeness = _metric(scorecard, "citation_completeness")
+    report_facts = _metric(scorecard, "report_critical_fact_coverage")
+    strict = (
+        completeness
+        if str(completeness.get("status")) == "MEASURED"
+        else report_facts
+    )
     loose = _metric(scorecard, "report_critical_fact_coverage_loose")
     sources = _metric(scorecard, "report_source_coverage")
     locatable = _metric(scorecard, "report_citation_locatability")
@@ -199,6 +211,11 @@ def researchos_report_summary(scorecard: dict[str, Any]) -> dict[str, Any]:
             "covered": int(strict.get("numerator") or 0),
             "total": int(strict.get("denominator") or 0),
             "note": strict.get("note", ""),
+        },
+        "report_strict_facts": {
+            "covered": int(report_facts.get("numerator") or 0),
+            "total": int(report_facts.get("denominator") or 0),
+            "note": report_facts.get("note", ""),
         },
         "loose_facts": {
             "covered": int(loose.get("numerator") or 0),

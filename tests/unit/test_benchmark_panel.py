@@ -25,11 +25,11 @@ def _task(task_id: str) -> BenchmarkTask:
     )
 
 
-def _card(task_id: str, facts: int, sources: int = 3, locatable: int = 12) -> dict:
+def _card(task_id: str, facts: int, sources: int = 3, locatable: int = 12, completeness: int | None = None) -> dict:
     def metric(**kwargs):
         return kwargs
 
-    return {
+    result = {
         "task_id": task_id,
         "run_id": f"run_{task_id}",
         "variant": "researchos",
@@ -62,6 +62,11 @@ def _card(task_id: str, facts: int, sources: int = 3, locatable: int = 12) -> di
             "cost_usd": {"value": None, "status": "NOT_APPLICABLE"},
         },
     }
+    if completeness is not None:
+        result["metrics"]["citation_completeness"] = metric(
+            numerator=completeness, denominator=3, value=completeness / 3, status="MEASURED"
+        )
+    return result
 
 
 def _run(task_id: str, variant: str, index: int, facts: int, sources: int) -> BaselineRun:
@@ -113,6 +118,21 @@ def test_panel_counts_are_per_report_and_keep_unknowns() -> None:
     assert "NOT_MEASURED" in memo
     assert "不能写成正确率领先" in memo
     assert "单份报告预算不同" in memo
+
+
+def test_panel_prefers_the_metric_baselines_also_report() -> None:
+    """ResearchOS has two fact metrics; Baseline only has `citation_completeness`.
+    The panel must not compare Baseline's completeness to the selected-report
+    subset and call the difference a coverage gap."""
+    payload = build_panel(
+        [_task("t1")],
+        {"t1": _card("t1", facts=2, completeness=3)},
+        {"t1": {"baseline_a": [_run("t1", "baseline_a", 1, 2, 3)], "baseline_b": []}},
+    )
+
+    ros = payload["aggregate"]["researchos"]
+    assert ros["facts"] == 3 and ros["fact_total"] == 3
+    assert ros["report_strict_facts"] == 2
 
 
 def test_panel_missing_baseline_is_not_zero_quality() -> None:
