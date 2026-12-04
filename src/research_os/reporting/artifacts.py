@@ -88,6 +88,40 @@ _RUNNING_HEADER = re.compile(
     r"(?i)^.{15,100}?\s+\d{1,3}\s+(?:Method|Loss|Experiments?|Results?|Discussion|"
     r"Conclusions?|Introduction|Related|Implementation|Ablation|Evaluation|Datasets?)\b"
 )
+_PAGE_HEADER = re.compile(r"^(.{15,180}?)\s+(\d{1,3})\s+(.*)$")
+_AUTHOR_BLOCK = re.compile(
+    r"(?i)\b(?:University|Institute|Research|Google|UAE)\b.*\bAbstract\b"
+)
+
+
+def _looks_like_page_header(text: str) -> bool:
+    """A repeated paper title followed by a page number, e.g. '... 17 47.'.
+
+    The PDF text layer glues the running title to every page's first line. The
+    remainder is either empty or a reference/table fragment; a real sentence
+    such as '3 Our main contributions ...' does not match the short-remainder
+    branch and stays eligible.
+    """
+    match = _PAGE_HEADER.match(text)
+    if not match:
+        return False
+    prefix, _page, rest = match.groups()
+    if any(char.isdigit() for char in prefix):
+        return False
+    words = [word for word in prefix.split() if word[:1].isalpha()]
+    if len(words) < 4:
+        return False
+    title_case = sum(1 for word in words if word[:1].isupper()) / len(words)
+    if title_case < 0.6:
+        return False
+    rest = rest.strip()
+    if not rest:
+        return True
+    if re.match(r"(?i)^(?:references?|table|fig(?:ure)?)\b", rest):
+        return True
+    return len(rest.split()) <= 3 and bool(
+        re.fullmatch(r"(?:\d+\.?|references?\s*\d*\.?)", rest, flags=re.IGNORECASE)
+    )
 _NUMERIC_TOKEN = re.compile(r"\b\d+(?:\.\d+)?\b")
 _METHOD_HINT = re.compile(r"(?i)\b(?:we propose|we introduce|our method|our approach|architecture|framework)\b")
 _RESULT_VERB = re.compile(
@@ -229,6 +263,9 @@ def classify_claim(text: str) -> ClaimKind:
         return ClaimKind.TRUNCATED
 
     if _FRONT_MATTER.search(compact):
+        return ClaimKind.FRONT_MATTER
+
+    if _looks_like_page_header(compact) or _AUTHOR_BLOCK.search(compact):
         return ClaimKind.FRONT_MATTER
 
     if _REFERENCE.search(compact):

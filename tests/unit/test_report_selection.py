@@ -47,6 +47,22 @@ def test_journal_front_matter_is_not_a_claim():
     assert not is_report_eligible(claim)
 
 
+def test_pdf_running_title_with_page_number_is_not_a_claim():
+    title = "Learning Enriched Features for Real Image Restoration and Enhancement"
+    for fragment in (f"{title} 17 47.", f"{title} 15 References 1.", f"{title} 19 98."):
+        assert classify_claim(fragment) == ClaimKind.FRONT_MATTER
+
+    table_caption = f"{title} 9 Table 1: Denoising comparisons on the SIDD dataset [1]."
+    assert classify_claim(table_caption) == ClaimKind.FRONT_MATTER
+
+    # A real contribution sentence after the same header must survive.
+    contribution = (
+        f"{title} 3 Our main contributions include a novel feature extraction "
+        "model that preserves high-resolution spatial details."
+    )
+    assert classify_claim(contribution) != ClaimKind.FRONT_MATTER
+
+
 def test_results_section_outranks_a_related_work_finding():
     from research_os.reporting.artifacts import select_report_claims
 
