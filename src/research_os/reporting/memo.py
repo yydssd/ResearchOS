@@ -1035,10 +1035,16 @@ def _stats_lines(graph: RunGraph) -> list[str]:
         # assessment never happened. Say so, or the empty section is read as a
         # result rather than a missing step.
         return ["No contradiction assessment was run for this run.", ""]
-    judged = stats.get("judged", stats.get("evaluated", 0))
+    total = stats.get("total_before_cap", 0)
+    attempted = stats.get("evaluated", 0)
+    # `judged`/`coverage` count a pair skipped for a missing dataset as judged,
+    # so "Assessed N of N (coverage 100%)" could sit above zero actual relations.
+    # Report what was attempted and what produced a judgment as two numbers.
+    emitted = stats.get("emitted", stats.get("assessments", sum(stats.get("by_type", {}).values())))
+    rate = float(stats.get("judgment_rate", emitted / total if total else 0.0))
     lines = [
-        f"Assessed {judged} of {stats.get('total_before_cap', 0)} "
-        f"candidate pairs (coverage {float(stats.get('coverage', 0.0)):.0%})."
+        f"Attempted {attempted} of {total} candidate pairs; "
+        f"{emitted} produced a judgment (judgment rate {rate:.0%})."
     ]
     reasons = (
         ("skipped_missing_dataset", "without a dataset"),
@@ -1080,7 +1086,7 @@ def _render_contradictions(graph: RunGraph) -> list[str]:
         elif failed:
             lines.append("No pair produced a judgement; see the run's failure events.")
         elif attempted:
-            # "Assessed 10 of 10" followed by "nothing was comparable" would
+            # "Attempted 10 of 10" followed by "nothing was comparable" would
             # contradict itself: the pairs WERE comparable, the cascade declined.
             lines.append(
                 f"All {attempted} evaluated pairs were skipped and produced no judgement."

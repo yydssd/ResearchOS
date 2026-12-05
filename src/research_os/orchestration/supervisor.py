@@ -920,6 +920,8 @@ class Supervisor:
                 "judged": stats.judged,
                 "failed_pairs": stats.failed_pairs,
                 "coverage": round(stats.coverage, 4),
+                "emitted": stats.emitted,
+                "judgment_rate": round(stats.judgment_rate, 4),
                 "skipped_missing_dataset": stats.skipped_missing_dataset,
                 "skipped_missing_metric": stats.skipped_missing_metric,
                 "skipped_self_prefilter": stats.skipped_self_prefilter,

@@ -148,3 +148,32 @@ def test_truncation_is_counted_and_shrinks_the_coverage_denominator(monkeypatch)
     assert stats.skipped_cap == 1
     assert stats.evaluated == 2
     assert stats.coverage == pytest.approx(2 / 3)
+
+
+def test_emitted_and_judgment_rate_exclude_scope_skips():
+    """`judged`/`coverage` count a scope-skipped pair as attempted; `emitted` and
+    `judgment_rate` count only pairs that produced a relation, so a run that
+    skipped everything for a missing dataset reports 0% judgments, not 100%."""
+    from research_os.research.contradiction import PairingStats
+
+    skipped = PairingStats(
+        total_before_cap=4, evaluated=4, skipped_missing_dataset=3, skipped_missing_metric=1
+    )
+    assert skipped.judged == 4
+    assert skipped.coverage == pytest.approx(1.0)
+    assert skipped.emitted == 0
+    assert skipped.judgment_rate == 0.0
+
+    judged = PairingStats(
+        total_before_cap=4,
+        evaluated=4,
+        skipped_missing_dataset=2,
+        emitted_by_type={"COMPLEMENTARY": 1, "SCOPE_DIFFERENCE": 1},
+    )
+    assert judged.emitted == 2
+    assert judged.judgment_rate == pytest.approx(0.5)
+    assert judged.coverage == pytest.approx(1.0)
+
+    empty = PairingStats()
+    assert empty.emitted == 0
+    assert empty.judgment_rate == 0.0

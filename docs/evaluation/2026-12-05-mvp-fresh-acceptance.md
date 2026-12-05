@@ -80,3 +80,35 @@ D:\Anaconda\python.exe -m research_os.cli report run_cb19f2ba4012
   `test_named_methods_with_digits_are_not_config_indices`。
 - 本复核只覆盖这一道规范题；五题三方基准见
   `docs/evaluation/2026-12-04-mvp5-panel.md`。
+
+## 7. memo 不再把“尝试过”说成“判定了”（2026-12-05 补）
+
+外部审验 P1 指出：真实论文 memo 出现 `coverage 100%`，但唯一候选因缺数据集
+被跳过、实际 0 个判定。根因在 `PairingStats.judged = evaluated - failed_pairs`
+只减去 raised 的对，**把因缺数据集/指标而跳过的对仍算作 judged**；memo 头
+`_stats_lines` 又用 `judged` 和 `coverage` 渲染成 “Assessed N of N (coverage
+100%)”，于是 0 个真实判定也被说成 100% 覆盖。
+
+修复（只改报告口径，不改配对/判定逻辑）：
+
+- `PairingStats` 新增 `emitted`（= `emitted_by_type` 之和，真正产出关系的对数）
+  与 `judgment_rate`（= `emitted / total_before_cap`）。`judged`/`coverage`
+  语义保持不变（尝试且未 raised 的比例），基准与截断测试不受影响。
+- supervisor 的 `CONTRADICTION_ASSESSED` 事件增记 `emitted`、`judgment_rate`。
+- memo 头改为：`Attempted {evaluated} of {total} candidate pairs; {emitted}
+  produced a judgment (judgment rate {rate:.0%}).` 不再出现含糊的
+  “Assessed … coverage 100%”。跳过明细、`Not judged`（raised）、`Not written`
+  （跨 run 拒绝）照旧。对旧事件 payload（无 `emitted` 键）回退到
+  `assessments`/`by_type` 求和，向后兼容。
+
+本题 run 的 memo 现显示：`Attempted 0 of 0 candidate pairs; 0 produced a
+judgment (judgment rate 0%). Skipped: 1128 self pairs without a dataset or
+metric. No comparable claim pair in this run.`——诚实说明“没有可比的 prose
+对”，表格事实仍在 Table Answer / quantitative ledger，不冒充 prose 判定。
+
+回归：`tests/unit/test_contradiction_assessor.py` 的
+`test_emitted_and_judgment_rate_exclude_scope_skips`；
+`tests/integration/test_contradiction_run.py` 的
+`test_skipped_pair_is_not_reported_as_a_judgment`（缺数据集跳过 → 判定率 0%，
+不得出现 `coverage 100%`）；`test_contradiction_memo.py` 与
+`test_contradiction_run.py` 原有断言同步更新为新口径。

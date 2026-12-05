@@ -45,7 +45,7 @@ def test_memo_lists_the_assessment_with_its_reason(session, tmp_path):
     memo = build_memo_from_run(session, run_id)
 
     assert "# Contradictions and Open Questions" in memo
-    assert "Assessed 1 of 1 candidate pairs (coverage 100%)" in memo
+    assert "Attempted 1 of 1 candidate pairs; 1 produced a judgment (judgment rate 100%)" in memo
     assert "## True contradictions (1)" in memo
     # A substring like "same scope, opposite direction" only proves the phrase is
     # present; pin the whole reason to the row that was actually stored. The pair's

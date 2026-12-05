@@ -207,10 +207,10 @@ def test_failed_pairs_are_reported_in_an_event(session, tmp_path, monkeypatch):
     assert assessed[0].payload["failed_pairs"] == 1
     assert assessed[0].payload["judged"] == 0
 
-    # The memo is rendered from that payload: claiming 100% coverage while every
+    # The memo is rendered from that payload: claiming a judgment while every
     # pair went unjudged is worse than saying nothing. "Skipped" is the bucket a
     # raised pair must stay out of, so both halves are asserted.
-    assert "Assessed 0 of 1 candidate pairs" in result["memo"]
+    assert "Attempted 1 of 1 candidate pairs; 0 produced a judgment" in result["memo"]
     assert "Not judged: 1" in result["memo"]
     assert "Skipped: 1 failed to judge" not in result["memo"]
 
@@ -239,6 +239,39 @@ def test_identical_value_pairs_are_reported_as_a_p4_defect(session, tmp_path):
         "share an identical value" in warning
         for warning in SqlRunRepository(session).get(result["run_id"]).warnings
     )
+
+
+def test_skipped_pair_is_not_reported_as_a_judgment(session, tmp_path):
+    """A pair skipped for a missing dataset was attempted, not judged.
+
+    `judged`/`coverage` still count it (coverage 100%), so the memo headline must
+    report the emitted judgment count separately or it claims a comparison that
+    never happened - the exact 'coverage 100% but 0 judgments' the review flagged.
+    """
+    from research_os.research.contradiction import PairingStats
+
+    class _MissingDatasetOnly:
+        def assess(self, claims):
+            return [], PairingStats(total_before_cap=1, evaluated=1, skipped_missing_dataset=1)
+
+    paper = tmp_path / "paper.md"
+    paper.write_text(PAPER_BODY, encoding="utf-8")
+    result = _slice(Supervisor(session, contradiction_assessor=_MissingDatasetOnly()), paper, tmp_path)
+
+    memo = result["memo"]
+    assert "Attempted 1 of 1 candidate pairs; 0 produced a judgment (judgment rate 0%)" in memo
+    assert "coverage 100%" not in memo
+    assert "Assessed 1 of 1" not in memo
+
+    assessed = [
+        event
+        for event in SqlEventRepository(session).list_by_run(result["run_id"])
+        if event.event_type is EventType.CONTRADICTION_ASSESSED
+    ]
+    assert assessed[0].payload["emitted"] == 0
+    assert assessed[0].payload["judgment_rate"] == 0.0
+    # coverage keeps its old meaning (attempted without raising) for the benchmark.
+    assert assessed[0].payload["coverage"] == 1.0
 
 
 def test_assessed_claims_without_evidence_are_reported(session, tmp_path, monkeypatch):

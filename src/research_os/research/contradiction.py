@@ -56,6 +56,22 @@ class PairingStats:
     def coverage(self) -> float:
         return self.judged / self.total_before_cap if self.total_before_cap else 0.0
 
+    @property
+    def emitted(self) -> int:
+        """Pairs that actually produced a relation (a row in the memo).
+
+        Distinct from `judged`, which only subtracts raised pairs and still
+        counts a pair skipped for a missing dataset as "judged". A reader who
+        sees `coverage 100%` next to zero emitted relations is being told the
+        run compared everything when it compared nothing; this is the honest
+        numerator behind the judgment rate.
+        """
+        return sum(self.emitted_by_type.values())
+
+    @property
+    def judgment_rate(self) -> float:
+        return self.emitted / self.total_before_cap if self.total_before_cap else 0.0
+
 
 def _parts(claim: Claim) -> list[str]:
     return (claim.identity_key or "").split("|")
