@@ -151,3 +151,16 @@ def test_a_method_question_boosts_method_claims():
     selected = select_report_claims(graph)
 
     assert selected[0].id == method.id
+
+def test_prose_listing_two_metrics_is_not_a_table_row():
+    """`PSNR, SSIM` in a sentence used to match the flattened-header pattern,
+    which excluded real findings from every report (aioir_002 cf3)."""
+    prose = (
+        "Integrating depth information priors derived from Depth Anything V2 "
+        "demonstrably improves restoration quality, increasing PSNR, SSIM, and "
+        "reducing LPIPS."
+    )
+    header = "PSNR SSIM LPIPS Rain100H 29.37 0.881 0.055"
+
+    assert classify_claim(prose) != ClaimKind.TABLE_FRAGMENT
+    assert classify_claim(header) == ClaimKind.TABLE_FRAGMENT

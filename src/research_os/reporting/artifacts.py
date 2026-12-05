@@ -68,7 +68,7 @@ _TABLE_HINT = re.compile(
     r"\bMethod\s+Venue\b|"
     r"^Table\s+(?:[IVX]+|\d+)\s*[.:]|"
     r"\bPSNR\s*\([^)]{0,8}\)|"
-    r"\bPSNR\S*\s*(?:SSIM|LPIPS)|"
+    r"\bPSNR\s*(?:[/&]\s*)?(?:SSIM|LPIPS)|"
     r"\bSample\s+\d+\s+Reference|"
     r"\bReference\s+Sample\s+\d+"
     r")"

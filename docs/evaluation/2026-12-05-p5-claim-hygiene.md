@@ -30,6 +30,9 @@
 | 指标值按逗号单元格绑定（§2.16） | 2,268 | 2,170 | 102 | 68 | 31 | 0 | 3 | 0 |
 | 指标 respectively 列表 + 表号守卫（§2.17） | 2,268 | 2,170 | 102 | 68 | 31 | 0 | 3 | 0 |
 
+§2.18 改的是报告层的 `classify_claim`（表格行判定），不参与 claim 抽取与配对，
+所以这 20 篇的上述计数不变；它的收益在五题基准的报告事实覆盖（12/15 → 13/15）。
+
 过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
 
 ```text
@@ -574,6 +577,34 @@ and Table 2` 被 zip 成 PSNR=1、SSIM=2。`_numbers` 增加引用词守卫—�
 `test_a_metric_respectively_list_requires_matching_counts`、
 `test_a_table_or_figure_number_is_not_a_score`、
 `test_a_real_score_after_a_table_reference_still_binds`。
+
+### 2.18 逗号列出的指标不是压平的表头
+
+五题基准的 `aioir_002` 一直缺第 3 个关键事实。claim 其实抽到了、也判了
+SUPPORTED，却没进报告：`classify_claim` 把它判成 `table_fragment`。
+
+原因是 `_TABLE_HINT` 里有一条压平表头的正则 `\bPSNR\S*\s*(?:SSIM|LPIPS)`，
+`\S*` 会把逗号吃掉，于是这句真发现被当成表格行：
+
+```text
+... improves restoration quality, increasing PSNR, SSIM, and reducing LPIPS.
+```
+
+表头里指标之间通常是空白或斜杠（`PSNR SSIM LPIPS`、`PSNR/SSIM`），不会用逗号；
+逗号是句子的列举。把 `\S*` 收成 `\s*(?:[/&]\s*)?` 之后：
+
+- prose 列举多指标 → `finding`，可以进报告；
+- 压平表头 `PSNR SSIM LPIPS Rain100H 29.37 0.881 0.055` → 仍是 `table_fragment`。
+
+同 5 题重跑（`reports/bench-p8-ros5-cmp2/`）：`aioir_002` 2/3 → 3/3，
+**strict 12/15 → 13/15**，账本仍 15/15，每题报告 claim 仍 12 条，其余四题逐格不变。
+
+剩下的两个 miss 不是渲染层问题：`aioir_001` cf3 与 `aioir_005` cf3 的
+`must_match` 短语（`achieves significant improvements` 等）在解析出的正文里不存在，
+`aioir_001` 语料只有单数的 `yields a significant improvement of 1.02 dB`。
+这属任务夹具与语料的措辞差异，严格口径不改，`..._loose` 指标单独统计。
+
+回归：`tests/unit/test_report_selection.py::test_prose_listing_two_metrics_is_not_a_table_row`。
 
 ## 3. 仍然不能说什么
 
