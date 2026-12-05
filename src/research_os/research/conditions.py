@@ -79,6 +79,25 @@ def _arm(text: str) -> str | None:
     return value[:48] or None
 
 
+# An average over several tasks/settings ("averaged across various restoration
+# tasks and settings", "improves the average PSNR by 0.14 dB") has no single
+# benchmark behind it. Without this tag it is indistinguishable from a sentence
+# whose dataset simply could not be extracted, and the pair is dropped as
+# "missing dataset" - telling the reader nothing about why the number is not
+# in the per-benchmark comparison. The value is a single token because the
+# averaging set is not parsed; comparisons against it are a scope difference,
+# never a value conflict.
+_AGGREGATE = re.compile(
+    r"\b(?:averaged?\s+(?:across|over)|averaging\s+(?:across|over)|on\s+average"
+    r"|average\s+(?:psnr|ssim|score|performance|improvement|gain))\b",
+    re.IGNORECASE,
+)
+
+
+def _aggregate(text: str) -> str | None:
+    return "mean" if _AGGREGATE.search(text) else None
+
+
 def _scale(text: str) -> str | None:
     """First scale mention, normalised the same way `MethodSetup` does it."""
     options: list[tuple[int, str]] = []
@@ -136,6 +155,10 @@ def extract_condition_map(text: str) -> dict[str, str]:
     arm = _arm(text)
     if arm:
         found["arm"] = arm
+
+    aggregate = _aggregate(text)
+    if aggregate:
+        found["aggregate"] = aggregate
 
     return found
 

@@ -105,6 +105,8 @@ def main() -> None:
     print(f"coverage                  {stats.coverage:.1%}")
     print(f"skipped_missing_dataset   {stats.skipped_missing_dataset}")
     print(f"skipped_missing_metric    {stats.skipped_missing_metric}")
+    print(f"skipped_missing_scope     {stats.skipped_missing_scope}")
+    print(f"skipped_aggregate         {stats.skipped_aggregate}")
     print(f"skipped_non_result        {stats.skipped_non_result}")
     print(f"skipped_self_prefilter    {stats.skipped_self_prefilter}")
     print(f"skipped_same_value        {stats.skipped_same_value}")

@@ -339,3 +339,32 @@ def test_capped_subset_is_stable_when_source_ids_are_regenerated():
 
     assert lines_a == lines_b
     assert len("\n".join(lines_a)) == len("\n".join(lines_b))
+
+def test_average_scope_verdicts_are_summarised_before_the_list():
+    """A block of 'average over tasks' verdicts is one scope fact repeated, not a
+    list of findings. The section says how many before listing them, so volume is
+    not mistaken for evidence."""
+    averaged = ContradictionAssessment(
+        claim_a_id="c1",
+        claim_b_id="c2",
+        relationship=ContradictionType.SCOPE_DIFFERENCE,
+        explanation="side A reports an average over tasks/settings, not a single benchmark",
+        confidence_label=ConfidenceLabel.MEDIUM,
+    )
+    real = ContradictionAssessment(
+        claim_a_id="c1",
+        claim_b_id="c3",
+        relationship=ContradictionType.SCOPE_DIFFERENCE,
+        explanation="dataset differs: sidd vs urban100",
+        confidence_label=ConfidenceLabel.MEDIUM,
+    )
+
+    lines = _render_contradictions(_graph(averaged, real))
+    start = lines.index("## Scope differences (2)")
+    end = lines.index("## Insufficient evidence (0)")
+    section = "\n".join(lines[start:end])
+
+    assert "1 of 2 pair(s) differ only because one side reports an average" in section
+    # both are still listed with their locations
+    assert "dataset differs: sidd vs urban100" in section
+    assert "`c3`" in section

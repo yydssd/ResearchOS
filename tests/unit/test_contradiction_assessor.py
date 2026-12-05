@@ -177,3 +177,71 @@ def test_emitted_and_judgment_rate_exclude_scope_skips():
     empty = PairingStats()
     assert empty.emitted == 0
     assert empty.judgment_rate == 0.0
+
+def test_skip_counters_attribute_the_actual_missing_dimension():
+    """The old code counted every pair without a dataset as
+    `skipped_missing_dataset`, folding three situations into one number: a metric
+    with no benchmark, a benchmark with no metric, and a pair that states
+    neither. 590 "missing dataset" pairs were really 392 "neither" plus 21
+    "dataset only" plus an average bucket."""
+    from research_os.research.contradiction import PairingStats
+
+    stats = PairingStats()
+    assert stats.skipped_missing_scope == 0
+    assert stats.skipped_aggregate == 0
+
+    def claim(dataset, metric, bucket="psnr=30.0", conditions=""):
+        key = f"m|image restoration|{dataset}|{metric}||{conditions}|{bucket}"
+        return Claim(text="x", status=ClaimStatus.SUPPORTED, identity_key=key,
+                     conditions=[c for c in conditions.split(";") if c])
+
+    cases = {
+        # neither names a benchmark or a metric: not a comparison at all
+        "neither": (claim("", ""), claim("", "")),
+        # a metric with no benchmark on one side
+        "dataset": (claim("", "psnr"), claim("sidd", "psnr")),
+        # a benchmark with no metric on one side
+        "metric": (claim("sidd", ""), claim("sidd", "psnr")),
+        # an average over tasks against a claim with no metric: the average is the
+        # only scope either side has, so it is attributed to the aggregate bucket
+        "aggregate_only": (claim("", "psnr", conditions="aggregate=mean"),
+                           claim("", "")),
+    }
+    from research_os.research.contradiction import HeuristicContradictionAssessor
+
+    seen = {}
+    for name, (a, b) in cases.items():
+        _, s = HeuristicContradictionAssessor().assess([a, b])
+        seen[name] = s
+
+    assert seen["neither"].skipped_missing_scope == 1
+    assert seen["dataset"].skipped_missing_dataset == 1
+    assert seen["metric"].skipped_missing_metric == 1
+    assert seen["aggregate_only"].skipped_aggregate == 1
+    # exactly one bucket per pair: no double counting
+    for name, s in seen.items():
+        total = (
+            s.skipped_missing_dataset + s.skipped_missing_metric
+            + s.skipped_missing_scope + s.skipped_aggregate
+        )
+        assert total == 1, (name, total)
+
+
+def test_an_average_against_a_benchmark_is_a_judgment_not_a_skip():
+    """An average over tasks compared with a per-benchmark number is a real scope
+    difference, so it must be emitted rather than counted as skipped for a
+    missing dataset."""
+    from research_os.research.contradiction import HeuristicContradictionAssessor
+
+    def claim(dataset, conditions, bucket):
+        key = f"m|image restoration|{dataset}|psnr|UP|{conditions}|{bucket}"
+        return Claim(text="x", status=ClaimStatus.SUPPORTED, identity_key=key,
+                     conditions=[c for c in conditions.split(";") if c])
+
+    _, stats = HeuristicContradictionAssessor().assess(
+        [claim("", "aggregate=mean", "psnr_delta=1.52"), claim("sots", "", "psnr_delta=5.29")]
+    )
+
+    assert stats.emitted_by_type == {"SCOPE_DIFFERENCE": 1}
+    assert stats.skipped_missing_dataset == 0
+    assert stats.skipped_aggregate == 0

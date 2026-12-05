@@ -266,3 +266,27 @@ def test_method_prose_contrast_is_not_an_arm():
     assert "arm" not in extract_condition_map(
         "Instead of contrast we use brightness for improved noise cancellation."
     )
+
+def test_an_average_over_tasks_is_tagged_as_an_aggregate():
+    """An average over tasks/settings is not a benchmark. Without the tag the
+    claim looks like one whose dataset could not be extracted, and the pair is
+    dropped as "missing dataset" with no explanation for the reader."""
+    assert extract_condition_map(
+        "When averaged across various restoration tasks and settings, our AdaIR "
+        "obtains 0.63 dB PSNR gain over PromptIR."
+    )["aggregate"] == "mean"
+    assert extract_condition_map(
+        "Notably, our model improves the average PSNR by 1.52 dB over AirNet."
+    )["aggregate"] == "mean"
+    assert extract_condition_map("On average, we gain 0.4 dB.")["aggregate"] == "mean"
+
+
+def test_average_pooling_is_not_an_aggregate_scope():
+    """'average pooling' is a layer, not an average over benchmarks; the pattern
+    must not tag every sentence that mentions it."""
+    assert "aggregate" not in extract_condition_map(
+        "We use average pooling to obtain the low-frequency features."
+    )
+    assert "aggregate" not in extract_condition_map(
+        "The dataset contains an average of 800 images per class."
+    )

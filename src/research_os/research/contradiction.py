@@ -32,6 +32,8 @@ class PairingStats:
     evaluated: int = 0
     skipped_missing_dataset: int = 0
     skipped_missing_metric: int = 0
+    skipped_missing_scope: int = 0  # neither dataset nor metric on both sides
+    skipped_aggregate: int = 0  # an average over tasks/settings, not a benchmark
     skipped_self_prefilter: int = 0
     skipped_non_result: int = 0  # meta/method sentence, no direction and no value
     skipped_same_value: int = 0  # P4 should have merged these; a hit is a defect
@@ -111,6 +113,19 @@ def _datasets(claim: Claim) -> frozenset[str]:
     return frozenset(filter(None, parts[2].split(","))) if len(parts) >= 7 else frozenset()
 
 
+def _aggregate(claim: Claim) -> bool:
+    """The claim reports a mean over tasks/settings, not one benchmark.
+
+    The identity key carries the condition segment positionally, so it is the
+    authoritative source; `claim.conditions` is checked too because a Claim built
+    by a test or an importer may carry the flags without a key.
+    """
+    parts = _parts(claim)
+    if len(parts) >= 7 and "aggregate=mean" in parts[5].split(";"):
+        return True
+    return any(item == "aggregate=mean" for item in (claim.conditions or ()))
+
+
 def _metrics(claim: Claim) -> frozenset[str]:
     parts = _parts(claim)
     return frozenset(filter(None, parts[3].split(","))) if len(parts) >= 7 else frozenset()
@@ -132,10 +147,22 @@ def pair_candidates(claims: list[Claim]) -> tuple[list[tuple[Claim, Claim]], Pai
     for (_, subject), group in sorted(groups.items()):
         group = sorted(group, key=lambda c: c.id)
         for a, b in combinations(group, 2):
+            # Same scope gate the assessor uses, including the aggregate case: an
+            # average over tasks has no dataset by design, so requiring one here
+            # made the verdict depend on whether the sentence happened to name the
+            # method (`adair` passes, `self@...` is dropped).
             if subject.startswith("self@") and not (
-                _datasets(a) and _metrics(a) and _datasets(b) and _metrics(b)
+                _metrics(a) and _metrics(b)
+                and (_datasets(a) or _aggregate(a))
+                and (_datasets(b) or _aggregate(b))
             ):
-                stats.skipped_self_prefilter += 1
+                # An average over tasks carries no dataset by design. Counting it
+                # in the generic "self pair" bucket hides the reason it was not
+                # compared; the reader is told the dataset was missing instead.
+                if _aggregate(a) or _aggregate(b):
+                    stats.skipped_aggregate += 1
+                else:
+                    stats.skipped_self_prefilter += 1
                 continue
             if not (_is_result_claim(a) and _is_result_claim(b)):
                 stats.skipped_non_result += 1
@@ -271,11 +298,31 @@ def assess_pair(a: Claim, b: Claim) -> ContradictionAssessment | None:
     a, b = sorted((a, b), key=_claim_order_key)
     datasets_a, datasets_b = _datasets(a), _datasets(b)
     metrics_a, metrics_b = _metrics(a), _metrics(b)
-    if not datasets_a or not datasets_b or not metrics_a or not metrics_b:
+    aggregate_a, aggregate_b = _aggregate(a), _aggregate(b)
+    # An average over tasks/settings has no benchmark by design, so it is the one
+    # case where "no dataset" is not a missing fact. Requiring a dataset on both
+    # sides dropped these pairs silently; requiring a *scope* on both sides keeps
+    # them and lets the aggregate branch below say why they are not comparable.
+    if not metrics_a or not metrics_b:
+        return None
+    if not (datasets_a or aggregate_a) or not (datasets_b or aggregate_b):
         return None
 
     direction_a, direction_b = _directions(a), _directions(b)
     same_direction = direction_a is not None and direction_a == direction_b
+
+    if aggregate_a or aggregate_b:
+        # An average over tasks/settings is not a benchmark. The averaging set is
+        # not parsed, so two averages cannot be confirmed to cover the same tasks,
+        # and an average cannot be confirmed to describe one dataset's split.
+        # On both ends this stays a scope difference - never a value conflict and
+        # never a true contradiction.
+        side = "A" if aggregate_a else "B"
+        return _assessment(
+            a, b, ContradictionType.SCOPE_DIFFERENCE,
+            f"side {side} reports an average over tasks/settings, not a single benchmark",
+            ConfidenceLabel.MEDIUM,
+        )
 
     if datasets_a != datasets_b:
         relation = ContradictionType.COMPLEMENTARY if same_direction else ContradictionType.SCOPE_DIFFERENCE
@@ -437,7 +484,19 @@ class HeuristicContradictionAssessor:
                     # supposed to merge that pair, so a hit is a defect and is
                     # counted rather than hidden.
                     stats.skipped_same_value += 1
-                elif not _datasets(a) or not _datasets(b):
+                    continue
+                # Attribute the skip to what is actually missing. Counting every
+                # pair that lacks a dataset as `skipped_missing_dataset` folded
+                # three different situations into one number: a stated metric
+                # with no benchmark, a stated benchmark with no metric, and a
+                # pair that states neither. The last is not a comparison at all.
+                has_dataset = bool(_datasets(a) and _datasets(b))
+                has_metric = bool(_metrics(a) and _metrics(b))
+                if _aggregate(a) or _aggregate(b):
+                    stats.skipped_aggregate += 1
+                elif not has_dataset and not has_metric:
+                    stats.skipped_missing_scope += 1
+                elif not has_dataset:
                     stats.skipped_missing_dataset += 1
                 else:
                     stats.skipped_missing_metric += 1

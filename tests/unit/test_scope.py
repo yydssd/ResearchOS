@@ -236,3 +236,16 @@ def test_ablation_arm_is_not_inherited_across_the_section():
 
     assert "arm" not in scopes[chunks[0].id].conditions
     assert "arm" not in scopes[chunks[1].id].conditions
+
+def test_an_aggregate_scope_is_not_inherited_across_the_section():
+    """One sentence reporting an average over tasks must not tag the rest of the
+    section's per-benchmark numbers as averages."""
+    chunks = [
+        _chunk(0, "Results.", "When averaged across five restoration tasks, our model gains 0.63 dB."),
+        _chunk(1, "Results.", "On SOTS, our model gains 5.29 dB over IDR."),
+    ]
+
+    scopes = build_section_scopes(chunks)
+
+    assert "aggregate" not in scopes[chunks[0].id].conditions
+    assert "aggregate" not in scopes[chunks[1].id].conditions

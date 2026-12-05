@@ -924,6 +924,8 @@ class Supervisor:
                 "judgment_rate": round(stats.judgment_rate, 4),
                 "skipped_missing_dataset": stats.skipped_missing_dataset,
                 "skipped_missing_metric": stats.skipped_missing_metric,
+                "skipped_missing_scope": stats.skipped_missing_scope,
+                "skipped_aggregate": stats.skipped_aggregate,
                 "skipped_self_prefilter": stats.skipped_self_prefilter,
                 "skipped_same_value": stats.skipped_same_value,
                 "skipped_cap": stats.skipped_cap,

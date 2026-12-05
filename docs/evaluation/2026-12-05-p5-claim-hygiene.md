@@ -1,10 +1,10 @@
 # P5 claim hygiene：表格行与“增益/绝对值”混用（2026-12-05）
 
 > 目的：解释为什么当前 20 篇留出集上的 P5 判定数从 1,876 降到 30（hygiene
-> 过滤），再因补回 dB 增益的 PSNR 指标升到 54（覆盖缺口补齐，不是放宽门槛），
-> 以及为什么 `TRUE_CONTRADICTION` 仍然是 0、`contradiction_recall` 仍不能测。
-> 54 条里 31 条是修正归属后才出现的同方法跨数据集/跨条件对，1 条是未解析
-> 消融臂的 INSUFFICIENT，都不是新增的“真矛盾”。
+> 过滤），再因补回 dB 增益的 PSNR 指标升到 54，最后因“跨任务平均”成为可比
+> 条件升到 100（覆盖缺口补齐，不是放宽门槛）。100 条里 69 条是范围差异
+> （其中 47 条涉及一侧是跨任务平均），30 条互补，1 条证据不足，`EXPERIMENTAL`
+> 与 `TRUE` 仍是 0；`contradiction_recall` 仍不能测。
 > 所有数字都在同一份 `.holdout_cache/` 20 篇缓存上、用当前代码重跑得到；
 > 不是对 `docs/evaluation/2026-11-13-p5-contradiction.md` 历史数字的改写。
 
@@ -22,7 +22,8 @@
 | 局部数据集继承 | 2,281 | 2,183 | 27 | 9 | 16 | 0 | 2 | 0 |
 | 枚举增益归属 + baseline | 2,281 | 2,183 | 30 | 12 | 17 | 0 | 1 | 0 |
 | 消融臂条件 + 比较级方向 | 2,281 | 2,183 | 30 | 12 | 18 | 0 | 0 | 0 |
-| dB 指标推断 + 未解析消融臂守卫（本节） | 2,281 | 2,183 | 54 | 22 | 31 | 0 | 1 | 0 |
+| dB 指标推断 + 未解析消融臂守卫（§2.11） | 2,281 | 2,183 | 54 | 22 | 31 | 0 | 1 | 0 |
+| 跨任务平均成条件 + 跳过归因 + 勾选矩阵行（§2.12） | 2,276 | 2,178 | 100 | 69 | 30 | 0 | 1 | 0 |
 
 过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
 
@@ -278,17 +279,81 @@ result ... drop from 30.52 dB to 29.29 dB`”（input-embedding 臂）与 B
 `test_unresolved_ablation_anaphora_cannot_form_a_value_conflict`、
 `test_named_scope_value_conflict_is_still_experimental`（守卫不过度触发）。
 
+### 2.12 跨任务平均成 scope，跳过原因不再全算“缺数据集”
+
+外部审验并列了两处“不判”的账：`skipped_missing_dataset` 590 对里混着
+“一侧是跨任务平均”“两边都没有基准或指标”；以及剩下 7 对“有指标没基准”的
+局部归属不明。查下来是同一个根因——`assess_pair` 只认 dataset 作 scope，
+而 memo 把所有非判定都记成一个桶。
+
+**（1）`aggregate=mean` 条件。** `conditions._AGGREGATE` 识别
+`averaged? across/over`、`averaging across/over`、`on average`、
+`average (psnr|ssim|score|performance|improvement|gain)` → `aggregate=mean`，
+并按句局部处理（`_LOCAL_KINDS` 加入 `"aggregate"`，不随章节继承）。已验证
+`average pooling`（消融臂名）与 “an average of 800 images”（样本量）不触发。
+
+**（2）判据放宽到“两侧都有 scope”，平均绝不进冲突分支。** 门槛从“两侧都要
+dataset”改成“两侧都要 dataset **或** aggregate，且两侧都要 metric”；
+`aggregate` 分支放在 dataset 比较**之前**，恒返回 `SCOPE_DIFFERENCE`
+（“side A reports an average over tasks/settings, not a single benchmark”），
+结构上到不了 `EXPERIMENTAL`/`TRUE`。同时把 `pair_candidates` 的 self 预过滤
+改成同一口径，否则“句子有没有点名方法”会决定一张平均句是否被比较。
+
+**（3）跳过原因四分。** 旧分支把“缺数据集”“缺指标”“两者都缺”全折进
+`skipped_missing_dataset`。新顺序：有 aggregate → `skipped_aggregate`；
+两边都没有 scope → `skipped_missing_scope`；缺数据集 → `skipped_missing_dataset`；
+否则 `skipped_missing_metric`。memo 的 `reasons` 与 supervisor 事件同步增记，
+非互补段前加一行“N of M pair(s) differ only because one side reports an average”。
+
+**（4）勾选矩阵行收紧。** §2.1 的文本表格规则漏掉一种行：
+
+```text
+D | Deform ✓ | Deg-Cond ✓ | Seam ✓ | TTD × | PSNR 28.25 | Grid Score 38.7.
+```
+
+它只有一个指标、两个数字，不满足旧的“两管道+两指标”或“三管道+三数字”规则，
+却带着 PSNR 与兄弟行配对。新增“有 `✓`/`✗` 且至少两个标记 + 至少一个管道”。
+第一版把 `×` 也算标记，结果把 `We use a 5×5 and a 7×7 kernel | ...` 这种算术
+句判成表格行（0 条 claim），所以标记必须含 `✓`/`✗`，`×` 单独不算；另加
+“≥2 管道且 ≥2 标记”覆盖全 `×` 的行（`2) | GatedDA | PSNR ... (a) | Skip-Split × | Fusion ×`）。
+
+效果：
+
+- claims 2,281 → 2,276（supported 2,178），多滤掉 5 条勾选矩阵行；
+- `skipped_missing_dataset` 21 → **15**（这 15 对确实没点名基准，如
+  “For ACL, the replacement yields ... 32.78 → 33.99 dB”“on a unified illumination
+  correction benchmark”；`skipped_missing_metric` 5、`skipped_missing_scope` 391、
+  `skipped_aggregate` 609）；
+- 判定 54 → **100** = 69 scope / 30 complementary / 1 insufficient /
+  **0 experimental / 0 true**。新增 47 条全是 average 相关（30 条 average-vs-benchmark、
+  17 条两侧都是平均），1 条原 complementary 因一侧被判为 average 改判 scope。
+
+`skipped_aggregate` 609 远大于 47，是因为 self 预过滤把一整张平均句从与组内
+几十条兄弟句的配对里移除，计数按“被拦下的对”算；它不能当“证据量”读。
+
+回归：`tests/unit/test_claim_conditions.py`（aggregate 2 条）、
+`tests/unit/test_scope.py`（aggregate 不继承）、
+`tests/unit/test_contradiction_assessor.py`（跳过归因、average-vs-benchmark 判定）、
+`tests/unit/test_contradiction_cascade.py`（average 侧永不冲突）、
+`tests/unit/test_memo_contradictions.py`（汇总行）、
+`tests/unit/test_table_claims.py`（勾选矩阵行 + `5×5` 反例）。
+
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
-  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 54 条判定当分母。
+  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 100 条判定当分母。
+- 47 条涉及“跨任务平均”的对只会是 `SCOPE_DIFFERENCE`，这是设计约束，不是
+  新证据：它说明“一张平均表不能和单基准数字直接比”，不说明任何方法更强。
 - 消融臂的 `arm` 条件只覆盖显式 `switch to X`；用 anaphora（`This strategy`）
   指代的臂仍没有显式条件。两个都未解析的臂靠守卫降级为 INSUFFICIENT，不做
   共指消解（用户已否决读取层 alias 方案）；一臂显式、一臂 anaphora 时靠条件
   差异分开。
-- 过滤表格行让“带 dataset 的 claim”从表格行回落到 prose：197/2,183
-  （9.0%）有 dataset，204（9.3%）有 metric。这些事实仍在 Table Evidence /
+- 过滤表格行让“带 dataset 的 claim”从表格行回落到 prose：197/2,178
+  （9.0%）有 dataset，199（9.1%）有 metric。这些事实仍在 Table Evidence /
   quantitative ledger，prose claim 不冒充表格行。
+- 剩余 15 对“有指标、无基准”仍是跳过，其中一部分是**枚举数据集没被解析**
+  （`on the CSD, ... and ... datasets`），不是句子真的没点名基准；这属于 P4
+  的枚举归属缺口，没在本次修。
 - 本文件只覆盖 20 篇图像复原缓存；没有覆盖 PDF 表格、扫描件或第二领域。
 
 ## 4. 复现
@@ -299,8 +364,9 @@ D:\Anaconda\python.exe scripts\holdout_contradiction_quality.py `
     --ids-file docs\evaluation\holdout-ids-2026-11-12.txt
 ```
 
-输出应显示 `claims 2281`、`assessments 54`、`EXPERIMENTAL_INCOMPATIBILITY`
-不出现、`TRUE_CONTRADICTION` 不出现。
+输出应显示 `claims 2276`、`assessments 100`、`skipped_missing_scope 391`、
+`skipped_aggregate 609`、`EXPERIMENTAL_INCOMPATIBILITY` 不出现、
+`TRUE_CONTRADICTION` 不出现。
 
 ## 5. 冻结的复核入口
 

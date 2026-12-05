@@ -342,3 +342,38 @@ def test_assessment_orientation_is_content_canonical():
     assert forward.claim_a_id == reverse.claim_a_id
     assert forward.claim_b_id == reverse.claim_b_id
     assert forward.explanation == reverse.explanation
+
+def test_an_average_over_tasks_is_a_scope_difference_not_a_corroboration():
+    """'improves the average PSNR by 1.52 dB' (average over four datasets) is not
+    a per-dataset gain. Comparing it with the four per-dataset gains used to be
+    COMPLEMENTARY, which reads as "the average confirms the four numbers"."""
+    a = _claim(
+        subject="self@sv_1", dataset="sots,rain100l,gopro,lol", direction="UP",
+        conditions="aggregate=mean;baseline=airnet", bucket="psnr_delta=1.52",
+        text="Notably, our model improves the average PSNR by 1.52 dB over AirNet.",
+    )
+    b = _claim(
+        subject="self@sv_1", dataset="sots,rain100l,gopro,lol", direction="UP",
+        conditions="baseline=idr", bucket="psnr_delta=5.64",
+        text="Our model improves PSNR on all four datasets.",
+    )
+
+    result = assess_pair(a, b)
+    assert result.relationship == ContradictionType.SCOPE_DIFFERENCE
+    assert "average over tasks/settings" in result.explanation
+
+
+def test_an_average_never_becomes_a_value_conflict():
+    """Two averages over unknown task sets cannot be confirmed to cover the same
+    tasks; same-scope value conflict would be a guess."""
+    a = _claim(
+        subject="self@sv_1", dataset="", direction="UP", conditions="aggregate=mean",
+        bucket="psnr_delta=1.52", text="The average PSNR improves by 1.52 dB.",
+    )
+    b = _claim(
+        subject="self@sv_1", dataset="", direction="UP", conditions="aggregate=mean",
+        bucket="psnr_delta=0.14", text="The average PSNR improves by 0.14 dB.",
+    )
+
+    result = assess_pair(a, b)
+    assert result.relationship == ContradictionType.SCOPE_DIFFERENCE

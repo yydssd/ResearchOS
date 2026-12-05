@@ -1047,8 +1047,10 @@ def _stats_lines(graph: RunGraph) -> list[str]:
         f"{emitted} produced a judgment (judgment rate {rate:.0%})."
     ]
     reasons = (
-        ("skipped_missing_dataset", "without a dataset"),
-        ("skipped_missing_metric", "without a metric"),
+        ("skipped_missing_dataset", "with no benchmark named"),
+        ("skipped_missing_metric", "with no metric named"),
+        ("skipped_missing_scope", "with neither a benchmark nor a metric"),
+        ("skipped_aggregate", "with an average over tasks/settings on one side"),
         ("skipped_self_prefilter", "self pairs without a dataset or metric"),
         ("skipped_same_value", "with an identical value"),
         ("skipped_cap", "over the pair cap"),
@@ -1116,6 +1118,16 @@ def _render_contradictions(graph: RunGraph) -> list[str]:
             # evidence locations. A complementary verdict is still a relation
             # between two claims and must be as locatable as any other type.
             lines.append(f"- {len(items)} pair(s) agree across different scopes.")
+        else:
+            # A large block of "average over tasks" verdicts is a scope fact
+            # repeated, not a list of findings. Say how many there are before the
+            # list, so the reader does not mistake volume for evidence.
+            averaged = sum(1 for it in items if "average over tasks/settings" in it.explanation)
+            if averaged:
+                lines.append(
+                    f"- {averaged} of {len(items)} pair(s) differ only because one side reports "
+                    "an average over tasks/settings, not a single benchmark."
+                )
         for item in items[:20]:
             if relation is not ContradictionType.COMPLEMENTARY:
                 lines.append(f"- {item.explanation}")

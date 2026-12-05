@@ -75,3 +75,30 @@ def test_a_prose_sentence_with_one_pipe_and_one_metric_survives():
 
     assert len(claims) == 1
     assert claims[0].text == prose.text
+
+def test_a_checkmark_ablation_row_never_becomes_a_claim():
+    """A flattened ablation row ("D | Deform ✓ | Deg-Cond ✓ | Seam ✓ | TTD × |
+    PSNR 28.25 | Grid Score 38.7") has one metric and only two numbers, so the
+    metric/number rule let it through; it then paired with sibling rows as a prose
+    claim carrying a PSNR value and no benchmark."""
+    row = _evidence(
+        "D | Deform ✓ | Deg-Cond ✓ | Seam ✓ | TTD × | PSNR 28.25 | Grid Score 38.7.",
+        EvidenceType.TEXT,
+    )
+
+    claims, _ = HeuristicClaimBuilder().build([row])
+
+    assert claims == []
+
+
+def test_a_sentence_with_a_multiplication_sign_is_not_a_table_row():
+    """'5×5' twice plus a pipe must not read as a checkmark matrix: the mark rule
+    needs a table-shaped pipe line, not arithmetic."""
+    prose = _evidence(
+        "We use a 5×5 and a 7×7 kernel | the larger one wins on PSNR by 0.3 dB.",
+        EvidenceType.TEXT,
+    )
+
+    claims, _ = HeuristicClaimBuilder().build([prose])
+
+    assert len(claims) == 1

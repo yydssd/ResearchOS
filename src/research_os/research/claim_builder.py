@@ -59,23 +59,35 @@ _TABLE_METRIC = re.compile(
 )
 _TABLE_COLUMN = re.compile(r"\bColumn \d+\b")
 _TABLE_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+# An ablation table flattened into one line: "D | Deform ✓ | Deg-Cond ✓ | Seam ✓
+# | TTD × | PSNR 28.25 | Grid Score 38.7." It has one metric and two numbers, so
+# the metric/number rule below let it through, and it then paired with other rows
+# as a prose claim with a PSNR value and no benchmark. A checkmark (✓/✗) is what
+# separates this shape from prose: "5×5 and 7×7 | ..." also has two marks and a
+# pipe, so a cross alone is not enough to call something a table row.
+_TABLE_CHECK = re.compile(r"[✓✗]")
+_TABLE_MARK = re.compile(r"[✓✗×]")
 
 
 def _looks_like_table_row(text: str) -> bool:
     """A flattened table row, not a sentence.
 
-    Requires either repeated generated column labels, or at least two pipes
-    beside two metric names. A prose sentence with one pipe and one metric
-    survives.
+    Requires repeated generated column labels, at least two pipes beside two
+    metric names, or a check/cross matrix (a checkmark plus two marks and a
+    pipe). A prose sentence with one pipe and one metric survives.
     """
     pipes = text.count("|")
     columns = len(_TABLE_COLUMN.findall(text))
     metrics = len(_TABLE_METRIC.findall(text))
     numbers = len(_TABLE_NUMBER.findall(text))
+    marks = len(_TABLE_MARK.findall(text))
+    checks = len(_TABLE_CHECK.findall(text))
     return (
         columns >= 2
         or (pipes >= 2 and metrics >= 2)
         or (pipes >= 3 and metrics >= 1 and numbers >= 3)
+        or (pipes >= 1 and checks >= 1 and marks >= 2)
+        or (pipes >= 2 and marks >= 2)
     )
 _CITATION = re.compile(r"\[(\d{1,3})\]")
 _CORRECTION = re.compile(

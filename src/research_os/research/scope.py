@@ -72,8 +72,10 @@ def _datasets_of(text: str) -> frozenset[str]:
 # Conditions that belong to one sentence's own setup and must never become a
 # section default. An ablation arm ("switch to the Gaussian filter") names one
 # variant; inheriting it would label every other sentence in the section with
-# that arm and hide the difference between arms (P5 CP-07).
-_LOCAL_KINDS = frozenset({"arm"})
+# that arm and hide the difference between arms (P5 CP-07). `aggregate` is the
+# same shape: "averaged across tasks" in one results sentence must not tag every
+# later per-benchmark number as an average.
+_LOCAL_KINDS = frozenset({"arm", "aggregate"})
 
 
 def _section_conditions(text: str) -> dict[str, str]:
