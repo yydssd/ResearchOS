@@ -12,6 +12,12 @@ class Settings(BaseSettings):
 
     app_name: str = "ResearchOS"
     database_url: str = "sqlite:///./research_os.db"
+    # Optional HTTP API key. When set, every /research route requires
+    # `X-API-Key`; /health stays open for liveness probes.
+    api_key: str | None = None
+    # Optional controlled read root for API-supplied local source paths.
+    # Unset preserves the trusted-local CLI/API behavior.
+    source_root: str | None = None
     # Budget defaults (plan §26); the supervisor owns enforcement.
     max_llm_calls: int = 80
     max_search_calls: int = 40

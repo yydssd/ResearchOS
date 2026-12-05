@@ -142,7 +142,9 @@ locatability、`7/30` completeness，B 为 `2/55`、`53/55`、`1/30`。旧
 `docs/evaluation/2026-11-17-p8-baseline-ab.md` §8。
 
 API：`uvicorn research_os.main:app` → `GET /health` · `POST /research` ·
-`GET /research/{run_id}(/report|/claims|/sources)`
+`GET /research/{run_id}(/report|/claims|/sources)`。设置
+`RESEARCHOS_API_KEY` 后所有 `/research` 路由要求 `X-API-Key`；设置
+`RESEARCHOS_SOURCE_ROOT` 后 API 只接受该目录内的源文件路径。
 
 ## 测试
 

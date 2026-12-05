@@ -5,9 +5,11 @@ P0 acceptance: `uvicorn research_os.main:app` starts and `/health` responds.
 
 from __future__ import annotations
 
+import secrets
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
 from research_os.config import settings
@@ -27,6 +29,44 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
+
+
+def require_api_key(x_api_key: str | None = Header(default=None, alias="X-API-Key")) -> None:
+    """Require the configured API key, if any.
+
+    The server remains usable without a key for trusted local CLI/API use; as
+    soon as `RESEARCHOS_API_KEY` is set, every research route is gated. Health
+    is deliberately excluded so a container probe does not need the secret.
+    """
+    expected = settings.api_key
+    if not expected:
+        return
+    if not x_api_key or not secrets.compare_digest(x_api_key, expected):
+        raise HTTPException(status_code=401, detail="invalid API key")
+
+
+def _safe_source_path(raw: str) -> str:
+    """Keep API-supplied paths inside the configured read root.
+
+    Unset `RESEARCHOS_SOURCE_ROOT` preserves the existing trusted-local
+    behavior. When set, absolute paths outside the root and `..` traversal are
+    rejected before a run is created.
+    """
+    if not settings.source_root:
+        return raw
+    root = Path(settings.source_root).expanduser().resolve()
+    candidate = Path(raw).expanduser()
+    if not candidate.is_absolute():
+        candidate = root / candidate
+    try:
+        resolved = candidate.resolve()
+        resolved.relative_to(root)
+    except (OSError, ValueError):
+        raise HTTPException(status_code=403, detail="source path is outside the allowed root") from None
+    return str(resolved)
+
+
+PROTECTED = [Depends(require_api_key)]
 
 
 class HealthResponse(BaseModel):
@@ -65,7 +105,7 @@ class RunCreated(BaseModel):
     status: str
 
 
-@app.post("/research", response_model=RunCreated)
+@app.post("/research", response_model=RunCreated, dependencies=PROTECTED)
 def create_research(req: ResearchRequest) -> RunCreated:
     """Create a research run; when local sources are provided, executes the
     Week-1 vertical slice synchronously (question -> evidence -> claims -> memo).
@@ -74,20 +114,22 @@ def create_research(req: ResearchRequest) -> RunCreated:
     the run had before the call. Returning CREATED for a run that already
     finished made the POST body and the follow-up GET disagree.
     """
+    sources = [(s.path, s.title or None, s.source_type) for s in req.sources]
+    safe_sources = [(_safe_source_path(path), title, source_type) for path, title, source_type in sources]
     with session_scope() as session:
         supervisor = Supervisor(session, method_describer=build_describer(settings))
         run = supervisor.create_run(question_text=req.question, domain=req.domain)
         status = run.status.value
-        if req.sources:
+        if safe_sources:
             result = supervisor.run_vertical_slice(
                 run_id=run.id,
-                sources=[(s.path, s.title or None, s.source_type) for s in req.sources],
+                sources=safe_sources,
             )
             status = result["status"]
         return RunCreated(run_id=run.id, status=status)
 
 
-@app.get("/research/{run_id}")
+@app.get("/research/{run_id}", dependencies=PROTECTED)
 def get_run(run_id: str):
     """Return the lightweight run state (status, phase, warnings)."""
     with session_scope() as session:
@@ -97,7 +139,7 @@ def get_run(run_id: str):
         return {"run_id": run.id, "status": run.status.value, "phase": run.current_phase, "warnings": run.warnings}
 
 
-@app.get("/research/{run_id}/report")
+@app.get("/research/{run_id}/report", dependencies=PROTECTED)
 def get_report(run_id: str):
     """Return the Markdown research memo for a run."""
     from research_os.reporting.memo import build_memo_from_run
@@ -109,7 +151,7 @@ def get_report(run_id: str):
         return memo
 
 
-@app.get("/research/{run_id}/sources")
+@app.get("/research/{run_id}/sources", dependencies=PROTECTED)
 def get_sources(run_id: str):
     """Return discovered works and their versions, with verification state.
 
@@ -157,7 +199,7 @@ def get_sources(run_id: str):
         return {"run_id": run_id, "works": works}
 
 
-@app.get("/research/{run_id}/claims")
+@app.get("/research/{run_id}/claims", dependencies=PROTECTED)
 def get_claims(run_id: str):
     """Return the claims scoped to this run."""
     with session_scope() as session:
