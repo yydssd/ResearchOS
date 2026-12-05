@@ -245,3 +245,24 @@ def test_baseline_skips_article_qualifiers_and_generic_noun():
     assert extract_condition_map("compared with the SOTA method, PromptIR")["baseline"] == "promptir"
     # a generic noun with no name after it is still not a baseline
     assert "baseline" not in extract_condition_map("compared with the baseline")
+
+
+def test_ablation_arm_is_extracted_from_switch_to():
+    """'when we switch to the Gaussian filter of size 5x5' names one ablation arm.
+    The doubled LaTeX token is collapsed so the value is stable."""
+    found = extract_condition_map(
+        "Similarly, when we switch to the Gaussian filter of size 5×5{5\\times 5}, "
+        "the model achieves only 30.22 dB PSNR."
+    )
+    assert found["arm"] == "gaussian filter of size 5×5"
+
+
+def test_method_prose_contrast_is_not_an_arm():
+    """'rather than' / 'instead of' are mostly method description, not a
+    result-bearing ablation arm; treating them as arms would over-fire."""
+    assert "arm" not in extract_condition_map(
+        "We use frequency mining rather than direct regression."
+    )
+    assert "arm" not in extract_condition_map(
+        "Instead of contrast we use brightness for improved noise cancellation."
+    )

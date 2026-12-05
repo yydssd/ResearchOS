@@ -2,7 +2,7 @@
 
 > 目的：解释为什么当前 20 篇留出集上的 P5 判定数从 1,876 降到 30，以及
 > 为什么 `TRUE_CONTRADICTION` 仍然是 0、`contradiction_recall` 仍不能测。
-> 其中 17 条是修正归属后才出现的同方法跨数据集对，不是新增的“真矛盾”。
+> 其中 18 条是修正归属后才出现的同方法跨数据集/跨条件对，不是新增的“真矛盾”。
 > 所有数字都在同一份 `.holdout_cache/` 20 篇缓存上、用当前代码重跑得到；
 > 不是对 `docs/evaluation/2026-11-13-p5-contradiction.md` 历史数字的改写。
 
@@ -18,7 +18,8 @@
 | 再把排名句算结果 | 2,281 | 2,183 | 10 | 4 | 2 | 0 | 4 | 0 |
 | 修正 RealRain/SOTS 归属 | 2,281 | 2,183 | 21 | 7 | 11 | 0 | 3 | 0 |
 | 局部数据集继承 | 2,281 | 2,183 | 27 | 9 | 16 | 0 | 2 | 0 |
-| 枚举增益归属 + baseline（本节） | 2,281 | 2,183 | 30 | 12 | 17 | 0 | 1 | 0 |
+| 枚举增益归属 + baseline | 2,281 | 2,183 | 30 | 12 | 17 | 0 | 1 | 0 |
+| 消融臂条件 + 比较级方向（本节） | 2,281 | 2,183 | 30 | 12 | 18 | 0 | 0 | 0 |
 
 过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
 
@@ -188,12 +189,53 @@ CP-15（2503.17915）暴露了三个叠加的确定性缺陷：
 `tests/unit/test_claim_identity.py` 的
 `test_enumerated_per_dataset_buckets_are_tagged`。
 
+### 2.10 消融臂按条件分开，比较级方向不再丢
+
+CP-07（2403.14614，AdaIR）是同一论文的两个消融臂：A 句
+`when we switch to the Gaussian filter of size 5×5 ... 30.22 dB`，B 句
+`This strategy provides PSNR of 30.59 ... 0.65 dB lower than our method`
+（average pooling 臂）。两句 subject 都是 `self`、dataset/metric 相同、
+继承的 condition 也相同，于是被当成同范围比较。
+
+两个叠加缺陷：
+
+1. **消融臂没有条件归属。** 句子显式 `switch to X` 命名了一个实验臂，但
+   condition 提取没有这一维，两臂继承同一章节 setup，看起来可比。新增
+   `arm` 条件，只从窄模式 `switch(es/ed/ing) to X` 提取（语料里仅 2 处命中，
+   都是真实消融臂；`rather than`/`instead of` 有 41 处但多是方法描述，
+   不用，避免过度触发）。`arm` 是**句子局部**条件：`scope.py` 的
+   `_LOCAL_KINDS` 把它排除在章节继承之外，否则一个臂会污染整节、反而抹掉
+   臂间差异。A 有 `arm=gaussian filter of size 5×5`，B 是 anaphora（`This
+   strategy`）没有显式臂 → 条件不同 → `SCOPE_DIFFERENCE`，不再误判同范围。
+2. **比较级方向丢失。** `0.65 dB lower than our method` 是明确的 DOWN 比较，
+   但旧方向词表只认 `lowers/lowered/lowering` 动词，不认 `lower than`。
+   新增 `lower/higher/worse/better than`、`superior to` 比较级，并按指标侧
+   判定：lower PSNR 是 DOWN，lower error 是 UP。`the lower layers` 这种
+   形容词（无 than）不受影响。
+
+**为什么必须一起修**：只补方向会把 B 标成 DOWN，而 A 无方向、两臂又被当成
+同范围，于是触发 2.8 的“同范围数值冲突”分支，把 30.22 vs 30.59 误判成
+`EXPERIMENTAL_INCOMPATIBILITY`——一个假冲突。先有 `arm` 条件把两臂分开，
+conditions-differ 分支在数值比较之前命中，方向修复才安全。
+
+效果：DOWN claim 23 → 28；CP-07 从 `INSUFFICIENT_EVIDENCE` 变为
+`SCOPE_DIFFERENCE`；判定仍 30（12 scope / 18 complementary / 0 insufficient /
+0 experimental / 0 true），**没有新增假冲突**。
+
+回归：`tests/unit/test_claim_conditions.py` 的
+`test_ablation_arm_is_extracted_from_switch_to`、
+`test_method_prose_contrast_is_not_an_arm`；`tests/unit/test_scope.py` 的
+`test_ablation_arm_is_not_inherited_across_the_section`；
+`tests/unit/test_claim_direction.py` 的
+`test_comparative_lower_than_quality_is_down` 等四条。
+
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
   `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 30 条判定当分母。
-- 30 条判定里仍有把方法描述当结果句配对的案例。它们是 P4 的
-  identity/condition 提取问题，不是 P5 规则放宽就能解决的。
+- 消融臂的 `arm` 条件只覆盖显式 `switch to X`；用 anaphora（`This strategy`）
+  指代的臂仍没有显式条件，靠“另一侧有臂、本侧没有”的条件差异分开，不做
+  共指消解（用户已否决读取层 alias 方案）。
 - 过滤表格行让“带 dataset 的 claim”从表格行回落到 prose：197/2,183
   （9.0%）有 dataset，159（7.3%）有 metric。这个下降是诚实的代价：这些
   事实仍在 Table Evidence / quantitative ledger，只是不再冒充 prose claim。

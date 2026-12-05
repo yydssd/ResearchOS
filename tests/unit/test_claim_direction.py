@@ -115,3 +115,27 @@ def test_lower_as_an_adjective_is_not_a_degradation_verb():
     """`lower` used adjectivally must not be read as 'lowers'. Adding the verb must
     not turn every 'the lower layers' into a claim of degradation."""
     assert _direction("The lower layers carry high-frequency texture.") is None
+
+
+def test_comparative_lower_than_quality_is_down():
+    """'0.65 dB lower than our method' states the strategy is worse, but the old
+    verb lists knew only 'lowers'/'lowered', so the ablation arm read as None
+    (P5 CP-07). With PSNR named, lower is worse."""
+    assert _direction(
+        "This strategy provides PSNR of 30.59, which is 0.65 dB lower than our method."
+    ) == "DOWN"
+
+
+def test_comparative_higher_than_quality_is_up():
+    assert _direction("The variant is higher than the baseline in PSNR on SIDD.") == "UP"
+
+
+def test_comparative_lower_than_error_is_up():
+    """Lower error is better; the metric side decides, not the word 'lower'."""
+    assert _direction("The model has lower error than the baseline on GoPro.") == "UP"
+    assert _direction("The model has higher noise than the baseline on GoPro.") == "DOWN"
+
+
+def test_worse_and_better_than_are_directions():
+    assert _direction("This variant is worse than our method on Rain100L.") == "DOWN"
+    assert _direction("Our method is better than the baseline on SIDD.") == "UP"

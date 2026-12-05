@@ -51,6 +51,33 @@ _SCALE_PARAMS = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s?([BM])\b")
 _SCALE_GPU = re.compile(r"(\d+)\s?[×x]\s?(A100|H100|V100|GPU|TPU)\b", re.IGNORECASE)
 _PROTOCOL = re.compile(r"\b(zero-?shot|few-?shot|\d+-shot|pass@\d+)\b", re.IGNORECASE)
 
+# An ablation arm: the sentence explicitly switches the setup to a named
+# alternative ("when we switch to the Gaussian filter of size 5x5"). This is a
+# sentence-local condition, never a section default - one arm of an ablation
+# must not become the setup every other sentence in the section inherits.
+# Deliberately narrow: "rather than" / "instead of" are mostly method prose, not
+# result-bearing arms, and would over-fire (41 corpus hits vs 2 for "switch to").
+_ARM = re.compile(
+    r"\bswitch(?:es|ed|ing)?\s+to\s+(?:using\s+|the\s+)?(?P<arm>[^,.;()]+)",
+    re.IGNORECASE,
+)
+
+
+def _arm(text: str) -> str | None:
+    match = _ARM.search(text)
+    if match is None:
+        return None
+    value = match.group("arm")
+    value = value.replace("\\times", "×").replace("{", "").replace("}", "")
+    value = re.sub(r"\\[a-zA-Z]+", " ", value)
+    # HTML/MathML renders "5×5{5\times 5}" as a doubled token; collapse it so the
+    # arm value is stable ("gaussian filter of size 5×5", not "5×55×5").
+    value = re.sub(r"\s*×\s*", "×", value)
+    value = re.sub(r"(?P<num>\d+\.\d+)(?P=num)", r"\g<num>", value)
+    value = re.sub(r"(?P<tok>\d+×\d+)(?P=tok)", r"\g<tok>", value)
+    value = re.sub(r"\s+", " ", value).strip().lower()
+    return value[:48] or None
+
 
 def _scale(text: str) -> str | None:
     """First scale mention, normalised the same way `MethodSetup` does it."""
@@ -105,6 +132,10 @@ def extract_condition_map(text: str) -> dict[str, str]:
     protocol = _protocol(text)
     if protocol:
         found["protocol"] = protocol
+
+    arm = _arm(text)
+    if arm:
+        found["arm"] = arm
 
     return found
 

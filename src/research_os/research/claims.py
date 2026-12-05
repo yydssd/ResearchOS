@@ -91,6 +91,15 @@ _REDUCE_LOWERS_ERROR = re.compile(rf"\breduc\w*\s+(?:the\s+)?{_ERROR_SIDE}\b", r
 _REDUCE_LOWERS_QUALITY = re.compile(rf"\breduc\w*\s+(?:the\s+)?{_QUALITY_SIDE}\b", re.IGNORECASE)
 _INCREASE_RAISES_QUALITY = re.compile(rf"\bincreas\w*\s+(?:the\s+)?{_QUALITY_SIDE}\b", re.IGNORECASE)
 _INCREASE_RAISES_ERROR = re.compile(rf"\bincreas\w*\s+(?:the\s+)?{_ERROR_SIDE}\b", re.IGNORECASE)
+# Comparative direction: "0.65 dB lower than our method" states which way quality
+# moved without any verb the lists above know. "lower than" is a comparative, not
+# the adjective "the lower layers" (which has no "than"). Whether lower is worse
+# depends on the metric side: lower PSNR is worse, lower error is better.
+_LOWER_THAN = re.compile(r"\blower\s+(?:\w+\s+){0,2}than\b", re.IGNORECASE)
+_HIGHER_THAN = re.compile(r"\bhigher\s+(?:\w+\s+){0,2}than\b", re.IGNORECASE)
+_WORSE_THAN = re.compile(r"\bworse than\b", re.IGNORECASE)
+_BETTER_THAN = re.compile(r"\bbetter than\b", re.IGNORECASE)
+_SUPERIOR_TO = re.compile(r"\bsuperior to\b", re.IGNORECASE)
 _BUCKET_DIGITS = {"PSNR": 2, "SSIM": 3, "LPIPS": 3, "FID": 1, "MAE": 2, "MSE": 2}
 
 
@@ -235,6 +244,15 @@ def _direction(text: str) -> str | None:
     "fails to improve" is LEVEL rather than UP."""
     if _NO_GAIN.search(text):
         return "LEVEL"
+    error_only = re.search(_ERROR_SIDE, text, re.IGNORECASE) and not re.search(
+        _QUALITY_SIDE, text, re.IGNORECASE
+    )
+    lower = _LOWER_THAN.search(text)
+    higher = _HIGHER_THAN.search(text)
+    if _WORSE_THAN.search(text) or (lower and not error_only) or (higher and error_only):
+        return "DOWN"
+    if _BETTER_THAN.search(text) or _SUPERIOR_TO.search(text) or (higher and not error_only) or (lower and error_only):
+        return "UP"
     if _DEGRADE.search(text) or _REDUCE_LOWERS_QUALITY.search(text) or _INCREASE_RAISES_ERROR.search(text):
         return "DOWN"
     if _IMPROVE.search(text) or _REDUCE_LOWERS_ERROR.search(text) or _INCREASE_RAISES_QUALITY.search(text):

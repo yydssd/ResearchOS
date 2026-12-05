@@ -221,3 +221,18 @@ def test_a_heading_condition_keeps_its_own_tier_when_a_sentence_adds_another_kin
         "backbone": "heading",
         "protocol": "section-first-mention",
     }
+
+
+def test_ablation_arm_is_not_inherited_across_the_section():
+    """One ablation arm ("switch to the Gaussian filter") is a sentence-local
+    setup. If it became a section default, every other sentence in the section
+    would inherit that arm and P5 could no longer tell two arms apart (CP-07)."""
+    chunks = [
+        _chunk(0, "Ablation.", "When we switch to the Gaussian filter of size 5×5, PSNR drops to 30.22 dB on Rain100L."),
+        _chunk(1, "Ablation.", "This strategy provides PSNR of 30.59 on Rain100L, lower than our method."),
+    ]
+
+    scopes = build_section_scopes(chunks)
+
+    assert "arm" not in scopes[chunks[0].id].conditions
+    assert "arm" not in scopes[chunks[1].id].conditions

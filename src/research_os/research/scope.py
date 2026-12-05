@@ -69,6 +69,17 @@ def _datasets_of(text: str) -> frozenset[str]:
     return frozenset(datasets_in(text))
 
 
+# Conditions that belong to one sentence's own setup and must never become a
+# section default. An ablation arm ("switch to the Gaussian filter") names one
+# variant; inheriting it would label every other sentence in the section with
+# that arm and hide the difference between arms (P5 CP-07).
+_LOCAL_KINDS = frozenset({"arm"})
+
+
+def _section_conditions(text: str) -> dict[str, str]:
+    return {k: v for k, v in extract_condition_map(text).items() if k not in _LOCAL_KINDS}
+
+
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -137,11 +148,11 @@ def build_section_scopes(chunks: list[DocumentChunk]) -> dict[str, BlockScope]:
                     provenance["datasets"] = "section-first-mention"
                     break
         task = heading_task or document_tasks.get(source_version)
-        conditions: dict[str, str] = extract_condition_map(section or "")
+        conditions: dict[str, str] = _section_conditions(section or "")
         tiers: dict[str, str] = {kind: "heading" for kind in conditions}
         if not conditions:
             for member in prose:
-                found = extract_condition_map(member.text)
+                found = _section_conditions(member.text)
                 if found:
                     conditions = dict(found)
                     tiers = {kind: "section-first-mention" for kind in found}
@@ -149,7 +160,7 @@ def build_section_scopes(chunks: list[DocumentChunk]) -> dict[str, BlockScope]:
         # Per-kind top-up: a heading that names one kind must not stop the section
         # from contributing the others (design §8.2).
         for member in prose:
-            for kind, value in extract_condition_map(member.text).items():
+            for kind, value in _section_conditions(member.text).items():
                 if kind not in conditions:
                     conditions[kind] = value
                     tiers[kind] = "section-first-mention"
