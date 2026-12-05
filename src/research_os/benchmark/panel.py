@@ -264,6 +264,7 @@ def build_panel(
     generated_from: dict[str, str] | None = None,
     support_labels: dict[str, str] | None = None,
     support_anchors: dict[str, str] | None = None,
+    human_review: dict[str, Any] | None = None,
     support_profile: str = "",
 ) -> dict[str, Any]:
     rows = [
@@ -318,6 +319,7 @@ def build_panel(
         "tasks": rows,
         "aggregate": agg,
         "support_screening": screening,
+        "human_review": human_review,
         "verdict": {
             "headline": (
                 "5 个任务上，ResearchOS 报告内的严格事实覆盖为 "
@@ -362,7 +364,7 @@ def build_panel(
                 ),
             ],
             "not_comparable": [
-                "citation_support / citation correctness：主指标三者仍 NOT_MEASURED；只有少量人工锚点，没有 30 条盲标",
+                "citation_support / citation correctness：主指标三者仍 NOT_MEASURED；30 条人工复核未过 κ 门禁",
                 "contradiction recall：ResearchOS NOT_MEASURED；Baseline NOT_APPLICABLE",
                 (
                     f"cost：ResearchOS {ros['llm_calls']} calls / {ros['llm_total_tokens']:,} tokens / "
@@ -487,6 +489,30 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
         ]
     )
     lines.extend(f"- {item}" for item in payload["verdict"]["not_comparable"])
+    human_review = payload.get("human_review")
+    if human_review:
+        overall = human_review.get("overall", {})
+        lines.extend(
+            [
+                "",
+                "## 30 条人工复核",
+                "",
+                f"- 状态：**{human_review.get('status')}**",
+                f"- exact：{overall.get('observed', 0):.1%}；"
+                f"Cohen's κ：{overall.get('kappa')}；PABAK：{overall.get('pabak')}",
+                f"- 门禁：{human_review.get('gate', '')}",
+                "- 该批为 boundary-enriched，不能估计总体比例；未通过门禁，"
+                "不用于校准 `citation_support`。",
+            ]
+        )
+        conflicts = human_review.get("prior_anchor_conflicts") or {}
+        if conflicts:
+            lines.append(f"- 与旧人工锚点冲突：{len(conflicts)} 条")
+            for item, conflict in conflicts.items():
+                lines.append(
+                    f"  - `{item}`：本次 `{conflict.get('human')}`，"
+                    f"旧裁决 `{conflict.get('prior')}`"
+                )
     lines.extend(["", "## 复现", "", "```text"])
     generated = payload.get("generated_from") or {}
     if generated.get("researchos"):

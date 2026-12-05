@@ -34,7 +34,7 @@
 
 | 系统 | n | supported | partial | unsupported/unclear | strict | Wilson 95% CI |
 |---|---:|---:|---:|---:|---:|---|
-| ResearchOS | 60 | 58 | 1 | 1 | 96.7% | 88.6%–99.1% |
+| ResearchOS | 60 | 58 | 2 | 0 | 96.7% | 88.6%–99.1% |
 | Baseline A | 60 | 59 | 1 | 0 | 98.3% | 91.1%–99.7% |
 | Baseline B | 60 | 57 | 1 | 2 | 95.0% | 86.3%–98.3% |
 
@@ -43,14 +43,14 @@
 `ROS:report:aioir_004:03`（脚注否定 DeepUPE 数值）与
 `ROS:report:aioir_005:01`（claim 省略了 reducing diffusion steps 设定）。
 
-两条旧用户裁决能精确对到当前 item，已作为人工锚点接入：
-`aioir_004:03` 覆盖为 `unsupported`，`aioir_005:01` 保持 `partial`。
-因此 lenient 从 60/60 降到 59/60，strict 不变；状态为
-`HUMAN_ANCHORED_SCREENING`。
-
 旧 30 条真人盲标的原始文件不在当前工作区，且来自旧 175 条 claim，不能
-直接并入当前 180 条。把旧 30/30 全 supported 当总体估计会掩盖假支持率；
-主指标仍不升级。
+直接并入当前 180 条。能精确对上的 2 条旧裁决曾作为锚点接入，但当前
+30 条复核把这两条都判成 `supported`，与旧裁决冲突。为避免用有争议的
+标签抬指标，panel 已撤掉锚点，只保留冲突记录。
+
+当前 30 条复核结果：27 supported / 2 partial / 1 unsupported，
+exact **21/30（70.0%）**，Cohen's κ **-0.1157**，PABAK **0.4**，
+`HUMAN_REVIEW_30_FAILED_GATE`；主指标仍不升级。
 
 ## 产物
 
@@ -59,16 +59,16 @@
 - 原始响应：`reports/mvp5-support/fulltext-v2/raw_a_v6.jsonl`
 - 分组：`reports/mvp5-support/fulltext-v2/groups_manifest.json`
 - 入库摘要：`docs/evaluation/2026-12-04-mvp5-panel.md`
-- 人工锚点：`docs/evaluation/2026-12-05-human-support-anchors.json`
-- 当前 30 条盲审包（boundary-enriched，待用户标注）：
-  `reports/mvp5-support/citation-review/review_pack.md`、
-  `labels_template.json`；私钥 `private_key.json` 不展示给审阅者。
+- 旧人工锚点（冲突记录，不进 panel）：
+  `docs/evaluation/2026-12-05-human-support-anchors.json`
+- 当前 30 条复核：`reports/mvp5-support/citation-review/review_pack.md`、
+  `labels_filled.json`、`score.{json,md}`；私钥 `private_key.json` 不展示给审阅者。
 
 ## 边界与下一步
 
-- 这是同一模型家族的 AI 判官，不是独立人工盲标；`citation_support` 仍是
-  `NOT_MEASURED`，筛查值不能当正确率。
-- 若要升级主指标，仍需按系统/任务分层抽 30–50 条做真人盲标，先冻结
-  κ/agreement 门禁。
+- 这次是 30 条 boundary-enriched 单审阅者复核，κ 为负，未过门禁；
+  `citation_support` 仍是 `NOT_MEASURED`，筛查值不能当正确率。
+- 下一步不是再加样本量，而是先冻结 rubric：`claim + context` 能否补足
+  限定、作者宣称与脚注矛盾时判什么；再做独立第二审阅者/裁决。
 - 另一个 P0 未修项仍是 API 无鉴权、接收服务器本地路径；面板和筛查都只在
   可信本地环境运行。

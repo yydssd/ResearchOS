@@ -39,6 +39,10 @@ def _parse_args() -> argparse.Namespace:
         "--human-anchors",
         help="optional JSON with prior user adjudications keyed by current item_id",
     )
+    parser.add_argument(
+        "--human-review-score",
+        help="optional score.json from score_current_citation_review.py",
+    )
     return parser.parse_args()
 
 
@@ -91,6 +95,11 @@ def main() -> int:
         for row in anchors_doc.get("anchors", [])
         if row.get("item_id") and row.get("label")
     }
+    human_review = (
+        json.loads(Path(args.human_review_score).read_text(encoding="utf-8"))
+        if args.human_review_score
+        else None
+    )
     payload = build_panel(
         tasks,
         cards,
@@ -105,6 +114,7 @@ def main() -> int:
         },
         support_labels=support.get("labels") or None,
         support_anchors=anchors or None,
+        human_review=human_review,
         support_profile=support.get("profile", ""),
     )
     json_path = out_prefix.with_suffix(".json")
