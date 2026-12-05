@@ -235,12 +235,14 @@ def test_one_failing_task_does_not_abort_the_batch(
     )
     original_run = Supervisor.run_vertical_slice
 
-    def fake_run(self, run_id, sources, reports_dir):
+    def fake_run(self, run_id, sources, reports_dir, task=None):
         run = SqlRunRepository(self._session).get(run_id)
         question = SqlQuestionRepository(self._session).get(run.question_id)
         if question is not None and "fail" in question.question.lower():
             raise RuntimeError("boom vertical slice")
-        return original_run(self, run_id=run_id, sources=sources, reports_dir=reports_dir)
+        return original_run(
+            self, run_id=run_id, sources=sources, reports_dir=reports_dir, task=task
+        )
 
     monkeypatch.setattr(Supervisor, "run_vertical_slice", fake_run)
     results = run_benchmark(

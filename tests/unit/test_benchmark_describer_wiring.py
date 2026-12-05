@@ -31,7 +31,7 @@ def test_run_local_task_forwards_method_describer(monkeypatch, tmp_path: Path) -
         def create_run(self, **kwargs):
             return SimpleNamespace(id="run_fake")
 
-        def run_vertical_slice(self, run_id, sources, reports_dir):
+        def run_vertical_slice(self, run_id, sources, reports_dir, task=None):
             return {"report_path": str(tmp_path / "memo.md")}
 
     fake_describer = object()

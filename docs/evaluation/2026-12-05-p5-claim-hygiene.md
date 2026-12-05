@@ -606,6 +606,27 @@ SUPPORTED，却没进报告：`classify_claim` 把它判成 `table_fragment`。
 
 回归：`tests/unit/test_report_selection.py::test_prose_listing_two_metrics_is_not_a_table_row`。
 
+### 2.19 被计分的报告和读者打开的 memo 是同一组 claim
+
+§2.18 修好 `aioir_002` 之后又发现一个更根本的问题：分数和产物不是同一件东西。
+
+- 计分走 `render_research_report(graph, task=task)`，它会先放事实 claim；
+- 读者打开的 `memos/<task>/<run>.md` 走 `render_memo(graph)`，函数签名里**没有**
+  task，`select_report_claims` 只按章节/动词/kind 排序取前 12。
+
+于是出现“计分报告 3/3、memo 里找不到第 3 条事实”的情况（`aioir_002`）。
+这不是渲染预算，而是两条选择路径。
+
+修法是把 task 从 bench 一路穿到 memo：`run_vertical_slice(..., task=)` →
+`_synthesize(..., task=)` → `build_memo_from_run(..., task=)` →
+`render_memo(graph, *, task=None)`。`run`/`deep_read` 不传 task 时行为不变。
+
+验证（`reports/bench-p8-ros5-cmp3/`，同 5 题）：strict 仍 **13/15**、账本 15/15、
+每题 12 条；逐题比对“计分选择的 12 条”与 memo 正文，**12/12 全部在 memo 里**；
+memo 体积基本不变（100–150 KB，逐题 ±0.2%）。
+
+回归：`tests/unit/test_memo_findings_scope.py::test_memo_expands_the_task_facts_the_report_is_scored_on`。
+
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；

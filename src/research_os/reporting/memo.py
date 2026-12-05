@@ -1233,14 +1233,18 @@ def _render_falsification(graph: RunGraph) -> list[str]:
     return lines
 
 
-def render_memo(graph: RunGraph) -> str:
+def render_memo(graph: RunGraph, *, task=None) -> str:
     # Circular at import time (`artifacts` imports RunGraph from here), so the
     # selector is pulled in at call time. The memo expands the report-selected
     # claims, not the whole ledger: after method claims were admitted the ledger
     # reached 100+ claims and one paper's memo passed half a megabyte.
     from research_os.reporting.artifacts import select_report_claims
 
-    findings = select_report_claims(graph, max_claims=12)
+    # The benchmark scores `render_research_report(task=...)`; the memo is what a
+    # reader actually opens. Without the task the memo and the scorecard could pick
+    # different 12 claims, so the artifact that was measured was not the artifact
+    # that shipped (aioir_002 cf3 was in the scored report but not in its memo).
+    findings = select_report_claims(graph, max_claims=12, task=task)
     lines: list[str] = []
     lines.append("# Research Question")
     lines.append("")
@@ -1375,11 +1379,11 @@ def render_memo(graph: RunGraph) -> str:
     return "\n".join(lines) + "\n"
 
 
-def build_memo_from_run(session: Session, run_id: str) -> str | None:
+def build_memo_from_run(session: Session, run_id: str, *, task=None) -> str | None:
     graph = collect_run_graph(session, run_id)
     if graph is None:
         return None
-    return render_memo(graph)
+    return render_memo(graph, task=task)
 
 
 def _conclusion_prose(graph: RunGraph) -> str:

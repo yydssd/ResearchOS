@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import httpx
 from sqlalchemy.orm import Session
@@ -45,6 +45,9 @@ from research_os.domain.models import (
     SourceVersion,
     new_id,
 )
+if TYPE_CHECKING:  # pragma: no cover - typing only
+    from research_os.benchmark.tasks import BenchmarkTask
+
 from research_os.orchestration.tasks import complete_task, create_task
 from research_os.reporting.briefing import build_briefing_from_run, render_briefing
 from research_os.reporting.memo import (
@@ -557,6 +560,7 @@ class Supervisor:
         run_id: str,
         sources: list[tuple[str, str | None, str]],
         reports_dir: Path | None = None,
+        task: "BenchmarkTask | None" = None,
     ) -> dict[str, Any]:
         """Week-1 vertical slice (plan §13): local sources -> evidence ->
         claims -> relations -> Markdown memo. No live search."""
@@ -593,7 +597,7 @@ class Supervisor:
             self._log(run.id, EventType.TASK_FAILED, "no sources could be loaded", failure_type=FailureType.SOURCE_UNAVAILABLE)
             return {"run_id": run.id, "status": run.status.value, "memo": ""}
 
-        return self._synthesize(run, question, all_chunks, reports_dir=reports_dir)
+        return self._synthesize(run, question, all_chunks, reports_dir=reports_dir, task=task)
 
     def _synthesize(
         self,
@@ -601,6 +605,7 @@ class Supervisor:
         question: ResearchQuestion,
         chunks: list[Any],
         reports_dir: Path | None = None,
+        task: "BenchmarkTask | None" = None,
     ) -> dict[str, Any]:
         """Evidence -> claims -> methods -> contradictions -> memo.
 
@@ -937,7 +942,7 @@ class Supervisor:
 
         # 5) memo
         self._transition(run, RunStatus.SYNTHESIZING, "memo")
-        memo = build_memo_from_run(self._session, run.id) or ""
+        memo = build_memo_from_run(self._session, run.id, task=task) or ""
         out_dir = reports_dir or DEFAULT_REPORTS_DIR
         out_dir.mkdir(parents=True, exist_ok=True)
         report_path = out_dir / f"{run.id}.md"
@@ -1285,3 +1290,5 @@ class Supervisor:
             "searches": searches,
             "leads": lead_count,
         }
+
+

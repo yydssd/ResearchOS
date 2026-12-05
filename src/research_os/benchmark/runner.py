@@ -78,7 +78,7 @@ def run_local_task(
         ]
         stage = "run_vertical_slice"
         result = supervisor.run_vertical_slice(
-            run_id=run.id, sources=sources, reports_dir=out_dir
+            run_id=run.id, sources=sources, reports_dir=out_dir, task=task
         )
         session.commit()
         # score_run lives on the same boundary on purpose: a scoring exception
