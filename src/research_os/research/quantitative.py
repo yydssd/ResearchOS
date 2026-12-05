@@ -16,7 +16,7 @@ from typing import Protocol
 
 from research_os.domain.models import Evidence, QuantitativeEvidence
 from research_os.research.claims import COMMON_CAPS, NOT_A_SUBJECT, SELF_REFERENCE
-from research_os.research.lexicon import DATASETS, METRICS
+from research_os.research.lexicon import DATASETS, METRICS, datasets_in
 
 _METRIC_RE = re.compile(r"\b(" + "|".join(METRICS) + r")\b", re.IGNORECASE)
 _NUMBER = re.compile(r"(\d+(?:\.\d+)?)")
@@ -89,9 +89,9 @@ def _dedupe_adjacent_numbers(text: str) -> str:
 
 
 def _dataset(text: str) -> str | None:
-    lowered = text.lower()
+    matched = datasets_in(text)
     for name in DATASETS:
-        if name.lower() in lowered:
+        if name in matched:
             return name
     inline = _DATASET_INLINE.search(text)
     return inline.group(1) if inline else None

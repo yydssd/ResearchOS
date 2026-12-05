@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from research_os.domain.enums import ClaimStatus, ConfidenceLabel
 from research_os.domain.models import QuantitativeEvidence
 from research_os.research.conditions import extract_condition_map
-from research_os.research.lexicon import DATASETS, METRICS, THIRD_PARTY
+from research_os.research.lexicon import DATASETS, METRICS, THIRD_PARTY, datasets_in
 from research_os.research.scope import BlockScope
 
 # The verb that separates subject from object. Deliberately narrow: a broad verb
@@ -164,6 +164,11 @@ def _normalise_identity_text(text: str) -> str:
     return text
 
 
+def _datasets_in(text: str) -> set[str]:
+    """Kept as a module-local alias for callers that patch DATASETS in tests."""
+    return datasets_in(text)
+
+
 def _subject(text: str) -> tuple[str | None, bool]:
     """Subject of the claim: a named method, or the sentinel `self`.
 
@@ -262,8 +267,7 @@ def extract_identity(
     from_table: bool = False,
 ) -> ClaimIdentity:
     identity_text = _normalise_identity_text(text)
-    low = identity_text.lower()
-    datasets = {d for d in DATASETS if d.lower() in low}
+    datasets = _datasets_in(identity_text)
     metrics = {
         m for m in METRICS if re.search(rf"\b{m}\b", identity_text, re.IGNORECASE)
     }

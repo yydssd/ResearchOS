@@ -34,6 +34,21 @@ def test_degradation_level_is_extracted():
     assert extract_conditions("Images suffer from heavy rain.") == ("degradation=heavy",)
 
 
+def test_greek_sigma_is_a_degradation_level():
+    """`σ=100` is the noise level, not an inherited section value.
+
+    The old regex only matched the ASCII word `sigma`; after `\\sigma` was
+    normalised to `σ`, the sentence condition disappeared and the section's
+    older `degradation=60` leaked in.
+    """
+    assert extract_conditions("At σ=100, MLMIR achieves 21.58 dB PSNR.") == (
+        "degradation=100",
+    )
+    assert extract_conditions("At \\sigma=25, the gain is 0.4 dB.") == (
+        "degradation=25",
+    )
+
+
 def test_baseline_is_extracted():
     assert extract_conditions("Compared with MPRNet, the gain is 0.4 dB.") == ("baseline=mprnet",)
 

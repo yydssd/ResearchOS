@@ -276,7 +276,25 @@ def assess_pair(a: Claim, b: Claim) -> ContradictionAssessment | None:
             ConfidenceLabel.LOW,
         )
 
+    buckets_a, buckets_b = _buckets(a), _buckets(b)
     if direction_a is None or direction_b is None:
+        if (
+            buckets_a
+            and buckets_b
+            and buckets_a != buckets_b
+            and _bucket_keys(buckets_a) & _bucket_keys(buckets_b)
+            and (direction_a is not None or direction_b is not None)
+        ):
+            # Both sides report comparable values in the same scope. One side
+            # may describe a ranking ("remains competitive") instead of a
+            # direction, but 21.58 vs 20.71 dB on the same dataset is still a
+            # value conflict, not "insufficient".
+            return _assessment(
+                a, b, ContradictionType.EXPERIMENTAL_INCOMPATIBILITY,
+                f"same scope, reported values differ: {';'.join(buckets_a)} vs {';'.join(buckets_b)}; "
+                "one side states no direction",
+                ConfidenceLabel.MEDIUM,
+            )
         missing = "A" if direction_a is None else "B"
         return _assessment(
             a, b, ContradictionType.INSUFFICIENT_EVIDENCE,
@@ -309,7 +327,6 @@ def assess_pair(a: Claim, b: Claim) -> ContradictionAssessment | None:
             ConfidenceLabel.DISPUTED,
         )
 
-    buckets_a, buckets_b = _buckets(a), _buckets(b)
     if buckets_a and buckets_b and buckets_a != buckets_b:
         if _bucket_keys(buckets_a) & _bucket_keys(buckets_b):
             return _assessment(

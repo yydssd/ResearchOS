@@ -99,6 +99,34 @@ def test_latex_sigma_is_read_as_the_same_condition():
     assert a.key() == b.key()
 
 
+def test_a_dataset_name_is_not_the_subject():
+    """`RealRain-1k-L` is the benchmark, not the method that reports 27.54 dB."""
+    identity = _identity(
+        "On the RealRain-1k-L dataset, MLMIR achieves 27.54 dB PSNR."
+    )
+
+    assert identity.subject == "mlmir"
+    assert identity.dataset == frozenset({"RealRain-1k-L"})
+
+
+def test_an_explicit_dataset_wins_over_an_inherited_scope():
+    """The section inherited SIDD; the sentence names RealRain-1k-L."""
+    scope = BlockScope(task="image restoration", datasets=frozenset({"SIDD"}), inherited_from={})
+    identity = _identity(
+        "On RealRain-1k-L, Perceive-IRG improves PSNR by 0.30 dB.",
+        scope=scope,
+    )
+
+    assert identity.subject == "perceive-irg"
+    assert identity.dataset == frozenset({"RealRain-1k-L"})
+
+
+def test_the_specific_dataset_variant_does_not_also_match_the_generic_one():
+    identity = _identity("On SOTS-Indoor, our method improves PSNR by 0.2 dB.")
+
+    assert identity.dataset == frozenset({"SOTS-Indoor"})
+
+
 def test_sentence_wins_over_inherited_dataset():
     scope = BlockScope(task="denoising", datasets=frozenset({"Set5"}), inherited_from={})
 

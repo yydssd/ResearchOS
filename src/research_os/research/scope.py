@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 
 from research_os.domain.models import DocumentChunk
 from research_os.research.conditions import extract_condition_map
-from research_os.research.lexicon import DATASETS, TASKS
+from research_os.research.lexicon import TASKS, datasets_in
 
 
 @dataclass(frozen=True)
@@ -66,8 +66,7 @@ def _document_task(chunks: list[DocumentChunk]) -> str | None:
 
 
 def _datasets_of(text: str) -> frozenset[str]:
-    low = text.lower()
-    return frozenset(d for d in DATASETS if d.lower() in low)
+    return frozenset(datasets_in(text))
 
 
 def build_section_scopes(chunks: list[DocumentChunk]) -> dict[str, BlockScope]:

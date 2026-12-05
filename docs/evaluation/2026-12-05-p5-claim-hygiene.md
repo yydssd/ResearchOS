@@ -1,7 +1,9 @@
 # P5 claim hygiene：表格行与“增益/绝对值”混用（2026-12-05）
 
-> 目的：解释为什么当前 20 篇留出集上的 P5 判定数从 1,876 降到 10，以及
+> 目的：解释为什么当前 20 篇留出集上的 P5 判定数从 1,876 降到 21，以及
 > 为什么 `TRUE_CONTRADICTION` 仍然是 0、`contradiction_recall` 仍不能测。
+> 其中 11 条是修正 RealRain/SOTS 归属后才出现的同方法跨数据集对，不是
+> 新增的“真矛盾”。
 > 所有数字都在同一份 `.holdout_cache/` 20 篇缓存上、用当前代码重跑得到；
 > 不是对 `docs/evaluation/2026-11-13-p5-contradiction.md` 历史数字的改写。
 
@@ -15,6 +17,8 @@
 | 再加结果句门槛 | 2,282 | 2,184 | 13 | 5 | 3 | 0 | 5 | 0 |
 | 再合并 LaTeX 重复 | 2,281 | 2,183 | 11 | 4 | 2 | 0 | 5 | 0 |
 | 再把排名句算结果 | 2,281 | 2,183 | 10 | 4 | 2 | 0 | 4 | 0 |
+| 修正 RealRain/SOTS 归属 | 2,281 | 2,183 | 21 | 7 | 11 | 0 | 3 | 0 |
+| 方向缺失但同范围数值冲突 | 2,281 | 2,183 | 21 | 7 | 11 | 1 | 2 | 0 |
 
 过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
 
@@ -83,11 +87,50 @@ condition 现在都读 25，P4 合并成一条，P5 不再把它们配成
 
 回归：`tests/unit/test_claim_identity.py`。
 
+### 2.6 RealRain/SOTS 不再被 SIDD 继承覆盖
+
+`RealRain-1k-L`、`SOTS-Indoor/Outdoor` 原先不在 dataset lexicon 里。
+`On the RealRain-1k-L dataset, MLMIR achieves ...` 于是把 `RealRain-1k-L`
+当成 subject（它有 inner caps 和数字），又把章节里先出现的 `SIDD` 继承成
+dataset。结果同一句的 key 是
+`realrain-1k-l|...|sidd|...`，P5 无法把它和真正的 `MLMIR` 结果句配对。
+
+修法：
+
+- lexicon 增加 `RealRain-1k-L/H`、`SOTS-Indoor/Outdoor`，并加入共享的
+  `datasets_in()`：同名子串只保留最长变体，`RealRain-1k-L` 不会再同时
+  匹配 `RealRain-1k`。
+- claim identity、section scope、quantitative 三处都用这个函数；句子显式
+  命名数据集时优先于 scope 继承。
+- 回归：`tests/unit/test_claim_identity.py` 的
+  `test_a_dataset_name_is_not_the_subject`、`test_an_explicit_dataset_wins...`。
+
+效果：显式 RealRain 句现在 key 为
+`mlmir|image restoration|realrain-1k-l|...`，`claims with a dataset`
+180 → 187。P5 判定 10 → 21：多出的 11 条是同一方法跨数据集的对
+（RealRain/SOTS/SIDD/Urban100），此前因为 dataset 被当成 subject 而根本
+不会配对；它们主要是 `COMPLEMENTARY`，不是新增真矛盾。
+
+### 2.7 一侧只排名、但同范围数值冲突
+
+`MLMIR ... at σ=100 with 21.58 dB` 与 `MLMIR ... at σ=100 ... 20.71 dB`
+同方法、同数据集、同条件，只是一侧用“remains competitive”而不是
+UP/DOWN。旧 cascade 在“direction not stated”处直接给
+`INSUFFICIENT_EVIDENCE`，漏掉了同一设置下两个不能同时成立的数值。
+
+现在若两侧都有数值、bucket 的 measure 有交集但值不同，且至少一侧有方向，
+则给 `EXPERIMENTAL_INCOMPATIBILITY`；两侧都没有方向时仍给
+`INSUFFICIENT_EVIDENCE`（避免把两个纯数值报告当成确定的冲突）。
+这一条只新增 1 个判定，就是 CP-05。
+
+回归：`tests/unit/test_contradiction_cascade.py` 的
+`test_same_scope_with_different_values_is_a_conflict_even_without_direction`。
+
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
-  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 10 条判定当分母。
-- 10 条判定里仍有把方法描述当结果句配对的案例。它们是 P4 的
+  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 21 条判定当分母。
+- 21 条判定里仍有把方法描述当结果句配对的案例。它们是 P4 的
   identity/condition 提取问题，不是 P5 规则放宽就能解决的。
 - 过滤表格行让“带 dataset 的 claim”从表格行回落到 prose：180/2,183
   （8.2%）有 dataset，159（7.3%）有 metric。这个下降是诚实的代价：这些
@@ -102,17 +145,17 @@ D:\Anaconda\python.exe scripts\holdout_contradiction_quality.py `
     --ids-file docs\evaluation\holdout-ids-2026-11-12.txt
 ```
 
-输出应显示 `claims 2281`、`assessments 10`、`EXPERIMENTAL_INCOMPATIBILITY 0`、
+输出应显示 `claims 2281`、`assessments 21`、`EXPERIMENTAL_INCOMPATIBILITY 1`、
 `TRUE_CONTRADICTION` 不出现。
 
 ## 5. 冻结的复核入口
 
-`scripts/build_contradiction_review.py` 把当前 10 条判定写成盲审包
+`scripts/build_contradiction_review.py` 把当前 21 条判定写成盲审包
 （`reports/contradiction-review/review_pack.md`），系统标签只放在
 `private_key.json`，审阅者看不到。`scripts/score_contradiction_review.py`
 在回填 `labels_filled.json` 后计算 exact、κ、分关系精确率和
 `TRUE_CONTRADICTION` 召回；本包没有人工真矛盾时，召回明确写
 `NOT_MEASURED`，不把 0 当成 0% 召回。
 
-这 10 条只覆盖系统已经判定的对，不是候选对的随机样本，因此仍不能估计
+这 21 条只覆盖系统已经判定的对，不是候选对的随机样本，因此仍不能估计
 总体 precision 或 recall；它先把错误类型固定下来，供下一轮扩大候选集。

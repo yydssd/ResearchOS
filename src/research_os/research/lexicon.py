@@ -10,6 +10,11 @@ import re
 
 # Benchmarks commonly used in image restoration / low-level vision papers.
 DATASETS: tuple[str, ...] = (
+    "RealRain-1k-L",
+    "RealRain-1k-H",
+    "RealRain-1k",
+    "SOTS-Indoor",
+    "SOTS-Outdoor",
     "Rain100H",
     "Rain100L",
     "Rain13K",
@@ -33,6 +38,23 @@ DATASETS: tuple[str, ...] = (
     "LOL",
     "RESIDE",
 )
+
+
+def datasets_in(text: str) -> set[str]:
+    """Datasets named in the text, keeping only the most specific variant.
+
+    `RealRain-1k-L` must not also match the generic `RealRain-1k`, and a
+    section heading mentioning both must not turn into three dataset filters.
+    """
+    low = text.lower()
+    matched = {name for name in DATASETS if name.lower() in low}
+    return {
+        name
+        for name in matched
+        if not any(
+            name != other and name.lower() in other.lower() for other in matched
+        )
+    }
 
 # Metrics whose values are comparable only within the same dataset + protocol.
 METRICS: tuple[str, ...] = ("PSNR", "SSIM", "LPIPS", "FID", "MAE", "MSE")

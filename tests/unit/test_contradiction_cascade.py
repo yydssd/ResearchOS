@@ -67,6 +67,19 @@ def test_metric_without_overlap_is_experimental_incompatibility():
     assert _relationship(a, b) == ContradictionType.EXPERIMENTAL_INCOMPATIBILITY
 
 
+def test_same_scope_with_different_values_is_a_conflict_even_without_direction():
+    """A ranking ("remains competitive") can still carry a conflicting value.
+
+    Both sentences are MLMIR on Urban100 at sigma=100: 21.58 dB vs 20.71 dB.
+    The second does not say UP/DOWN, but same method, dataset and condition with
+    two values cannot both be right.
+    """
+    a = _claim(direction="UP", conditions="degradation=100", bucket="psnr=21.58")
+    b = _claim(direction="", conditions="degradation=100", bucket="psnr=20.71")
+
+    assert _relationship(a, b) == ContradictionType.EXPERIMENTAL_INCOMPATIBILITY
+
+
 def test_a_gain_is_not_compared_with_an_absolute_score():
     """`psnr_delta=0.30` and `psnr=27.54` are different measures.
 

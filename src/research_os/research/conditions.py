@@ -19,7 +19,7 @@ _BACKBONE = re.compile(
 )
 _DEGRADATION = re.compile(
     r"\b(?:noise level|level)\s*(\d+)"          # noise level 25 / level 3
-    r"|sigma\s*=?\s*(\d+)"                       # sigma=25
+    r"|(?:\\?sigma|σ)\s*=?\s*(\d+)"              # sigma=25 / σ=25 / \sigma=25
     r"|\b(heavy|light|dense|thick|severe|mild|moderate)\b",
     re.IGNORECASE,
 )
