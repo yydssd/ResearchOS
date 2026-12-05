@@ -248,3 +248,52 @@ def test_cli_without_key_exits_3_and_writes_not_measured_summary(tmp_path: Path)
         card = entry.get("scorecard")
         if card is not None:
             assert card["status"] == "NOT_MEASURED"
+
+def test_each_call_records_its_tokens_and_wall_time(tmp_path: Path) -> None:
+    """The panel compares answer quality; section 36 also asks what each arm
+    cost. A provider that reports usage must land in the scorecard cost, and a
+    provider that omits it must not be given a guessed token count."""
+    from research_os.benchmark.baseline_runner import run_baseline_batch
+
+    tasks = _tasks()
+    bodies = _corpus_bodies(tasks)
+    transport = httpx.MockTransport(_handler(bodies, "ok"))
+
+    entries = run_baseline_batch(
+        tasks[:1],
+        ["baseline_a"],
+        out=tmp_path / "reports",
+        model="test-model",
+        base_url="https://example.invalid",
+        api_key=FAKE_KEY,
+        transport=transport,
+    )
+
+    cost = _scorecard(entries[0])["cost"]
+    assert cost["prompt_tokens"] == 10
+    assert cost["completion_tokens"] == 10
+    assert cost["elapsed_ms"] >= 0
+    assert cost["model"] == "test-model"
+
+    summary = json.loads((tmp_path / "reports" / "scorecards.json").read_text(encoding="utf-8"))
+    assert summary["totals"]["calls"] == 1
+    assert summary["totals"]["prompt_tokens"] == 10
+
+
+def test_multirun_merge_keeps_the_totals_block() -> None:
+    """`--runs 3` writes its own merged scorecards.json; a merge that dropped
+    `totals` would report a cost table with an empty denominator."""
+    from research_os.benchmark.baseline_runner import summarize_totals
+
+    entries = [
+        {"scorecard": {"cost": {"prompt_tokens": 7, "completion_tokens": 2, "elapsed_ms": 100}}},
+        {"scorecard": {"cost": {"prompt_tokens": 5, "completion_tokens": 3, "elapsed_ms": 250}}},
+        {"scorecard": {"cost": None}},
+    ]
+
+    assert summarize_totals(entries) == {
+        "calls": 3,
+        "prompt_tokens": 12,
+        "completion_tokens": 5,
+        "elapsed_ms": 350,
+    }

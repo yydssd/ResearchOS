@@ -25,7 +25,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from research_os.benchmark.baseline_runner import run_baseline_batch  # noqa: E402
+from research_os.benchmark.baseline_runner import (  # noqa: E402
+    run_baseline_batch,
+    summarize_totals,
+)
 from research_os.benchmark.tasks import load_tasks  # noqa: E402
 
 TASK_DIR = REPO / "benchmarks" / "tasks"
@@ -91,7 +94,11 @@ def main() -> int:
         all_entries.extend(entries)
 
     if args.runs > 1:
-        summary = {"generated_at": None, "results": all_entries}
+        summary = {
+            "generated_at": None,
+            "results": all_entries,
+            "totals": summarize_totals(all_entries),
+        }
         (out / "scorecards.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
         )

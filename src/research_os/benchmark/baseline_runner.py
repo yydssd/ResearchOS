@@ -12,6 +12,7 @@ exception type; the rest of the batch keeps running.
 from __future__ import annotations
 
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
@@ -84,7 +85,14 @@ def _request_report(
     api_key: str,
     temperature: float,
     root: Path,
-) -> tuple[BaselineReport, Scorecard]:
+) -> tuple[BaselineReport, Scorecard, dict[str, Any]]:
+    """One recorded report plus what the call cost.
+
+    The panel compares ResearchOS with A and B on answer quality only; §36 also
+    asks for the price of each arm, so the response `usage` and the wall time are
+    returned beside the scorecard. A provider that omits `usage` yields None
+    rather than a guessed token count.
+    """
     builder = _PROMPT_BUILDERS[variant]
     messages = builder(task, root=root)
     url = f"{base_url.rstrip('/')}/chat/completions"
@@ -97,6 +105,8 @@ def _request_report(
     }
 
     stage = "http"
+    started = time.perf_counter()
+    usage: dict[str, Any] = {"prompt_tokens": None, "completion_tokens": None, "total_tokens": None}
     try:
         response = client.post(url, json=payload, headers=headers)
         if response.status_code in (400, 422):
@@ -109,6 +119,12 @@ def _request_report(
 
         stage = "decode"
         data = response.json()
+        reported = data.get("usage") or {}
+        usage = {
+            "prompt_tokens": reported.get("prompt_tokens"),
+            "completion_tokens": reported.get("completion_tokens"),
+            "total_tokens": reported.get("total_tokens"),
+        }
         content = data["choices"][0]["message"]["content"]
         parsed = json.loads(_strip_fences(content))
 
@@ -126,7 +142,15 @@ def _request_report(
         card = score_recorded_baseline(task, report, root=root)
     except Exception as exc:  # noqa: BLE001 - re-raise with stage attached
         raise _StageFailure(stage, exc) from exc
-    return report, card
+    cost = {
+        "model": model,
+        "base_url": base_url,
+        "prompt_tokens": usage["prompt_tokens"],
+        "completion_tokens": usage["completion_tokens"],
+        "total_tokens": usage["total_tokens"],
+        "elapsed_ms": round((time.perf_counter() - started) * 1000),
+    }
+    return report, card, cost
 
 
 def _write_report(out: Path, variant: str, task_id: str, report: BaselineReport) -> None:
@@ -137,10 +161,31 @@ def _write_report(out: Path, variant: str, task_id: str, report: BaselineReport)
     )
 
 
+def summarize_totals(entries: list[dict[str, Any]]) -> dict[str, int]:
+    """Token and wall-clock totals over a batch of scorecard entries.
+
+    Used by both the single-run summary and the multi-run merge; a `--runs 3`
+    file without `totals` would silently reintroduce the unbooked-cost defect.
+    """
+    def _cost(entry: dict[str, Any]) -> dict[str, Any]:
+        card = entry.get("scorecard") or {}
+        return card.get("cost") or {}
+
+    return {
+        "calls": len(entries),
+        "prompt_tokens": sum(_cost(entry).get("prompt_tokens") or 0 for entry in entries),
+        "completion_tokens": sum(
+            _cost(entry).get("completion_tokens") or 0 for entry in entries
+        ),
+        "elapsed_ms": sum(_cost(entry).get("elapsed_ms") or 0 for entry in entries),
+    }
+
+
 def _write_summary(out: Path, entries: list[dict[str, Any]]) -> None:
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "results": entries,
+        "totals": summarize_totals(entries),
     }
     (out / "scorecards.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -190,8 +235,10 @@ def run_baseline_batch(
     try:
         for task in task_list:
             for variant in variant_list:
+                cost: dict[str, Any] | None = None
+                started = time.perf_counter()
                 try:
-                    report, card = _request_report(
+                    report, card, cost = _request_report(
                         task,
                         variant,
                         client=client,
@@ -206,6 +253,16 @@ def run_baseline_batch(
                     card = _failed_card(task, variant, failure)
                 except Exception as exc:  # noqa: BLE001 - isolate one pair
                     card = _failed_card(task, variant, _StageFailure("run", exc))
+                if cost is None:
+                    cost = {
+                        "model": model,
+                        "base_url": base_url,
+                        "prompt_tokens": None,
+                        "completion_tokens": None,
+                        "total_tokens": None,
+                        "elapsed_ms": round((time.perf_counter() - started) * 1000),
+                    }
+                card.cost = cost
                 entries.append(
                     {
                         "task_id": task.id,
