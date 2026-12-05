@@ -1,0 +1,115 @@
+{
+  "schema": "current-citation-user-adjudication-v1",
+  "status": "USER_ADJUDICATED_AI_PREFERRED",
+  "n": 30,
+  "decision": "The user reviewed all nine human/AI disagreements and preferred the AI label.",
+  "blind_to_ai": false,
+  "usable_for_calibration": false,
+  "human_counts": {
+    "supported": 27,
+    "partial": 2,
+    "unsupported": 1
+  },
+  "ai_counts": {
+    "supported": 24,
+    "unsupported": 2,
+    "partial": 4
+  },
+  "final_counts": {
+    "supported": 24,
+    "unsupported": 2,
+    "partial": 4
+  },
+  "disagreements": [
+    {
+      "review_id": "CAL-05",
+      "item_id": "ROS:report:aioir_002:07",
+      "system": "ROS",
+      "task": "aioir_002",
+      "human_label": "partial",
+      "ai_label": "supported",
+      "adjudicated_label": "supported"
+    },
+    {
+      "review_id": "CAL-08",
+      "item_id": "BB:baseline:aioir_005:r1:04",
+      "system": "BB",
+      "task": "aioir_005",
+      "human_label": "supported",
+      "ai_label": "unsupported",
+      "adjudicated_label": "unsupported"
+    },
+    {
+      "review_id": "CAL-10",
+      "item_id": "BA:baseline:aioir_001:r1:05",
+      "system": "BA",
+      "task": "aioir_001",
+      "human_label": "supported",
+      "ai_label": "partial",
+      "adjudicated_label": "partial"
+    },
+    {
+      "review_id": "CAL-11",
+      "item_id": "BA:baseline:aioir_001:r1:01",
+      "system": "BA",
+      "task": "aioir_001",
+      "human_label": "unsupported",
+      "ai_label": "supported",
+      "adjudicated_label": "supported"
+    },
+    {
+      "review_id": "CAL-14",
+      "item_id": "BB:baseline:aioir_003:r2:06",
+      "system": "BB",
+      "task": "aioir_003",
+      "human_label": "supported",
+      "ai_label": "partial",
+      "adjudicated_label": "partial"
+    },
+    {
+      "review_id": "CAL-17",
+      "item_id": "ROS:report:aioir_005:01",
+      "system": "ROS",
+      "task": "aioir_005",
+      "human_label": "supported",
+      "ai_label": "partial",
+      "adjudicated_label": "partial"
+    },
+    {
+      "review_id": "CAL-21",
+      "item_id": "BB:baseline:aioir_005:r2:03",
+      "system": "BB",
+      "task": "aioir_005",
+      "human_label": "supported",
+      "ai_label": "unsupported",
+      "adjudicated_label": "unsupported"
+    },
+    {
+      "review_id": "CAL-23",
+      "item_id": "BB:baseline:aioir_003:r2:03",
+      "system": "BB",
+      "task": "aioir_003",
+      "human_label": "partial",
+      "ai_label": "supported",
+      "adjudicated_label": "supported"
+    },
+    {
+      "review_id": "CAL-28",
+      "item_id": "ROS:report:aioir_004:03",
+      "system": "ROS",
+      "task": "aioir_004",
+      "human_label": "supported",
+      "ai_label": "partial",
+      "adjudicated_label": "partial"
+    }
+  ],
+  "prior_anchor_conflicts": [
+    {
+      "review_id": "CAL-28",
+      "item_id": "ROS:report:aioir_004:03",
+      "final_label": "partial",
+      "prior_label": "unsupported"
+    }
+  ],
+  "boundary": "The reviewer saw the AI labels before adjudicating, so this is a user-accepted reference set, not a blind human gold. It cannot upgrade citation_support or estimate AI accuracy."
+}

@@ -265,6 +265,7 @@ def build_panel(
     support_labels: dict[str, str] | None = None,
     support_anchors: dict[str, str] | None = None,
     human_review: dict[str, Any] | None = None,
+    user_adjudication: dict[str, Any] | None = None,
     support_profile: str = "",
 ) -> dict[str, Any]:
     rows = [
@@ -320,6 +321,7 @@ def build_panel(
         "aggregate": agg,
         "support_screening": screening,
         "human_review": human_review,
+        "user_adjudication": user_adjudication,
         "verdict": {
             "headline": (
                 "5 个任务上，ResearchOS 报告内的严格事实覆盖为 "
@@ -364,7 +366,7 @@ def build_panel(
                 ),
             ],
             "not_comparable": [
-                "citation_support / citation correctness：主指标三者仍 NOT_MEASURED；30 条人工复核未过 κ 门禁",
+                "citation_support / citation correctness：主指标三者仍 NOT_MEASURED；30 条人工复核未过 κ 门禁，用户复审接受 AI 标签但非盲",
                 "contradiction recall：ResearchOS NOT_MEASURED；Baseline NOT_APPLICABLE",
                 (
                     f"cost：ResearchOS {ros['llm_calls']} calls / {ros['llm_total_tokens']:,} tokens / "
@@ -507,12 +509,26 @@ def render_panel_markdown(payload: dict[str, Any]) -> str:
         )
         conflicts = human_review.get("prior_anchor_conflicts") or {}
         if conflicts:
-            lines.append(f"- 与旧人工锚点冲突：{len(conflicts)} 条")
+            lines.append(f"- 与旧人工锚点冲突（原人工标签）：{len(conflicts)} 条")
             for item, conflict in conflicts.items():
                 lines.append(
                     f"  - `{item}`：本次 `{conflict.get('human')}`，"
                     f"旧裁决 `{conflict.get('prior')}`"
                 )
+    adjudication = payload.get("user_adjudication")
+    if adjudication:
+        disagreements = adjudication.get("disagreements") or []
+        lines.extend(
+            [
+                "",
+                "## 用户复审裁决",
+                "",
+                f"- 状态：**{adjudication.get('status')}**",
+                f"- 人工/AI 分歧：{len(disagreements)} 条，全部按 AI 标签裁决",
+                "- 非盲裁决：用户已看过 AI 标签，不能用于校准 `citation_support`",
+                "  或估计 AI 正确率。",
+            ]
+        )
     lines.extend(["", "## 复现", "", "```text"])
     generated = payload.get("generated_from") or {}
     if generated.get("researchos"):

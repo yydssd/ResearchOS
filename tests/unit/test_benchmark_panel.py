@@ -167,12 +167,19 @@ def test_panel_shows_a_failed_human_review_without_using_it_as_the_metric() -> N
             "overall": {"observed": 0.7, "kappa": -0.1157, "pabak": 0.4},
             "prior_anchor_conflicts": {"ROS:report:t1:03": {"human": "supported", "prior": "unsupported"}},
         },
+        user_adjudication={
+            "status": "USER_ADJUDICATED_AI_PREFERRED",
+            "disagreements": [{"review_id": "CAL-01"}],
+        },
     )
     memo = render_panel_markdown(payload)
     assert "## 30 条人工复核" in memo
     assert "HUMAN_REVIEW_30_FAILED_GATE" in memo
     assert "κ：-0.1157" in memo
-    assert "与旧人工锚点冲突：1 条" in memo
+    assert "与旧人工锚点冲突（原人工标签）：1 条" in memo
+    assert "## 用户复审裁决" in memo
+    assert "USER_ADJUDICATED_AI_PREFERRED" in memo
+    assert "人工/AI 分歧：1 条" in memo
     assert "| 语义引用支持 | `NOT_MEASURED`" in memo
 
 

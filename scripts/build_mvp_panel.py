@@ -43,6 +43,10 @@ def _parse_args() -> argparse.Namespace:
         "--human-review-score",
         help="optional score.json from score_current_citation_review.py",
     )
+    parser.add_argument(
+        "--user-adjudication",
+        help="optional adjudication.json from adjudicate_current_citation_review.py",
+    )
     return parser.parse_args()
 
 
@@ -100,6 +104,11 @@ def main() -> int:
         if args.human_review_score
         else None
     )
+    user_adjudication = (
+        json.loads(Path(args.user_adjudication).read_text(encoding="utf-8"))
+        if args.user_adjudication
+        else None
+    )
     payload = build_panel(
         tasks,
         cards,
@@ -111,10 +120,12 @@ def main() -> int:
             "panel_out": str(out_prefix),
             **({"support_labels": args.support_labels} if args.support_labels else {}),
             **({"human_anchors": args.human_anchors} if args.human_anchors else {}),
+            **({"user_adjudication": args.user_adjudication} if args.user_adjudication else {}),
         },
         support_labels=support.get("labels") or None,
         support_anchors=anchors or None,
         human_review=human_review,
+        user_adjudication=user_adjudication,
         support_profile=support.get("profile", ""),
     )
     json_path = out_prefix.with_suffix(".json")

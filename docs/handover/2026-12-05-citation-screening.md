@@ -52,6 +52,14 @@
 exact **21/30（70.0%）**，Cohen's κ **-0.1157**，PABAK **0.4**，
 `HUMAN_REVIEW_30_FAILED_GATE`；主指标仍不升级。
 
+用户随后复审了 9 条人工/AI 分歧，认为 AI 标签更有道理，决定全部按 AI
+标签裁决。记录为 `USER_ADJUDICATED_AI_PREFERRED`：最终 24 supported /
+4 partial / 2 unsupported；9 条分歧逐条可查。该裁决是非盲的（用户已看过
+AI 标签），因此不能当人工校准，也不能估计 AI 正确率；`citation_support`
+仍保持 `NOT_MEASURED`。裁决后 `ROS:report:aioir_005:01` 与旧裁决一致
+（partial），`ROS:report:aioir_004:03` 仍与旧裁决冲突（partial vs
+unsupported）。
+
 ## 产物
 
 - 面板：`reports/mvp5b2/panel.{md,json}`（gitignored）
@@ -63,12 +71,16 @@ exact **21/30（70.0%）**，Cohen's κ **-0.1157**，PABAK **0.4**，
   `docs/evaluation/2026-12-05-human-support-anchors.json`
 - 当前 30 条复核：`reports/mvp5-support/citation-review/review_pack.md`、
   `labels_filled.json`、`score.{json,md}`；私钥 `private_key.json` 不展示给审阅者。
+- 用户复审裁决：`reports/mvp5-support/citation-review/adjudication.{json,md}`；
+  入库副本 `docs/evaluation/2026-12-05-citation-review-adjudication.{json,md}`。
+- 判定规则：`docs/evaluation/2026-12-05-citation-support-rubric.md`。
 
 ## 边界与下一步
 
 - 这次是 30 条 boundary-enriched 单审阅者复核，κ 为负，未过门禁；
-  `citation_support` 仍是 `NOT_MEASURED`，筛查值不能当正确率。
-- 下一步不是再加样本量，而是先冻结 rubric：`claim + context` 能否补足
-  限定、作者宣称与脚注矛盾时判什么；再做独立第二审阅者/裁决。
-- 另一个 P0 未修项仍是 API 无鉴权、接收服务器本地路径；面板和筛查都只在
-  可信本地环境运行。
+  `citation_support` 仍是 `NOT_MEASURED`，筛查值不能当正确率。用户复审
+  接受 AI 标签，但这是非盲裁决，只作参考集，不作校准。
+- 下一步不是在这 30 条上改 prompt 刷一致率；若要升级，仍需按 rubric 做
+  新一轮独立复核（两名审阅者、含负例、κ≥0.60、分歧裁决）。
+- API 已加 `RESEARCHOS_API_KEY` 与 `RESEARCHOS_SOURCE_ROOT`；仍无 TLS、
+  速率限制和用户级授权，不要直接暴露公网。
