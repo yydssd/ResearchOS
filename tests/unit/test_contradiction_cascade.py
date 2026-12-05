@@ -386,3 +386,13 @@ def test_metrics_without_overlap_need_a_value_on_both_sides():
     b = _claim(metric="ssim", bucket="")
 
     assert _relationship(a, b) == ContradictionType.INSUFFICIENT_EVIDENCE
+
+def test_a_per_dataset_bucket_is_comparable_with_an_untagged_one():
+    """`psnr_delta@csd=0.87` and `psnr_delta=0.5` are the same measure; the
+    dataset tag exists to keep values apart inside one claim, and the dataset
+    sets are compared before values. Treating them as different measures lost
+    the comparison."""
+    a = _claim(metric="psnr", direction="UP", conditions="backbone=cnn", bucket="psnr_delta@csd=0.87")
+    b = _claim(metric="psnr", direction="UP", conditions="backbone=cnn", bucket="psnr_delta=0.5")
+
+    assert _relationship(a, b) == ContradictionType.EXPERIMENTAL_INCOMPATIBILITY

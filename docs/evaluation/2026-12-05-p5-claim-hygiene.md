@@ -25,6 +25,7 @@
 | dB 指标推断 + 未解析消融臂守卫（§2.11） | 2,281 | 2,183 | 54 | 22 | 31 | 0 | 1 | 0 |
 | 跨任务平均成条件 + 跳过归因 + 勾选矩阵行（§2.12） | 2,276 | 2,178 | 100 | 69 | 30 | 0 | 1 | 0 |
 | 数据集列表 + 指标不交集守卫（§2.13） | 2,268 | 2,170 | 104 | 70 | 31 | 0 | 3 | 0 |
+| 逐数据集值列表（§2.14） | 2,268 | 2,170 | 104 | 70 | 31 | 0 | 3 | 0 |
 
 过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
 
@@ -390,6 +391,59 @@ performance” 现在都带数据集，走到“metric 不交集”分支，被�
 `test_metrics_without_overlap_need_a_value_on_both_sides`；
 `tests/unit/test_evaluate_contradiction.py`（p08 新标签）。
 
+### 2.14 一条句子三个数：值按数据集拆开，不再“0.87 覆盖三榜”
+
+§2.13 让 `CSD, SRRS, Snow100K` 成为 scope，但同一句的数值仍是**一条**：
+
+```text
+DVANet improves the PSNR by 0.87 dB, 0.55 dB, and 0.22 dB on the CSD, SRRS,
+and Snow100K datasets, respectively.
+```
+
+旧读法只留第一组（`dataset=CSD, delta=0.87`），而 claim 的文本与数据集槽仍
+写着三个基准——于是台账变成“在 CSD、SRRS、Snow100K 上提升 0.87 dB”，
+后两个数字被静默丢掉。`_delta_facts` 的 zip 只支持“数据集在前、数值在后”：
+
+```text
+on Rain100L, SOTS, GoPro, and LOL … improvements of 2.58, 5.64, 1.04, 2.12 dB
+```
+
+对“数值在前、`respectively`”这一半句法完全没有覆盖。
+
+修法是一处前置的 `_enumerated_facts`：数值 ≥2、每个值自带单位、数据集数量
+与数值数量相等、且“全部在第一个值之前”或“全部在最后一个值之后”时，按顺序
+一一配对；指标必须唯一命名（零个命名且单位是 dB 时按 PSNR）。任一条件不满足
+就退回原来的单值读法——配错比缺一条更糟。
+
+另外两处配套：
+
+1. `_ordered_datasets` 现在也按 `datasets` 名词收词表外的名字（CSD/SRRS/
+   Snow100K 没有策展条目），并按小写去重，否则同一句会数出两倍数据集、
+   数量对不上而拒绝 zip。
+2. `_bucket_keys` 在比较测量种类时剥掉 `@dataset` 后缀。带标签的
+   `psnr_delta@csd=0.87` 与不带标签的 `psnr_delta=0.5` 是同一个测量；数据集
+   维度在更早的分支已经比过。不剥会把“同范围不同值”降级成
+   “用了不同的测量”（这是标签机制引入时就埋下的，只是此前没有触发）。
+
+效果用身份键看，不用判定数看：
+
+```text
+before  dvanet|image restoration|csd,snow100k,srrs|psnr|UP||psnr_delta=0.87
+after   dvanet|image restoration|csd,snow100k,srrs|psnr|UP||psnr_delta@csd=0.87;
+        psnr_delta@snow100k=0.22;psnr_delta@srrs=0.55
+```
+
+留出集上的 claims / 判定数**不变**（2,268 / 104），这是正确结果：缺陷在
+**单条 claim 内部**，不在配对层。带 ≥2 个逐数据集 bucket 的 claim 从 0 条
+变成 2 条（DVANet 三值、FIT 三值）。
+
+回归：`tests/unit/test_quantitative.py` 的
+`test_values_before_the_dataset_list_are_zipped_in_order`、
+`test_an_enumeration_with_mismatched_counts_keeps_one_row`（以及原有的
+`test_enumerated_gains_are_zipped_onto_their_datasets` 仍绿）；
+`tests/unit/test_contradiction_cascade.py` 的
+`test_a_per_dataset_bucket_is_comparable_with_an_untagged_one`。
+
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
@@ -405,9 +459,9 @@ performance” 现在都带数据集，走到“metric 不交集”分支，被�
   quantitative ledger，prose claim 不冒充表格行。
 - 剩余 11 对“有指标、无基准”仍是跳过；枚举列表已经能收（§2.13），剩下的
   是“For ACL, …”这类没有任何 `datasets` 名词的句子，无法证明是基准名。
-- 枚举列表会把一句里的三个基准都挂到同一条 claim 上（`0.87/0.55/0.22 dB on
-  CSD, SRRS, Snow100K`），数值与基准的逐项对应仍靠“按出现顺序”的启发式，
-  这次没有改动。
+- 枚举列表现在会把三个基准各配一个数（§2.14），但只覆盖“数值全带单位、
+  数量与基准数相等”的整齐句；`0.87 dB and 0.55 dB on three datasets` 这种
+  数量对不上的仍然只取第一个值，并在台账里保留原句供人核对。
 - 本文件只覆盖 20 篇图像复原缓存；没有覆盖 PDF 表格、扫描件或第二领域。
 
 ## 4. 复现

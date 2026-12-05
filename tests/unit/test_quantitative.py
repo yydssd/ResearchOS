@@ -238,3 +238,32 @@ def test_two_named_metrics_leave_a_db_gain_ambiguous():
     assert len(rows) == 1
     assert rows[0].metric is None
     assert rows[0].delta == 0.44
+
+def test_values_before_the_dataset_list_are_zipped_in_order():
+    """DVANet 2606.19097: "improves the PSNR by 0.87 dB, 0.55 dB, and 0.22 dB
+    on the CSD, SRRS, and Snow100K datasets". The old reader kept one row
+    (0.87 on CSD) while the claim still named all three datasets."""
+    rows = EXTRACTOR.extract_from_text(
+        "Compared with the best competing methods, DVANet improves the PSNR by "
+        "0.87 dB, 0.55 dB, and 0.22 dB on the CSD, SRRS, and Snow100K datasets, "
+        "respectively.",
+        evidence_id="e1",
+    )
+
+    assert [(r.dataset, r.metric, r.delta, r.value) for r in rows] == [
+        ("CSD", "PSNR", 0.87, None),
+        ("SRRS", "PSNR", 0.55, None),
+        ("Snow100K", "PSNR", 0.22, None),
+    ]
+
+
+def test_an_enumeration_with_mismatched_counts_keeps_one_row():
+    """Two values, three datasets: the mapping is unknown, so the conservative
+    single-value reading wins. A wrong pairing is worse than a missing one."""
+    rows = EXTRACTOR.extract_from_text(
+        "DVANet improves the PSNR by 0.87 dB and 0.55 dB on the CSD, SRRS, and "
+        "Snow100K datasets.",
+        evidence_id="e1",
+    )
+
+    assert len(rows) == 1

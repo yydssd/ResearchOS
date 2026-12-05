@@ -218,8 +218,14 @@ def _bucket_keys(buckets: tuple[str, ...]) -> set[str]:
     `psnr=27.54` and `psnr_delta=0.30` are not two readings of one quantity:
     one is an absolute score, the other a gain. Comparing them produces a
     false experimental incompatibility.
+
+    A bucket can carry the dataset it belongs to (`psnr_delta@csd=0.87`) when
+    the sentence listed one value per benchmark. The dataset is already compared
+    at the set level before any value logic runs, so the suffix is dropped here;
+    keeping it made a tagged value incomparable with an untagged one on the very
+    same dataset.
     """
-    return {item.split("=", 1)[0] for item in buckets if "=" in item}
+    return {item.split("=", 1)[0].split("@", 1)[0] for item in buckets if "=" in item}
 
 
 _META_CLAIM = re.compile(

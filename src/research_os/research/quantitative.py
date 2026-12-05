@@ -17,6 +17,8 @@ from typing import Protocol
 from research_os.domain.models import Evidence, QuantitativeEvidence
 from research_os.research.claims import COMMON_CAPS, NOT_A_SUBJECT, SELF_REFERENCE
 from research_os.research.lexicon import DATASETS, METRICS, datasets_in
+from research_os.research.lexicon import _DATASET_LIST as _LISTED_DATASETS
+from research_os.research.lexicon import _LIST_STOPWORDS
 
 _METRIC_RE = re.compile(r"\b(" + "|".join(METRICS) + r")\b", re.IGNORECASE)
 _NUMBER = re.compile(r"(\d+(?:\.\d+)?)")
@@ -209,6 +211,68 @@ def _named_method(text: str, predicate_start: int) -> str | None:
     return None
 
 
+def _enumerated_facts(
+    text: str,
+    evidence_id: str,
+    dataset: str | None,
+    comparator: str | None,
+    method: str | None,
+) -> list[QuantitativeEvidence]:
+    """One fact per dataset when a sentence lists a value for each dataset.
+
+    Two orders occur in real papers. Datasets first: "on Rain100L, SOTS, GoPro,
+    and LOL ... improvements of 2.58, 5.64, 1.04, and 2.12 dB". Values first:
+    "improves the PSNR by 0.87 dB, 0.55 dB, and 0.22 dB on the CSD, SRRS, and
+    Snow100K datasets, respectively". The old reader kept one row (the first
+    value on the first dataset) while the claim still named all three, so the
+    ledger said "0.87 dB on CSD, SRRS and Snow100K".
+
+    Only when the counts match, every value carries its own unit, and the
+    metrics named are unambiguous. Otherwise the conservative single-value
+    reading is kept: a wrong pairing is worse than a missing one.
+    """
+    matches = list(_DELTA_VALUE.finditer(text))
+    if len(matches) < 2:
+        return []
+    ordered = _ordered_datasets(text)
+    if len(ordered) != len(matches):
+        return []
+    first_value = matches[0].start()
+    last_value = matches[-1].end()
+    before = all(pos < first_value for pos, _ in ordered)
+    after = all(pos >= last_value for pos, _ in ordered)
+    if not (before or after):
+        return []
+    units = {match.group("unit").lower() for match in matches}
+    if len(units) != 1:
+        return []
+    named = {match.group(1).upper() for match in _METRIC_RE.finditer(text)}
+    if len(named) > 1:
+        return []
+    unit = "dB" if units.pop() == "db" else "percent"
+    metric = next(iter(named)) if named else ("PSNR" if unit == "dB" else None)
+    if metric is None:
+        return []
+    is_delta = bool(_DELTA_WORD.search(text)) and not _RANGE_RE.search(text)
+    facts = []
+    for seq, ((_, name), match) in enumerate(zip(ordered, matches)):
+        facts.append(
+            QuantitativeEvidence(
+                evidence_id=evidence_id,
+                seq=seq,
+                dataset=name,
+                metric=metric,
+                method=method,
+                value=None if is_delta else float(match.group("value")),
+                comparator=comparator,
+                comparator_value=None,
+                unit=unit,
+                delta=float(match.group("value")) if is_delta else None,
+            )
+        )
+    return facts
+
+
 class QuantitativeExtractor(Protocol):
     def extract(
         self, evidence: list[Evidence], method_names: dict[str, str] | None = None
@@ -230,7 +294,38 @@ def _ordered_datasets(text: str) -> list[tuple[int, str]]:
     found: list[tuple[int, str]] = []
     for match in pattern.finditer(text):
         found.append((match.start(), canon[match.group(1).lower()]))
-    return found
+    # Benchmarks outside the curated list ("on the CSD, SRRS, and Snow100K
+    # datasets") still have an order, and an enumerated value list needs it.
+    for outer in _LISTED_DATASETS.finditer(text):
+        names = outer.group("names")
+        for chunk in re.finditer(r"[A-Z][A-Za-z0-9\-]*", names):
+            name = chunk.group(0)
+            if name.lower() in _LIST_STOPWORDS:
+                continue
+            pos = outer.start("names") + chunk.start()
+            found.append((pos, name))
+    found.sort(key=lambda item: item[0])
+    # The same benchmark can arrive twice: once from the curated list and once
+    # from the "… datasets" harvest ("on Rain100L, SOTS, … datasets"). Keep one
+    # entry per name, preferring the curated spelling, and drop a name that is a
+    # substring of a kept one (LOL next to LOL-v2-Real).
+    unique: list[tuple[int, str]] = []
+    seen: set[str] = set()
+    for pos, name in found:
+        key = name.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append((pos, name))
+    kept: list[tuple[int, str]] = []
+    for pos, name in unique:
+        if any(
+            name.lower() != other.lower() and name.lower() in other.lower()
+            for _, other in unique
+        ):
+            continue
+        kept.append((pos, name))
+    return kept
 
 
 def _delta_facts(
@@ -273,11 +368,19 @@ def _delta_facts(
 
     ordered = _ordered_datasets(text)
     first_value = matches[0].start()
+    last_value = matches[-1].end()
+    values_first = all(pos >= last_value for pos, _ in ordered)
     if (
         len(matches) >= 2
         and len(ordered) == len(matches)
-        and all(pos < first_value for pos, _ in ordered)
+        and (all(pos < first_value for pos, _ in ordered) or values_first)
     ):
+        # Two orders occur in real papers. Datasets first: "on Rain100L, SOTS,
+        # GoPro, and LOL ... improvements of 2.58, 5.64, 1.04, and 2.12 dB".
+        # Values first: "improves the PSNR by 0.87 dB, 0.55 dB, and 0.22 dB on
+        # the CSD, SRRS, and Snow100K datasets, respectively". Only the first was
+        # zipped, so the second kept one row (0.87 on CSD) and silently dropped
+        # the other two numbers while the claim still named all three datasets.
         facts = []
         for seq, ((_, name), match) in enumerate(zip(ordered, matches)):
             facts.append(
@@ -342,6 +445,12 @@ class HeuristicQuantitativeExtractor:
             method = None
 
         seen: set[str] = set()
+        enumerated = _enumerated_facts(text, evidence_id, dataset, comparator, method)
+        if enumerated:
+            # The list already states one value per dataset; running the metric
+            # pass as well would add the first value a second time as an
+            # untagged row.
+            return enumerated
         for match in _METRIC_RE.finditer(text):
             metric = match.group(1).upper()
             if metric in seen:
