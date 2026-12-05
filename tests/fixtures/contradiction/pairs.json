@@ -22,7 +22,7 @@
       "a_text": "On the RealRain-1k-L dataset, MLMIR achieves 27.54 dB PSNR and 0.370 LPIPS, clearly outperforming all task-specific and task-aligned methods.",
       "b_text": "On the Urban100 dataset, which contains rich structural textures, MLMIR achieves 34.94 dB and 29.54 dB at noise levels 15 and 50, respectively, delivering consistently strong performance.",
       "a_key": "mlmir|image restoration|realrain-1k-l|psnr,lpips|UP||psnr=27.54",
-      "b_key": "mlmir|image restoration|urban100|psnr|||",
+      "b_key": "mlmir|image restoration|urban100|psnr|||psnr=34.94",
       "a_conditions_from": null,
       "b_conditions_from": null,
       "expected": "SCOPE_DIFFERENCE",

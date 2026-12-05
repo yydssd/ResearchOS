@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from itertools import combinations
+import re
 from typing import Protocol
 
 from research_os.domain.enums import ClaimStatus, ConfidenceLabel, ContradictionType
@@ -178,16 +179,31 @@ def _bucket_keys(buckets: tuple[str, ...]) -> set[str]:
     return {item.split("=", 1)[0] for item in buckets if "=" in item}
 
 
+_META_CLAIM = re.compile(
+    r"^\s*(?:in tables?|table\s+\d|this table|the table|we report|we use|we adopt|we propose)\b"
+    r"|are highlighted|see table",
+    re.IGNORECASE,
+)
+_RANKING = re.compile(
+    r"\b(?:best|highest|second-best|near-best|top-\d+|rank(?:ed|ing)?)\b", re.IGNORECASE
+)
+
+
 def _is_result_claim(claim: Claim) -> bool:
-    """A result sentence states a direction or a numeric value.
+    """A result sentence states a direction, a number or a ranking.
 
     `In tables, the best scores ... are highlighted` and `We report PSNR on
-    ...` are meta/method sentences. They have neither, but can inherit a
-    dataset from the section scope and then pair with a real result, producing
-    a scope difference no reader would call a finding.
+    ...` are meta/method sentences. They have neither a direction nor a value,
+    but can inherit a dataset from the section scope and then pair with a real
+    result, producing a scope difference no reader would call a finding.
+    A ranking ("achieves the highest PSNR") is a result even without a number.
     """
-    return _directions(claim) is not None or any(
-        not bucket.startswith("text=") for bucket in _buckets(claim)
+    if _META_CLAIM.search(claim.text):
+        return False
+    return (
+        _directions(claim) is not None
+        or any(not bucket.startswith("text=") for bucket in _buckets(claim))
+        or bool(_RANKING.search(claim.text))
     )
 
 
