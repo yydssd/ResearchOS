@@ -69,6 +69,32 @@ def _datasets_of(text: str) -> frozenset[str]:
     return frozenset(datasets_in(text))
 
 
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+
+
+def datasets_for_offset(text: str, char_start: int | None) -> frozenset[str] | None:
+    """The dataset in force at `char_start`, from the nearest preceding sentence.
+
+    Section scope keeps the first dataset named in a section, but a results
+    paragraph often switches: "On CBSD68 ... At sigma=100 ... 20.71 dB. On
+    Urban100 ...". The second sentence inherits CBSD68, not the section's
+    Urban100. Only the current paragraph is considered; a blank line resets it,
+    because a new paragraph may introduce a new benchmark.
+    """
+    if char_start is None or char_start <= 0:
+        return None
+    prefix = text[:char_start]
+    cut = max(prefix.rfind("\n\n"), prefix.rfind("\r\n\r\n"))
+    if cut >= 0:
+        prefix = prefix[cut:].strip()
+    current: frozenset[str] | None = None
+    for sentence in _SENTENCE_END.split(prefix):
+        found = _datasets_of(sentence)
+        if found:
+            current = found
+    return current
+
+
 def build_section_scopes(chunks: list[DocumentChunk]) -> dict[str, BlockScope]:
     """Map chunk id -> scope inherited from its section.
 

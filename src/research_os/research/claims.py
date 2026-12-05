@@ -265,6 +265,7 @@ def extract_identity(
     scope: BlockScope | None,
     quantitative: list[QuantitativeEvidence],
     from_table: bool = False,
+    local_datasets: frozenset[str] | None = None,
 ) -> ClaimIdentity:
     identity_text = _normalise_identity_text(text)
     datasets = _datasets_in(identity_text)
@@ -272,8 +273,11 @@ def extract_identity(
         m for m in METRICS if re.search(rf"\b{m}\b", identity_text, re.IGNORECASE)
     }
     task: str | None = None
+    if not datasets and local_datasets:
+        datasets = set(local_datasets)
     if scope is not None:
-        datasets = datasets or set(scope.datasets)
+        if not datasets:
+            datasets = set(scope.datasets)
         task = scope.task
     subject, inferred = _subject(identity_text)
     if subject is None and (task or datasets or metrics) and not THIRD_PARTY.search(identity_text):

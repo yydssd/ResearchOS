@@ -26,7 +26,7 @@ from research_os.research.claims import (
     extract_identity,
     may_merge,
 )
-from research_os.research.scope import BlockScope, build_section_scopes
+from research_os.research.scope import BlockScope, build_section_scopes, datasets_for_offset
 
 # A sentence becomes a claim candidate when it asserts something measurable, or
 # when it hedges: speculation is a claim with no supporting evidence, and the memo
@@ -156,6 +156,9 @@ class HeuristicClaimBuilder:
                 scope=scopes.get(item.chunk_id or ""),
                 quantitative=quant_by_evidence.get(item.id, []),
                 from_table=item.evidence_type == EvidenceType.TABLE,
+                local_datasets=datasets_for_offset(
+                    chunk_texts.get(item.chunk_id or "", ""), item.char_start
+                ),
             )
             for group in groups:
                 if may_merge(group["identity"], identity):

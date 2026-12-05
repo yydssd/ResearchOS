@@ -19,6 +19,7 @@ DATASETS: tuple[str, ...] = (
     "Rain100L",
     "Rain13K",
     "SIDD",
+    "CBSD68",
     "DND",
     "GoPro",
     "HIDE",

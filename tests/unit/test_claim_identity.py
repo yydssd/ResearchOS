@@ -9,15 +9,22 @@ from __future__ import annotations
 
 from research_os.domain.models import QuantitativeEvidence
 from research_os.research.claims import ClaimIdentity, extract_identity, may_merge
-from research_os.research.scope import BlockScope
+from research_os.research.scope import BlockScope, datasets_for_offset
 
 
-def _identity(text: str, sv: str = "sv_1", scope=None, quantitative=None) -> ClaimIdentity:
+def _identity(
+    text: str,
+    sv: str = "sv_1",
+    scope=None,
+    quantitative=None,
+    local_datasets=None,
+) -> ClaimIdentity:
     return extract_identity(
         text,
         source_version_id=sv,
         scope=scope,
         quantitative=quantitative or [],
+        local_datasets=local_datasets,
     )
 
 
@@ -30,6 +37,42 @@ def test_dataset_makes_two_claims_different():
     assert b.dataset == frozenset({"SIDD"})
     assert a.key() != b.key()
     assert not may_merge(a, b)
+
+
+def test_dataset_inherits_from_the_nearest_sentence_not_the_section():
+    """A results paragraph can switch benchmarks without a new heading.
+
+    "On CBSD68 ... At sigma=100 ... 20.71 dB" is a CBSD68 number; only the next
+    sentence says Urban100. Section scope keeps one dataset for the whole
+    section, which made the 20.71 dB sentence look like an Urban100 result and
+    turned a table-reading ambiguity into a fake P5 conflict.
+    """
+    text = (
+        "On the CBSD68 dataset, MLMIR achieves 27.17 dB PSNR at sigma=60. "
+        "At the more challenging noise level sigma=100, MLMIR remains competitive "
+        "with 20.71 dB PSNR. "
+        "On the Urban100 dataset, MLMIR achieves 21.58 dB PSNR at sigma=100."
+    )
+
+    assert datasets_for_offset(text, text.index("At the more")) == frozenset({"CBSD68"})
+    # The next sentence names Urban100 itself, so the helper only needs to say
+    # what was in force *before* it; extract_identity prefers the sentence.
+    assert datasets_for_offset(text, text.index("On the Urban100")) == frozenset({"CBSD68"})
+
+
+def test_local_dataset_beats_section_scope_but_not_the_sentence():
+    text = "At the more challenging noise level sigma=100, MLMIR reaches 20.71 dB PSNR."
+    scope = BlockScope(task="image restoration", datasets=frozenset({"Urban100"}))
+
+    inherited = _identity(text, scope=scope, local_datasets=frozenset({"CBSD68"}))
+    explicit = _identity(
+        "On the Urban100 dataset, MLMIR reaches 21.58 dB PSNR.",
+        scope=scope,
+        local_datasets=frozenset({"CBSD68"}),
+    )
+
+    assert inherited.dataset == frozenset({"CBSD68"})
+    assert explicit.dataset == frozenset({"Urban100"})
 
 
 def test_multiple_metrics_are_kept_as_a_set():

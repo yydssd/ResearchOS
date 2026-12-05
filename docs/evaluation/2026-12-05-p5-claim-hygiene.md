@@ -1,9 +1,8 @@
 # P5 claim hygiene：表格行与“增益/绝对值”混用（2026-12-05）
 
-> 目的：解释为什么当前 20 篇留出集上的 P5 判定数从 1,876 降到 21，以及
+> 目的：解释为什么当前 20 篇留出集上的 P5 判定数从 1,876 降到 27，以及
 > 为什么 `TRUE_CONTRADICTION` 仍然是 0、`contradiction_recall` 仍不能测。
-> 其中 11 条是修正 RealRain/SOTS 归属后才出现的同方法跨数据集对，不是
-> 新增的“真矛盾”。
+> 其中 16 条是修正归属后才出现的同方法跨数据集对，不是新增的“真矛盾”。
 > 所有数字都在同一份 `.holdout_cache/` 20 篇缓存上、用当前代码重跑得到；
 > 不是对 `docs/evaluation/2026-11-13-p5-contradiction.md` 历史数字的改写。
 
@@ -18,7 +17,7 @@
 | 再合并 LaTeX 重复 | 2,281 | 2,183 | 11 | 4 | 2 | 0 | 5 | 0 |
 | 再把排名句算结果 | 2,281 | 2,183 | 10 | 4 | 2 | 0 | 4 | 0 |
 | 修正 RealRain/SOTS 归属 | 2,281 | 2,183 | 21 | 7 | 11 | 0 | 3 | 0 |
-| 方向缺失但同范围数值冲突 | 2,281 | 2,183 | 21 | 7 | 11 | 1 | 2 | 0 |
+| 局部数据集继承（本节） | 2,281 | 2,183 | 27 | 9 | 16 | 0 | 2 | 0 |
 
 过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
 
@@ -111,17 +110,37 @@ dataset。结果同一句的 key 是
 （RealRain/SOTS/SIDD/Urban100），此前因为 dataset 被当成 subject 而根本
 不会配对；它们主要是 `COMPLEMENTARY`，不是新增真矛盾。
 
-### 2.7 一侧只排名、但同范围数值冲突
+### 2.7 数据集按最近一句继承，不按整节首个数据集
 
-`MLMIR ... at σ=100 with 21.58 dB` 与 `MLMIR ... at σ=100 ... 20.71 dB`
-同方法、同数据集、同条件，只是一侧用“remains competitive”而不是
-UP/DOWN。旧 cascade 在“direction not stated”处直接给
-`INSUFFICIENT_EVIDENCE`，漏掉了同一设置下两个不能同时成立的数值。
+`On the CBSD68 dataset ... At σ=100 ... 20.71 dB` 的 20.71 是 CBSD68
+的结果；下一句才是 `On the Urban100 dataset ... 21.58 dB`。但 section scope
+只保留本节第一个数据集（Urban100），于是 20.71 被标成 Urban100，P5 把它
+和 21.58 配成“同范围两个值”，差点当成实验冲突。
 
-现在若两侧都有数值、bucket 的 measure 有交集但值不同，且至少一侧有方向，
-则给 `EXPERIMENTAL_INCOMPATIBILITY`；两侧都没有方向时仍给
-`INSUFFICIENT_EVIDENCE`（避免把两个纯数值报告当成确定的冲突）。
-这一条只新增 1 个判定，就是 CP-05。
+`scope.datasets_for_offset()` 现在从当前 chunk 中、证据字符位置之前的句子
+序列里取最近一次显式数据集；`extract_identity()` 的优先级是：
+
+1. 当前句显式命名的数据集；
+2. 当前段落最近一句的数据集；
+3. section scope。
+
+只回溯当前段落，遇到空行就重置。lexicon 同时补了 `CBSD68`。
+
+效果：`claims with a dataset` 187 → 189；候选对 601 → 619；判定 21 → 27
+（9 scope / 16 complementary / 2 insufficient / 0 experimental / 0 true）。
+CP-05 从假的 `EXPERIMENTAL_INCOMPATIBILITY` 回到 `INSUFFICIENT_EVIDENCE`
+（另一侧没有方向），这是这一轮的主要收益：先不制造假冲突。
+
+回归：`tests/unit/test_claim_identity.py` 的
+`test_dataset_inherits_from_the_nearest_sentence_not_the_section` 和
+`test_local_dataset_beats_section_scope_but_not_the_sentence`。
+
+### 2.8 一侧只排名、但同范围数值冲突
+
+若两侧都有数值、bucket 的 measure 有交集但值不同，且至少一侧有方向，
+cascade 给 `EXPERIMENTAL_INCOMPATIBILITY`；两侧都没有方向时仍给
+`INSUFFICIENT_EVIDENCE`。这条规则保留，用于以后的真实表内冲突；在修好
+2.7 的局部数据集继承后，当前 20 篇上没有触发。
 
 回归：`tests/unit/test_contradiction_cascade.py` 的
 `test_same_scope_with_different_values_is_a_conflict_even_without_direction`。
@@ -129,11 +148,11 @@ UP/DOWN。旧 cascade 在“direction not stated”处直接给
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
-  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 21 条判定当分母。
-- 21 条判定里仍有把方法描述当结果句配对的案例。它们是 P4 的
+  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 27 条判定当分母。
+- 27 条判定里仍有把方法描述当结果句配对的案例。它们是 P4 的
   identity/condition 提取问题，不是 P5 规则放宽就能解决的。
-- 过滤表格行让“带 dataset 的 claim”从表格行回落到 prose：180/2,183
-  （8.2%）有 dataset，159（7.3%）有 metric。这个下降是诚实的代价：这些
+- 过滤表格行让“带 dataset 的 claim”从表格行回落到 prose：189/2,183
+  （8.7%）有 dataset，159（7.3%）有 metric。这个下降是诚实的代价：这些
   事实仍在 Table Evidence / quantitative ledger，只是不再冒充 prose claim。
 - 本文件只覆盖 20 篇图像复原缓存；没有覆盖 PDF 表格、扫描件或第二领域。
 
@@ -145,17 +164,17 @@ D:\Anaconda\python.exe scripts\holdout_contradiction_quality.py `
     --ids-file docs\evaluation\holdout-ids-2026-11-12.txt
 ```
 
-输出应显示 `claims 2281`、`assessments 21`、`EXPERIMENTAL_INCOMPATIBILITY 1`、
-`TRUE_CONTRADICTION` 不出现。
+输出应显示 `claims 2281`、`assessments 27`、`EXPERIMENTAL_INCOMPATIBILITY`
+不出现、`TRUE_CONTRADICTION` 不出现。
 
 ## 5. 冻结的复核入口
 
-`scripts/build_contradiction_review.py` 把当前 21 条判定写成盲审包
+`scripts/build_contradiction_review.py` 把当前 27 条判定写成盲审包
 （`reports/contradiction-review/review_pack.md`），系统标签只放在
 `private_key.json`，审阅者看不到。`scripts/score_contradiction_review.py`
 在回填 `labels_filled.json` 后计算 exact、κ、分关系精确率和
 `TRUE_CONTRADICTION` 召回；本包没有人工真矛盾时，召回明确写
 `NOT_MEASURED`，不把 0 当成 0% 召回。
 
-这 21 条只覆盖系统已经判定的对，不是候选对的随机样本，因此仍不能估计
+这 27 条只覆盖系统已经判定的对，不是候选对的随机样本，因此仍不能估计
 总体 precision 或 recall；它先把错误类型固定下来，供下一轮扩大候选集。
