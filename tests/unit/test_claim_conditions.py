@@ -231,3 +231,17 @@ def test_a_sentence_kind_overrides_the_inherited_value_for_that_kind_only():
 
     assert identity.conditions == ("backbone=transformer",)
     assert identity.condition_tiers == {"backbone": "sentence"}
+
+
+def test_baseline_skips_article_qualifiers_and_generic_noun():
+    """'over the previous best model, IDR [65]' names IDR as the baseline. The
+    old pattern required the capitalised name right after 'over', so the
+    baseline stayed missing and the claim inherited the section's baseline,
+    hiding that two sentences compare against different methods (CP-15)."""
+    assert extract_condition_map(
+        "with improvements of 2.58 dB over the previous best model, IDR [65]."
+    )["baseline"] == "idr"
+    assert extract_condition_map("over AirNet [27] and PromptIR [37]")["baseline"] == "airnet"
+    assert extract_condition_map("compared with the SOTA method, PromptIR")["baseline"] == "promptir"
+    # a generic noun with no name after it is still not a baseline
+    assert "baseline" not in extract_condition_map("compared with the baseline")

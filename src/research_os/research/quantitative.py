@@ -215,40 +215,109 @@ class QuantitativeExtractor(Protocol):
     ) -> list[QuantitativeEvidence]: ...
 
 
-def _delta_fact(
+def _ordered_datasets(text: str) -> list[tuple[int, str]]:
+    """Dataset mentions in sentence order, longest variant first at each spot.
+
+    Used to zip an enumerated gain list ("on A, B, C, and D ... improvements
+    of w, x, y, and z dB") onto its datasets. `datasets_in` returns a set, which
+    loses the order the zip needs.
+    """
+    canon = {name.lower(): name for name in DATASETS}
+    pattern = re.compile(
+        r"\b(" + "|".join(re.escape(n) for n in sorted(DATASETS, key=len, reverse=True)) + r")\b",
+        re.IGNORECASE,
+    )
+    found: list[tuple[int, str]] = []
+    for match in pattern.finditer(text):
+        found.append((match.start(), canon[match.group(1).lower()]))
+    return found
+
+
+def _single_metric(text: str) -> str | None:
+    """The metric a delta belongs to when the sentence names exactly one.
+
+    "achieves the best PSNR on ... with improvements of 2.58 dB" names PSNR far
+    from the numbers, so the metric pass finds nothing and the delta used to be
+    stored with metric=None (`dB:2.58`). One distinct metric word is an
+    unambiguous attribution; two are not, and stay None.
+    """
+    named = {match.group(1).upper() for match in _METRIC_RE.finditer(text)}
+    return next(iter(named)) if len(named) == 1 else None
+
+
+def _delta_facts(
     text: str,
     evidence_id: str,
     dataset: str | None,
     comparator: str | None,
     method: str | None,
-) -> QuantitativeEvidence | None:
-    """A gain stated as "+0.44 dB" / "a 0.11 dB improvement", with no metric name.
+) -> list[QuantitativeEvidence]:
+    """Gains stated as "+0.44 dB" / "a 0.11 dB improvement", with no metric name
+    near the number.
 
     Only called when the metric pass produced nothing, otherwise the same number
     would be stored twice (once attributed to PSNR, once as a delta).
     A gain word is required: "0.42 dB" on its own is an absolute measurement.
+
+    An enumerated list ("on Rain100L, SOTS, GoPro, and LOL ... improvements of
+    2.58 dB, 5.64 dB, 1.04 dB, and 2.12 dB") is one gain per dataset, in order.
+    Keeping only the first number attributed the Rain100L gain to all four
+    datasets and silently dropped the other three. The zip is applied only when
+    the counts match and every dataset is named before the first value;
+    otherwise the conservative single-value reading is kept.
     """
     if not _DELTA_WORD.search(text):
-        return None
-    match = _DELTA_VALUE.search(text)
-    if match is None:
-        return None
+        return []
+    matches = list(_DELTA_VALUE.finditer(text))
+    if not matches:
+        return []
+    metric = _single_metric(text)
+    unit = "dB" if matches[0].group("unit").lower() == "db" else "percent"
+
+    ordered = _ordered_datasets(text)
+    first_value = matches[0].start()
+    if (
+        len(matches) >= 2
+        and len(ordered) == len(matches)
+        and all(pos < first_value for pos, _ in ordered)
+    ):
+        facts = []
+        for seq, ((_, name), match) in enumerate(zip(ordered, matches)):
+            facts.append(
+                QuantitativeEvidence(
+                    evidence_id=evidence_id,
+                    seq=seq,
+                    dataset=name,
+                    metric=metric,
+                    method=method,
+                    value=None,
+                    comparator=comparator,
+                    comparator_value=None,
+                    unit="dB" if match.group("unit").lower() == "db" else "percent",
+                    delta=float(match.group("value")),
+                )
+            )
+        return facts
+
+    match = matches[0]
     low, high = None, None
     span = _DELTA_RANGE.search(text)
     if span is not None:
         low, high = float(span.group(1)), float(span.group(2))
-    return QuantitativeEvidence(
-        evidence_id=evidence_id,
-        seq=0,
-        dataset=dataset,
-        metric=None,
-        method=method,
-        value=high,
-        comparator=comparator,
-        comparator_value=low,
-        unit="dB" if match.group("unit").lower() == "db" else "percent",
-        delta=float(match.group("value")),
-    )
+    return [
+        QuantitativeEvidence(
+            evidence_id=evidence_id,
+            seq=0,
+            dataset=dataset,
+            metric=metric,
+            method=method,
+            value=high,
+            comparator=comparator,
+            comparator_value=low,
+            unit=unit,
+            delta=float(match.group("value")),
+        )
+    ]
 
 
 class HeuristicQuantitativeExtractor:
@@ -315,9 +384,7 @@ class HeuristicQuantitativeExtractor:
                 )
             )
         if not facts:
-            delta_fact = _delta_fact(text, evidence_id, dataset, comparator, method)
-            if delta_fact is not None:
-                facts.append(delta_fact)
+            facts.extend(_delta_facts(text, evidence_id, dataset, comparator, method))
         return facts
 
     def extract(

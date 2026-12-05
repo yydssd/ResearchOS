@@ -15,6 +15,7 @@ DATASETS: tuple[str, ...] = (
     "RealRain-1k",
     "SOTS-Indoor",
     "SOTS-Outdoor",
+    "SOTS",
     "Rain100H",
     "Rain100L",
     "Rain13K",

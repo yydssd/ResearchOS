@@ -173,3 +173,48 @@ def test_delta_requires_a_gain_word():
     )
 
     assert rows == []
+
+
+def test_enumerated_gains_are_zipped_onto_their_datasets():
+    """'on A, B, C, and D ... improvements of w, x, y, and z dB' is one gain per
+    dataset. Keeping only the first number attributed the Rain100L gain to all
+    four datasets and dropped the other three (CP-15, 2503.17915)."""
+    rows = EXTRACTOR.extract_from_text(
+        "Notably, our model achieves the best PSNR on Rain100L, SOTS, GoPro, and LOL "
+        "datasets, with improvements of 2.58 dB, 5.64 dB, 1.04 dB, and 2.12 dB over "
+        "the previous best model, IDR [65].",
+        evidence_id="e1",
+    )
+
+    assert [(r.dataset, r.metric, r.delta) for r in rows] == [
+        ("Rain100L", "PSNR", 2.58),
+        ("SOTS", "PSNR", 5.64),
+        ("GoPro", "PSNR", 1.04),
+        ("LOL", "PSNR", 2.12),
+    ]
+
+
+def test_enumeration_zip_requires_matching_counts():
+    """Three datasets but two gains is not a zip; the conservative single-value
+    reading is kept rather than guessing which dataset each gain belongs to."""
+    rows = EXTRACTOR.extract_from_text(
+        "Our model improves PSNR on Rain100L, SOTS, and GoPro by 2.58 dB and 5.64 dB.",
+        evidence_id="e1",
+    )
+
+    assert len(rows) == 1
+    assert rows[0].delta == 2.58
+
+
+def test_a_single_named_metric_is_attached_to_a_far_delta():
+    """The metric pass needs the number near the metric word; an enumerated gain
+    list sits far from 'PSNR'. One distinct metric word is an unambiguous
+    attribution, so the delta is no longer stored as metric=None."""
+    rows = EXTRACTOR.extract_from_text(
+        "The best PSNR is achieved on SIDD, with an improvement of 0.44 dB.",
+        evidence_id="e1",
+    )
+
+    assert len(rows) == 1
+    assert rows[0].metric == "PSNR"
+    assert rows[0].delta == 0.44

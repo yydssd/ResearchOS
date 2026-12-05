@@ -243,18 +243,26 @@ def _direction(text: str) -> str | None:
 
 
 def _buckets(quantitative: list[QuantitativeEvidence]) -> tuple[str, ...]:
+    # An enumerated sentence ("on A, B, C ... improvements of x, y, z dB")
+    # yields one row per dataset. Collapsing them into untagged buckets would
+    # say the first gain applies to every dataset, and let a per-dataset gain
+    # be compared with an unscoped average gain. Tagging keeps the measure
+    # distinct: `psnr_delta@rain100l` only intersects another Rain100L delta.
+    row_datasets = {row.dataset.lower() for row in quantitative if row.dataset}
+    multi = len(row_datasets) >= 2
     buckets = []
     for row in quantitative:
+        tag = f"@{row.dataset.lower()}" if multi and row.dataset else ""
         if row.metric and row.value is not None:
             digits = _BUCKET_DIGITS.get(row.metric.upper(), 1)
-            buckets.append(f"{row.metric.lower()}={round(row.value, digits)}")
+            buckets.append(f"{row.metric.lower()}{tag}={round(row.value, digits)}")
         elif row.metric and row.delta is not None:
             # A delta is not an absolute score. Keeping both under `psnr=`
             # let P5 compare "improves by 0.30 dB" with "achieves 27.54 dB".
             digits = _BUCKET_DIGITS.get(row.metric.upper(), 1)
-            buckets.append(f"{row.metric.lower()}_delta={round(row.delta, digits)}")
+            buckets.append(f"{row.metric.lower()}_delta{tag}={round(row.delta, digits)}")
         elif row.delta is not None:
-            buckets.append(f"{row.unit or 'unit'}:{round(row.delta, 2)}")
+            buckets.append(f"{row.unit or 'unit'}{tag}:{round(row.delta, 2)}")
     return tuple(sorted(set(buckets)))
 
 

@@ -320,3 +320,20 @@ def test_delta_without_a_unit_falls_back_to_the_unit_label():
     )
 
     assert identity.value_bucket == ("unit:0.44",)
+
+
+def test_enumerated_per_dataset_buckets_are_tagged():
+    """One row per dataset must not collapse into an untagged bucket that says
+    the first gain applies to every dataset, nor intersect an unscoped average
+    gain in P5. The tag keeps the measure per-dataset."""
+    rows = [
+        QuantitativeEvidence(evidence_id="e", seq=0, dataset="Rain100L", metric="PSNR", delta=2.58),
+        QuantitativeEvidence(evidence_id="e", seq=1, dataset="GoPro", metric="PSNR", delta=1.04),
+    ]
+    identity = _identity(
+        "Our model achieves the best PSNR on Rain100L and GoPro, with improvements "
+        "of 2.58 dB and 1.04 dB.",
+        quantitative=rows,
+    )
+
+    assert identity.value_bucket == ("psnr_delta@gopro=1.04", "psnr_delta@rain100l=2.58")

@@ -1,8 +1,8 @@
 # P5 claim hygiene：表格行与“增益/绝对值”混用（2026-12-05）
 
-> 目的：解释为什么当前 20 篇留出集上的 P5 判定数从 1,876 降到 27，以及
+> 目的：解释为什么当前 20 篇留出集上的 P5 判定数从 1,876 降到 30，以及
 > 为什么 `TRUE_CONTRADICTION` 仍然是 0、`contradiction_recall` 仍不能测。
-> 其中 16 条是修正归属后才出现的同方法跨数据集对，不是新增的“真矛盾”。
+> 其中 17 条是修正归属后才出现的同方法跨数据集对，不是新增的“真矛盾”。
 > 所有数字都在同一份 `.holdout_cache/` 20 篇缓存上、用当前代码重跑得到；
 > 不是对 `docs/evaluation/2026-11-13-p5-contradiction.md` 历史数字的改写。
 
@@ -17,7 +17,8 @@
 | 再合并 LaTeX 重复 | 2,281 | 2,183 | 11 | 4 | 2 | 0 | 5 | 0 |
 | 再把排名句算结果 | 2,281 | 2,183 | 10 | 4 | 2 | 0 | 4 | 0 |
 | 修正 RealRain/SOTS 归属 | 2,281 | 2,183 | 21 | 7 | 11 | 0 | 3 | 0 |
-| 局部数据集继承（本节） | 2,281 | 2,183 | 27 | 9 | 16 | 0 | 2 | 0 |
+| 局部数据集继承 | 2,281 | 2,183 | 27 | 9 | 16 | 0 | 2 | 0 |
+| 枚举增益归属 + baseline（本节） | 2,281 | 2,183 | 30 | 12 | 17 | 0 | 1 | 0 |
 
 过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
 
@@ -145,14 +146,56 @@ cascade 给 `EXPERIMENTAL_INCOMPATIBILITY`；两侧都没有方向时仍给
 回归：`tests/unit/test_contradiction_cascade.py` 的
 `test_same_scope_with_different_values_is_a_conflict_even_without_direction`。
 
+### 2.9 枚举增益按数据集归属，baseline 不再被章节继承掩盖
+
+CP-15（2503.17915）暴露了三个叠加的确定性缺陷：
+
+1. **枚举增益只取第一个数。** `on Rain100L, SOTS, GoPro, and LOL ...
+   improvements of 2.58 dB, 5.64 dB, 1.04 dB, and 2.12 dB` 是四个数据集各一个
+   增益。旧 delta pass 只 `search` 第一个匹配，把 Rain100L 的 2.58 当成整句
+   （四个数据集）的增益，另外三个数被静默丢弃。现在当“数据集个数 == 增益个数
+   且都出现在第一个数之前”时按顺序 zip，每个数据集一行；个数不匹配则退回
+   保守的单值读法，不猜归属。
+2. **远离指标词的 delta 没有 metric。** 指标 pass 要求数字紧邻指标词，枚举列表
+   离 `PSNR` 很远，于是 delta 存成 `metric=None`（bucket `dB:2.58`）。现在若
+   全句只出现一个指标词，就把它附给 delta（`psnr_delta=2.58`）；两个指标词则
+   保持 None，不猜。
+3. **baseline 被章节继承掩盖。** `over the previous best model, IDR [65]` 里
+   `over` 和 `IDR` 之间隔着冠词、限定词和通用名词，旧 `_BASELINE` 要求大写名字
+   紧跟连接词，于是 baseline 缺失、继承了章节的 `airnet`。另一句 `over AirNet`
+   的 baseline 是 airnet——两句其实比的是不同方法，却被当成同 baseline。现在
+   连接词后允许跳过 `the/a/an`、`previous/prior/best/strongest/latest/SOTA`、
+   `model/method/approach/...`（可带逗号），再捕获大写名字；`compared with the
+   baseline` 这种没有名字的仍不匹配。
+
+配套：lexicon 补 bare `SOTS`（`datasets_in` 的最长匹配仍保证 `SOTS-Indoor`
+优先）；`_buckets` 在一句给出多个数据集的行时给 bucket 加 `@dataset` 标签
+（`psnr_delta@rain100l=2.58`），使“按数据集的增益”不会和“无范围的平均增益”
+在 P5 里被当成同一 measure 比较。
+
+效果：CP-15 从 `INSUFFICIENT_EVIDENCE`（measure 不匹配的假象）变为
+`COMPLEMENTARY`（同向、baseline 不同）。`claims with a dataset` 189 → 197；
+候选对 619 → 631；判定 27 → 30（12 scope / 17 complementary / 1 insufficient /
+0 experimental / 0 true）。剩下的 1 条 insufficient 是同一论文两个 ablation
+臂（Gaussian 5×5 vs “this strategy”），条件提取还分不清实验臂，保守地不判冲突。
+
+回归：`tests/unit/test_quantitative.py` 的
+`test_enumerated_gains_are_zipped_onto_their_datasets`、
+`test_enumeration_zip_requires_matching_counts`、
+`test_a_single_named_metric_is_attached_to_a_far_delta`；
+`tests/unit/test_claim_conditions.py` 的
+`test_baseline_skips_article_qualifiers_and_generic_noun`；
+`tests/unit/test_claim_identity.py` 的
+`test_enumerated_per_dataset_buckets_are_tagged`。
+
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
-  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 27 条判定当分母。
-- 27 条判定里仍有把方法描述当结果句配对的案例。它们是 P4 的
+  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 30 条判定当分母。
+- 30 条判定里仍有把方法描述当结果句配对的案例。它们是 P4 的
   identity/condition 提取问题，不是 P5 规则放宽就能解决的。
-- 过滤表格行让“带 dataset 的 claim”从表格行回落到 prose：189/2,183
-  （8.7%）有 dataset，159（7.3%）有 metric。这个下降是诚实的代价：这些
+- 过滤表格行让“带 dataset 的 claim”从表格行回落到 prose：197/2,183
+  （9.0%）有 dataset，159（7.3%）有 metric。这个下降是诚实的代价：这些
   事实仍在 Table Evidence / quantitative ledger，只是不再冒充 prose claim。
 - 本文件只覆盖 20 篇图像复原缓存；没有覆盖 PDF 表格、扫描件或第二领域。
 
@@ -164,17 +207,17 @@ D:\Anaconda\python.exe scripts\holdout_contradiction_quality.py `
     --ids-file docs\evaluation\holdout-ids-2026-11-12.txt
 ```
 
-输出应显示 `claims 2281`、`assessments 27`、`EXPERIMENTAL_INCOMPATIBILITY`
+输出应显示 `claims 2281`、`assessments 30`、`EXPERIMENTAL_INCOMPATIBILITY`
 不出现、`TRUE_CONTRADICTION` 不出现。
 
 ## 5. 冻结的复核入口
 
-`scripts/build_contradiction_review.py` 把当前 27 条判定写成盲审包
+`scripts/build_contradiction_review.py` 把当前 30 条判定写成盲审包
 （`reports/contradiction-review/review_pack.md`），系统标签只放在
 `private_key.json`，审阅者看不到。`scripts/score_contradiction_review.py`
 在回填 `labels_filled.json` 后计算 exact、κ、分关系精确率和
 `TRUE_CONTRADICTION` 召回；本包没有人工真矛盾时，召回明确写
 `NOT_MEASURED`，不把 0 当成 0% 召回。
 
-这 27 条只覆盖系统已经判定的对，不是候选对的随机样本，因此仍不能估计
+这 30 条只覆盖系统已经判定的对，不是候选对的随机样本，因此仍不能估计
 总体 precision 或 recall；它先把错误类型固定下来，供下一轮扩大候选集。

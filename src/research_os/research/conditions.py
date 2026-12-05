@@ -27,7 +27,16 @@ _BASELINE = re.compile(
     # The connector is case-insensitive because "Compared with MPRNet" opens a
     # sentence; the captured name must stay capitalised so that "compared with
     # the baseline" is not read as a method called "the".
-    r"\b(?i:compared (?:with|to)|over)\s+([A-Z][A-Za-z0-9\-]{2,})\b"
+    # Papers also write "over the previous best model, IDR [65]": an article,
+    # qualifiers and a generic noun may sit between the connector and the name.
+    # Without skipping them the baseline stayed missing and the claim inherited
+    # the section's baseline, hiding that two sentences compare against
+    # different methods.
+    r"\b(?i:compared (?:with|to)|over)\s+"
+    r"(?i:(?:the|a|an)\s+)?"
+    r"(?i:(?:previous|prior|best|strongest|latest|state-of-the-art|sota)\s+)*"
+    r"(?i:(?:model|method|approach|network|baseline|technique)s?,?\s+)?"
+    r"([A-Z][A-Za-z0-9\-]{2,})\b"
 )
 _TRAINING = re.compile(
     r"\b(from\s+scratch|pre-?train(?:ed|ing)?|fine-?tun(?:ed|ing)?)\b", re.IGNORECASE
