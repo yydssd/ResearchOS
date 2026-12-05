@@ -58,6 +58,7 @@ class ReportClaim:
     claim_ids: tuple[str, ...] = ()
     mode: str = "extractive"
     conditions: tuple[str, ...] = ()
+    context: str | None = None
 
 _TABLE_HINT = re.compile(
     r"(?i)(?:"
@@ -557,19 +558,54 @@ def _source_title(graph: RunGraph, evidence_id: str) -> str:
     return source.title if source is not None else evidence.source_version_id
 
 
+# A finding printed outside its paragraph can start with a pronoun whose
+# referent is gone ("However, this comes at the cost..."). We do not rewrite or
+# drop the claim; the report prints the preceding sentence as context.
+_ANAPHORA_START = re.compile(
+    r"^(?:however,\s*)?(?:this|it|these|those|such)\s+"
+    r"(?!(?:paper|work|study|method|approach|model|framework|network|system)\b)",
+    re.IGNORECASE,
+)
+
+
+def _antecedent_context(graph: RunGraph, claim: Claim, evidence_id: str | None) -> str | None:
+    if evidence_id is None or not _ANAPHORA_START.match(claim.text.strip()):
+        return None
+    excerpt = graph.evidence_excerpts.get(evidence_id, "")
+    if not excerpt:
+        return None
+    pos = excerpt.find(claim.text.strip())
+    prefix = excerpt[:pos] if pos > 0 else ""
+    prefix = prefix.strip().lstrip(".").strip()
+    sentences = [
+        sentence.strip()
+        for sentence in re.split(r"(?<=[.!?])\s+", prefix)
+        if sentence.strip()
+    ]
+    if not sentences:
+        return None
+    context = " ".join(sentences[-2:])
+    return context[:320].strip() or None
+
+
 def render_research_report(graph: RunGraph, *, max_claims: int = 12, task=None) -> str:
     """Short human-readable report; the full ledger is intentionally absent."""
     selected = select_report_claims(graph, max_claims=max_claims, task=task)
-    report_claims = [
-        ReportClaim(
-            text=claim.text,
-            claim_ids=(claim.id,),
-            evidence_ids=tuple(_evidence_ids(graph, claim.id)),
-            mode="extractive",
-            conditions=tuple(claim.conditions),
+    report_claims = []
+    for claim in selected:
+        evidence_ids = tuple(_evidence_ids(graph, claim.id))
+        report_claims.append(
+            ReportClaim(
+                text=claim.text,
+                claim_ids=(claim.id,),
+                evidence_ids=evidence_ids,
+                mode="extractive",
+                conditions=tuple(claim.conditions),
+                context=_antecedent_context(
+                    graph, claim, evidence_ids[0] if evidence_ids else None
+                ),
+            )
         )
-        for claim in selected
-    ]
     ledger_count = build_claim_ledger(graph)["claim_count"]
     return render_report_claims(
         graph, report_claims, task=task, ledger_count=ledger_count, max_claims=max_claims
@@ -625,6 +661,8 @@ def render_report_claims(
             if "cited_value_disputed_by_source" in claim.conditions:
                 warning = " _(source note disputes the cited value)_"
             lines.append(f"{index}. {_compact(claim.text)}{cite}{warning}")
+            if claim.context:
+                lines.append(f"   _Context: {_compact(claim.context)}_")
             lines.append("")
     lines.extend(
         [

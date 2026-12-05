@@ -66,7 +66,8 @@ unsupported）。
 匹配优先排序；重渲染 60 条报告后只有 `aioir_002:07` 的引用从
 `e_58a7a6c0f1f9` 变为逐字一致的 `e_b5b822889728`。CAL-28 已加
 `cited_value_disputed_by_source` 检测（新构建的 claim 生效，冻结 P8
-DB 未回填）；CAL-17 仍待附上下文。归因明细见
+DB 未回填）；CAL-17 已改为在短报告里附前一句 `_Context:`，不删 claim、
+不改原文。归因明细见
 `docs/evaluation/2026-12-05-citation-review-error-attribution.md`。
 
 ## 产物

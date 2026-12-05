@@ -230,6 +230,21 @@ def test_report_marks_a_citation_retracted_by_the_source() -> None:
     assert "source note disputes the cited value" in report
 
 
+def test_report_adds_antecedent_for_an_anaphora_led_finding() -> None:
+    text = "However, this comes at the cost of slightly degraded performance, with PSNR dropping to 24.75 dB."
+    claim = _claim(text, "c1")
+    graph = _graph([claim], {"c1": [_evidence(text, "e1")]})
+    graph.evidence_excerpts = {
+        "e1": (
+            "Conversely, reducing the number of diffusion steps can drastically "
+            "reduce the inference time. " + text
+        )
+    }
+    report = render_research_report(graph)
+    assert "_Context:" in report
+    assert "reducing the number of diffusion steps" in report
+
+
 def test_t9_task_critical_fact_is_selected_before_generic_findings() -> None:
     generic = _claim("We report a 0.91 dB improvement on SIDD.", "c1")
     fact = _claim("Our method yields a 0.44 dB improvement on SIDD.", "c2")

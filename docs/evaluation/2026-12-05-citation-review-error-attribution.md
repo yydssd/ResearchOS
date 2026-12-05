@@ -35,7 +35,7 @@ evidence id 排序，取第一个；id 最小的那条恰好是同主题的另�
 
 回归：`tests/unit/test_report_ledger_metrics.py::test_t8b...`。
 
-## 3. CAL-17 未修，CAL-28 已加检测
+## 3. CAL-17 已加上下文，CAL-28 已加检测
 
 - **CAL-28（脚注否定）**：claim 引用 DeepUPE5 的 0.69 dB，同页脚注
   “Note that the quantitative results reported in [100] are incorrect.”
@@ -52,11 +52,13 @@ evidence id 排序，取第一个；id 最小的那条恰好是同主题的另�
 - **CAL-17（指代/条件）**：claim 是 “However, this comes at the cost of
   slightly degraded performance, with PSNR dropping to 24.75 dB.”。证据原句
   也这样写，但 “this” 指前文的 reducing diffusion steps；claim 单独出现时
-  指代不清。试过在 `is_report_eligible` 直接过滤开头为 this/it/these 的
-  claim，`aioir_005` 的关键事实覆盖从 0.667 降到 0.333（被过滤的正是这条
-  24.75 dB 事实），已回退。正确修法是给 finding 附前一句上下文，或在
-  claim 上保存 scope/antecedent，而不是删掉 claim；不能改写原文，否则
-  会破坏 verbatim 定位。
+  指代不清。直接过滤开头为 this/it/these 的 claim 会删掉这条关键事实
+  （`aioir_005` 覆盖从 0.667 降到 0.333），已放弃。现在 `ReportClaim`
+  带上 `context`，`render_research_report` 对 anaphora 开头的 finding 打印
+  前一句/两句作为 `_Context:`，claim 原文和 verbatim 定位不变。重渲染后
+  `aioir_005` 的第一条 finding 已带 “reducing the number of diffusion
+  steps” 的上下文。回归：
+  `tests/unit/test_report_ledger_metrics.py`。
 
 这两条都需要新的回归样本，且不能借这 30 条调 prompt 刷一致率。
 
