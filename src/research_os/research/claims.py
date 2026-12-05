@@ -147,6 +147,23 @@ class ClaimIdentity:
         return " · ".join(part for part in parts if part)
 
 
+def _normalise_identity_text(text: str) -> str:
+    """Normalise HTML/MathML duplication before deriving identity fields.
+
+    The display text stays untouched (it is the auditable quote), but
+    "σ=25\\sigma=25" and "σ=25" must yield the same condition and the same
+    identity key, otherwise P4 leaves two copies of one claim and P5 pairs
+    them with each other.
+    """
+    text = text.replace("\\sigma", "σ").replace("\\mu", "μ")
+    text = text.replace("\\times", "×")
+    text = text.replace("{", "").replace("}", "")
+    text = re.sub(r"(?P<num>\d+\.\d+)(?P=num)", r"\g<num>", text)
+    text = re.sub(r"(?P<tok>σ=\s*\d+(?:\.\d+)?)(?P=tok)", r"\g<tok>", text)
+    text = re.sub(r"(?P<tok>\d+×\d+)(?P=tok)", r"\g<tok>", text)
+    return text
+
+
 def _subject(text: str) -> tuple[str | None, bool]:
     """Subject of the claim: a named method, or the sentinel `self`.
 
@@ -244,25 +261,28 @@ def extract_identity(
     quantitative: list[QuantitativeEvidence],
     from_table: bool = False,
 ) -> ClaimIdentity:
-    low = text.lower()
+    identity_text = _normalise_identity_text(text)
+    low = identity_text.lower()
     datasets = {d for d in DATASETS if d.lower() in low}
-    metrics = {m for m in METRICS if re.search(rf"\b{m}\b", text, re.IGNORECASE)}
+    metrics = {
+        m for m in METRICS if re.search(rf"\b{m}\b", identity_text, re.IGNORECASE)
+    }
     task: str | None = None
     if scope is not None:
         datasets = datasets or set(scope.datasets)
         task = scope.task
-    subject, inferred = _subject(text)
-    if subject is None and (task or datasets or metrics) and not THIRD_PARTY.search(text):
+    subject, inferred = _subject(identity_text)
+    if subject is None and (task or datasets or metrics) and not THIRD_PARTY.search(identity_text):
         # In the paper's own evaluation prose the implicit subject is its method.
         subject = "self"
         inferred = True
     if subject == "self":
         subject = f"self@{source_version_id}"
-    direction = _direction(text)
+    direction = _direction(identity_text)
     # A table row is a method plus measurements, not prose. Reading conditions
     # from it turns "Params 3.46 M" into `scale=3.46m` and would then make that
     # invented scale a reason two claims do not contradict each other.
-    conditions, condition_tiers = _conditions("" if from_table else text, scope)
+    conditions, condition_tiers = _conditions("" if from_table else identity_text, scope)
     values = _buckets(quantitative)
     if not datasets and not metrics and not values:
         # "We propose X" names no dataset, metric or number, so its identity
@@ -270,7 +290,7 @@ def extract_identity(
         # `self@sv|task|||||`. The key still has to identify the claim, and the
         # seven-segment layout is parsed positionally (an eighth segment would be
         # read as data), so the distinguishing content goes in the value slot.
-        digest = hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+        digest = hashlib.sha1(identity_text.encode("utf-8")).hexdigest()[:10]
         values = (f"text={digest}",)
     return ClaimIdentity(
         subject=subject,

@@ -78,6 +78,27 @@ def test_scope_fills_in_what_the_sentence_omits():
     assert identity.dataset == frozenset({"Set5"})
 
 
+def test_latex_duplication_does_not_split_one_condition():
+    """The display quote keeps the duplicate, but the identity must not.
+
+    "σ=25\\sigma=25" and "σ=25" are the same sentence rendered twice by the
+    HTML/MathML pair. The old key read 25 on one side and 50 (inherited from a
+    previous paragraph) on the other, so P4 kept two claims and P5 paired them.
+    """
+    a = _identity("On Urban100, AdaIR gains 0.39 dB at noise level σ=25\\sigma=25.")
+    b = _identity("On Urban100, AdaIR gains 0.39 dB at noise level σ=25.")
+
+    assert a.key() == b.key()
+    assert may_merge(a, b)
+
+
+def test_latex_sigma_is_read_as_the_same_condition():
+    a = _identity("At \\sigma=25, our method improves PSNR by 0.4 dB on SIDD.")
+    b = _identity("At σ=25, our method improves PSNR by 0.4 dB on SIDD.")
+
+    assert a.key() == b.key()
+
+
 def test_sentence_wins_over_inherited_dataset():
     scope = BlockScope(task="denoising", datasets=frozenset({"Set5"}), inherited_from={})
 
