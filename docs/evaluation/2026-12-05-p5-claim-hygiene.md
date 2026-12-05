@@ -26,6 +26,7 @@
 | 跨任务平均成条件 + 跳过归因 + 勾选矩阵行（§2.12） | 2,276 | 2,178 | 100 | 69 | 30 | 0 | 1 | 0 |
 | 数据集列表 + 指标不交集守卫（§2.13） | 2,268 | 2,170 | 104 | 70 | 31 | 0 | 3 | 0 |
 | 逐数据集值列表（§2.14） | 2,268 | 2,170 | 104 | 70 | 31 | 0 | 3 | 0 |
+| 设置级数字 + 增益区间（§2.15） | 2,268 | 2,170 | 102 | 68 | 31 | 0 | 3 | 0 |
 
 过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
 
@@ -444,6 +445,51 @@ after   dvanet|image restoration|csd,snow100k,srrs|psnr|UP||psnr_delta@csd=0.87;
 `tests/unit/test_contradiction_cascade.py` 的
 `test_a_per_dataset_bucket_is_comparable_with_an_untagged_one`。
 
+### 2.15 数值属于“设置”而不是“基准”，区间增益也不是测量值
+
+§2.14 的 zip 有一个致命前提没校验：数字得真的**属于**那些基准。FIT（2608.06832）
+的一句把这个前提破了：
+
+```text
+On five standard benchmarks (BSD68, Rain100L, SOTS, GoPro, and LOLv1), FIT
+achieves 30.72 dB average PSNR on the five-degradation setting and 32.83 dB on
+the three-degradation setting, outperforming recent methods by +0.5∼1.1 dB.
+```
+
+三个数字、三个（可匹配的）基准名，计数刚好相等，于是被 zip 成
+`psnr@rain100l=30.72; psnr@sots=32.83; psnr@gopro=1.1`。实际上：
+
+- 30.72 / 32.83 是**设置**（五退化 / 三退化）上的平均分，不是任何单个基准的分；
+- 1.1 是增益区间 `+0.5∼1.1 dB` 的上界，连“测量值”都不是。
+
+三处收紧：
+
+1. **连续性**：列表里相邻数值之间的文本不得超过 24 字符。“0.87 dB, 0.55 dB,
+   and 0.22 dB”是列表；“30.72 dB average PSNR on the five-degradation setting
+   and 32.83 dB”是句子，拒绝 zip。
+2. **区间不是值**：数值紧邻 `∼`/`~`/`–`/`—`/`to` 时视为上下界，不进入 zip、
+   也不进 `_delta_facts`。但 `from 30.52 dB to 29.29 dB` 是合法的“前后分数”，
+   `_RANGE_RE` 已经解释它，守卫对它放行——否则 AdaIR Table 9 那句会整条丢值。
+3. **平均不挂单基准**：句子里出现 `average PSNR`/`averaged over|across` 且命中
+   ≥2 个基准时，行的 `dataset` 置空。平均分不是任何一个榜的分数。
+
+效果：
+
+- 该句不再产出 `psnr@gopro=1.1`，只留 `psnr=30.72`（`aggregate=mean` 仍在，
+  P5 只会给范围差异，不会拿去和单基准数字比）；
+- `claims with a metric` 199 → **192**：7 条 claim 唯一的“数值”其实是区间上界，
+  现在没有可比值，退出 P5 是对的；
+- 判定 104 → **102**（68 scope / 31 互补 / 3 不足 / 0 实验 / 0 真矛盾）；
+  少掉的两对都是和“improves by 0.48–0.57 dB”配的对——有界增益没有点估计，
+  本来就不该判；
+- `skipped_missing_dataset` 11 → **5**、`skipped_missing_scope` 376 → 382。
+
+回归：`tests/unit/test_quantitative.py` 的
+`test_a_per_setting_number_is_not_zipped_onto_a_benchmark_list`、
+`test_a_gain_span_is_not_read_as_its_upper_bound`、
+`test_a_from_to_absolute_range_keeps_both_ends`、
+`test_an_average_over_several_benchmarks_has_no_single_dataset`。
+
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
@@ -472,18 +518,18 @@ D:\Anaconda\python.exe scripts\holdout_contradiction_quality.py `
     --ids-file docs\evaluation\holdout-ids-2026-11-12.txt
 ```
 
-输出应显示 `claims 2268`、`assessments 104`、`claims with a dataset 345`、
-`skipped_missing_scope 376`、`skipped_aggregate 609`、
+输出应显示 `claims 2268`、`assessments 102`、`claims with a dataset 345`、
+`claims with a metric 192`、`skipped_missing_scope 382`、`skipped_aggregate 611`、
 `EXPERIMENTAL_INCOMPATIBILITY` 不出现、`TRUE_CONTRADICTION` 不出现。
 
 ## 5. 冻结的复核入口
 
-`scripts/build_contradiction_review.py` 把当前 54 条判定写成盲审包
+`scripts/build_contradiction_review.py` 把当前 102 条判定写成盲审包
 （`reports/contradiction-review/review_pack.md`），系统标签只放在
 `private_key.json`，审阅者看不到。`scripts/score_contradiction_review.py`
 在回填 `labels_filled.json` 后计算 exact、κ、分关系精确率和
 `TRUE_CONTRADICTION` 召回；本包没有人工真矛盾时，召回明确写
 `NOT_MEASURED`，不把 0 当成 0% 召回。
 
-这 54 条只覆盖系统已经判定的对，不是候选对的随机样本，因此仍不能估计
+这 102 条只覆盖系统已经判定的对，不是候选对的随机样本，因此仍不能估计
 总体 precision 或 recall；它先把错误类型固定下来，供下一轮扩大候选集。

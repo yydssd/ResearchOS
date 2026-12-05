@@ -267,3 +267,52 @@ def test_an_enumeration_with_mismatched_counts_keeps_one_row():
     )
 
     assert len(rows) == 1
+
+def test_a_per_setting_number_is_not_zipped_onto_a_benchmark_list():
+    """FIT 2608.06832: three numbers, three benchmark names, but the numbers
+    measure *settings* ("30.72 dB average PSNR on the five-degradation
+    setting"), and the last is a span bound. Zipping them put 1.1 dB on GoPro."""
+    rows = EXTRACTOR.extract_from_text(
+        "On five standard benchmarks (BSD68, Rain100L, SOTS, GoPro, and LOLv1), "
+        "FIT achieves 30.72 dB average PSNR on the five-degradation setting and "
+        "32.83 dB on the three-degradation setting, outperforming recent methods "
+        "by +0.5∼1.1 dB.",
+        evidence_id="e1",
+    )
+
+    assert [(r.dataset, r.metric, r.value, r.delta) for r in rows] == [
+        (None, "PSNR", 30.72, None)
+    ]
+
+
+def test_a_gain_span_is_not_read_as_its_upper_bound():
+    """'by 0.48–0.57 dB' has no single value; storing 0.57 turned a bound into a
+    measurement, and '+0.5∼1.1 dB' turned one into an absolute PSNR of 1.1."""
+    rows = EXTRACTOR.extract_from_text(
+        "Although the three degradations are absent from training, FIT improves "
+        "over JIT by 0.48–0.57 dB on them.",
+        evidence_id="e1",
+    )
+
+    assert rows == []
+
+
+def test_a_from_to_absolute_range_keeps_both_ends():
+    """'from 30.52 dB to 29.29 dB' is a before/after score, not a bound: the
+    span guard must not eat it."""
+    rows = EXTRACTOR.extract_from_text(
+        "PSNR drops from 30.52 dB to 29.29 dB after removing the module.",
+        evidence_id="e1",
+    )
+
+    assert [(r.value, r.comparator_value) for r in rows] == [(29.29, 30.52)]
+
+
+def test_an_average_over_several_benchmarks_has_no_single_dataset():
+    """A mean over benchmarks is not any one benchmark's score."""
+    rows = EXTRACTOR.extract_from_text(
+        "On SIDD and DND, average PSNR 30.7 dB across all settings.",
+        evidence_id="e1",
+    )
+
+    assert [(r.dataset, r.value) for r in rows] == [(None, 30.7)]

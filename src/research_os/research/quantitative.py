@@ -47,6 +47,33 @@ _DELTA_VALUE = re.compile(r"(?P<sign>[+\-−])?\s*(?P<value>\d+(?:\.\d+)?)\s?(?P
 _DELTA_RANGE = re.compile(
     r"(\d+(?:\.\d+)?)\s?dB\s*(?:to|→)\s*(\d+(?:\.\d+)?)\s?dB", re.IGNORECASE
 )
+# A gain stated as a span ("+0.5∼1.1 dB", "0.5–1.1 dB", "0.5 to 1.1 dB") is a
+# bound, not a measurement. Reading the right-hand number as the value claimed
+# "improves by 1.1 dB" (or worse, as an absolute PSNR of 1.1), so a number glued
+# to a range separator is dropped.
+_RANGE_BEFORE = re.compile(r"(?:∼|~|–|—|\bto)\s*$", re.IGNORECASE)
+# A contiguous list has only list punctuation between values. "0.87 dB, 0.55 dB,
+# and 0.22 dB" leaves short gaps; "30.72 dB average PSNR on the five-degradation
+# setting and 32.83 dB" leaves a clause.
+_LIST_GAP = 24
+
+
+def _in_a_range(text: str, start: int, end: int) -> bool:
+    """Whether the number is one bound of a span rather than a measurement.
+
+    "from 30.52 dB to 29.29 dB" is a legitimate absolute range: the `_RANGE_RE`
+    branch reads both ends as the before/after scores, so its numbers are not
+    bounds to be discarded. "by +0.5∼1.1 dB" states only a bound, and reading
+    1.1 as the gain (or as a PSNR) invents a measurement.
+    """
+    authoritative = _RANGE_RE.search(text)
+    if authoritative and authoritative.start() <= start and end <= authoritative.end():
+        return False
+    before = text[max(0, start - 4) : start]
+    after = text[end : end + 4]
+    return bool(_RANGE_BEFORE.search(before)) or bool(
+        re.match(r"^\s*(?:∼|~|–|—|\bto\b)", after, re.IGNORECASE)
+    )
 
 
 def _delta_context(text: str, value_start: int, value_end: int) -> bool:
@@ -90,8 +117,25 @@ def _dedupe_adjacent_numbers(text: str) -> str:
     return re.sub(r"(?P<num>\d+\.\d+)(?P=num)", r"\g<num>", text)
 
 
+_AVERAGE_PHRASE = re.compile(
+    r"\b(?:averaged?|averaging)\s+(?:over|across)\b|\bon\s+average\b|"
+    r"\baverage\s+(?:psnr|ssim|score|performance|improvement|gain)\b",
+    re.IGNORECASE,
+)
+
+
 def _dataset(text: str) -> str | None:
+    """The one benchmark a value belongs to, or None.
+
+    A mean over several benchmarks ("30.72 dB average PSNR on five standard
+    benchmarks") cannot be booked to the first name in the list: the number is
+    not that benchmark's score. Returning None keeps the row dataset-less, and
+    the claim's `aggregate=mean` condition then keeps P5 from comparing it with
+    a single-benchmark number.
+    """
     matched = datasets_in(text)
+    if _AVERAGE_PHRASE.search(text) and len(matched) >= 2:
+        return None
     for name in DATASETS:
         if name in matched:
             return name
@@ -227,12 +271,27 @@ def _enumerated_facts(
     value on the first dataset) while the claim still named all three, so the
     ledger said "0.87 dB on CSD, SRRS and Snow100K".
 
-    Only when the counts match, every value carries its own unit, and the
-    metrics named are unambiguous. Otherwise the conservative single-value
-    reading is kept: a wrong pairing is worse than a missing one.
+    Only when the counts match, the values form one contiguous list, every value
+    carries its own unit, and the metrics named are unambiguous. Otherwise the
+    conservative single-value reading is kept: a wrong pairing is worse than a
+    missing one.
+
+    Contiguity is what separates a real list from prose that happens to hold
+    several numbers. "30.72 dB average PSNR on the five-degradation setting and
+    32.83 dB on the three-degradation setting, outperforming ... by +0.5∼1.1 dB"
+    has three numbers and three benchmark names, but the numbers measure
+    *settings* and the last one is a span bound; zipping them put 1.1 dB on
+    GoPro.
     """
     matches = list(_DELTA_VALUE.finditer(text))
     if len(matches) < 2:
+        return []
+    if any(_in_a_range(text, match.start(), match.end()) for match in matches):
+        return []
+    if any(
+        len(text[first.end() : second.start()]) > _LIST_GAP
+        for first, second in zip(matches, matches[1:])
+    ):
         return []
     ordered = _ordered_datasets(text)
     if len(ordered) != len(matches):
@@ -351,7 +410,11 @@ def _delta_facts(
     """
     if not _DELTA_WORD.search(text):
         return []
-    matches = list(_DELTA_VALUE.finditer(text))
+    matches = [
+        match
+        for match in _DELTA_VALUE.finditer(text)
+        if not _in_a_range(text, match.start(), match.end())
+    ]
     if not matches:
         return []
     named = {match.group(1).upper() for match in _METRIC_RE.finditer(text)}
