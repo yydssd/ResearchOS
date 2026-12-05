@@ -48,6 +48,35 @@ _SPECULATION_MARKERS = re.compile(
     re.IGNORECASE,
 )
 _COMPARATIVE = re.compile(r"(improve|outperform|better|gain|surpass|exceed)", re.IGNORECASE)
+# HTML tables do not always reach the extractor as `EvidenceType.TABLE`: the
+# loader can flatten `<tr>`/`<td>` into a TEXT line first, and that line still
+# matches `_CLAIM_MARKERS` (several PSNR/SSIM cells, "Column 1", many numbers).
+# Such rows belong to Table Evidence / the quantitative ledger, not to prose
+# claims; leaving them in inflated the 20-paper ledger by ~700 rows and made
+# numeric table cells look like experimental conflicts.
+_TABLE_METRIC = re.compile(
+    r"\b(psnr|ssim|lpips|fid|niqe|rmse|mae|flops?|params?)\b", re.IGNORECASE
+)
+_TABLE_COLUMN = re.compile(r"\bColumn \d+\b")
+_TABLE_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def _looks_like_table_row(text: str) -> bool:
+    """A flattened table row, not a sentence.
+
+    Requires either repeated generated column labels, or at least two pipes
+    beside two metric names. A prose sentence with one pipe and one metric
+    survives.
+    """
+    pipes = text.count("|")
+    columns = len(_TABLE_COLUMN.findall(text))
+    metrics = len(_TABLE_METRIC.findall(text))
+    numbers = len(_TABLE_NUMBER.findall(text))
+    return (
+        columns >= 2
+        or (pipes >= 2 and metrics >= 2)
+        or (pipes >= 3 and metrics >= 1 and numbers >= 3)
+    )
 _CITATION = re.compile(r"\[(\d{1,3})\]")
 _CORRECTION = re.compile(
     r"\b(incorrect|not correct|erroneous|erratum|misprint|typo|should be|should read)\b",
@@ -117,6 +146,8 @@ class HeuristicClaimBuilder:
             if item.evidence_type == EvidenceType.TABLE:
                 continue
             text = item.text.strip()
+            if _looks_like_table_row(text):
+                continue
             if not (_CLAIM_MARKERS.search(text) or _SPECULATION_MARKERS.search(text)):
                 continue
             identity = extract_identity(

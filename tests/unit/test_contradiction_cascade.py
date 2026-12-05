@@ -67,6 +67,29 @@ def test_metric_without_overlap_is_experimental_incompatibility():
     assert _relationship(a, b) == ContradictionType.EXPERIMENTAL_INCOMPATIBILITY
 
 
+def test_a_gain_is_not_compared_with_an_absolute_score():
+    """`psnr_delta=0.30` and `psnr=27.54` are different measures.
+
+    Before the bucket key fix, P5 called this an experimental incompatibility:
+    "improves PSNR by 0.30 dB" was stored as an absolute 0.30 dB value and then
+    compared with a 27.54 dB score.
+    """
+    a = _claim(
+        direction="UP",
+        conditions="backbone=cnn",
+        bucket="psnr_delta=0.3",
+        tiers={"backbone": "sentence"},
+    )
+    b = _claim(
+        direction="UP",
+        conditions="backbone=cnn",
+        bucket="psnr=27.54;lpips=0.37",
+        tiers={"backbone": "sentence"},
+    )
+
+    assert _relationship(a, b) == ContradictionType.INSUFFICIENT_EVIDENCE
+
+
 def test_different_conditions_with_the_same_direction_are_complementary():
     """Row 3 has two arms: opposite directions give SCOPE_DIFFERENCE (covered),
     same direction gives COMPLEMENTARY (not covered). Without this the

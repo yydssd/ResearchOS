@@ -1,0 +1,68 @@
+# P5 claim hygiene：表格行与“增益/绝对值”混用（2026-12-05）
+
+> 目的：解释为什么当前 20 篇留出集上的 P5 判定数从 1,876 降到 23，以及
+> 为什么 `TRUE_CONTRADICTION` 仍然是 0、`contradiction_recall` 仍不能测。
+> 所有数字都在同一份 `.holdout_cache/` 20 篇缓存上、用当前代码重跑得到；
+> 不是对 `docs/evaluation/2026-11-13-p5-contradiction.md` 历史数字的改写。
+
+## 1. 三个版本的同一语料对照
+
+| 版本 | claims | supported | assessments | SCOPE | COMPLEM | EXPERIM | INSUFF | TRUE |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 过滤前 | 3,015 | 2,917 | 1,876 | 844 | 3 | 13 | 1,016 | 0 |
+| 只过滤表格行 | 2,282 | 2,184 | 23 | 13 | 3 | 2 | 5 | 0 |
+| 再区分 delta/绝对值 | 2,282 | 2,184 | 23 | 13 | 3 | 0 | 7 | 0 |
+
+过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
+
+```text
+Restormer | Column 1 29.37 | Snow PSNR 0.881 | Snow SSIM 29.22 | ...
+```
+
+它们带着 PSNR/SSIM、列标签和大量数字，进入 claim ledger 后又被 P5 当作
+可比事实，制造了 1,876 条判定中的绝大多数。`EvidenceType.TABLE` 检查没有
+覆盖这种“先被 HTML loader 压成 TEXT”的行。
+
+## 2. 两个修复
+
+### 2.1 表格行的文本形态也过滤
+
+`claim_builder.py` 新增 `_looks_like_table_row()`：重复的 `Column N`，或至少
+两个 `|` 加两个指标名，或至少三个 `|` 加一个指标名和三个数字，视为表格行。
+prose 句子即使带一个 `|` 和一个指标也保留。
+
+回归：`tests/unit/test_table_claims.py` 新增 TEXT 表格行与单竖线 prose 两条。
+
+### 2.2 “提升 0.30 dB”不再存成“PSNR=0.30”
+
+`quantitative.py` 的 metric pass 原来把 `improves PSNR by 0.30 dB` 的 0.30
+存成绝对 PSNR 值。P5 随后拿它和 `achieves 27.54 dB PSNR` 比较，判成
+`EXPERIMENTAL_INCOMPATIBILITY`。现在数字紧跟 `by/of` 或附近有 gain 词时，
+写入 `delta` 而不是 `value`；`claims.py` 的 bucket 写成 `psnr_delta=0.30`，
+与 `psnr=27.54` 分开。`assess_pair()` 只在两侧 bucket 的 measure 有交集时
+才比较数值，否则给 `INSUFFICIENT_EVIDENCE`，不再把“增益 vs 绝对值”当冲突。
+
+回归：`tests/unit/test_quantitative.py`、`tests/unit/test_contradiction_cascade.py`。
+
+## 3. 仍然不能说什么
+
+- `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
+  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 23 条判定当分母。
+- 23 条判定里仍有重复 claim（`σ=25\sigma=25` 与 `σ=25`）和把方法描述
+  当结果句配对的案例。它们是 P4 的 identity/condition 提取问题，不是 P5
+  规则放宽就能解决的。
+- 过滤表格行让“带 dataset 的 claim”从表格行回落到 prose：181/2,184
+  （8.3%）有 dataset，163（7.5%）有 metric。这个下降是诚实的代价：这些
+  事实仍在 Table Evidence / quantitative ledger，只是不再冒充 prose claim。
+- 本文件只覆盖 20 篇图像复原缓存；没有覆盖 PDF 表格、扫描件或第二领域。
+
+## 4. 复现
+
+```powershell
+$env:PYTHONPATH='src'
+D:\Anaconda\python.exe scripts\holdout_contradiction_quality.py `
+    --ids-file docs\evaluation\holdout-ids-2026-11-12.txt
+```
+
+输出应显示 `claims 2282`、`assessments 23`、`EXPERIMENTAL_INCOMPATIBILITY 0`、
+`TRUE_CONTRADICTION` 不出现。

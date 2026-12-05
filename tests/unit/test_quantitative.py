@@ -41,12 +41,15 @@ def test_extracts_one_fact_per_metric_in_the_same_sentence():
     metrics = {f.metric for f in facts}
     assert {"PSNR", "SSIM"} <= metrics
     psnr = next(f for f in facts if f.metric == "PSNR")
-    assert psnr.value == 0.42
+    # "by 0.42 dB" is a gain, not an absolute 0.42 dB PSNR score.
+    assert psnr.value is None
+    assert psnr.delta == 0.42
     assert psnr.dataset == "Rain100H"
     assert psnr.unit == "dB"
     # SSIM is unitless here even though the sentence also mentions dB.
     ssim = next(f for f in facts if f.metric == "SSIM")
     assert ssim.unit is None
+    assert ssim.delta == 0.013
     assert [f.seq for f in facts] == list(range(len(facts)))
 
 
@@ -55,7 +58,8 @@ def test_extracts_percent_unit():
         "The method improves FID by 12.5% on the COCO dataset.", evidence_id="e3"
     )
     assert facts[0].metric == "FID"
-    assert facts[0].value == 12.5
+    assert facts[0].value is None
+    assert facts[0].delta == 12.5
     assert facts[0].unit == "percent"
 
 
@@ -105,7 +109,8 @@ def test_delta_pass_does_not_duplicate_metric_rows():
 
     assert len(rows) == 1
     assert rows[0].metric == "PSNR"
-    assert rows[0].delta is None
+    assert rows[0].value is None
+    assert rows[0].delta == 0.42
 
 
 def test_delta_requires_a_gain_word():

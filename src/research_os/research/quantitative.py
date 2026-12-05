@@ -47,6 +47,31 @@ _DELTA_RANGE = re.compile(
 )
 
 
+def _delta_context(text: str, value_start: int, value_end: int) -> bool:
+    """Whether a metric-adjacent number is a gain, not an absolute score.
+
+    "improves PSNR by 0.42 dB" names the metric, so the metric pass used to
+    store 0.42 as an absolute PSNR value. P5 then compared that gain with a
+    real 27.54 dB score and called it an experimental incompatibility. The
+    immediate "by"/"of" before the number, or a gain word after it, marks the
+    number as a delta.
+    """
+    before = text[max(0, value_start - 24) : value_start]
+    after = text[value_end : value_end + 24]
+    if re.search(r"\b(?:by|of)\s*[+\-−]?\s*$", before, re.IGNORECASE):
+        return True
+    # A gain word after the number ("0.42 dB gain", "0.42 dB improvement")
+    # marks a delta. Do not scan the whole preceding clause: "improves X and
+    # achieves 39.60 dB PSNR" would then misread the absolute score as a gain.
+    return bool(
+        re.search(
+            r"\b(?:gain|improv\w*|increas\w*|reduc\w*|boost\w*|better)\b",
+            after,
+            re.IGNORECASE,
+        )
+    )
+
+
 def _dataset(text: str) -> str | None:
     lowered = text.lower()
     for name in DATASETS:
@@ -231,6 +256,7 @@ class HeuristicQuantitativeExtractor:
             seen.add(metric)
 
             comparator_value = None
+            is_delta = False
             if sentence_range:
                 value = float(sentence_range.group(2))
                 value_end = sentence_range.end(2)
@@ -239,7 +265,8 @@ class HeuristicQuantitativeExtractor:
                 nearest = _nearest_number(text, match.start(), match.end())
                 if nearest is None:
                     continue
-                value, _value_start, value_end = nearest
+                value, value_start, value_end = nearest
+                is_delta = _delta_context(text, value_start, value_end)
                 compared = re.search(
                     r"compared\s+(?:with|to)\s+(\d+(?:\.\d+)?)", text[match.end() :], re.IGNORECASE
                 )
@@ -253,10 +280,11 @@ class HeuristicQuantitativeExtractor:
                     dataset=dataset,
                     metric=metric,
                     method=method,
-                    value=value,
+                    value=None if is_delta else value,
                     comparator=comparator,
                     comparator_value=comparator_value,
                     unit=_unit_near(text, value_end),
+                    delta=value if is_delta else None,
                 )
             )
         if not facts:

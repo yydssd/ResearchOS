@@ -47,3 +47,31 @@ def test_table_rows_do_not_enter_a_prose_claim_ledger():
     assert len(claims) == 1
     assert claims[0].text == prose.text
     assert {relation.evidence_id for relation in relations} == {prose.id}
+
+
+def test_a_text_typed_flat_table_row_never_becomes_a_claim():
+    # The HTML loader can flatten a <tr> into TEXT before the extractor sees it;
+    # the type check alone misses this row, and the PSNR/SSIM cells then become a
+    # "claim" that pollutes pairing and the report.
+    table_row = _evidence(
+        "Restormer | Column 1 29.37 | Snow PSNR 0.881 | Snow SSIM 29.22 | "
+        "Rain + Fog PSNR 0.907 | Rain + Fog SSIM 31.21",
+        EvidenceType.TEXT,
+    )
+
+    claims, relations = HeuristicClaimBuilder().build([table_row])
+
+    assert claims == []
+    assert relations == []
+
+
+def test_a_prose_sentence_with_one_pipe_and_one_metric_survives():
+    prose = _evidence(
+        "The baseline reports PSNR 28.1 | our method improves it by 0.4 dB.",
+        EvidenceType.TEXT,
+    )
+
+    claims, _ = HeuristicClaimBuilder().build([prose])
+
+    assert len(claims) == 1
+    assert claims[0].text == prose.text

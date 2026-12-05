@@ -164,6 +164,16 @@ def _buckets(claim: Claim) -> tuple[str, ...]:
     return tuple(filter(None, parts[6].split(";"))) if len(parts) >= 7 else ()
 
 
+def _bucket_keys(buckets: tuple[str, ...]) -> set[str]:
+    """The measure each value belongs to (`psnr`, `psnr_delta`, `dB`).
+
+    `psnr=27.54` and `psnr_delta=0.30` are not two readings of one quantity:
+    one is an absolute score, the other a gain. Comparing them produces a
+    false experimental incompatibility.
+    """
+    return {item.split("=", 1)[0] for item in buckets if "=" in item}
+
+
 OPPOSITE = {("UP", "LEVEL"), ("LEVEL", "UP"), ("UP", "DOWN"), ("DOWN", "UP"), ("DOWN", "LEVEL"), ("LEVEL", "DOWN")}
 
 # Provenance tiers that actually prove a claim used the setup it names (HD-014).
@@ -268,10 +278,16 @@ def assess_pair(a: Claim, b: Claim) -> ContradictionAssessment | None:
 
     buckets_a, buckets_b = _buckets(a), _buckets(b)
     if buckets_a and buckets_b and buckets_a != buckets_b:
+        if _bucket_keys(buckets_a) & _bucket_keys(buckets_b):
+            return _assessment(
+                a, b, ContradictionType.EXPERIMENTAL_INCOMPATIBILITY,
+                f"same scope, same direction, different values: {';'.join(buckets_a)} vs {';'.join(buckets_b)}",
+                ConfidenceLabel.MEDIUM,
+            )
         return _assessment(
-            a, b, ContradictionType.EXPERIMENTAL_INCOMPATIBILITY,
-            f"same scope, same direction, different values: {';'.join(buckets_a)} vs {';'.join(buckets_b)}",
-            ConfidenceLabel.MEDIUM,
+            a, b, ContradictionType.INSUFFICIENT_EVIDENCE,
+            f"reported values use different measures: {';'.join(buckets_a)} vs {';'.join(buckets_b)}",
+            ConfidenceLabel.LOW,
         )
 
     if not buckets_a or not buckets_b:

@@ -226,6 +226,11 @@ def _buckets(quantitative: list[QuantitativeEvidence]) -> tuple[str, ...]:
         if row.metric and row.value is not None:
             digits = _BUCKET_DIGITS.get(row.metric.upper(), 1)
             buckets.append(f"{row.metric.lower()}={round(row.value, digits)}")
+        elif row.metric and row.delta is not None:
+            # A delta is not an absolute score. Keeping both under `psnr=`
+            # let P5 compare "improves by 0.30 dB" with "achieves 27.54 dB".
+            digits = _BUCKET_DIGITS.get(row.metric.upper(), 1)
+            buckets.append(f"{row.metric.lower()}_delta={round(row.delta, digits)}")
         elif row.delta is not None:
             buckets.append(f"{row.unit or 'unit'}:{round(row.delta, 2)}")
     return tuple(sorted(set(buckets)))
