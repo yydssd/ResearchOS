@@ -42,20 +42,54 @@ DATASETS: tuple[str, ...] = (
 )
 
 
+# A sentence that puts benchmark names directly before the noun is naming them,
+# even when the paper's domain sits outside the curated list above ("on
+# SegSTRONG-C and CEC datasets", "on the ICVL and ARAD datasets"). Without this
+# those numbers carry no scope; with it they carry exactly the names the authors
+# wrote. The noun is required, so "on the deraining and desnowing datasets"
+# (tasks, lowercase) and "on three datasets" (no name) add nothing.
+_DATASET_LIST = re.compile(
+    r"\b(?:on|over|across)\s+(?:the\s+)?"
+    r"(?P<names>[A-Z][A-Za-z0-9\-]*"
+    r"(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+)[A-Z][A-Za-z0-9\-]*)*)"
+    r"\s+(?:datasets?|benchmarks?)\b"
+)
+_LIST_STOPWORDS = frozenset(
+    {
+        "these", "this", "that", "those", "our", "the", "two", "three", "four",
+        "five", "several", "all", "both", "public", "real", "synthetic", "large",
+        "small", "standard", "image", "images", "video", "training", "test",
+        "testing", "benchmark", "dataset", "datasets",
+    }
+)
+
+
+def _listed_datasets(text: str) -> set[str]:
+    out: set[str] = set()
+    for match in _DATASET_LIST.finditer(text):
+        for raw in re.split(r",|\band\b", match.group("names")):
+            name = raw.strip()
+            if name and name.lower() not in _LIST_STOPWORDS:
+                out.add(name.lower())
+    return out
+
+
 def datasets_in(text: str) -> set[str]:
     """Datasets named in the text, keeping only the most specific variant.
 
     `RealRain-1k-L` must not also match the generic `RealRain-1k`, and a
     section heading mentioning both must not turn into three dataset filters.
+    Names harvested from a "… datasets" list are kept as written (lowercased) so
+    that `LOL-v2-Real` does not collapse back into `LOL`.
     """
     low = text.lower()
-    matched = {name for name in DATASETS if name.lower() in low}
+    known = {name.lower(): name for name in DATASETS if name.lower() in low}
+    for name in _listed_datasets(text):
+        known.setdefault(name, name)
     return {
         name
-        for name in matched
-        if not any(
-            name != other and name.lower() in other.lower() for other in matched
-        )
+        for key, name in known.items()
+        if not any(key != other and key in other for other in known)
     }
 
 # Metrics whose values are comparable only within the same dataset + protocol.

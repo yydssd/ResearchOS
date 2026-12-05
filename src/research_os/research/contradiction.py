@@ -297,6 +297,10 @@ def assess_pair(a: Claim, b: Claim) -> ContradictionAssessment | None:
     # only fixes the slot assignment inside one assessment.
     a, b = sorted((a, b), key=_claim_order_key)
     datasets_a, datasets_b = _datasets(a), _datasets(b)
+    # Curated names keep their display case ("SIDD") while a harvested "… datasets"
+    # list keeps the authors' spelling lowercased, so compare without case.
+    dataset_keys_a = frozenset(name.lower() for name in datasets_a)
+    dataset_keys_b = frozenset(name.lower() for name in datasets_b)
     metrics_a, metrics_b = _metrics(a), _metrics(b)
     aggregate_a, aggregate_b = _aggregate(a), _aggregate(b)
     # An average over tasks/settings has no benchmark by design, so it is the one
@@ -324,7 +328,7 @@ def assess_pair(a: Claim, b: Claim) -> ContradictionAssessment | None:
             ConfidenceLabel.MEDIUM,
         )
 
-    if datasets_a != datasets_b:
+    if dataset_keys_a != dataset_keys_b:
         relation = ContradictionType.COMPLEMENTARY if same_direction else ContradictionType.SCOPE_DIFFERENCE
         return _assessment(
             a, b, relation,
@@ -342,6 +346,19 @@ def assess_pair(a: Claim, b: Claim) -> ContradictionAssessment | None:
         )
 
     if not (metrics_a & metrics_b):
+        # The plan lists "metric has no overlap" under EXPERIMENTAL_INCOMPATIBILITY,
+        # but that label says the two sides report different values under a setup
+        # that cannot be confirmed. With no value on one side ("In terms of SSIM,
+        # DVANet also achieves the best or near-best performance") there is nothing
+        # to be incompatible with, so it stays insufficient.
+        if not _buckets(a) or not _buckets(b):
+            missing = "A" if not _buckets(a) else "B"
+            return _assessment(
+                a, b, ContradictionType.INSUFFICIENT_EVIDENCE,
+                f"metrics do not overlap ({','.join(sorted(metrics_a))} vs "
+                f"{','.join(sorted(metrics_b))}) and side {missing} reports no value",
+                ConfidenceLabel.LOW,
+            )
         return _assessment(
             a, b, ContradictionType.EXPERIMENTAL_INCOMPATIBILITY,
             f"metric has no overlap: {','.join(sorted(metrics_a))} vs {','.join(sorted(metrics_b))}",

@@ -293,7 +293,7 @@ P5 只用落库的 `identity_key` 判断，**不再读原文**。五种关系，
 | 关系 | 含义 | 置信度 |
 | --- | --- | --- |
 | `TRUE_CONTRADICTION` | 同 subject、同 dataset、metric 有交集、条件被证实相同、方向对立 | `DISPUTED` |
-| `EXPERIMENTAL_INCOMPATIBILITY` | 同向但数值不同，或 metric 无交集 | `MEDIUM` |
+| `EXPERIMENTAL_INCOMPATIBILITY` | 同向但数值不同，或 metric 无交集且两侧都报了数值 | `MEDIUM` |
 | `SCOPE_DIFFERENCE` | dataset 或条件不同，方向也不同 | `MEDIUM` |
 | `COMPLEMENTARY` | 范围不同但方向相同（不同基准上各自成立） | `MEDIUM` |
 | `INSUFFICIENT_EVIDENCE` | 缺条件、缺方向、或条件只是继承来的 | `LOW` |

@@ -377,3 +377,12 @@ def test_an_average_never_becomes_a_value_conflict():
 
     result = assess_pair(a, b)
     assert result.relationship == ContradictionType.SCOPE_DIFFERENCE
+
+def test_metrics_without_overlap_need_a_value_on_both_sides():
+    """PSNR vs SSIM is not an experimental incompatibility by itself: with no
+    number on one side ("achieves the best or near-best performance") there is
+    nothing to be incompatible with."""
+    a = _claim(metric="psnr", bucket="psnr=+0.87")
+    b = _claim(metric="ssim", bucket="")
+
+    assert _relationship(a, b) == ContradictionType.INSUFFICIENT_EVIDENCE

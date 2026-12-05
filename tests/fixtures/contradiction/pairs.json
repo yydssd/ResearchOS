@@ -103,8 +103,8 @@
       "b_key": "dvanet|image restoration|csd,srrs,snow100k|ssim|||",
       "a_conditions_from": null,
       "b_conditions_from": null,
-      "expected": "EXPERIMENTAL_INCOMPATIBILITY",
-      "notes": "A reports PSNR, B reports only SSIM: the metric sets do not intersect, so row 4 fires before the empty-conditions row and the pair is not skipped."
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "notes": "A reports PSNR, B reports only SSIM: the metric sets do not intersect. The row now asks whether both sides carry a value before calling that an experimental incompatibility; B's key has an empty bucket segment, so there is no number to be incompatible with. Reached only after CSD/SRRS/Snow100K were parsed from the sentence (2026-12-05 dataset-list harvest)."
     },
     {
       "id": "p09",

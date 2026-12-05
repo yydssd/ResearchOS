@@ -1,10 +1,10 @@
 # P5 claim hygiene：表格行与“增益/绝对值”混用（2026-12-05）
 
 > 目的：解释为什么当前 20 篇留出集上的 P5 判定数从 1,876 降到 30（hygiene
-> 过滤），再因补回 dB 增益的 PSNR 指标升到 54，最后因“跨任务平均”成为可比
-> 条件升到 100（覆盖缺口补齐，不是放宽门槛）。100 条里 69 条是范围差异
-> （其中 47 条涉及一侧是跨任务平均），30 条互补，1 条证据不足，`EXPERIMENTAL`
-> 与 `TRUE` 仍是 0；`contradiction_recall` 仍不能测。
+> 过滤），再因补回 dB 增益的 PSNR 指标升到 54，因“跨任务平均”成为可比
+> 条件升到 100，因数据集列表可读升到 104（都是覆盖缺口补齐，不是放宽门槛）。
+> 104 条里 70 条是范围差异（其中 47 条涉及一侧是跨任务平均），31 条互补，
+> 3 条证据不足，`EXPERIMENTAL` 与 `TRUE` 仍是 0；`contradiction_recall` 仍不能测。
 > 所有数字都在同一份 `.holdout_cache/` 20 篇缓存上、用当前代码重跑得到；
 > 不是对 `docs/evaluation/2026-11-13-p5-contradiction.md` 历史数字的改写。
 
@@ -24,6 +24,7 @@
 | 消融臂条件 + 比较级方向 | 2,281 | 2,183 | 30 | 12 | 18 | 0 | 0 | 0 |
 | dB 指标推断 + 未解析消融臂守卫（§2.11） | 2,281 | 2,183 | 54 | 22 | 31 | 0 | 1 | 0 |
 | 跨任务平均成条件 + 跳过归因 + 勾选矩阵行（§2.12） | 2,276 | 2,178 | 100 | 69 | 30 | 0 | 1 | 0 |
+| 数据集列表 + 指标不交集守卫（§2.13） | 2,268 | 2,170 | 104 | 70 | 31 | 0 | 3 | 0 |
 
 过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
 
@@ -338,22 +339,75 @@ D | Deform ✓ | Deg-Cond ✓ | Seam ✓ | TTD × | PSNR 28.25 | Grid Score 38.7
 `tests/unit/test_memo_contradictions.py`（汇总行）、
 `tests/unit/test_table_claims.py`（勾选矩阵行 + `5×5` 反例）。
 
+### 2.13 “on A, B, and C datasets”：数据集列表，以及指标不交集的守卫
+
+上一节留下了 15 对“有指标、没基准”。其中一类不是“句子真没写基准”，而是基准
+写成了枚举并被词表漏掉：
+
+```text
+DVANet improves the PSNR by 0.87 dB, 0.55 dB, and 0.22 dB on the CSD, SRRS,
+and Snow100K datasets, respectively.
+```
+
+三条都落在图像复原词表之外（CSD、SRRS 不在 `DATASETS`），于是整句无 dataset。
+同时 `LOL-v2-Real`/`LOL-v2-Syn` 只命中词表里的 `LOL`，**把 LOL-v2 的数字记到
+LOL 名下**——这既是漏召回也是精度错误。
+
+修法不是无限扩词表，而是承认“紧贴在 datasets/benchmarks 名词前的专名列表就是
+作者在命名基准”：
+
+1. `lexicon._DATASET_LIST`：`on|over|across (the)? <A...> (and/`,` <B...>)
+   datasets?|benchmarks?`，每个名称必须以大写字母开头；停用词表挡掉
+   `three datasets`、`these datasets`、`our datasets`。任务名（`deraining and
+   desnowing datasets`）是小写，天然不命中。
+2. 收获的名字存小写（保持作者拼写），并与词表名按不区分大小写合并、仍走
+   “最具体变体”规则——`lol` 被 `lol-v2-real` 吸收，不再冒充 LOL。
+3. `assess_pair` 的数据集比较改为不区分大小写（词表名保留 `SIDD` 这种展示
+   大小写，收获名是小写）。
+
+这也让一个旧的假 EXPERIMENTAL 浮出来：DVANet 的
+“Compared with the best competing methods … PSNR 0.87/0.55/0.22 dB on CSD, SRRS,
+Snow100K” 与 “In terms of SSIM, DVANet also achieves the best or near-best
+performance” 现在都带数据集，走到“metric 不交集”分支，被记为
+`EXPERIMENTAL_INCOMPATIBILITY`。但后者**没有任何数值**——没有可“不相容”的数字。
+分支收紧为：metric 不交集时，只有两侧都带 value bucket 才是 EXPERIMENTAL
+（保持 README 的“或 metric 无交集”定义），否则 `INSUFFICIENT_EVIDENCE`。
+夹具 p08 的期望随之从 EXPERIMENTAL 改为 INSUFFICIENT，并在 `notes` 里写明
+原因（这是规则细化，不是为了让夹具变绿）。
+
+效果（同一份 20 篇缓存）：
+
+- 带 dataset 的 claim **197 → 345**（9.0% → 15.9%）；claim 2,276 → 2,268，
+  净减 8 条是身份里新增数据集段后重复句被合并（merge gate 61 → 94）；
+- `skipped_missing_dataset` 15 → **11**、`skipped_missing_scope` 391 → 376；
+  `skipped_missing_metric` 5 → 12（更多对被判为“有基准但缺指标”，符合预期）；
+- 判定 100 → **104** = 70 scope / 31 complementary / 3 insufficient /
+  **0 experimental / 0 true**。
+
+回归：`tests/unit/test_lexicon.py`（7 条：词表名、枚举列表、LOL-v2 不塌回 LOL、
+跨领域基准、任务名不命中、计数不命中、词表与收获名不重复）；
+`tests/unit/test_contradiction_cascade.py` 的
+`test_metrics_without_overlap_need_a_value_on_both_sides`；
+`tests/unit/test_evaluate_contradiction.py`（p08 新标签）。
+
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
-  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 100 条判定当分母。
+  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 104 条判定当分母。
 - 47 条涉及“跨任务平均”的对只会是 `SCOPE_DIFFERENCE`，这是设计约束，不是
   新证据：它说明“一张平均表不能和单基准数字直接比”，不说明任何方法更强。
 - 消融臂的 `arm` 条件只覆盖显式 `switch to X`；用 anaphora（`This strategy`）
   指代的臂仍没有显式条件。两个都未解析的臂靠守卫降级为 INSUFFICIENT，不做
   共指消解（用户已否决读取层 alias 方案）；一臂显式、一臂 anaphora 时靠条件
   差异分开。
-- 过滤表格行让“带 dataset 的 claim”从表格行回落到 prose：197/2,178
-  （9.0%）有 dataset，199（9.1%）有 metric。这些事实仍在 Table Evidence /
+- 过滤表格行让“带 dataset 的 claim”从表格行回落到 prose：345/2,170
+  （15.9%）有 dataset，199（9.2%）有 metric。这些事实仍在 Table Evidence /
   quantitative ledger，prose claim 不冒充表格行。
-- 剩余 15 对“有指标、无基准”仍是跳过，其中一部分是**枚举数据集没被解析**
-  （`on the CSD, ... and ... datasets`），不是句子真的没点名基准；这属于 P4
-  的枚举归属缺口，没在本次修。
+- 剩余 11 对“有指标、无基准”仍是跳过；枚举列表已经能收（§2.13），剩下的
+  是“For ACL, …”这类没有任何 `datasets` 名词的句子，无法证明是基准名。
+- 枚举列表会把一句里的三个基准都挂到同一条 claim 上（`0.87/0.55/0.22 dB on
+  CSD, SRRS, Snow100K`），数值与基准的逐项对应仍靠“按出现顺序”的启发式，
+  这次没有改动。
 - 本文件只覆盖 20 篇图像复原缓存；没有覆盖 PDF 表格、扫描件或第二领域。
 
 ## 4. 复现
@@ -364,9 +418,9 @@ D:\Anaconda\python.exe scripts\holdout_contradiction_quality.py `
     --ids-file docs\evaluation\holdout-ids-2026-11-12.txt
 ```
 
-输出应显示 `claims 2276`、`assessments 100`、`skipped_missing_scope 391`、
-`skipped_aggregate 609`、`EXPERIMENTAL_INCOMPATIBILITY` 不出现、
-`TRUE_CONTRADICTION` 不出现。
+输出应显示 `claims 2268`、`assessments 104`、`claims with a dataset 345`、
+`skipped_missing_scope 376`、`skipped_aggregate 609`、
+`EXPERIMENTAL_INCOMPATIBILITY` 不出现、`TRUE_CONTRADICTION` 不出现。
 
 ## 5. 冻结的复核入口
 
