@@ -108,7 +108,7 @@ def test_pairs_missing_only_a_metric_are_counted_as_such():
 
     def claim(metric):
         # Same subject/task/dataset; one side simply has no metric recorded.
-        key = f"m|image restoration|sidd|{metric}||backbone=cnn|"
+        key = f"m|image restoration|sidd|{metric}||backbone=cnn|psnr=39.18"
         return Claim(
             text="x",
             status=ClaimStatus.SUPPORTED,

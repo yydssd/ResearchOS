@@ -32,6 +32,7 @@ class PairingStats:
     skipped_missing_dataset: int = 0
     skipped_missing_metric: int = 0
     skipped_self_prefilter: int = 0
+    skipped_non_result: int = 0  # meta/method sentence, no direction and no value
     skipped_same_value: int = 0  # P4 should have merged these; a hit is a defect
     failed_pairs: int = 0  # assess_pair raised; distinct from any scope skip
     failed_by_error: dict[str, int] = field(default_factory=dict)  # error type -> count
@@ -119,6 +120,9 @@ def pair_candidates(claims: list[Claim]) -> tuple[list[tuple[Claim, Claim]], Pai
             ):
                 stats.skipped_self_prefilter += 1
                 continue
+            if not (_is_result_claim(a) and _is_result_claim(b)):
+                stats.skipped_non_result += 1
+                continue
             pairs.append((a, b))
 
     stats.total_before_cap = len(pairs)
@@ -172,6 +176,19 @@ def _bucket_keys(buckets: tuple[str, ...]) -> set[str]:
     false experimental incompatibility.
     """
     return {item.split("=", 1)[0] for item in buckets if "=" in item}
+
+
+def _is_result_claim(claim: Claim) -> bool:
+    """A result sentence states a direction or a numeric value.
+
+    `In tables, the best scores ... are highlighted` and `We report PSNR on
+    ...` are meta/method sentences. They have neither, but can inherit a
+    dataset from the section scope and then pair with a real result, producing
+    a scope difference no reader would call a finding.
+    """
+    return _directions(claim) is not None or any(
+        not bucket.startswith("text=") for bucket in _buckets(claim)
+    )
 
 
 OPPOSITE = {("UP", "LEVEL"), ("LEVEL", "UP"), ("UP", "DOWN"), ("DOWN", "UP"), ("DOWN", "LEVEL"), ("LEVEL", "DOWN")}
