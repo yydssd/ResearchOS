@@ -316,3 +316,31 @@ def test_an_average_over_several_benchmarks_has_no_single_dataset():
     )
 
     assert [(r.dataset, r.value) for r in rows] == [(None, 30.7)]
+
+def test_a_value_after_a_comma_belongs_to_the_next_metric():
+    """'(32.24dB PSNR, 0.9392 SSIM)' used to give PSNR the SSIM score: the next
+    cell's number was one character nearer than the value before the unit."""
+    rows = EXTRACTOR.extract_from_text(
+        "Employing LDRConv with a patch size of 2 results in similar outcomes "
+        "(32.24dB PSNR, 0.9392 SSIM), indicating that limited context hinders "
+        "dynamic range adaptation.",
+        evidence_id="e1",
+    )
+
+    assert [(r.metric, r.value) for r in rows] == [("PSNR", 32.24), ("SSIM", 0.9392)]
+
+
+def test_a_metric_without_a_number_in_its_own_cell_falls_back_to_distance():
+    """The cell rule must not cut off the value-before order: 'PSNR by 0.42 dB'
+    still binds, and a comparator before the comma stays out of the cell."""
+    gain = EXTRACTOR.extract_from_text(
+        "Compared with PromptIR, our method improves PSNR by 0.42 dB on SIDD.",
+        evidence_id="e1",
+    )
+    score = EXTRACTOR.extract_from_text(
+        "Compared with 39.01 dB, the proposed method reaches 39.18 dB PSNR on SIDD.",
+        evidence_id="e1",
+    )
+
+    assert [(r.metric, r.delta) for r in gain] == [("PSNR", 0.42)]
+    assert [(r.metric, r.value) for r in score] == [("PSNR", 39.18)]

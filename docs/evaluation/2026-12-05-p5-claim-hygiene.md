@@ -27,6 +27,7 @@
 | 数据集列表 + 指标不交集守卫（§2.13） | 2,268 | 2,170 | 104 | 70 | 31 | 0 | 3 | 0 |
 | 逐数据集值列表（§2.14） | 2,268 | 2,170 | 104 | 70 | 31 | 0 | 3 | 0 |
 | 设置级数字 + 增益区间（§2.15） | 2,268 | 2,170 | 102 | 68 | 31 | 0 | 3 | 0 |
+| 指标值按逗号单元格绑定（§2.16） | 2,268 | 2,170 | 102 | 68 | 31 | 0 | 3 | 0 |
 
 过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
 
@@ -489,6 +490,49 @@ the three-degradation setting, outperforming recent methods by +0.5∼1.1 dB.
 `test_a_gain_span_is_not_read_as_its_upper_bound`、
 `test_a_from_to_absolute_range_keeps_both_ends`、
 `test_an_average_over_several_benchmarks_has_no_single_dataset`。
+
+### 2.16 指标值按逗号单元格绑定，而不是按全局最近邻
+
+`_nearest_number` 只用字符距离挑数值，遇到“两个指标挤在一个括号里”的句子就
+会把下一个指标的数抢过来。LDRConv 那句（`2403.14614`）是标准反例：
+
+```text
+(32.24dB PSNR, 0.9392 SSIM)
+```
+
+PSNR 的右邻是 `, 0.9392`（距离 2），左邻是 `32.24`（隔着 `dB `，距离 3），
+于是 PSNR 记成 **0.9392**，SSIM 也记成 0.9392。两条 claim 的数值都错，而
+`32.24 dB` 这个真实测量值在账本里消失。
+
+修法是先分“单元格”：逗号、分号、`and`/`while`/`whereas` 切开，指标优先绑定
+**自己格内**的数；只有自己格内没有数时才退回全局距离。括号不算分隔符——否则
+`in average PSNR (32.78 dB ...)` 会丢掉 32.78，把 1.45 dB 的增益当成分数。
+并且只有当**全局最近的那个数落在别的格**时才启用单元格规则，“39.18 dB PSNR
+compared with 39.01”仍然按距离取 39.18。
+
+影响面（同一份 20 篇缓存，逐条 diff 量化行，1367 → 1367 行）：
+
+| 句子 | 修前 | 修后 |
+|---|---|---|
+| `... (25.36dB PSNR, 0.915 SSIM) ...` | PSNR 0.915 | PSNR 25.36 |
+| `... (32.24dB PSNR, 0.9392 SSIM) ...` | PSNR 0.9392 | PSNR 32.24 |
+| `... (32.70dB PSNR, 0.9440 SSIM) ...` | PSNR 0.944 | PSNR 32.70 |
+| `outperforming ... by 0.40 dB in PSNR, 0.88 SSIM` | PSNR 0.88 | PSNR 增益 0.40；SSIM 0.88 |
+| `HSI-VAR achieves better results (...)` | PSNR 0.072 | PSNR 3.45 |
+
+正好 5 行变化，方向全部是“把下一个指标的分数还给下一个指标”；没有一行反向。
+
+判定数不动（102 / 68 / 31 / 3）：这 5 条 claim 都没有基准，本来就落在
+`skipped_missing_dataset` 里。这轮修的是**账本数值本身**，不是配对规则——
+它们会进 memo 的 fact，错值会原样印出来，所以不能因为 P5 计数没变就跳过。
+
+已知未修：`improves PSNR and SSIM by 0.42 dB and 0.013, respectively` 这类
+**指标**的 respectively 列表，SSIM 仍会拿到 0.42；和基准的 respectively 是
+两条不同的路径，留给下一轮。
+
+回归：`tests/unit/test_quantitative.py` 的
+`test_a_value_after_a_comma_belongs_to_the_next_metric`、
+`test_a_metric_without_a_number_in_its_own_cell_falls_back_to_distance`。
 
 ## 3. 仍然不能说什么
 

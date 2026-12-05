@@ -168,18 +168,44 @@ def _numbers(segment: str, base_offset: int) -> list[tuple[int, int, float]]:
     return found
 
 
+_CELL_SPLIT = re.compile(r"[,;]|\band\b|\bwhile\b|\bwhereas\b", re.IGNORECASE)
+
+
+def _cell_bounds(text: str, pos: int) -> tuple[int, int]:
+    """The comma/semicolon/parenthesis cell a metric token sits in.
+
+    "(32.24dB PSNR, 0.9392 SSIM)" used to hand 0.9392 to PSNR: the next cell's
+    value was two characters away, while the real value sat three characters
+    before behind a unit. A value inside the metric's own cell is the one that
+    belongs to it; distance only decides when the cell states no number at all.
+    """
+    start = 0
+    for split in _CELL_SPLIT.finditer(text, 0, pos):
+        start = split.end()
+    end = len(text)
+    for split in _CELL_SPLIT.finditer(text, pos):
+        end = split.start()
+        break
+    return start, end
+
+
 def _nearest_number(text: str, metric_start: int, metric_end: int) -> tuple[float, int, int] | None:
     """Value closest to the metric token, with its span.
 
-    Distance decides, because both orders occur in real papers: "39.18 dB PSNR"
-    (value before) and "PSNR by 0.42 dB" (value after). Comparing distances is
-    what keeps the comparator's number ("compared with 39.01") from being taken
-    as the result.
+    Distance decides between values, because both orders occur in real papers:
+    "39.18 dB PSNR" (value before) and "PSNR by 0.42 dB" (value after). But a
+    metric-cell list states the binding explicitly, so values from another cell
+    are not candidates at all — otherwise "32.24dB PSNR, 0.9392 SSIM" gives
+    PSNR the SSIM score, because that number is nearer by one character.
     """
+    cell_start, cell_end = _cell_bounds(text, (metric_start + metric_end) // 2)
     after_base = metric_end
     after = _numbers(text[after_base : after_base + _NEAR_WINDOW + 12], after_base)
     before_base = max(0, metric_start - _NEAR_WINDOW - 12)
     before = _numbers(text[before_base:metric_start], before_base)
+
+    def in_cell(start: int, end: int) -> bool:
+        return start >= cell_start and end <= cell_end
 
     candidates: list[tuple[int, float, int, int]] = []
     for start, end, value in after:
@@ -194,8 +220,16 @@ def _nearest_number(text: str, metric_start: int, metric_end: int) -> tuple[floa
         return None
     # Ties prefer the value after the metric ("PSNR 39.18").
     candidates.sort(key=lambda item: (item[0], 0))
-    _, value, start, end = candidates[0]
-    return value, start, end
+    closest = candidates[0]
+    if in_cell(closest[2], closest[3]):
+        return closest[1], closest[2], closest[3]
+    # The nearest number belongs to another cell; only then does the cell rule
+    # override distance ("32.24dB PSNR, 0.9392 SSIM"). A comparator inside the
+    # same cell ("39.18 dB PSNR compared with 39.01") keeps distance deciding.
+    local = [item for item in candidates if in_cell(item[2], item[3])]
+    if local:
+        return local[0][1], local[0][2], local[0][3]
+    return closest[1], closest[2], closest[3]
 
 
 def _unit_near(text: str, value_end: int) -> str | None:
