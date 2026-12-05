@@ -197,6 +197,30 @@ def test_t8_ledger_records_primary_evidence_and_verbatim_flag() -> None:
     assert row["claim_kind"] == ClaimKind.FINDING.value
 
 
+def test_t8b_primary_evidence_prefers_the_sentence_that_matches_the_claim() -> None:
+    """A merged claim can carry a same-topic support row that is not its text.
+
+    aioir_002:07 cited "While simpler methods such as WaterNet..." for a claim
+    about Waternet's confidence maps; sorting by evidence id picked the wrong
+    sentence and the citation-support judge then had to judge a mismatch.
+    """
+    text = (
+        "For instance, Waternet [4] integrates enhanced input modes with "
+        "confidence maps to generate improved images."
+    )
+    wrong = (
+        "While simpler methods such as WaterNet [4] benefit from preprocessed "
+        "inputs, more advanced architectures achieve better performance."
+    )
+    claim = _claim(text, "c1")
+    graph = _graph(
+        [claim],
+        {"c1": [_evidence(wrong, "e_58a7a6c0f1f9"), _evidence(text, "e_b5b822889728")]},
+    )
+    row = build_claim_ledger(graph)["claims"][0]
+    assert row["primary_evidence_id"] == "e_b5b822889728"
+
+
 def test_t9_task_critical_fact_is_selected_before_generic_findings() -> None:
     generic = _claim("We report a 0.91 dB improvement on SIDD.", "c1")
     fact = _claim("Our method yields a 0.44 dB improvement on SIDD.", "c2")

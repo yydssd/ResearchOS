@@ -12,7 +12,7 @@ import re
 from collections import defaultdict
 from typing import Protocol
 
-from research_os.domain.enums import ClaimStatus, ClaimType, EvidenceRelation, EvidenceType
+from research_os.domain.enums import ClaimStatus, ClaimType, ConfidenceLabel, EvidenceRelation, EvidenceType
 from research_os.domain.models import (
     Claim,
     ClaimEvidenceRelation,
@@ -48,6 +48,37 @@ _SPECULATION_MARKERS = re.compile(
     re.IGNORECASE,
 )
 _COMPARATIVE = re.compile(r"(improve|outperform|better|gain|surpass|exceed)", re.IGNORECASE)
+_CITATION = re.compile(r"\[(\d{1,3})\]")
+_CORRECTION = re.compile(
+    r"\b(incorrect|not correct|erroneous|erratum|misprint|typo|should be|should read)\b",
+    re.IGNORECASE,
+)
+
+
+def _disputed_citation(
+    text: str, evidence: list[Evidence], chunk_texts: dict[str, str]
+) -> bool:
+    """A citation in the claim is retracted by a correction in the same chunk.
+
+    aioir_004:03 cites DeepUPE5's 0.69 dB; the next sentence says the numbers
+    reported in [100] are incorrect. Keeping the number as a clean finding is
+    exactly the kind of "quote exists, conclusion is wrong" failure the
+    citation-support review is meant to catch. The flag is advisory: the claim
+    is not deleted and its text is not rewritten.
+    """
+    cited = set(_CITATION.findall(text))
+    if not cited:
+        return False
+    for item in evidence:
+        chunk = chunk_texts.get(item.chunk_id or "")
+        if not chunk:
+            continue
+        start = chunk.find(item.text)
+        tail = chunk[start + len(item.text) :] if start >= 0 else chunk
+        for sentence in re.split(r"(?<=[.!?])\s+", tail[:800]):
+            if _CORRECTION.search(sentence) and any(f"[{number}]" in sentence for number in cited):
+                return True
+    return False
 
 
 class ClaimBuilder(Protocol):
@@ -70,6 +101,7 @@ class HeuristicClaimBuilder:
     ) -> tuple[list[Claim], list[ClaimEvidenceRelation]]:
         quantitative = quantitative or []
         scopes: dict[str, BlockScope] = build_section_scopes(chunks or [])
+        chunk_texts = {chunk.id: chunk.text for chunk in (chunks or [])}
         quant_by_evidence: dict[str, list[QuantitativeEvidence]] = defaultdict(list)
         for row in quantitative:
             quant_by_evidence[row.evidence_id].append(row)
@@ -109,6 +141,9 @@ class HeuristicClaimBuilder:
             status, confidence, flags = classify_claim(
                 group["text"], identity, supporting, quant_by_evidence
             )
+            if _disputed_citation(group["text"], supporting, chunk_texts):
+                flags = [*flags, "cited_value_disputed_by_source"]
+                confidence = ConfidenceLabel.LOW
             if identity.subject_inferred:
                 # Provenance of the subject slot; kept beside the other quality
                 # flags so a reader can weigh a claim that speaks for the paper.

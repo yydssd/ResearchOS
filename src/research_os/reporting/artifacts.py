@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 from research_os.domain.enums import ClaimStatus
-from research_os.domain.models import Claim
+from research_os.domain.models import Claim, Evidence
 from research_os.reporting.memo import RunGraph
 
 
@@ -325,7 +325,29 @@ def is_report_eligible(claim: Claim) -> bool:
 
 
 def _evidence_ids(graph: RunGraph, claim_id: str) -> list[str]:
-    return sorted(ev.id for ev in graph.supports.get(claim_id, []))
+    """Evidence ids ordered by how well each sentence matches the claim text.
+
+    A merged claim can carry several support rows with different wording. The
+    renderer prints the first id, and the ledger calls it the primary evidence;
+    sorting by id alone could cite a sentence about the same topic that does not
+    contain the claim (observed on aioir_002:07). Exact text wins, then token
+    overlap, then id for determinism.
+    """
+    claim = next((item for item in graph.claims if item.id == claim_id), None)
+    evidence = graph.supports.get(claim_id, [])
+    if claim is None:
+        return sorted(item.id for item in evidence)
+    claim_text = " ".join(claim.text.lower().split())
+    claim_words = set(re.findall(r"[a-z0-9]+", claim_text))
+
+    def rank(item: Evidence) -> tuple[int, int, str]:
+        text = " ".join(item.text.lower().split())
+        if text == claim_text:
+            return (0, 0, item.id)
+        overlap = len(claim_words & set(re.findall(r"[a-z0-9]+", text)))
+        return (1, -overlap, item.id)
+
+    return [item.id for item in sorted(evidence, key=rank)]
 
 
 def _verbatim(graph: RunGraph, claim: Claim) -> bool:

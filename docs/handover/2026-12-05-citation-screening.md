@@ -60,6 +60,15 @@ AI 标签），因此不能当人工校准，也不能估计 AI 正确率；`cit
 （partial），`ROS:report:aioir_004:03` 仍与旧裁决冲突（partial vs
 unsupported）。
 
+按这版裁决做了分歧归因：ResearchOS 3 条（CAL-05 引用映射、CAL-17
+指代/条件、CAL-28 脚注否定），Baseline 4 条，原人工过严 2 条。CAL-05
+已修：`_evidence_ids()` 不再按 evidence id 取第一条，而按 claim 文本
+匹配优先排序；重渲染 60 条报告后只有 `aioir_002:07` 的引用从
+`e_58a7a6c0f1f9` 变为逐字一致的 `e_b5b822889728`。CAL-28 已加
+`cited_value_disputed_by_source` 检测（新构建的 claim 生效，冻结 P8
+DB 未回填）；CAL-17 仍待附上下文。归因明细见
+`docs/evaluation/2026-12-05-citation-review-error-attribution.md`。
+
 ## 产物
 
 - 面板：`reports/mvp5b2/panel.{md,json}`（gitignored）
@@ -73,6 +82,7 @@ unsupported）。
   `labels_filled.json`、`score.{json,md}`；私钥 `private_key.json` 不展示给审阅者。
 - 用户复审裁决：`reports/mvp5-support/citation-review/adjudication.{json,md}`；
   入库副本 `docs/evaluation/2026-12-05-citation-review-adjudication.{json,md}`。
+- 分歧归因：`docs/evaluation/2026-12-05-citation-review-error-attribution.md`。
 - 判定规则：`docs/evaluation/2026-12-05-citation-support-rubric.md`。
 
 ## 边界与下一步
