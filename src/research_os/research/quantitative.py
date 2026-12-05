@@ -58,7 +58,12 @@ def _delta_context(text: str, value_start: int, value_end: int) -> bool:
     """
     before = text[max(0, value_start - 24) : value_start]
     after = text[value_end : value_end + 24]
-    if re.search(r"\b(?:by|of)\s*[+\-−]?\s*$", before, re.IGNORECASE):
+    if re.search(r"\bby\s*[+\-−]?\s*$", before, re.IGNORECASE):
+        return True
+    # "a gain of +0.44 dB" is a delta; "PSNR of 30.59" is an absolute score.
+    if re.search(r"\bof\s*[+\-−]?\s*$", before, re.IGNORECASE) and re.search(
+        r"\b(?:gain|improv\w*|increas\w*|reduc\w*|boost\w*)\b", before, re.IGNORECASE
+    ):
         return True
     # A gain word after the number ("0.42 dB gain", "0.42 dB improvement")
     # marks a delta. Do not scan the whole preceding clause: "improves X and
@@ -70,6 +75,17 @@ def _delta_context(text: str, value_start: int, value_end: int) -> bool:
             re.IGNORECASE,
         )
     )
+
+
+def _dedupe_adjacent_numbers(text: str) -> str:
+    """Collapse a value duplicated by the HTML/MathML pair.
+
+    arXiv HTML often repeats the same number without a space ("30.3730.37",
+    "1.861.86"). Extracting the second fragment as a separate score produced
+    PSNR=37.0 from "30.3730.37". Only an immediately repeated decimal is
+    collapsed; "1.5 1.5" and version strings are left alone.
+    """
+    return re.sub(r"(?P<num>\d+\.\d+)(?P=num)", r"\g<num>", text)
 
 
 def _dataset(text: str) -> str | None:
@@ -91,6 +107,16 @@ def _numbers(segment: str, base_offset: int) -> list[tuple[int, int, float]]:
     found: list[tuple[int, int, float]] = []
     for match in _NUMBER.finditer(segment):
         if match.start() > 0 and segment[match.start() - 1].isdigit():
+            continue
+        # "[63]" is a citation, not the value of the PSNR/SSIM beside it.
+        if match.start() > 0 and segment[match.start() - 1] == "[":
+            continue
+        if match.end() < len(segment) and segment[match.end()] == "]":
+            continue
+        # "Rain100L" contains a number, but it is not a metric value. A value
+        # attached to a unit ("0.42dB") is still accepted because the preceding
+        # character is a digit or space, not a letter.
+        if match.start() > 0 and segment[match.start() - 1].isalpha():
             continue
         found.append((base_offset + match.start(), base_offset + match.end(), float(match.group(1))))
     return found
@@ -231,6 +257,7 @@ class HeuristicQuantitativeExtractor:
     def extract_from_text(
         self, text: str, evidence_id: str, method_name: str | None = None
     ) -> list[QuantitativeEvidence]:
+        text = _dedupe_adjacent_numbers(text)
         facts: list[QuantitativeEvidence] = []
         sentence_range = _RANGE_RE.search(text)
         dataset = _dataset(text)

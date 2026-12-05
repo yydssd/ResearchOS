@@ -68,6 +68,57 @@ def test_ignores_text_without_metric_or_value():
     assert EXTRACTOR.extract_from_text("PSNR is important for restoration.", evidence_id="e5") == []
 
 
+def test_collapses_a_value_duplicated_by_html():
+    """arXiv HTML often repeats a number as 30.3730.37; that is one value."""
+    rows = EXTRACTOR.extract_from_text(
+        "The L-H unit boosts the performance to 30.3730.37 dB PSNR.", evidence_id="e6"
+    )
+
+    assert len(rows) == 1
+    assert rows[0].metric == "PSNR"
+    assert rows[0].value == 30.37
+    assert rows[0].delta is None
+
+
+def test_collapses_a_duplicated_gain():
+    rows = EXTRACTOR.extract_from_text(
+        "Our method improves PSNR by 1.861.86 dB over PromptIR.", evidence_id="e7"
+    )
+
+    assert len(rows) == 1
+    assert rows[0].value is None
+    assert rows[0].delta == 1.86
+
+
+def test_a_citation_number_is_not_a_metric_value():
+    rows = EXTRACTOR.extract_from_text(
+        "The best PSNR and SSIM [63] are highlighted.", evidence_id="e8"
+    )
+
+    assert rows == []
+
+
+def test_score_of_is_not_a_gain():
+    rows = EXTRACTOR.extract_from_text(
+        "This strategy provides PSNR of 30.59, which is 0.65 dB lower.",
+        evidence_id="e9",
+    )
+
+    assert len(rows) == 1
+    assert rows[0].value == 30.59
+    assert rows[0].delta is None
+
+
+def test_a_dataset_name_is_not_a_metric_value():
+    rows = EXTRACTOR.extract_from_text(
+        "Our model achieves the best PSNR on Rain100L with improvements of 2.58 dB.",
+        evidence_id="e10",
+    )
+
+    assert all(row.value != 100.0 for row in rows)
+    assert any(row.delta == 2.58 for row in rows)
+
+
 def test_extract_from_evidence_links_back_to_evidence_id(tmp_path):
     fixture = tmp_path / "paper.md"
     fixture.write_text(

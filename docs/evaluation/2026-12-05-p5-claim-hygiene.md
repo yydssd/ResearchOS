@@ -44,6 +44,19 @@ prose 句子即使带一个 `|` 和一个指标也保留。
 
 回归：`tests/unit/test_quantitative.py`、`tests/unit/test_contradiction_cascade.py`。
 
+### 2.3 数字提取的三个守卫
+
+同一轮还修了三类把“非数值”当成结果的错误：
+
+- `30.3730.37` 这种 HTML/MathML 重复数字先折叠成 `30.37`，不再切成两个分数。
+- `[63]` 这种引用编号不再被当作 PSNR/SSIM 的值；`Rain100L` 里的 `100`
+  也不再被当作指标值。
+- `PSNR of 30.59` 是绝对值，不是增益；只有 `by 0.42`、`gain of 0.44` 或
+  `0.42 dB improvement` 才写 `delta`。
+
+这三条一起把 review pack 里此前出现的 `psnr=63.0`、`psnr=100.0`、`psnr_delta=30.59`
+清掉。回归在 `tests/unit/test_quantitative.py`。
+
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
@@ -66,3 +79,15 @@ D:\Anaconda\python.exe scripts\holdout_contradiction_quality.py `
 
 输出应显示 `claims 2282`、`assessments 23`、`EXPERIMENTAL_INCOMPATIBILITY 0`、
 `TRUE_CONTRADICTION` 不出现。
+
+## 5. 冻结的复核入口
+
+`scripts/build_contradiction_review.py` 把当前 23 条判定写成盲审包
+（`reports/contradiction-review/review_pack.md`），系统标签只放在
+`private_key.json`，审阅者看不到。`scripts/score_contradiction_review.py`
+在回填 `labels_filled.json` 后计算 exact、κ、分关系精确率和
+`TRUE_CONTRADICTION` 召回；本包没有人工真矛盾时，召回明确写
+`NOT_MEASURED`，不把 0 当成 0% 召回。
+
+这 23 条只覆盖系统已经判定的对，不是候选对的随机样本，因此仍不能估计
+总体 precision 或 recall；它先把错误类型固定下来，供下一轮扩大候选集。
