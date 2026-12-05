@@ -344,3 +344,57 @@ def test_a_metric_without_a_number_in_its_own_cell_falls_back_to_distance():
 
     assert [(r.metric, r.delta) for r in gain] == [("PSNR", 0.42)]
     assert [(r.metric, r.value) for r in score] == [("PSNR", 39.18)]
+
+def test_a_metric_respectively_list_binds_each_value_to_its_metric():
+    """SSIM used to receive the PSNR gain: 0.42 dB was nearer than 0.013."""
+    rows = EXTRACTOR.extract_from_text(
+        "On SIDD, it improves PSNR and SSIM by 0.42 dB and 0.013, respectively.",
+        evidence_id="e1",
+    )
+
+    assert [(r.metric, r.delta) for r in rows] == [("PSNR", 0.42), ("SSIM", 0.013)]
+
+
+def test_a_metric_respectively_list_can_state_absolute_scores():
+    rows = EXTRACTOR.extract_from_text(
+        "PSNR and SSIM are 39.18 dB and 0.95, respectively, on SIDD.",
+        evidence_id="e1",
+    )
+
+    assert [(r.metric, r.value) for r in rows] == [("PSNR", 39.18), ("SSIM", 0.95)]
+
+
+def test_a_metric_respectively_list_requires_matching_counts():
+    """Two metrics and one value is not a list; the old single-value reading
+    stays rather than inventing a second number."""
+    rows = EXTRACTOR.extract_from_text(
+        "It improves PSNR and SSIM by 0.42 dB on SIDD.",
+        evidence_id="e1",
+    )
+
+    assert [(r.metric, r.delta) for r in rows] == [("PSNR", 0.42), ("SSIM", 0.42)]
+
+def test_a_table_or_figure_number_is_not_a_score():
+    """'summarized in Table 1 and Table 2' used to zip PSNR=1, SSIM=2; the
+    metric list must ignore pointers."""
+    rows = EXTRACTOR.extract_from_text(
+        "PSNR and SSIM metrics are summarized in Table 1 and Table 2 for SIDD "
+        "and DND, respectively.",
+        evidence_id="e1",
+    )
+    curve = EXTRACTOR.extract_from_text(
+        "Fig. 7: validation PSNR curves of the ablation variants.",
+        evidence_id="e1",
+    )
+
+    assert rows == []
+    assert [(r.metric, r.value) for r in curve] == []
+
+
+def test_a_real_score_after_a_table_reference_still_binds():
+    rows = EXTRACTOR.extract_from_text(
+        "Table 7(b) demonstrates gains of 1.58 dB PSNR over the baseline.",
+        evidence_id="e1",
+    )
+
+    assert [(r.metric, r.value) for r in rows] == [("PSNR", 1.58)]

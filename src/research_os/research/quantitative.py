@@ -143,6 +143,12 @@ def _dataset(text: str) -> str | None:
     return inline.group(1) if inline else None
 
 
+_REFERENT = re.compile(
+    r"(?:table|tab\.?|fig\.?|figure|section|sec\.?|eq\.?|equation|appendix|algorithm)\s*$",
+    re.IGNORECASE,
+)
+
+
 def _numbers(segment: str, base_offset: int) -> list[tuple[int, int, float]]:
     """Numbers in a slice with absolute offsets.
 
@@ -158,6 +164,10 @@ def _numbers(segment: str, base_offset: int) -> list[tuple[int, int, float]]:
         if match.start() > 0 and segment[match.start() - 1] == "[":
             continue
         if match.end() < len(segment) and segment[match.end()] == "]":
+            continue
+        # "Table 1 and Table 2" is a pointer, not a score: without this guard
+        # the metric list zip read PSNR=1 and SSIM=2 out of a caption.
+        if _REFERENT.search(segment[max(0, match.start() - 14) : match.start()]):
             continue
         # "Rain100L" contains a number, but it is not a metric value. A value
         # attached to a unit ("0.42dB") is still accepted because the preceding
@@ -366,6 +376,89 @@ def _enumerated_facts(
     return facts
 
 
+def _ordered_metrics(text: str) -> list[tuple[int, str]]:
+    """Metric mentions in sentence order, one entry per name."""
+    seen: set[str] = set()
+    found: list[tuple[int, str]] = []
+    for match in _METRIC_RE.finditer(text):
+        name = match.group(1).upper()
+        if name in seen:
+            continue
+        seen.add(name)
+        found.append((match.start(), name))
+    return found
+
+
+_RESPECTIVELY = re.compile(r"\brespectively\b", re.IGNORECASE)
+
+
+def _metric_list_facts(
+    text: str,
+    evidence_id: str,
+    dataset: str | None,
+    comparator: str | None,
+    method: str | None,
+) -> list[QuantitativeEvidence]:
+    """One fact per metric when a sentence lists one value per metric.
+
+    "improves PSNR and SSIM by 0.42 dB and 0.013, respectively" used to give
+    SSIM the PSNR gain: the metric pass takes the nearest number, and 0.42 dB
+    sits closer to the SSIM token than 0.013 does. The same conservatism as the
+    dataset zip applies — the counts must match, the values must form one
+    contiguous list, and every metric must sit on the same side of it.
+    """
+    if not _RESPECTIVELY.search(text):
+        return []
+    metrics = _ordered_metrics(text)
+    if len(metrics) < 2:
+        return []
+    # The metrics must form a list of their own ("PSNR and SSIM ..."). A sentence
+    # that names PSNR in one clause and SSIM three clauses later ("... by +0.35dB
+    # and +0.18dB in PSNR, respectively, and the highest PSNR with the
+    # second-best SSIM") is not a metric list; zipping it handed SSIM the PSNR
+    # gain that belonged to the second dataset.
+    if any(
+        len(text[first[0] : second[0]]) > _LIST_GAP
+        for first, second in zip(metrics, metrics[1:])
+    ):
+        return []
+    values = [
+        item for item in _numbers(text, 0) if not _in_a_range(text, item[0], item[1])
+    ]
+    if len(values) != len(metrics):
+        return []
+    if any(
+        len(text[first[1] : second[0]]) > _LIST_GAP
+        for first, second in zip(values, values[1:])
+    ):
+        return []
+    first_value, last_value = values[0][0], values[-1][1]
+    before = all(pos < first_value for pos, _ in metrics)
+    after = all(pos >= last_value for pos, _ in metrics)
+    if not (before or after):
+        return []
+    # A list shares its structure: "outperforming the second best by +0.35 dB
+    # and +0.18" is two gains even though only the first one sits behind "by".
+    is_delta = any(_delta_context(text, start, end) for start, end, _ in values)
+    facts: list[QuantitativeEvidence] = []
+    for seq, ((_, name), (start, end, value)) in enumerate(zip(metrics, values)):
+        facts.append(
+            QuantitativeEvidence(
+                evidence_id=evidence_id,
+                seq=seq,
+                dataset=dataset,
+                metric=name,
+                method=method,
+                value=None if is_delta else value,
+                comparator=comparator,
+                comparator_value=None,
+                unit=_unit_near(text, end),
+                delta=value if is_delta else None,
+            )
+        )
+    return facts
+
+
 class QuantitativeExtractor(Protocol):
     def extract(
         self, evidence: list[Evidence], method_names: dict[str, str] | None = None
@@ -548,6 +641,11 @@ class HeuristicQuantitativeExtractor:
             # pass as well would add the first value a second time as an
             # untagged row.
             return enumerated
+        per_metric = _metric_list_facts(text, evidence_id, dataset, comparator, method)
+        if per_metric:
+            # "… by 0.42 dB and 0.013, respectively": the nearest-number pass
+            # would give SSIM 0.42 as well.
+            return per_metric
         for match in _METRIC_RE.finditer(text):
             metric = match.group(1).upper()
             if metric in seen:

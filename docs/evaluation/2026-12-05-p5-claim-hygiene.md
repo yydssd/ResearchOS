@@ -28,6 +28,7 @@
 | 逐数据集值列表（§2.14） | 2,268 | 2,170 | 104 | 70 | 31 | 0 | 3 | 0 |
 | 设置级数字 + 增益区间（§2.15） | 2,268 | 2,170 | 102 | 68 | 31 | 0 | 3 | 0 |
 | 指标值按逗号单元格绑定（§2.16） | 2,268 | 2,170 | 102 | 68 | 31 | 0 | 3 | 0 |
+| 指标 respectively 列表 + 表号守卫（§2.17） | 2,268 | 2,170 | 102 | 68 | 31 | 0 | 3 | 0 |
 
 过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
 
@@ -533,6 +534,46 @@ compared with 39.01”仍然按距离取 39.18。
 回归：`tests/unit/test_quantitative.py` 的
 `test_a_value_after_a_comma_belongs_to_the_next_metric`、
 `test_a_metric_without_a_number_in_its_own_cell_falls_back_to_distance`。
+
+### 2.17 指标的 respectively 列表，和“表几”里的数字
+
+§2.16 留了一条已知缺口：`improves PSNR and SSIM by 0.42 dB and 0.013,
+respectively` 里 SSIM 会拿到 0.42。现在补上了 `_metric_list_facts`，规则和数据集
+的 zip 一致——指标 ≥2、数量相等、数值连续、指标在数值同侧，另外要求**指标本身
+也连续**（`PSNR and SSIM`），否则不成立。
+
+最后那条是踩出来的。语料里真实的一句是：
+
+```text
+outperforming the second-best method by +0.35dB and +0.18dB in PSNR,
+respectively, and the highest PSNR with the second-best SSIM ...
+```
+
+两个 dB 是 **rain / raindrop 两个任务**的增益，不是两个指标。第一版没有连续性
+检查，把 0.35 配给 PSNR、0.18 配给 SSIM，凭空造出一条 SSIM 增益。加上“指标要
+连续”后该句不再进列表路径。
+
+同一轮还发现新规则会吃“表号”：`PSNR and SSIM metrics are summarized in Table 1
+and Table 2` 被 zip 成 PSNR=1、SSIM=2。`_numbers` 增加引用词守卫——数字前 14 字符
+内出现 `Table` / `Tab.` / `Fig.` / `Figure` / `Section` / `Eq.` / `Equation` /
+`Appendix` / `Algorithm` 时不算数值。
+
+影响面（同一 20 篇缓存，逐条 diff 量化行）：
+
+- 指标 respectively 列表：**0 行变化**。这 20 篇里没有“两个指标 + 两个值 +
+  respectively”的句子；规则目前只在构造用例上触发，是为下一批语料留的防线，不是
+  这轮的收益。
+- 表号守卫：**-17 行 / +1 行**。删掉的是 `Fig. 7` 被读成 PSNR=7、`Table 2:` 被
+  读成 SSIM=2 这类整行垃圾；新增的 1 行仍在表格 caption 里（`RealRain-1k` 的
+  `1`），本来就会被表格行过滤挡在 claim 之外。
+- P5 判定仍是 102（68 / 31 / 3），跳过原因计数不变。
+
+回归：`tests/unit/test_quantitative.py` 的
+`test_a_metric_respectively_list_binds_each_value_to_its_metric`、
+`test_a_metric_respectively_list_can_state_absolute_scores`、
+`test_a_metric_respectively_list_requires_matching_counts`、
+`test_a_table_or_figure_number_is_not_a_score`、
+`test_a_real_score_after_a_table_reference_still_binds`。
 
 ## 3. 仍然不能说什么
 
