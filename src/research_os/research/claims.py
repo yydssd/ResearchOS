@@ -298,6 +298,18 @@ def extract_identity(
     metrics = {
         m for m in METRICS if re.search(rf"\b{m}\b", identity_text, re.IGNORECASE)
     }
+    # Fold the structured facts' metric into the identity. A gain stated only as
+    # "2.27 dB gain" names no metric word, so the surface scan above finds nothing
+    # even though the quantitative pass attributed it to PSNR (dB is PSNR's unit).
+    # Without this the claim's metric slot stays empty and P5 skips it for a
+    # missing metric. Restricted to the known prose vocabulary so a table-only
+    # metric label cannot leak into a prose identity.
+    known_metrics = {m.upper() for m in METRICS}
+    metrics |= {
+        row.metric.upper()
+        for row in quantitative
+        if row.metric and row.metric.upper() in known_metrics
+    }
     task: str | None = None
     if not datasets and local_datasets:
         datasets = set(local_datasets)

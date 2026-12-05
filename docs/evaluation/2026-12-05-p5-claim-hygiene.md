@@ -1,8 +1,10 @@
 # P5 claim hygiene：表格行与“增益/绝对值”混用（2026-12-05）
 
-> 目的：解释为什么当前 20 篇留出集上的 P5 判定数从 1,876 降到 30，以及
-> 为什么 `TRUE_CONTRADICTION` 仍然是 0、`contradiction_recall` 仍不能测。
-> 其中 18 条是修正归属后才出现的同方法跨数据集/跨条件对，不是新增的“真矛盾”。
+> 目的：解释为什么当前 20 篇留出集上的 P5 判定数从 1,876 降到 30（hygiene
+> 过滤），再因补回 dB 增益的 PSNR 指标升到 54（覆盖缺口补齐，不是放宽门槛），
+> 以及为什么 `TRUE_CONTRADICTION` 仍然是 0、`contradiction_recall` 仍不能测。
+> 54 条里 31 条是修正归属后才出现的同方法跨数据集/跨条件对，1 条是未解析
+> 消融臂的 INSUFFICIENT，都不是新增的“真矛盾”。
 > 所有数字都在同一份 `.holdout_cache/` 20 篇缓存上、用当前代码重跑得到；
 > 不是对 `docs/evaluation/2026-11-13-p5-contradiction.md` 历史数字的改写。
 
@@ -19,7 +21,8 @@
 | 修正 RealRain/SOTS 归属 | 2,281 | 2,183 | 21 | 7 | 11 | 0 | 3 | 0 |
 | 局部数据集继承 | 2,281 | 2,183 | 27 | 9 | 16 | 0 | 2 | 0 |
 | 枚举增益归属 + baseline | 2,281 | 2,183 | 30 | 12 | 17 | 0 | 1 | 0 |
-| 消融臂条件 + 比较级方向（本节） | 2,281 | 2,183 | 30 | 12 | 18 | 0 | 0 | 0 |
+| 消融臂条件 + 比较级方向 | 2,281 | 2,183 | 30 | 12 | 18 | 0 | 0 | 0 |
+| dB 指标推断 + 未解析消融臂守卫（本节） | 2,281 | 2,183 | 54 | 22 | 31 | 0 | 1 | 0 |
 
 过滤前有 733 条（24.3%）claim 是 HTML 表格被压平后的 TEXT 行，例如：
 
@@ -229,16 +232,63 @@ conditions-differ 分支在数值比较之前命中，方向修复才安全。
 `tests/unit/test_claim_direction.py` 的
 `test_comparative_lower_than_quality_is_down` 等四条。
 
+### 2.11 dB 增益补回 PSNR 指标，未解析消融臂不产假冲突
+
+外部审验的 `skipped_missing_metric` 缺口：大量结果句只写“2.27 dB gain over
+PromptIR”，不写 PSNR。指标词表扫描找不到 metric，quantitative 行存成
+`metric=None`、bucket `dB:2.27`，于是 P5 以“缺指标”跳过——尽管 dB 在图像
+复原里就是 PSNR 的单位（SSIM/LPIPS 无量纲）。
+
+修两处：
+
+1. `quantitative._delta_facts`：当**零个**指标词被命名且增益单位是 dB 时，
+   推断 `metric=PSNR`；命名两个指标仍保持 None（歧义不猜）。删除被内联取代
+   的 `_single_metric`。
+2. `claims.extract_identity`：把 quantitative 行的 metric 折进 identity 的
+   metric 槽（仅限已知 prose 词表，表-only 标签如 Runtime 不泄漏）。否则
+   即使行里推断出 PSNR，文本扫描仍使 metric 槽为空。
+
+效果：带 metric 的 claim 159 → 204；`skipped_missing_metric` 22 → 7；判定
+30 → 54（22 scope / 31 complementary / 1 insufficient）。
+
+**但这暴露了一个假冲突**：AdaIR Table 9 的两个消融臂——A“`This ablation
+result ... drop from 30.52 dB to 29.29 dB`”（input-embedding 臂）与 B
+“`This strategy provides PSNR of 30.59`”（average-pooling 臂）——补回 PSNR
+后都成了 `psnr` 绝对值、同 dataset/condition/方向 DOWN，被当成同范围，
+29.29 vs 30.59 误判 `EXPERIMENTAL_INCOMPATIBILITY`。两臂的 `switch to` 信号
+都在**前一句**，本句是 anaphora，没有显式 `arm` 条件（用户已否决共指消解）。
+
+守卫（与“缺失条件绝不读作一致”同源）：句子以指示性消融 anaphora 开头
+（`This ablation/strategy/variant/result/design/approach/configuration`）即
+视为**臂指代未解析**。在 EXPERIMENTAL 与 TRUE 分支前，若任一侧未解析，降级
+为 `INSUFFICIENT_EVIDENCE`（“cannot confirm the same arm”），不产假冲突。
+方法 prose（“This design leverages ...”）无值 bucket，到不了冲突分支，守卫
+只作用于消融结果句。
+
+效果：那 1 个假 EXPERIMENTAL 变为 INSUFFICIENT；最终 54 判定 = 22 scope /
+31 complementary / 1 insufficient / **0 experimental / 0 true**。
+
+回归：`tests/unit/test_quantitative.py` 的
+`test_delta_value_without_metric_is_captured`（改断言 metric=PSNR）、
+`test_two_named_metrics_leave_a_db_gain_ambiguous`；
+`tests/unit/test_claim_identity.py` 的
+`test_inferred_psnr_metric_fills_the_identity_metric_slot`、
+`test_a_table_only_metric_label_does_not_leak_into_prose_identity`；
+`tests/unit/test_contradiction_cascade.py` 的
+`test_unresolved_ablation_anaphora_cannot_form_a_value_conflict`、
+`test_named_scope_value_conflict_is_still_experimental`（守卫不过度触发）。
+
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
-  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 30 条判定当分母。
+  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 54 条判定当分母。
 - 消融臂的 `arm` 条件只覆盖显式 `switch to X`；用 anaphora（`This strategy`）
-  指代的臂仍没有显式条件，靠“另一侧有臂、本侧没有”的条件差异分开，不做
-  共指消解（用户已否决读取层 alias 方案）。
+  指代的臂仍没有显式条件。两个都未解析的臂靠守卫降级为 INSUFFICIENT，不做
+  共指消解（用户已否决读取层 alias 方案）；一臂显式、一臂 anaphora 时靠条件
+  差异分开。
 - 过滤表格行让“带 dataset 的 claim”从表格行回落到 prose：197/2,183
-  （9.0%）有 dataset，159（7.3%）有 metric。这个下降是诚实的代价：这些
-  事实仍在 Table Evidence / quantitative ledger，只是不再冒充 prose claim。
+  （9.0%）有 dataset，204（9.3%）有 metric。这些事实仍在 Table Evidence /
+  quantitative ledger，prose claim 不冒充表格行。
 - 本文件只覆盖 20 篇图像复原缓存；没有覆盖 PDF 表格、扫描件或第二领域。
 
 ## 4. 复现
@@ -249,17 +299,17 @@ D:\Anaconda\python.exe scripts\holdout_contradiction_quality.py `
     --ids-file docs\evaluation\holdout-ids-2026-11-12.txt
 ```
 
-输出应显示 `claims 2281`、`assessments 30`、`EXPERIMENTAL_INCOMPATIBILITY`
+输出应显示 `claims 2281`、`assessments 54`、`EXPERIMENTAL_INCOMPATIBILITY`
 不出现、`TRUE_CONTRADICTION` 不出现。
 
 ## 5. 冻结的复核入口
 
-`scripts/build_contradiction_review.py` 把当前 30 条判定写成盲审包
+`scripts/build_contradiction_review.py` 把当前 54 条判定写成盲审包
 （`reports/contradiction-review/review_pack.md`），系统标签只放在
 `private_key.json`，审阅者看不到。`scripts/score_contradiction_review.py`
 在回填 `labels_filled.json` 后计算 exact、κ、分关系精确率和
 `TRUE_CONTRADICTION` 召回；本包没有人工真矛盾时，召回明确写
 `NOT_MEASURED`，不把 0 当成 0% 召回。
 
-这 30 条只覆盖系统已经判定的对，不是候选对的随机样本，因此仍不能估计
+这 54 条只覆盖系统已经判定的对，不是候选对的随机样本，因此仍不能估计
 总体 precision 或 recall；它先把错误类型固定下来，供下一轮扩大候选集。

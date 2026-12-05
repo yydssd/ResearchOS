@@ -203,6 +203,22 @@ _META_CLAIM = re.compile(
 _RANKING = re.compile(
     r"\b(?:best|highest|second-best|near-best|top-\d+|rank(?:ed|ing)?)\b", re.IGNORECASE
 )
+# A demonstrative ablation anaphora ("This strategy provides PSNR of 30.59 ...",
+# "This ablation result ... shows a drop from 30.52 to 29.29") refers to an arm
+# named in a previous sentence. Coreference is out of scope, so the referent is
+# unresolved: two such sentences cannot be confirmed to describe the same arm,
+# and a same-scope value conflict between them is not justified. This is the
+# "a missing condition is never read as an agreeing one" rule applied to the arm.
+# Method prose ("This design leverages ...") carries no value bucket and never
+# reaches the conflict branches, so the guard only fires on ablation results.
+_ABLATION_ANAPHORA = re.compile(
+    r"^\s*This\s+(?:ablation|strategy|variant|result|design|approach|configuration)\b",
+    re.IGNORECASE,
+)
+
+
+def _unresolved_arm(claim: Claim) -> bool:
+    return bool(_ABLATION_ANAPHORA.search(claim.text))
 
 
 def _is_result_claim(claim: Claim) -> bool:
@@ -337,6 +353,14 @@ def assess_pair(a: Claim, b: Claim) -> ContradictionAssessment | None:
                 f"opposite direction, but {reason}",
                 ConfidenceLabel.LOW,
             )
+        if _unresolved_arm(a) or _unresolved_arm(b):
+            side = "A" if _unresolved_arm(a) else "B"
+            return _assessment(
+                a, b, ContradictionType.INSUFFICIENT_EVIDENCE,
+                f"opposite direction, but side {side} is an ablation variant whose arm "
+                "referent is not resolved; cannot confirm the same arm",
+                ConfidenceLabel.LOW,
+            )
         return _assessment(
             a, b, ContradictionType.TRUE_CONTRADICTION,
             f"same scope, opposite direction: {direction_a} vs {direction_b}",
@@ -345,6 +369,14 @@ def assess_pair(a: Claim, b: Claim) -> ContradictionAssessment | None:
 
     if buckets_a and buckets_b and buckets_a != buckets_b:
         if _bucket_keys(buckets_a) & _bucket_keys(buckets_b):
+            if _unresolved_arm(a) or _unresolved_arm(b):
+                side = "A" if _unresolved_arm(a) else "B"
+                return _assessment(
+                    a, b, ContradictionType.INSUFFICIENT_EVIDENCE,
+                    f"same-scope values differ, but side {side} is an ablation variant "
+                    "whose arm referent is not resolved; cannot confirm the same arm",
+                    ConfidenceLabel.LOW,
+                )
             return _assessment(
                 a, b, ContradictionType.EXPERIMENTAL_INCOMPATIBILITY,
                 f"same scope, same direction, different values: {';'.join(buckets_a)} vs {';'.join(buckets_b)}",

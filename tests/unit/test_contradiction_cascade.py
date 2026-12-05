@@ -80,6 +80,43 @@ def test_same_scope_with_different_values_is_a_conflict_even_without_direction()
     assert _relationship(a, b) == ContradictionType.EXPERIMENTAL_INCOMPATIBILITY
 
 
+def test_unresolved_ablation_anaphora_cannot_form_a_value_conflict():
+    """Two ablation arms named by demonstrative anaphora ("This ablation result
+    ... 29.29", "This strategy ... 30.59") have unresolved referents. Without
+    coreference they cannot be confirmed to be the same arm, so a same-scope
+    value difference is INSUFFICIENT, not a false EXPERIMENTAL_INCOMPATIBILITY.
+    Inferring PSNR from dB exposed exactly this pair (AdaIR Table 9)."""
+    a = _claim(
+        subject="self@sv_1", direction="DOWN", conditions="degradation=50",
+        bucket="psnr=29.29",
+        text="This ablation result in Table 9 shows a performance drop from 30.52 dB to 29.29 dB.",
+    )
+    b = _claim(
+        subject="self@sv_1", direction="DOWN", conditions="degradation=50",
+        bucket="psnr=30.59",
+        text="This strategy provides PSNR of 30.59 (see column 1 in Table 9).",
+    )
+
+    result = assess_pair(a, b)
+    assert result.relationship == ContradictionType.INSUFFICIENT_EVIDENCE
+    assert "arm referent is not resolved" in result.explanation
+
+
+def test_named_scope_value_conflict_is_still_experimental():
+    """The guard must not over-fire: two plainly-stated results with no
+    demonstrative anaphora still form an experimental incompatibility."""
+    a = _claim(
+        direction="DOWN", conditions="degradation=50", bucket="psnr=29.29",
+        text="AdaIR achieves 29.29 dB PSNR on Rain100L at noise level 50.",
+    )
+    b = _claim(
+        direction="DOWN", conditions="degradation=50", bucket="psnr=30.59",
+        text="AdaIR achieves 30.59 dB PSNR on Rain100L at noise level 50.",
+    )
+
+    assert _relationship(a, b) == ContradictionType.EXPERIMENTAL_INCOMPATIBILITY
+
+
 def test_a_gain_is_not_compared_with_an_absolute_score():
     """`psnr_delta=0.30` and `psnr=27.54` are different measures.
 

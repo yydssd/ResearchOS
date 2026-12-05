@@ -337,3 +337,37 @@ def test_enumerated_per_dataset_buckets_are_tagged():
     )
 
     assert identity.value_bucket == ("psnr_delta@gopro=1.04", "psnr_delta@rain100l=2.58")
+
+
+def test_inferred_psnr_metric_fills_the_identity_metric_slot():
+    """'2.27 dB gain over PromptIR' names no metric word, so the surface scan
+    finds nothing. The quantitative pass infers PSNR from the dB unit; the
+    identity must fold that in, or the metric slot stays empty and P5 skips the
+    claim for a missing metric even though the measure is unambiguous."""
+    identity = _identity(
+        "On Rain100L for image deraining, AdaIR yields 2.27 dB gain over PromptIR.",
+        quantitative=[
+            QuantitativeEvidence(
+                evidence_id="e", dataset="Rain100L", metric="PSNR", unit="dB", delta=2.27
+            )
+        ],
+    )
+
+    assert identity.metric == frozenset({"PSNR"})
+    assert identity.value_bucket == ("psnr_delta=2.27",)
+    assert "psnr" in identity.key().split("|")[3]
+
+
+def test_a_table_only_metric_label_does_not_leak_into_prose_identity():
+    """The fold is restricted to the known prose vocabulary: a table-only metric
+    label such as 'Runtime' must not become a prose claim's metric."""
+    identity = _identity(
+        "On Rain100L, AdaIR yields 2.27 dB gain over PromptIR.",
+        quantitative=[
+            QuantitativeEvidence(
+                evidence_id="e", dataset="Rain100L", metric="Runtime", unit="ms", value=11.42
+            )
+        ],
+    )
+
+    assert identity.metric == frozenset()

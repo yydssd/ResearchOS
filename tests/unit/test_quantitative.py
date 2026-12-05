@@ -136,7 +136,9 @@ def test_extract_from_evidence_links_back_to_evidence_id(tmp_path):
 
 def test_delta_value_without_metric_is_captured():
     """78% of value statements never name a metric; without this pass the number
-    stays unstructured and cannot be bucketed or compared at all."""
+    stays unstructured and cannot be bucketed or compared at all. A gain in dB
+    with no metric named is PSNR (dB is PSNR's unit), so the metric is inferred
+    rather than left None."""
     rows = EXTRACTOR.extract_from_text(
         "The larger learning rate brings a gain of +0.44 dB (39.29 dB to 39.73 dB) on SIDD.",
         evidence_id="e1",
@@ -144,7 +146,7 @@ def test_delta_value_without_metric_is_captured():
 
     assert len(rows) == 1
     row = rows[0]
-    assert row.metric is None
+    assert row.metric == "PSNR"
     assert row.delta == 0.44
     assert row.unit == "dB"
     assert row.dataset == "SIDD"
@@ -217,4 +219,22 @@ def test_a_single_named_metric_is_attached_to_a_far_delta():
 
     assert len(rows) == 1
     assert rows[0].metric == "PSNR"
+    assert rows[0].delta == 0.44
+
+
+def test_two_named_metrics_leave_a_db_gain_ambiguous():
+    """With two metric words named the dB gain cannot be attributed to one of
+    them, so the metric stays None rather than guessing PSNR."""
+    from research_os.research.quantitative import _delta_facts
+
+    rows = _delta_facts(
+        "Both PSNR and SSIM improve, with a gain of 0.44 dB.",
+        evidence_id="e1",
+        dataset="SIDD",
+        comparator=None,
+        method=None,
+    )
+
+    assert len(rows) == 1
+    assert rows[0].metric is None
     assert rows[0].delta == 0.44

@@ -233,18 +233,6 @@ def _ordered_datasets(text: str) -> list[tuple[int, str]]:
     return found
 
 
-def _single_metric(text: str) -> str | None:
-    """The metric a delta belongs to when the sentence names exactly one.
-
-    "achieves the best PSNR on ... with improvements of 2.58 dB" names PSNR far
-    from the numbers, so the metric pass finds nothing and the delta used to be
-    stored with metric=None (`dB:2.58`). One distinct metric word is an
-    unambiguous attribution; two are not, and stay None.
-    """
-    named = {match.group(1).upper() for match in _METRIC_RE.finditer(text)}
-    return next(iter(named)) if len(named) == 1 else None
-
-
 def _delta_facts(
     text: str,
     evidence_id: str,
@@ -271,8 +259,17 @@ def _delta_facts(
     matches = list(_DELTA_VALUE.finditer(text))
     if not matches:
         return []
-    metric = _single_metric(text)
+    named = {match.group(1).upper() for match in _METRIC_RE.finditer(text)}
+    metric = next(iter(named)) if len(named) == 1 else None
     unit = "dB" if matches[0].group("unit").lower() == "db" else "percent"
+    # A gain stated in dB with no metric named is PSNR: dB is PSNR's unit in
+    # image restoration (SSIM/LPIPS are unitless), and the delta pass already
+    # requires a gain word. "2.27 dB gain over PromptIR" used to stay metric=None
+    # (`dB:2.27`), so P5 skipped it for a missing metric even though the measure
+    # is unambiguous. Only infer when ZERO metrics are named; two named metrics
+    # stay ambiguous (None) rather than guessing which one the dB belongs to.
+    if metric is None and not named and unit == "dB":
+        metric = "PSNR"
 
     ordered = _ordered_datasets(text)
     first_value = matches[0].start()
