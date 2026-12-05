@@ -57,6 +57,7 @@ class ReportClaim:
     evidence_ids: tuple[str, ...] = ()
     claim_ids: tuple[str, ...] = ()
     mode: str = "extractive"
+    conditions: tuple[str, ...] = ()
 
 _TABLE_HINT = re.compile(
     r"(?i)(?:"
@@ -565,6 +566,7 @@ def render_research_report(graph: RunGraph, *, max_claims: int = 12, task=None) 
             claim_ids=(claim.id,),
             evidence_ids=tuple(_evidence_ids(graph, claim.id)),
             mode="extractive",
+            conditions=tuple(claim.conditions),
         )
         for claim in selected
     ]
@@ -619,7 +621,10 @@ def render_report_claims(
                     f" _(evidence {claim.evidence_ids[0]}; "
                     f"source {_source_title(graph, claim.evidence_ids[0])})_"
                 )
-            lines.append(f"{index}. {_compact(claim.text)}{cite}")
+            warning = ""
+            if "cited_value_disputed_by_source" in claim.conditions:
+                warning = " _(source note disputes the cited value)_"
+            lines.append(f"{index}. {_compact(claim.text)}{cite}{warning}")
             lines.append("")
     lines.extend(
         [

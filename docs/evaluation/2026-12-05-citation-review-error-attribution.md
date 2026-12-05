@@ -43,9 +43,12 @@ evidence id 排序，取第一个；id 最小的那条恰好是同主题的另�
   `cited_value_disputed_by_source`：当 claim 含 `[N]`，同一 chunk 的后续
   句子出现 correction 词（incorrect / not correct / erratum 等）且再次引用
   `[N]` 时，给 claim 加该条件并把置信度降为 LOW。claim 不删除、原文不改写；
-  报告的条件行会显示这个 flag。回归：
-  `tests/unit/test_claim_markers.py`。该检测只对重新构建的 claim 生效，
-  冻结的 P8 SQLite 尚未回填，所以当前报告里 CAL-28 仍不会显示 flag。
+  `render_research_report` 会在该 finding 后打印
+  `_(source note disputes the cited value)_`，memo 的条件行也会显示 flag。
+  回归：`tests/unit/test_claim_markers.py`、
+  `tests/unit/test_report_ledger_metrics.py`。该检测只对重新构建的 claim
+  生效，冻结的 P8 SQLite 尚未回填，所以当前报告里 CAL-28 仍不会显示
+  flag；下一次新 run 会带上。
 - **CAL-17（指代/条件）**：claim 是 “However, this comes at the cost of
   slightly degraded performance, with PSNR dropping to 24.75 dB.”。证据原句
   也这样写，但 “this” 指前文的 reducing diffusion steps；claim 单独出现时

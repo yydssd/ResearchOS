@@ -221,6 +221,15 @@ def test_t8b_primary_evidence_prefers_the_sentence_that_matches_the_claim() -> N
     assert row["primary_evidence_id"] == "e_b5b822889728"
 
 
+def test_report_marks_a_citation_retracted_by_the_source() -> None:
+    text = "MIRNet obtains 0.69 dB improvement over DeepUPE5 [100] on the Adobe-FiveK dataset."
+    claim = _claim(text, "c1")
+    claim.conditions = ["cited_value_disputed_by_source"]
+    graph = _graph([claim], {"c1": [_evidence(text, "e1")]})
+    report = render_research_report(graph)
+    assert "source note disputes the cited value" in report
+
+
 def test_t9_task_critical_fact_is_selected_before_generic_findings() -> None:
     generic = _claim("We report a 0.91 dB improvement on SIDD.", "c1")
     fact = _claim("Our method yields a 0.44 dB improvement on SIDD.", "c2")
