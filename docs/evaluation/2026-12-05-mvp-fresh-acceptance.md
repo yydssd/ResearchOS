@@ -70,9 +70,13 @@ D:\Anaconda\python.exe -m research_os.cli report run_cb19f2ba4012
   不声称跨源排名或独立复现。
 - L3 方法描述缺失（`missing layers: L3`），memo 不推断机制 prose。
 - `citation_support` 仍 `NOT_MEASURED`；本复核不升级该主指标。
-- Appendix C 的消融表 Table 7 用配置数（如 `24`、`48`）作行标签，
-  quantitative ledger 把行标签 `24` 存成了 `method='24'`。这是消融行标签
-  与“方法名”的语义混淆，**不影响**本题 Table 1 的答案（用的是 FReSH-IR 行）；
-  作为后续 P4 表格语义的已知瑕疵记录，不在本轮修。
+- Appendix C 的消融表 Table 7 用配置数（`Channels` 超参，行标签 `24`、`48`）
+  作行标签。此前 quantitative ledger 把行标签 `24` 存成 `method='24'`，
+  等于虚构了一个叫 24 的方法。已修：`table_facts` 识别纯数字行标签为配置索引，
+  `method` 置空、配置仍保留在 `row`；`ResNet50`/`3D-UNet`/`AdaIR†` 这类含数字
+  的真实方法名不受影响。本题 Table 1 答案不变（用的是 FReSH-IR 行）。
+  回归：`tests/unit/test_table_evidence.py` 的
+  `test_numeric_row_label_is_a_config_index_not_a_method`、
+  `test_named_methods_with_digits_are_not_config_indices`。
 - 本复核只覆盖这一道规范题；五题三方基准见
   `docs/evaluation/2026-12-04-mvp5-panel.md`。

@@ -35,6 +35,13 @@ _SELF_ROW_LABELS = {
     "the proposed method",
 }
 
+# A pure-number row label ("24", "48") is a configuration index, not a method
+# name: FReSH-IR's Appendix C Table 7 ablates the "Channels" hyperparameter and
+# labels its rows 48 / 24. Storing method="24" invents a method called 24; the
+# configuration is still carried by `row`, so nothing is lost by leaving the
+# method unset. A trailing footnote marker is allowed ("24†").
+_CONFIG_INDEX = re.compile(r"^\d+(?:\.\d+)?[†‡*]?$")
+
 
 @dataclass
 class TableCellFact:
@@ -218,6 +225,9 @@ def table_facts(
         method = re.sub(r"\s*\(ours?\)\s*", "", method, flags=re.IGNORECASE).strip()
         if method.strip().lower() in _SELF_ROW_LABELS:
             method = names.get(payload.source_version_id) or method
+        if _CONFIG_INDEX.match(method):
+            # A configuration index is not a method name; keep it in `row` only.
+            method = None
         for seq, cell in enumerate(payload.cells):
             facts.append(
                 QuantitativeEvidence(

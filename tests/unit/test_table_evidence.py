@@ -94,3 +94,46 @@ def test_real_latexml_shape_splits_cost_and_psnr_ssim():
     assert adair.value == 31.58
     assert adair.marker == "†"
     assert "[18]" in (adair.footnote or "")
+
+
+def test_numeric_row_label_is_a_config_index_not_a_method():
+    """FReSH-IR Appendix C Table 7 ablates "Channels" and labels rows 48 / 24.
+    A pure-number label is a configuration index, not a method called "24";
+    the method stays unset and the configuration is preserved in `row`."""
+    from research_os.research.table_evidence import TableCellFact, TableRowPayload
+
+    payload = TableRowPayload(
+        evidence_id="e1",
+        source_version_id="sv-test",
+        table="Table 7",
+        table_caption="Ablation on channels.",
+        row="24",
+        row_index=1,
+        dataset=None,
+        cells=[TableCellFact(column="PSNR", unit="dB", value=28.10, col_index=2)],
+    )
+    facts = table_facts([payload], method_names={"sv-test": "FReSH-IR"})
+
+    assert facts[0].method is None
+    assert facts[0].row == "24"
+    assert facts[0].value == 28.10
+
+
+def test_named_methods_with_digits_are_not_config_indices():
+    """'ResNet50' and '3D-UNet' contain digits but are real method names; only a
+    pure-number label is treated as a configuration index."""
+    from research_os.research.table_evidence import TableCellFact, TableRowPayload
+
+    for label in ("ResNet50", "3D-UNet", "AdaIR†"):
+        payload = TableRowPayload(
+            evidence_id="e1",
+            source_version_id="sv-test",
+            table="Table 1",
+            table_caption="",
+            row=label,
+            row_index=0,
+            dataset=None,
+            cells=[TableCellFact(column="PSNR", unit="dB", value=30.0, col_index=1)],
+        )
+        facts = table_facts([payload])
+        assert facts[0].method == label
