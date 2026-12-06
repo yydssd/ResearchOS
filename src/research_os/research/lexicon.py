@@ -26,6 +26,7 @@ DATASETS: tuple[str, ...] = (
     "HIDE",
     "REDS",
     "Set5",
+    "Set12",
     "Set14",
     "BSD100",
     "Urban100",

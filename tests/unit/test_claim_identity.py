@@ -75,6 +75,45 @@ def test_local_dataset_beats_section_scope_but_not_the_sentence():
     assert explicit.dataset == frozenset({"Urban100"})
 
 
+def test_setting_level_gain_does_not_inherit_the_section_dataset():
+    """'under three- and five-degradation settings' is not a Rain100L row."""
+    scope = BlockScope(
+        task="image restoration",
+        datasets=frozenset({"Rain100L", "SOTS"}),
+        inherited_from={},
+    )
+    text = (
+        "As reported in Tab. 1 and 2, BaryIR yields notable gains of 1.08 dB "
+        "and 1.33 dB over the original PromptIR under three- and five-degradation "
+        "settings, respectively."
+    )
+
+    identity = _identity(text, scope=scope)
+
+    assert identity.dataset == frozenset()
+
+
+def test_an_explicit_dataset_still_wins_for_a_setting_sentence():
+    scope = BlockScope(
+        task="image restoration",
+        datasets=frozenset({"SOTS"}),
+        inherited_from={},
+    )
+    text = "On Rain100L under three-degradation settings, our method gains 1.08 dB."
+
+    identity = _identity(text, scope=scope)
+
+    assert identity.dataset == frozenset({"Rain100L"})
+
+
+def test_set12_is_a_dataset_not_a_subject():
+    identity = _identity(
+        "For noise level sigma = 50, our method achieves 28.44 dB PSNR on Set12."
+    )
+
+    assert identity.dataset == frozenset({"Set12"})
+
+
 def test_multiple_metrics_are_kept_as_a_set():
     """'PSNR ... and SSIM ...' is the most common result sentence; returning None
     for 'ambiguous' throws the whole dimension away."""

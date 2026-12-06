@@ -87,8 +87,9 @@ D:\Anaconda\python.exe scripts\mvp1_acceptance.py --db reports\mvp1-final\live.d
   CI 改为按 lock 安装依赖，再 `pip install -e . --no-deps`；不再依赖浮动下界。
 - 本文；README 的快速开始补验收入口。
 
-验证：本机全量 `pytest` 为 **1158 passed / 25 skipped / 2 xfailed，exit 0**；
-无 `data/` 的新克隆会 skip 8 条 Baseline B retrieval 用例，CI 不再因缺语料变红。
+验证：本机全量 `pytest` 为 **1161 passed / 25 skipped / 2 xfailed，exit 0**
+（510.64 s，含本轮 3 条归属回归）；无 `data/` 的新克隆会 skip 8 条 Baseline B
+retrieval 用例，CI 不再因缺语料变红。
 
 ## 5.1 流程复测（2026-12-06）
 
@@ -107,26 +108,47 @@ D:\Anaconda\python.exe scripts\mvp1_acceptance.py --db reports\mvp1-final\live.d
 
 该复测只验证流程可跑通与产物可查，不改变第 3 节的效果指标口径。
 
-## 5.2 全量读取复测：把 5 篇里能读的都补进证据链（2026-12-06）
+## 5.2 全量读取复测：5/5 全文与两处假冲突修复（2026-12-06）
 
-同一问题把 `--max-sources` 从 2 提到 5，用 `run_29e583873f8c` 重跑：
+同一问题把 `--max-sources` 从 2 提到 5，先用 `run_29e583873f8c` 重跑：
 
 - 5 candidates → 5 works（5 verified）；3 篇全文读取成功，2 篇失败，状态仍 `COMPLETED`。
 - 相比 2 篇版本：claims **361 → 413**（supported **352 → 401**）、evidence
-  **894 → 1,102**、memo **25,940 → 27,912** 字符；§36 验收仍 **12/12 PASS**
-  （1,102/1,102 偏移逐字切回，12/12 report claim 链完整）。
-- 3 篇读入的是 Group-Based Sparse Representation、Plug-and-Play、WeatherBench；
-  新增的 208 条 evidence 全部来自这三篇的正文/表格，不是摘要或搜索片段。
-- 未读的两篇有明确失败原因，不是静默丢弃：WaveDM 34.6 MB、约 23 KB/s，
-  按实测速率需约 1,484 s，超过 900 s 抓取预算；Learning Continuous 44.8 MB，
-  同时超过 40 MB 单文件上限。两条都写入 `FAILURE` 事件与 memo 的
-  “Sources that could not be read”。
+  **894 → 1,102**、memo **25,940 → 27,912** 字符；§36 验收仍 **12/12 PASS**。
+- 未读的两篇有明确失败原因，不是静默丢弃：WaveDM 34.6 MB 在早期速率窗口被估算为
+  约 1,484 s，超过 900 s 预算；Learning Continuous 44.8 MB，超过 40 MB 单文件上限。
+  两条都写入 `FAILURE` 事件与 memo 的 “Sources that could not be read”。
 - 该轮还触发 2 条 L3 方法描述拒绝（`METHOD_POINT_UNLOCATABLE` /
   `METHOD_DESCRIPTION_REJECTED`），是定位/支持校验拦截，不是供应商失败。
 
-边界：3/5 全文比 2/5 多一层证据，但仍不是“全部来源已读”；两篇大 PDF 需要单独
-的抓取预算或本地缓存才能补入正文。`citation_support` / `contradiction_recall`
-的状态不因读取篇数增加而改变。
+实测同一 arXiv 链接当前可达约 400–900 KB/s，说明 20 s 窗口的 ETA 外推会把可读大 PDF
+误杀。用 50 MB / 1,800 s 的临时预算把两篇 PDF 显式抓入 `data/pdfs` 缓存并校验
+（WaveDM 34,611,746 B、Learning Continuous 44,844,344 B），再跑 `run_202b8ea3c75f`：
+缓存命中，**5 fetched / 0 failed**，claims **718 / 697 supported**、evidence **1,990**、
+memo **61,742** 字符、49 条判定、§36 验收 **12/12**。这 49 条里有 2 条
+`EXPERIMENTAL_INCOMPATIBILITY`，逐条回原文后确认都是**假冲突**：
+
+- `c_6b6cabd07e35` 原文是 “noise level σ=50 … 28.44 dB on Set12”，但 `Set12` 不在数据集
+  词表，identity 继承了章节的 `urban100`，于是和 Urban100 的 30.22 dB 被当成同基准比较。
+- `c_962c4d16d24f` 原文是 “0.53 dB and 0.65 dB”，`c_1cf189710735` 是 “gains of 1.08 dB
+  and 1.33 dB … under three- and five-degradation settings”；后者是设置级平均增益，却
+  继承了章节的 `rain100l,sots`，被当成同一数据集读数。
+
+修复：`lexicon.py` 的 `DATASETS` 增加 `Set12`；`claims.py` 新增 `_SETTING_LEVEL`，在句子
+没有显式数据集时清空设置级句子的继承数据集（有显式数据集仍以显式为准）。补 3 条回归
+测试（Set12 识别、设置级不继承、显式数据集优先）。用同一 5 篇缓存重跑
+`run_5d5a25522b97`：
+
+- 5 fetched / 0 failed；claims **718 / 697 supported**、evidence **1,990** 不变。
+- 判定 **49 → 48**，`EXPERIMENTAL_INCOMPATIBILITY` **2 → 0**；分布为
+  **30 SCOPE / 12 COMPLEMENTARY / 6 INSUFFICIENT**。原来的一条假实验冲突归入
+  COMPLEMENTARY，另一条不再构成可比对。
+- memo **63,692** 字符（判定文案随分布变化），§36 验收 **12/12 PASS**
+  （1,990/1,990 偏移切回、12/12 report claim 链完整）。
+
+边界：5/5 全文仍是缓存辅助下的结果，产品默认 `MAX_BYTES=40 MB`、`MAX_SECONDS=900`
+未改；真实网络下 40 MB 以上的 PDF 仍可能被预算拒绝。`citation_support` /
+`contradiction_recall` 的状态不因读取篇数增加而改变。
 
 ## 6. 复现
 
@@ -148,4 +170,5 @@ D:\Anaconda\python.exe -m research_os.cli bench --task aioir_001 --task aioir_00
 - 不能说 95.4% 是 citation correctness：它来自全文判官，最新人工盲审门禁失败。
 - 不能说 contradiction recall 是 0%：本语料没有可判的正例，指标是 `NOT_MEASURED`，
   不是 0 召回。
-- 这次 live run 只读了 5 篇中的 2 篇，`max-sources` 是人为压小的预算；不是系统上限。
+- 第 1 节的规范 live run 只读了 5 篇中的 2 篇，`max-sources` 是人为压小的预算；
+  第 5.2 节的 5/5 是缓存命中后的补证复测，两者不要混为同一个成本/覆盖口径。

@@ -98,6 +98,12 @@ _INCREASE_RAISES_ERROR = re.compile(rf"\bincreas\w*\s+(?:the\s+)?{_ERROR_SIDE}\b
 _LOWER_THAN = re.compile(r"\blower\s+(?:\w+\s+){0,2}than\b", re.IGNORECASE)
 _HIGHER_THAN = re.compile(r"\bhigher\s+(?:\w+\s+){0,2}than\b", re.IGNORECASE)
 _WORSE_THAN = re.compile(r"\bworse than\b", re.IGNORECASE)
+# "under three- and five-degradation settings" reports a setting-level score,
+# not a score on the dataset named by the section. Inheriting Rain100L/SOTS
+# there fabricates a same-scope pair with the per-dataset rows.
+_SETTING_LEVEL = re.compile(
+    r"\b(?:two|three|four|five)[-\s]degradation\s+settings?\b", re.IGNORECASE
+)
 _BETTER_THAN = re.compile(r"\bbetter than\b", re.IGNORECASE)
 _SUPERIOR_TO = re.compile(r"\bsuperior to\b", re.IGNORECASE)
 _BUCKET_DIGITS = {"PSNR": 2, "SSIM": 3, "LPIPS": 3, "FID": 1, "MAE": 2, "MSE": 2}
@@ -295,6 +301,7 @@ def extract_identity(
 ) -> ClaimIdentity:
     identity_text = _normalise_identity_text(text)
     datasets = _datasets_in(identity_text)
+    explicit_datasets = set(datasets)
     metrics = {
         m for m in METRICS if re.search(rf"\b{m}\b", identity_text, re.IGNORECASE)
     }
@@ -317,6 +324,11 @@ def extract_identity(
         if not datasets:
             datasets = set(scope.datasets)
         task = scope.task
+    if _SETTING_LEVEL.search(identity_text) and not explicit_datasets:
+        # A setting-level number is not a dataset result. Keeping the inherited
+        # dataset would make "1.08 dB under three-degradation settings" look like
+        # a Rain100L row and collide with the real per-dataset gain.
+        datasets = set()
     subject, inferred = _subject(identity_text)
     if subject is None and (task or datasets or metrics) and not THIRD_PARTY.search(identity_text):
         # In the paper's own evaluation prose the implicit subject is its method.
