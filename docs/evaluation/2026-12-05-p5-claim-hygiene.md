@@ -599,10 +599,23 @@ SUPPORTED，却没进报告：`classify_claim` 把它判成 `table_fragment`。
 同 5 题重跑（`reports/bench-p8-ros5-cmp2/`）：`aioir_002` 2/3 → 3/3，
 **strict 12/15 → 13/15**，账本仍 15/15，每题报告 claim 仍 12 条，其余四题逐格不变。
 
-剩下的两个 miss 不是渲染层问题：`aioir_001` cf3 与 `aioir_005` cf3 的
-`must_match` 短语（`achieves significant improvements` 等）在解析出的正文里不存在，
-`aioir_001` 语料只有单数的 `yields a significant improvement of 1.02 dB`。
-这属任务夹具与语料的措辞差异，严格口径不改，`..._loose` 指标单独统计。
+剩下的两个 miss 不是渲染层问题，也不是“句子里没有这两个词”。复核查清了：
+`aioir_001` cf3 与 `aioir_005` cf3 的 `must_match` 短语确实出现在语料里，但只在
+TransWeather 的这句自述里——
+
+```text
+Tran- sWeather achieves signiﬁcant improvements across multi-ple test datasets
+over both All-in-One network as well as methods ﬁne-tuned for speciﬁc tasks.
+```
+
+任务却把这两个事实的 `source_key` 写成 `anyir` / `weatherprompt`。AnyIR 只在相关工作
+段落里引用了这句话（subject 仍是 TransWeather），抽取器没有、也不应该把它建成
+`subject=anyir` 的 claim。所以是**夹具把事实挂到了错误的来源**：任何选择器都无法用
+AnyIR 的自有陈述覆盖它。严格口径不改，`..._loose` 指标单独统计。
+
+顺带记一笔失败的尝试：曾想加一个“语料根本说不出这个事实”的宽松分母，用短语是否
+出现在指定来源的 evidence 里判定。实测 cf3 会被判成“可达成”（那句话确实在 AnyIR
+的 evidence 里，只是在说别人），指标退化成 strict 的复制品，遂撤回，没有进仓库。
 
 回归：`tests/unit/test_report_selection.py::test_prose_listing_two_metrics_is_not_a_table_row`。
 
