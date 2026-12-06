@@ -107,6 +107,27 @@ D:\Anaconda\python.exe scripts\mvp1_acceptance.py --db reports\mvp1-final\live.d
 
 该复测只验证流程可跑通与产物可查，不改变第 3 节的效果指标口径。
 
+## 5.2 全量读取复测：把 5 篇里能读的都补进证据链（2026-12-06）
+
+同一问题把 `--max-sources` 从 2 提到 5，用 `run_29e583873f8c` 重跑：
+
+- 5 candidates → 5 works（5 verified）；3 篇全文读取成功，2 篇失败，状态仍 `COMPLETED`。
+- 相比 2 篇版本：claims **361 → 413**（supported **352 → 401**）、evidence
+  **894 → 1,102**、memo **25,940 → 27,912** 字符；§36 验收仍 **12/12 PASS**
+  （1,102/1,102 偏移逐字切回，12/12 report claim 链完整）。
+- 3 篇读入的是 Group-Based Sparse Representation、Plug-and-Play、WeatherBench；
+  新增的 208 条 evidence 全部来自这三篇的正文/表格，不是摘要或搜索片段。
+- 未读的两篇有明确失败原因，不是静默丢弃：WaveDM 34.6 MB、约 23 KB/s，
+  按实测速率需约 1,484 s，超过 900 s 抓取预算；Learning Continuous 44.8 MB，
+  同时超过 40 MB 单文件上限。两条都写入 `FAILURE` 事件与 memo 的
+  “Sources that could not be read”。
+- 该轮还触发 2 条 L3 方法描述拒绝（`METHOD_POINT_UNLOCATABLE` /
+  `METHOD_DESCRIPTION_REJECTED`），是定位/支持校验拦截，不是供应商失败。
+
+边界：3/5 全文比 2/5 多一层证据，但仍不是“全部来源已读”；两篇大 PDF 需要单独
+的抓取预算或本地缓存才能补入正文。`citation_support` / `contradiction_recall`
+的状态不因读取篇数增加而改变。
+
 ## 6. 复现
 
 ```powershell
