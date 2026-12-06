@@ -1,0 +1,113 @@
+# MVP-1 §36 完成核对（2026-12-06）
+
+> 目的：按计划 §36 的 Definition of Done，逐项核对“一条命令 → 计划/来源/证据/claims/
+> 支持与反证/范围差异/不确定性/memo”是否真的存在、可复查；并给出一份**可不依赖
+> 人工读数**的验收脚本。结论分两层：**备忘录可交付**与**效果结论可发布**，不混写。
+
+## 1. 规范命令实跑
+
+用 §36 的原命令（不带 `--live`，不带 `--source`），只把搜索预算压到 5 个候选、读 2 篇：
+
+```powershell
+$env:PYTHONPATH='src'
+$env:RESEARCHOS_DATABASE_URL='sqlite:///D:/ResearchOS/reports/mvp1-final/live.db'
+$env:RESEARCHOS_LLM_PROVIDER='openai'
+$env:RESEARCHOS_LLM_BASE_URL='https://api.deepseek.com/v1'
+$env:RESEARCHOS_LLM_MODEL='deepseek-flash'
+$env:RESEARCHOS_LLM_API_KEY=(Get-Content D:\whale.txt -TotalCount 1).Trim()
+D:\Anaconda\python.exe -m research_os.cli run `
+  --question "Do all-in-one image restoration models reduce parameters while keeping PSNR competitive?" `
+  --max-candidates 5 --max-sources 2
+```
+
+结果（`run_eb1d2de9aff9`）：
+
+- 搜索：3 个 provider（arxiv / crossref / openalex），2 条 query，5 候选 → 5 works（5 verified）。
+- 读取：2 篇全文成功、0 失败；memo 写明“most-readable-first”选择规则。
+- 产物：`reports/run_eb1d2de9aff9.md`、`.brief.md`。
+- 成本：2 次 LLM 调用，4,773 input / 14,769 output tokens；未配置价目，`cost_usd` 记录为 0（占位，不是免费证明）。
+- 断言：`run.status = COMPLETED`，`current_phase = completed`。
+
+## 2. 逐项核对
+
+验收脚本：
+
+```powershell
+$env:PYTHONPATH='src'
+D:\Anaconda\python.exe scripts\mvp1_acceptance.py --db reports\mvp1-final\live.db
+```
+
+输出 12/12：
+
+| §36 要求 | 本次实跑 | 核对方式 |
+|---|---|---|
+| research plan | Scope and Search Strategy 379 字符，含 provider/query/读取规则 | 章节存在且非套话 |
+| verified sources | 5 个 version，5 个 verified 标记 | `graph.sources` |
+| structured evidence | 894 条 evidence | `graph.evidence` |
+| claims | 352 supported / 361 total | `claim.status` |
+| supporting evidence | 352/352 supported claim 都有 evidence | `graph.supports` |
+| contradicting evidence / scope differences | 15 条判定：5 scope / 6 complementary / 4 insufficient；0 true | `graph.assessments` |
+| uncertainty | 1,711 字符 | memo 章节 |
+| Markdown memo | 26,138 字符，14 个一级章节 | 渲染结果 |
+| evidence → chunk | 894/894 偏移逐字切回 | `verify_run_traceability.check_traceability` |
+| claim → evidence → source location | 12/12 report claim 有完整链 | `select_report_claims` + `supports` |
+| benchmark tasks | 20 个任务（≥5） | `benchmarks/tasks` |
+| 总判定 | 12/12 PASS | 脚本退出码 0 |
+
+反例保护：如果某次运行没有可比的 claim 对，memo 必须出现
+`No comparable claim pair` / `No contradiction assessment was run`，不能以空白章节
+冒充“没有矛盾”；脚本把这两种写法都算作“诚实为空”。
+
+## 3. §36 要求报告的五项指标（五题基准）
+
+来源：`reports/bench-p8-ros5-cmp3/`（2026-12-06 当前代码，五任务）、
+`2026-12-04-mvp5-panel.md`、`2026-12-05-bench-cost.md`。
+
+| 指标 | 数值 | 状态 | 边界 |
+|---|---|---|---|
+| citation correctness | 全量 P1 全文 A_v6 **167/175（95.4%）**；最新 30 条盲审 exact **70%**、κ **-0.1157**、PABAK **0.40** | `NOT_MEASURED`（门禁失败） | 只能作筛查；不是“引用正确率” |
+| unsupported claim rate | 五题 major claims **0/111**；report claims **0/60** | `MEASURED`（构造性） | major 由规则挑选、report 只选 SUPPORTED，0 不代表语义支持 |
+| source coverage | `report_source_coverage` **13/15**（002/004 各缺 transweather）；citation locatability **2,234/2,234**、report 60/60 | `MEASURED` | locatability 只证明“找得到”，不证明“支持” |
+| contradiction recall | **0 条 true contradiction**；20 篇留出集 102 条判定中 0 条走到“方向相反” | `NOT_MEASURED` | 语料没有“同方法同基准的两次独立 prose 读数”，无分母（见 P5 §2.20/2.21） |
+| cost | A：272,144 prompt / 17,288 completion / 77.0 s；B：11,019 / 11,231 / 49.1 s；ROS：0 / 0 / 45.4 s（3 轮） | `MEASURED` | 固定 5 任务；未折算美元（无价目表） |
+
+## 4. 结论
+
+- **备忘录可交付：PASS。** 上面 12 项全部存在且可复查；证据偏移 100% 切回原文；
+  12 条 report claim 全部有 `claim → evidence → chunk → source version` 链。
+- **效果结论可发布：不通过（按计划自身的口径）。** `citation_support` 与
+  `contradiction_recall` 仍是 `NOT_MEASURED`；不能对外宣称“引用更正确”或“能发现矛盾”。
+  这不是链路缺口，而是缺少合格的人工校准集/语料分母，已在文档里显式登记。
+
+## 5. 本轮配套改动
+
+- 新增 `scripts/mvp1_acceptance.py`：单次 run 的 §36 机械核对，PASS/FAIL + `--json`，
+  退出码可进脚本；回归 `tests/integration/test_mvp1_acceptance.py`（真实小 run + 章节解析）。
+- 新增 `requirements.lock`（`uv pip compile pyproject.toml --extra dev --python-version 3.12`），
+  CI 改为按 lock 安装依赖，再 `pip install -e . --no-deps`；不再依赖浮动下界。
+- 本文；README 的快速开始补验收入口。
+
+验证：本机全量 `pytest` 为 **1156 passed / 25 skipped / 2 xfailed，exit 0**；
+无 `data/` 的新克隆会 skip 8 条 Baseline B retrieval 用例，CI 不再因缺语料变红。
+
+## 6. 复现
+
+```powershell
+# 机械核对（任意 COMPLETED run）
+$env:PYTHONPATH='src'
+D:\Anaconda\python.exe scripts\mvp1_acceptance.py --db reports\mvp1-final\live.db
+D:\Anaconda\python.exe scripts\mvp1_acceptance.py --db reports\bench-p8-ros5-cmp3\bench.db
+
+# 五题基准
+$env:RESEARCHOS_DATABASE_URL='sqlite:///D:/ResearchOS/reports/bench-p8-ros5-cmp3/bench.db'
+D:\Anaconda\python.exe -m research_os.cli bench --task aioir_001 --task aioir_002 `
+  --task aioir_003 --task aioir_004 --task aioir_005 --out reports\bench-p8-ros5-cmp3
+```
+
+## 7. 不能说什么
+
+- 不能说 12/12 等于“系统结论正确”：它只核对产物存在与证据定位，不判语义支持。
+- 不能说 95.4% 是 citation correctness：它来自全文判官，最新人工盲审门禁失败。
+- 不能说 contradiction recall 是 0%：本语料没有可判的正例，指标是 `NOT_MEASURED`，
+  不是 0 召回。
+- 这次 live run 只读了 5 篇中的 2 篇，`max-sources` 是人为压小的预算；不是系统上限。

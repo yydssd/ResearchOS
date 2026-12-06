@@ -32,6 +32,8 @@ from research_os.documents.loader import load_document  # noqa: E402
 
 DEFAULT_KS: tuple[int, ...] = (6, 12, 24)
 
+_BODY_CACHE: dict[tuple[str, str, int, int], str] = {}
+
 NOTE = (
     "retrieval-layer metric only; not the Baseline B report score. "
     "A fact hits when a single retrieved chunk from the fact's named source "
@@ -40,13 +42,23 @@ NOTE = (
 )
 
 
+def _normalized_body(spec, root: Path) -> str:
+    """One source's normalized body, cached by path + mtime + size."""
+    path = spec.resolved(root)
+    source_type = spec.source_type or "auto"
+    stat = path.stat()
+    key = (str(path), source_type, stat.st_mtime_ns, stat.st_size)
+    body = _BODY_CACHE.get(key)
+    if body is None:
+        pages = load_document(path, source_type)
+        body = normalize_match_text(" ".join(page.text for page in pages))
+        _BODY_CACHE[key] = body
+    return body
+
+
 def _normalized_bodies(task, root: Path) -> dict[str, str]:
     """Per-source normalized bodies, matching the bundle's own corpus prep."""
-    bodies: dict[str, str] = {}
-    for spec in task.sources:
-        pages = load_document(spec.resolved(root), spec.source_type or "auto")
-        bodies[spec.key] = normalize_match_text(" ".join(page.text for page in pages))
-    return bodies
+    return {spec.key: _normalized_body(spec, root) for spec in task.sources}
 
 
 def _fact_hits(fact, chunks: list[dict]) -> bool:
