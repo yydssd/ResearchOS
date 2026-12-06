@@ -1,6 +1,6 @@
 """Primary command-line interface (plan §29).
 
-Commands: run · status · claims · report · brief · inspect-claim · inspect-conclusion · prune-html · bench
+Commands: run · status · claims · report · brief · inspect-claim · inspect-conclusion · prune-html · corpus · bench
 """
 
 from __future__ import annotations
@@ -346,6 +346,66 @@ def _cmd_falsify(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_corpus(args: argparse.Namespace) -> int:
+    """Check every benchmark source: present, readable, sha256 matches.
+
+    The corpus is third-party PDFs/HTML (~406 MB) and stays out of git, so a
+    fresh clone cannot run `bench` until `data/` is copied in. This command is
+    the answer to "is my copy usable?": one row per task, one line per unusable
+    source, and `--strict` for scripts.
+    """
+    from pathlib import Path
+
+    from research_os.benchmark.tasks import REPO_ROOT, corpus_issues, load_tasks
+
+    task_dir = Path(args.tasks)
+    tasks = load_tasks(task_dir)
+    if args.task:
+        wanted = set(args.task)
+        tasks = [task for task in tasks if task.id in wanted]
+        missing = sorted(wanted - {task.id for task in tasks})
+        if missing:
+            print(f"unknown benchmark task id(s): {missing}", file=sys.stderr)
+            return 1
+
+    rows = []
+    for task in tasks:
+        issues = {issue.source_key: issue for issue in corpus_issues(task, root=REPO_ROOT)}
+        for spec in task.sources:
+            issue = issues.get(spec.key)
+            rows.append(
+                {
+                    "task": task.id,
+                    "source_key": spec.key,
+                    "path": str(spec.resolved(REPO_ROOT)),
+                    "status": issue.reason if issue else "ok",
+                    "arxiv_id": spec.arxiv_id,
+                    "sha256": spec.sha256,
+                }
+            )
+
+    if args.json:
+        print(json.dumps(rows, ensure_ascii=False, indent=2))
+    else:
+        print(f"{'task':<14} {'sources':>8}  issues")
+        for task in tasks:
+            task_rows = [row for row in rows if row["task"] == task.id]
+            ok = sum(1 for row in task_rows if row["status"] == "ok")
+            print(f"{task.id:<14} {ok:>3}/{len(task_rows):<3}  {len(task_rows) - ok or '-'}")
+        bad = [row for row in rows if row["status"] != "ok"]
+        files = {row["path"] for row in rows}
+        print(
+            f"\ncorpus: {len(tasks)} task(s), {len(rows)} source reference(s) "
+            f"over {len(files)} file(s), {len(rows) - len(bad)} ok, {len(bad)} unusable"
+        )
+        for row in bad:
+            print(f"  {row['task']}/{row['source_key']}: {row['status']}  {row['path']}")
+
+    if args.strict and any(row["status"] != "ok" for row in rows):
+        return 1
+    return 0
+
+
 def _cmd_bench(args: argparse.Namespace) -> int:
     """Run P8 benchmark tasks in local mode and write scorecards."""
     from pathlib import Path
@@ -480,6 +540,13 @@ def main(argv: list[str] | None = None) -> int:
     p_falsify.add_argument("--max-claims", type=int, default=3, help="claims to counter-search (default 3)")
     p_falsify.add_argument("--fixture", default=None, help="replay local candidate JSON instead of live APIs")
     p_falsify.set_defaults(func=_cmd_falsify)
+
+    p_corpus = sub.add_parser("corpus", help="check benchmark corpus files and hashes")
+    p_corpus.add_argument("--tasks", default="benchmarks/tasks", help="task directory")
+    p_corpus.add_argument("--task", "--task-id", dest="task", action="append", default=[], help="only these task ids (repeatable)")
+    p_corpus.add_argument("--strict", action="store_true", help="exit 1 when any source is unusable")
+    p_corpus.add_argument("--json", action="store_true", help="emit one row per source as JSON")
+    p_corpus.set_defaults(func=_cmd_corpus)
 
     p_bench = sub.add_parser("bench", help="run P8 benchmark tasks and write scorecards")
     p_bench.add_argument("--tasks", default="benchmarks/tasks", help="task directory")

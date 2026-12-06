@@ -28,6 +28,33 @@ def _tasks():
     return tasks
 
 
+def test_every_core_task_has_three_facts_and_scope_issues() -> None:
+    """The task contract, not the corpus — must run on a fresh clone too."""
+    tasks = [task for task in load_tasks(TASK_DIR) if task.id in CORE_TASK_IDS]
+    assert len(tasks) == 5
+    for task in tasks:
+        assert len(task.critical_facts) == 3
+        assert task.expected_scope_issues, f"{task.id}: §22 expects scope issues"
+        assert task.required_source_keys
+
+
+def test_every_benchmark_source_is_hash_pinned() -> None:
+    """A path alone is not a corpus: another machine must be able to verify it."""
+    tasks = load_tasks(TASK_DIR)
+    assert tasks
+    for task in tasks:
+        for spec in task.sources:
+            assert spec.sha256, f"{task.id}/{spec.key}: no sha256"
+
+
+def test_the_same_file_carries_one_hash_across_tasks() -> None:
+    hashes: dict[str, str] = {}
+    for task in load_tasks(TASK_DIR):
+        for spec in task.sources:
+            seen = hashes.setdefault(spec.path, spec.sha256)
+            assert seen == spec.sha256, f"{spec.path} is pinned to two different files"
+
+
 def test_all_critical_facts_exist_in_named_corpus() -> None:
     tasks = _tasks()
     cache: dict[str, str] = {}
@@ -46,12 +73,3 @@ def test_all_critical_facts_exist_in_named_corpus() -> None:
                 if normalize_match_text(phrase) not in body
             ]
             assert not missing, f"{task.id}/{fact.id}: missing phrases {missing}"
-
-
-def test_every_task_has_three_facts_and_scope_issues() -> None:
-    tasks = _tasks()
-    assert len(tasks) == 5
-    for task in tasks:
-        assert len(task.critical_facts) == 3
-        assert task.expected_scope_issues, f"{task.id}: §22 expects scope issues"
-        assert task.required_source_keys
