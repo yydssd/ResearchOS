@@ -665,12 +665,31 @@ memo 体积基本不变（100–150 KB，逐题 ±0.2%）。
 
 复现：`scripts/holdout_contradiction_quality.py` 新增 `why each assessment has its label` 与 `DOWN claims ... (with dataset+metric ...)` 两段输出（`_reason_bucket`），回归 `tests/unit/test_holdout_reason_buckets.py`。
 
+### 2.21 真矛盾缺的是“同一方法被两篇论文各测一次”，不是配对规则
+
+§2.20 只解释了“没有方向相反的对子”。再往下问一层：是语料里根本没有可比对象，还是 `_datasets`/`_metrics` 把它们挡在门外？把 supported claim 按 `(task, dataset, metric)` 摊开：
+
+| 可比材料 | 数量 |
+| --- | ---: |
+| ≥2 个 subject 报告同一 task/dataset/metric 的格子 | 16 |
+| 带 dataset+metric 的命名方法 subject | 19（49 条 claim，跨 11 篇） |
+| 其中在 ≥2 篇论文里各带一次值的 subject | **0** |
+| 没有数据集的 DOWN claim | 22 / 28 |
+
+16 个格子说明“基准级可比性”是存在的：`rain100l/psnr`、`sots/psnr`、`sidd/psnr` 上都有 AdaIR、MLLM-IR、BSD68 等多个主体。但 `TRUE_CONTRADICTION` 要的是**同一方法在同一基准上的两次读数**：49 条“命名方法 + 数据集 + 指标”的 claim 只覆盖 19 个方法名，没有一个方法名在第二篇论文里再出现一次同基准的带值 claim。
+
+原因不在抽取规则，在语料形态：这 20 篇各自提出一个新方法，baseline 的数字几乎只存在于对比表格里，而表格行按设计被排除出 prose claim（§2.1–2.3）。作者自己的方法在正文里出现一次，别人的方法只剩表格。22/28 条 DOWN claim 没有数据集，剩下的 4 条是论文内消融（“比我们的方法低 0.65 dB”），本来就不构成跨论文冲突。
+
+所以 `contradiction_recall` 在这份语料上不是“还没修好”，而是**没有分母**：不改 claim 模型（把 Table Answer 的行变成 subject=行方法 的 claim），就不会出现可判的对子；这是产品层改动，不是配对准入。文档在此封口，后续不再用留出集调条件/配对了。
+
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
   `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 102 条判定当分母。
   §2.20 已把“是不是条件提取不够细”这个解释排掉：102 条判定里没有一条走到
-  “方向相反”分支，28 条 `DOWN` claim 里只有 4 条同时带数据集和指标。
+  “方向相反”分支，28 条 `DOWN` claim 里只有 4 条同时带数据集和指标。§2.21
+  进一步说明：同一方法从未在两篇论文的 prose 里各出现一次带值 claim，真矛盾
+  在这份语料上没有分母。
 - 47 条涉及“跨任务平均”的对只会是 `SCOPE_DIFFERENCE`，这是设计约束，不是
   新证据：它说明“一张平均表不能和单基准数字直接比”，不说明任何方法更强。
 - 消融臂的 `arm` 条件只覆盖显式 `switch to X`；用 anaphora（`This strategy`）
@@ -699,7 +718,8 @@ D:\Anaconda\python.exe scripts\holdout_contradiction_quality.py `
 `claims with a metric 192`、`skipped_missing_scope 382`、`skipped_aggregate 611`、
 `EXPERIMENTAL_INCOMPATIBILITY` 不出现、`TRUE_CONTRADICTION` 不出现。
 `why each assessment has its label` 下不应出现任何 `opposite:` 开头的行，
-且 `DOWN claims` 为 `28 (with dataset+metric 4)`。
+且 `DOWN claims` 为 `28 (with dataset+metric 4)`；`comparability` 四行为
+`16 / 19 / 0 / 22`。
 
 ## 5. 冻结的复核入口
 

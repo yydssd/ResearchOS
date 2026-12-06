@@ -81,12 +81,58 @@ def _reason_bucket(explanation: str) -> str:
     return "other"
 
 
+def _comparability(claims, paper_of: dict[str, str]) -> dict[str, int]:
+    """The comparison material behind the assessments.
+
+    `TRUE_CONTRADICTION` needs two claims about the *same* method on the *same*
+    benchmark. These three numbers say whether the corpus can offer that at all:
+    cells shared by several subjects (comparison exists), method names carried by
+    two papers with a value (two independent readings exist), and DOWN claims with
+    no dataset (they can never be paired).
+
+    `paper_of` is needed because a claim carries no source field: the same subject
+    string in two papers is exactly the case we are counting, so it must be tagged
+    at build time rather than inferred from the identity key.
+    """
+    subjects: dict[tuple[str, str, str], set[str]] = {}
+    methods: dict[tuple[str, str, str, str], set[str]] = {}
+    named_scoped: set[str] = set()
+    down_without_dataset = 0
+    for claim in claims:
+        parts = (claim.identity_key or "").split("|")
+        if len(parts) < 7:
+            continue
+        subject, task, datasets, metrics, direction, _, buckets = parts[:7]
+        if direction == "DOWN" and not datasets:
+            down_without_dataset += 1
+        if not datasets or not metrics or direction not in ("UP", "DOWN"):
+            continue
+        if subject and not subject.startswith("self"):
+            named_scoped.add(subject)
+        for dataset in datasets.split(","):
+            for metric in metrics.split(","):
+                subjects.setdefault((task, dataset, metric), set()).add(subject or "?")
+                if subject and not subject.startswith("self") and buckets:
+                    methods.setdefault((subject, task, dataset, metric), set()).add(
+                        paper_of.get(claim.id, "?")
+                    )
+    cross_cells = sum(1 for names in subjects.values() if len(names) >= 2)
+    repeated = sum(1 for papers in methods.values() if len(papers) >= 2)
+    return {
+        "cross_subject_cells": cross_cells,
+        "named_scoped_subjects": len(named_scoped),
+        "methods_in_two_papers": repeated,
+        "down_without_dataset": down_without_dataset,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--ids-file", type=Path, default=DEFAULT_IDS)
     args = parser.parse_args()
 
     claims = []
+    paper_of: dict[str, str] = {}
     chunks_total = evidence_total = 0
     for arxiv_id in _ids(args.ids_file):
         path = CACHE / f"{arxiv_id}.html"
@@ -97,6 +143,8 @@ def main() -> None:
             evidence, quantitative=quantitative, chunks=chunks
         )
         claims.extend(built)
+        for claim in built:
+            paper_of[claim.id] = arxiv_id
         chunks_total += len(chunks)
         evidence_total += len(evidence)
 
@@ -168,6 +216,24 @@ def main() -> None:
     print(
         f"DOWN claims               {len(down)} "
         f"(with dataset+metric {len(down_scoped)})"
+    )
+    comparability = _comparability(supported, paper_of)
+    print("\n=== comparability ===")
+    print(
+        "cells where >=2 subjects report the same task/dataset/metric "
+        f"{comparability['cross_subject_cells']}"
+    )
+    print(
+        "named subjects with dataset+metric                            "
+        f"{comparability['named_scoped_subjects']}"
+    )
+    print(
+        "  ... of them named in >=2 papers                             "
+        f"{comparability['methods_in_two_papers']}"
+    )
+    print(
+        "DOWN claims without a dataset                                   "
+        f"{comparability['down_without_dataset']}"
     )
     print("\n=== condition provenance of assessed pairs ===")
     for name, count in tiers.most_common():

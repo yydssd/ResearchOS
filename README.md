@@ -14,7 +14,7 @@
 - Week 3 ✅ P5 Contradiction（四值方向 → 四类条件与章节继承 → 候选配对 → 级联判定 → run 作用域落库）
 - P1 全文 citation_support 审验：175 条官方分数 A_v6 **167/175（95.4%）** / A_v2 **164/175（93.7%）**；16 条改判人工回填 **14/16 一致**；30 条单审阅者盲标用户全判 `supported`，A_v6 exact **26/30（86.7%）**、PABAK 0.733；剩余 3 条硬例人工裁决（HD-045）：**A_v6 假支持 2/3 被证伪**（H01 unsupported / H02 partial / H03 supported），13 条硬例全部裁过、累计 50/175 人工审验；P1 收口在 `SCREENING_FULLTEXT_ONLY`，`report_citation_support` 仍 `NOT_MEASURED`（边界见 P8 段）
 - P3c v3.6 边界治理（2026-11-29）：v3.5 gold 39/13/28；30 条复现探针 **19/30、κ 0.4608**，3 条实体错误（HB-036/043/054）；任务定义纠正为 **`claim = evidence + context`**，AI 标注必须先读完整论文；13 条人工 context 裁决 **U7/P4/S2**（含 6 条 owner 采纳 AI overwrite，非纯盲标）；`v3.6-final` 规则/SOP 已落盘；13 条验证在 60% 收口、30 条重跑未启动。P8/P1 状态不变。
-- 测试：`pytest` **1143 passed / 25 skipped / 2 xfailed，exit 0**（2026-12-06 本机全量；25 个 skip = 22 条依赖 gitignored `reports/` 产物的用例（缺产物时 skip，原因带路径）+ 1 条 `data/` 语料缺失 + 2 条 opt-in 真实网络测试；2 个 xfail 是已知不重渲染的 P3c 冻结用例。此前这 22 条以 `FileNotFoundError` 常红，回归信号被噪声盖住，见 `docs/evaluation/2026-12-06-test-hygiene-and-ci.md`；仓库同时加了 `.github/workflows/pytest.yml`）
+- 测试：`pytest` **1149 passed / 25 skipped / 2 xfailed，exit 0**（2026-12-06 本机全量；25 个 skip = 22 条依赖 gitignored `reports/` 产物的用例（缺产物时 skip，原因带路径）+ 1 条 `data/` 语料缺失 + 2 条 opt-in 真实网络测试；2 个 xfail 是已知不重渲染的 P3c 冻结用例。此前这 22 条以 `FileNotFoundError` 常红，回归信号被噪声盖住，见 `docs/evaluation/2026-12-06-test-hygiene-and-ci.md`；仓库同时加了 `.github/workflows/pytest.yml`）
 - 代码审查：`docs/evaluation/2026-11-13-p5-review.md`（6 项已修，5 类未偿项列为待办）
 - 权威计划：`ResearchOS-Implementation-Plan.md`（v1.1）
 - 架构快照：`architect.md` · 人类决策：`human_decision.md` · 设计与计划：`docs/superpowers/`
