@@ -109,6 +109,42 @@ def test_crossref_fixture_parses_venue_authors_and_year():
     assert restormer.provider == "crossref"
 
 
+def test_default_provider_order_is_readable_first():
+    """Discovery stops at the cap, so Crossref must not run before OpenAlex."""
+    from research_os.config import Settings
+
+    assert (
+        Settings.model_fields["search_providers"].default
+        == "arxiv,openalex,crossref"
+    )
+
+
+def test_crossref_components_do_not_consume_candidate_slots():
+    """Figures/tables are Crossref works but not readable sources."""
+    payload = {
+        "message": {
+            "items": [
+                {
+                    "DOI": "10.7717/peerj-cs.2783/table-5",
+                    "title": ["Table 5: PSNR outputs"],
+                    "type": "component",
+                },
+                {
+                    "DOI": "10.1109/cvpr52688.2022.00564",
+                    "title": ["Restormer"],
+                    "author": [{"given": "Syed", "family": "Zamir"}],
+                    "type": "proceedings-article",
+                },
+            ]
+        }
+    }
+
+    cands = parse_crossref_payload(payload)
+
+    assert [candidate.doi for candidate in cands] == ["10.1109/cvpr52688.2022.00564"]
+    assert cands[0].provider_rank == 1
+
+
 def test_openalex_fixture_parses_and_contains_autodir_duplicate():
     payload = json.loads((FIX / "openalex_all_in_one.json").read_text(encoding="utf-8"))
     cands = parse_openalex_payload(payload)

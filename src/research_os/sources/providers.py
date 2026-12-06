@@ -33,6 +33,10 @@ USER_AGENT = "ResearchOS/0.1 (research-os@local)"
 # already satisfied (requests are serial); the interval was not.
 ARXIV_MIN_INTERVAL = 3.0
 
+# Crossref registers figures/tables/datasets as standalone "works". They are
+# not readable sources and must not consume the discovery candidate budget.
+_CROSSREF_NON_SOURCE_TYPES = frozenset({"component", "dataset", "peer-review", "grant"})
+
 
 class ProviderError(Exception):
     """Typed provider failure — never swallowed (plan §25)."""
@@ -225,10 +229,18 @@ def _openalex_pdf_url(work: dict) -> str | None:
 
 
 def parse_crossref_payload(payload: dict) -> list[SourceCandidate]:
-    """Map a Crossref `/works` response onto candidates."""
+    """Map a Crossref `/works` response onto candidates.
+
+    Crossref indexes figures, tables and datasets as their own "works". Those
+    records have no authors and no readable full text, so keeping them would
+    consume the candidate budget before OpenAlex is ever queried.
+    """
     items = ((payload or {}).get("message") or {}).get("items") or []
     candidates: list[SourceCandidate] = []
     for rank, item in enumerate(items):
+        item_type = (item.get("type") or "").strip().lower()
+        if item_type in _CROSSREF_NON_SOURCE_TYPES:
+            continue
         title = (item.get("title") or [""])[0]
         authors: list[str] = []
         for author in item.get("author") or []:

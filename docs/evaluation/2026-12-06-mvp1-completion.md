@@ -87,8 +87,25 @@ D:\Anaconda\python.exe scripts\mvp1_acceptance.py --db reports\mvp1-final\live.d
   CI 改为按 lock 安装依赖，再 `pip install -e . --no-deps`；不再依赖浮动下界。
 - 本文；README 的快速开始补验收入口。
 
-验证：本机全量 `pytest` 为 **1156 passed / 25 skipped / 2 xfailed，exit 0**；
+验证：本机全量 `pytest` 为 **1158 passed / 25 skipped / 2 xfailed，exit 0**；
 无 `data/` 的新克隆会 skip 8 条 Baseline B retrieval 用例，CI 不再因缺语料变红。
+
+## 5.1 流程复测（2026-12-06）
+
+用同一规范问题、`--max-candidates 5 --max-sources 2` 做独立复测，连续暴露并修掉两处
+发现层问题：
+
+- `run_c7f1dadad7f8` FAILED：Crossref 把表格/图注册成独立 `component` 作品，占满 5 个
+  候选名额，OpenAlex 还没被查询就停止；5 条 verified 里可抓的 2 条都没有 PDF，0/2 读取。
+- 过滤非文献类型后 `run_f800af792be3` 仍 FAILED：Crossref 的正常元数据记录同样能占满
+  5 个名额，而默认 provider 顺序是 `arxiv,crossref,openalex`，OpenAlex 永远轮不到。
+- 修复：Crossref 解析跳过 `component/dataset/peer-review/grant`；默认 provider 顺序改为
+  `arxiv,openalex,crossref`，优先让带直接 PDF 路由的源进入候选；两条单测锁定这两个行为。
+- 复跑 `run_4bc26c11dbb2` COMPLETED：5 candidates → 5 works（5 verified），2 篇读取、
+  0 失败；`scripts/mvp1_acceptance.py` **12/12 PASS**。memo 25,940 字符，361 claims /
+  352 supported，15 条 assessment（5 SCOPE / 6 COMPL / 4 INSUFF）。
+
+该复测只验证流程可跑通与产物可查，不改变第 3 节的效果指标口径。
 
 ## 6. 复现
 

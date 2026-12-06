@@ -25,7 +25,10 @@ class Settings(BaseSettings):
     max_sources_deep_read: int = 20
     max_cost_usd: float = 5.0
     # Comma-separated search providers used by source discovery (plan §14).
-    search_providers: str = "arxiv,crossref,openalex"
+    # Order is load-bearing: discovery stops once the candidate cap is reached,
+    # so providers that expose direct PDF routes (arXiv, OpenAlex) must run
+    # before metadata-first Crossref, or DOI-only records can consume the cap.
+    search_providers: str = "arxiv,openalex,crossref"
     # L3 describer (design §7.2). `none` means no describer is assembled at all -
     # not "assembled but broken" - so a run without a key does zero LLM calls and
     # reports L3 as "LLM 未启用" instead of an extraction failure.
