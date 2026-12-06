@@ -19,10 +19,12 @@ from build_p1_human_review import (  # noqa: E402
     _select,
     build_payload,
 )
+from conftest import require_artifacts  # noqa: E402
 from score_p1_human_review import _score  # noqa: E402
 
 
 def test_sample_is_30_and_excludes_audit_items() -> None:
+    require_artifacts(LABEL_PATH, AUDIT_PATH)
     labels = _read_json(LABEL_PATH)["labels"]
     excluded = {str(item["item_id"]) for item in _read_json(AUDIT_PATH)["items"]}
     sample = _select(labels, excluded)
@@ -34,6 +36,11 @@ def test_sample_is_30_and_excludes_audit_items() -> None:
 
 
 def test_payload_does_not_leak_system_or_item_ids_in_claim_fields() -> None:
+    require_artifacts(
+        LABEL_PATH,
+        AUDIT_PATH,
+        REPO_ROOT / "reports" / "full-paper-test-llm" / "p1-support" / "ros-packet",
+    )
     payload, key = build_payload()
     assert payload["n_claims"] == 30
     assert payload["n_sources"] == 6
@@ -125,3 +132,5 @@ def test_constant_reviewer_labels_mark_kappa_uninterpretable() -> None:
     assert score["agreement_a_v6"]["observed_agreement"] == 0.5
     assert score["agreement_a_v6"]["kappa_interpretable"] is False
     assert score["agreement_a_v6"]["kappa_status"] == "NOT_INTERPRETABLE_CONSTANT_RATER"
+
+

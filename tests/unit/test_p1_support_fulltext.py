@@ -15,9 +15,11 @@ from judge_p1_support_fulltext import (  # noqa: E402
     _parse_response,
     build_groups,
 )
+from conftest import require_artifacts  # noqa: E402
 
 
 def test_groups_cover_all_175_claims_once() -> None:
+    require_artifacts(REPO_ROOT / "reports" / "full-paper-test-llm" / "p1-support")
     groups = build_groups()
     assert len(groups) == 15
     assert sum(len(group["claims"]) for group in groups) == 175
@@ -46,3 +48,5 @@ def test_parse_response_accepts_full_text_labels() -> None:
     assert labels["ROS:report:aioir_001:01"] == "supported"
     assert labels["BA:baseline:aioir_001:r1:01"] == "partial"
     assert reasons["ROS:report:aioir_001:01"] == "ok"
+
+

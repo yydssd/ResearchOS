@@ -24,6 +24,7 @@ import sqlite3
 from pathlib import Path
 
 import pytest
+from conftest import require_artifacts  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = REPO_ROOT / "reports" / "bench-p8-round3" / "final2-a" / "bench.db"
@@ -31,6 +32,10 @@ SCRIPT_PATH = REPO_ROOT / "scripts" / "judge_citation_support.py"
 
 ANNOTATOR_IDENTITY = "model-annotated, annotator model identity unavailable"
 DEFAULT_JUDGE_MODEL = "deepseek-flash"
+
+requires_db = pytest.mark.skipif(
+    not DB_PATH.exists(), reason=f"gitignored artifact missing: {DB_PATH}"
+)
 
 SUPPORTED_CLAIM_COUNT = 921
 UNSUPPORTED_CLAIM_COUNT = 83
@@ -100,6 +105,7 @@ def _claim_ids_by_status(status: str) -> set[str]:
 
 
 def test_collect_claims_returns_921_supported_rows_with_full_chunk_and_sorted() -> None:
+    require_artifacts(DB_PATH)
     from scripts.judge_citation_support import collect_claims, collect_relations
 
     claims = collect_claims(DB_PATH)
@@ -156,6 +162,7 @@ def test_collect_claims_returns_921_supported_rows_with_full_chunk_and_sorted() 
 # --------------------------------------------------------------------------- #
 
 
+@requires_db
 def test_main_evidence_picks_smallest_evidence_id_and_is_stable() -> None:
     from scripts.judge_citation_support import collect_claims, main_evidence
 
@@ -196,6 +203,7 @@ def test_main_evidence_picks_smallest_evidence_id_and_is_stable() -> None:
 # --------------------------------------------------------------------------- #
 
 
+@requires_db
 def test_build_batches_writes_deterministic_batches_with_no_loss(
     tmp_path: Path,
 ) -> None:
@@ -254,6 +262,7 @@ def test_build_batches_writes_deterministic_batches_with_no_loss(
 # --------------------------------------------------------------------------- #
 
 
+@requires_db
 def test_split_judging_partitions_into_200_double_and_721_single() -> None:
     from scripts.judge_citation_support import collect_claims, split_judging
 
@@ -285,6 +294,7 @@ def test_split_judging_partitions_into_200_double_and_721_single() -> None:
 # --------------------------------------------------------------------------- #
 
 
+@requires_db
 def test_contrast_pairs_pair_wrong_evidence_from_another_source(
     tmp_path: Path,
 ) -> None:
@@ -325,6 +335,7 @@ def test_contrast_pairs_pair_wrong_evidence_from_another_source(
 # --------------------------------------------------------------------------- #
 
 
+@requires_db
 def test_score_reports_strict_lenient_wilson_kappa_strata_and_warning() -> None:
     from scripts.judge_citation_support import collect_claims, score
 

@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from conftest import require_artifacts  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = REPO_ROOT / "scripts" / "render_p8_reports.py"
@@ -59,6 +60,7 @@ def _run_by_id(manifest: dict, run_id: str) -> dict:
 def _render(run: dict, out_dir: Path, *, max_claims: int | None) -> subprocess.CompletedProcess:
     """Run the renderer for one manifest run into ``out_dir`` (filtered scorecard)."""
     db_dir = REPO_ROOT / run["db"]
+    require_artifacts(db_dir)
     task_id = run["tasks"][0]
     card = json.loads((db_dir / "scorecard.json").read_text(encoding="utf-8"))
     card["results"] = [

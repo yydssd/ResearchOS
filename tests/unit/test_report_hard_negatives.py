@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 
 from research_os.benchmark.tasks import REPO_ROOT
+from conftest import require_artifacts  # noqa: E402
 
 PACKET = REPO_ROOT / "docs" / "evaluation" / "report-support-full" / "judge_A.json"
 DB = REPO_ROOT / "reports" / "bench-p8-round4" / "bench.db"
@@ -54,6 +55,7 @@ def test_tokens_count_three_letter_uppercase_abbreviations() -> None:
 def test_hard_negatives_flag_adjudication_and_share_at_least_two_terms(
     tmp_path: Path,
 ) -> None:
+    require_artifacts(PACKET, DB)
     data = _run_script(tmp_path)
     items = data["items"]
     assert data["schema"] == "p3c-hard-negatives-v1"
@@ -74,6 +76,7 @@ def test_real_pack_locks_zero_zero_four_zero_two_and_full_coverage(
     tmp_path: Path,
 ) -> None:
     """v3 §10 locks: n=35, empty no_candidate, 004:02 keeps its same-run candidate."""
+    require_artifacts(PACKET, DB)
     data = _run_script(tmp_path)
     items = data["items"]
 
@@ -85,3 +88,5 @@ def test_real_pack_locks_zero_zero_four_zero_two_and_full_coverage(
     entry = by_id["report:aioir_004:02"]
     assert entry["hard_negative_evidence_id"] == "e_1f17bc10356e"
     assert entry["hard_negative_evidence"] != entry["claimed_evidence"]
+
+

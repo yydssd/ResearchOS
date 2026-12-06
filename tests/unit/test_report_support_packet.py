@@ -17,6 +17,8 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import judge_report_support as jrs  # noqa: E402
 import score_report_support as srs  # noqa: E402
 
+from conftest import require_artifacts  # noqa: E402
+
 
 def test_parse_report_markdown_extracts_only_findings() -> None:
     text = """# Research Report
@@ -45,6 +47,7 @@ def test_centered_excerpt_keeps_evidence_when_spacing_differs() -> None:
 
 
 def test_build_claims_has_35_unique_report_ids() -> None:
+    require_artifacts(REPORT_DIR, DB_PATH)
     claims = jrs.build_claims(REPORT_DIR, DB_PATH)
     assert len(claims) == 35
     ids = [claim["claim_id"] for claim in claims]
@@ -54,6 +57,7 @@ def test_build_claims_has_35_unique_report_ids() -> None:
 
 
 def test_build_packet_is_blind_and_has_contrast(tmp_path: Path) -> None:
+    require_artifacts(REPORT_DIR, DB_PATH)
     manifest = jrs.build_packet(REPORT_DIR, DB_PATH, tmp_path)
     assert manifest["claim_count"] == 35
     assert manifest["contrast_pair_count"] == 35
@@ -103,3 +107,5 @@ def test_summarize_rejects_id_mismatch() -> None:
                 {"claim_id": "report:t:02", "task_id": "t", "run_id": "r"},
             ],
         )
+
+

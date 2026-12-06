@@ -35,6 +35,7 @@ import sqlite3
 from pathlib import Path
 
 import pytest
+from conftest import require_artifacts  # noqa: E402
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
@@ -323,6 +324,7 @@ def test_conclusion_claim_coverage_three_states(db) -> None:
 
 
 def test_round3_memo_text_is_unchanged() -> None:
+    require_artifacts(ROUND3_DIR)
     db_path = ROUND3_DIR / "bench.db"
     memos_dir = ROUND3_DIR / "memos"
     memo_files = sorted(memos_dir.rglob("*.md"))

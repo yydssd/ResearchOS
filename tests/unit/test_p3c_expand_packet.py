@@ -11,9 +11,11 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import p3c_expand_build as pb  # noqa: E402
+from conftest import require_artifacts  # noqa: E402
 
 
 def _eligible_records() -> list[dict[str, object]]:
+    require_artifacts(pb.DB_PATH)
     evidence = pb.jrs.load_evidence(pb.DB_PATH)
     return [r for r in pb.collect_records(evidence) if r["evidence_hit"]]
 
@@ -91,6 +93,7 @@ def test_sheet_is_single_line_label_left_empty(tmp_path: Path) -> None:
 
 
 def test_inventory_counts_are_reproducible() -> None:
+    require_artifacts(pb.DB_PATH)
     inv = pb.inventory()
     assert inv["raw_records"] == 155
     assert inv["eligible_records"] == 155
@@ -114,6 +117,7 @@ def test_reused_old35_ids_are_distinct_and_label_free() -> None:
 
 
 def test_contrast_subset_has_no_expected_label_field() -> None:
+    require_artifacts(pb.DB_PATH)
     evidence = pb.jrs.load_evidence(pb.DB_PATH)
     records = [r for r in pb.collect_records(evidence) if r["evidence_hit"]]
     claims, _ = pb.build_claims(pb._select_unique(records))
@@ -123,3 +127,5 @@ def test_contrast_subset_has_no_expected_label_field() -> None:
         for forbidden in ("expected", "label", "reason", "gold", "verdict"):
             assert forbidden not in pair
         assert pair["claimed_evidence_id"] != pair["wrong_evidence_id"]
+
+
