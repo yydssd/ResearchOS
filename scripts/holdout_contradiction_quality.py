@@ -45,6 +45,42 @@ def _tiers(claim) -> set[str]:
     }
 
 
+def _reason_bucket(explanation: str) -> str:
+    """One label per assessment reason, for the 'why' table.
+
+    Kept next to the script rather than in the assessor: the strings are part of
+    the explanation contract the panel quotes, and the buckets exist to show which
+    branch consumed the pair, not to re-judge it.
+    """
+    if explanation.startswith("opposite direction, but"):
+        if "no condition kind is shared" in explanation:
+            return "opposite: no shared kind"
+        if "not confirmed" in explanation:
+            return "opposite: kind not confirmed"
+        return "opposite: unresolved arm"
+    if explanation.startswith("direction not stated"):
+        return "direction not stated"
+    if explanation.startswith("same scope, reported values differ"):
+        return "value conflict, no direction"
+    if explanation.startswith("same scope, same direction, different values"):
+        return "same direction, different values"
+    if explanation.startswith("same-scope values differ"):
+        return "value conflict, unresolved arm"
+    if explanation.startswith("dataset differs"):
+        return "dataset differs"
+    if explanation.startswith("conditions differ"):
+        return "conditions differ"
+    if explanation.startswith("metrics do not overlap"):
+        return "metric no overlap, no value"
+    if explanation.startswith("metric has no overlap"):
+        return "metric no overlap, both valued"
+    if explanation.startswith("reported values use different measures"):
+        return "measure mismatch"
+    if "average over tasks/settings" in explanation:
+        return "aggregate scope"
+    return "other"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--ids-file", type=Path, default=DEFAULT_IDS)
@@ -115,6 +151,24 @@ def main() -> None:
     print("by type:")
     for name, count in sorted(stats.emitted_by_type.items(), key=lambda kv: -kv[1]):
         print(f"  {name:<32} {count}")
+
+    # Why each pair got its label. A pair can only reach TRUE_CONTRADICTION through
+    # the "opposite direction" branch, so the first line here is the upper bound on
+    # recall: zero means no amount of condition work can produce a TRUE verdict on
+    # this corpus.
+    print("\n=== why each assessment has its label ===")
+    reasons = Counter(_reason_bucket(item.explanation) for item in assessments)
+    for name, count in reasons.most_common():
+        print(f"  {name:<36} {count}")
+    down = [c for c in supported if (c.identity_key or "").split("|")[4] == "DOWN"]
+    down_scoped = [
+        c for c in down
+        if (c.identity_key or "").split("|")[2] and (c.identity_key or "").split("|")[3]
+    ]
+    print(
+        f"DOWN claims               {len(down)} "
+        f"(with dataset+metric {len(down_scoped)})"
+    )
     print("\n=== condition provenance of assessed pairs ===")
     for name, count in tiers.most_common():
         print(f"  {name:<32} {count}")

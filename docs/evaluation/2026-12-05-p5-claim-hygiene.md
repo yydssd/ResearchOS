@@ -640,10 +640,37 @@ memo 体积基本不变（100–150 KB，逐题 ±0.2%）。
 
 回归：`tests/unit/test_memo_findings_scope.py::test_memo_expands_the_task_facts_the_report_is_scored_on`。
 
+### 2.20 条件层级不是召回瓶颈：102 条判定里没有一条“方向相反”
+
+§3 一直记着 `contradiction_recall` 未测，之前的候选解释是“条件提取不够细，方向相反的对子都被降级了”。20 篇留出集上把每一对**为什么得到这个标签**数出来，这个解释不成立。
+
+`TRUE_CONTRADICTION` 只有一条入口：`assess_pair` 里“方向相反（`_directions` 一 UP 一 DOWN）且 shared kind 的条件层级都在 `_CONFIRMED_TIERS`”。所以“方向相反被降级”的对数就是召回的上界。实测：
+
+| 原因（`explanation` 分支） | 对数 |
+| --- | ---: |
+| 数据集不同 → `SCOPE_DIFFERENCE` | 47 |
+| 跨任务/设置平均 → `SCOPE_DIFFERENCE` | 45 |
+| 条件不同 → `SCOPE_DIFFERENCE` | 7 |
+| 度量不同（PSNR vs 其它） | 1 |
+| 指标不交集且无值 | 1 |
+| 同范围值不同但消融臂未解析 | 1 |
+| **方向相反被降级** | **0** |
+
+同时 `DOWN` claim 只有 28 条（UP 401、无方向 1,732、LEVEL 9），其中同时带数据集和指标的只有 **4** 条，且全部是论文内的自比较/消融句（`self@sv_2403.14614`、`cea-ir-s`），不存在“跨方法、同数据集、方向相反”的对子。
+
+结论有两条，都要写进“不能说什么”之前的判断里：
+
+1. 66/102 对带 `either_side_first_mention` 只说明条件来自章节首句，是**描述性**的，不是判决门槛——这批对子没有一个走到方向比较。
+2. 在这份语料上，继续细化条件提取**不会**产出任何 `TRUE_CONTRADICTION`。真正的上限是“可比的相反方向 claim 只有 4 条”，属于语料/配对层，不是条件层。
+
+复现：`scripts/holdout_contradiction_quality.py` 新增 `why each assessment has its label` 与 `DOWN claims ... (with dataset+metric ...)` 两段输出（`_reason_bucket`），回归 `tests/unit/test_holdout_reason_buckets.py`。
+
 ## 3. 仍然不能说什么
 
 - `TRUE_CONTRADICTION` 仍是 **0**。本语料没有可观测的正例，不能算召回；
-  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 104 条判定当分母。
+  `contradiction_recall` 继续是 `NOT_MEASURED`，不能拿 102 条判定当分母。
+  §2.20 已把“是不是条件提取不够细”这个解释排掉：102 条判定里没有一条走到
+  “方向相反”分支，28 条 `DOWN` claim 里只有 4 条同时带数据集和指标。
 - 47 条涉及“跨任务平均”的对只会是 `SCOPE_DIFFERENCE`，这是设计约束，不是
   新证据：它说明“一张平均表不能和单基准数字直接比”，不说明任何方法更强。
 - 消融臂的 `arm` 条件只覆盖显式 `switch to X`；用 anaphora（`This strategy`）
@@ -671,6 +698,8 @@ D:\Anaconda\python.exe scripts\holdout_contradiction_quality.py `
 输出应显示 `claims 2268`、`assessments 102`、`claims with a dataset 345`、
 `claims with a metric 192`、`skipped_missing_scope 382`、`skipped_aggregate 611`、
 `EXPERIMENTAL_INCOMPATIBILITY` 不出现、`TRUE_CONTRADICTION` 不出现。
+`why each assessment has its label` 下不应出现任何 `opposite:` 开头的行，
+且 `DOWN claims` 为 `28 (with dataset+metric 4)`。
 
 ## 5. 冻结的复核入口
 
