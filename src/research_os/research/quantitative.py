@@ -87,6 +87,21 @@ def _delta_context(text: str, value_start: int, value_end: int) -> bool:
     """
     before = text[max(0, value_start - 24) : value_start]
     after = text[value_end : value_end + 24]
+    # An explicit sign marks a change ("+0.024 SSIM"); the metric reader sees
+    # the digits only, so the sign must be checked separately.
+    if text[value_start : value_start + 1] in {"+", "−", "-"} or (
+        value_start > 0 and text[value_start - 1] in {"+", "−", "-"}
+    ):
+        return True
+    # "the gain is 0.11 dB" states the delta before the number just as
+    # "a gain of 0.11 dB" does; only the copula differs.
+    if re.search(
+        r"\b(?:gain|improv\w*|increas\w*|reduc\w*|margin|boost)\s+"
+        r"(?:is|was|of|:)\s*[+\-−]?\s*$",
+        before,
+        re.IGNORECASE,
+    ):
+        return True
     if re.search(r"\bby\s*[+\-−]?\s*$", before, re.IGNORECASE):
         return True
     # "a gain of +0.44 dB" is a delta; "PSNR of 30.59" is an absolute score.
@@ -590,6 +605,12 @@ def _delta_facts(
         return facts
 
     match = matches[0]
+    # A gain word elsewhere in the sentence does not make every nearby dB value
+    # a delta. "scores 17.7 dB zero-shot and 24.7 dB after adaptation" and
+    # "21.3 against 16.3 dB" are absolute scores; reading either as a gain put
+    # two different task comparisons into one psnr_delta bucket.
+    if not _delta_context(text, match.start(), match.end()):
+        return []
     low, high = None, None
     span = _DELTA_RANGE.search(text)
     if span is not None:

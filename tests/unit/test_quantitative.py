@@ -155,6 +155,19 @@ def test_delta_value_without_metric_is_captured():
     assert row.value == 39.73
 
 
+def test_a_signed_ssim_gain_is_a_delta_not_a_score():
+    """'+0.024 SSIM' is a gain over a baseline, not an absolute 0.024 score."""
+    rows = EXTRACTOR.extract_from_text(
+        "It also achieves clear gains in low-light enhancement, attaining "
+        "+0.015 and +0.024 SSIM over AdaIR and DFPIR, respectively.",
+        evidence_id="e1",
+    )
+
+    ssim = next(row for row in rows if row.metric == "SSIM")
+    assert ssim.value is None
+    assert ssim.delta == 0.024
+
+
 def test_delta_pass_does_not_duplicate_metric_rows():
     rows = EXTRACTOR.extract_from_text(
         "On Rain100H, our method improves PSNR by 0.42 dB.", evidence_id="e1"
@@ -175,6 +188,21 @@ def test_delta_requires_a_gain_word():
     )
 
     assert rows == []
+
+
+def test_a_gain_word_does_not_turn_absolute_scores_into_deltas():
+    """'improves ... 17.7 dB zero-shot' is a score, not a 17.7 dB gain."""
+    rows = EXTRACTOR.extract_from_text(
+        "It improves over the editor it is built on: on dehazing, Qwen-Image-Edit "
+        "scores 17.7 dB zero-shot and 24.7 dB after adaptation.",
+        evidence_id="e1",
+    )
+    margin = EXTRACTOR.extract_from_text(
+        "The margin is largest on low-light, 21.3 against 16.3 dB.",
+        evidence_id="e2",
+    )
+
+    assert [row for row in rows + margin if row.delta is not None] == []
 
 
 def test_enumerated_gains_are_zipped_onto_their_datasets():

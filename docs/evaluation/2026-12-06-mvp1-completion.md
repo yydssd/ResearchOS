@@ -87,8 +87,8 @@ D:\Anaconda\python.exe scripts\mvp1_acceptance.py --db reports\mvp1-final\live.d
   CI 改为按 lock 安装依赖，再 `pip install -e . --no-deps`；不再依赖浮动下界。
 - 本文；README 的快速开始补验收入口。
 
-验证：本机全量 `pytest` 为 **1161 passed / 25 skipped / 2 xfailed，exit 0**
-（510.64 s，含本轮 3 条归属回归）；无 `data/` 的新克隆会 skip 8 条 Baseline B
+验证：本机全量 `pytest` 为 **1163 passed / 25 skipped / 2 xfailed，exit 0**
+（516.95 s，含 5 条归属/数值回归）；无 `data/` 的新克隆会 skip 8 条 Baseline B
 retrieval 用例，CI 不再因缺语料变红。
 
 ## 5.1 流程复测（2026-12-06）
@@ -150,6 +150,41 @@ memo **61,742** 字符、49 条判定、§36 验收 **12/12**。这 49 条里有
 未改；真实网络下 40 MB 以上的 PDF 仍可能被预算拒绝。`citation_support` /
 `contradiction_recall` 的状态不因读取篇数增加而改变。
 
+## 5.3 再扩 3 篇：8/8 全文与两类假冲突修复（2026-12-06）
+
+把 `--max-candidates` / `--max-sources` 提到 8，在原有 5 篇外新增 ClusIR、ImIR、
+Uformer。首轮 `run_97d89ed168b8` 读入 7 篇、ClusIR 失败（33.2 MB，早期速率窗口估算
+约 1,494 s，超过 900 s 预算）；7 篇仍产出 **2,667 evidence / 937 claims（908
+supported）**，§36 验收 **12/12**，但出现 1 条假冲突：
+
+- ImIR 的 “17.7 dB zero-shot and 24.7 dB after adaptation”（dehazing）与
+  “21.3 against 16.3 dB”（low-light）是两个任务的绝对分数，却被 `_delta_facts` 仅凭
+  句中的 “improves/margin” 读成 `psnr_delta=17.7` 与 `16.3`，配成同基准。
+
+先修 `quantitative.py` 的 delta 单值回退：数字必须紧邻 “by / gain is / gain of” 等
+delta 语境，句中出现 gain 词不再足以把附近绝对分数标成 delta；补 1 条回归测试
+（gain 词不污染绝对分数）。用 50 MB / 1,800 s 预算把 ClusIR 抓入缓存
+（33,190,351 B，sha256
+`57a90e43c498c17986a7e5bc4eef915fa7123e66d9d423e40557c9e8fc9e601a`），
+`run_1505a9d0a4d7` 做到 **8 fetched / 0 failed**，但 81 条判定里仍有 1 条假冲突：
+
+- ClusIR 的 “best SSIM (0.919)”与 “gains … attaining +0.015 and +0.024 SSIM”被读成
+  `ssim=0.919` 与 `ssim=0.024`；后者是带符号的增益，且继承了章节的 CBSD68。
+
+再修：把显式带 `+/-` 的数字识别为 delta；补 1 条回归测试（带符号 SSIM 增益）。
+最终复跑 `run_4e5c90b987d2`：
+
+- **8 fetched / 0 failed**；claims **1,080（1,050 supported）**、evidence **3,084**、
+  memo **76,079** 字符，§36 验收 **12/12 PASS**（3,084/3,084 偏移切回、12/12 report
+  claim 链完整）。
+- 判定 **81** 条：**55 SCOPE / 16 COMPLEMENTARY / 10 INSUFFICIENT / 0
+  EXPERIMENTAL_INCOMPATIBILITY**；两类假冲突均已消失。
+- 新增 3 篇带来的证据与 claims 全部进入同一 `claim → evidence → chunk → source
+  version` 链；来源读取失败不再静默，仍写入 `FAILURE` 事件与 memo。
+
+边界同 5.2：8/8 仍是缓存辅助结果，产品默认 40 MB / 900 s 未改；这次扩容只增加证据
+覆盖，不改变 citation_support / contradiction_recall 的 `NOT_MEASURED` 状态。
+
 ## 6. 复现
 
 ```powershell
@@ -171,4 +206,4 @@ D:\Anaconda\python.exe -m research_os.cli bench --task aioir_001 --task aioir_00
 - 不能说 contradiction recall 是 0%：本语料没有可判的正例，指标是 `NOT_MEASURED`，
   不是 0 召回。
 - 第 1 节的规范 live run 只读了 5 篇中的 2 篇，`max-sources` 是人为压小的预算；
-  第 5.2 节的 5/5 是缓存命中后的补证复测，两者不要混为同一个成本/覆盖口径。
+  第 5.2 / 5.3 节的 5/5、8/8 是缓存命中后的补证复测，不要混为同一个成本/覆盖口径。
