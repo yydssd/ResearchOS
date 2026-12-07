@@ -87,8 +87,8 @@ D:\Anaconda\python.exe scripts\mvp1_acceptance.py --db reports\mvp1-final\live.d
   CI 改为按 lock 安装依赖，再 `pip install -e . --no-deps`；不再依赖浮动下界。
 - 本文；README 的快速开始补验收入口。
 
-验证：本机全量 `pytest` 为 **1163 passed / 25 skipped / 2 xfailed，exit 0**
-（516.95 s，含 5 条归属/数值回归）；无 `data/` 的新克隆会 skip 8 条 Baseline B
+验证：本机全量 `pytest` 为 **1166 passed / 25 skipped / 2 xfailed，exit 0**
+（510.60 s，含 8 条归属/数值回归）；无 `data/` 的新克隆会 skip 8 条 Baseline B
 retrieval 用例，CI 不再因缺语料变红。
 
 ## 5.1 流程复测（2026-12-06）
@@ -185,6 +185,24 @@ delta 语境，句中出现 gain 词不再足以把附近绝对分数标成 delt
 边界同 5.2：8/8 仍是缓存辅助结果，产品默认 40 MB / 900 s 未改；这次扩容只增加证据
 覆盖，不改变 citation_support / contradiction_recall 的 `NOT_MEASURED` 状态。
 
+## 5.4 数值硬约束与表格截图复核（2026-12-07）
+
+在提取层增加硬约束：PSNR 绝对值 5–100、SSIM 0–1、PSNR delta ≤ 50、SSIM delta ≤ 1；
+`t=` / `σ=` / `level` / `step` / `scale` 等上下文数字不作为指标值；一个 evidence 中
+只要出现一个不可能值，整条 facts 丢弃；`PSNR/SSIM of 32.68/0.922` 按两个指标拆开。
+用 8 篇缓存 PDF 复跑 `run_adc2b5b5ce02`：
+
+- claims **1,081 / 1,051 supported**、evidence **3,084**、判定 **72** 条
+  （48 SCOPE / 16 COMPL / 8 INSUFF / 0 EXP）、memo **70,009** 字符；§36 **12/12**。
+- 硬约束前该版本命中 **15 条**不可能数值 claim，硬约束后 **0 条**。
+- 72 条判定仍 **72/72 同源**，跨来源 0；因此 `contradiction_recall` 仍是
+  `NOT_MEASURED`，不能把“0 EXP”升级成跨论文矛盾能力。
+- 表格型 claim 的原始页面截图包：
+  `reports/mvp1-flowtest-15-hygiene-local/table-screenshot-review.html`（15 条，
+  本地 gitignored）；复核记录见 `2026-12-06-mvp1-eight-source-audit.md`。
+- 实时检索在此期间两次返回 0 candidates，本轮的 8/8 是缓存 PDF 的本地复跑，
+  不代表实时发现链已恢复。
+
 ## 6. 复现
 
 ```powershell
@@ -206,4 +224,4 @@ D:\Anaconda\python.exe -m research_os.cli bench --task aioir_001 --task aioir_00
 - 不能说 contradiction recall 是 0%：本语料没有可判的正例，指标是 `NOT_MEASURED`，
   不是 0 召回。
 - 第 1 节的规范 live run 只读了 5 篇中的 2 篇，`max-sources` 是人为压小的预算；
-  第 5.2 / 5.3 节的 5/5、8/8 是缓存命中后的补证复测，不要混为同一个成本/覆盖口径。
+  第 5.2–5.4 节的 5/5、8/8 是缓存命中后的补证复测，不要混为同一个成本/覆盖口径。

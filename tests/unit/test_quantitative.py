@@ -205,6 +205,38 @@ def test_a_gain_word_does_not_turn_absolute_scores_into_deltas():
     assert [row for row in rows + margin if row.delta is not None] == []
 
 
+def test_a_time_index_is_not_a_psnr_value():
+    """'t = 600' is a sampling step, not a 600 dB PSNR."""
+    rows = EXTRACTOR.extract_from_text(
+        "When the sampling time reaches t = 600, the PSNR between the predicted "
+        "X0 and the ground truth reaches a significant value.",
+        evidence_id="e1",
+    )
+
+    assert rows == []
+
+
+def test_an_ssim_above_one_is_not_a_score():
+    rows = EXTRACTOR.extract_from_text(
+        "PSNR ↑ 20.4513 20.1860 and SSIM ↑ 18.2891 18.2890.",
+        evidence_id="e1",
+    )
+
+    assert rows == []
+
+
+def test_a_slash_metric_pair_binds_each_value_to_its_metric():
+    rows = EXTRACTOR.extract_from_text(
+        "Using only the WTB provides an average PSNR/SSIM of 32.68/0.922.",
+        evidence_id="e1",
+    )
+
+    assert [(row.metric, row.value) for row in rows] == [
+        ("PSNR", 32.68),
+        ("SSIM", 0.922),
+    ]
+
+
 def test_enumerated_gains_are_zipped_onto_their_datasets():
     """'on A, B, C, and D ... improvements of w, x, y, and z dB' is one gain per
     dataset. Keeping only the first number attributed the Rain100L gain to all
@@ -419,10 +451,10 @@ def test_a_table_or_figure_number_is_not_a_score():
     assert [(r.metric, r.value) for r in curve] == []
 
 
-def test_a_real_score_after_a_table_reference_still_binds():
+def test_a_real_gain_after_a_table_reference_still_binds():
     rows = EXTRACTOR.extract_from_text(
         "Table 7(b) demonstrates gains of 1.58 dB PSNR over the baseline.",
         evidence_id="e1",
     )
 
-    assert [(r.metric, r.value) for r in rows] == [("PSNR", 1.58)]
+    assert [(r.metric, r.value, r.delta) for r in rows] == [("PSNR", None, 1.58)]

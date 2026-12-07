@@ -1,19 +1,20 @@
-# MVP-1 8/8 独立复核（2026-12-06）
+# MVP-1 8/8 独立复核（2026-12-07 更新）
 
-对象：`reports/mvp1-flowtest-12-eight-final2/flow.db`，run `run_4e5c90b987d2`。
+对象：`reports/mvp1-flowtest-15-hygiene-local/flow.db`，run `run_adc2b5b5ce02`。
+这是数值硬约束合入后的 **8 篇本地缓存 PDF** 复跑；不是实时检索复跑。
 
 ## 结论
 
 - **机械验收 PASS**：`scripts/mvp1_acceptance.py` 12/12；8 个来源全部有本地
   PDF，3,084/3,084 evidence 偏移可逐字切回，12/12 report claim 有完整链。
-- **“0 条 EXPERIMENTAL_INCOMPATIBILITY”对本 DB 为真**，81 条判定的分布是
-  55 SCOPE / 16 COMPLEMENTARY / 10 INSUFFICIENT / 0 EXPERIMENTAL。
-- **但不能据此说“跨论文矛盾比较是干净的”**：81 条里 80 条是同一篇论文内部的
-  claim 互比；唯一 1 条跨来源配对还是“表格文本 vs prose”，双方不是同一测量。
-  本轮跨来源、同 scope 的可判配对实际为 **0**。
-- **claim 数值卫生仍有缺口**：15 条 claim 的 identity 包含不可能的数值或明显
-  从表格/时间轴误读的数字，20 条判定触及这些 claim；它们没有造成本轮
-  EXPERIMENTAL，但不能当作高质量数值证据。
+- **不可能数值的 claim 已从 15 条降到 0 条**（按 PSNR 绝对值 5–100、
+  SSIM 0–1、时间/σ/level 上下文做脚本筛查）。claims 1,081 / 1,051 supported，
+  判定降为 72 条，仍为 **0 EXPERIMENTAL**。
+- **但 72 条判定仍然全部是同源配对，跨来源为 0**。因此 `contradiction_recall`
+  仍是 `NOT_MEASURED`，不是 0%。
+- 表格型 claim 仍有 15 条；已按“原始页面截图优先”生成
+  `reports/mvp1-flowtest-15-hygiene-local/table-screenshot-review.html`，逐条附
+  PDF 页面截图，而不是用解析文本替代核验。
 
 ## 复核数字
 
@@ -21,10 +22,13 @@
 |---|---|
 | sources | 8 / 8 有 `local_path` |
 | evidence | 3,084；偏移 3,084/3,084 |
-| claims | 1,080 total / 1,050 SUPPORTED |
-| assessments | 81（55 SCOPE / 16 COMPL / 10 INSUFF / 0 EXP） |
+| claims | 1,081 total / 1,051 SUPPORTED |
+| assessments | 72（48 SCOPE / 16 COMPL / 8 INSUFF / 0 EXP） |
 | report claims | 12/12 可追溯 |
-| memo | 76,079 字符 |
+| memo | 70,009 字符 |
+| 硬约束后不可能数值 claim | 0 |
+
+全量回归：**1166 passed / 25 skipped / 2 xfailed，exit 0**（510.60 s）。
 
 八篇来源的 evidence / supported-claim 覆盖：
 
@@ -39,58 +43,68 @@
 | ImIR | 303 | 77 |
 | WeatherBench | 207 | 49 |
 
-## 发现 1：判定集几乎全是同源配对
+## 发现 1：判定集仍是同源为主
 
-用 `claim → evidence → source_version` 回查 81 条判定：
+用 `claim → evidence → source_version` 回查 72 条判定：
 
-- **80 条**的双方 evidence 来自同一个 `source_version_id`。
-- **1 条**跨来源：`con_9319a58d484317a0`，一方是 BaryIR 的平均 PSNR 增益
-  prose，另一方是表格文本（`psnr=20.45;ssim=18.289`），不是同一基准、同一
-  方法的两次读数。
+- **72 条全部**的双方 evidence 来自同一个 `source_version_id`；跨来源 0 条。
+- 上一轮唯一的跨来源配对（表格文本 vs BaryIR prose）在数值硬约束后已不再
+  形成判定，因为它本身不是同一测量。
 - 因此本轮没有可用的“跨论文同 scope 两次读数”分母；`contradiction_recall`
-  仍是 `NOT_MEASURED`，不是 0%。
+  仍是 `NOT_MEASURED`，不能把“0 EXPERIMENTAL”说成跨论文矛盾能力已验证。
 
-原因之一在 identity 设计：本文方法写成 `self@sv_<version>`，不同论文的
-self claim 天然不会同组；只有显式第三方方法名（如 `baryir`、`promptir`）才
-可能跨来源配对。本轮这样的配对很少，且没有一对形成同 scope 数值冲突。
+原因在 identity 设计：本文方法写成 `self@sv_<version>`，不同论文的 self
+claim 天然不会同组；只有显式第三方方法名（如 `baryir`、`promptir`）才可能
+跨来源配对。本轮没有一对形成同 scope 的跨来源数值冲突。
 
-## 发现 2：数值误读仍会制造“非结果 claim”
+## 发现 2：数值硬约束已生效
 
-按“SSIM 绝对值 > 1、PSNR 绝对值 < 5 或 > 100”做脚本筛查，命中 **15 条
-claim**；其中 20 条判定涉及这些 claim（16 SCOPE / 2 COMPL / 2 INSUFF）。
-它们没有进入 EXPERIMENTAL，但会污染 scope/complementary 的解释。
+新增提取层约束：
 
-代表例子：
+- PSNR 绝对值必须在 5–100；SSIM 绝对值必须在 0–1；PSNR delta 上限 50，
+  SSIM delta 上限 1。
+- `t=` / `σ=` / `level` / `step` / `scale` 等时间、噪声级、层级数字不作为
+  指标值；一个 evidence 里只要出现一个不可能值，整条 evidence 的 facts
+  被丢弃，避免 `psnr=20.45;ssim=18.289` 这类表格行只丢掉一半。
+- `PSNR/SSIM of 32.68/0.922` 这类斜杠配对按两个指标拆开，不再把 PSNR 值
+  重复给 SSIM。
 
-| claim | identity 数值 | 原文问题 |
-|---|---|---|
-| `c_c80cf53da78e` | `psnr=600.0` | 把 `t = 600` 的采样时刻当成 PSNR |
-| `c_32526c69e173` | `psnr=600.0` | 同上，`t < 600` 的时间条件 |
-| `c_e1fec03ce131` | `psnr=50.0;ssim=50.0` | 把表格的 `σ=50` 噪声级当成分数 |
-| `c_02e5f8ec8e89` | `psnr=20.45;ssim=18.289` | 把 SSIM 行的 18.289 当 SSIM 分数 |
-| `c_b52a4a8bdb6d` | `ssim=32.68` | 把 `PSNR/SSIM` 的 PSNR 值同时给了 SSIM |
-| `c_9ec78f8d1b13` | `psnr=32.68;ssim=32.68` | `32.68/0.922` 的斜杠配对未拆开 |
+合入前该 DB 的对应版本命中 15 条不可能数值；合入后为 **0 条**。新增 3 条
+回归测试（时间索引不是 PSNR、SSIM>1 不是分数、斜杠配对绑定），并把一条旧
+用例从“1.58 dB 绝对值”修正为 delta（原文是 “gains of 1.58 dB”）。
 
-这属于 P5/表格读取层的已知风险，不是本轮 delta 修复能覆盖的；若要做“效果
-结论可发布”，需要先加数值硬约束或表格行结构化，而不是继续扩大篇数。
+## 表格截图包
+
+15 条表格型 claim 已渲染原始 PDF 页面：
+
+`reports/mvp1-flowtest-15-hygiene-local/table-screenshot-review.html`
+
+页面截图覆盖 WaveDM、Plug-and-Play、Learning Continuous、WeatherBench、
+Group-Based Sparse、ClusIR、Uformer 等表格；每条卡片同时给出 claim 文本和
+identity，数字以截图为准。截图是审验材料，不是新的自动判定。
 
 ## 判定
 
 | 项 | 状态 |
 |---|---|
 | MVP-1 §36 机械验收 | **PASS** |
-| 8/8 全文证据扩容 | **PASS** |
+| 8/8 本地缓存证据扩容 | **PASS** |
 | 假 EXPERIMENTAL 清零（本 DB） | **PASS** |
-| 跨论文矛盾能力 | **NOT_MEASURED**（0 个可用跨来源同 scope 配对） |
-| claim 数值卫生 | **OPEN**（15 条不可能/误读数值） |
+| 数值硬约束（不可能值） | **PASS**（0 条命中） |
+| 跨论文矛盾能力 | **NOT_MEASURED**（0 个跨来源同 scope 配对） |
+| 表格语义核验 | **OPEN**（截图包已出，仍需人工逐表比对） |
 
 ## 不能说什么
 
-- 不能说“0 条 EXPERIMENTAL”等于“系统能正确判断跨论文矛盾”；本轮实际没有
-  跨论文同 scope 的数值对。
-- 不能说 8/8 全文等于“证据质量已验收”；表格/时间轴误读仍会产生非结果 claim。
-- 不能把 55 条 SCOPE_DIFFERENCE 当作 55 个真实范围差异；其中不少是平均 vs
-  单基准、不同任务或表格文本造成的。
+- 不能说“0 条 EXPERIMENTAL”等于“系统能正确判断跨论文矛盾”；本轮 72 条
+  判定全部是同源配对。
+- 不能说 8/8 全文等于“表格语义已验收”；截图包只保证可回看原始页面，
+  不代表每个表格 claim 都已经被人工确认。
+- 不能把 48 条 SCOPE_DIFFERENCE 当作 48 个真实范围差异；其中仍有平均 vs
+  单基准、不同任务或表格文本造成的差异。
 
-原始逐对审计材料：`reports/mvp1-flowtest-12-eight-final2/assessment-audit.md`
-（本地 gitignored）。
+## 检索端备注
+
+数值约束合入后，实时检索连续两次（`run_dd5f9f66b4fc`、`run_33c5887ef475`）
+返回 0 candidates，未形成有效 run。上面的 8/8 是缓存 PDF 的本地复跑，
+用于验证提取层约束；不能当作实时发现链已恢复。

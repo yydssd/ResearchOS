@@ -56,6 +56,23 @@ _RANGE_BEFORE = re.compile(r"(?:∼|~|–|—|\bto)\s*$", re.IGNORECASE)
 # and 0.22 dB" leaves short gaps; "30.72 dB average PSNR on the five-degradation
 # setting and 32.83 dB" leaves a clause.
 _LIST_GAP = 24
+# Hard plausibility bounds for image-restoration metrics. These are not model
+# judgements: an SSIM above 1 or a PSNR of 600 is a parsing error, and letting
+# it into a claim identity creates false scope pairs downstream.
+_PSNR_MIN = 5.0
+_PSNR_MAX = 100.0
+_SSIM_MAX = 1.0
+_PSNR_DELTA_MAX = 50.0
+# A number used as a time index, noise level, or level id is not a metric value.
+_BAD_NUMBER_CONTEXT = re.compile(
+    r"(?:\bt\s*=|\bsigma\s*=|\bσ\s*=|\blevels?\s+|\bstep\s*=|\bepoch\s*=|\biteration\s*=|\bscale\s*=|\bresolution\s*=|\bnoise\s+level\s*=?)\s*$",
+    re.IGNORECASE,
+)
+_SLASH_PAIR = re.compile(
+    r"\b(PSNR|SSIM)\s*/\s*(PSNR|SSIM)\b[^\d]{0,24}"
+    r"(\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)",
+    re.IGNORECASE,
+)
 
 
 def _in_a_range(text: str, start: int, end: int) -> bool:
@@ -96,7 +113,7 @@ def _delta_context(text: str, value_start: int, value_end: int) -> bool:
     # "the gain is 0.11 dB" states the delta before the number just as
     # "a gain of 0.11 dB" does; only the copula differs.
     if re.search(
-        r"\b(?:gain|improv\w*|increas\w*|reduc\w*|margin|boost)\s+"
+        r"\b(?:gains?|improv\w*|increas\w*|reduc\w*|margins?|boosts?)\s+"
         r"(?:is|was|of|:)\s*[+\-−]?\s*$",
         before,
         re.IGNORECASE,
@@ -631,6 +648,77 @@ def _delta_facts(
     ]
 
 
+def _number_has_bad_context(text: str, value: float) -> bool:
+    """Whether this numeric value is a time/sigma/level token, not a metric."""
+    token = f"{value:g}"
+    for match in re.finditer(rf"(?<![\d.]){re.escape(token)}(?![\d.])", text):
+        before = text[max(0, match.start() - 24) : match.start()]
+        if _BAD_NUMBER_CONTEXT.search(before):
+            return True
+    return False
+
+
+def _plausible_fact(fact: QuantitativeEvidence, text: str) -> bool:
+    """Reject impossible metric readings before they enter a claim identity."""
+    if fact.metric == "PSNR":
+        if fact.value is not None and not (_PSNR_MIN <= fact.value <= _PSNR_MAX):
+            return False
+        if fact.delta is not None and abs(fact.delta) > _PSNR_DELTA_MAX:
+            return False
+    elif fact.metric == "SSIM":
+        if fact.value is not None and not (0.0 <= fact.value <= _SSIM_MAX):
+            return False
+        if fact.delta is not None and abs(fact.delta) > _SSIM_MAX:
+            return False
+    for value in (fact.value, fact.delta):
+        if value is not None and _number_has_bad_context(text, value):
+            return False
+    return True
+
+
+def _slash_pair_facts(
+    text: str,
+    evidence_id: str,
+    dataset: str | None,
+    comparator: str | None,
+    method: str | None,
+) -> list[QuantitativeEvidence]:
+    """Read the common 'PSNR/SSIM of 32.68/0.922' pair without crossing metrics."""
+    match = _SLASH_PAIR.search(text)
+    if match is None:
+        return []
+    metric_a, metric_b = match.group(1).upper(), match.group(2).upper()
+    if metric_a == metric_b:
+        return []
+    facts = [
+        QuantitativeEvidence(
+            evidence_id=evidence_id,
+            seq=0,
+            dataset=dataset,
+            metric=metric_a,
+            method=method,
+            value=float(match.group(3)),
+            comparator=comparator,
+            comparator_value=None,
+            unit="dB" if metric_a == "PSNR" else None,
+            delta=None,
+        ),
+        QuantitativeEvidence(
+            evidence_id=evidence_id,
+            seq=1,
+            dataset=dataset,
+            metric=metric_b,
+            method=method,
+            value=float(match.group(4)),
+            comparator=comparator,
+            comparator_value=None,
+            unit="dB" if metric_b == "PSNR" else None,
+            delta=None,
+        ),
+    ]
+    return facts if all(_plausible_fact(fact, text) for fact in facts) else []
+
+
 class HeuristicQuantitativeExtractor:
     """Regex extraction of metric/value/dataset/comparator per evidence sentence."""
 
@@ -656,17 +744,20 @@ class HeuristicQuantitativeExtractor:
             method = None
 
         seen: set[str] = set()
+        slash = _slash_pair_facts(text, evidence_id, dataset, comparator, method)
+        if slash:
+            return slash
         enumerated = _enumerated_facts(text, evidence_id, dataset, comparator, method)
         if enumerated:
             # The list already states one value per dataset; running the metric
             # pass as well would add the first value a second time as an
             # untagged row.
-            return enumerated
+            return enumerated if all(_plausible_fact(f, text) for f in enumerated) else []
         per_metric = _metric_list_facts(text, evidence_id, dataset, comparator, method)
         if per_metric:
             # "… by 0.42 dB and 0.013, respectively": the nearest-number pass
             # would give SSIM 0.42 as well.
-            return per_metric
+            return per_metric if all(_plausible_fact(f, text) for f in per_metric) else []
         for match in _METRIC_RE.finditer(text):
             metric = match.group(1).upper()
             if metric in seen:
@@ -705,9 +796,11 @@ class HeuristicQuantitativeExtractor:
                     delta=value if is_delta else None,
                 )
             )
+        if facts and not all(_plausible_fact(fact, text) for fact in facts):
+            facts = []
         if not facts:
             facts.extend(_delta_facts(text, evidence_id, dataset, comparator, method))
-        return facts
+        return [fact for fact in facts if _plausible_fact(fact, text)]
 
     def extract(
         self, evidence: list[Evidence], method_names: dict[str, str] | None = None
