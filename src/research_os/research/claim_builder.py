@@ -89,6 +89,37 @@ def _looks_like_table_row(text: str) -> bool:
         or (pipes >= 1 and checks >= 1 and marks >= 2)
         or (pipes >= 2 and marks >= 2)
     )
+
+
+def looks_like_table_dump(text: str) -> bool:
+    """A PDF table flattened into a TEXT chunk.
+
+    PyMuPDF returns a PDF table as text, not a `TableBlock`; without this guard
+    the whole matrix becomes one "claim" (15 such claims in the 8-source run),
+    and a header such as ``PSNR ... σ=25`` is read as a measurement. The text
+    stays in evidence, but it must not enter the prose claim or quantitative
+    ledgers. A real table row parser is the long-term fix; this is the safe
+    boundary until then.
+    """
+    stripped = text.strip()
+    metrics = len(_TABLE_METRIC.findall(stripped))
+    numbers = len(_TABLE_NUMBER.findall(stripped))
+    if metrics < 2 or numbers < 6:
+        return False
+    if re.match(r"^(?:table|tab\.?)\s*\d", stripped, re.IGNORECASE):
+        return True
+    psnr = len(re.findall(r"\bPSNR\b", stripped, re.IGNORECASE))
+    ssim = len(re.findall(r"\bSSIM\b", stripped, re.IGNORECASE))
+    if psnr >= 3 and ssim >= 3 and numbers >= 8:
+        return True
+    sentences = len(re.findall(r"[.!?]\s", stripped))
+    return (
+        metrics >= 3
+        and numbers >= 8
+        and sentences <= 2
+        and (len(stripped) > 500 or stripped.count("\n") >= 2)
+    )
+
 _CITATION = re.compile(r"\[(\d{1,3})\]")
 _CORRECTION = re.compile(
     r"\b(incorrect|not correct|erroneous|erratum|misprint|typo|should be|should read)\b",
@@ -158,7 +189,7 @@ class HeuristicClaimBuilder:
             if item.evidence_type == EvidenceType.TABLE:
                 continue
             text = item.text.strip()
-            if _looks_like_table_row(text):
+            if _looks_like_table_row(text) or looks_like_table_dump(text):
                 continue
             if not (_CLAIM_MARKERS.search(text) or _SPECULATION_MARKERS.search(text)):
                 continue

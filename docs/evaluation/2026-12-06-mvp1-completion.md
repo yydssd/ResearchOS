@@ -87,9 +87,9 @@ D:\Anaconda\python.exe scripts\mvp1_acceptance.py --db reports\mvp1-final\live.d
   CI 改为按 lock 安装依赖，再 `pip install -e . --no-deps`；不再依赖浮动下界。
 - 本文；README 的快速开始补验收入口。
 
-验证：本机全量 `pytest` 为 **1166 passed / 25 skipped / 2 xfailed，exit 0**
-（510.60 s，含 8 条归属/数值回归）；无 `data/` 的新克隆会 skip 8 条 Baseline B
-retrieval 用例，CI 不再因缺语料变红。
+验证：本机全量 `pytest` 为 **1168 passed / 25 skipped / 2 xfailed，exit 0**
+（497.34 s，含 10 条归属/数值/表格隔离回归）；无 `data/` 的新克隆会 skip 8 条
+Baseline B retrieval 用例，CI 不再因缺语料变红。
 
 ## 5.1 流程复测（2026-12-06）
 
@@ -190,17 +190,25 @@ delta 语境，句中出现 gain 词不再足以把附近绝对分数标成 delt
 在提取层增加硬约束：PSNR 绝对值 5–100、SSIM 0–1、PSNR delta ≤ 50、SSIM delta ≤ 1；
 `t=` / `σ=` / `level` / `step` / `scale` 等上下文数字不作为指标值；一个 evidence 中
 只要出现一个不可能值，整条 facts 丢弃；`PSNR/SSIM of 32.68/0.922` 按两个指标拆开。
-用 8 篇缓存 PDF 复跑 `run_adc2b5b5ce02`：
+用 8 篇缓存 PDF 复跑 `run_adc2b5b5ce02`：claims **1,081 / 1,051 supported**、
+evidence **3,084**、判定 **72** 条（48 SCOPE / 16 COMPL / 8 INSUFF / 0 EXP）、
+memo **70,009** 字符；§36 **12/12**。硬约束前该版本命中 **15 条**不可能数值
+claim，硬约束后 **0 条**。
 
-- claims **1,081 / 1,051 supported**、evidence **3,084**、判定 **72** 条
-  （48 SCOPE / 16 COMPL / 8 INSUFF / 0 EXP）、memo **70,009** 字符；§36 **12/12**。
-- 硬约束前该版本命中 **15 条**不可能数值 claim，硬约束后 **0 条**。
-- 72 条判定仍 **72/72 同源**，跨来源 0；因此 `contradiction_recall` 仍是
-  `NOT_MEASURED`，不能把“0 EXP”升级成跨论文矛盾能力。
+随后把 PDF 整表文本隔离出 prose claim（`looks_like_table_dump` → TABLE
+evidence），复跑 `run_a6a8be909fc0`：
+
+- **19 个** flattened table chunk 被隔离，表格 evidence 的 claim 数为 **0**；
+  claims **1,062 / 1,032 supported**、memo **57,261** 字符、判定仍 **72** 条
+  （48 SCOPE / 16 COMPL / 8 INSUFF / 0 EXP），§36 **12/12**。
+- 硬约束后不可能数值仍为 **0**；72/72 判定仍是同源配对，跨来源 0；因此
+  `contradiction_recall` 仍是 `NOT_MEASURED`，不能把“0 EXP”升级成跨论文
+  矛盾能力。
 - 表格型 claim 的原始页面截图包：
   `reports/mvp1-flowtest-15-hygiene-local/table-screenshot-review.html`（15 条，
-  本地 gitignored）；复核记录见 `2026-12-06-mvp1-eight-source-audit.md`。
-- 实时检索在此期间两次返回 0 candidates，本轮的 8/8 是缓存 PDF 的本地复跑，
+  来自隔离前 run，本地 gitignored）；复核记录见
+  `2026-12-06-mvp1-eight-source-audit.md`。截图是审验材料，不是行级解析。
+- 实时检索在此期间两次返回 0 candidates，本轮 8/8 是缓存 PDF 的本地复跑，
   不代表实时发现链已恢复。
 
 ## 6. 复现

@@ -1,47 +1,50 @@
 # MVP-1 8/8 独立复核（2026-12-07 更新）
 
-对象：`reports/mvp1-flowtest-15-hygiene-local/flow.db`，run `run_adc2b5b5ce02`。
-这是数值硬约束合入后的 **8 篇本地缓存 PDF** 复跑；不是实时检索复跑。
+对象：`reports/mvp1-flowtest-16-quarantine/flow.db`，run `run_a6a8be909fc0`。
+这是数值硬约束 + PDF 表格文本隔离后的 **8 篇本地缓存 PDF** 复跑；不是实时
+检索复跑。
 
 ## 结论
 
 - **机械验收 PASS**：`scripts/mvp1_acceptance.py` 12/12；8 个来源全部有本地
   PDF，3,084/3,084 evidence 偏移可逐字切回，12/12 report claim 有完整链。
 - **不可能数值的 claim 已从 15 条降到 0 条**（按 PSNR 绝对值 5–100、
-  SSIM 0–1、时间/σ/level 上下文做脚本筛查）。claims 1,081 / 1,051 supported，
-  判定降为 72 条，仍为 **0 EXPERIMENTAL**。
+  SSIM 0–1、时间/σ/level 上下文做脚本筛查）。19 个 PDF 整表文本被隔离为
+  TABLE evidence，不再生成 prose claim；claims 1,062 / 1,032 supported，
+  判定 72 条，仍为 **0 EXPERIMENTAL**。
 - **但 72 条判定仍然全部是同源配对，跨来源为 0**。因此 `contradiction_recall`
   仍是 `NOT_MEASURED`，不是 0%。
-- 表格型 claim 仍有 15 条；已按“原始页面截图优先”生成
+- 表格型 claim 在隔离前有 15 条；已按“原始页面截图优先”生成
   `reports/mvp1-flowtest-15-hygiene-local/table-screenshot-review.html`，逐条附
-  PDF 页面截图，而不是用解析文本替代核验。
+  PDF 页面截图。截图是对隔离前表格 claim 的审验材料，不是当前 run 的 claim。
 
 ## 复核数字
 
 | 项目 | 结果 |
 |---|---|
 | sources | 8 / 8 有 `local_path` |
-| evidence | 3,084；偏移 3,084/3,084 |
-| claims | 1,081 total / 1,051 SUPPORTED |
+| evidence | 3,084（19 TABLE + 3,065 TEXT）；偏移 3,084/3,084 |
+| claims | 1,062 total / 1,032 SUPPORTED |
 | assessments | 72（48 SCOPE / 16 COMPL / 8 INSUFF / 0 EXP） |
 | report claims | 12/12 可追溯 |
-| memo | 70,009 字符 |
+| memo | 57,261 字符 |
 | 硬约束后不可能数值 claim | 0 |
+| 表格文本隔离 | 19 chunks → TABLE evidence；0 个表格 claim |
 
-全量回归：**1166 passed / 25 skipped / 2 xfailed，exit 0**（510.60 s）。
+全量回归：**1168 passed / 25 skipped / 2 xfailed，exit 0**（497.34 s）。
 
 八篇来源的 evidence / supported-claim 覆盖：
 
 | 来源 | evidence | claims |
 |---|---:|---:|
-| WaveDM | 495 | 154 |
-| Plug-and-Play | 461 | 162 |
-| Group-Based Sparse | 433 | 190 |
-| ClusIR | 417 | 144 |
-| Learning Continuous Wasserstein | 394 | 141 |
-| Uformer | 374 | 133 |
+| WaveDM | 495 | 153 |
+| Plug-and-Play | 462 | 162 |
+| Group-Based Sparse | 432 | 180 |
+| ClusIR | 417 | 142 |
+| Learning Continuous Wasserstein | 394 | 138 |
+| Uformer | 374 | 132 |
 | ImIR | 303 | 77 |
-| WeatherBench | 207 | 49 |
+| WeatherBench | 207 | 48 |
 
 ## 发现 1：判定集仍是同源为主
 
@@ -73,9 +76,21 @@ claim 天然不会同组；只有显式第三方方法名（如 `baryir`、`prom
 回归测试（时间索引不是 PSNR、SSIM>1 不是分数、斜杠配对绑定），并把一条旧
 用例从“1.58 dB 绝对值”修正为 delta（原文是 “gains of 1.58 dB”）。
 
+## 发现 3：PDF 整表文本已隔离
+
+`documents/tables.py` 只解析 HTML 表；PDF 表被 PyMuPDF 读成一段 TEXT。
+`claim_builder.looks_like_table_dump()` 现在识别这种整表文本，supervisor 在
+claim 构建前把它改成 TABLE evidence，因此它仍保留在 evidence/截图中，但
+不进入 prose claim 或定量提取。复跑 `run_a6a8be909fc0` 隔离了 **19 个
+flattened table chunk**，表格 evidence 的 claim 数为 **0**。
+
+这不是行级解析：19 条表仍没有 `subject + dataset + metric + value`。它只是
+把“整表文本不能当 claim”变成系统边界，避免 `σ=25` 继续变成 `psnr=25.0`。
+
 ## 表格截图包
 
-15 条表格型 claim 已渲染原始 PDF 页面：
+以下 15 条表格型 claim 来自**隔离前**的 `run_adc2b5b5ce02`，用于说明为什么
+需要隔离，不是当前 run 的有效 claim：
 
 `reports/mvp1-flowtest-15-hygiene-local/table-screenshot-review.html`
 
@@ -104,9 +119,10 @@ identity，数字以截图为准。截图是审验材料，不是新的自动判
 | `c_6fe5b7aa4b23` | Uformer p.5 | `TABLE_DUMP` | SIDD/DND 整表，identity 为 `method` |
 | `c_ab5789598077` | Uformer p.6 | `DATASET_MISBOUND` | identity 为 `realblur-r`，表覆盖 GoPro/HIDE |
 
-结论不是“截图不可靠”，而是：**当前表格 claim 还不是行级数据**。在 row schema
-（一行 = subject + dataset + metric + value）落地前，不应把这些表当作可直接
-引用的数值结论；截图包是让审阅者核对原始页面，而不是给错误 identity 背书。
+结论不是“截图不可靠”，而是：**隔离前的 15 条表格 claim 没有一条是行级数据**。
+当前系统已把这类整表文本隔离出 claim 层；在 row schema
+（一行 = subject + dataset + metric + value）落地前，表格只作为截图审验材料，
+不作为可直接引用的数值结论。
 
 ## 判定
 
@@ -116,8 +132,9 @@ identity，数字以截图为准。截图是审验材料，不是新的自动判
 | 8/8 本地缓存证据扩容 | **PASS** |
 | 假 EXPERIMENTAL 清零（本 DB） | **PASS** |
 | 数值硬约束（不可能值） | **PASS**（0 条命中） |
+| PDF 整表文本隔离 | **PASS**（19 chunks，表格 claim 0） |
 | 跨论文矛盾能力 | **NOT_MEASURED**（0 个跨来源同 scope 配对） |
-| 表格语义核验 | **OPEN**（15/15 表格型 claim 不是行级数据；截图包已出，需 row schema） |
+| 表格行 schema | **OPEN**（15/15 隔离前表格 claim 不是行级数据；需 row extractor） |
 
 ## 不能说什么
 

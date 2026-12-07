@@ -65,6 +65,37 @@ def test_a_text_typed_flat_table_row_never_becomes_a_claim():
     assert relations == []
 
 
+def test_a_pdf_table_dump_never_becomes_a_prose_claim():
+    """PyMuPDF renders a whole PDF table as TEXT; its header σ=25 must not
+    become a PSNR and its rows must not enter the prose ledger."""
+    table_dump = _evidence(
+        "Task Type Method Step PSNR SSIM FID Time Parameters Memory "
+        "Raindrop Removal DuRN 31.24dB 0.926 30.63 0.09s 10.2M 4108MB "
+        "CCN 31.44dB 0.947 28.94 0.80s 12.4M 3738MB "
+        "Rain100L Method PSNR SSIM PSNR SSIM PSNR SSIM 29.92 0.970 35.64 0.971 "
+        "33.81 0.932 31.00 0.880 27.85 0.792 31.62 0.909",
+        EvidenceType.TEXT,
+    )
+
+    claims, relations = HeuristicClaimBuilder().build([table_dump])
+
+    assert claims == []
+    assert relations == []
+
+
+def test_a_long_prose_paragraph_with_many_numbers_survives():
+    prose = _evidence(
+        "On SOTS, the method reaches 29.92 dB PSNR and 0.970 SSIM; on Rain100L, "
+        "it reaches 35.64 dB PSNR and 0.971 SSIM, while the baseline is lower. "
+        "The improvements are consistent across the three runs.",
+        EvidenceType.TEXT,
+    )
+
+    claims, _ = HeuristicClaimBuilder().build([prose])
+
+    assert len(claims) == 1
+
+
 def test_a_prose_sentence_with_one_pipe_and_one_metric_survives():
     prose = _evidence(
         "The baseline reports PSNR 28.1 | our method improves it by 0.4 dB.",

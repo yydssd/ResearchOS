@@ -55,7 +55,11 @@ from research_os.reporting.memo import (
     collect_run_graph,
     record_conclusion_basis,
 )
-from research_os.research.claim_builder import ClaimBuilder, HeuristicClaimBuilder
+from research_os.research.claim_builder import (
+    ClaimBuilder,
+    HeuristicClaimBuilder,
+    looks_like_table_dump,
+)
 from research_os.research.contradiction import ContradictionAssessor, HeuristicContradictionAssessor
 from research_os.research.evidence_extractor import (
     EvidenceExtractor,
@@ -637,6 +641,27 @@ class Supervisor:
             )
             run.warnings.append(f"CITATION_LOCATION_MISSING: {rejected} evidence object(s) lacked a location")
             SqlRunRepository(self._session).update(run)
+
+        # PDF tables arrive as flattened TEXT. They are kept as evidence, but
+        # they are not prose claims and must not feed the quantitative reader:
+        # a header such as "PSNR ... σ=25" would otherwise become psnr=25.0.
+        quarantined_tables = [
+            ev
+            for ev in evidence
+            if ev.evidence_type == EvidenceType.TEXT and looks_like_table_dump(ev.text)
+        ]
+        for ev in quarantined_tables:
+            ev.evidence_type = EvidenceType.TABLE
+        if quarantined_tables:
+            self._log(
+                run.id,
+                EventType.EVIDENCE_EXTRACTED,
+                f"{len(quarantined_tables)} flattened table chunk(s) quarantined as table evidence",
+                {
+                    "table_texts": len(quarantined_tables),
+                    "source_version_ids": sorted({ev.source_version_id for ev in quarantined_tables}),
+                },
+            )
 
         ev_repo = SqlEvidenceRepository(self._session)
         for ev in evidence:
