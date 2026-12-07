@@ -137,7 +137,7 @@ _LOW_SECTION = re.compile(r"(?i)(introduction|related|background|limitation|refe
 # Front matter (journal header, DOI line) is prose-shaped and numeric, so it used
 # to enter the report as a "quantitative" claim. It states nothing about the paper.
 _FRONT_MATTER = re.compile(
-    r"(?i)(?:^\d+\s*,\s*(?:no\.|vol\.)|"
+    r"(?i)(?:^(?:key\s*words|index\s+terms)\s*[:—–-]|^\d+\s*,\s*(?:no\.|vol\.)|"
     r"\b(?:vol\.|no\.)\s*\d+\s*,|"
     r"\b(?:issn|doi)\b\s*[:.]|"
     r"\barxiv:\s*\d|"

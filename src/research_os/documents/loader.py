@@ -40,6 +40,22 @@ def load_pdf(path: str | Path) -> list[PageText]:
             text = page.get_text("text").strip()
             if text:
                 pages.append(PageText(page_index=i, page_label=f"p.{i + 1}", text=text))
+        # Table rows are appended as their own pages. The plain-text page stays
+        # as-is: if the table pass misses a grid, its flattened text is still
+        # present (and is quarantined from prose claims), so a failed extraction
+        # never silently deletes the source's numbers.
+        from research_os.documents.pdf_tables import extract_pdf_tables
+
+        for item in extract_pdf_tables(p):
+            pages.append(
+                PageText(
+                    page_index=item.page_index,
+                    page_label=item.page_label,
+                    text=item.table.to_text(),
+                    section=item.table.section,
+                    table=item.table,
+                )
+            )
         return pages
     finally:
         doc.close()

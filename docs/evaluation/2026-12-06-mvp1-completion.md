@@ -87,9 +87,10 @@ D:\Anaconda\python.exe scripts\mvp1_acceptance.py --db reports\mvp1-final\live.d
   CI 改为按 lock 安装依赖，再 `pip install -e . --no-deps`；不再依赖浮动下界。
 - 本文；README 的快速开始补验收入口。
 
-验证：本机全量 `pytest` 为 **1168 passed / 25 skipped / 2 xfailed，exit 0**
+验证（PDF 表格行 schema 前）：本机全量 `pytest` 为 **1168 passed / 25 skipped / 2 xfailed，exit 0**
 （497.34 s，含 10 条归属/数值/表格隔离回归）；无 `data/` 的新克隆会 skip 8 条
-Baseline B retrieval 用例，CI 不再因缺语料变红。
+Baseline B retrieval 用例，CI 不再因缺语料变红。PDF 表格行 schema 引入后的
+全量尚未跑完，见 `docs/handover/2026-12-07-pdf-table-row-schema.md`。
 
 ## 5.1 流程复测（2026-12-06）
 
@@ -210,6 +211,25 @@ evidence），复跑 `run_a6a8be909fc0`：
   `2026-12-06-mvp1-eight-source-audit.md`。截图是审验材料，不是行级解析。
 - 实时检索在此期间两次返回 0 candidates，本轮 8/8 是缓存 PDF 的本地复跑，
   不代表实时发现链已恢复。
+
+## 5.5 PDF 表格行 schema（第一版，2026-12-07）
+
+`pymupdf4llm` 的页级 markdown 先恢复 pipe grid；`documents/pdf_tables.py`
+只在表头能给出“一列一个指标”、数据行有明确方法列、行值与列数对齐时生成
+`TableBlock` / `TableRow`。8/8 复跑 `run_d8cd44eb896a`：
+
+- **22 行 / 116 条 table facts**：Uformer Table 1（SIDD/DND，9 行）、Table 2
+  （GoPro/HIDE/RealBlur-R/RealBlur-J，11 行）、Table 8（window shift，2 行）。
+- evidence **3,106**（19 隔离 TABLE + 22 结构化 TABLE 行 + 3,065 TEXT）；
+  claims 仍 **1,062 / 1,032 supported**、72 判定（48/16/8/0）、memo **67,812**
+  字符、§36 **12/12**。
+- 表格行只进 evidence / quantitative facts，不生成 claim；`claim → evidence`
+  链没有因表格行改变。
+- 明确拒绝：ClusIR Table 3 的“逐列最优方法”排行榜（一行不是同一方法）、
+  Uformer Table 5/6/9 的转置表、WaveDM / Learning Continuous / ImIR 等跨行
+  合并表头。它们保留整表文本与截图审验，不猜行。
+- 因此这一步是“可对齐表开始有行级 facts”，不是“PDF 表格语义完成”。剩余
+  表需要专用表格 OCR/视觉模型，或逐表人工 ground truth。
 
 ## 6. 复现
 

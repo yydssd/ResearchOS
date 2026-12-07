@@ -88,3 +88,41 @@ def test_latexml_span_tables_also_reach_the_memo(db, tmp_path):
         assert "AdaIR† 31.58 dB" in memo
         assert "Table 3" in memo
         assert "联合比较不成立" in memo
+
+
+
+def test_joint_parameter_psnr_observation_survives_storage_and_inspection(db, tmp_path):
+    from research_os.reporting.memo import inspect_conclusion
+
+    paper = tmp_path / "joint.html"
+    paper.write_text(
+        "<article><p>Both models were evaluated with the same SIDD protocol.</p>"
+        "<table><caption>Table 1. Matched SIDD test results.</caption>"
+        "<tr><th>Method</th><th>Params (M)</th><th>PSNR (dB)</th></tr>"
+        "<tr><td>Net-A</td><td>2.1</td><td>31.6</td></tr>"
+        "<tr><td>Net-B</td><td>3.8</td><td>31.5</td></tr>"
+        "</table></article>",
+        encoding="utf-8",
+    )
+    with session_scope() as session:
+        supervisor = Supervisor(session)
+        run = supervisor.create_run(
+            question_text="Does Net-A reduce parameters vs Net-B while keeping PSNR competitive?"
+        )
+        result = supervisor.run_vertical_slice(
+            run_id=run.id, sources=[(str(paper), "matched SIDD", "html")], reports_dir=tmp_path
+        )
+        assert result["status"] == RunStatus.COMPLETED.value
+        for suffix in (".md", ".brief.md"):
+            memo = (tmp_path / f"{run.id}{suffix}").read_text(encoding="utf-8")
+            executive = memo.split("# Executive Conclusion", 1)[1].split("# Scope", 1)[0]
+            assert "Net-A 2.1 M / 31.6 dB vs Net-B 3.8 M / 31.5 dB" in executive
+        answer = inspect_conclusion(session, run.id)
+        [joint] = [
+            sentence for sentence in answer["conclusion"]["sentences"]
+            if sentence.get("basis") == "quantitative_table"
+        ]
+        assert joint["claim_ids"] == []
+        assert len(joint["table_evidence"]) == 2
+        assert len({row["source_version_id"] for row in joint["table_evidence"]}) == 1
+        assert all(row["char_end"] > row["char_start"] for row in joint["table_evidence"])

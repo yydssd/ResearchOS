@@ -422,11 +422,17 @@ class TableCell(BaseModel):
 
 
 class TableColumn(BaseModel):
-    """A metric column: its display label, its unit, and the header as written."""
+    """A metric column: its display label, its unit, and the header as written.
+
+    `dataset` is set when a multi-dataset table names the dataset in a spanning
+    header ("SIDD" over two PSNR/SSIM columns). The caption often names only one
+    of several datasets, so the column is the authoritative place for this.
+    """
 
     label: str
     unit: str | None = None
     raw: str = ""
+    dataset: str | None = None
 
 
 class TableRow(BaseModel):

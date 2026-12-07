@@ -103,12 +103,16 @@ def _row_fact_cells(table: TableBlock, row: TableRow) -> tuple[list[TableCellFac
         if cell.value is None and not cell.values:
             continue
         marker = cell.marker or row_marker
-        dataset = _DATASET_NAMES.get(column.label.lower())
+        dataset = column.dataset or _DATASET_NAMES.get(column.label.lower())
         if cell.values:
             # In a result table, a composite "PSNR/SSIM" cell sits under the
             # dataset name itself ("Snow100K", "Average"). That column header
             # is the dataset, not a metric.
-            if any(value.label == "PSNR-Y" for value in cell.values):
+            if (
+                column.dataset is None
+                and column.label not in {"PSNR/SSIM", "PSNR-Y/SSIM"}
+                and any(value.label == "PSNR-Y" for value in cell.values)
+            ):
                 dataset = column.label
             for value in cell.values:
                 facts.append(

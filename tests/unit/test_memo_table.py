@@ -273,3 +273,118 @@ def test_values_from_different_datasets_are_not_compared():
     assert "不同数据集" in memo
     assert "在 1 项领先" not in memo
     assert "联合比较不成立" not in memo
+
+
+
+_JOINT_QUESTION = "Does Net-A reduce parameters vs Net-B while keeping PSNR competitive?"
+
+
+def _joint_graph() -> RunGraph:
+    facts = [
+        _fact("joint-a", "Net-A", "Params", 2.1, "M", row_index=0, col_index=1),
+        _fact("joint-a", "Net-A", "PSNR", 31.6, "dB", row_index=0, col_index=2).model_copy(
+            update={"dataset": "SIDD"}
+        ),
+        _fact("joint-b", "Net-B", "Params", 3.8, "M", row_index=1, col_index=1),
+        _fact("joint-b", "Net-B", "PSNR", 31.5, "dB", row_index=1, col_index=2).model_copy(
+            update={"dataset": "SIDD"}
+        ),
+    ]
+    graph = _graph(facts)
+    graph.question_text = _JOINT_QUESTION
+    from research_os.domain.enums import SourceType
+    from research_os.domain.models import SourceVersion
+
+    graph.sources = [SourceVersion(id="sv-test", work_id="work-test", title="Test benchmark", source_type=SourceType.HTML, verified=True)]
+    graph.evidence = [
+        _evidence(eid, row).model_copy(
+            update={"chunk_id": "table-chunk", "char_start": start, "char_end": start + len(row)}
+        )
+        for eid, row, start in [("joint-a", "Net-A | 2.1 | 31.6", 10), ("joint-b", "Net-B | 3.8 | 31.5", 34)]
+    ]
+    return graph
+
+
+def test_joint_answer_is_in_executive_conclusion_with_exact_evidence():
+    from research_os.reporting.briefing import Briefing, render_briefing
+
+    graph = _joint_graph()
+    brief = Briefing(
+        run_id=graph.run_id, question_text=graph.question_text, findings=(),
+        source_count=1, claim_count=0, supported_count=0, unsupported_count=0,
+        evidence_count=2, scope_text="local source",
+    )
+    for text in (render_memo(graph), render_briefing(brief, graph=graph)):
+        conclusion = text.split("# Executive Conclusion", 1)[1].split("# ", 1)[0]
+        assert "Net-A 2.1 M / 31.6 dB vs Net-B 3.8 M / 31.5 dB" in conclusion
+        assert "without a lower PSNR" in conclusion
+        assert "joint-a" in conclusion and "joint-b" in conclusion
+        assert "does not establish an all-in-one advantage in general" in conclusion
+
+
+def test_joint_question_does_not_substitute_an_unrequested_pair_or_single_metric():
+    from research_os.reporting.briefing import Briefing, render_briefing
+
+    graph = _joint_graph()
+    graph.question_text = "Do all-in-one image restoration models reduce parameters while keeping PSNR competitive?"
+    graph.quantitative = {eid: [items[1]] for eid, items in graph.quantitative.items()}
+    brief = Briefing(
+        run_id=graph.run_id, question_text=graph.question_text, findings=(),
+        source_count=1, claim_count=0, supported_count=0, unsupported_count=0,
+        evidence_count=2, scope_text="local source",
+    )
+    for text in (render_memo(graph), render_briefing(brief, graph=graph)):
+        assert "Insufficient evidence" in text and "lack parameter counts" in text
+        assert "# Table Answer" not in text
+
+
+def test_joint_answer_sidecar_reports_evidence_without_inventing_claim_links():
+    from research_os.reporting.memo import collect_conclusion_basis
+
+    sentences = collect_conclusion_basis(_joint_graph())["sentences"]
+    [row] = [sentence for sentence in sentences if sentence.get("basis") == "quantitative_table"]
+    assert row["evidence_ids"] == ["joint-a", "joint-b"]
+    assert row["claim_ids"] == []
+    assert sum("Net-A 2.1 M" in sentence["text"] for sentence in sentences) == 1
+
+
+def test_joint_answer_never_joins_same_table_label_across_chunks():
+    graph = _joint_graph()
+    graph.evidence[1] = graph.evidence[1].model_copy(update={"chunk_id": "other-table-chunk"})
+    text = render_memo(graph)
+    assert "No traceable pair" in text
+    assert "without a lower PSNR" not in text
+
+
+def test_joint_comparison_refuses_unverifiable_or_qualified_rows():
+    for change in ({"source_version_id": "unrelated"}, {"char_start": None}, {"page_label": "p.5"}):
+        graph = _joint_graph()
+        graph.evidence[1] = graph.evidence[1].model_copy(update=change)
+        assert "No traceable pair" in render_memo(graph)
+    graph = _joint_graph()
+    graph.quantitative["joint-b"][1] = graph.quantitative["joint-b"][1].model_copy(update={"marker": "†"})
+    assert "No traceable pair" in render_memo(graph)
+
+
+def test_joint_answer_never_joins_protocol_dataset_channel_or_column():
+    for change in (
+        {"dataset": "DND"}, {"protocol": "zero-shot"}, {"metric": "PSNR-Y"}, {"col_index": 3},
+    ):
+        graph = _joint_graph()
+        graph.quantitative["joint-b"][1] = graph.quantitative["joint-b"][1].model_copy(update=change)
+        assert "No traceable pair" in render_memo(graph)
+
+
+def test_joint_answer_does_not_assume_a_psnr_loss_is_competitive():
+    graph = _joint_graph()
+    graph.quantitative["joint-a"][1] = graph.quantitative["joint-a"][1].model_copy(update={"value": 31.49})
+    assert "requires an explicit tolerance" in render_memo(graph)
+
+
+def test_joint_result_does_not_generalize_an_unnamed_pair_and_keywords_are_not_findings():
+    from research_os.reporting.artifacts import ClaimKind, classify_claim
+
+    graph = _joint_graph()
+    graph.question_text = "Do all-in-one models reduce params while maintaining PSNR?"
+    assert "Insufficient evidence for a class-wide conclusion" in render_memo(graph)
+    assert classify_claim("Keywords: all-in-one · parameter efficient 1 Introduction ...") == ClaimKind.FRONT_MATTER

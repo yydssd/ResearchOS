@@ -8,6 +8,7 @@ provenance chain.
 from __future__ import annotations
 
 import hashlib
+import math
 import re
 from dataclasses import dataclass, field
 from typing import Any
@@ -19,6 +20,7 @@ from research_os.domain.enums import (
     ContradictionType,
     EventType,
     EvidenceRelation,
+    EvidenceType,
     FailureType,
 )
 from research_os.domain.models import (
@@ -479,6 +481,158 @@ def has_question_table_answer(graph: RunGraph) -> bool:
         _metric_tokens(metric) & question_tokens and len(methods) >= 2
         for (_, metric), methods in groups.items()
     )
+
+
+def asks_for_parameter_psnr(question: str) -> bool:
+    """Recognize the two axes independently, even when a run found neither."""
+    return bool(
+        re.search(r"\b(?:params?|parameters?)\b|参数", question, re.IGNORECASE)
+        and re.search(r"\bPSNR(?:-Y)?\b", question, re.IGNORECASE)
+    )
+
+
+def render_parameter_psnr_answer(graph: RunGraph | None, question: str) -> list[str] | None:
+    """Answer only from an exact pair of method rows in a named source table.
+
+    Row alignment, dataset, column, units and qualifiers are checked before
+    comparing. Table facts are observations, not synthesized report claims.
+    There is no zero-shot equivalence across papers or definition of a
+    'competitive' drop hidden in this renderer.
+    """
+    if not asks_for_parameter_psnr(question):
+        return None
+    facts = _table_facts(graph) if graph is not None else []
+    param_names = {"param", "params", "parameter", "parameters", "parameter count"}
+
+    def metric(fact: QuantitativeEvidence) -> str:
+        return (fact.metric or "").strip().lower()
+
+    parameters = [fact for fact in facts if metric(fact) in param_names]
+    quality = [fact for fact in facts if metric(fact) in {"psnr", "psnr-y"}]
+    if re.search(r"\bpsnr-y\b", question, re.I):
+        quality = [fact for fact in quality if metric(fact) == "psnr-y"]
+    if not parameters or not quality:
+        missing = " and ".join(
+            axis for axis, present in [("parameter counts", parameters), ("PSNR readings", quality)] if not present
+        )
+        return [
+            f"**Answer: Insufficient evidence.** The extracted tables lack {missing} needed for the joint comparison.",
+            "Neither metric on its own answers whether an all-in-one model retains quality while using fewer parameters.",
+        ]
+
+    methods = {}
+    for fact in parameters + quality:
+        method = fact.method
+        if not method or len(method.strip()) < 2:
+            continue
+        match = re.search(rf"(?<![\w-]){re.escape(method.strip())}(?![\w-])", question, re.I)
+        if match:
+            methods[method.strip().casefold()] = match.start()
+    if len(methods) != 2:
+        return [
+            "**Answer: Insufficient evidence for a class-wide conclusion.**",
+            "The extracted values do not establish which single-task baseline and all-in-one model form a controlled pair.",
+        ]
+
+    first, second = sorted(methods, key=methods.__getitem__)
+    assert graph is not None  # facts always came from this graph
+    evidence = {row.id: row for row in graph.evidence}
+    sources = {source.id for source in graph.sources if source.verified}
+    rows: dict[tuple[str, str, str], dict[str, list[QuantitativeEvidence]]] = {}
+    for fact in parameters + quality:
+        row = evidence.get(fact.evidence_id)
+        method = (fact.method or "").strip().casefold()
+        if (
+            row is None or row.evidence_type != EvidenceType.TABLE
+            or row.source_version_id not in sources or not row.chunk_id
+            or row.table != fact.table or method not in methods
+            or (row.page_label is None and row.page_index is None)
+            or row.char_start is None or row.char_end is None or row.char_end <= row.char_start
+            or fact.row_index is None or fact.col_index is None
+            or fact.marker or fact.footnote or fact.comparator is not None
+            or fact.delta is not None or fact.value is None or not math.isfinite(fact.value)
+        ):
+            continue
+        key = (row.source_version_id, row.chunk_id, fact.table or "")
+        rows.setdefault(key, {}).setdefault(method, []).append(fact)
+
+    def dataset(fact: QuantitativeEvidence) -> str:
+        return (fact.dataset or "").strip().casefold()
+
+    def unit(fact: QuantitativeEvidence) -> str:
+        return (fact.unit or "").strip().casefold()
+
+    def column(fact: QuantitativeEvidence) -> tuple:
+        return metric(fact), fact.col_index, dataset(fact), unit(fact), fact.protocol
+
+    def on_row(items: list[QuantitativeEvidence]) -> dict[tuple, QuantitativeEvidence]:
+        # The same model label can appear twice for different checkpoints or
+        # settings. Avoid picking one when row identity is ambiguous.
+        if len({(item.evidence_id, item.row_index) for item in items}) != 1:
+            return {}
+        result = {column(item): item for item in items}
+        return result if len(result) == len(items) else {}
+
+    lines: list[str] = []
+    for (source, _chunk, table), per_method in sorted(rows.items()):
+        left = on_row(per_method.get(first, []))
+        right = on_row(per_method.get(second, []))
+        shared = left.keys() & right.keys()
+        for key in sorted(shared, key=lambda entry: entry[:4]):
+            psnr, _, data, psnr_unit, protocol = key
+            if psnr not in {"psnr", "psnr-y"} or data in {"", "average", "avg", "overall", "mean"}:
+                continue
+            if psnr_unit not in {"db", ""}:
+                continue
+            params = [
+                k for k in shared
+                if k[0] in param_names and k[2] in {"", data}
+                and k[3] in {"k", "m", "g", "parameters", "params", "count"}
+                and (k[4] is None or k[4] == protocol)
+            ]
+            if len(params) != 1:
+                continue
+            a, b = left[key], right[key]
+            pa, pb = left[params[0]], right[params[0]]
+            if min(pa.value, pb.value) <= 0 or min(a.value, b.value) <= 0:
+                continue
+            delta = a.value - b.value
+            if pa.value >= pb.value:
+                verdict = f"{a.method} does not reduce parameters relative to {b.method} in this comparison."
+            elif delta >= 0:
+                verdict = f"{a.method} uses fewer parameters without a lower {psnr.upper()} in this comparison."
+            else:
+                verdict = (
+                    f"{a.method} uses fewer parameters but has lower {psnr.upper()}; "
+                    "whether that loss is competitive requires an explicit tolerance."
+                )
+            row_a, row_b = evidence[a.evidence_id], evidence[b.evidence_id]
+            if (row_a.page_label, row_a.page_index) != (row_b.page_label, row_b.page_index):
+                continue
+            location = row_a.page_label or f"page {row_a.page_index + 1}"
+            lines.append(
+                f"- {a.dataset}, {table}, {location} (source version {source}): "
+                f"{a.method} {_fact_number(pa)} / {_fact_number(a)} vs "
+                f"{b.method} {_fact_number(pb)} / {_fact_number(b)} "
+                f"(Params / {psnr.upper()}). {verdict} "
+                f"_(table evidence \u0060{row_a.id}\u0060, \u0060{row_b.id}\u0060; "
+                f"row offsets {row_a.char_start}:{row_a.char_end}, {row_b.char_start}:{row_b.char_end})_"
+            )
+
+    if not lines:
+        return [
+            "**Answer: Insufficient evidence.** No traceable pair provides both parameter counts and "
+            "the same PSNR metric on one dataset under the same reported table conditions.",
+            "Do not combine numbers from different papers, tables, columns, or qualified rows.",
+        ]
+    limit = 4
+    return [
+        "**Answer: The two metrics are comparable only in the source-local settings below.** "
+        "It does not establish an all-in-one advantage in general.",
+        "",
+        *lines[:limit],
+        *([f"- {len(lines) - limit} additional comparable settings are available in Table Evidence."] if len(lines) > limit else []),
+    ]
 
 
 def render_table_answer(graph: RunGraph) -> list[str]:
@@ -1254,6 +1408,9 @@ def render_memo(graph: RunGraph, *, task=None) -> str:
     supported = [c for c in graph.claims if c.status == ClaimStatus.SUPPORTED]
     unsupported = [c for c in graph.claims if c.status != ClaimStatus.SUPPORTED]
     lines.append("")
+    joint_answer = render_parameter_psnr_answer(graph, graph.question_text)
+    if joint_answer is not None:
+        lines.extend([*joint_answer, ""])
     # "N local source(s)" is true for the slice (every listed file was parsed) and
     # false for a live run, where the list holds everything discovery verified but
     # only the fetched few were read. Naming the read subset (and the metadata
@@ -1281,8 +1438,8 @@ def render_memo(graph: RunGraph, *, task=None) -> str:
     # A table question is answered by the cells, not by a prose claim that may
     # only cover one axis. The table block (or its explicit "insufficient"
     # message) takes the lead; the extractive statement is for everything else.
-    asks_for_table = question_asks_for_table(graph)
-    if findings and not asks_for_table:
+    asks_for_table = joint_answer is None and question_asks_for_table(graph)
+    if findings and not asks_for_table and joint_answer is None:
         lead = findings[0]
         lines.append(
             f"**Lead statement (extractive):** {_render_text(lead.text)} "
@@ -1407,6 +1564,12 @@ def _conclusion_prose(graph: RunGraph) -> str:
         for line in lines[start + 1 : end]
         if not line.strip().startswith("**Lead statement")
     ]
+    joint_answer = render_parameter_psnr_answer(graph, graph.question_text)
+    if joint_answer is not None:
+        # Scope and table observations get their own sidecar entries below;
+        # the legacy count-prose mapping must not attach every claim to them.
+        first = next((i for i, line in enumerate(body) if line), len(body))
+        body = body[first + len(joint_answer) :]
     return " ".join(" ".join(body).split())
 
 
@@ -1424,6 +1587,16 @@ def collect_conclusion_basis(graph: RunGraph) -> dict:
         key=lambda cid: _claim_content_key(graph, cid),
     )
     sentences: list[dict[str, Any]] = []
+    for line in render_parameter_psnr_answer(graph, graph.question_text) or []:
+        if not line.strip():
+            continue
+        match = re.search(r"_\(table evidence \x60([^\x60]+)\x60, \x60([^\x60]+)\x60;", line)
+        sentences.append({
+            "text": line,
+            "claim_ids": [],
+            "basis": "quantitative_table" if match else "answer_scope",
+            "evidence_ids": list(match.groups()) if match else [],
+        })
     for raw in prose.split(". "):
         text = raw.strip()
         if not text:
@@ -1584,7 +1757,26 @@ def inspect_conclusion(session: Session, run_id: str) -> dict | None:
             if cid in claims_by_id and cid in supported_ids
         ]
         linked.update(ids)
-        sentences.append({"text": item.get("text", ""), "claim_ids": ids})
+        sentence = {"text": item.get("text", ""), "claim_ids": ids}
+        if item.get("basis") in {"quantitative_table", "answer_scope"}:
+            sentence["basis"] = item["basis"]
+            by_id = {row.id: row for row in graph.evidence}
+            sentence["table_evidence"] = [
+                {
+                    "evidence_id": row.id,
+                    "source_version_id": row.source_version_id,
+                    "table": row.table,
+                    "page_label": row.page_label,
+                    "page_index": row.page_index,
+                    "chunk_id": row.chunk_id,
+                    "char_start": row.char_start,
+                    "char_end": row.char_end,
+                }
+                for evidence_id in item.get("evidence_ids", [])
+                if (row := by_id.get(evidence_id)) is not None
+                and row.evidence_type == EvidenceType.TABLE
+            ]
+        sentences.append(sentence)
 
     ordered = sorted(linked, key=lambda cid: _claim_content_key(graph, cid))
     claims = [

@@ -45,6 +45,7 @@ from research_os.reporting.memo import (
     RunGraph,
     collect_run_graph,
     has_question_table_answer,
+    render_parameter_psnr_answer,
     render_table_answer,
 )
 
@@ -853,10 +854,12 @@ def render_briefing(briefing: Briefing, graph: RunGraph | None = None) -> str:
     """Render the Phase 6 Markdown memo. No model call, no invented prose."""
     lines: list[str] = []
     lines.extend(["# Research Question", "", briefing.question_text, ""])
+    lines.extend(["# Executive Conclusion", ""])
+    joint_answer = render_parameter_psnr_answer(graph, briefing.question_text)
+    if joint_answer is not None:
+        lines.extend([*joint_answer, ""])
     lines.extend(
         [
-            "# Executive Conclusion",
-            "",
             _conclusion_counts(briefing),
             "",
             (
@@ -866,8 +869,8 @@ def render_briefing(briefing: Briefing, graph: RunGraph | None = None) -> str:
             "",
         ]
     )
-    has_table_answer = graph is not None and has_question_table_answer(graph)
-    if briefing.findings and not has_table_answer:
+    has_table_answer = joint_answer is None and graph is not None and has_question_table_answer(graph)
+    if briefing.findings and not has_table_answer and joint_answer is None:
         lead = briefing.findings[0].claims[0]
         if graph is not None:
             ranked = select_report_claims(graph, max_claims=1)
