@@ -83,6 +83,31 @@ claim 天然不会同组；只有显式第三方方法名（如 `baryir`、`prom
 Group-Based Sparse、ClusIR、Uformer 等表格；每条卡片同时给出 claim 文本和
 identity，数字以截图为准。截图是审验材料，不是新的自动判定。
 
+逐表核对后的结论：**15/15 都不是可用的行级 claim**。它们要么是整表/表头/
+多行拼接，要么把任务、数据集或表头值绑成了单个读数。
+
+| claim | 页面 | 判定 | 原因 |
+|---|---|---|---|
+| `c_0b350fe3127b` | WaveDM p.10 | `TABLE_DUMP` | 多任务整表，identity 为 `method` |
+| `c_62fcbf5d9928` | WaveDM p.12 | `TABLE_DUMP` | Implementation/Testing 表，identity 为 `testing` |
+| `c_c877aaae302b` | Plug-and-Play p.10 | `TABLE_DUMP` | 多列 PSNR 表，identity 为 `bicubic` |
+| `c_2e629549d31e` | Learning Continuous p.7 | `TABLE_DUMP` | identity 为任务 `dehazing`，不是方法 |
+| `c_3a52ac2acc8f` | Learning Continuous p.7 | `HEADER_AS_VALUE` | `psnr=25.0` 来自表头 `σ=25` |
+| `c_d29949a325f4` | WeatherBench p.4 | `TABLE_DUMP` | 多任务整表，identity 为 `method` |
+| `c_72bd64486efe` | GSR p.17 | `NOT_A_RESULT` | Table 1 是算法流程说明，不是结果表 |
+| `c_d885649cb80c` | GSR p.22 | `TABLE_DUMP` | identity 为 `kernel`，整表多方法 |
+| `c_9cde86dd3ea0` | GSR p.24 | `TABLE_DUMP` | Table 5 整表，identity 为 `comparison` |
+| `c_387014585e93` | GSR p.25 | `TABLE_DUMP` | identity 为 `dwt`，整表多方法 |
+| `c_5955914ca787` | ClusIR p.6 | `DATASET_MISBOUND` | identity 为 `kodak24`，表覆盖多个数据集 |
+| `c_70c03425a5d0` | ClusIR p.6 | `DATASET_MISBOUND` | identity 为 `airnet/cbsd68`，表是组合退化矩阵 |
+| `c_d7fcc3f9c3fa` | ClusIR p.7 | `TABLE_DUMP` | 多任务整表，identity 为 `restormer` |
+| `c_6fe5b7aa4b23` | Uformer p.5 | `TABLE_DUMP` | SIDD/DND 整表，identity 为 `method` |
+| `c_ab5789598077` | Uformer p.6 | `DATASET_MISBOUND` | identity 为 `realblur-r`，表覆盖 GoPro/HIDE |
+
+结论不是“截图不可靠”，而是：**当前表格 claim 还不是行级数据**。在 row schema
+（一行 = subject + dataset + metric + value）落地前，不应把这些表当作可直接
+引用的数值结论；截图包是让审阅者核对原始页面，而不是给错误 identity 背书。
+
 ## 判定
 
 | 项 | 状态 |
@@ -92,7 +117,7 @@ identity，数字以截图为准。截图是审验材料，不是新的自动判
 | 假 EXPERIMENTAL 清零（本 DB） | **PASS** |
 | 数值硬约束（不可能值） | **PASS**（0 条命中） |
 | 跨论文矛盾能力 | **NOT_MEASURED**（0 个跨来源同 scope 配对） |
-| 表格语义核验 | **OPEN**（截图包已出，仍需人工逐表比对） |
+| 表格语义核验 | **OPEN**（15/15 表格型 claim 不是行级数据；截图包已出，需 row schema） |
 
 ## 不能说什么
 
