@@ -130,6 +130,8 @@ class QuantitativeEvidenceRow(Base):
     # ignores the width, so this is a hint and not a constraint.
     unit: Mapped[str | None] = mapped_column(String(32), nullable=True)
     delta: Mapped[float | None] = mapped_column(Float, nullable=True)
+    noise_sigma: Mapped[float | None] = mapped_column(Float, nullable=True)
+    train_dataset: Mapped[str | None] = mapped_column(String(255), nullable=True)
     # Table coordinates. Nullable on purpose: prose facts have no row or column,
     # and NULL says "not from a table" more honestly than an empty string.
     table_label: Mapped[str | None] = mapped_column(String(255), nullable=True)

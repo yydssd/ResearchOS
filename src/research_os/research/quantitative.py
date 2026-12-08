@@ -16,6 +16,7 @@ from typing import Protocol
 
 from research_os.domain.models import Evidence, QuantitativeEvidence
 from research_os.research.claims import COMMON_CAPS, NOT_A_SUBJECT, SELF_REFERENCE
+from research_os.research.claim_builder import looks_like_table_dump
 from research_os.research.lexicon import DATASETS, METRICS, datasets_in
 from research_os.research.lexicon import _DATASET_LIST as _LISTED_DATASETS
 from research_os.research.lexicon import _LIST_STOPWORDS
@@ -725,6 +726,8 @@ class HeuristicQuantitativeExtractor:
     def extract_from_text(
         self, text: str, evidence_id: str, method_name: str | None = None
     ) -> list[QuantitativeEvidence]:
+        if looks_like_table_dump(text):
+            return []
         text = _dedupe_adjacent_numbers(text)
         facts: list[QuantitativeEvidence] = []
         sentence_range = _RANGE_RE.search(text)

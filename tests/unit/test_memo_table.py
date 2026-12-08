@@ -388,3 +388,138 @@ def test_joint_result_does_not_generalize_an_unnamed_pair_and_keywords_are_not_f
     graph.question_text = "Do all-in-one models reduce params while maintaining PSNR?"
     assert "Insufficient evidence for a class-wide conclusion" in render_memo(graph)
     assert classify_claim("Keywords: all-in-one · parameter efficient 1 Introduction ...") == ClaimKind.FRONT_MATTER
+
+
+def test_ambiguous_same_dataset_noise_columns_do_not_pick_first_score():
+    from research_os.reporting.memo import render_table_answer
+
+    rows = [
+        _fact(eid, name, "PSNR", val, "dB", col_index=col).model_copy(update={"dataset": "BSD68"})
+        for eid, name, val, col in (
+            ("a", "FReSH-IR", 33.3, 1), ("a", "FReSH-IR", 28.2, 3),
+            ("b", "AdaIR", 33.1, 1), ("b", "AdaIR", 28.5, 3),
+        )
+    ]
+    graph = _graph(rows)
+    graph.question_text = "Compare FReSH-IR and AdaIR PSNR on BSD68 at sigma=50"
+    result = "\n".join(render_table_answer(graph))
+    assert "no verified values at the requested noise level" in result
+    assert "33.3 dB vs" not in result and "28.5 dB vs" not in result
+
+
+def test_same_dataset_but_different_physical_columns_are_not_compared():
+    from research_os.reporting.memo import render_table_answer
+
+    facts = [
+        _fact("a", "FReSH-IR", "PSNR", 33.3, "dB", col_index=1),
+        _fact("b", "AdaIR", "PSNR", 28.5, "dB", col_index=3),
+    ]
+    graph = _graph([f.model_copy(update={"dataset": "BSD68"}) for f in facts])
+    graph.question_text = "Compare FReSH-IR and AdaIR PSNR on BSD68"
+    result = "\n".join(render_table_answer(graph))
+    assert "not uniquely aligned" in result and "33.3 dB vs" not in result
+
+
+def test_same_table_label_in_two_sources_is_not_one_comparison():
+    from research_os.reporting.memo import render_table_answer
+
+    graph = _graph([
+        _fact("a", "FReSH-IR", "PSNR", 33.3, "dB"),
+        _fact("b", "AdaIR", "PSNR", 28.5, "dB"),
+    ])
+    graph.evidence = [_evidence("a", "Row A"), _evidence("b", "Row B").model_copy(
+        update={"source_version_id": "different-source"}
+    )]
+    graph.question_text = "Compare FReSH-IR and AdaIR PSNR"
+    result = "\n".join(render_table_answer(graph))
+    assert "not uniquely aligned" in result and "33.3 dB vs" not in result
+
+
+def test_table_answer_never_assigns_a_winner_on_reported_equal_values():
+    facts = [
+        _fact("tie-a", "Net-A", "PSNR", 24.71, "dB"),
+        _fact("tie-b", "Net-B", "PSNR", 24.71, "dB"),
+    ]
+    graph = _graph(facts)
+    graph.question_text = "Compare Net-A and Net-B on PSNR"
+    answer = render_memo(graph).split("# Table Answer", 1)[1].split("#", 1)[0]
+
+    assert "Net-A 24.71 dB vs Net-B 24.71 dB" in answer
+    assert "按原表报告精度持平" in answer
+    assert "`tie-a`, `tie-b`" in answer
+    assert "领先" not in answer and "更高 0" not in answer
+
+
+def test_table_answer_reports_mixed_wins_and_ties_separately():
+    facts = [
+        _fact("tie-a", "Net-A", "PSNR", 24.71, "dB"),
+        _fact("tie-b", "Net-B", "PSNR", 24.71, "dB"),
+        _fact("tie-a", "Net-A", "SSIM", 0.82, "", col_index=2),
+        _fact("tie-b", "Net-B", "SSIM", 0.81, "", col_index=2),
+    ]
+    graph = _graph(facts)
+    graph.question_text = "Compare Net-A and Net-B on PSNR and SSIM"
+    answer = render_memo(graph).split("# Table Answer", 1)[1].split("#", 1)[0]
+
+    assert "Net-A 在 1 项领先，有 1 项按原表报告精度持平" in answer
+    assert "所有可比指标上领先" not in answer
+
+
+def test_unscoped_comparison_does_not_pick_one_of_two_realblur_protocol_rows():
+    from research_os.reporting.memo import render_table_answer
+
+    rows = [
+        _fact("gopro", "Net-A", "PSNR", 35.99, "dB", row_index=0),
+        _fact("realblur", "Net-A", "PSNR", 39.31, "dB", row_index=1,
+              marker="‡", footnote="Training and testing on RealBlur data."),
+        _fact("reference", "Net-B", "PSNR", 36.10, "dB", row_index=2),
+    ]
+    graph = _graph([f.model_copy(update={"dataset": "RealBlur-R"}) for f in rows])
+    graph.evidence = [_evidence(f.evidence_id, f.row or "") for f in rows]
+    graph.question_text = "Compare Net-A and Net-B PSNR on RealBlur-R"
+    answer = "\n".join(render_table_answer(graph))
+
+    assert "experiment row" in answer and "not uniquely aligned" in answer
+    assert "35.99" not in answer and "39.31" not in answer
+    memo = render_memo(graph)
+    assert "| 35.99 dB |" in memo and "| 39.31 dB |" in memo
+    assert "Training and testing on RealBlur data." in memo
+
+
+def test_duplicated_anchor_method_blocks_cross_setting_comparison_of_other_methods():
+    from research_os.reporting.memo import render_table_answer
+
+    rows = [
+        _fact("control-a", "Anchor", "PSNR", 34.6, "dB", row_index=0),
+        _fact("control-b", "Anchor", "PSNR", 39.0, "dB", row_index=1,
+              marker="‡", footnote="Training and testing on RealBlur data."),
+        _fact("gopro", "Net-A", "PSNR", 35.99, "dB", row_index=2),
+        _fact("realblur", "Net-B", "PSNR", 39.31, "dB", row_index=3,
+              marker="‡", footnote="Training and testing on RealBlur data."),
+        _fact("same-setting", "Net-C", "PSNR", 38.65, "dB", row_index=4,
+              marker="‡", footnote="Training and testing on RealBlur data."),
+    ]
+    graph = _graph([f.model_copy(update={"dataset": "RealBlur-R"}) for f in rows])
+    graph.evidence = [_evidence(f.evidence_id, f.row or "") for f in rows]
+    graph.question_text = "Compare Net-A and Net-B PSNR on RealBlur-R"
+    answer = "\n".join(render_table_answer(graph))
+    assert "different marked experiment settings" in answer
+    assert "35.99" not in answer and "39.31" not in answer
+
+    graph.question_text = "Compare Net-B and Net-C PSNR on RealBlur-R"
+    answer = "\n".join(render_table_answer(graph))
+    assert "Net-B 39.31 dB vs Net-C 38.65 dB" in answer
+
+
+def test_named_plus_variant_is_not_replaced_with_the_base_model():
+    from research_os.reporting.memo import render_table_answer
+
+    graph = _graph([
+        _fact("base", "FFDNet", "PSNR", 22, "dB"),
+        _fact("plus", "FFDNet+", "PSNR", 33, "dB"),
+        _fact("other", "RIDNet", "PSNR", 32, "dB"),
+    ])
+    graph.question_text = "Compare FFDNet+ and RIDNet PSNR"
+    answer = "\n".join(render_table_answer(graph))
+    assert "FFDNet+ 33 dB vs RIDNet 32 dB" in answer
+    assert "22 dB" not in answer

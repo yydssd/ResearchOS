@@ -34,6 +34,7 @@ from research_os.domain.models import (
     SourceVersion,
 )
 from research_os.research.methods import Attribution, attribute_claims
+from research_os.research.table_evidence import identify_noise_sigma
 from research_os.storage.repositories import (
     SqlChunkRepository,
     SqlClaimEvidenceRelationRepository,
@@ -368,7 +369,7 @@ def _table_facts(graph: RunGraph) -> list[QuantitativeEvidence]:
 
 
 def _fact_number(fact: QuantitativeEvidence) -> str:
-    unit = f" {fact.unit}" if fact.unit else ""
+    unit = "%" if fact.unit in {"%", "percent"} else f" {fact.unit}" if fact.unit else ""
     return f"{fact.value:g}{unit}"
 
 
@@ -417,9 +418,16 @@ def _choose_methods(
 ) -> list[str]:
     """Prefer the two methods the question names; otherwise the first two."""
     tokens = _metric_tokens(question)
+    def explicitly_named(method: str) -> bool:
+        name = method.rstrip(" †‡*∗")
+        return bool(name and re.search(rf"(?<![\w+-]){re.escape(name)}(?![\w+-])", question, re.I))
+
+    exact = sorted(method for method in methods if explicitly_named(method))
+    if len(exact) >= 2:
+        return exact[:2]
     scored = sorted(
         methods,
-        key=lambda method: (-len(_metric_tokens(method) & tokens), method),
+        key=lambda method: (not explicitly_named(method), -len(_metric_tokens(method) & tokens), method),
     )
     named = [method for method in scored if _metric_tokens(method) & tokens]
     if len(named) >= 2:
@@ -483,6 +491,72 @@ def has_question_table_answer(graph: RunGraph) -> bool:
     )
 
 
+def _named_table_datasets(facts: list[QuantitativeEvidence], question: str) -> set[str]:
+    names = {(fact.dataset or "").strip().casefold() for fact in facts}
+    return {name for name in names if name and name not in {"average", "avg", "overall", "mean"} and
+            re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", question, re.I)}
+
+
+_TRAIN_CUE = re.compile(r"\b(?:trained|training|train)\s+on\s+(?:the\s+)?", re.I)
+_TRAIN_CUE_ZH = re.compile(r"\u5728\s*([^,\u3002\uff0c\uff1b;]{1,45}?)\s*\u4e0a\u8bad\u7ec3")
+
+
+_DIRECTED_DATASETS = re.compile(r"(?<![\w.-])([\w][\w.-]*)\s*(?:\u2192|->)\s*([\w][\w.-]*)(?![\w.-])")
+
+
+def _training_request(
+    facts: list[QuantitativeEvidence], question: str,
+) -> tuple[bool, set[str], str]:
+    """Separate a named training scope from the requested test dataset."""
+    directed = list(_DIRECTED_DATASETS.finditer(question))
+    if directed:
+        requested = {(m[1].casefold(), m[2].casefold()) for m in directed}
+        established = {((f.train_dataset or "").strip().casefold(), (f.dataset or "").strip().casefold())
+                       for f in facts if f.train_dataset and f.dataset}
+        if len(requested) != 1 or not requested <= established:
+            return True, set(), question
+        question = _DIRECTED_DATASETS.sub(lambda m: f"trained on {m[1]}, tested on {m[2]}", question)
+    cues = list(_TRAIN_CUE.finditer(question))
+    zh = list(_TRAIN_CUE_ZH.finditer(question))
+    if not cues and not zh:
+        return False, set(), question
+    names = sorted({f.train_dataset.strip().casefold() for f in facts if f.train_dataset},
+                   key=lambda name: (-len(name), name))
+    selected: set[str] = set()
+    spans = []
+    for cue in cues:
+        tail = question[cue.end():]
+        match = next((m for n in names if (m := re.match(rf"{re.escape(n)}(?![\w+-])", tail, re.I))), None)
+        if match is None:
+            return True, set(), question
+        end = cue.end() + match.end()
+        # An explicit list is not a request to pick its first condition.
+        if any(re.match(rf"\s*(?:[,/]|\band\b|\bor\b|\bversus\b)\s*(?:the\s+)?"
+                        rf"{re.escape(n)}(?![\w+-])", question[end:], re.I) for n in names):
+            return True, set(), question
+        selected.add(match[0].casefold())
+        spans.append((cue.start(), end))
+    for item in zh:
+        name = item[1].strip().removesuffix("\u6570\u636e\u96c6").strip().casefold()
+        if name not in names:
+            return True, set(), question
+        selected.add(name)
+        spans.append(item.span())
+    for start, end in sorted(spans, reverse=True):
+        question = question[:start] + " " + question[end:]
+    return True, selected, question
+
+
+def _explicit_test_dataset_missing(facts: list[QuantitativeEvidence], question: str) -> bool:
+    # A request that names an unknown test set must not fall back to a known one.
+    cues = re.finditer(
+        r"\b(?:tested|testing|evaluated)\s+on\s+(?:the\s+)?|\u6d4b\u8bd5\u96c6\s*(?:\u4e3a|\u662f|[:=\uff1a])\s*", question, re.I,
+    )
+    names = {(f.dataset or "").strip() for f in facts} - {""}
+    return any(not any(re.match(rf"{re.escape(name)}(?![\w+-])", question[cue.end():], re.I)
+                       for name in names) for cue in cues)
+
+
 def asks_for_parameter_psnr(question: str) -> bool:
     """Recognize the two axes independently, even when a run found neither."""
     return bool(
@@ -511,6 +585,19 @@ def render_parameter_psnr_answer(graph: RunGraph | None, question: str) -> list[
     quality = [fact for fact in facts if metric(fact) in {"psnr", "psnr-y"}]
     if re.search(r"\bpsnr-y\b", question, re.I):
         quality = [fact for fact in quality if metric(fact) == "psnr-y"]
+    asks_sigma, sigma = identify_noise_sigma(question)
+    if asks_sigma:
+        quality = [fact for fact in quality if sigma is not None and fact.noise_sigma == sigma]
+    asks_train, train, data_question = _training_request(facts, question)
+    if asks_train:
+        if len(train) != 1:
+            return ["**Answer: Insufficient evidence.** No unique verified training dataset matches the request."]
+        quality = [fact for fact in quality if _fact_train(fact) in train]
+    if _explicit_test_dataset_missing(facts, data_question):
+        return ["**Answer: Insufficient evidence.** No verified table matches the requested test dataset."]
+    named = _named_table_datasets(facts, data_question)
+    if named:
+        quality = [fact for fact in quality if (fact.dataset or "").strip().casefold() in named]
     if not parameters or not quality:
         missing = " and ".join(
             axis for axis, present in [("parameter counts", parameters), ("PSNR readings", quality)] if not present
@@ -563,7 +650,8 @@ def render_parameter_psnr_answer(graph: RunGraph | None, question: str) -> list[
         return (fact.unit or "").strip().casefold()
 
     def column(fact: QuantitativeEvidence) -> tuple:
-        return metric(fact), fact.col_index, dataset(fact), unit(fact), fact.protocol
+        return (metric(fact), fact.col_index, dataset(fact), unit(fact),
+                fact.protocol, fact.noise_sigma, _fact_train(fact) or None)
 
     def on_row(items: list[QuantitativeEvidence]) -> dict[tuple, QuantitativeEvidence]:
         # The same model label can appear twice for different checkpoints or
@@ -579,7 +667,7 @@ def render_parameter_psnr_answer(graph: RunGraph | None, question: str) -> list[
         right = on_row(per_method.get(second, []))
         shared = left.keys() & right.keys()
         for key in sorted(shared, key=lambda entry: entry[:4]):
-            psnr, _, data, psnr_unit, protocol = key
+            psnr, _, data, psnr_unit, protocol, noise_sigma, train_dataset = key
             if psnr not in {"psnr", "psnr-y"} or data in {"", "average", "avg", "overall", "mean"}:
                 continue
             if psnr_unit not in {"db", ""}:
@@ -589,6 +677,8 @@ def render_parameter_psnr_answer(graph: RunGraph | None, question: str) -> list[
                 if k[0] in param_names and k[2] in {"", data}
                 and k[3] in {"k", "m", "g", "parameters", "params", "count"}
                 and (k[4] is None or k[4] == protocol)
+                and (k[5] is None or k[5] == noise_sigma)
+                and (k[6] is None or k[6] == train_dataset)
             ]
             if len(params) != 1:
                 continue
@@ -610,8 +700,9 @@ def render_parameter_psnr_answer(graph: RunGraph | None, question: str) -> list[
             if (row_a.page_label, row_a.page_index) != (row_b.page_label, row_b.page_index):
                 continue
             location = row_a.page_label or f"page {row_a.page_index + 1}"
+            scope_label = _fact_dataset(a)
             lines.append(
-                f"- {a.dataset}, {table}, {location} (source version {source}): "
+                f"- {scope_label}, {table}, {location} (source version {source}): "
                 f"{a.method} {_fact_number(pa)} / {_fact_number(a)} vs "
                 f"{b.method} {_fact_number(pb)} / {_fact_number(b)} "
                 f"(Params / {psnr.upper()}). {verdict} "
@@ -633,6 +724,74 @@ def render_parameter_psnr_answer(graph: RunGraph | None, question: str) -> list[
         *lines[:limit],
         *([f"- {len(lines) - limit} additional comparable settings are available in Table Evidence."] if len(lines) > limit else []),
     ]
+
+
+def _scoped_reporting_disagreements(
+    graph: RunGraph, facts: list[QuantitativeEvidence], pair: list[str],
+) -> list[str]:
+    """Report divergent source values without assuming identical protocols."""
+    evidence = {ev.id: ev for ev in graph.evidence}
+    sources = {source.id: source for source in graph.sources}
+    question_metrics = _metric_tokens(graph.question_text)
+    pairs = set(pair)
+    if any(not re.search(
+        rf"(?<![\w+-]){re.escape(name.rstrip(' \u2020\u2021*\u2217'))}(?![\w+-])",
+        graph.question_text, re.I,
+    ) for name in pair):
+        return []
+
+    observations: dict[tuple, list[tuple[QuantitativeEvidence, Evidence, SourceVersion]]] = {}
+    slots: dict[tuple, set[str]] = {}
+    for f in facts:
+        method = _table_method(f)
+        key = (
+            (f.dataset or "").strip().casefold(), f.noise_sigma, _fact_train(f),
+            (f.metric or "").strip().casefold(), (f.unit or "").strip().casefold(),
+            f.protocol or "", f.marker or "", f.footnote or "",
+        )
+        ev = evidence.get(f.evidence_id)
+        source = sources.get(ev.source_version_id) if ev else None
+        if (method not in pairs or not key[0] or key[1] is None
+                or not key[4] or not (_metric_tokens(key[3]) & question_metrics)
+                or f.value is None or not math.isfinite(f.value) or f.delta is not None
+                or ev is None or ev.evidence_type != EvidenceType.TABLE or source is None
+                or not source.work_id or not ev.chunk_id or not ev.page_label
+                or ev.table != f.table or not ev.table or f.col_index is None
+                or ev.char_start is None or ev.char_end is None or not 0 <= ev.char_start < ev.char_end):
+            continue
+        observations.setdefault((method, key), []).append((f, ev, source))
+        slot = (key, source.id, ev.chunk_id, ev.page_label, ev.table, f.col_index)
+        slots.setdefault(slot, set()).add(method)
+    # At least one source must physically compare the named pair. A shared
+    # dataset and noise level alone are not enough to fabricate a comparison.
+    anchors = {slot[:2] for slot, methods in slots.items() if pairs <= methods}
+
+    def different_work(a: SourceVersion, b: SourceVersion) -> bool:
+        return (
+            a.work_id != b.work_id
+            and not (a.doi and b.doi and a.doi.casefold() == b.doi.casefold())
+            and not (a.arxiv_id and b.arxiv_id
+                     and re.sub(r"v\d+$", "", a.arxiv_id) == re.sub(r"v\d+$", "", b.arxiv_id))
+        )
+
+    rows = set()
+    for (method, key), observed in observations.items():
+        for i, (first, ev_a, src_a) in enumerate(observed):
+            for second, ev_b, src_b in observed[i + 1:]:
+                if ((key, src_a.id) not in anchors and (key, src_b.id) not in anchors
+                        or not different_work(src_a, src_b)
+                        or math.isclose(first.value, second.value, rel_tol=0, abs_tol=1e-9)):
+                    continue
+                values = sorted(
+                    (f"{source.title or source.id} ({ev.page_label}, {ev.table}) "
+                     f"{_fact_number(fact)} _(evidence `{ev.id}`)_")
+                    for fact, ev, source in ((first, ev_a, src_a), (second, ev_b, src_b))
+                )
+                rows.add(
+                    f"- Source disagreement for {method}, {first.metric} "
+                    f"({_fact_dataset(first)}): {'; '.join(values)}."
+                )
+    return sorted(rows)
 
 
 def render_table_answer(graph: RunGraph) -> list[str]:
@@ -657,6 +816,32 @@ def render_table_answer(graph: RunGraph) -> list[str]:
         lines.append("")
         return lines
 
+    asks_sigma, sigma = identify_noise_sigma(graph.question_text)
+    if asks_sigma:
+        facts = [f for f in facts if sigma is not None and f.noise_sigma == sigma]
+        if not facts:
+            return [*lines, "- Cannot compare: no verified values at the requested noise level.", ""]
+    all_facts = _table_facts(graph)
+    asks_train, train, data_question = _training_request(all_facts, graph.question_text)
+    if asks_train:
+        if len(train) != 1:
+            return [*lines, "- Cannot compare: no unique verified training dataset matches the request.", ""]
+        facts = [f for f in facts if _fact_train(f) in train]
+        if not facts:
+            return [*lines, "- Cannot compare: no values meet the requested training and noise settings.", ""]
+    if _explicit_test_dataset_missing(all_facts, data_question):
+        return [*lines, "- Cannot compare: no verified table matches the requested test dataset.", ""]
+    named = _named_table_datasets(all_facts, data_question)
+    if len(named) > 1:
+        return [*lines, "- Cannot compare: choose a single dataset for a column-specific comparison.", ""]
+    if named:
+        facts = [f for f in facts if (f.dataset or "").strip().casefold() in named]
+        if not facts:
+            why = (
+                "for the requested training and test datasets" if asks_train
+                else "at the requested noise level" if asks_sigma else "for the requested test dataset"
+            )
+            return [*lines, f"- Cannot compare: no verified values {why}.", ""]
     groups = _group_table_facts(facts)
     question_tokens = _metric_tokens(graph.question_text)
     requested = [
@@ -678,10 +863,24 @@ def render_table_answer(graph: RunGraph) -> list[str]:
         lines.append("")
         return lines
 
+    if named and asks_sigma:
+        disagreements = _scoped_reporting_disagreements(graph, facts, chosen)
+        if disagreements:
+            return [*lines, *disagreements,
+                    "- Cannot declare a winner: the sources report different values under the named conditions; "
+                    "an identical experimental protocol has not been established.", ""]
+
     wants_average = "average" in graph.question_text.lower() or "avg" in graph.question_text.lower()
     compared: list[
         tuple[str, str, str, str, QuantitativeEvidence, QuantitativeEvidence]
     ] = []
+    evidence_by_id = {ev.id: ev for ev in graph.evidence}
+    def source_scope(fact: QuantitativeEvidence) -> tuple[str | None, ...] | None:
+        ev = evidence_by_id.get(fact.evidence_id)
+        if ev is None:
+            return None
+        return ev.source_version_id, ev.chunk_id, ev.page_label
+
     for key in sorted(requested):
         table, metric = key
         methods = groups[key]
@@ -707,6 +906,52 @@ def render_table_answer(graph: RunGraph) -> list[str]:
                 f"（{figure_a.dataset} vs {figure_b.dataset}）。"
             )
             continue
+        # Numeric equality or a shared benchmark does not identify a
+        # physical column: repeated columns can mean different noise levels.
+        # Also disallow Table 1 from two different PDFs becoming one table.
+        norm_dataset = lambda fact: (fact.dataset or "").strip().casefold()
+        ev_a = evidence_by_id.get(figure_a.evidence_id)
+        ev_b = evidence_by_id.get(figure_b.evidence_id)
+        # A repeated method on the very same column can also be measured in
+        # distinct settings (for example, unmarked versus a retraining note).
+        # The PDF row, not a shared method name, identifies the observation.
+        ambiguous = any(
+            len({
+                (f.evidence_id, f.row_index, f.col_index, f.marker, f.footnote, f.protocol,
+                 f.noise_sigma, _fact_train(f))
+                for f in pool if norm_dataset(f) == norm_dataset(selected)
+            }) > 1
+            for selected, pool in ((figure_a, methods[first]), (figure_b, methods[second]))
+        )
+        different_table = bool(ev_a and ev_b and (
+            ev_a.source_version_id != ev_b.source_version_id
+            or (ev_a.chunk_id and ev_b.chunk_id and ev_a.chunk_id != ev_b.chunk_id)
+            or (ev_a.page_label and ev_b.page_label and ev_a.page_label != ev_b.page_label)
+        ))
+        if (ambiguous or different_table or norm_dataset(figure_a) != norm_dataset(figure_b)
+            or figure_a.col_index != figure_b.col_index or figure_a.protocol != figure_b.protocol
+            or figure_a.noise_sigma != figure_b.noise_sigma or _fact_train(figure_a) != _fact_train(figure_b)):
+            lines.append(
+                f"- Cannot compare {metric}: the source table, experiment row or metric column is not uniquely aligned."
+            )
+            continue
+        if figure_a.marker != figure_b.marker:
+            # Some markers are merely attribution. Treat a marker as an
+            # experimental split only when the source actually prints separate
+            # observations of one same method under those row markers.
+            endpoints = {figure_a.marker, figure_b.marker}
+            scope = source_scope(figure_a)
+            if any(
+                endpoints <= {
+                    f.marker for f in pool
+                    if source_scope(f) == scope
+                    and norm_dataset(f) == norm_dataset(figure_a)
+                    and f.col_index == figure_a.col_index
+                }
+                for pool in methods.values()
+            ):
+                lines.append(f"- Cannot compare {metric}: the rows have different marked experiment settings.")
+                continue
         compared.append((table, metric, first, second, figure_a, figure_b))
 
     if not compared:
@@ -715,7 +960,17 @@ def render_table_answer(graph: RunGraph) -> list[str]:
         return lines
 
     verdicts: dict[str, int] = {}
+    ties = 0
     for table, metric, first, second, figure_a, figure_b in compared:
+        if figure_a.value == figure_b.value:
+            ties += 1
+            where = f"（{_fact_dataset(figure_a)}）" if figure_a.dataset else ""
+            lines.append(
+                f"- {table} · {metric}{where}：{first} {_fact_number(figure_a)} vs "
+                f"{second} {_fact_number(figure_b)}；按原表报告精度持平。"
+                f" _(evidence `{figure_a.evidence_id}`, `{figure_b.evidence_id}`)_"
+            )
+            continue
         lower = _lower_is_better(metric)
         winner = first if (figure_a.value < figure_b.value) == lower else second
         loser = second if winner == first else first
@@ -723,12 +978,12 @@ def render_table_answer(graph: RunGraph) -> list[str]:
         win_fact = figure_a if winner == first else figure_b
         lose_fact = figure_b if winner == first else figure_a
         delta = abs((figure_a.value or 0) - (figure_b.value or 0))
-        where = f"（{win_fact.dataset}）" if win_fact.dataset else ""
+        where = f"（{_fact_dataset(win_fact)}）" if win_fact.dataset else ""
         direction = "更低" if lower else "更高"
         lines.append(
             f"- {table} · {metric}{where}：{winner} {_fact_number(win_fact)} vs "
             f"{loser} {_fact_number(lose_fact)}；{winner} {direction} {delta:g}"
-            f"{(' ' + win_fact.unit) if win_fact.unit else ''}。"
+            f"{' 个百分点' if win_fact.unit in {'%', 'percent'} else (' ' + win_fact.unit) if win_fact.unit else ''}。"
             f" _(evidence `{win_fact.evidence_id}`, `{lose_fact.evidence_id}`)_"
         )
 
@@ -756,7 +1011,12 @@ def render_table_answer(graph: RunGraph) -> list[str]:
     if missing:
         lines.append(f"- 不足以判断：问题中的 {', '.join(sorted(missing))} 没有两个方法的可比数值。")
 
-    if len(verdicts) > 1:
+    if not verdicts:
+        lines.append("- 结论：按原表报告精度，所列可比指标均持平。")
+    elif ties:
+        breakdown = "，".join(f"{row} 在 {count} 项领先" for row, count in sorted(verdicts.items()))
+        lines.append(f"- 结论：{breakdown}，有 {ties} 项按原表报告精度持平。")
+    elif len(verdicts) > 1:
         winners = ", ".join(f"{row} 在 {count} 项领先" for row, count in sorted(verdicts.items()))
         lines.append(f"- 结论：问题要求的联合比较不成立——{winners}。")
     else:
@@ -773,6 +1033,17 @@ def render_table_answer(graph: RunGraph) -> list[str]:
             lines.append(f"- {row}：{note}")
     lines.append("")
     return lines
+
+
+def _fact_train(fact: QuantitativeEvidence) -> str:
+    return (fact.train_dataset or "").strip().casefold()
+
+
+def _fact_dataset(fact: QuantitativeEvidence, default: str = "") -> str:
+    dataset = fact.dataset or default
+    if fact.noise_sigma is not None:
+        dataset = f"{dataset} (\u03c3={fact.noise_sigma:g})"
+    return f"{dataset} (trained on {fact.train_dataset})" if fact.train_dataset else dataset
 
 
 def _render_table_evidence(graph: RunGraph) -> list[str]:
@@ -799,7 +1070,7 @@ def _render_table_evidence(graph: RunGraph) -> list[str]:
         footnote = fact.footnote or ("（未解析）" if fact.marker else "—")
         dataset = fact.dataset or "—"
         lines.append(
-            f"| {fact.table} | {fact.row} | {fact.column} | {dataset} | {_fact_number(fact)} | "
+            f"| {fact.table} | {fact.row} | {fact.column} | {_fact_dataset(fact, dataset)} | {_fact_number(fact)} | "
             f"{marker} | {footnote} | {fact.evidence_id} |"
         )
     for gap in graph.table_gaps:
@@ -816,7 +1087,7 @@ def _render_quantitative_section(graph: RunGraph) -> list[str]:
     grouped: dict[tuple[str, str], list[tuple[str, QuantitativeEvidence]]] = {}
     for evidence_id, facts in graph.quantitative.items():
         for fact in facts:
-            key = (fact.dataset or "unspecified", fact.metric or fact.unit or "unspecified")
+            key = (_fact_dataset(fact, "unspecified"), fact.metric or fact.unit or "unspecified")
             grouped.setdefault(key, []).append((evidence_id, fact))
 
     if not grouped:

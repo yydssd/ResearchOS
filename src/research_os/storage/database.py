@@ -61,6 +61,8 @@ _ADDED_COLUMNS: dict[str, dict[str, str]] = {
     "source_candidates": {"pdf_url": "TEXT"},
     "quantitative_evidence": {
         "delta": "FLOAT",
+        "noise_sigma": "FLOAT",
+        "train_dataset": "VARCHAR(255)",
         "unit": "VARCHAR(32)",
         "table_label": "VARCHAR(255)",
         "row": "TEXT",

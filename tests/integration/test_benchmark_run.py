@@ -168,6 +168,54 @@ def test_recorded_baseline_scores_quotes(tmp_path: Path) -> None:
     assert card.metrics["citation_completeness"].numerator == 1
 
 
+def test_recorded_baseline_pdf_word_wrap_is_local_to_the_cited_page(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from research_os.documents.loader import PageText
+
+    task = select_tasks(_task_file(tmp_path).parent)[0]
+    sources = [
+        task.sources[0].model_copy(update={"path": str(tmp_path / "source.pdf"), "source_type": "pdf"}),
+        SourceSpec(key="other", title="Other", path=str(tmp_path / "other.md"), source_type="markdown"),
+    ]
+    task = task.model_copy(update={"sources": sources})
+
+    def load(path, source_type):
+        if source_type == "markdown":
+            return [PageText(0, "md", "Decoder embed-\ndings detect rain.")]
+        return [
+            PageText(0, "p.1", "Decoder embed-\ndings detect rain. All-in-one and A-\n10 stay."),
+            PageText(1, "p.2", "Somewhere else."),
+        ]
+
+    monkeypatch.setattr("research_os.benchmark.baselines.load_document", load)
+    report = BaselineReport(
+        task_id=task.id,
+        variant="baseline_a",
+        model="recorded-test",
+        created_at="2026-12-07T00:00:00Z",
+        claims=[
+            BaselineClaim(text=q, source_key=key, quote=q)
+            for key, q in [
+                ("paper", "Decoder embeddings detect rain."),
+                ("paper", "All-in-one"),
+                ("paper", "Allin-one"),
+                ("paper", "A10 stay"),
+                ("paper", "embeddings detect snow"),
+                ("paper", "embeddings detect rain. Somewhere else."),
+                ("other", "Decoder embeddings detect rain."),
+            ]
+        ],
+    )
+    result = score_recorded_baseline(task, report).metrics
+    loc = result["report_citation_locatability"]
+    assert (loc.numerator, loc.denominator) == (2, 7)
+    assert loc.details["pdf_word_wrap_matches"] == [
+        {"claim_index": 1, "source_key": "paper", "page": "p.1"}
+    ]
+    assert result["report_citation_support"].status is MetricStatus.NOT_MEASURED
+
+
 def test_recorded_baseline_rejects_task_id_mismatch(tmp_path: Path) -> None:
     task = select_tasks(_task_file(tmp_path).parent)[0]
     report = BaselineReport(

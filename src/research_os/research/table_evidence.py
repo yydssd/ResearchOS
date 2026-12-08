@@ -9,6 +9,7 @@ belongs to which method.
 from __future__ import annotations
 
 import hashlib
+import math
 import re
 from dataclasses import dataclass, field
 
@@ -43,6 +44,23 @@ _SELF_ROW_LABELS = {
 _CONFIG_INDEX = re.compile(r"^\d+(?:\.\d+)?[†‡*]?$")
 
 
+_SIGMA_TAG = r"(?:\bsigma\b|\u03c3)"
+_SIGMA = re.compile(
+    _SIGMA_TAG + r"[\s_]*=[\s_]*(\d+(?:\.\d+)?)(?![\d.]|[\s_]*(?:[/,;\u2013\u2014-]|\b(?:or|and|to)\b)[\s_]*\d)",
+    re.I,
+)
+
+
+def identify_noise_sigma(text: str) -> tuple[bool, float | None]:
+    """Recognize one explicit sigma, without interpreting ranges or lists."""
+    tags = list(re.finditer(_SIGMA_TAG, text, re.I))
+    matches = list(_SIGMA.finditer(text))
+    if len(tags) != 1 or len(matches) != 1:
+        return bool(tags), None
+    value = float(matches[0][1])
+    return True, value if math.isfinite(value) else None
+
+
 @dataclass
 class TableCellFact:
     column: str
@@ -51,6 +69,8 @@ class TableCellFact:
     col_index: int
     marker: str | None = None
     dataset: str | None = None
+    noise_sigma: float | None = None
+    train_dataset: str | None = None
 
 
 @dataclass
@@ -90,6 +110,16 @@ def _caption_footnote(caption: str, marker: str) -> str | None:
 
 def _dataset(caption: str) -> str | None:
     lowered = caption.lower()
+    # Keep this benchmark alias local to table captions. It is not a
+    # general-purpose match on the word "FiveK" or on an unlabeled number.
+    if re.search(r"\bmit(?:[-\u2013\u2014]|\s+)?adobe\s+fivek\b", lowered):
+        # A mixed caption cannot assign one benchmark to the whole grid.
+        if re.search(r"\blol\b", lowered) or any(
+            re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", lowered)
+            for name in _DATASET_NAMES if name != "lol"
+        ):
+            return None
+        return "MIT-Adobe FiveK"
     for name, display in _DATASET_NAMES.items():
         if name in lowered:
             return display
@@ -104,6 +134,14 @@ def _row_fact_cells(table: TableBlock, row: TableRow) -> tuple[list[TableCellFac
             continue
         marker = cell.marker or row_marker
         dataset = column.dataset or _DATASET_NAMES.get(column.label.lower())
+        tagged, written_sigma = identify_noise_sigma(column.raw)
+        explicit_sigma = column.noise_sigma
+        noise_sigma = explicit_sigma if explicit_sigma is not None else written_sigma
+        train_dataset = (column.train_dataset or "").strip() or None
+        if tagged and (written_sigma is None or written_sigma != noise_sigma):
+            continue  # A conflicting or ambiguous label cannot turn into qualified evidence.
+        if (tagged or explicit_sigma is not None or train_dataset) and not column.dataset:
+            continue  # A condition must bind to an explicitly identified test dataset.
         if cell.values:
             # In a result table, a composite "PSNR/SSIM" cell sits under the
             # dataset name itself ("Snow100K", "Average"). That column header
@@ -123,6 +161,8 @@ def _row_fact_cells(table: TableBlock, row: TableRow) -> tuple[list[TableCellFac
                         col_index=index + 1,
                         marker=marker,
                         dataset=dataset,
+                        noise_sigma=noise_sigma,
+                        train_dataset=train_dataset,
                     )
                 )
             continue
@@ -134,6 +174,8 @@ def _row_fact_cells(table: TableBlock, row: TableRow) -> tuple[list[TableCellFac
                 col_index=index + 1,
                 marker=marker,
                 dataset=dataset,
+                noise_sigma=noise_sigma,
+                train_dataset=train_dataset,
             )
         )
     return facts, row_marker
@@ -227,9 +269,14 @@ def table_facts(
         # Strip the suffix even when no profile resolved, so the row still names
         # a method rather than a parenthetical.
         method = re.sub(r"\s*\(ours?\)\s*", "", method, flags=re.IGNORECASE).strip()
+        method = re.sub(r"\s*\[\d+(?:\s*,\s*\d+)*\]\s*$", "", method)
         if method.strip().lower() in _SELF_ROW_LABELS:
-            method = names.get(payload.source_version_id) or method
-        if _CONFIG_INDEX.match(method):
+            # Without a source-scoped profile, keep "Ours" in the original
+            # row for provenance but do not publish it as a canonical method.
+            method = names.get(payload.source_version_id)
+            if method and method.strip().lower() in _SELF_ROW_LABELS:
+                method = None
+        if method and _CONFIG_INDEX.match(method):
             # A configuration index is not a method name; keep it in `row` only.
             method = None
         for seq, cell in enumerate(payload.cells):
@@ -242,6 +289,8 @@ def table_facts(
                     method=method,
                     value=cell.value,
                     unit=cell.unit,
+                    noise_sigma=cell.noise_sigma,
+                    train_dataset=cell.train_dataset,
                     table=payload.table,
                     row=payload.row,
                     column=cell.column,

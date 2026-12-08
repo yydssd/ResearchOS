@@ -28,7 +28,9 @@ from research_os.research.scope import BlockScope
 PREDICATE = re.compile(
     r"\b(improves?|improved|outperforms?|outperformed|achieves?|achieved|gains?|gained|"
     r"reduces?|reduced|increases?|increased|surpass(?:es|ed)?|enables?|yields?|"
-    r"reports?|reported|reaches?|demonstrates?)\b",
+    r"reports?|reported|reaches?|demonstrates?|raises?|lowers?|lowered|"
+    r"shows?\s+no\s+(?:clear\s+|significant\s+)?(?:gain|improvement|difference)|"
+    r"leaves?\s+(?:PSNR|SSIM|LPIPS|FID|MAE|MSE))\b",
     re.IGNORECASE,
 )
 SELF_REFERENCE = re.compile(
@@ -184,6 +186,13 @@ def _datasets_in(text: str) -> set[str]:
     return datasets_in(text)
 
 
+# Leading setup adjuncts are conditions, not the main clause's subject.
+# Bound the removal to a comma-delimited phrase; unpunctuated clauses are
+# deliberately left alone rather than guessing where a subject begins.
+_LEADING_SETUP = re.compile(r"^\s*(?:with|using|under|on|for)\s+[^,.;!?\n]{1,100},\s+", re.I)
+_ARCHITECTURE_WORDS = frozenset({"cnn", "cnns", "rnn", "rnns", "mlp", "mlps"})
+
+
 def _subject(text: str) -> tuple[str | None, bool]:
     """Subject of the claim: a named method, or the sentinel `self`.
 
@@ -195,8 +204,11 @@ def _subject(text: str) -> tuple[str | None, bool]:
     ..."), and a name may appear anywhere in the clause, not only at its start
     ("The results show that Restormer improves ...").
     """
-    match = PREDICATE.search(text)
-    prefix = text[: match.start()] if match else text
+    # Parse the predicate and subject from the main clause only; the complete
+    # original text continues to supply dataset, metric and conditions.
+    main_clause = _LEADING_SETUP.sub("", text, count=1)
+    match = PREDICATE.search(main_clause)
+    prefix = main_clause[: match.start()] if match else main_clause
     if SELF_REFERENCE.search(prefix):
         return "self", False
     dataset_words = {d.lower() for d in DATASETS}
@@ -210,12 +222,13 @@ def _subject(text: str) -> tuple[str | None, bool]:
             or low in dataset_words
             or low in metric_words
             or low in NOT_A_SUBJECT
+            or low in _ARCHITECTURE_WORDS
         ):
             continue
         has_inner_caps = any(char.isupper() for char in token[1:])
         is_acronym = token.isupper() and len(token) >= 2
         has_digit = any(char.isdigit() for char in token)
-        if token_match.start() == sentence_start and not (has_inner_caps or is_acronym or has_digit):
+        if main_clause == text and token_match.start() == sentence_start and not (has_inner_caps or is_acronym or has_digit):
             continue  # sentence-initial capitalisation proves nothing
         looks_named = has_inner_caps or is_acronym or has_digit or (token[0].isupper() and len(token) >= 6)
         if looks_named:
@@ -264,6 +277,33 @@ def _direction(text: str) -> str | None:
     if _IMPROVE.search(text) or _REDUCE_LOWERS_ERROR.search(text) or _INCREASE_RAISES_QUALITY.search(text):
         return "UP"
     return None
+
+
+_SHORT_BENCHMARK_METRIC = re.compile(
+    r"\b(?:" + "|".join(re.escape(metric) for metric in METRICS) + r")\b", re.I
+)
+
+
+def is_scoped_short_result(text: str) -> bool:
+    """Allow concise statements without turning headings into evidence.
+
+    Require a named method, dataset, and an explicit comparison predicate.
+    Normally the sentence must name a metric. A no-gain statement may instead
+    explicitly name an experimental condition; in that case it is preserved
+    as evidence without inventing a metric for downstream comparisons.
+    """
+    if "|" in text:
+        return False
+    main_clause = _LEADING_SETUP.sub("", text, count=1)
+    if not PREDICATE.search(main_clause) or _direction(main_clause) is None or not _datasets_in(text):
+        return False
+    subject, _ = _subject(text)
+    if not subject or subject == "self":
+        return False
+    return bool(
+        _SHORT_BENCHMARK_METRIC.search(text)
+        or (_NO_GAIN.search(main_clause) and extract_condition_map(text))
+    )
 
 
 def _buckets(quantitative: list[QuantitativeEvidence]) -> tuple[str, ...]:

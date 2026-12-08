@@ -91,6 +91,19 @@ def _looks_like_table_row(text: str) -> bool:
     )
 
 
+# Plain-text PDF extraction can flatten either orientation into one sentence.
+# Require a Method header plus repeated decimal pairs, or two metric-led
+# numeric vectors. A prose enumeration with PSNR/SSIM alone is not a grid.
+_GRID_ROW_HEADER = re.compile(r"^methods?\s+PSNR(?:-Y)?\s+SSIM\b", re.I)
+_GRID_METHOD_HEADER = re.compile(r"^methods?\s+(?=\S)", re.I)
+_GRID_DECIMAL = r"(?:\d+\.\d+|\.\d+)"
+_GRID_PAIR = re.compile(rf"(?<![\w.]){_GRID_DECIMAL}\s+{_GRID_DECIMAL}(?![\w.])")
+_GRID_VECTOR = re.compile(
+    rf"\b(PSNR(?:-Y)?|SSIM)\s+{_GRID_DECIMAL}(?:\s+{_GRID_DECIMAL}){{2,}}(?=\s|[.!?,]|$)",
+    re.I,
+)
+
+
 def looks_like_table_dump(text: str) -> bool:
     """A PDF table flattened into a TEXT chunk.
 
@@ -106,6 +119,13 @@ def looks_like_table_dump(text: str) -> bool:
     numbers = len(_TABLE_NUMBER.findall(stripped))
     if metrics < 2 or numbers < 6:
         return False
+    if _GRID_ROW_HEADER.match(stripped) and len(_GRID_PAIR.findall(stripped)) >= 3:
+        return True
+    if _GRID_METHOD_HEADER.match(stripped):
+        vectors = {(m.group(1).upper(), len(m.group(0).split()) - 1)
+                   for m in _GRID_VECTOR.finditer(stripped)}
+        if any(("SSIM", width) in vectors for metric, width in vectors if metric.startswith("PSNR")):
+            return True
     if re.match(r"^(?:table|tab\.?)\s*\d", stripped, re.IGNORECASE):
         return True
     psnr = len(re.findall(r"\bPSNR\b", stripped, re.IGNORECASE))

@@ -18,6 +18,7 @@ from typing import Protocol
 
 from research_os.domain.enums import EvidenceType
 from research_os.domain.models import DocumentChunk, Evidence, new_id
+from research_os.research.claims import is_scoped_short_result
 
 # Lines that are navigation/boilerplate rather than content.
 _BOILERPLATE = re.compile(
@@ -149,11 +150,11 @@ class HeuristicEvidenceExtractor:
         seen: set[str] = set()
         for chunk in chunks:
             for start, end, sentence in sentence_spans(chunk.text):
-                if len(sentence) < _MIN_EVIDENCE_CHARS:
-                    continue
                 if not is_complete_sentence(sentence):
                     continue  # label run or sentence truncated at a page/chunk break
                 if _BOILERPLATE.match(sentence):
+                    continue
+                if len(sentence) < _MIN_EVIDENCE_CHARS and not is_scoped_short_result(sentence):
                     continue
                 digest = hashlib.sha256(sentence.encode("utf-8")).hexdigest()
                 if digest in seen:

@@ -301,16 +301,31 @@ def read_recorded_report(path: str | Path) -> BaselineReport:
     return BaselineReport.model_validate(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
-def _corpus_texts(task: BenchmarkTask, root: Path) -> dict[str, str]:
-    texts = {}
+# Strip only a letter-to-letter discretionary hyphen at an actual PDF
+# line wrap. Preserve the original match path for true compound words.
+_PDF_WORD_WRAP = re.compile(r"(?<=[A-Za-z]{2})-[ 	]*\r?\n[ 	]*(?=[a-z]{2})")
+
+
+def _corpus_texts(
+    task: BenchmarkTask, root: Path
+) -> tuple[dict[str, str], dict[str, tuple[tuple[str, str], ...]]]:
+    texts: dict[str, str] = {}
+    wrap_alternatives: dict[str, tuple[tuple[str, str], ...]] = {}
     for spec in task.sources:
-        pages = load_document(spec.resolved(root), spec.source_type or "auto")
+        path = spec.resolved(root)
+        st = (spec.source_type or "auto").lower()
+        pages = load_document(path, st)
         texts[spec.key] = normalize_match_text(" ".join(page.text for page in pages))
-    return texts
-
-
-def _quote_ok(quote: str, body: str) -> bool:
-    return normalize_match_text(quote) in body
+        if st == "pdf" or (st == "auto" and path.suffix.lower() == ".pdf"):
+            alternatives = []
+            for page in pages:
+                if page.table is not None:
+                    continue
+                repaired, wraps = _PDF_WORD_WRAP.subn("", page.text)
+                if wraps:
+                    alternatives.append((page.page_label, normalize_match_text(repaired)))
+            wrap_alternatives[spec.key] = tuple(alternatives)
+    return texts, wrap_alternatives
 
 
 def score_recorded_baseline(
@@ -328,12 +343,23 @@ def score_recorded_baseline(
             status=MetricStatus.RUN_FAILED,
             notes=[f"report task_id {report.task_id} does not match {task.id}"],
         )
-    texts = _corpus_texts(task, root)
-    supported = [
-        claim
-        for claim in report.claims
-        if claim.source_key in texts and _quote_ok(claim.quote, texts[claim.source_key])
-    ]
+    texts, alternatives = _corpus_texts(task, root)
+    supported = []
+    wrap_matches = []
+    for position, claim in enumerate(report.claims, start=1):
+        quote = normalize_match_text(claim.quote)
+        if not quote or claim.source_key not in texts:
+            continue
+        if quote in texts[claim.source_key]:
+            supported.append(claim)
+            continue
+        page = next(
+            (label for label, body in alternatives.get(claim.source_key, ()) if quote in body),
+            None,
+        )
+        if page is not None:
+            supported.append(claim)
+            wrap_matches.append({"claim_index": position, "source_key": claim.source_key, "page": page})
     unsupported = len(report.claims) - len(supported)
     fact_covered = 0
     fact_details = []
@@ -359,14 +385,15 @@ def score_recorded_baseline(
             numerator=unsupported,
             denominator=len(report.claims),
             status=MetricStatus.MEASURED,
-            note="a claim is supported only if its quote appears verbatim in the named source",
+            note="legacy proxy: quote not located in its named source; not semantic support",
         ),        "citation_locatability": MetricValue(
             name="citation_locatability",
             value=len(supported) / len(report.claims),
             numerator=len(supported),
             denominator=len(report.claims),
             status=MetricStatus.MEASURED,
-            note="recorded report: quote substring check only; offsets are unavailable",
+            note="recorded report: substring or PDF word-wrap match; offsets are unavailable",
+            details={"pdf_word_wrap_matches": wrap_matches},
         ),
         "citation_support": citation_support_metric(),
         "citation_completeness": MetricValue(
@@ -430,7 +457,8 @@ def score_recorded_baseline(
                 numerator=len(supported),
                 denominator=len(report.claims),
                 status=MetricStatus.MEASURED,
-                note="recorded baseline: quote substring check only",
+                note="recorded baseline: substring or PDF word-wrap match (not semantic support)",
+                details={"pdf_word_wrap_matches": wrap_matches},
             ),
             "report_citation_support": citation_support_metric(),
             "report_critical_fact_coverage": MetricValue(

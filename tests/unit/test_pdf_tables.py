@@ -221,3 +221,60 @@ def test_cached_uformer_table5_recovers_same_row_parameters_and_psnr():
     assert methods["Uformer-T"].cells[2].value == 39.66
     assert methods["UNet-T"].cells[1].value == 9.50
     assert methods["UNet-T"].cells[2].value == 39.62
+
+
+def test_explicit_transposed_measurements_keep_method_scope_and_evidence():
+    text = "\n".join([
+        "Table 6: Enhancement on the MIT-Adobe FiveK dataset.",
+        "|Method|Model Alpha [10]|Model-B [20]|Model-C (Ours)|",
+        "|---|---|---|---|",
+        "|PSNR (dB)|21.96|23.04|**23.73**|",
+        "|SSIM|.866|.893|.925|",
+    ])
+    [table] = parse_markdown_tables(text)
+    chunk = DocumentChunk(
+        source_version_id="sv_test", chunk_index=0, text=table.to_text(), table_block=table
+    )
+    bundle = extract_table_evidence([chunk])
+    facts = table_facts(bundle.rows)
+    assert table.label == "Table 6"
+    assert [(fact.method, fact.metric, fact.value) for fact in facts] == [
+        ("Model Alpha", "PSNR", 21.96), ("Model Alpha", "SSIM", .866),
+        ("Model-B", "PSNR", 23.04), ("Model-B", "SSIM", .893),
+        ("Model-C", "PSNR", 23.73), ("Model-C", "SSIM", .925),
+    ]
+    assert all(fact.dataset == "MIT-Adobe FiveK" for fact in facts)
+    assert {fact.unit for fact in facts if fact.metric == "PSNR"} == {"dB"}
+    assert all(chunk.text[ev.char_start:ev.char_end] == ev.text for ev in bundle.evidence)
+
+
+@pytest.mark.parametrize(("header", "last"), [
+    ("|Method|A [1]|A [2]|", "|SSIM|.7|.8|"),
+    ("|Method|A|B|", "|SSIM|.7|"),
+    ("|Method|A|B|", "|PSNR|30.2|31.0|"),
+    ("|Method|A|B|", "|SSIM|A=0.7|.8|"),
+    ("|Method|A|B|", "|SSIM on DND|.7|.8|"),
+])
+def test_ambiguous_transposed_grid_does_not_guess(header, last):
+    [table] = parse_markdown_tables("\n".join([
+        "Table 1. SIDD.", header, "|---|---|---|", "|PSNR|30.0|31.0|", last,
+    ]))
+    assert not table.rows
+    assert "ambiguous transposed method table; table skipped" in table.parse_notes
+
+
+def test_ours_needs_source_scoped_method_and_mixed_caption_leaves_dataset_unset():
+    [table] = parse_markdown_tables("\n".join([
+        "Table 2. Comparison on LoL and MIT-Adobe FiveK.",
+        "|Method|PSNR|", "|---|---|", "|Ours|30.8|",
+    ]))
+    chunk = DocumentChunk(
+        source_version_id="sv1", chunk_index=0, text=table.to_text(), table_block=table
+    )
+    rows = extract_table_evidence([chunk]).rows
+    [unknown] = table_facts(rows, {"sv2": "WrongSource"})
+    [wrong_role] = table_facts(rows, {"sv1": "proposed method"})
+    [resolved] = table_facts(rows, {"sv1": "VerifiedModel"})
+    assert (unknown.method, unknown.row, unknown.dataset) == (None, "Ours", None)
+    assert wrong_role.method is None
+    assert (resolved.method, resolved.row) == ("VerifiedModel", "Ours")

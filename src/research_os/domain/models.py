@@ -177,6 +177,10 @@ class QuantitativeEvidence(BaseModel):
     # 78% of value-bearing sentences look like this, so without `delta` they would
     # carry no structured fact at all (P4 spec §7).
     delta: float | None = None
+    # Explicit noise standard deviation from a uniquely bound table column.
+    noise_sigma: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    # Training data is a separate scope, not an alias for the evaluation dataset.
+    train_dataset: str | None = None
     # Table facts keep the coordinates a flattened sentence loses. All None for
     # prose facts, so a reader can tell "not from a table" from "table unknown".
     table: str | None = None
@@ -433,6 +437,8 @@ class TableColumn(BaseModel):
     unit: str | None = None
     raw: str = ""
     dataset: str | None = None
+    train_dataset: str | None = None
+    noise_sigma: float | None = Field(default=None, ge=0, allow_inf_nan=False)
 
 
 class TableRow(BaseModel):

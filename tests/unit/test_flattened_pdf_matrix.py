@@ -1,0 +1,21 @@
+from research_os.domain.enums import EvidenceType
+from research_os.domain.models import Evidence
+from research_os.research.claim_builder import HeuristicClaimBuilder, looks_like_table_dump
+from research_os.research.quantitative import HeuristicQuantitativeExtractor
+
+
+def test_two_table_orientations_are_not_statements_or_prose_facts():
+    for text in (
+        "Method PSNR SSIM Alpha [3] 28.61 0.866 Beta [5] 24.66 0.850 Ours 30.80 0.893 More text after the grid.",
+        "Method Alpha [3] Beta [5] Model-C (Ours) PSNR 21.96 23.04 23.73 SSIM 0.866 0.893 0.925 More text.",
+    ):
+        ev = Evidence(source_version_id="sv_test", evidence_type=EvidenceType.TEXT, text=text)
+        assert looks_like_table_dump(text)
+        assert HeuristicQuantitativeExtractor().extract([ev]) == []
+        assert HeuristicClaimBuilder().build([ev]) == ([], [])
+
+
+def test_claim_with_named_results_does_not_look_like_matrix():
+    text = "Method Alpha reaches PSNR 31.60 dB and SSIM 0.930 on SIDD, and Beta reports 30.50 dB and 0.880."
+    assert not looks_like_table_dump(text)
+    assert HeuristicQuantitativeExtractor().extract_from_text(text, "e1")
