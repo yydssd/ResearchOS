@@ -255,21 +255,43 @@ def _cmd_brief(args: argparse.Namespace) -> int:
     from research_os.benchmark.tasks import load_task
     from research_os.reporting.memo import collect_run_graph
 
+    if args.table_screenshots and (not args.out or args.json or args.task):
+        print("--table-screenshots requires --out (Markdown) and excludes --json and --task", file=sys.stderr)
+        return 2
+    if args.table_cell and not args.table_screenshots:
+        print("--table-cell requires --table-screenshots", file=sys.stderr)
+        return 2
+
     db_url = None
     if args.db:
         db_url = args.db if "://" in args.db else "sqlite:///" + str(Path(args.db).resolve())
     init_db(url=db_url) if db_url else init_db()
     task = load_task(args.task) if args.task else None
     with session_scope() as session:
-        briefing = build_briefing_from_run(session, args.run_id, task=task)
-        if briefing is None:
-            print(f"run {args.run_id} not found", file=sys.stderr)
-            return 1
-        text = (
-            json.dumps(briefing.to_dict(), ensure_ascii=False, indent=2)
-            if args.json
-            else render_briefing(briefing, graph=collect_run_graph(session, args.run_id))
-        )
+        if args.table_screenshots:
+            from research_os.reporting.visual_tables import build_visual_brief
+
+            graph = collect_run_graph(session, args.run_id)
+            if graph is None:
+                print(f"run {args.run_id} not found", file=sys.stderr)
+                return 1
+            try:
+                text = build_visual_brief(
+                    graph, Path(args.table_screenshots), Path(args.out), args.table_cell
+                )
+            except (ValueError, KeyError, TypeError, OSError) as exc:
+                print(f"cannot build table screenshot briefing: {exc}", file=sys.stderr)
+                return 2
+        else:
+            briefing = build_briefing_from_run(session, args.run_id, task=task)
+            if briefing is None:
+                print(f"run {args.run_id} not found", file=sys.stderr)
+                return 1
+            text = (
+                json.dumps(briefing.to_dict(), ensure_ascii=False, indent=2)
+                if args.json
+                else render_briefing(briefing, graph=collect_run_graph(session, args.run_id))
+            )
     if args.out:
         out_path = Path(args.out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -516,6 +538,11 @@ def main(argv: list[str] | None = None) -> int:
     p_brief.add_argument("--db", default=None, help="database URL or path (default: configured database)")
     p_brief.add_argument("--out", default=None, help="write the memo to this path instead of stdout")
     p_brief.add_argument("--json", action="store_true", help="emit the briefing object as JSON")
+    p_brief.add_argument("--table-screenshots", metavar="MANIFEST",
+                         help="render reviewed original table crops only (requires --out)")
+    p_brief.add_argument("--table-cell", action="append", default=[],
+                         metavar="CARD:METHOD:DATASET:METRIC[:CONDITION]",
+                         help="verify only this reviewed cell; repeat for additional cells")
     p_brief.set_defaults(func=_cmd_brief)
 
     p_inspect = sub.add_parser("inspect-claim", help="show the trace chain for one claim")

@@ -19,6 +19,7 @@
 - 数值卫生与表格隔离（2026-12-07）：本地缓存 8/8 复跑 `run_adc2b5b5ce02` 先做数值硬约束（15 条不可能值 → 0）；再以 `looks_like_table_dump` 把 19 个 PDF 整表文本隔离为 TABLE evidence，复跑 `run_a6a8be909fc0` 得 **1,062 claims / 1,032 supported**、72 判定、表格 evidence claim 0、仍 0 EXPERIMENTAL；跨来源配对为 0，`contradiction_recall` 维持 `NOT_MEASURED`；表格型 claim 的原始页面截图包见 `reports/mvp1-flowtest-15-hygiene-local/table-screenshot-review.html`，复核见 `docs/evaluation/2026-12-06-mvp1-eight-source-audit.md`
 - PDF 表格行 schema（2026-12-07）：`pymupdf4llm` 的页级 markdown + 保守解析器只在“一个方法列 + 每列一个指标 + 行值与列数对齐”时产出 `TableRow`；8/8 复跑 `run_d8cd44eb896a` 解析 Uformer Table 1/2/8 共 **22 行 / 116 条 table facts**，claims 仍 **1,062 / 1,032**、72 判定、0 EXP、memo 67,812、验收 12/12。ClusIR Table 3 这类“逐列最优方法”的排行榜、转置表、跨行合并表头均标为 unparsed，不猜行；表格行仍只进 evidence/facts，不生成 prose claim；交接见 `docs/handover/2026-12-07-pdf-table-row-schema.md`
 - PDF 表格证据几何与备忘录护栏（2026-12-08）：`pdf_tables.py` 增加合并表头与跨列数据集、显式噪声条件、相对误差和“逐列最优”排行榜的几何绑定，无唯一证据时保留漏报；备忘录补复合百分比、定向协议与来源分歧的表达，并新增 `publication_corrections`。全量 `pytest` **1373 passed / 25 skipped / 2 xfailed，exit 0**（1,400 条收集，2026-12-08 本机）。首次正式新论文转移 **12/36**（Mao 12/12、Kim 0/12、Wang 0/12），**不升 PASS**，结论是先做几何列绑定、再换新源复验。P8 仍 PARTIAL，`citation_support` / `contradiction_recall` 未测量；约束见 [PDF 表格证据契约](docs/research/pdf-table-evidence-contract.md)
+- 原表截图简报（2026-12-08，opt-in）：`brief --table-screenshots MANIFEST.json` 只渲染已复核的表格裁切，按 PNG hash 与 PDF 原文重新生成，不解析文字、不补数值；开发回放 V4 裁切 12/12，独立新页 3/3，跨页续表双页输出，无边框合成 2/2 + 陷阱 4/4 弃判，AnyIR 官方 HTML 8/8。默认简报与账本不变，P8 状态不变；用法见 [截图简报](docs/research/table-screenshot-brief.md)
 - 代码审查：`docs/evaluation/2026-11-13-p5-review.md`（6 项已修，5 类未偿项列为待办）
 - 权威计划：`ResearchOS-Implementation-Plan.md`（v1.1）
 - 架构快照：`architect.md` · 人类决策：`human_decision.md` · 设计与计划：`docs/superpowers/`
@@ -224,6 +225,7 @@ reports/           生成的 Markdown memo
 ## 文档口径
 
 - [PDF 表格证据提取约束与回归门槛](docs/research/pdf-table-evidence-contract.md)
+- [原表截图简报用法](docs/research/table-screenshot-brief.md)
 
 
 阶段收尾时要同步的文档分成两类，**别把历史快照当状态表改**：
