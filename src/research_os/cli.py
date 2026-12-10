@@ -119,6 +119,19 @@ def _cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_table_candidates(args: argparse.Namespace) -> int:
+    from pathlib import Path
+    from research_os.reporting.table_candidates import find_table_candidates
+
+    try:
+        result = find_table_candidates(Path(args.manifest))
+    except (OSError, ValueError, TypeError, RuntimeError) as exc:
+        print(f"table-candidates: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(result, ensure_ascii=True, indent=2))
+    return 0
+
+
 def _cmd_discover(args: argparse.Namespace) -> int:
     """Run Phase-2 source discovery and print a summary (plan §14).
 
@@ -544,6 +557,10 @@ def main(argv: list[str] | None = None) -> int:
                          metavar="CARD:METHOD:DATASET:METRIC[:CONDITION]",
                          help="verify only this reviewed cell; repeat for additional cells")
     p_brief.set_defaults(func=_cmd_brief)
+
+    p_table_candidates = sub.add_parser("table-candidates", help="pair reviewed PDF tables for review")
+    p_table_candidates.add_argument("manifest", help="reviewed visual-table evidence JSON")
+    p_table_candidates.set_defaults(func=_cmd_table_candidates)
 
     p_inspect = sub.add_parser("inspect-claim", help="show the trace chain for one claim")
     p_inspect.add_argument("run_id")
