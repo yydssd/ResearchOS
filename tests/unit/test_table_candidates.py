@@ -103,3 +103,69 @@ def test_hash_mismatch_rejected(tmp_path, field):
     _write(f,m)
     with pytest.raises(ValueError, match="hash mismatch"):
         find_table_candidates(f)
+
+def _run_with_sources(tmp_path, *, shared_work=False, missing_second=False):
+    from research_os.documents.loader import make_source_version
+    from research_os.domain.models import ResearchWork
+    from research_os.orchestration.supervisor import Supervisor
+    from research_os.storage.database import init_db, session_scope
+    from research_os.storage.repositories import SqlSourceVersionRepository, SqlWorkRepository
+
+    db = tmp_path / "run.db"
+    init_db("sqlite:///" + db.resolve().as_posix())
+    with session_scope() as session:
+        run = Supervisor(session).create_run(question_text="Compare these restoration methods on Rain100L.")
+        works = []
+        for ix in range(1, 3):
+            if not works or not shared_work:
+                works.append(SqlWorkRepository(session).create(ResearchWork(canonical_title=f"Study {ix}")))
+            if ix == 2 and missing_second:
+                continue
+            sv = make_source_version(works[-1].id, str(tmp_path / f"{ix}.pdf"), title=f"Study {ix}", verified=True)
+            SqlSourceVersionRepository(session).create(sv, run_id=run.id)
+    return db, run.id
+
+
+def test_brief_with_candidates_is_opt_in_and_leaves_run_unchanged(tmp_path, capsys):
+    f, m = _fixture(tmp_path)
+    db, run_id = _run_with_sources(tmp_path)
+    m["run_id"] = run_id
+    _write(f, m)
+    base_cmd = ["brief", run_id, "--db", str(db)]
+    assert main(base_cmd) == 0
+    baseline = capsys.readouterr().out
+    assert "Reviewed table candidates" not in baseline
+    out = tmp_path / "brief with review.md"
+    assert main(base_cmd + ["--reviewed-table-candidates", str(f), "--out", str(out)]) == 0
+    capsys.readouterr()
+    txt = out.read_text(encoding="utf-8")
+    assert txt.startswith(baseline.rstrip() + "\n\n## Reviewed table candidates")
+    assert "Candidates: 1" in txt and "not counted as confirmed contradictions" in txt
+    assert "Restormer: 36.55" in txt and "Restormer: 33.79" in txt
+    assert "1.pdf#page=1" in txt and "2.pdf#page=1" in txt
+    assert main(base_cmd) == 0
+    assert capsys.readouterr().out == baseline
+
+
+@pytest.mark.parametrize("mode", ["wrong_run", "external_pdf", "same_db_work", "json", "mixed_conditions"])
+def test_brief_candidate_guards(tmp_path, capsys, mode):
+    f, m = _fixture(tmp_path)
+    db, run_id = _run_with_sources(tmp_path, shared_work=mode == "same_db_work", missing_second=mode == "external_pdf")
+    m["run_id"] = run_id if mode != "wrong_run" else "different"
+    if mode == "mixed_conditions":
+        for row in m["cards"][1]["cells"]:
+            row["condition_raw"] = "five degradation"
+    _write(f, m)
+    out = tmp_path / "existing.md"
+    out.write_text("existing", encoding="utf-8")
+    cmd = ["brief", run_id, "--db", str(db), "--reviewed-table-candidates", str(f), "--out", str(out)]
+    if mode == "json":
+        cmd += ["--json"]
+    if mode in {"same_db_work", "mixed_conditions"}:
+        assert main(cmd) == 0
+        assert "Candidates: 0" in out.read_text(encoding="utf-8")
+    else:
+        assert main(cmd) == 2
+        assert out.read_text(encoding="utf-8") == "existing"
+        assert ("different run" if mode == "wrong_run" else "verified PDF in this run" if mode == "external_pdf"
+                else "ordinary Markdown briefing") in capsys.readouterr().err

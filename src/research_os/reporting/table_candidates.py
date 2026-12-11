@@ -8,14 +8,17 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from decimal import Decimal
+from hashlib import file_digest
 from itertools import combinations
+import os
 from pathlib import Path
 import re
+from urllib.parse import quote
 
 import pymupdf
 
 from .table_manifest import load_manifest
-from .visual_tables import _box, _sha
+from .visual_tables import _box, _label, _sha, _source_link
 
 _NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)%?")
 
@@ -94,10 +97,15 @@ def _checked_rows(card: dict, base: Path, counts: Counter) -> list[tuple[tuple, 
     return verified
 
 
-def find_table_candidates(manifest_path: Path) -> dict:
+def find_table_candidates(
+    manifest_path: Path, *, expected_run_id: str | None = None,
+    run_work_ids: dict[str, set[str]] | None = None,
+) -> dict:
     """Pair opposite rankings; require both methods to be located in each table."""
     path = manifest_path.resolve()
     manifest = load_manifest(path)
+    if expected_run_id is not None and manifest["run_id"] != expected_run_id:
+        raise ValueError("Reviewed table manifest belongs to a different run.")
     counts: Counter = Counter()
     groups: dict = defaultdict(list)
     if len(manifest["cards"]) > 64:
@@ -106,6 +114,8 @@ def find_table_candidates(manifest_path: Path) -> dict:
         if card["source_kind"] != "pdf_page" or card["authority"] != "primary" or card["review"]["state"] != "reviewed":
             counts["skipped_ineligible_card"] += 1
             continue
+        if run_work_ids is not None and card["source_sha256"] not in run_work_ids:
+            raise ValueError(f"{card['id']}: original PDF hash does not match a verified PDF in this run.")
         if len(card.get("cells", [])) > 128:
             raise ValueError(f"{card['id']}: more than 128 cells; narrow the reviewed scope.")
         rows = _checked_rows(card, path.parent, counts)
@@ -136,6 +146,9 @@ def find_table_candidates(manifest_path: Path) -> dict:
         for (dl, x), (dr, y) in combinations(sides, 2):
             if x["source_sha256"] == y["source_sha256"] or _key(x["work_id"]) == _key(y["work_id"]):
                 continue
+            if run_work_ids is not None and run_work_ids[x["source_sha256"]] & run_work_ids[y["source_sha256"]]:
+                counts["same_run_work"] += 1
+                continue
             counts["cross_source_pairs_checked"] += 1
             if counts["cross_source_pairs_checked"] > 250_000:
                 raise ValueError("More than 250000 comparisons; narrow the reviewed scope.")
@@ -150,3 +163,50 @@ def find_table_candidates(manifest_path: Path) -> dict:
             })
     return {"run_id": manifest["run_id"], "scope": "reviewed_pdf_cells_only",
             "counts": dict(sorted(counts.items())), "candidates": candidates}
+
+def render_run_table_candidates(graph, manifest_path: Path, output: Path | None = None) -> str:
+    """Render a review-only appendix backed by verified PDF bytes in this run."""
+    run_work_ids: dict[str, set[str]] = defaultdict(set)
+    sources = {}
+    for source in graph.sources:
+        if not source.verified or not source.local_path:
+            continue
+        path = Path(source.local_path)
+        if path.suffix.casefold() != ".pdf" or not path.is_file():
+            continue
+        with path.open("rb") as stream:
+            digest = file_digest(stream, "sha256").hexdigest()
+        run_work_ids[digest].add(source.work_id)
+        sources.setdefault(digest, source)
+    result = find_table_candidates(manifest_path, expected_run_id=graph.run_id, run_work_ids=run_work_ids)
+    candidates = result["candidates"]
+    lines = [
+        "## Reviewed table candidates", "",
+        "These original tables report opposite rankings. Experimental comparability and measurement "
+        "independence have not been assessed. Candidates are not counted as confirmed contradictions.", "",
+        f"Verified cells: {result['counts'].get('cells_verified', 0)}. "
+        f"Candidates: {len(candidates)}.", "",
+    ]
+    for row in candidates[:20]:
+        target = " / ".join(_label(row[k]) for k in ("dataset", "metric", "condition"))
+        lines.extend((f"### {target}", ""))
+        for side in row["evidence"]:
+            source = sources[side["source_sha256"]]
+            page = side["page"]
+            link = _source_link(source, page)
+            if not link and output is not None:
+                try:
+                    relative = os.path.relpath(Path(source.local_path).resolve(), output.resolve().parent)
+                except ValueError:  # Windows paths on different drives.
+                    pass
+                else:
+                    href = quote(Path(relative).as_posix(), safe="/.")
+                    link = f" ([Original PDF](<{href}#page={page}>))"
+            values = "; ".join(f"{_label(c['method'])}: {_label(c['value'])}{row['unit_suffix']}"
+                               for c in side["cells"])
+            lines.append(f"- {_label(source.title)} [{source.id}], {_label(side['table'])}, "
+                         f"PDF p. {page}{link}: {values}.")
+        lines.append("")
+    if len(candidates) > 20:
+        lines.extend(("Showing 20 candidates. Use table-candidates for the full list and cell coordinates.", ""))
+    return "\n".join(lines)

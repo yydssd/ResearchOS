@@ -132,6 +132,40 @@ def _cmd_table_candidates(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_evidence_candidates(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from sqlalchemy import create_engine
+    from sqlalchemy.exc import SQLAlchemyError
+    from sqlalchemy.orm import Session
+
+    from research_os.reporting.evidence_candidates import find_evidence_candidates
+    from research_os.reporting.memo import collect_run_graph
+    from research_os.storage.database import get_engine
+
+    explicit = Path(args.db).resolve() if args.db else None
+    if explicit is not None and not explicit.is_file():
+        print("evidence-candidates: database path does not exist", file=sys.stderr)
+        return 2
+    engine = (create_engine(f"sqlite:///{explicit.as_uri()}?mode=ro&uri=true")
+              if explicit is not None else get_engine())
+    try:
+        with Session(engine) as session:
+            graph = collect_run_graph(session, args.run_id)
+            if graph is None:
+                print(f"run {args.run_id} not found", file=sys.stderr)
+                return 1
+            result = find_evidence_candidates(graph, limit=args.limit)
+    except (OSError, SQLAlchemyError, ValueError) as exc:
+        print(f"evidence-candidates: {exc}", file=sys.stderr)
+        return 2
+    finally:
+        if explicit is not None:
+            engine.dispose()
+    print(json.dumps(result, ensure_ascii=True, indent=2))
+    return 0
+
+
 def _cmd_discover(args: argparse.Namespace) -> int:
     """Run Phase-2 source discovery and print a summary (plan §14).
 
@@ -271,6 +305,14 @@ def _cmd_brief(args: argparse.Namespace) -> int:
     if args.table_screenshots and (not args.out or args.json or args.task):
         print("--table-screenshots requires --out (Markdown) and excludes --json and --task", file=sys.stderr)
         return 2
+    reviewed_table_candidates = getattr(args, "reviewed_table_candidates", None)
+    condition_boundaries = getattr(args, "condition_boundaries", False)
+    if condition_boundaries and (args.json or args.table_screenshots):
+        print("--condition-boundaries is for the ordinary Markdown briefing", file=sys.stderr)
+        return 2
+    if reviewed_table_candidates and (args.json or args.table_screenshots):
+        print("--reviewed-table-candidates is for the ordinary Markdown briefing", file=sys.stderr)
+        return 2
     if args.table_cell and not args.table_screenshots:
         print("--table-cell requires --table-screenshots", file=sys.stderr)
         return 2
@@ -300,11 +342,37 @@ def _cmd_brief(args: argparse.Namespace) -> int:
             if briefing is None:
                 print(f"run {args.run_id} not found", file=sys.stderr)
                 return 1
+            graph = None if args.json else collect_run_graph(session, args.run_id)
             text = (
                 json.dumps(briefing.to_dict(), ensure_ascii=False, indent=2)
                 if args.json
-                else render_briefing(briefing, graph=collect_run_graph(session, args.run_id))
+                else render_briefing(briefing, graph=graph)
             )
+            if reviewed_table_candidates:
+                from research_os.reporting.table_candidates import render_run_table_candidates
+
+                if graph is None:
+                    print(f"run {args.run_id} not found", file=sys.stderr)
+                    return 1
+                try:
+                    appendix = render_run_table_candidates(
+                        graph, Path(reviewed_table_candidates), Path(args.out) if args.out else None
+                    )
+                except (ValueError, KeyError, TypeError, OSError) as exc:
+                    print(f"cannot append reviewed table candidates: {exc}", file=sys.stderr)
+                    return 2
+                text = text.rstrip() + "\n\n" + appendix
+            if condition_boundaries:
+                from research_os.reporting.condition_boundaries import render_condition_boundaries
+
+                if graph is None:
+                    print(f"run {args.run_id} not found", file=sys.stderr)
+                    return 1
+                try:
+                    text = text.rstrip() + "\n\n" + render_condition_boundaries(graph)
+                except (ValueError, OSError) as exc:
+                    print(f"cannot append condition boundary candidates: {exc}", file=sys.stderr)
+                    return 2
     if args.out:
         out_path = Path(args.out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -553,6 +621,10 @@ def main(argv: list[str] | None = None) -> int:
     p_brief.add_argument("--json", action="store_true", help="emit the briefing object as JSON")
     p_brief.add_argument("--table-screenshots", metavar="MANIFEST",
                          help="render reviewed original table crops only (requires --out)")
+    p_brief.add_argument("--condition-boundaries", action="store_true",
+                         help="append review-only results with explicitly stated condition changes")
+    p_brief.add_argument("--reviewed-table-candidates", metavar="MANIFEST",
+                         help="append review-only pairs from verified original tables in this run")
     p_brief.add_argument("--table-cell", action="append", default=[],
                          metavar="CARD:METHOD:DATASET:METRIC[:CONDITION]",
                          help="verify only this reviewed cell; repeat for additional cells")
@@ -561,6 +633,12 @@ def main(argv: list[str] | None = None) -> int:
     p_table_candidates = sub.add_parser("table-candidates", help="pair reviewed PDF tables for review")
     p_table_candidates.add_argument("manifest", help="reviewed visual-table evidence JSON")
     p_table_candidates.set_defaults(func=_cmd_table_candidates)
+
+    p_evidence = sub.add_parser("evidence-candidates", help="rank original passages for disagreement review")
+    p_evidence.add_argument("run_id")
+    p_evidence.add_argument("--db", help="database path (default: configured database)")
+    p_evidence.add_argument("--limit", default=20, type=int, help="maximum pairs to return")
+    p_evidence.set_defaults(func=_cmd_evidence_candidates)
 
     p_inspect = sub.add_parser("inspect-claim", help="show the trace chain for one claim")
     p_inspect.add_argument("run_id")

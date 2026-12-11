@@ -22,3 +22,12 @@ cells. Each reviewed cell has method, dataset, metric, condition_raw, shown,
 and pdf_rect. Hashes bind the source and image, not the manually reviewed
 headers or row labels. This mode does not auto-detect table boundaries or OCR
 scanned pages.
+
+The unified manifest (`research-os/table-evidence-manifest/v1`) is also accepted:
+
+- only `reviewed` cards are delivered; `unreviewed` / `contested` cards abort the brief; `reviewed` cards need a non-empty `reviewer`;
+- each `primary` card needs `claim_id`, and one claim can have only one primary;
+- `pdf_page` cards are re-rendered from the registered PDF and verified by `image_sha256`;
+- `author_html` cards are copied from `image_path` and verified by `image_sha256`; the snapshot is verified by `document_sha256`; the HTML is not re-rendered.
+
+Legacy manifests still work through the original path.

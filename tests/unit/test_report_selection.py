@@ -164,3 +164,23 @@ def test_prose_listing_two_metrics_is_not_a_table_row():
 
     assert classify_claim(prose) != ClaimKind.TABLE_FRAGMENT
     assert classify_claim(header) == ClaimKind.TABLE_FRAGMENT
+
+
+def test_report_does_not_publish_legacy_cost_table_or_glued_folio():
+    cost = (
+        "Method Adaptation Time Inference Time GPU Memory PSNR "
+        "Baseline - 0.59s 3232M 15.64 Adapted 32.25s 0.59s 23504M 20.21 4.3."
+    )
+    broken = (
+        "When integrated into the baseline, the method gains +4.47 dB on "
+        "Rain100H and +2.79 dB on RealBlur- 15480."
+    )
+    good = (
+        "When integrated into the baseline, the method gains +4.47 dB on "
+        "Rain100H and +2.79 dB on RealBlur-J."
+    )
+    assert classify_claim(cost) == ClaimKind.TABLE_FRAGMENT
+    assert classify_claim(broken) == ClaimKind.TRUNCATED
+    for text in (cost, broken):
+        assert not is_report_eligible(_claim(text, "Results")[0])
+    assert is_report_eligible(_claim(good, "Results")[0])

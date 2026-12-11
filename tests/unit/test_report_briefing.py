@@ -207,3 +207,25 @@ def test_briefing_counts_read_sources_separately_from_candidates() -> None:
 
     assert "1 source(s) read in full from 2 candidate work(s) (2 metadata-verified)" in memo
     assert "from 2 verified source(s)" not in memo
+
+
+def test_broken_extractions_do_not_leak_into_any_displayed_evidence():
+    clean = _claim("c1", "MethodOne improves PSNR by 0.44 dB on SIDD.")
+    good = _evidence("ok", clean.text)
+    cost = _evidence(
+        "junk_table",
+        "Method Adaptation Time Inference Time GPU Memory PSNR "
+        "MethodOne 0.59s 3232M 15.64 Adapted 32.25s 0.59s 23504M 20.21.",
+    )
+    broken = _evidence(
+        "junk_folio",
+        "MethodOne improves PSNR by 4.47 dB on Rain100H and 2.79 dB on RealBlur- 15480.",
+    )
+    graph = _graph([clean], {"c1": [good, cost, broken]})
+    graph.counterevidence["c1"] = [broken]
+    rendered = render_briefing(build_briefing(graph), graph=graph)
+    assert good.text in rendered
+    assert "junk_table" not in rendered
+    assert "junk_folio" not in rendered
+    assert cost.text not in rendered
+    assert broken.text not in rendered

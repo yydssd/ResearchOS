@@ -19,3 +19,23 @@ def test_claim_with_named_results_does_not_look_like_matrix():
     text = "Method Alpha reaches PSNR 31.60 dB and SSIM 0.930 on SIDD, and Beta reports 30.50 dB and 0.880."
     assert not looks_like_table_dump(text)
     assert HeuristicQuantitativeExtractor().extract_from_text(text, "e1")
+
+
+
+def test_flattened_cost_table_with_only_one_quality_metric_is_quarantined():
+    text = (
+        "Method Adaptation Time Inference Time GPU Memory PSNR "
+        "Baseline - 0.59s 3232M 15.64 Adapted 32.25s 0.59s 23504M 20.21 4.3."
+    )
+    ev = Evidence(source_version_id="sv_test", evidence_type=EvidenceType.TEXT, text=text)
+    assert looks_like_table_dump(text)
+    assert HeuristicQuantitativeExtractor().extract([ev]) == []
+    assert HeuristicClaimBuilder().build([ev]) == ([], [])
+
+
+def test_cost_metrics_in_normal_prose_remain_eligible():
+    text = (
+        "Our method reports inference time of 0.59s, GPU memory of 3232M, "
+        "and PSNR of 15.64 dB on the same benchmark in 4 runs."
+    )
+    assert not looks_like_table_dump(text)

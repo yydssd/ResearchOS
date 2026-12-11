@@ -38,6 +38,7 @@ from research_os.domain.models import Claim, Evidence, MethodProfile, SourceVers
 from research_os.reporting.artifacts import (
     ClaimKind,
     classify_claim,
+    is_quarantined_extraction,
     is_report_eligible,
     select_report_claims,
 )
@@ -465,7 +466,10 @@ def _evidence_for_claims(graph: RunGraph, claims: list[Claim], limit: int = 6) -
     selected: list[Evidence] = []
     seen: set[str] = set()
     for claim in claims:
-        supports = graph.supports.get(claim.id, [])
+        supports = [
+            item for item in graph.supports.get(claim.id, [])
+            if not is_quarantined_extraction(item.text)
+        ]
         if not supports:
             continue
         evidence = min(supports, key=lambda item: _support_rank(item, claim))
@@ -483,7 +487,7 @@ def _counterevidence_for_claims(graph: RunGraph, claims: list[Claim], limit: int
     seen: set[str] = set()
     for claim in claims:
         for evidence in graph.counterevidence.get(claim.id, []):
-            if evidence.id in seen:
+            if evidence.id in seen or is_quarantined_extraction(evidence.text):
                 continue
             selected.append(evidence)
             seen.add(evidence.id)
@@ -505,9 +509,9 @@ def _table_evidence(
     """Short, readable rows that carry parameters/FLOPs/PSNR numbers.
 
     Table fragments are deliberately not report-eligible claims: dumping a table
-    as a claim is what the eligibility filter prevents. They are still valid
-    evidence. A numeric finding may therefore show a short cited row so the
-    reader can see the actual number, without promoting the table into a claim.
+    as a claim is what the eligibility filter prevents. A readable row can
+    still be cited; a flattened cost grid or a glued page folio stays in the
+    audit ledger, not in the short briefing.
     """
     excluded = exclude_ids or set()
     candidates: list[Evidence] = []
@@ -515,6 +519,8 @@ def _table_evidence(
         if evidence.source_version_id != source_version_id or evidence.id in excluded:
             continue
         text = _compact(evidence.text)
+        if is_quarantined_extraction(text):
+            continue
         lower = text.lower()
         if text.count("(") != text.count(")"):
             continue

@@ -104,6 +104,21 @@ _GRID_VECTOR = re.compile(
 )
 
 
+_COST_HEADER = re.compile(
+    r"^(?:methods?|models?)\s+"
+    r"(?=(?:(?:adaptation|inference|training)\s+(?:time|latency)\s+"
+    r"|(?:GPU\s+)?memory\s+|(?:time|latency|throughput|FLOPs?|params?)\s+){2,}"
+    r"(?:PSNR(?:-Y)?|SSIM|LPIPS)\b)",
+    re.I,
+)
+
+
+def looks_like_cost_table_dump(text: str) -> bool:
+    """A header-led cost table with one quality metric and several cells."""
+    compact = " ".join(text.split())
+    return bool(_COST_HEADER.match(compact)) and len(_TABLE_NUMBER.findall(compact)) >= 5
+
+
 def looks_like_table_dump(text: str) -> bool:
     """A PDF table flattened into a TEXT chunk.
 
@@ -115,6 +130,8 @@ def looks_like_table_dump(text: str) -> bool:
     boundary until then.
     """
     stripped = text.strip()
+    if looks_like_cost_table_dump(stripped):
+        return True
     metrics = len(_TABLE_METRIC.findall(stripped))
     numbers = len(_TABLE_NUMBER.findall(stripped))
     if metrics < 2 or numbers < 6:

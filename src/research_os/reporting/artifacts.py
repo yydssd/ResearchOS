@@ -24,6 +24,7 @@ from enum import StrEnum
 from research_os.domain.enums import ClaimStatus
 from research_os.domain.models import Claim, Evidence
 from research_os.reporting.memo import RunGraph
+from research_os.research.claim_builder import looks_like_cost_table_dump
 
 
 class ClaimKind(StrEnum):
@@ -89,6 +90,11 @@ _TRUNCATED_END = re.compile(r"(?i)(?:vs\.|Fig\.|Tab\.|Table\s+\d+\.|\.\.\.)\s*$"
 _RUNNING_HEADER = re.compile(
     r"(?i)^.{15,100}?\s+\d{1,3}\s+(?:Method|Loss|Experiments?|Results?|Discussion|"
     r"Conclusions?|Introduction|Related|Implementation|Ablation|Evaluation|Datasets?)\b"
+)
+# Publisher folios can be glued to a hyphenated benchmark at a page break.
+# Fail closed on a metric-bearing fragment; never invent the missing suffix.
+_BROKEN_FOLIO_END = re.compile(
+    r"(?i)\b(?:dB|PSNR|SSIM)\b.*\b[A-Za-z][A-Za-z0-9]{2,}-\s+[1-9]\d{4,5}\.?$"
 )
 _PAGE_HEADER = re.compile(r"^(.{15,180}?)\s+(\d{1,3})\s+(.*)$")
 _AUTHOR_BLOCK = re.compile(
@@ -253,6 +259,15 @@ def _numeric_density(text: str) -> int:
     return sum(1 for token in words if _NUMERIC_TOKEN.fullmatch(token.strip("(),;:")))
 
 
+def is_quarantined_extraction(text: str) -> bool:
+    """Keep known broken PDF fragments in the audit ledger, not the briefing."""
+    compact = _compact(text)
+    return (
+        looks_like_cost_table_dump(compact)
+        or bool(_BROKEN_FOLIO_END.search(compact))
+    )
+
+
 def classify_claim(text: str) -> ClaimKind:
     """Heuristic claim kind, deliberately conservative for table/figure text.
 
@@ -279,7 +294,7 @@ def classify_claim(text: str) -> ClaimKind:
     if _TRUNCATED_START.search(compact) or _LOWERCASE_START.search(compact) or _TRUNCATED_END.search(compact):
         return ClaimKind.TRUNCATED
 
-    if _RUNNING_HEADER.search(compact):
+    if _RUNNING_HEADER.search(compact) or _BROKEN_FOLIO_END.search(compact):
         return ClaimKind.TRUNCATED
 
     if _FIGURE_HINT.search(compact):
@@ -288,7 +303,7 @@ def classify_claim(text: str) -> ClaimKind:
     if _TABLE_HINT.search(compact):
         return ClaimKind.TABLE_FRAGMENT
 
-    if _TABLE_DUMP.search(compact):
+    if _TABLE_DUMP.search(compact) or looks_like_cost_table_dump(compact):
         return ClaimKind.TABLE_FRAGMENT
 
     if _looks_like_equation(compact):
